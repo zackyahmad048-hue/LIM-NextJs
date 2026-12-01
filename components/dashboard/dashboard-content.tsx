@@ -1,26 +1,64 @@
-'use client'
+// components/dashboard/dashboard-content.tsx
+"use client";
 
-import { motion, useReducedMotion } from 'framer-motion'
-import { ModuleCard } from '@/components/dashboard/module-card'
+import { motion, useReducedMotion } from "framer-motion";
+import { ModuleCard } from "@/components/dashboard/module-card";
+import { KPISection } from "@/components/dashboard/kpi-section";
+import {
+  MODULE_KPI_TITLES,
+  type ModuleKpiKey,
+  type ModuleKpiResult,
+} from "@/modules/shared/domain/kpi.types";
+import {
+  BookOpenCheck,
+  Compass,
+  FileText,
+  GraduationCap,
+  Map,
+  MapPinned,
+  Megaphone,
+  Newspaper,
+  type LucideIcon,
+} from "lucide-react";
 
 interface DashboardModule {
-  title: string
-  description: string
-  href: string
+  title: string;
+  description: string;
+  href: string;
 }
 
 interface DashboardContentProps {
-  email: string
-  isOwner: boolean
-  modules: DashboardModule[]
+  email: string;
+  isOwner: boolean;
+  modules: DashboardModule[];
+  kpis: ModuleKpiResult[];
+  kpiError?: string | null;
 }
 
-const ease = [0.22, 1, 0.36, 1] as const
+const ease = [0.22, 1, 0.36, 1] as const;
 
-export function DashboardContent({ email, isOwner, modules }: DashboardContentProps) {
-  const reduceMotion = useReducedMotion()
+// Ikon per modul KPI, sejajar dengan peta ikon sidebar-nav.tsx.
+const kpiIcons: Record<ModuleKpiKey, LucideIcon> = {
+  persuratan: FileText,
+  wajibKhidmah: BookOpenCheck,
+  safari: MapPinned,
+  pesantrenRamadan: GraduationCap,
+  falak: Compass,
+  cms: Newspaper,
+  dakwahDigital: Megaphone,
+  daerahBinaan: Map,
+};
+
+export function DashboardContent({
+  email,
+  isOwner,
+  modules,
+  kpis,
+  kpiError,
+}: DashboardContentProps) {
+  const reduceMotion = useReducedMotion();
   const t = (delay: number) =>
-    reduceMotion ? { duration: 0.01 } : { duration: 0.45, ease, delay }
+    reduceMotion ? { duration: 0.01 } : { duration: 0.45, ease, delay };
 
   return (
     <div className="space-y-8">
@@ -30,10 +68,33 @@ export function DashboardContent({ email, isOwner, modules }: DashboardContentPr
         transition={t(0)}
       >
         <h1 className="text-2xl font-semibold tracking-tight text-white">
-          {isOwner ? 'Konsol Pusat' : 'Ringkasan'}
+          {isOwner ? "Konsol Pusat" : "Ringkasan"}
         </h1>
         <p className="mt-1 text-sm text-white/70">Masuk sebagai {email}</p>
       </motion.div>
+
+      <section aria-label="Indikator kinerja" className="space-y-8">
+        {kpiError ? (
+          <motion.div
+            role="alert"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={t(0.05)}
+            className="rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+          >
+            {kpiError}
+          </motion.div>
+        ) : (
+          kpis.map((kpi) => (
+            <KPISection
+              key={kpi.module}
+              title={MODULE_KPI_TITLES[kpi.module]}
+              kpi={kpi.items}
+              icon={kpiIcons[kpi.module]}
+            />
+          ))
+        )}
+      </section>
 
       <section>
         <motion.h2
@@ -68,5 +129,5 @@ export function DashboardContent({ email, isOwner, modules }: DashboardContentPr
         )}
       </section>
     </div>
-  )
+  );
 }

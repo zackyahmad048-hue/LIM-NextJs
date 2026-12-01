@@ -1,55 +1,107 @@
 // app/dashboard/page.tsx
-import { DashboardContent } from '@/components/dashboard/dashboard-content'
-import { getSession } from '@/lib/auth'
-import { canAccessModule } from '@/modules/authentication/domain/permissions'
-import type { Role } from '@/generated/client'
+import { DashboardContent } from "@/components/dashboard/dashboard-content";
+import { getSession } from "@/lib/auth";
+import { canAccessModule } from "@/modules/authentication/domain/permissions";
+import { getDashboardKPIAction } from "@/modules/shared/presentation/actions/get-dashboard-kpi.action";
+import type { DashboardKpiResult } from "@/modules/shared/domain/kpi.types";
+import type { Role } from "@/generated/client";
 
 // Membaca sesi tiap request; navigasi boleh menunggu (Cache Components tidak bisa mem-prerender).
-export const instant = false
+export const instant = false;
 
 // Rute harus menunjuk halaman yang benar-benar ada (lihat components/layout/nav-config.ts).
 const moduleCards = [
   {
-    module: 'persuratan',
-    title: 'Persuratan',
-    description: 'Administrasi & tata kelola surat',
-    href: '/dashboard/letters',
+    module: "persuratan",
+    title: "Persuratan",
+    description: "Administrasi & tata kelola surat",
+    href: "/dashboard/letters",
   },
   {
-    module: 'wajib-khidmah',
-    title: 'Wajib Khidmah',
-    description: 'Penugasan & laporan guru bantu',
-    href: '/dashboard/wajib-khidmah/penugasan',
+    module: "wajib-khidmah",
+    title: "Wajib Khidmah",
+    description: "Penugasan & laporan guru bantu",
+    href: "/dashboard/wajib-khidmah/penugasan",
   },
   {
-    module: 'safari',
-    title: 'Safari Ramadan',
-    description: 'Titik, delegasi & jurnal harian',
-    href: '/dashboard/safari/titik',
+    module: "safari",
+    title: "Safari Ramadan",
+    description: "Titik, delegasi & jurnal harian",
+    href: "/dashboard/safari/titik",
   },
   {
-    module: 'falak',
-    title: 'Digital Falak',
-    description: 'Jadwal shalat & awal bulan',
-    href: '/dashboard/falak/konfigurasi',
+    module: "pesantren-ramadan",
+    title: "Pesantren Ramadan",
+    description: "Sekolah mitra & laporan pengajar",
+    href: "/dashboard/pesantren/sekolah-mitra",
   },
-]
+  {
+    module: "daerah-binaan",
+    title: "Daerah Binaan",
+    description: "Laporan wilayah binaan bulanan",
+    href: "/dashboard/daerah-binaan",
+  },
+  {
+    module: "cms",
+    title: "CMS",
+    description: "Artikel & konten portal",
+    href: "/dashboard/cms/artikel",
+  },
+  {
+    module: "dakwah-digital",
+    title: "Dakwah Digital",
+    description: "Webinar, podcast & konten dakwah",
+    href: "/dashboard/dakwah/konten",
+  },
+  {
+    module: "falak",
+    title: "Digital Falak",
+    description: "Jadwal shalat & awal bulan",
+    href: "/dashboard/falak/konfigurasi",
+  },
+];
+
+// Kunci modul canAccessModule (kebab-case) → kunci payload KPI (camelCase).
+const kpiKeyByModule: Record<string, keyof DashboardKpiResult> = {
+  persuratan: "persuratan",
+  "wajib-khidmah": "wajibKhidmah",
+  safari: "safari",
+  "pesantren-ramadan": "pesantrenRamadan",
+  falak: "falak",
+  cms: "cms",
+  "dakwah-digital": "dakwahDigital",
+  "daerah-binaan": "daerahBinaan",
+};
 
 export default async function DashboardPage() {
-  const session = await getSession()
-  const role = session?.user.role as Role | undefined
-  const isOwner = role === 'OWNER'
-  const visibleModules = role
-    ? moduleCards
-        .filter((item) => canAccessModule(role, item.module))
-        .map(({ title, description, href }) => ({ title, description, href }))
-    : []
+  const session = await getSession();
+  const role = session?.user.role as Role | undefined;
+  const isOwner = role === "OWNER";
+  const visibleCards = role
+    ? moduleCards.filter((item) => canAccessModule(role, item.module))
+    : [];
+  const visibleModules = visibleCards.map(({ title, description, href }) => ({
+    title,
+    description,
+    href,
+  }));
+
+  const kpiResult = await getDashboardKPIAction();
+  const kpiData = kpiResult.success ? kpiResult.data : undefined;
+  const kpis = kpiData
+    ? visibleCards.flatMap((card): DashboardKpiResult[keyof DashboardKpiResult][] => {
+        const key = kpiKeyByModule[card.module];
+        return key && kpiData[key] ? [kpiData[key]] : [];
+      })
+    : [];
 
   return (
     <DashboardContent
-      email={session?.user.email ?? '-'}
+      email={session?.user.email ?? "-"}
       isOwner={isOwner}
       modules={visibleModules}
+      kpis={kpis}
+      kpiError={kpiResult.success ? null : kpiResult.error}
     />
-  )
+  );
 }
