@@ -20,7 +20,8 @@
     "prisma:generate": "bunx prisma@6 generate",
     "db:push": "bunx prisma@6 db push",
     "db:studio": "bunx prisma@6 studio",
-    "db:seed": "bunx tsx prisma/seed.ts"
+    "db:seed": "bunx tsx prisma/seed.ts",
+    "db:verify-rls": "bun scripts/verify-rls.ts"
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^9.1.0",

@@ -14,10 +14,12 @@ const fieldOrder = [
 export const instant = false
 
 export default async function FalakJadwalPage() {
-  const today = new Date()
-  const to = new Date(today)
-  to.setDate(to.getDate() + 7)
-  const rows = await withRequiredSessionTenant(() => listJadwalShalat(today, to))
+  const rows = await withRequiredSessionTenant(async () => {
+    const today = new Date()
+    const to = new Date(today)
+    to.setDate(to.getDate() + 7)
+    return listJadwalShalat(today, to)
+  })
   return (
     <div className="space-y-8">
       <PageHeader title="Falak — Jadwal Shalat" description="7 hari ke depan" />

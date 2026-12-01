@@ -72,7 +72,11 @@ function buildPrisma() {
         )
       }
     }
-    // Batch $transaction([...]) cannot inject set_config safely; avoid in tenant-scoped paths.
+    // Batch $transaction([...]) cannot inject set_config; fail loudly instead of
+    // silently returning empty results under RLS.
+    if (Array.isArray(arg) && getTenantContext()) {
+      throw new Error('Prisma batch $transaction([...]) is not tenant-aware; use the interactive form in tenant-scoped paths')
+    }
     return originalTx(arg, options)
   }
 

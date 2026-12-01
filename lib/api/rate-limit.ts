@@ -47,6 +47,7 @@ export async function enforceRateLimit(opts: {
   const limiter = getLimiter(opts.prefix, opts.tokens, opts.window)
   if (!limiter) {
     if (process.env.NODE_ENV === 'production') {
+      console.error('[rate-limit] UPSTASH_REDIS_REST_URL/TOKEN missing; /api/v1 requests are rejected (fail-closed)')
       throw new ApiError('INTERNAL_ERROR', 'Rate limiter tidak tersedia', 503)
     }
     return null

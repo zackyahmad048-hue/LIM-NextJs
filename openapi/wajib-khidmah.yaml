@@ -50,6 +50,7 @@ components:
             - SELESAI
             - DICABUT
             - DIPERPANJANG
+            - DITOLAK
         targetJamaahMingguan:
           type:
             - integer

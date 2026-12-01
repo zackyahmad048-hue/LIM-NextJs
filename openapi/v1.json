@@ -395,11 +395,14 @@
           "action": {
             "type": "string",
             "enum": [
-              "DIKETIK",
-              "REVIEW",
-              "APPROVED",
-              "SENT",
-              "ARCHIVED"
+              "DIBUAT",
+              "DIEDIT",
+              "DIAJUKAN_REVIEW",
+              "DISETUJUI",
+              "DITOLAK",
+              "DIKIRIM",
+              "DIARSIPKAN",
+              "DIHAPUS"
             ]
           },
           "userId": {
@@ -601,7 +604,8 @@
               "DIAKTIFKAN",
               "SELESAI",
               "DICABUT",
-              "DIPERPANJANG"
+              "DIPERPANJANG",
+              "DITOLAK"
             ]
           },
           "targetJamaahMingguan": {

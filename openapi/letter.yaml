@@ -185,11 +185,14 @@ components:
         action:
           type: string
           enum:
-            - DIKETIK
-            - REVIEW
-            - APPROVED
-            - SENT
-            - ARCHIVED
+            - DIBUAT
+            - DIEDIT
+            - DIAJUKAN_REVIEW
+            - DISETUJUI
+            - DITOLAK
+            - DIKIRIM
+            - DIARSIPKAN
+            - DIHAPUS
         userId:
           type: string
         notes:

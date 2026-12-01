@@ -7,7 +7,7 @@ import { runWithTenantContext, tenantContextFromSubject } from '@/lib/tenant-con
 import { laporanRiwayatQuerySchema } from '@/modules/wajib-khidmah/presentation/dto/laporan-riwayat.dto'
 import * as Q from '@/modules/wajib-khidmah/presentation/queries/laporan-riwayat.query'
 
-export const dynamic = 'force-dynamic'
+// Membaca sesi/DB tiap request: route handler yang memakai headers() selalu runtime.
 const ROLE_PUSAT = ['OWNER', 'ADMIN_SEKRETARIAT', 'TIM_WAJIB_KHIDMAH']
 
 export async function GET(req: Request) {
