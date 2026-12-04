@@ -4,11 +4,14 @@
 import { motion, useReducedMotion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "cn";
+import { SparklineChart } from "@/components/data/sparkline-chart";
 
 interface StatCardProps {
   title: string;
   value: number;
   trend?: number;
+  trendData?: number[];
+  trendColor?: string;
   icon?: LucideIcon;
   className?: string;
 }
@@ -19,6 +22,8 @@ export function StatCard({
   title,
   value,
   trend,
+  trendData,
+  trendColor,
   icon: Icon,
   className,
 }: StatCardProps) {
@@ -37,6 +42,7 @@ export function StatCard({
         "rounded-2xl border border-white/45 bg-card/45 p-5 shadow-[inset_0_1px_0_oklch(1_0_0/0.35),0_8px_24px_-16px_oklch(0.147_0.004_49.3/0.2)] backdrop-blur-[12px] dark:border-white/10 dark:bg-card/35",
         className,
       )}
+      data-slot="card"
     >
       <div className="flex items-center gap-2">
         {Icon ? (
@@ -47,7 +53,9 @@ export function StatCard({
       <p className="mt-2 text-2xl font-semibold tabular-nums text-foreground">
         {value}
       </p>
-      {trend !== undefined ? (
+      {trendData && trendData.length > 0 ? (
+        <SparklineChart data={trendData} color={trendColor} className="mt-2" />
+      ) : trend !== undefined ? (
         <p className="mt-1 text-xs text-muted-foreground">
           {trend > 0 ? `+${trend}%` : `${trend}%`}
         </p>

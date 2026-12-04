@@ -311,6 +311,16 @@ exports.Prisma.LaporanMingguanScalarFieldEnum = {
   updatedById: 'updatedById'
 };
 
+exports.Prisma.AbsensiHarianScalarFieldEnum = {
+  id: 'id',
+  penugasanId: 'penugasanId',
+  userId: 'userId',
+  tanggal: 'tanggal',
+  status: 'status',
+  jumlahJamaah: 'jumlahJamaah',
+  keterangan: 'keterangan'
+};
+
 exports.Prisma.DetailKitabScalarFieldEnum = {
   id: 'id',
   laporanMingguanId: 'laporanMingguanId',
@@ -932,6 +942,14 @@ exports.StatusHonor = exports.$Enums.StatusHonor = {
   TIDAK_BERLAKU: 'TIDAK_BERLAKU'
 };
 
+exports.StatusAbsensi = exports.$Enums.StatusAbsensi = {
+  HADIR: 'HADIR',
+  IZIN: 'IZIN',
+  SICK: 'SICK',
+  ALFA: 'ALFA',
+  REMUKAN: 'REMUKAN'
+};
+
 exports.FanIlmu = exports.$Enums.FanIlmu = {
   NAHWU: 'NAHWU',
   SHOROF: 'SHOROF',
@@ -1125,6 +1143,7 @@ exports.Prisma.ModelName = {
   Lembaga: 'Lembaga',
   Penugasan: 'Penugasan',
   LaporanMingguan: 'LaporanMingguan',
+  AbsensiHarian: 'AbsensiHarian',
   DetailKitab: 'DetailKitab',
   EvaluasiKasus: 'EvaluasiKasus',
   EvaluasiInduk: 'EvaluasiInduk',

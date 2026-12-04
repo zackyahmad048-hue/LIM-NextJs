@@ -19,10 +19,12 @@ export function Topbar({
   email,
   role,
   scope,
+  userName,
 }: {
   email: string;
   role: Role;
   scope: UserScope;
+  userName?: string | null;
 }) {
   const [scrolled, setScrolled] = useState(false);
 
@@ -48,10 +50,14 @@ export function Topbar({
           accountGroups={getAccountNavGroups(role)}
         />
         <Link href="/dashboard" className="text-sm font-semibold md:hidden">
-          LIM Platform
+          {userName?.split(' ')[0] ?? email.split('@')[0] ?? 'LIM'}
         </Link>
         <span
-          className="hidden min-w-0 truncate text-sm text-muted-foreground md:inline"
+          className={cn(
+            "hidden min-w-0 truncate text-sm",
+            scrolled ? "text-muted-foreground" : "text-muted-foreground/80",
+            "md:inline",
+          )}
           title={email}
         >
           {email}

@@ -1,6 +1,8 @@
 // modules/wajib-khidmah/application/submit-laporan.ts
+import { Role, type LaporanMingguan } from '@/generated/client'
 import type { LaporanRepository, CreateLaporanData } from '@/modules/wajib-khidmah/domain/laporan.repository'
 import type { SubmitLaporanInput } from '@/modules/wajib-khidmah/domain/laporan-mingguan.schema'
+import { StatusLembaga, StatusPenugasan } from '@/generated/client'
 
 export class SubmitLaporanError extends Error {
   constructor(message: string) {
@@ -12,29 +14,28 @@ export class SubmitLaporanError extends Error {
 export async function submitLaporan(
   repo: LaporanRepository,
   input: SubmitLaporanInput,
-  session: { user: { id: string; role: string } },
+  session: { user: { id: string; role: Role } },
   ipAddress: string
-) {
-  if (session.user.role !== 'GURU_BANTU' && session.user.role !== 'LEMBAGA_EKSTERNAL') {
+): Promise<LaporanMingguan> {
+  if (session.user.role !== Role.GURU_BANTU && session.user.role !== Role.LEMBAGA_EKSTERNAL) {
     throw new SubmitLaporanError('Forbidden: Hanya Guru Bantu atau Lembaga Eksternal yang dapat mengirim laporan')
   }
 
   const penugasan = await repo.findPenugasan(input.penugasanId)
   if (!penugasan) throw new SubmitLaporanError('Penugasan tidak ditemukan')
 
-  if (penugasan.lembaga.status !== 'MITRA_AKTIF') {
-    const msgs: Record<string, string> = { CALON: 'Lembaga masih dalam status calon dan belum diverifikasi', NON_AKTIF: 'Lembaga tidak aktif' }
-    throw new SubmitLaporanError(msgs[penugasan.lembaga.status] || 'Lembaga tidak memenuhi syarat untuk mengirim laporan')
+  if (penugasan.lembaga.status !== StatusLembaga.MITRA_AKTIF) {
+    throw new SubmitLaporanError('Lembaga tidak memenuhi syarat untuk mengirim laporan')
   }
 
-  if (session.user.role === 'GURU_BANTU' && penugasan.guruBantu.userId !== session.user.id) {
+  if (session.user.role === Role.GURU_BANTU && penugasan.guruBantu.userId !== session.user.id) {
     throw new SubmitLaporanError('Forbidden: Anda tidak memiliki akses ke penugasan ini')
   }
-  if (session.user.role === 'LEMBAGA_EKSTERNAL' && penugasan.lembaga.userId !== session.user.id) {
+  if (session.user.role === Role.LEMBAGA_EKSTERNAL && penugasan.lembaga.userId !== session.user.id) {
     throw new SubmitLaporanError('Forbidden: Anda tidak memiliki akses ke penugasan ini')
   }
 
-  if (penugasan.status !== 'DIAKTIFKAN') {
+  if (penugasan.status !== StatusPenugasan.DIAKTIFKAN) {
     throw new SubmitLaporanError(`Penugasan tidak aktif (status: ${penugasan.status}). Laporan tidak dapat dikirim.`)
   }
 

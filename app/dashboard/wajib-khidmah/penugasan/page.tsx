@@ -31,7 +31,12 @@ async function PenugasanList() {
     <div className="overflow-x-auto rounded-lg border">
       <table className="w-full text-sm">
         <thead className="bg-muted/50 text-left">
-          <tr><th className="p-3">Guru Bantu</th><th className="p-3">Lembaga</th><th className="p-3">Status</th></tr>
+          <tr>
+            <th className="p-3">Guru Bantu</th>
+            <th className="p-3">Lembaga</th>
+            <th className="p-3">Status</th>
+            <th className="p-3 text-right">Aksi</th>
+          </tr>
         </thead>
         <tbody>
           {rows.map((p) => (
@@ -39,6 +44,14 @@ async function PenugasanList() {
               <td className="p-3">{p.guruBantu?.user.name ?? p.guruBantuId}</td>
               <td className="p-3">{p.lembaga?.namaLembaga ?? p.lembagaId}</td>
               <td className="p-3">{p.status}</td>
+              <td className="p-3 text-right">
+                <Link href={`/dashboard/wajib-khidmah/laporan/absensi/${p.id}`} className="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-primary hover:bg-muted">
+                  Absensi Harian
+                </Link>{' '}
+                <Link href={`/dashboard/wajib-khidmah/laporan/rekap/${p.id}`} className="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-muted-foreground hover:bg-muted">
+                  Rekap Bulanan
+                </Link>
+              </td>
             </tr>
           ))}
         </tbody>

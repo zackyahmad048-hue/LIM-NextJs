@@ -40,6 +40,11 @@ export interface KpiItem {
   id: string;
   label: string;
   value: number;
+  trend?: number;
+  trendData?: number[];
+  trendColor?: string;
+  chartData?: { name: string; value: number }[];
+  distributionData?: { name: string; value: number; color?: string }[];
 }
 
 export interface ModuleKpiResult {

@@ -97,6 +97,7 @@ model User {
   laporanMingguanDiperbarui   LaporanMingguan[]      @relation("LaporanMingguanUpdater")
   lettersUpdated              Letter[]               @relation("LetterUpdater")
   riwayatDibuat               RiwayatPermohonan[]
+  absensiHarian               AbsensiHarian[]
 
   @@index([email])
   @@index([role])
@@ -468,6 +469,7 @@ model Penugasan {
   evaluasiKasus    EvaluasiKasus[]
   evaluasiInduk    EvaluasiInduk[]
   riwayatGuruBantu RiwayatGuruBantu?
+  absensiHarian    AbsensiHarian[]
 
   @@index([guruBantuId])
   @@index([lembagaId])
@@ -517,6 +519,30 @@ model LaporanMingguan {
   @@index([periodeTahun, periodeMinggu])
   @@index([createdById])
   @@index([updatedById])
+}
+
+enum StatusAbsensi {
+  HADIR
+  IZIN
+  SICK
+  ALFA
+  REMUKAN
+}
+
+model AbsensiHarian {
+  id           String    @id @default(cuid())
+  penugasanId  String
+  userId       String
+  tanggal      DateTime
+  status       StatusAbsensi @default(HADIR)
+  jumlahJamaah Int?
+  keterangan   String? @db.Text
+
+  penugasan Penugasan @relation(fields: [penugasanId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@unique([penugasanId, userId, tanggal])
+  @@index([tanggal])
 }
 
 model DetailKitab {

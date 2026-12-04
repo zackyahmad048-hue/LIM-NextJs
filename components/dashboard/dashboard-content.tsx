@@ -4,6 +4,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ModuleCard } from "@/components/dashboard/module-card";
 import { KPISection } from "@/components/dashboard/kpi-section";
+import { StatusDistributionChart } from "@/components/data/status-distribution-chart";
 import {
   MODULE_KPI_TITLES,
   type ModuleKpiKey,
@@ -49,6 +50,58 @@ const kpiIcons: Record<ModuleKpiKey, LucideIcon> = {
   daerahBinaan: Map,
 };
 
+function buildSummaryChart(module: ModuleKpiKey, items: ModuleKpiResult['items']) {
+  // Build distribution data from items that look like status breakdowns
+  const statusItems = items.filter(item => 
+    ['DIKETIK', 'REVIEW', 'APPROVED', 'SENT', 'ARCHIVED',
+     'DRAFT', 'PUBLISHED', 'PENDING_REVIEW',
+     'DIAJUKAN', 'DIAKTIFKAN', 'DIPERPANJANG', 'SELESAI', 'DICABUT',
+     'MENUNGGU', 'DISETUJUI', 'LENGKAP',
+     'AKTIF', 'LULUS_GRADUASI', 'NON_AKTIF',
+     'BERJALAN'].includes(item.label.toUpperCase())
+  );
+  
+  if (statusItems.length === 0) return null;
+  
+  const colors: Record<string, string> = {
+    DIKETIK: 'var(--chart-1)',
+    REVIEW: 'var(--chart-2)',
+    APPROVED: 'var(--chart-3)',
+    SENT: 'var(--chart-4)',
+    ARCHIVED: 'var(--chart-5)',
+    DRAFT: 'var(--chart-1)',
+    PUBLISHED: 'var(--chart-2)',
+    PENDING_REVIEW: 'var(--chart-3)',
+    DIAJUKAN: 'var(--chart-1)',
+    DIAKTIFKAN: 'var(--chart-2)',
+    DIPERPANJANG: 'var(--chart-3)',
+    SELESAI: 'var(--chart-4)',
+    DICABUT: 'var(--destructive)',
+    MENUNGGU: 'var(--warning)',
+    DISETUJUI: 'var(--info)',
+    LENGKAP: 'var(--success)',
+    AKTIF: 'var(--success)',
+    LULUS_GRADUASI: 'var(--chart-4)',
+    NON_AKTIF: 'var(--muted-foreground)',
+    BERJALAN: 'var(--chart-2)',
+  };
+  
+  const distributionData = statusItems.map(item => ({
+    name: item.label,
+    value: item.value,
+    color: colors[item.label.toUpperCase()] || `var(--chart-${(statusItems.indexOf(item) % 5) + 1})`,
+  }));
+  
+  return (
+    <StatusDistributionChart
+      data={distributionData}
+      showLegend={true}
+      innerRadius={40}
+      outerRadius={60}
+    />
+  );
+}
+
 export function DashboardContent({
   email,
   isOwner,
@@ -61,7 +114,7 @@ export function DashboardContent({
     reduceMotion ? { duration: 0.01 } : { duration: 0.45, ease, delay };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 dashboard-photo">
       <motion.div
         initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
         animate={{ opacity: 1, y: 0 }}
@@ -73,7 +126,7 @@ export function DashboardContent({
         <p className="mt-1 text-sm text-white/70">Masuk sebagai {email}</p>
       </motion.div>
 
-      <section aria-label="Indikator kinerja" className="space-y-8">
+      <section aria-label="Indikator kinerja" className="space-y-6">
         {kpiError ? (
           <motion.div
             role="alert"
@@ -91,6 +144,7 @@ export function DashboardContent({
               title={MODULE_KPI_TITLES[kpi.module]}
               kpi={kpi.items}
               icon={kpiIcons[kpi.module]}
+              summaryChart={buildSummaryChart(kpi.module, kpi.items)}
             />
           ))
         )}
@@ -101,7 +155,7 @@ export function DashboardContent({
           initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={t(0.05)}
-          className="mb-4 text-lg font-semibold text-white"
+          className="mb-4 text-lg font-semibold text-foreground"
         >
           Modul
         </motion.h2>
@@ -110,7 +164,7 @@ export function DashboardContent({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={t(0.1)}
-            className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white/80 backdrop-blur-[8px]"
+            className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm text-muted-foreground"
           >
             Belum ada modul yang tersedia untuk role Anda.
           </motion.p>
