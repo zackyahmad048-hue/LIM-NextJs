@@ -13,6 +13,8 @@ import {
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { FalakCalendar } from "./falak-calendar";
+import { keHijri, keJawa } from "@/modules/falak/application/kalender-tanggal";
 import {
   getJadwal,
   getArahKiblat,
@@ -22,6 +24,7 @@ import {
   hapusLokasi,
   bacaJadwalCache,
   simpanJadwalCache,
+  jamKini,
   LOKASI_DEFAULT,
   type JadwalLengkap,
   type LokasiFalak,
@@ -38,21 +41,30 @@ export function FalakClient() {
   const [stale, setStale] = useState(false);
   const [mode, setMode] = useState<Mode>("standar");
   const [isDetecting, setIsDetecting] = useState(false);
+  const [tanggalDipilih, setTanggalDipilih] = useState<Date | null>(null);
   // Penanda request terbaru: respons lokasi lama tidak boleh menimpa lokasi baru
   const fetchIdRef = useRef(0);
+  const cacheJadwalRef = useRef(new Map<string, JadwalLengkap>());
 
   useEffect(() => {
-    queueMicrotask(() => setLocation(bacaLokasi()));
+    queueMicrotask(() => {
+      setLocation(bacaLokasi());
+      setTanggalDipilih(new Date());
+    });
   }, []);
 
-  const muat = useCallback(async (loc: LokasiFalak) => {
+  const muat = useCallback(async (loc: LokasiFalak, tanggal: Date) => {
     const fetchId = ++fetchIdRef.current;
+    const kunci = `${loc.latitude},${loc.longitude},${tanggal.getFullYear()}-${tanggal.getMonth() + 1}-${tanggal.getDate()}`;
+    const tersimpan = cacheJadwalRef.current.get(kunci);
+    const hariIni = tanggal.toDateString() === new Date().toDateString();
+
     try {
       setLoading(true);
       setError(null);
 
       const [hasilJadwal, hasilKiblat] = await Promise.allSettled([
-        getJadwal(loc),
+        tersimpan ?? getJadwal(loc, tanggal),
         getArahKiblat(loc),
       ]);
 
@@ -60,10 +72,11 @@ export function FalakClient() {
         if (fetchId !== fetchIdRef.current) return;
         setJadwal(hasilJadwal.value);
         setStale(false);
-        simpanJadwalCache(loc, hasilJadwal.value);
+        cacheJadwalRef.current.set(kunci, hasilJadwal.value);
+        if (hariIni) simpanJadwalCache(loc, hasilJadwal.value);
       } else {
         if (fetchId !== fetchIdRef.current) return;
-        const cached = bacaJadwalCache(loc);
+        const cached = hariIni ? bacaJadwalCache(loc) : null;
         if (cached) {
           setJadwal(cached);
           setStale(true);
@@ -86,8 +99,9 @@ export function FalakClient() {
   }, []);
 
   useEffect(() => {
-    queueMicrotask(() => void muat(location));
-  }, [location, muat]);
+    if (!tanggalDipilih) return;
+    queueMicrotask(() => void muat(location, tanggalDipilih));
+  }, [location, tanggalDipilih, muat]);
 
   async function handleDetectLocation() {
     if (!navigator.geolocation) {
@@ -121,6 +135,8 @@ export function FalakClient() {
     toast.success("Lokasi direset ke Markaz Lirboyo");
   }
 
+  const hijriDipilih = tanggalDipilih ? keHijri(tanggalDipilih) : null;
+  const jawaDipilih = tanggalDipilih ? keJawa(tanggalDipilih) : null;
   const waktu = jadwal ? (mode === "istiwa" ? jadwal.wis : jadwal.ws) : null;
   const daftarShalat: Array<[string, string]> = waktu
     ? [
@@ -133,12 +149,16 @@ export function FalakClient() {
       ]
     : [];
 
+  const jamSekarang = jamKini(new Date(), jadwal?.selisih);
+  const indeksBerikut = daftarShalat.findIndex(([, jam]) => jam > jamSekarang);
+
   return (
-    <div className="bg-muted py-12 sm:py-20">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-8 text-center">
-          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+    <div className="relative overflow-hidden">
+      <div className="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-4xl">
+          {/* Header */}
+          <div className="mb-10 text-center">
+          <h1 className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
             Jadwal Shalat Harian
           </h1>
           <div className="mt-4 flex flex-col items-center justify-center gap-2 text-muted-foreground sm:flex-row">
@@ -174,6 +194,19 @@ export function FalakClient() {
               Lokasi Saya
             </Button>
           </div>
+          {jawaDipilih && (
+            <p className="mt-3 text-sm text-muted-foreground">
+              {[
+                tanggalDipilih?.toLocaleDateString("id-ID", {
+                  weekday: "long", day: "numeric", month: "long", year: "numeric",
+                }),
+                hijriDipilih
+                  ? `${hijriDipilih.hari} ${hijriDipilih.namaBulan} ${hijriDipilih.tahun} H`
+                  : null,
+                `${jawaDipilih.tanggal} ${jawaDipilih.bulan} ${jawaDipilih.tahun} ${jawaDipilih.namaTahun}`,
+              ].filter(Boolean).join(" · ")}
+            </p>
+          )}
         </div>
 
         {/* Toggle Mode */}
@@ -206,7 +239,7 @@ export function FalakClient() {
               </p>
               <p className="text-xs text-muted-foreground">{error}</p>
             </div>
-            <Button variant="outline" size="sm" onClick={() => muat(location)}>
+            <Button variant="outline" size="sm" onClick={() => tanggalDipilih && void muat(location, tanggalDipilih)}>
               <RefreshCw className="mr-2 h-3 w-3" />
               Coba Lagi
             </Button>
@@ -218,6 +251,25 @@ export function FalakClient() {
             API sedang tidak tersedia — menampilkan data terakhir yang
             tersimpan.
           </p>
+        )}
+
+        {/* Lintasan waktu shalat: titik terang menandai shalat berikutnya */}
+        {!loading && !error && waktu && (
+          <div className="relative mx-auto mb-6 h-10 max-w-4xl" aria-hidden="true">
+            <div className="absolute inset-x-0 top-5 border-t border-dashed border-primary/30" />
+            {daftarShalat.map(([shalat], i) => (
+              <span
+                key={shalat}
+                className={cn(
+                  "absolute top-[18px] size-2.5 -translate-x-1/2 rounded-full border-2 border-card transition-colors motion-reduce:transition-none",
+                  i === indeksBerikut
+                    ? "bg-primary ring-4 ring-primary/15"
+                    : "bg-muted-foreground/50",
+                )}
+                style={{ left: `${((i + 0.5) / daftarShalat.length) * 100}%` }}
+              />
+            ))}
+          </div>
         )}
 
         {/* Jadwal Cards */}
@@ -250,6 +302,16 @@ export function FalakClient() {
           </div>
         )}
 
+        {/* Kalender */}
+        {tanggalDipilih && (
+          <div className="mt-8">
+            <FalakCalendar
+              tanggalDipilih={tanggalDipilih}
+              onPilihTanggal={setTanggalDipilih}
+            />
+          </div>
+        )}
+
         {/* Arah Kiblat */}
         <div className="mt-6 flex flex-col items-center justify-center gap-2 rounded-lg border bg-card p-6 text-center">
           <Compass className="h-5 w-5 text-primary" />
@@ -277,6 +339,7 @@ export function FalakClient() {
           </p>
         </div>
       </div>
+    </div>
     </div>
   );
 }
