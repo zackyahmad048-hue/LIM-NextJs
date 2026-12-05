@@ -28,7 +28,7 @@ export function PublicFooter() {
                 width={36}
                 height={40}
                 unoptimized
-                className="rounded-md"
+                className="rounded-md dark:brightness-0 dark:invert"
               />
               <span className="text-base font-semibold text-foreground">
                 LIM Digital Platform

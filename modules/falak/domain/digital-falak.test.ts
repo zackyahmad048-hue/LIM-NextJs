@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dariMenit, keMenit, wisKe24, type WaktuShalat } from './digital-falak'
+import { dariMenit, jadwalApiSchema, keMenit, wisKe24, type WaktuShalat } from './digital-falak'
 
 // Contoh respons nyata dari Digital Falak API untuk Markaz Lirboyo, 18 Nov 2026.
 const ws: WaktuShalat = {
@@ -41,5 +41,19 @@ describe('wisKe24', () => {
       maghrib: '18:17',
       isya: '19:31',
     })
+  })
+})
+
+describe('jadwalApiSchema', () => {
+  it('menerima selisih dengan detik satu digit dari API', () => {
+    const payload = {
+      status: 'success',
+      data: {
+        tanggal: '6', dzuhur: '11:27', ashar: '14:52', maghrib: '17:42',
+        isya: '18:58', imsak: '03:35', shubuh: '03:45', terbit: '05:03',
+        selisih: '00:37:9',
+      },
+    }
+    expect(jadwalApiSchema.safeParse(payload).success).toBe(true)
   })
 })

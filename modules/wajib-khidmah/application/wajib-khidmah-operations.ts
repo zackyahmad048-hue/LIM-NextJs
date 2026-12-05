@@ -9,5 +9,6 @@ export {
   createEvaluasiIndukRecord,
   listEvaluasiInduk,
   reviewPermohonanRecord,
+  createPermohonanGuruBantuRecord,
   type WkActor,
 } from '@/modules/wajib-khidmah/infrastructure/wajib-khidmah.service'

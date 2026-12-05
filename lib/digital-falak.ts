@@ -10,6 +10,7 @@ import {
   type JadwalFalak,
   type WaktuShalat,
 } from '@/modules/falak/domain/digital-falak'
+import { hitungWaktuShalat } from '@/modules/falak/domain/falak-calculation'
 
 const API_BASE = 'https://www.digitalfalak.com'
 export const STORAGE_LOKASI = 'lim_prayer_location'
@@ -134,6 +135,14 @@ function pesanApi(payload: unknown, fallback: string): string {
   return typeof message === 'string' ? message : fallback
 }
 
+const FETCH_TIMEOUT_MS = 10_000
+
+async function ambilJson(url: string): Promise<unknown> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
+  if (!response.ok) throw new Error(`Gagal mengambil jadwal (HTTP ${response.status})`)
+  return response.json()
+}
+
 async function mintaJadwal(
   loc: LokasiFalak,
   tanggal: Date,
@@ -149,26 +158,63 @@ async function mintaJadwal(
   url.searchParams.set('standar', standar)
   url.searchParams.set('format', format)
 
-  const response = await fetch(url.toString())
-  if (!response.ok) throw new Error(`Gagal mengambil jadwal (HTTP ${response.status})`)
-
-  const payload: unknown = await response.json()
+  const payload = await ambilJson(url.toString())
   const parsed = jadwalApiSchema.safeParse(payload)
   if (!parsed.success) throw new Error(pesanApi(payload, 'Format jadwal tidak valid'))
 
   return { jadwal: keJadwalFalak(parsed.data.data), selisih: parsed.data.data.selisih }
 }
 
-export async function getJadwal(loc: LokasiFalak, tanggal = new Date()): Promise<JadwalLengkap> {
-  const [hasilWs, hasilWis] = await Promise.all([
-    mintaJadwal(loc, tanggal, 'WS', '24'),
-    mintaJadwal(loc, tanggal, 'WIS', '12'),
-  ])
+function pad2(n: number): string {
+  return String(n).padStart(2, '0')
+}
+
+function menitKeSelisih(menit: number): string {
+  const total = Math.round(menit * 60)
+  const sign = total < 0 ? '-' : ''
+  const abs = Math.abs(total)
+  const h = Math.floor(abs / 3600)
+  const m = Math.floor((abs % 3600) / 60)
+  const s = abs % 60
+  return `${sign}${pad2(h)}:${pad2(m)}:${pad2(s)}`
+}
+
+// Fallback lokal: hitung jadwal sendiri saat API eksternal gagal.
+export function hitungJadwalLokal(loc: LokasiFalak, tanggal = new Date()): JadwalLengkap {
+  const zonaWaktu = -tanggal.getTimezoneOffset() / 60
+  const ws = hitungWaktuShalat({ tanggal, latitude: loc.latitude, longitude: loc.longitude, zonaWaktu, modeWaktu: 'standar' })
+  const wis = hitungWaktuShalat({ tanggal, latitude: loc.latitude, longitude: loc.longitude, zonaWaktu, modeWaktu: 'istiwa' })
+  const imsak = (t: string) => {
+    const [h = 0, m = 0] = t.split(':').map(Number)
+    const total = (h * 60 + m - 10 + 1440) % 1440
+    return `${pad2(Math.floor(total / 60))}:${pad2(total % 60)}`
+  }
+  const [dh = 0, dm = 0] = ws.dzuhur.split(':').map(Number)
+  const selisih = menitKeSelisih(12 * 60 + 3 - (dh * 60 + dm))
   return {
-    ws: hasilWs.jadwal,
-    wis: wisKe24(hasilWis.jadwal, hasilWs.jadwal),
-    selisih: hasilWis.selisih,
+    ws: { tanggal: String(tanggal.getDate()), imsak: imsak(ws.subuh), ...ws },
+    wis: { imsak: imsak(wis.subuh), ...wis },
+    selisih,
     diambilPada: Date.now(),
+  }
+}
+
+export async function getJadwal(loc: LokasiFalak, tanggal = new Date()): Promise<JadwalLengkap> {
+  try {
+    const [hasilWs, hasilWis] = await Promise.all([
+      mintaJadwal(loc, tanggal, 'WS', '24'),
+      mintaJadwal(loc, tanggal, 'WIS', '12'),
+    ])
+    return {
+      ws: hasilWs.jadwal,
+      wis: wisKe24(hasilWis.jadwal, hasilWs.jadwal),
+      selisih: hasilWis.selisih,
+      diambilPada: Date.now(),
+    }
+  } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error)
+    console.error(`[digital-falak] API eksternal gagal, pakai hitung lokal: ${msg}`)
+    return hitungJadwalLokal(loc, tanggal)
   }
 }
 
@@ -182,19 +228,34 @@ export function jamKini(d: Date, selisih?: string): string {
     .join(':')
 }
 
+function hitungArahKiblat(loc: LokasiFalak): string {
+  const toRad = (d: number) => (d * Math.PI) / 180
+  const toDeg = (r: number) => (r * 180) / Math.PI
+  const dLon = toRad(39.8262 - loc.longitude)
+  const lat1 = toRad(loc.latitude)
+  const lat2 = toRad(21.4225)
+  const y = Math.sin(dLon)
+  const x = Math.cos(lat1) * Math.tan(lat2) - Math.sin(lat1) * Math.cos(dLon)
+  const bearing = (toDeg(Math.atan2(y, x)) + 360) % 360
+  return bearing.toFixed(2)
+}
+
 export async function getArahKiblat(loc: LokasiFalak): Promise<string> {
-  const url = new URL(`${API_BASE}/api/kiblat.php`)
-  url.searchParams.set('lat', String(loc.latitude))
-  url.searchParams.set('lon', String(loc.longitude))
+  try {
+    const url = new URL(`${API_BASE}/api/kiblat.php`)
+    url.searchParams.set('lat', String(loc.latitude))
+    url.searchParams.set('lon', String(loc.longitude))
 
-  const response = await fetch(url.toString())
-  if (!response.ok) throw new Error(`Gagal mengambil arah kiblat (HTTP ${response.status})`)
+    const payload = await ambilJson(url.toString())
+    const parsed = kiblatApiSchema.safeParse(payload)
+    if (!parsed.success) throw new Error(pesanApi(payload, 'Format arah kiblat tidak valid'))
 
-  const payload: unknown = await response.json()
-  const parsed = kiblatApiSchema.safeParse(payload)
-  if (!parsed.success) throw new Error(pesanApi(payload, 'Format arah kiblat tidak valid'))
-
-  return parsed.data.data.arah_kiblat
+    return parsed.data.data.arah_kiblat
+  } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error)
+    console.error(`[digital-falak] API kiblat gagal, pakai hitung lokal: ${msg}`)
+    return hitungArahKiblat(loc)
+  }
 }
 
 export function simpanJadwalCache(loc: LokasiFalak, jadwal: JadwalLengkap): void {

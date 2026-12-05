@@ -9,8 +9,8 @@ const container: Variants = {
 }
 
 const item: Variants = {
-  hidden: { opacity: 0, y: 10 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
 }
 
 export function Stagger({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -21,9 +21,17 @@ export function Stagger({ children, className }: { children: React.ReactNode; cl
   )
 }
 
-export function StaggerItem({ children, className }: { children: React.ReactNode; className?: string }) {
+export function StaggerItem({
+  children,
+  className,
+  variants,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  variants?: Variants;
+}) {
   return (
-    <motion.div data-motion variants={item} className={className}>
+    <motion.div data-motion variants={variants ?? item} className={className}>
       {children}
     </motion.div>
   )

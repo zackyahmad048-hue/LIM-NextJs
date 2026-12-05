@@ -2,9 +2,9 @@
 // Kontrak data hisab Digital Falak (API publik digitalfalak.com).
 import { z } from 'zod'
 
-const jamSchema = z.string().regex(/^\d{1,2}:\d{2}(:\d{2})?$/)
+const jamSchema = z.string().regex(/^\d{1,2}:\d{2}(:\d{1,2})?$/)
 // Selisih WIB→WIS boleh negatif (lokasi di barat meridian acuan)
-export const selisihSchema = z.string().regex(/^-?\d{1,2}:\d{2}(:\d{2})?$/)
+export const selisihSchema = z.string().regex(/^-?\d{1,2}:\d{2}(:\d{1,2})?$/)
 
 export const jadwalApiSchema = z.object({
   status: z.literal('success'),

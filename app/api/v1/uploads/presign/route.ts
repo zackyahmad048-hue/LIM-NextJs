@@ -1,7 +1,6 @@
 import { z } from 'zod'
-import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { randomUUID } from 'node:crypto'
+import { getR2Config, createPresignedPut } from '@/lib/storage/r2'
 import { createApiHandler, jsonOk, jsonValidationError, requireApiKeyPermission, ApiError } from '@/lib/api'
 
 const ALLOWED: Record<string, { ext: string; maxBytes: number }> = {
@@ -16,32 +15,6 @@ const bodySchema = z.object({
   size: z.number().int().positive(),
   purpose: z.enum(['letter-attachment']).default('letter-attachment'),
 })
-
-function getR2Config() {
-  const accountId = process.env.R2_ACCOUNT_ID
-  const accessKeyId = process.env.R2_ACCESS_KEY_ID
-  const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY
-  const bucket = process.env.R2_BUCKET_NAME
-  const endpoint = process.env.R2_ENDPOINT || (accountId ? `https://${accountId}.r2.cloudflarestorage.com` : undefined)
-  const region = process.env.R2_REGION || (endpoint?.includes('r2.cloudflarestorage.com') ? 'auto' : '')
-  const forcePathStyle =
-    process.env.R2_FORCE_PATH_STYLE === 'true' ||
-    (!!endpoint && !endpoint.includes('r2.cloudflarestorage.com'))
-  if (!accessKeyId || !secretAccessKey || !bucket || !endpoint) return null
-  return { accessKeyId, secretAccessKey, bucket, endpoint, region: region || 'auto', forcePathStyle }
-}
-
-let s3: S3Client | null = null
-function getS3(cfg: NonNullable<ReturnType<typeof getR2Config>>): S3Client {
-  if (s3) return s3
-  s3 = new S3Client({
-    region: cfg.region,
-    endpoint: cfg.endpoint,
-    forcePathStyle: cfg.forcePathStyle,
-    credentials: { accessKeyId: cfg.accessKeyId, secretAccessKey: cfg.secretAccessKey },
-  })
-  return s3
-}
 
 export const POST = createApiHandler(
   {
@@ -71,15 +44,11 @@ export const POST = createApiHandler(
     }
 
     const key = `uploads/${parsed.data.purpose}/${new Date().getUTCFullYear()}/${randomUUID()}.${rule.ext}`
-    const command = new PutObjectCommand({
-      Bucket: cfg.bucket,
-      Key: key,
-      ContentType: parsed.data.contentType,
-      ContentLength: parsed.data.size,
+    const uploadUrl = await createPresignedPut(cfg, {
+      key,
+      contentType: parsed.data.contentType,
+      size: parsed.data.size,
     })
-
-    const client = getS3(cfg)
-    const uploadUrl = await getSignedUrl(client, command, { expiresIn: 3600 })
 
     return jsonOk(
       {

@@ -5,6 +5,7 @@ import type { AuthzSubject } from '@/modules/authorization/domain/permissions'
 import { getWkActionsForRole } from '@/modules/authorization/domain/matrix'
 import { buildRiwayatReview } from '@/modules/wajib-khidmah/domain/permohonan-review.rules'
 import type { ReviewPermohonanInput } from '@/modules/wajib-khidmah/domain/permohonan-review.schema'
+import type { SubmitPermohonanGuruBantuInput } from '@/modules/wajib-khidmah/domain/permohonan-guru-bantu.schema'
 
 export type WkActor = AuthzSubject & { ipAddress?: string; name?: string }
 
@@ -403,5 +404,13 @@ export async function reviewPermohonanRecord(input: ReviewPermohonanInput, actor
     })
 
     return updated
+  })
+}
+
+// --- Permohonan Guru Bantu (submit publik, tanpa login) ---
+export async function createPermohonanGuruBantuRecord(input: SubmitPermohonanGuruBantuInput) {
+  return prisma.permohonanGuruBantu.create({
+    data: { ...input, statusPermohonan: 'DIAJUKAN' },
+    select: { id: true, createdAt: true },
   })
 }

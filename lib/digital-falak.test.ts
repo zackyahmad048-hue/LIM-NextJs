@@ -2,6 +2,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   bacaJadwalCache,
+  getArahKiblat,
+  getJadwal,
+  hitungJadwalLokal,
   jamKini,
   simpanJadwalCache,
   type JadwalLengkap,
@@ -83,5 +86,40 @@ describe('cache jadwal', () => {
   it('cache dari hari lain ditolak (jadwal beda hari tidak valid)', () => {
     simpanJadwalCache(lokasi, { ...jadwal, diambilPada: jadwal.diambilPada - 24 * 60 * 60 * 1000 })
     expect(bacaJadwalCache(lokasi)).toBeNull()
+  })
+})
+
+describe('hitungJadwalLokal', () => {
+  it('menghasilkan jadwal lengkap (ws, wis, selisih, imsak) untuk lokasi mana pun', () => {
+    const hasil = hitungJadwalLokal(lokasi, new Date(2026, 10, 18, 12, 0, 0))
+    expect(hasil.ws.tanggal).toBe('18')
+    for (const k of ['imsak', 'subuh', 'terbit', 'dzuhur', 'ashar', 'maghrib', 'isya'] as const) {
+      expect(hasil.ws[k]).toMatch(/^\d{2}:\d{2}$/)
+      expect(hasil.wis[k]).toMatch(/^\d{2}:\d{2}$/)
+    }
+    // dzuhur WIS selalu 12:03 (definisi istiwa)
+    expect(hasil.wis.dzuhur).toBe('12:03')
+    expect(hasil.selisih).toMatch(/^\d{2}:\d{2}:\d{2}$/)
+    expect(hasil.diambilPada).toBeGreaterThan(0)
+  })
+})
+
+describe('getJadwal fallback', () => {
+  it('memakai hitung lokal saat API eksternal gagal', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network down')))
+    const hasil = await getJadwal(lokasi, new Date(2026, 10, 18, 12, 0, 0))
+    expect(hasil.ws.subuh).toMatch(/^\d{2}:\d{2}$/)
+    expect(hasil.wis.dzuhur).toBe('12:03')
+    vi.unstubAllGlobals()
+  })
+})
+
+describe('getArahKiblat fallback', () => {
+  it('memakai hitung lokal saat API eksternal gagal', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network down')))
+    const arah = await getArahKiblat(lokasi)
+    expect(Number(arah)).toBeGreaterThan(290)
+    expect(Number(arah)).toBeLessThan(295)
+    vi.unstubAllGlobals()
   })
 })

@@ -16,6 +16,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { ThemeToggle } from "@/components/widgets/theme-toggle";
 
 const navigationItems = [
   { label: "Beranda", href: "/" },
@@ -70,7 +71,7 @@ export function PublicNavbar() {
               width={40}
               height={44}
               unoptimized
-              className="rounded-md"
+              className="rounded-md dark:brightness-0 dark:invert"
             />
             <div className="hidden flex-col sm:flex">
               <span className="text-xs text-muted-foreground">Lembaga</span>
@@ -116,7 +117,8 @@ export function PublicNavbar() {
             })}
           </nav>
 
-          <div className="hidden items-center md:flex">
+          <div className="hidden items-center gap-2 md:flex">
+            <ThemeToggle className="rounded-full" />
             <Link
               href="/login"
               className={cn(
@@ -146,16 +148,19 @@ export function PublicNavbar() {
               className="w-[320px] border-l-border/70 bg-background/95 backdrop-blur-xl sm:w-[360px]"
             >
               <SheetHeader className="border-b border-border/70 pb-4">
-                <SheetTitle className="flex items-center gap-3 text-left">
-                  <Image
-                    src="/logo_lim.svg"
-                    alt=""
-                    width={36}
-                    height={40}
-                    unoptimized
-                    className="rounded-md"
-                  />
-                  <span className="text-base font-semibold">Menu</span>
+                <SheetTitle className="flex items-center justify-between gap-3 text-left">
+                  <span className="flex items-center gap-3">
+                    <Image
+                      src="/logo_lim.svg"
+                      alt=""
+                      width={36}
+                      height={40}
+                      unoptimized
+                      className="rounded-md dark:brightness-0 dark:invert"
+                    />
+                    <span className="text-base font-semibold">Menu</span>
+                  </span>
+                  <ThemeToggle className="rounded-full" />
                 </SheetTitle>
               </SheetHeader>
 
