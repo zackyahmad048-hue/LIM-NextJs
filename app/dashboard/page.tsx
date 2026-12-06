@@ -4,9 +4,11 @@ import { getSession } from "@/lib/auth";
 import { canAccessModule } from "@/modules/authentication/domain/permissions";
 import { getDashboardKPIAction } from "@/modules/shared/presentation/actions/get-dashboard-kpi.action";
 import { getTaskQueueAction } from "@/modules/shared/presentation/actions/get-task-queue.action";
-import type { DashboardKpiResult, ModuleKpiResult } from "@/modules/shared/domain/kpi.types";
+import { getLetterFlowData } from "@/modules/shared/application/get-letter-flow";
+import { getPrayerScheduleData } from "@/modules/shared/application/get-prayer-schedule";
 import { keHijri } from "@/modules/falak/application/kalender-tanggal";
 import type { Role } from "@/generated/client";
+import type { DashboardKpiResult, ModuleKpiResult } from "@/modules/shared/domain/kpi.types";
 
 // Membaca sesi tiap request; navigasi boleh menunggu (Cache Components tidak bisa mem-prerender).
 export const instant = false;
@@ -130,9 +132,11 @@ export default async function DashboardPage() {
     href,
   }));
 
-  const [kpiResult, taskQueueResult] = await Promise.all([
+  const [kpiResult, taskQueueResult, letterFlowResult, prayerScheduleResult] = await Promise.all([
     getDashboardKPIAction(),
     getTaskQueueAction(),
+    getLetterFlowData(),
+    getPrayerScheduleData(),
   ]);
 
   const kpiData = kpiResult.success ? kpiResult.data : undefined;
@@ -161,6 +165,8 @@ export default async function DashboardPage() {
       hijriLabel={hijriLabel}
       taskQueue={taskQueue}
       programLapanganKpis={programLapanganKpis}
+      letterFlow={letterFlowResult}
+      prayerSchedule={prayerScheduleResult}
     />
   );
 }
