@@ -314,7 +314,7 @@ export function FalakClient() {
                 <span
                   key={shalat}
                   className={cn(
-                    "absolute top-[18px] size-2.5 -translate-x-1/2 rounded-full border-2 border-card transition-colors motion-reduce:transition-none",
+                    "absolute top-4.5 size-2.5 -translate-x-1/2 rounded-full border-2 border-card transition-colors motion-reduce:transition-none",
                     i === indeksBerikut
                       ? "bg-primary ring-4 ring-primary/15"
                       : "bg-muted-foreground/50",

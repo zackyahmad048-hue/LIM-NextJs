@@ -89,7 +89,7 @@ export default function HomePage() {
         <Stagger className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:px-8 lg:py-24 xl:py-28">
           <div className="min-w-0">
             <StaggerItem>
-              <h1 className="max-w-xl text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.08] font-semibold tracking-tight text-balance text-primary">
+              <h1 className="max-w-xl text-left text-[clamp(2.5rem,7vw,3.75rem)] leading-[1.08] font-semibold tracking-tight text-balance text-primary">
                 <AnimatedText
                   text="Portal resmi Lembaga Ittihadul Muballighin"
                   direction="bottom"
@@ -124,7 +124,7 @@ export default function HomePage() {
             </StaggerItem>
           </div>
           <StaggerItem className="flex w-full justify-center lg:justify-end">
-            <div className="w-full max-w-md lg:max-w-none">
+            <div className="w-full max-w-sm lg:max-w-md">
               <PrayerTimeBar />
             </div>
           </StaggerItem>

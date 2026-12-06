@@ -10,7 +10,7 @@ const container: Variants = {
 
 const item: Variants = {
   hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+  show: { opacity: 1, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
 }
 
 export function Stagger({ children, className }: { children: React.ReactNode; className?: string }) {
