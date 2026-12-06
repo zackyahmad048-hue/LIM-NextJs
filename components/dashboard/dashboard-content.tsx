@@ -6,6 +6,7 @@ import { ModuleCard } from "@/components/dashboard/module-card";
 import { KPISection } from "@/components/dashboard/kpi-section";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { TaskQueuePanel } from "@/components/dashboard/task-queue-panel";
+import { ProgramLapanganSection } from "@/components/dashboard/program-lapangan-section";
 import { StatusDistributionChart } from "@/components/data/status-distribution-chart";
 import {
   MODULE_KPI_TITLES,
@@ -41,6 +42,7 @@ interface DashboardContentProps {
   gregorian: string;
   hijriLabel: string;
   taskQueue?: TaskRow[];
+  programLapanganKpis?: ModuleKpiResult[];
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -118,6 +120,7 @@ export function DashboardContent({
   gregorian,
   hijriLabel,
   taskQueue,
+  programLapanganKpis,
 }: DashboardContentProps) {
   const reduceMotion = useReducedMotion();
   const t = (delay: number) =>
@@ -164,6 +167,10 @@ export function DashboardContent({
           ))
         )}
       </section>
+
+      {role && !kpiError && (
+        <ProgramLapanganSection role={role} kpis={programLapanganKpis ?? kpis} />
+      )}
 
       <section>
         <motion.h2

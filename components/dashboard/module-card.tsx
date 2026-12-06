@@ -23,6 +23,7 @@ export function ModuleCard({ title, description, href, index = 0 }: ModuleCardPr
           ? { duration: 0.01 }
           : { duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: index * 0.06 }
       }
+      data-slot="card"
     >
       <Link
         href={href}
