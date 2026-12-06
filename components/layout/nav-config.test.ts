@@ -99,4 +99,57 @@ describe('getNavGroups', () => {
       }
     })
   })
+
+  describe('badge mapping', () => {
+    it('should hide badge when count is undefined', () => {
+      const groups = getNavGroups('OWNER', {})
+      const ringkasanItem = groups.find((g) => g.label === 'Utama')?.items.find((i) => i.label === 'Ringkasan')
+      
+      expect(ringkasanItem?.badge).toBeUndefined()
+    })
+
+    it('should show badge when count is positive number', () => {
+      const groups = getNavGroups('OWNER', { taskQueue: 5 })
+      const ringkasanItem = groups.find((g) => g.label === 'Utama')?.items.find((i) => i.label === 'Ringkasan')
+      
+      expect(ringkasanItem?.badge).toBe(5)
+    })
+
+    it('should hide badge when count is zero', () => {
+      const groups = getNavGroups('OWNER', { taskQueue: 0, letters: 0, safari: 0, dakwah: 0 })
+      
+      const ringkasanItem = groups.find((g) => g.label === 'Utama')?.items.find((i) => i.label === 'Ringkasan')
+      expect(ringkasanItem?.badge).toBeUndefined()
+      
+      const persuratanItem = groups.find((g) => g.label === 'SEKRETARIAT')?.items.find((i) => i.label === 'Persuratan')
+      expect(persuratanItem?.badge).toBeUndefined()
+      
+      const safariItem = groups.find((g) => g.label === 'PROGRAM LAPANGAN')?.items.find((i) => i.label === 'Safari Ramadan')
+      expect(safariItem?.badge).toBeUndefined()
+      
+      const dakwahItem = groups.find((g) => g.label === 'DAKWAH & PUBLIKASI')?.items.find((i) => i.label === 'Dakwah Digital')
+      expect(dakwahItem?.badge).toBeUndefined()
+    })
+
+    it('should show badges for all configured items when counts exist', () => {
+      const groups = getNavGroups('OWNER', {
+        taskQueue: 10,
+        letters: 3,
+        safari: 2,
+        dakwah: 5,
+      })
+      
+      const ringkasanItem = groups.find((g) => g.label === 'Utama')?.items.find((i) => i.label === 'Ringkasan')
+      expect(ringkasanItem?.badge).toBe(10)
+      
+      const persuratanItem = groups.find((g) => g.label === 'SEKRETARIAT')?.items.find((i) => i.label === 'Persuratan')
+      expect(persuratanItem?.badge).toBe(3)
+      
+      const safariItem = groups.find((g) => g.label === 'PROGRAM LAPANGAN')?.items.find((i) => i.label === 'Safari Ramadan')
+      expect(safariItem?.badge).toBe(2)
+      
+      const dakwahItem = groups.find((g) => g.label === 'DAKWAH & PUBLIKASI')?.items.find((i) => i.label === 'Dakwah Digital')
+      expect(dakwahItem?.badge).toBe(5)
+    })
+  })
 })
