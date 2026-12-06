@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import { keHijri, keJawa } from "@/modules/falak/application/kalender-tanggal";
 import {
   getJadwal,
+  hitungJadwalLokal,
   deteksiLokasi,
   bacaLokasi,
   simpanLokasi,
@@ -30,66 +31,27 @@ import {
 } from "@/lib/digital-falak";
 
 type ModeWaktu = "standar" | "istiwa";
-type ModelKalender = "masehi" | "hijri" | "jawa";
 
 const NAMA_BULAN = [
-  "Januari",
-  "Februari",
-  "Maret",
-  "April",
-  "Mei",
-  "Juni",
-  "Juli",
-  "Agustus",
-  "September",
-  "Oktober",
-  "November",
-  "Desember",
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
 ];
-const NAMA_HARI = [
-  "Ahad",
-  "Senin",
-  "Selasa",
-  "Rabu",
-  "Kamis",
-  "Jumat",
-  "Sabtu",
+const NAMA_HARI = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+const KOLOM_WAKTU: Array<[string, "imsak" | "subuh" | "terbit" | "dzuhur" | "ashar" | "maghrib" | "isya"]> = [
+  ["Imsak", "imsak"],
+  ["Subuh", "subuh"],
+  ["Terbit", "terbit"],
+  ["Dzuhur", "dzuhur"],
+  ["Ashar", "ashar"],
+  ["Maghrib", "maghrib"],
+  ["Isya", "isya"],
 ];
-const MODEL_KALENDER: ModelKalender[] = ["masehi", "hijri", "jawa"];
 
-function samaHari(a: Date, b: Date): boolean {
-  return (
+function samaHari(a: Date, b: Date | null): boolean {
+  return !!b &&
     a.getFullYear() === b.getFullYear() &&
     a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  );
-}
-
-// Satu tempat untuk judul bulan dan label sel: tidak ada kaskade mode berulang.
-function infoKalender(tanggal: Date, model: ModelKalender) {
-  if (model === "hijri") {
-    const h = keHijri(tanggal);
-    return h
-      ? {
-          judul: `${h.namaBulan} ${h.tahun} H`,
-          label: `${h.hari} ${h.namaBulan}`,
-        }
-      : {
-          judul: NAMA_BULAN[tanggal.getMonth()],
-          label: NAMA_HARI[tanggal.getDay()],
-        };
-  }
-  if (model === "jawa") {
-    const j = keJawa(tanggal);
-    return {
-      judul: `${j.bulan} ${j.tahun} ${j.namaTahun}`,
-      label: `${j.tanggal} ${j.bulan}`,
-    };
-  }
-  return {
-    judul: `${NAMA_BULAN[tanggal.getMonth()]} ${tanggal.getFullYear()}`,
-    label: NAMA_HARI[tanggal.getDay()],
-  };
+    a.getDate() === b.getDate();
 }
 
 export function FalakClient() {
@@ -99,17 +61,18 @@ export function FalakClient() {
   const [stale, setStale] = useState(false);
   const [loading, setLoading] = useState(true);
   const [mode, setMode] = useState<ModeWaktu>("standar");
-  const [modelKalender, setModelKalender] = useState<ModelKalender>("masehi");
   const [isDetecting, setIsDetecting] = useState(false);
   const [tanggalDipilih, setTanggalDipilih] = useState<Date | null>(null);
-  // Penanda request terbaru: respons lokasi lama tidak boleh menimpa lokasi baru
+  const [hariIni, setHariIni] = useState<Date | null>(null);
   const fetchIdRef = useRef(0);
   const cacheJadwalRef = useRef(new Map<string, JadwalLengkap>());
 
   useEffect(() => {
     queueMicrotask(() => {
+      const sekarang = new Date();
       setLocation(bacaLokasi());
-      setTanggalDipilih(new Date());
+      setHariIni(sekarang);
+      setTanggalDipilih(sekarang);
     });
   }, []);
 
@@ -121,7 +84,7 @@ export function FalakClient() {
       const fetchId = ++fetchIdRef.current;
       const kunci = `${loc.latitude},${loc.longitude},${tanggal.getFullYear()}-${tanggal.getMonth() + 1}-${tanggal.getDate()}`;
       const tersimpan = cacheJadwalRef.current.get(kunci);
-      const hariIni = tanggal.toDateString() === new Date().toDateString();
+      const adalahHariIni = samaHari(tanggal, hariIni);
 
       try {
         setLoading(true);
@@ -132,10 +95,10 @@ export function FalakClient() {
           setJadwal(hasil);
           setStale(false);
           cacheJadwalRef.current.set(kunci, hasil);
-          if (hariIni) simpanJadwalCache(loc, hasil);
+          if (adalahHariIni) simpanJadwalCache(loc, hasil);
         } catch (err) {
           if (fetchId !== fetchIdRef.current) return;
-          const cached = hariIni ? bacaJadwalCache(loc) : null;
+          const cached = adalahHariIni ? bacaJadwalCache(loc) : null;
           if (cached) {
             setJadwal(cached);
             setStale(true);
@@ -149,7 +112,7 @@ export function FalakClient() {
         if (fetchId === fetchIdRef.current) setLoading(false);
       }
     };
-  }, []);
+  }, [hariIni]);
 
   useEffect(() => {
     if (!tanggalDipilih) return;
@@ -202,7 +165,8 @@ export function FalakClient() {
       ]
     : [];
 
-  const jamSekarang = jamKini(new Date(), jadwal?.selisih);
+  // new Date() tanpa argumen dilarang saat render Client Component di Next.js 16.
+  const jamSekarang = jamKini(tanggalDipilih ?? new Date(0), jadwal?.selisih);
   const indeksBerikut = daftarShalat.findIndex(([, jam]) => jam > jamSekarang);
 
   const infoBulan = tanggalDipilih && {
@@ -213,15 +177,25 @@ export function FalakClient() {
       tanggalDipilih.getMonth() + 1,
       0,
     ).getDate(),
-    kolomPertama: new Date(
-      tanggalDipilih.getFullYear(),
-      tanggalDipilih.getMonth(),
-      1,
-    ).getDay(),
   };
-  const judulKalender = tanggalDipilih
-    ? infoKalender(tanggalDipilih, modelKalender).judul
-    : "";
+
+  // Satu baris = satu tanggal. Jam dihitung dengan hisab Digital Falak yang sama
+  // dengan fallback API, tanpa memanggil api.php 30 kali dan kena rate limit.
+  const barisTabel = infoBulan
+    ? Array.from({ length: infoBulan.jumlahHari }, (_, i) => {
+        const tanggal = new Date(infoBulan.tahun, infoBulan.bulan, i + 1);
+        const hasil = hitungJadwalLokal(location, tanggal);
+        const jam = mode === "istiwa" ? hasil.wis : hasil.ws;
+        const h = keHijri(tanggal);
+        const j = keJawa(tanggal);
+        return {
+          tanggal,
+          hijri: h ? `${h.hari} ${h.namaBulan}` : "—",
+          jawa: `${j.tanggal} ${j.bulan} ${j.tahun} ${j.namaTahun}`,
+          jam,
+        };
+      })
+    : [];
 
   function pindahBulan(selisih: number) {
     if (!tanggalDipilih) return;
@@ -238,7 +212,6 @@ export function FalakClient() {
     <div className="relative overflow-hidden">
       <div className="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-4xl">
-          {/* Header */}
           <div className="mb-8 text-center">
             <h1 className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
               Jadwal Shalat Harian
@@ -326,7 +299,6 @@ export function FalakClient() {
             </p>
           )}
 
-          {/* Lintasan waktu shalat */}
           {!loading && !error && waktu && (
             <div className="relative mx-auto mb-5 h-10" aria-hidden="true">
               <div className="absolute inset-x-0 top-5 border-t border-dashed border-primary/30" />
@@ -339,15 +311,12 @@ export function FalakClient() {
                       ? "bg-primary ring-4 ring-primary/15"
                       : "bg-muted-foreground/50",
                   )}
-                  style={{
-                    left: `${((i + 0.5) / daftarShalat.length) * 100}%`,
-                  }}
+                  style={{ left: `${((i + 0.5) / daftarShalat.length) * 100}%` }}
                 />
               ))}
             </div>
           )}
 
-          {/* Jam shalat */}
           {!loading && !error && (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {daftarShalat.map(([shalat, jam]) => (
@@ -377,150 +346,110 @@ export function FalakClient() {
             </div>
           )}
 
-          {/* Satu baris kontrol + kalender, tepat di bawah jam shalat */}
-          {infoBulan && tanggalDipilih && (
-            <section
-              className="mt-6 rounded-xl border bg-card p-3 sm:p-5"
-              aria-label="Kalender jadwal shalat"
-            >
-              <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center justify-between gap-1">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="size-8"
-                    onClick={() => pindahBulan(-1)}
-                    aria-label="Bulan sebelumnya"
-                  >
-                    <ChevronLeft className="size-4" />
-                  </Button>
-                  <h2
-                    className="min-w-0 px-2 text-sm font-semibold text-foreground sm:text-base"
-                    aria-live="polite"
-                  >
-                    {judulKalender}
-                  </h2>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="size-8"
-                    onClick={() => pindahBulan(1)}
-                    aria-label="Bulan berikutnya"
-                  >
-                    <ChevronRight className="size-4" />
-                  </Button>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <div
-                    className="flex rounded-md bg-muted p-0.5"
-                    role="group"
-                    aria-label="Model kalender"
-                  >
-                    {MODEL_KALENDER.map((pilihan) => (
-                      <button
-                        key={pilihan}
-                        type="button"
-                        onClick={() => setModelKalender(pilihan)}
-                        aria-pressed={modelKalender === pilihan}
-                        className={cn(
-                          "rounded-sm px-2.5 py-1.5 text-xs font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
-                          modelKalender === pilihan
-                            ? "bg-card text-foreground shadow-sm"
-                            : "text-muted-foreground",
-                        )}
-                      >
-                        {pilihan}
-                      </button>
-                    ))}
-                  </div>
-                  <div
-                    className="flex rounded-md bg-muted p-0.5"
-                    role="group"
-                    aria-label="Standar waktu"
-                  >
-                    {(["standar", "istiwa"] as const).map((pilihan) => (
-                      <button
-                        key={pilihan}
-                        type="button"
-                        onClick={() => setMode(pilihan)}
-                        aria-pressed={mode === pilihan}
-                        className={cn(
-                          "rounded-sm px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
-                          mode === pilihan
-                            ? "bg-card text-foreground shadow-sm"
-                            : "text-muted-foreground",
-                        )}
-                      >
-                        {pilihan === "standar" ? "Standar" : "Istiwa'"}
-                      </button>
-                    ))}
-                  </div>
+          {/* Tabel bulanan bergaya Digital Falak, tepat di bawah jam shalat */}
+          {infoBulan && (
+            <section className="mt-6" aria-label="Jadwal shalat sebulan">
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="size-8"
+                  onClick={() => pindahBulan(-1)}
+                  aria-label="Bulan sebelumnya"
+                >
+                  <ChevronLeft className="size-4" />
+                </Button>
+                <h2 className="min-w-0 px-1 text-base font-semibold text-foreground" aria-live="polite">
+                  {NAMA_BULAN[infoBulan.bulan]} {infoBulan.tahun}
+                </h2>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="size-8"
+                  onClick={() => pindahBulan(1)}
+                  aria-label="Bulan berikutnya"
+                >
+                  <ChevronRight className="size-4" />
+                </Button>
+                <div className="ml-auto flex rounded-md bg-muted p-0.5" role="group" aria-label="Standar waktu">
+                  {(["standar", "istiwa"] as const).map((pilihan) => (
+                    <button
+                      key={pilihan}
+                      type="button"
+                      onClick={() => setMode(pilihan)}
+                      aria-pressed={mode === pilihan}
+                      className={cn(
+                        "rounded-sm px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+                        mode === pilihan
+                          ? "bg-card text-foreground shadow-sm"
+                          : "text-muted-foreground",
+                      )}
+                    >
+                      {pilihan === "standar" ? "Standar" : "Istiwa'"}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              <div className="grid grid-cols-7 gap-1 text-center">
-                {NAMA_HARI.map((nama) => (
-                  <div
-                    key={nama}
-                    className="pb-1 text-[11px] font-medium text-muted-foreground"
-                  >
-                    {nama.slice(0, 3)}
-                  </div>
-                ))}
-                {Array.from({ length: infoBulan.kolomPertama }, (_, i) => (
-                  <div key={`kosong-${i}`} aria-hidden />
-                ))}
-                {Array.from({ length: infoBulan.jumlahHari }, (_, i) => {
-                  const tanggal = new Date(
-                    infoBulan.tahun,
-                    infoBulan.bulan,
-                    i + 1,
-                  );
-                  const dipilih = samaHari(tanggal, tanggalDipilih);
-                  const hariIniIni = samaHari(tanggal, new Date());
-                  const labelSel = infoKalender(tanggal, modelKalender).label;
-                  return (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => setTanggalDipilih(tanggal)}
-                      aria-label={`${i + 1} ${NAMA_BULAN[infoBulan.bulan]} ${infoBulan.tahun}, ${labelSel}`}
-                      aria-current={hariIniIni ? "date" : undefined}
-                      aria-pressed={dipilih}
-                      className={cn(
-                        "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-md border border-transparent px-1 py-1.5 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
-                        dipilih
-                          ? "bg-primary text-primary-foreground"
-                          : "hover:bg-muted hover:text-foreground",
-                        hariIniIni &&
-                          !dipilih &&
-                          "border-primary ring-1 ring-primary/40",
-                      )}
-                    >
-                      <span className="text-sm font-semibold tabular-nums">
-                        {i + 1}
-                      </span>
-                      <span
-                        className={cn(
-                          "w-full truncate text-[10px] leading-tight",
-                          dipilih
-                            ? "text-primary-foreground/85"
-                            : "text-muted-foreground",
-                        )}
-                      >
-                        {labelSel}
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className="overflow-x-auto rounded-lg border bg-card">
+                <table className="w-full min-w-[960px] text-right text-sm tabular-nums">
+                  <caption className="sr-only">
+                    Jadwal shalat {NAMA_BULAN[infoBulan.bulan]} {infoBulan.tahun}
+                  </caption>
+                  <thead className="bg-muted/50 text-xs font-medium text-muted-foreground">
+                    <tr>
+                      <th scope="col" className="px-3 py-2 text-left">Tanggal</th>
+                      <th scope="col" className="px-3 py-2">Hijri</th>
+                      <th scope="col" className="px-3 py-2">Jawa</th>
+                      {KOLOM_WAKTU.map(([nama]) => (
+                        <th key={nama} scope="col" className="px-3 py-2">{nama}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {barisTabel.map((baris, i) => {
+                      const dipilih = samaHari(baris.tanggal, tanggalDipilih);
+                      const adalahHariIni = samaHari(baris.tanggal, hariIni);
+                      return (
+                        <tr
+                          key={i}
+                          className={cn(
+                            "border-t text-muted-foreground",
+                            dipilih ? "bg-primary/5 text-foreground" : "hover:bg-muted/40",
+                            adalahHariIni && !dipilih && "bg-warning/5",
+                          )}
+                        >
+                          <th scope="row" className="px-3 py-2 text-left font-medium">
+                            <button
+                              type="button"
+                              onClick={() => setTanggalDipilih(baris.tanggal)}
+                              aria-current={adalahHariIni ? "date" : undefined}
+                              className="rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            >
+                              <span className="font-semibold tabular-nums">{i + 1}</span>
+                              <span className="ml-2 text-xs font-normal text-muted-foreground">
+                                {NAMA_HARI[baris.tanggal.getDay()].slice(0, 3)}
+                              </span>
+                            </button>
+                          </th>
+                          <td className="px-3 py-2 text-xs">{baris.hijri}</td>
+                          <td className="px-3 py-2 text-xs">{baris.jawa}</td>
+                          {KOLOM_WAKTU.map(([, kunci]) => (
+                            <td key={kunci} className="px-3 py-2">
+                              {baris.jam[kunci]}
+                            </td>
+                          ))}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
               </div>
 
               <p className="mt-3 text-xs text-muted-foreground">
-                Waktu dari Digital Falak · Hijri hisab NU Online · Jawa
-                Betaljemur
+                Jam tabel memakai hisab Digital Falak · Tanggal: NU Online (Hijri) dan Betaljemur (Jawa)
               </p>
             </section>
           )}
