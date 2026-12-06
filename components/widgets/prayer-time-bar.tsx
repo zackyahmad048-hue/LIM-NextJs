@@ -24,6 +24,7 @@ import {
   type JadwalLengkap,
   type LokasiFalak,
 } from '@/lib/digital-falak'
+import { keHijri } from '@/modules/falak/application/kalender-tanggal'
 import { keMenit } from '@/modules/falak/domain/digital-falak'
 import { waktuShalatBerikutnya, type KunciShalat } from '@/modules/falak/domain/posisi-matahari'
 
@@ -250,6 +251,10 @@ export function JadwalShalatWidget({
         year: 'numeric',
       })
     : ''
+  const hijri = d.kini ? keHijri(d.kini) : null
+  const hijriTampil = hijri
+    ? `${hijri.hari} ${hijri.namaBulan} ${hijri.tahun} H`
+    : ''
 
   const baris: BarisWaktu[] = waktu
     ? [
@@ -359,10 +364,17 @@ export function JadwalShalatWidget({
             'Memuat waktu…'
           )}
         </p>
-        {tanggalTampil && (
-          <p className="mt-0.5 text-xs text-muted-foreground tabular-nums" suppressHydrationWarning>
-            {tanggalTampil}
-          </p>
+        {(tanggalTampil || hijriTampil) && (
+          <div className="mt-0.5 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-xs text-muted-foreground tabular-nums">
+            {tanggalTampil && (
+              <span suppressHydrationWarning>{tanggalTampil}</span>
+            )}
+            {hijriTampil && (
+              <span className="font-medium text-foreground/85" suppressHydrationWarning>
+                {hijriTampil}
+              </span>
+            )}
+          </div>
         )}
       </div>
 
