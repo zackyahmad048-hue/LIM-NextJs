@@ -21,12 +21,12 @@ export function canAccessModule(role: Role, module: string): boolean {
   const matrix: Record<string, Role[]> = {
     'wajib-khidmah': ['OWNER', 'TIM_WAJIB_KHIDMAH', 'PW', 'PC', 'GURU_BANTU', 'LEMBAGA_EKSTERNAL'],
     'persuratan': ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'ADMIN_BIDANG_PESANTREN_RAMADAN', 'PW', 'PC'],
-    'safari': ['OWNER', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH', 'DELEGASI_SAFARI_DAERAH'],
+    'safari': ['OWNER', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH', 'DELEGASI_SAFARI_DAERAH', 'GURU_BANTU'],
     'pesantren-ramadan': ['OWNER', 'ADMIN_BIDANG_PESANTREN_RAMADAN', 'PW', 'PC', 'PENGAJAR_PESANTREN_RAMADAN'],
     'cms': ['OWNER', 'CONTENT_MANAGER'],
     'dakwah-digital': ['OWNER', 'CONTENT_MANAGER', 'PW', 'PC'],
     'daerah-binaan': ['OWNER', 'PW', 'PC'],
-    'falak': ['OWNER', 'ADMIN_SEKRETARIAT', 'PW', 'PC', 'GURU_BANTU', 'LEMBAGA_EKSTERNAL', 'PONDOK_INTERNAL'],
+    'falak': ['OWNER', 'ADMIN_SEKRETARIAT', 'PW', 'PC', 'GURU_BANTU', 'LEMBAGA_EKSTERNAL', 'PONDOK_INTERNAL', 'CONTENT_MANAGER'],
     'kepengurusan': ['OWNER', 'ADMIN_SEKRETARIAT', 'PW', 'PC'],
     'pengguna': ['OWNER'],
   }
