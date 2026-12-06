@@ -1,6 +1,8 @@
 import { canAccessModule } from '@/modules/authentication/domain/permissions'
 import type { Role } from '@/generated/client'
 export { Role }
+import type { DashboardBadgeCounts } from '@/modules/shared/application/shared-types'
+export type { DashboardBadgeCounts as BadgeCounts }
 
 // Kunci ikon berupa string agar hasil resolve bisa dilewatkan dari Server ke Client Component.
 // Pemetaan kunci → komponen ikon ada di sidebar-nav.tsx.
@@ -183,11 +185,7 @@ const securityDefinition: NavGroupDefinition = {
   items: [],
 }
 
-export interface BadgeCounts {
-  [key: string]: number | undefined
-}
-
-function resolveItem(item: NavItemDefinition, role: Role, badgeCounts?: BadgeCounts): NavItem | null {
+function resolveItem(item: NavItemDefinition, role: Role, badgeCounts?: DashboardBadgeCounts): NavItem | null {
   const countKey = item.badge
   const rawCount = countKey ? badgeCounts?.[countKey] : undefined
   const count = typeof rawCount === 'number' && rawCount > 0 ? rawCount : undefined
@@ -230,7 +228,7 @@ function resolveItem(item: NavItemDefinition, role: Role, badgeCounts?: BadgeCou
 function resolveGroups(
   definition: NavGroupDefinition[],
   role: Role,
-  badgeCounts?: BadgeCounts,
+  badgeCounts?: DashboardBadgeCounts,
 ): NavGroup[] {
   return definition
     .map((group): NavGroup | null => {
@@ -250,7 +248,7 @@ function resolveGroups(
 
 // Menu dibangun dari izin role (canAccessModule). Menyembunyikan menu bukan pengamanan —
 // Server Action dan proxy.ts tetap memeriksa akses.
-export function getNavGroups(role: Role, badgeCounts?: BadgeCounts): NavGroup[] {
+export function getNavGroups(role: Role, badgeCounts?: DashboardBadgeCounts): NavGroup[] {
   return resolveGroups(navDefinition, role, badgeCounts)
 }
 

@@ -2,7 +2,7 @@
 "use client";
 
 import { ModuleCard } from "@/components/dashboard/module-card";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   BookOpenCheck,
   GraduationCap,
@@ -13,8 +13,7 @@ import {
 import { canAccessModule } from "@/modules/authentication/domain/permissions";
 import type { Role } from "@/generated/client";
 import type { ModuleKpiResult } from "@/modules/shared/domain/kpi.types";
-
-const ease = [0.22, 1, 0.36, 1] as const;
+import { useMotionTransition } from "@/components/motion/create-motion-transition";
 
 const programLapanganCards: {
   module: string;
@@ -92,9 +91,7 @@ export function ProgramLapanganSection({
   role,
   kpis,
 }: ProgramLapanganSectionProps) {
-  const reduceMotion = useReducedMotion();
-  const t = (delay: number) =>
-    reduceMotion ? { duration: 0.01 } : { duration: 0.45, ease, delay };
+  const t = useMotionTransition();
 
   const cards: ProgramLapanganCard[] = programLapanganCards
     .filter((card) => role && canAccessModule(role, card.module))
@@ -117,7 +114,7 @@ export function ProgramLapanganSection({
   return (
     <section aria-label="Program lapangan" className="space-y-6">
       <motion.h2
-        initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
+        initial={{ opacity: 0, y: 0 }}
         animate={{ opacity: 1, y: 0 }}
         transition={t(0.05)}
         className="text-lg font-semibold text-foreground"
@@ -128,7 +125,7 @@ export function ProgramLapanganSection({
         {cards.map((card, index) => (
           <motion.div
             key={card.key}
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+            initial={{ opacity: 0, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={t(0.06 + index * 0.03)}
           >

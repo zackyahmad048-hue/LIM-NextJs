@@ -1,12 +1,11 @@
 // components/dashboard/task-queue-panel.tsx
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { FileText, BookOpenCheck, Megaphone, MapPinned } from "lucide-react";
 import { StatusBadge } from "@/components/data/status-badge";
 import type { TaskRow, TaskModule } from "@/modules/shared/domain/task-queue.types";
-
-const ease = [0.22, 1, 0.36, 1] as const;
+import { useMotionTransition } from "@/components/motion/create-motion-transition";
 
 const taskModuleIcons: Record<TaskModule, React.ReactNode> = {
   letters: <FileText className="size-5" />,
@@ -27,9 +26,7 @@ interface TaskQueuePanelProps {
 }
 
 export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
-  const reduceMotion = useReducedMotion();
-  const t = (delay: number) =>
-    reduceMotion ? { duration: 0.01 } : { duration: 0.45, ease, delay };
+  const t = useMotionTransition();
 
   if (rows.length === 0) {
     return null;
@@ -37,7 +34,7 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
+      initial={{ opacity: 0, y: 0 }}
       animate={{ opacity: 1, y: 0 }}
       transition={t(0.1)}
       aria-label="Perlu tindakan Anda"
@@ -45,7 +42,7 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
     >
       <div className="flex items-center justify-between">
         <motion.h2
-          initial={{ opacity: 0, y: reduceMotion ? 0 : -5 }}
+          initial={{ opacity: 0, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
           transition={t(0.05)}
           className="text-lg font-semibold text-foreground"
@@ -75,7 +72,7 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
           {rows.map((row, index) => (
             <motion.li
               key={`${row.module}-${row.id}`}
-              initial={{ opacity: 0, x: reduceMotion ? 0 : -10 }}
+              initial={{ opacity: 0, x: 0 }}
               animate={{ opacity: 1, x: 0 }}
               transition={t(0.05 + index * 0.03)}
               className="group flex items-start justify-between gap-3 rounded-lg border bg-card p-3 text-sm hover:bg-card/80"

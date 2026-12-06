@@ -5,6 +5,14 @@ import type { Role, AccountType } from '@/generated/client'
 import type { TenantContext } from '@/lib/tenant-context'
 
 /**
+ * Badge counts map for sidebar navigation badges.
+ * Keys correspond to badge items in nav-config.ts.
+ */
+export interface DashboardBadgeCounts {
+  [key: string]: number | undefined
+}
+
+/**
  * Shared actor type used across dashboard data fetching functions.
  * Provides role-based scoping and tenant context (unitId) for data isolation.
  */

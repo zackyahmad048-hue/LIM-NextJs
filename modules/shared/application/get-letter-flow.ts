@@ -6,6 +6,7 @@ import { prisma } from '@/lib/prisma'
 import type { LetterStatus } from '@/generated/client'
 import { LETTER_FLOW_STATUS } from '../domain/letter-flow.types'
 import { getTenantContext } from '@/lib/tenant-context'
+import { tenantUnitIdFilter } from '@/lib/tenant-query-helpers'
 
 export async function getLetterFlowData(now: Date = new Date()) {
   // Create today at start of day in UTC timezone for consistency with database storage
@@ -32,7 +33,7 @@ export async function getLetterFlowData(now: Date = new Date()) {
         in: statusArray,
       },
       // Explicit unitId filter when actor has one (not OWNER/Central roles)
-      ...(tenantContext?.unitId ? { unitId: tenantContext.unitId } : {}),
+      ...tenantUnitIdFilter(tenantContext),
     },
     select: {
       id: true,

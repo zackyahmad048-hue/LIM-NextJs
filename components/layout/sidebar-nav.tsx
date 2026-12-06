@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { ease } from "@/components/motion/create-motion-transition";
 import type {
   NavGroup,
   NavIconKey,
@@ -168,7 +169,7 @@ function RenderNavItemDrawer ({
   itemIndex: number;
   onNavigate?: () => void;
 }) {
-  const active = isItemActive(pathname, item);
+  const active = isAnyDescendantActive(pathname, item);
   const hasChildren = item.children && item.children.length > 0;
   const Icon = icons[item.icon ?? 'overview'];
 
@@ -176,14 +177,13 @@ function RenderNavItemDrawer ({
     <motion.div
       initial={{ opacity: 0, x: reduceMotion ? 0 : 10 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={
-        reduceMotion
-          ? { duration: 0.01 }
-          : {
-              duration: 0.24,
-              delay: 0.03 + itemIndex * 0.03,
-              ease: [0.22, 1, 0.36, 1],
-            }
+      transition={reduceMotion
+        ? { duration: 0.01 }
+        : {
+            duration: 0.24,
+            delay: 0.03 + itemIndex * 0.03,
+            ease,
+          }
       }
     >
       <div className="flex items-center">
@@ -320,20 +320,19 @@ export function SidebarNav({
 
               // Leaf item without children (drawer variant)
               const Icon = icons[item.icon ?? 'overview'];
-              const active = isItemActive(pathname, item);
+              const active = isAnyDescendantActive(pathname, item);
               return (
                 <motion.div
                   key={item.href}
                   initial={{ opacity: 0, x: reduceMotion ? 0 : 10 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={
-                    reduceMotion
-                      ? { duration: 0.01 }
-                      : {
-                          duration: 0.24,
-                          delay: 0.03 + itemIndex * 0.03,
-                          ease: [0.22, 1, 0.36, 1],
-                        }
+                  transition={reduceMotion
+                    ? { duration: 0.01 }
+                    : {
+                        duration: 0.24,
+                        delay: 0.03 + itemIndex * 0.03,
+                        ease,
+                      }
                   }
                 >
                   <div className="flex items-center">

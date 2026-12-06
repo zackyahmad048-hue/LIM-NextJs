@@ -3,8 +3,8 @@
 
 import { getSession, runWithSessionTenant } from "@/lib/auth";
 import { getDashboardBadgeCounts } from "@/modules/shared/application/get-dashboard-badge-counts";
+import type { DashboardBadgeCounts } from "@/modules/shared/application/shared-types";
 import type { ActionResult } from "@/types/api";
-import type { DashboardBadgeCounts } from "@/modules/shared/application/get-dashboard-badge-counts";
 import type { LIMSession } from "@/types/auth";
 
 export async function getDashboardBadgeCountsAction(): Promise<

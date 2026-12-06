@@ -1,7 +1,7 @@
 // components/dashboard/dashboard-content.tsx
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ModuleCard } from "@/components/dashboard/module-card";
 import { KPISection } from "@/components/dashboard/kpi-section";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
@@ -27,6 +27,7 @@ import {
   Newspaper,
   type LucideIcon,
 } from "lucide-react";
+import { useMotionTransition } from "@/components/motion/create-motion-transition";
 
 interface DashboardModule {
   title: string;
@@ -54,8 +55,6 @@ interface DashboardContentProps {
     showCard: boolean;
   };
 }
-
-const ease = [0.22, 1, 0.36, 1] as const;
 
 // Ikon per modul KPI, sejajar dengan peta ikon sidebar-nav.tsx.
 const kpiIcons: Record<ModuleKpiKey, LucideIcon> = {
@@ -134,9 +133,7 @@ export function DashboardContent({
   letterFlow,
   prayerSchedule,
 }: DashboardContentProps) {
-  const reduceMotion = useReducedMotion();
-  const t = (delay: number) =>
-    reduceMotion ? { duration: 0.01 } : { duration: 0.45, ease, delay };
+  const t = useMotionTransition();
 
   return (
     <div className="space-y-8">
@@ -160,7 +157,7 @@ export function DashboardContent({
           </motion.div>
         ) : kpis.length === 0 ? (
           <motion.div
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
+            initial={{ opacity: 0, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={t(0.05)}
             className="rounded-2xl border border-border bg-card px-4 py-6 text-center text-muted-foreground"
@@ -192,7 +189,7 @@ export function DashboardContent({
 
       <section>
         <motion.h2
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
+          initial={{ opacity: 0, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
           transition={t(0.05)}
           className="mb-4 text-lg font-semibold text-foreground"

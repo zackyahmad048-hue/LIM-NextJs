@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma'
 import type { TaskQueueData, TaskRow, TaskModule } from '@/modules/shared/domain/task-queue.types'
 import { SAFARI_ROLE_ALLOWLIST, type DashboardActor } from './shared-types'
 import { getTenantContext } from '@/lib/tenant-context'
+import { tenantUnitIdFilter } from '@/lib/tenant-query-helpers'
 
 // Build task row for letter
 async function buildLetterTaskRows(): Promise<TaskRow[]> {
@@ -17,7 +18,7 @@ async function buildLetterTaskRows(): Promise<TaskRow[]> {
         { status: 'APPROVED' },
       ],
       // Explicit unitId filter when actor has one (not OWNER/Central roles)
-      ...(tenantContext?.unitId ? { unitId: tenantContext.unitId } : {}),
+      ...tenantUnitIdFilter(tenantContext),
     },
     orderBy: { createdAt: 'desc' },
     take: 10,
@@ -46,7 +47,7 @@ async function buildWkEvaluasiTaskRows(): Promise<TaskRow[]> {
     where: {
       statusMediasi: 'MENUNGGU_PUSAT',
       // Explicit unitId filter when actor has one
-      ...(tenantContext?.unitId ? { unitId: tenantContext.unitId } : {}),
+      ...tenantUnitIdFilter(tenantContext),
     },
     orderBy: { createdAt: 'desc' },
     take: 10,
@@ -75,7 +76,7 @@ async function buildDakwahTaskRows(): Promise<TaskRow[]> {
     where: {
       status: 'PENDING_REVIEW',
       // Explicit unitId filter when actor has one
-      ...(tenantContext?.unitId ? { unitId: tenantContext.unitId } : {}),
+      ...tenantUnitIdFilter(tenantContext),
     },
     orderBy: { createdAt: 'desc' },
     take: 10,
@@ -135,6 +136,8 @@ async function buildSafariTaskRows(actor: DashboardActor): Promise<TaskRow[]> {
 
 // Aggregate task queue from all modules
 // Actor provides the scope for cross-organization safety via tenant context
+// Each module returns rows sorted by createdAt descending, limited to 10 each
+// Combined rows are concatenated and sliced to top 20 (no global sort to preserve module priority)
 export async function getTaskQueueData(actor: DashboardActor): Promise<TaskQueueData> {
   const [letterRows, wkRows, safariRows, dakwahRows] = await Promise.all([
     buildLetterTaskRows(),
@@ -143,7 +146,6 @@ export async function getTaskQueueData(actor: DashboardActor): Promise<TaskQueue
     buildDakwahTaskRows(),
   ])
 
-  // Combine and sort by createdAt descending
   const combined = [...letterRows, ...wkRows, ...dakwahRows, ...safariRows]
 
   return { rows: combined.slice(0, 20) }

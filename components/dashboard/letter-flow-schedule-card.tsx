@@ -1,10 +1,9 @@
 // components/dashboard/letter-flow-schedule-card.tsx
 "use client"
 
-import { motion, useReducedMotion } from "framer-motion"
+import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
-
-const ease = [0.22, 1, 0.36, 1] as const
+import { useMotionTransition } from "@/components/motion/create-motion-transition"
 
 // Types for server-side data
 type LetterFlowResult = {
@@ -24,9 +23,7 @@ interface LetterFlowCardProps {
 }
 
 export function LetterFlowCard({ data, className }: LetterFlowCardProps) {
-  const reduceMotion = useReducedMotion()
-  const t = (delay: number) =>
-    reduceMotion ? { duration: 0.01 } : { duration: 0.45, ease, delay }
+  const t = useMotionTransition()
 
   if (data.totals.diketik === 0 && data.totals.review === 0 &&
       data.totals.approved === 0 && data.totals.terkirim === 0) {
@@ -37,7 +34,7 @@ export function LetterFlowCard({ data, className }: LetterFlowCardProps) {
     <motion.div
       role="region"
       aria-label="Alur surat 7 hari terakhir"
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+      initial={{ opacity: 0, y: 0 }}
       animate={{ opacity: 1, y: 0 }}
       transition={t(0.05)}
       className={cn(
@@ -82,9 +79,7 @@ interface PrayerScheduleCardProps {
 }
 
 export function PrayerScheduleCard({ data, className }: PrayerScheduleCardProps) {
-  const reduceMotion = useReducedMotion()
-  const t = (delay: number) =>
-    reduceMotion ? { duration: 0.01 } : { duration: 0.45, ease, delay }
+  const t = useMotionTransition()
 
   if (!data.showCard || !data.times || !data.location) {
     return null
@@ -94,7 +89,7 @@ export function PrayerScheduleCard({ data, className }: PrayerScheduleCardProps)
     <motion.div
       role="region"
       aria-label="Jadwal shalat hari ini"
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+      initial={{ opacity: 0, y: 0 }}
       animate={{ opacity: 1, y: 0 }}
       transition={t(0.05)}
       className={cn(

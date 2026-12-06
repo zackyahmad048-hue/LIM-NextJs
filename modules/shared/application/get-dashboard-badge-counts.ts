@@ -1,26 +1,12 @@
 // modules/shared/application/get-dashboard-badge-counts.ts
 import { prisma } from '@/lib/prisma'
 import type { Role, AccountType } from '@/generated/client'
-import { SAFARI_ROLE_ALLOWLIST, type DashboardActor } from './shared-types'
+import { SAFARI_ROLE_ALLOWLIST, DashboardActor, buildDashboardActor, type DashboardBadgeCounts } from './shared-types'
 import { getTenantContext } from '@/lib/tenant-context'
+import { tenantUnitIdFilter } from '@/lib/tenant-query-helpers'
 
 // Badge count keys for sidebar navigation badges
 export type BadgeCountKey = 'taskQueue' | 'letters' | 'safari' | 'dakwah'
-
-export interface DashboardBadgeCounts {
-  [key: string]: number | undefined
-}
-
-// Build the actor object from session data and tenant context
-function buildActor(userId: string, role: Role, accountType?: AccountType | null): DashboardActor {
-  const tenantContext = getTenantContext()
-  return {
-    id: userId,
-    role,
-    accountType: accountType ?? undefined,
-    unitId: tenantContext?.unitId ?? null,
-  }
-}
 
 // Get task queue count for summary badge (total pending items across all modules)
 async function getTaskQueueCount(actor: DashboardActor): Promise<number> {
@@ -35,7 +21,7 @@ async function getTaskQueueCount(actor: DashboardActor): Promise<number> {
         { status: 'APPROVED' },
       ],
       // Explicit unitId filter when actor has one
-      ...(tenantContext?.unitId ? { unitId: tenantContext.unitId } : {}),
+      ...tenantUnitIdFilter(tenantContext),
     },
   })
 
@@ -44,7 +30,7 @@ async function getTaskQueueCount(actor: DashboardActor): Promise<number> {
     where: {
       statusMediasi: 'MENUNGGU_PUSAT',
       // Explicit unitId filter when actor has one
-      ...(tenantContext?.unitId ? { unitId: tenantContext.unitId } : {}),
+      ...tenantUnitIdFilter(tenantContext),
     },
   })
 
@@ -53,7 +39,7 @@ async function getTaskQueueCount(actor: DashboardActor): Promise<number> {
     where: {
       status: 'PENDING_REVIEW',
       // Explicit unitId filter when actor has one
-      ...(tenantContext?.unitId ? { unitId: tenantContext.unitId } : {}),
+      ...tenantUnitIdFilter(tenantContext),
     },
   })
 
@@ -89,7 +75,7 @@ async function getLettersBadgeCount(tenantContext: ReturnType<typeof getTenantCo
         { status: 'APPROVED' },
       ],
       // Explicit unitId filter when actor has one
-      ...(tenantContext?.unitId ? { unitId: tenantContext.unitId } : {}),
+      ...tenantUnitIdFilter(tenantContext),
     },
   })
   return count
@@ -119,7 +105,7 @@ async function getDakwahBadgeCount(tenantContext: ReturnType<typeof getTenantCon
     where: {
       status: 'PENDING_REVIEW',
       // Explicit unitId filter when actor has one
-      ...(tenantContext?.unitId ? { unitId: tenantContext.unitId } : {}),
+      ...tenantUnitIdFilter(tenantContext),
     },
   })
   return count
@@ -131,8 +117,8 @@ export async function getDashboardBadgeCounts(
   role: Role,
   accountType?: AccountType | null,
 ): Promise<DashboardBadgeCounts> {
-  const actor = buildActor(userId, role, accountType)
   const tenantContext = getTenantContext()
+  const actor = buildDashboardActor(userId, role, accountType, tenantContext)
   const counts: DashboardBadgeCounts = {}
 
   // Task queue badge (Ringkasan) - only include if count > 0
