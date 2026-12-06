@@ -27,6 +27,8 @@ interface NavItemDefinition {
   exact?: boolean
   /** Kunci modul pada canAccessModule. Tanpa module = tampil untuk semua role. */
   module?: string
+  /** Badge key for displaying real counts. Count looked up from badgeCounts map. */
+  badge?: string
 }
 
 interface NavGroupDefinition {
@@ -40,6 +42,8 @@ export interface NavItem {
   icon: NavIconKey
   match: string
   exact: boolean
+  /** Optional badge key for displaying counts (e.g., 'taskQueue', 'persuratan', 'safari', 'dakwah'). */
+  badge?: string
 }
 
 export interface NavGroup {
@@ -51,12 +55,14 @@ export interface NavGroup {
 const navDefinition: NavGroupDefinition[] = [
   {
     label: 'Utama',
-    items: [{ href: '/dashboard', label: 'Ringkasan', icon: 'overview', exact: true }],
+    items: [
+      { href: '/dashboard', label: 'Ringkasan', icon: 'overview', exact: true, badge: 'taskQueue' },
+    ],
   },
   {
     label: 'SEKRETARIAT',
     items: [
-      { href: '/dashboard/letters', label: 'Persuratan', icon: 'letters', module: 'persuratan' },
+      { href: '/dashboard/letters', label: 'Persuratan', icon: 'letters', module: 'persuratan', badge: 'letters' },
       { href: '/dashboard/pengguna', label: 'Pengguna & Akses', icon: 'users', module: 'pengguna' },
     ],
   },
@@ -97,6 +103,7 @@ const navDefinition: NavGroupDefinition[] = [
         icon: 'safari',
         match: '/dashboard/safari',
         module: 'safari',
+        badge: 'safari',
       },
       {
         href: '/dashboard/pesantren/sekolah-mitra',
@@ -129,6 +136,7 @@ const navDefinition: NavGroupDefinition[] = [
         icon: 'dakwah',
         match: '/dashboard/dakwah',
         module: 'dakwah-digital',
+        badge: 'dakwah',
       },
       {
         href: '/dashboard/falak/konfigurasi',
@@ -147,18 +155,34 @@ const securityDefinition: NavGroupDefinition = {
   items: [],
 }
 
-function resolveGroups(definition: NavGroupDefinition[], role: Role): NavGroup[] {
+export interface BadgeCounts {
+  [key: string]: number | undefined
+}
+
+function resolveGroups(
+  definition: NavGroupDefinition[],
+  role: Role,
+  badgeCounts?: BadgeCounts,
+): NavGroup[] {
   return definition
     .map((group) => {
       const resolvedItems = group.items
         .filter((item) => !item.module || canAccessModule(role, item.module))
-        .map((item) => ({
-          href: item.href,
-          label: item.label,
-          icon: item.icon,
-          match: item.match ?? item.href,
-          exact: item.exact ?? false,
-        }))
+        .map((item) => {
+          // If badge key is specified, look up the count; otherwise undefined
+          const countKey = item.badge
+          const rawCount = countKey ? badgeCounts?.[countKey] : undefined
+          // Only show badge when count is a positive number
+          const count = (typeof rawCount === 'number' && rawCount > 0) ? rawCount : undefined
+          return {
+            href: item.href,
+            label: item.label,
+            icon: item.icon,
+            match: item.match ?? item.href,
+            exact: item.exact ?? false,
+            badge: count,
+          }
+        })
       // Grup tanpa item yang boleh diakses tidak ditampilkan.
       if (resolvedItems.length === 0) return null as unknown as NavGroup
       return {
@@ -171,8 +195,8 @@ function resolveGroups(definition: NavGroupDefinition[], role: Role): NavGroup[]
 
 // Menu dibangun dari izin role (canAccessModule). Menyembunyikan menu bukan pengamanan —
 // Server Action dan proxy.ts tetap memeriksa akses.
-export function getNavGroups(role: Role): NavGroup[] {
-  return resolveGroups(navDefinition, role)
+export function getNavGroups(role: Role, badgeCounts?: BadgeCounts): NavGroup[] {
+  return resolveGroups(navDefinition, role, badgeCounts)
 }
 
 export function getAccountNavGroups(role: Role): NavGroup[] {

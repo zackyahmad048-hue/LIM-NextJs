@@ -18,6 +18,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 import type {
   NavGroup,
   NavIconKey,
@@ -91,23 +92,9 @@ export function SidebarNav({
               const Icon = icons[item.icon];
               const active = isItemActive(pathname, item);
               const itemIndex = drawerIndex++;
-              const content = (
-                <Link
-                  href={item.href}
-                  onClick={onNavigate}
-                  title={isRail ? item.label : undefined}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "group/nav relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
-                    "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
-                    isRail
-                      ? "min-h-10 w-full justify-start"
-                      : "min-h-11",
-                    active
-                      ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                      : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
-                  )}
-                >
+
+              const linkContent = (
+                <>
                   {active && (
                     <span
                       aria-hidden
@@ -128,13 +115,41 @@ export function SidebarNav({
                   >
                     {item.label}
                   </span>
+                </>
+              );
+
+              const navItem = (
+                <Link
+                  href={item.href}
+                  onClick={onNavigate}
+                  title={isRail ? item.label : undefined}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "group/nav relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
+                    "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
+                    isRail
+                      ? "min-h-10 w-full justify-start"
+                      : "min-h-11 w-full justify-between",
+                    active
+                      ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                      : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
+                  )}
+                >
+                  {linkContent}
                 </Link>
               );
 
               return (
                 <li key={item.href}>
                   {isRail ? (
-                    content
+                    <div className="flex items-center justify-between w-full">
+                      {navItem}
+                      {item.badge !== undefined && (
+                        <Badge variant="secondary" className="ml-2 w-5 h-5 flex items-center justify-center p-0">
+                          {item.badge}
+                        </Badge>
+                      )}
+                    </div>
                   ) : (
                     <motion.div
                       initial={{ opacity: 0, x: reduceMotion ? 0 : 10 }}
@@ -149,7 +164,14 @@ export function SidebarNav({
                             }
                       }
                     >
-                      {content}
+                      <div className="flex items-center justify-between w-full">
+                        {navItem}
+                        {item.badge !== undefined && (
+                          <Badge variant="secondary" className="ml-2 w-5 h-5 flex items-center justify-center p-0">
+                            {item.badge}
+                          </Badge>
+                        )}
+                      </div>
                     </motion.div>
                   )}
                 </li>

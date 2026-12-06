@@ -7,7 +7,9 @@ import { Sidebar } from '@/components/layout/sidebar'
 import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { MotionProvider } from '@/components/motion/motion-provider'
 import { getUserScopeQuery } from '@/modules/authentication/presentation/queries/get-user-scope.query'
+import { getDashboardBadgeCountsAction } from '@/modules/shared/presentation/actions/get-dashboard-badge-counts.action'
 import type { Role, AccountType } from '@/generated/client'
+import type { BadgeCounts } from '@/components/layout/nav-config'
 
 // Halaman dashboard menarik data server di render; izinkan blocking saat prerender.
 export const instant = false
@@ -61,12 +63,16 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     }),
   )
 
+  // Fetch badge counts from server action
+  const badgeResult = await getDashboardBadgeCountsAction()
+  const badgeCounts: BadgeCounts | undefined = badgeResult.success ? badgeResult.data : undefined
+
   return (
     <MotionProvider>
       <div className="relative flex min-h-[100dvh] text-foreground">
         <DashboardBackground />
         <noscript>{motionFallback}</noscript>
-        <Sidebar role={role} user={session.user} />
+        <Sidebar role={role} user={session.user} badgeCounts={badgeCounts} />
         <div className="flex min-w-0 flex-1 flex-col">
           <main id="konten-utama" className="flex-1 p-4 text-white md:p-6 lg:p-8">
             <div className="mx-auto w-full max-w-7xl">
