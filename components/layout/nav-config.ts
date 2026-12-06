@@ -57,6 +57,7 @@ const navDefinition: NavGroupDefinition[] = [
     label: 'SEKRETARIAT',
     items: [
       { href: '/dashboard/letters', label: 'Persuratan', icon: 'letters', module: 'persuratan' },
+      { href: '/dashboard/pengguna', label: 'Pengguna & Akses', icon: 'users', module: 'pengguna' },
     ],
   },
   {
