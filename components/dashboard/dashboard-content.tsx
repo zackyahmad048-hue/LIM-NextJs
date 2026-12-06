@@ -4,12 +4,14 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ModuleCard } from "@/components/dashboard/module-card";
 import { KPISection } from "@/components/dashboard/kpi-section";
+import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { StatusDistributionChart } from "@/components/data/status-distribution-chart";
 import {
   MODULE_KPI_TITLES,
   type ModuleKpiKey,
   type ModuleKpiResult,
 } from "@/modules/shared/domain/kpi.types";
+import type { Role } from "@/generated/client";
 import {
   BookOpenCheck,
   Compass,
@@ -30,9 +32,12 @@ interface DashboardModule {
 
 interface DashboardContentProps {
   email: string;
+  role?: Role;
   modules: DashboardModule[];
   kpis: ModuleKpiResult[];
   kpiError?: string | null;
+  gregorian: string;
+  hijriLabel: string;
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -103,9 +108,12 @@ function buildSummaryChart(module: ModuleKpiKey, items: ModuleKpiResult['items']
 
 export function DashboardContent({
   email,
+  role,
   modules,
   kpis,
   kpiError,
+  gregorian,
+  hijriLabel,
 }: DashboardContentProps) {
   const reduceMotion = useReducedMotion();
   const t = (delay: number) =>
@@ -113,16 +121,12 @@ export function DashboardContent({
 
   return (
     <div className="space-y-8">
-      <motion.div
-        initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={t(0)}
-      >
-        <h1 className="text-2xl font-semibold tracking-tight text-white">
-          Konsol Pusat
-        </h1>
-        <p className="mt-1 text-sm text-white/70">Masuk sebagai {email}</p>
-      </motion.div>
+      <DashboardHeader
+        email={email}
+        role={role}
+        gregorian={gregorian}
+        hijriLabel={hijriLabel}
+      />
 
       <section aria-label="Indikator kinerja" className="space-y-6">
         {kpiError ? (
@@ -134,6 +138,15 @@ export function DashboardContent({
             className="rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
           >
             {kpiError}
+          </motion.div>
+        ) : kpis.length === 0 ? (
+          <motion.div
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={t(0.05)}
+            className="rounded-2xl border border-border bg-card px-4 py-6 text-center text-muted-foreground"
+          >
+            Indikator kinerja tidak tersedia
           </motion.div>
         ) : (
           kpis.map((kpi) => (
