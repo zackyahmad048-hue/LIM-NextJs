@@ -210,7 +210,7 @@ function ModeMini({ value, onChange }: { value: ModeWaktu; onChange: (m: ModeWak
             whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
             className={cn(
-              'relative h-7 rounded-md px-2.5 text-xs font-semibold tracking-wide outline-none transition-colors',
+              'relative h-7 rounded-md px-2 text-xs font-semibold tracking-wide outline-none transition-colors sm:px-2.5',
               'before:absolute before:-inset-y-1.5 before:inset-x-0 before:content-[""]',
               'focus-visible:ring-2 focus-visible:ring-ring/50',
               aktif
@@ -289,7 +289,7 @@ export function JadwalShalatWidget({
       aria-label="Jadwal shalat hari ini"
       className={cn(
         'w-full rounded-2xl border border-border bg-card text-card-foreground shadow-xs',
-        ringkas ? 'p-4' : 'max-w-sm p-5 sm:p-6',
+        ringkas ? 'p-3 sm:p-4' : 'w-full p-4 sm:p-5 lg:p-6',
         className,
       )}
     >
@@ -335,7 +335,10 @@ export function JadwalShalatWidget({
       </div>
 
       {/* Jam berjalan + hitung mundur */}
-      <div className={cn('rounded-xl bg-muted/60', ringkas ? 'mt-3 px-3 py-3' : 'mt-4 px-4 py-4')}>
+      <div className={cn(
+        'rounded-xl bg-muted/60',
+        ringkas ? 'mt-3 px-3 py-3' : 'mt-4 px-3 py-3 sm:px-4 sm:py-4',
+      )}>
         <div className="flex items-baseline justify-between gap-2">
           <motion.span
             initial={{ opacity: 0, y: 8 }}
@@ -345,7 +348,7 @@ export function JadwalShalatWidget({
             whileTap={{ scale: 0.98 }}
             className={cn(
               'font-mono font-semibold tracking-tight text-foreground tabular-nums',
-              ringkas ? 'text-2xl' : 'text-4xl',
+              ringkas ? 'text-2xl' : 'text-3xl sm:text-4xl',
             )}
             suppressHydrationWarning
           >
@@ -365,7 +368,7 @@ export function JadwalShalatWidget({
           )}
         </p>
         {(tanggalTampil || hijriTampil) && (
-          <div className="mt-0.5 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-xs text-muted-foreground tabular-nums">
+          <div className="mt-0.5 flex flex-col gap-0.5 text-xs text-muted-foreground tabular-nums sm:flex-row sm:items-baseline sm:gap-x-3">
             {tanggalTampil && (
               <span suppressHydrationWarning>{tanggalTampil}</span>
             )}
