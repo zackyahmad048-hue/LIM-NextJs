@@ -188,52 +188,33 @@ export interface BadgeCounts {
 }
 
 function resolveItem(item: NavItemDefinition, role: Role, badgeCounts?: BadgeCounts): NavItem | null {
-  // Resolve children if present first
+  const countKey = item.badge
+  const rawCount = countKey ? badgeCounts?.[countKey] : undefined
+  const count = typeof rawCount === 'number' && rawCount > 0 ? rawCount : undefined
+
   if (item.children) {
     const resolvedChildren = item.children
       .map((child) => resolveItem(child, role, badgeCounts))
       .filter((child): child is NavItem => child !== null)
 
-    if (resolvedChildren.length === 0) return null
+    const parentAllowed = !item.module || canAccessModule(role, item.module)
+    if (resolvedChildren.length === 0 && !parentAllowed) return null
 
-    // For parent with children, check module only if no accessible children exist
-    // Parent is accessible if at least one child is accessible (module check on parent is secondary)
-    if (item.module && !canAccessModule(role, item.module)) {
-      // Check if any child doesn't require module access (is accessible via child's permission)
-      const anyChildAccess = item.children.some((child) => child.module && canAccessModule(role, child.module))
-      if (!anyChildAccess) return null
+    if (resolvedChildren.length > 0) {
+      return {
+        href: item.href ?? resolvedChildren[0].href,
+        label: item.label,
+        icon: item.icon ?? resolvedChildren[0].icon,
+        match: item.match ?? item.href ?? resolvedChildren[0].match,
+        exact: item.exact ?? false,
+        badge: count,
+        children: resolvedChildren,
+      }
     }
-
-    const countKey = item.badge
-    const rawCount = countKey ? badgeCounts?.[countKey] : undefined
-    const count = typeof rawCount === 'number' && rawCount > 0 ? rawCount : undefined
-
-    // Parent href defaults to first child's href if not specified
-    const effectiveHref = item.href ?? resolvedChildren[0].href
-    const effectiveMatch = item.match ?? effectiveHref
-    // Parent icon defaults to first child's icon if not specified
-    const effectiveIcon = item.icon ?? resolvedChildren[0].icon
-
-    return {
-      href: effectiveHref,
-      label: item.label,
-      icon: effectiveIcon,
-      match: effectiveMatch,
-      exact: item.exact ?? false,
-      badge: count,
-      children: resolvedChildren,
-    }
+    // Semua anak tersembunyi, tetapi induknya diizinkan → tampil sebagai item mandiri.
   }
 
-  // Check if parent has module and if role can access it (for leaf items)
   if (item.module && !canAccessModule(role, item.module)) return null
-
-  // Leaf item without children
-  const countKey = item.badge
-  const rawCount = countKey ? badgeCounts?.[countKey] : undefined
-  const count = typeof rawCount === 'number' && rawCount > 0 ? rawCount : undefined
-
-  // Leaf items must have href
   if (!item.href) return null
 
   return {

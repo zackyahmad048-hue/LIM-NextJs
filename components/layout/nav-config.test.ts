@@ -73,15 +73,15 @@ describe('getNavGroups', () => {
       const groups = getNavGroups('GURU_BANTU')
       const administrasiGroup = groups.find((g) => g.label === 'Administrasi')
 
-      // GURU_BANTU has no persuratan access, so Persuratan is hidden
-      expect(administrasiGroup?.items.some((i) => i.label === 'Persuratan')).toBe(false)
+      // GURU_BANTU has no persuratan or safari/pesantren access, so Administrasi is hidden
+      expect(administrasiGroup).toBeUndefined()
     })
 
     it('should show Database children for roles with safari/pesantren access', () => {
-      const groups = getNavGroups('GURU_BANTU')
+      const groups = getNavGroups('PW')
       const administrasiGroup = groups.find((g) => g.label === 'Administrasi')
 
-      // GURU_BANTU has safari access
+      // PW has both safari and pesantren access
       expect(administrasiGroup?.items.some((i) => i.label === 'Database')).toBe(true)
     })
   })
@@ -124,9 +124,9 @@ describe('getNavGroups', () => {
     it('should hide Safari Ramadan for role without safari permission', () => {
       const groups = getNavGroups('GURU_BANTU')
 
-      // GURU_BANTU has safari access
+      // GURU_BANTU has no safari access
       const programGroup = groups.find((g) => g.label === 'Program')
-      expect(programGroup?.items.some((i) => i.label === 'Safari Ramadan')).toBe(true)
+      expect(programGroup?.items.some((i) => i.label === 'Safari Ramadan')).toBe(false)
     })
 
     it('should hide Wajib Khidmah children for role without permission', () => {
