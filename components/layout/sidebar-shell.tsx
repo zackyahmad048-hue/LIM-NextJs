@@ -3,83 +3,202 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { Menu, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { SidebarNav } from '@/components/layout/sidebar-nav'
+import { SignOutButton } from '@/components/layout/sign-out-button'
+import { formatRoleLabel } from '@/components/layout/nav-config'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Badge } from '@/components/ui/badge'
 import {
-  SIDEBAR_COLLAPSED,
-  SIDEBAR_COOKIE,
-  SIDEBAR_EXPANDED,
-} from '@/components/layout/sidebar-state'
-import type { NavGroup } from '@/components/layout/nav-config'
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet'
+import type { NavGroup, Role } from '@/components/layout/nav-config'
 
 interface SidebarShellProps {
   groups: NavGroup[]
   accountGroups: NavGroup[]
-  defaultCollapsed: boolean
+  userName?: string | null
+  userEmail?: string | null
+  userImage?: string | null
+  role?: Role
 }
 
-// Desktop: mode ikon di `md`; di `lg` penuh, dan bisa diciutkan menjadi mode ikon.
-export function SidebarShell({ groups, accountGroups, defaultCollapsed }: SidebarShellProps) {
-  const [collapsed, setCollapsed] = useState(defaultCollapsed)
+export function SidebarShell({
+  groups,
+  accountGroups,
+  userName,
+  userEmail,
+  userImage,
+  role,
+}: SidebarShellProps) {
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [searchFilter, setSearchFilter] = useState('')
 
-  function toggle() {
-    const next = !collapsed
-    setCollapsed(next)
-    const value = next ? SIDEBAR_COLLAPSED : SIDEBAR_EXPANDED
-    document.cookie = `${SIDEBAR_COOKIE}=${value}; path=/dashboard; max-age=31536000; samesite=lax`
+  function closeMobile() {
+    setMobileOpen(false)
+    setSearchFilter('')
   }
 
-  const ToggleIcon = collapsed ? PanelLeftOpen : PanelLeftClose
-  const toggleLabel = collapsed ? 'Perluas sidebar' : 'Ciutkan sidebar'
+  const filteredGroups = groups
+    .map((group) => ({
+      ...group,
+      items: group.items.filter(
+        (item) =>
+          item.label.toLowerCase().includes(searchFilter.toLowerCase()) ||
+          item.href.toLowerCase().includes(searchFilter.toLowerCase())
+      ),
+    }))
+    .filter((group) => group.items.length > 0)
+
+  const initials = userName
+    ?.split(' ')
+    .map((n) => n[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
 
   return (
-    <aside
-      className={cn(
-        'hidden border-r border-white/10 bg-sidebar/70 text-sidebar-foreground backdrop-blur-md md:sticky md:top-0 md:flex md:h-screen md:w-16 md:shrink-0 md:flex-col dark:bg-sidebar/60',
-        'transition-[width] duration-200 motion-reduce:transition-none',
-        !collapsed && 'lg:w-64',
-      )}
-    >
-      <Link
-        href="/dashboard"
-        aria-label="LIM Platform — Ringkasan"
-        className={cn(
-          'flex h-16 shrink-0 items-center justify-center gap-3 border-b border-white/10 px-4 outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring/50',
-          !collapsed && 'lg:justify-start',
-        )}
-      >
-        <Image src="/logo_lim.svg" alt="" width={28} height={31} unoptimized className="shrink-0" />
-        <span
-          className={cn('hidden text-sm font-semibold tracking-tight', !collapsed && 'lg:inline')}
-        >
-          LIM Platform
-        </span>
-      </Link>
+    <>
+      {/* Mobile hamburger */}
+      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+        <SheetTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-10 md:hidden"
+              aria-label="Buka menu navigasi"
+            >
+              <Menu className="size-5" />
+            </Button>
+          }
+        />
+        <SheetContent side="left" className="w-72 bg-sidebar text-sidebar-foreground">
+          <SheetHeader className="border-b border-sidebar-border">
+            <SheetTitle className="flex items-center gap-3">
+              <Image src="/logo_lim.svg" alt="" width={28} height={31} unoptimized />
+              <span className="text-sm font-semibold tracking-tight">LIM Platform</span>
+            </SheetTitle>
+            <SheetDescription className="sr-only">Menu navigasi dashboard</SheetDescription>
+          </SheetHeader>
 
-      <div className="flex-1 overflow-y-auto p-2 lg:p-3">
-        <SidebarNav groups={groups} variant="rail" label="Menu dashboard" collapsed={collapsed} />
-      </div>
+          {/* Mobile search filter */}
+          <div className="px-3 pt-3 pb-2">
+            <div className="relative">
+              <Search
+                aria-hidden
+                className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground"
+              />
+              <Input
+                type="search"
+                placeholder="Cari menu..."
+                value={searchFilter}
+                onChange={(e) => setSearchFilter(e.target.value)}
+                className="pl-9 h-9 text-sm"
+                aria-label="Cari menu"
+              />
+            </div>
+          </div>
 
-      <div className="flex flex-col gap-2 border-t border-white/10 p-2 lg:p-3">
-        {accountGroups.length > 0 && (
-          <SidebarNav groups={accountGroups} variant="rail" label="Menu akun" collapsed={collapsed} />
-        )}
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={toggle}
-          aria-label={toggleLabel}
-          aria-expanded={!collapsed}
-          title={toggleLabel}
-          className={cn('hidden min-h-10 justify-center lg:inline-flex', !collapsed && 'lg:justify-start lg:px-3')}
+          <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-3 pb-3">
+            <SidebarNav
+              groups={filteredGroups}
+              onNavigate={closeMobile}
+              variant="drawer"
+              label="Menu dashboard"
+            />
+            {accountGroups.length > 0 && (
+              <div className="border-t border-sidebar-border pt-3 mt-auto">
+                <SidebarNav
+                  groups={accountGroups.filter((g) => g.items.length > 0)}
+                  onNavigate={closeMobile}
+                  variant="drawer"
+                  label="Menu akun"
+                />
+              </div>
+            )}
+          </div>
+        </SheetContent>
+      </Sheet>
+
+      {/* Desktop full-height sidebar */}
+      <aside className="hidden w-64 shrink-0 flex-col gap-2 overflow-y-auto border-r border-sidebar-border bg-sidebar/70 text-sidebar-foreground backdrop-blur-md transition-[width] duration-200 motion-reduce:transition-none md:flex md:h-screen lg:w-72 dark:bg-sidebar/60">
+        {/* Logo/Header */}
+        <Link
+          href="/dashboard"
+          className="flex h-16 shrink-0 items-center gap-3 border-b border-sidebar-border px-4 outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring/50"
         >
-          <ToggleIcon aria-hidden className="size-5" />
-          <span className={cn(collapsed && 'sr-only')}>Ciutkan</span>
-        </Button>
-      </div>
-    </aside>
+          <Image src="/logo_lim.svg" alt="" width={28} height={31} unoptimized className="shrink-0" />
+          <span className="text-sm font-semibold tracking-tight">LIM Platform</span>
+        </Link>
+
+        {/* Mobile hamburger for small screens (hidden on md+) */}
+        <div className="flex items-center justify-between px-3 pt-3 pb-2 md:hidden">
+          <span className="text-xs font-medium tracking-tight text-muted-foreground uppercase">
+            Menu
+          </span>
+        </div>
+
+        {/* Desktop search filter */}
+        <div className="px-3 pt-1 pb-2">
+          <div className="relative">
+            <Search
+              aria-hidden
+              className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground"
+            />
+            <Input
+              type="search"
+              placeholder="Cari menu..."
+              value={searchFilter}
+              onChange={(e) => setSearchFilter(e.target.value)}
+              className="pl-9 h-9 text-sm"
+              aria-label="Cari menu"
+            />
+          </div>
+        </div>
+
+        {/* Navigation */}
+        <div className="flex-1 overflow-y-auto p-3">
+          <SidebarNav
+            groups={filteredGroups}
+            variant="rail"
+            label="Menu dashboard"
+          />
+        </div>
+
+        {/* Account footer */}
+        <div className="border-t border-sidebar-border p-3">
+          <div className="flex items-center gap-3 rounded-lg border border-sidebar-border bg-sidebar-accent/5 p-2 mb-2">
+            <Avatar className="h-10 w-10 border border-sidebar-border">
+              {userImage && <AvatarImage src={userImage} alt={userName ?? ''} />}
+              <AvatarFallback className="bg-sidebar-primary/20 text-sidebar-primary">
+                {initials ?? 'U'}
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium text-sidebar-foreground">
+                {userName ?? userEmail ?? 'Pengguna'}
+              </p>
+              {role && (
+                <Badge
+                  variant="secondary"
+                  className="mt-0.5 w-fit bg-sidebar-primary/20 text-sidebar-primary text-xs"
+                >
+                  {formatRoleLabel(role)}
+                </Badge>
+              )}
+            </div>
+          </div>
+          <SignOutButton />
+        </div>
+      </aside>
+    </>
   )
 }

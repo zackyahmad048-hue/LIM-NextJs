@@ -1,5 +1,6 @@
 import { canAccessModule } from '@/modules/authentication/domain/permissions'
 import type { Role } from '@/generated/client'
+export { Role }
 
 // Kunci ikon berupa string agar hasil resolve bisa dilewatkan dari Server ke Client Component.
 // Pemetaan kunci → komponen ikon ada di sidebar-nav.tsx.

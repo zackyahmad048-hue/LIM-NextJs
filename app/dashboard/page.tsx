@@ -76,7 +76,6 @@ const kpiKeyByModule: Record<string, keyof DashboardKpiResult> = {
 export default async function DashboardPage() {
   const session = await getSession();
   const role = session?.user.role as Role | undefined;
-  const isOwner = role === "OWNER";
   const visibleCards = role
     ? moduleCards.filter((item) => canAccessModule(role, item.module))
     : [];
@@ -98,7 +97,6 @@ export default async function DashboardPage() {
   return (
     <DashboardContent
       email={session?.user.email ?? "-"}
-      isOwner={isOwner}
       modules={visibleModules}
       kpis={kpis}
       kpiError={kpiResult.success ? null : kpiResult.error}

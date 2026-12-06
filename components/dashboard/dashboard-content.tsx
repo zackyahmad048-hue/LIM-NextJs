@@ -30,7 +30,6 @@ interface DashboardModule {
 
 interface DashboardContentProps {
   email: string;
-  isOwner: boolean;
   modules: DashboardModule[];
   kpis: ModuleKpiResult[];
   kpiError?: string | null;
@@ -104,7 +103,6 @@ function buildSummaryChart(module: ModuleKpiKey, items: ModuleKpiResult['items']
 
 export function DashboardContent({
   email,
-  isOwner,
   modules,
   kpis,
   kpiError,
@@ -114,14 +112,14 @@ export function DashboardContent({
     reduceMotion ? { duration: 0.01 } : { duration: 0.45, ease, delay };
 
   return (
-    <div className="space-y-8 dashboard-photo">
+    <div className="space-y-8">
       <motion.div
         initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={t(0)}
       >
         <h1 className="text-2xl font-semibold tracking-tight text-white">
-          {isOwner ? "Konsol Pusat" : "Ringkasan"}
+          Konsol Pusat
         </h1>
         <p className="mt-1 text-sm text-white/70">Masuk sebagai {email}</p>
       </motion.div>
