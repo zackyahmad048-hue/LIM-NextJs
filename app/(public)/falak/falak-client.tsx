@@ -17,7 +17,6 @@ import { toast } from "sonner";
 import { keHijri, keJawa } from "@/modules/falak/application/kalender-tanggal";
 import {
   getJadwal,
-  hitungJadwalLokal,
   deteksiLokasi,
   bacaLokasi,
   simpanLokasi,
@@ -37,15 +36,8 @@ const NAMA_BULAN = [
   "Juli", "Agustus", "September", "Oktober", "November", "Desember",
 ];
 const NAMA_HARI = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-const KOLOM_WAKTU: Array<[string, "imsak" | "subuh" | "terbit" | "dzuhur" | "ashar" | "maghrib" | "isya"]> = [
-  ["Imsak", "imsak"],
-  ["Subuh", "subuh"],
-  ["Terbit", "terbit"],
-  ["Dzuhur", "dzuhur"],
-  ["Ashar", "ashar"],
-  ["Maghrib", "maghrib"],
-  ["Isya", "isya"],
-];
+const HARI_JUMAT = 5;
+const ANGKA_HIJRI = new Intl.NumberFormat("ar-EG-u-nu-arab");
 
 function samaHari(a: Date, b: Date | null): boolean {
   return !!b &&
@@ -103,9 +95,7 @@ export function FalakClient() {
             setJadwal(cached);
             setStale(true);
           } else {
-            setError(
-              err instanceof Error ? err.message : "Gagal memuat jadwal",
-            );
+            setError(err instanceof Error ? err.message : "Gagal memuat jadwal");
           }
         }
       } finally {
@@ -177,22 +167,38 @@ export function FalakClient() {
       tanggalDipilih.getMonth() + 1,
       0,
     ).getDate(),
+    kolomPertama: new Date(
+      tanggalDipilih.getFullYear(),
+      tanggalDipilih.getMonth(),
+      1,
+    ).getDay(),
   };
 
-  // Satu baris = satu tanggal. Jam dihitung dengan hisab Digital Falak yang sama
-  // dengan fallback API, tanpa memanggil api.php 30 kali dan kena rate limit.
-  const barisTabel = infoBulan
-    ? Array.from({ length: infoBulan.jumlahHari }, (_, i) => {
-        const tanggal = new Date(infoBulan.tahun, infoBulan.bulan, i + 1);
-        const hasil = hitungJadwalLokal(location, tanggal);
-        const jam = mode === "istiwa" ? hasil.wis : hasil.ws;
-        const h = keHijri(tanggal);
-        const j = keJawa(tanggal);
+  const hijriAwal = infoBulan ? keHijri(new Date(infoBulan.tahun, infoBulan.bulan, 1)) : null;
+  const hijriAkhir = infoBulan
+    ? keHijri(new Date(infoBulan.tahun, infoBulan.bulan + 1, 0))
+    : null;
+  const subJudul = hijriAwal && hijriAkhir
+    ? hijriAwal.bulan === hijriAkhir.bulan && hijriAwal.tahun === hijriAkhir.tahun
+      ? `${hijriAwal.namaBulan} ${hijriAwal.tahun}`
+      : `${hijriAwal.namaBulan} - ${hijriAkhir.namaBulan} ${hijriAkhir.tahun}`
+    : "";
+
+  // 6 baris x 7 kolom, mengikuti tampilan kalender NU Online / Digital Falak.
+  const selGrid = infoBulan
+    ? Array.from({ length: 42 }, (_, i) => {
+        const tanggal = new Date(
+          infoBulan.tahun,
+          infoBulan.bulan,
+          1 - infoBulan.kolomPertama + i,
+        );
+        const hijri = keHijri(tanggal);
+        const jawa = keJawa(tanggal);
         return {
           tanggal,
-          hijri: h ? `${h.hari} ${h.namaBulan}` : "—",
-          jawa: `${j.tanggal} ${j.bulan} ${j.tahun} ${j.namaTahun}`,
-          jam,
+          dalamBulan: tanggal.getMonth() === infoBulan.bulan,
+          hijri: hijri ? ANGKA_HIJRI.format(hijri.hari) : "",
+          pasaran: jawa.pasaran,
         };
       })
     : [];
@@ -273,9 +279,7 @@ export function FalakClient() {
             <div className="mb-6 flex items-center gap-3 rounded-md border border-destructive/20 bg-destructive/5 p-4">
               <AlertCircle className="h-5 w-5 shrink-0 text-destructive" />
               <div className="flex-1">
-                <p className="text-sm font-medium text-destructive">
-                  Gagal memuat jadwal
-                </p>
+                <p className="text-sm font-medium text-destructive">Gagal memuat jadwal</p>
                 <p className="text-xs text-muted-foreground">{error}</p>
               </div>
               <Button
@@ -294,11 +298,11 @@ export function FalakClient() {
 
           {stale && (
             <p className="mb-4 rounded-md bg-warning/10 px-3 py-2 text-center text-xs text-warning-foreground">
-              API sedang tidak tersedia — menampilkan data terakhir yang
-              tersimpan.
+              API sedang tidak tersedia — menampilkan data terakhir yang tersimpan.
             </p>
           )}
 
+          {/* Lintasan waktu shalat */}
           {!loading && !error && waktu && (
             <div className="relative mx-auto mb-5 h-10" aria-hidden="true">
               <div className="absolute inset-x-0 top-5 border-t border-dashed border-primary/30" />
@@ -317,6 +321,7 @@ export function FalakClient() {
             </div>
           )}
 
+          {/* Jam shalat */}
           {!loading && !error && (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {daftarShalat.map(([shalat, jam]) => (
@@ -324,12 +329,8 @@ export function FalakClient() {
                   key={shalat}
                   className="flex flex-col items-center justify-center rounded-lg border bg-card p-5 text-center"
                 >
-                  <span className="text-xs font-medium text-muted-foreground">
-                    {shalat}
-                  </span>
-                  <span className="mt-2 text-2xl font-semibold text-foreground tabular-nums">
-                    {jam}
-                  </span>
+                  <span className="text-xs font-medium text-muted-foreground">{shalat}</span>
+                  <span className="mt-2 text-2xl font-semibold text-foreground tabular-nums">{jam}</span>
                 </div>
               ))}
             </div>
@@ -338,18 +339,15 @@ export function FalakClient() {
           {loading && (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-24 animate-pulse rounded-lg border bg-card"
-                />
+                <div key={i} className="h-24 animate-pulse rounded-lg border bg-card" />
               ))}
             </div>
           )}
 
-          {/* Tabel bulanan bergaya Digital Falak, tepat di bawah jam shalat */}
+          {/* Kalender bulan: angka Masehi besar, Hijri kecil, pasaran Jawa */}
           {infoBulan && (
-            <section className="mt-6" aria-label="Jadwal shalat sebulan">
-              <div className="mb-3 flex flex-wrap items-center gap-2">
+            <section className="mt-6" aria-label="Kalender jadwal shalat sebulan">
+              <div className="mb-4 flex flex-wrap items-center gap-2">
                 <Button
                   type="button"
                   variant="ghost"
@@ -360,9 +358,12 @@ export function FalakClient() {
                 >
                   <ChevronLeft className="size-4" />
                 </Button>
-                <h2 className="min-w-0 px-1 text-base font-semibold text-foreground" aria-live="polite">
-                  {NAMA_BULAN[infoBulan.bulan]} {infoBulan.tahun}
-                </h2>
+                <div className="min-w-0 flex-1 text-center">
+                  <h2 className="truncate text-lg font-semibold text-foreground" aria-live="polite">
+                    {NAMA_BULAN[infoBulan.bulan]} {infoBulan.tahun}
+                  </h2>
+                  <p className="truncate text-xs text-muted-foreground">{subJudul}</p>
+                </div>
                 <Button
                   type="button"
                   variant="ghost"
@@ -373,7 +374,11 @@ export function FalakClient() {
                 >
                   <ChevronRight className="size-4" />
                 </Button>
-                <div className="ml-auto flex rounded-md bg-muted p-0.5" role="group" aria-label="Standar waktu">
+                <div
+                  className="ml-auto flex w-full rounded-md bg-muted p-0.5 sm:w-auto"
+                  role="group"
+                  aria-label="Standar waktu"
+                >
                   {(["standar", "istiwa"] as const).map((pilihan) => (
                     <button
                       key={pilihan}
@@ -381,7 +386,7 @@ export function FalakClient() {
                       onClick={() => setMode(pilihan)}
                       aria-pressed={mode === pilihan}
                       className={cn(
-                        "rounded-sm px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+                        "flex-1 rounded-sm px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:flex-none",
                         mode === pilihan
                           ? "bg-card text-foreground shadow-sm"
                           : "text-muted-foreground",
@@ -393,63 +398,91 @@ export function FalakClient() {
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-lg border bg-card">
-                <table className="w-full min-w-[960px] text-right text-sm tabular-nums">
-                  <caption className="sr-only">
-                    Jadwal shalat {NAMA_BULAN[infoBulan.bulan]} {infoBulan.tahun}
-                  </caption>
-                  <thead className="bg-muted/50 text-xs font-medium text-muted-foreground">
-                    <tr>
-                      <th scope="col" className="px-3 py-2 text-left">Tanggal</th>
-                      <th scope="col" className="px-3 py-2">Hijri</th>
-                      <th scope="col" className="px-3 py-2">Jawa</th>
-                      {KOLOM_WAKTU.map(([nama]) => (
-                        <th key={nama} scope="col" className="px-3 py-2">{nama}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {barisTabel.map((baris, i) => {
-                      const dipilih = samaHari(baris.tanggal, tanggalDipilih);
-                      const adalahHariIni = samaHari(baris.tanggal, hariIni);
+              <div className="overflow-hidden rounded-lg border bg-card">
+                <div className="grid grid-cols-7 border-b bg-muted/40">
+                  {NAMA_HARI.map((nama, i) => (
+                    <div
+                      key={nama}
+                      className={cn(
+                        "border-r px-1 py-2 text-center text-[11px] font-medium last:border-r-0 sm:text-xs",
+                        i === HARI_JUMAT ? "text-success" : "text-muted-foreground",
+                      )}
+                    >
+                      {nama}
+                    </div>
+                  ))}
+                </div>
+                <div className="grid grid-cols-7 border-l">
+                  {selGrid.map((sel, i) => {
+                    const dipilih = samaHari(sel.tanggal, tanggalDipilih);
+                    const adalahHariIni = samaHari(sel.tanggal, hariIni);
+                    const jumat = sel.tanggal.getDay() === HARI_JUMAT;
+                    const isiSel = (
+                      <>
+                        <span className="flex items-baseline gap-1">
+                          <span className={cn(
+                            "text-[10px]",
+                            dipilih ? "text-primary-foreground/80" : "text-muted-foreground",
+                          )}>
+                            {sel.hijri}
+                          </span>
+                          <span className={cn(
+                            "text-lg font-semibold tabular-nums",
+                            jumat && sel.dalamBulan && !dipilih && "text-success",
+                          )}>
+                            {sel.tanggal.getDate()}
+                          </span>
+                        </span>
+                        <span className={cn(
+                          "mt-0.5 text-[10px] uppercase tracking-wide",
+                          dipilih ? "text-primary-foreground/85" : "text-muted-foreground",
+                        )}>
+                          {sel.pasaran}
+                        </span>
+                        {adalahHariIni && (
+                          <span className="absolute bottom-1.5 size-1.5 rounded-full bg-current opacity-70" />
+                        )}
+                      </>
+                    );
+
+                    if (!sel.dalamBulan) {
                       return (
-                        <tr
+                        <div
                           key={i}
-                          className={cn(
-                            "border-t text-muted-foreground",
-                            dipilih ? "bg-primary/5 text-foreground" : "hover:bg-muted/40",
-                            adalahHariIni && !dipilih && "bg-warning/5",
-                          )}
+                          aria-hidden="true"
+                          className="relative flex h-20 flex-col items-center justify-center border-b border-r text-muted-foreground/40"
                         >
-                          <th scope="row" className="px-3 py-2 text-left font-medium">
-                            <button
-                              type="button"
-                              onClick={() => setTanggalDipilih(baris.tanggal)}
-                              aria-current={adalahHariIni ? "date" : undefined}
-                              className="rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                            >
-                              <span className="font-semibold tabular-nums">{i + 1}</span>
-                              <span className="ml-2 text-xs font-normal text-muted-foreground">
-                                {NAMA_HARI[baris.tanggal.getDay()].slice(0, 3)}
-                              </span>
-                            </button>
-                          </th>
-                          <td className="px-3 py-2 text-xs">{baris.hijri}</td>
-                          <td className="px-3 py-2 text-xs">{baris.jawa}</td>
-                          {KOLOM_WAKTU.map(([, kunci]) => (
-                            <td key={kunci} className="px-3 py-2">
-                              {baris.jam[kunci]}
-                            </td>
-                          ))}
-                        </tr>
+                          {isiSel}
+                        </div>
                       );
-                    })}
-                  </tbody>
-                </table>
+                    }
+                    return (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => setTanggalDipilih(sel.tanggal)}
+                        aria-label={`${sel.tanggal.getDate()} ${NAMA_BULAN[infoBulan.bulan]} ${infoBulan.tahun}, ${sel.pasaran}`}
+                        aria-current={adalahHariIni ? "date" : undefined}
+                        aria-pressed={dipilih}
+                        className={cn(
+                          "relative flex h-20 flex-col items-center justify-center border-b border-r text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
+                          dipilih
+                            ? "bg-primary text-primary-foreground"
+                            : "hover:bg-muted/50",
+                          adalahHariIni && !dipilih && "ring-1 ring-inset ring-primary",
+                        )}
+                      >
+                        {isiSel}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <p className="mt-3 text-xs text-muted-foreground">
-                Jam tabel memakai hisab Digital Falak · Tanggal: NU Online (Hijri) dan Betaljemur (Jawa)
+                Angka kecil = tanggal Hijri · Pasaran mengikuti kalender Jawa · Waktu dari Digital Falak
+                {jawaDipilih &&
+                  ` · Jawa: ${jawaDipilih.tanggal} ${jawaDipilih.bulan} ${jawaDipilih.tahun} ${jawaDipilih.namaTahun}`}
               </p>
             </section>
           )}
