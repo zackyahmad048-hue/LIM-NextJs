@@ -1173,7 +1173,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/home/linux/LIM-NextJs/generated/client",
+      "value": "/tmp/opencode/wt-dash-04/generated/client",
       "fromEnvVar": null
     },
     "config": {
@@ -1187,12 +1187,11 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/home/linux/LIM-NextJs/prisma/schema.prisma",
+    "sourceFilePath": "/tmp/opencode/wt-dash-04/prisma/schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
-    "rootEnvPath": null,
-    "schemaEnvPath": "../../.env"
+    "rootEnvPath": null
   },
   "relativePath": "../../prisma",
   "clientVersion": "6.19.3",
@@ -1201,7 +1200,7 @@ const config = {
     "db"
   ],
   "activeProvider": "postgresql",
-  "postinstall": false,
+  "postinstall": true,
   "inlineDatasources": {
     "db": {
       "url": {
