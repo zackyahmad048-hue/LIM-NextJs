@@ -4,10 +4,25 @@ import { getSession } from "@/lib/auth";
 import { canAccessModule } from "@/modules/authentication/domain/permissions";
 import { getDashboardKPIAction } from "@/modules/shared/presentation/actions/get-dashboard-kpi.action";
 import type { DashboardKpiResult } from "@/modules/shared/domain/kpi.types";
+import { keHijri } from "@/modules/falak/application/kalender-tanggal";
 import type { Role } from "@/generated/client";
 
 // Membaca sesi tiap request; navigasi boleh menunggu (Cache Components tidak bisa mem-prerender).
 export const instant = false;
+
+// Compute current date on server for immediate display
+function getCurrentDateInfo() {
+  const now = new Date();
+  const gregorian = now.toLocaleDateString("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+  const hijri = keHijri(now);
+  const hijriLabel = hijri ? `${hijri.namaBulan} ${hijri.tahun} H` : "";
+  return { gregorian, hijriLabel };
+}
 
 // Rute harus menunjuk halaman yang benar-benar ada (lihat components/layout/nav-config.ts).
 const moduleCards = [
@@ -94,12 +109,17 @@ export default async function DashboardPage() {
       })
     : [];
 
+  const { gregorian, hijriLabel } = getCurrentDateInfo();
+
   return (
     <DashboardContent
       email={session?.user.email ?? "-"}
+      role={role}
       modules={visibleModules}
       kpis={kpis}
       kpiError={kpiResult.success ? null : kpiResult.error}
+      gregorian={gregorian}
+      hijriLabel={hijriLabel}
     />
   );
 }
