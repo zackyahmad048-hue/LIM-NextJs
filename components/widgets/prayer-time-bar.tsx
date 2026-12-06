@@ -241,6 +241,15 @@ export function JadwalShalatWidget({
   const waktu = d.jadwal ? (d.mode === 'istiwa' ? d.jadwal.wis : d.jadwal.ws) : null
   const selisih = d.mode === 'istiwa' ? d.jadwal?.selisih : undefined
   const jamTampil = d.kini ? jamKini(d.kini, selisih) : ''
+  // Diambil dari jam klien yang sudah ada di state, bukan new Date() saat render.
+  const tanggalTampil = d.kini
+    ? d.kini.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      })
+    : ''
 
   const baris: BarisWaktu[] = waktu
     ? [
@@ -350,6 +359,11 @@ export function JadwalShalatWidget({
             'Memuat waktu…'
           )}
         </p>
+        {tanggalTampil && (
+          <p className="mt-0.5 text-xs text-muted-foreground tabular-nums" suppressHydrationWarning>
+            {tanggalTampil}
+          </p>
+        )}
       </div>
 
       {/* Memuat */}
