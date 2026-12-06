@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   AlertCircle,
   ChevronLeft,
@@ -56,6 +57,8 @@ export function FalakClient() {
   const [isDetecting, setIsDetecting] = useState(false);
   const [tanggalDipilih, setTanggalDipilih] = useState<Date | null>(null);
   const [hariIni, setHariIni] = useState<Date | null>(null);
+  const [arahGeser, setArahGeser] = useState(0);
+  const reduceMotion = useReducedMotion();
   const fetchIdRef = useRef(0);
   const cacheJadwalRef = useRef(new Map<string, JadwalLengkap>());
 
@@ -205,6 +208,7 @@ export function FalakClient() {
 
   function pindahBulan(selisih: number) {
     if (!tanggalDipilih) return;
+    setArahGeser(Math.sign(selisih));
     setTanggalDipilih(
       new Date(
         tanggalDipilih.getFullYear(),
@@ -398,86 +402,93 @@ export function FalakClient() {
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-lg border bg-card">
-                <div className="grid grid-cols-7 border-b bg-muted/40">
-                  {NAMA_HARI.map((nama, i) => (
-                    <div
-                      key={nama}
-                      className={cn(
-                        "border-r px-1 py-2 text-center text-[11px] font-medium last:border-r-0 sm:text-xs",
-                        i === HARI_JUMAT ? "text-success" : "text-muted-foreground",
-                      )}
-                    >
-                      {nama}
-                    </div>
-                  ))}
-                </div>
-                <div className="grid grid-cols-7 border-l">
-                  {selGrid.map((sel, i) => {
-                    const dipilih = samaHari(sel.tanggal, tanggalDipilih);
-                    const adalahHariIni = samaHari(sel.tanggal, hariIni);
-                    const jumat = sel.tanggal.getDay() === HARI_JUMAT;
-                    const isiSel = (
-                      <>
-                        <span className="flex items-baseline gap-1">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={infoBulan.tahun * 12 + infoBulan.bulan}
+                  initial={reduceMotion ? false : { opacity: 0, x: arahGeser * 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduceMotion ? { opacity: 1 } : { opacity: 0, x: arahGeser * -24 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden rounded-lg border border-primary/40 bg-card"
+                >
+                  <div className="grid grid-cols-7 border-b border-primary/30 bg-muted/40">
+                    {NAMA_HARI.map((nama, i) => (
+                      <div
+                        key={nama}
+                        className={cn(
+                          "border-r border-primary/30 px-1 py-2 text-center text-[11px] font-medium last:border-r-0 sm:text-xs",
+                          i === HARI_JUMAT ? "text-success" : "text-muted-foreground",
+                        )}
+                      >
+                        {nama}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-7 border-l border-primary/30">
+                    {selGrid.map((sel, i) => {
+                      const dipilih = samaHari(sel.tanggal, tanggalDipilih);
+                      const adalahHariIni = samaHari(sel.tanggal, hariIni);
+                      const jumat = sel.tanggal.getDay() === HARI_JUMAT;
+                      const isiSel = (
+                        <>
                           <span className={cn(
-                            "text-[10px]",
+                            "absolute left-1.5 top-1 text-[10px]",
                             dipilih ? "text-primary-foreground/80" : "text-muted-foreground",
                           )}>
                             {sel.hijri}
                           </span>
                           <span className={cn(
-                            "text-lg font-semibold tabular-nums",
+                            "text-2xl font-bold tabular-nums",
                             jumat && sel.dalamBulan && !dipilih && "text-success",
                           )}>
                             {sel.tanggal.getDate()}
                           </span>
-                        </span>
-                        <span className={cn(
-                          "mt-0.5 text-[10px] uppercase tracking-wide",
-                          dipilih ? "text-primary-foreground/85" : "text-muted-foreground",
-                        )}>
-                          {sel.pasaran}
-                        </span>
-                        {adalahHariIni && (
-                          <span className="absolute bottom-1.5 size-1.5 rounded-full bg-current opacity-70" />
-                        )}
-                      </>
-                    );
+                          <span className={cn(
+                            "mt-1 text-[10px] uppercase tracking-wide",
+                            dipilih ? "text-primary-foreground/85" : "text-muted-foreground",
+                          )}>
+                            {sel.pasaran}
+                          </span>
+                          {adalahHariIni && (
+                            <span className="absolute bottom-1.5 size-1.5 rounded-full bg-current opacity-70" />
+                          )}
+                        </>
+                      );
 
-                    if (!sel.dalamBulan) {
+                      if (!sel.dalamBulan) {
+                        return (
+                          <div
+                            key={i}
+                            aria-hidden="true"
+                            className="relative flex h-24 flex-col items-center justify-center border-b border-r border-primary/30 text-muted-foreground/40"
+                          >
+                            {isiSel}
+                          </div>
+                        );
+                      }
                       return (
-                        <div
+                        <button
                           key={i}
-                          aria-hidden="true"
-                          className="relative flex h-20 flex-col items-center justify-center border-b border-r text-muted-foreground/40"
+                          type="button"
+                          onClick={() => setTanggalDipilih(sel.tanggal)}
+                          aria-label={`${sel.tanggal.getDate()} ${NAMA_BULAN[infoBulan.bulan]} ${infoBulan.tahun}, ${sel.pasaran}`}
+                          aria-current={adalahHariIni ? "date" : undefined}
+                          aria-pressed={dipilih}
+                          className={cn(
+                            "relative flex h-24 flex-col items-center justify-center border-b border-r border-primary/30 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
+                            dipilih
+                              ? "bg-primary text-primary-foreground"
+                              : "hover:bg-muted/50",
+                            adalahHariIni && !dipilih && "ring-1 ring-inset ring-primary",
+                          )}
                         >
                           {isiSel}
-                        </div>
+                        </button>
                       );
-                    }
-                    return (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => setTanggalDipilih(sel.tanggal)}
-                        aria-label={`${sel.tanggal.getDate()} ${NAMA_BULAN[infoBulan.bulan]} ${infoBulan.tahun}, ${sel.pasaran}`}
-                        aria-current={adalahHariIni ? "date" : undefined}
-                        aria-pressed={dipilih}
-                        className={cn(
-                          "relative flex h-20 flex-col items-center justify-center border-b border-r text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
-                          dipilih
-                            ? "bg-primary text-primary-foreground"
-                            : "hover:bg-muted/50",
-                          adalahHariIni && !dipilih && "ring-1 ring-inset ring-primary",
-                        )}
-                      >
-                        {isiSel}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+                    })}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
 
               <p className="mt-3 text-xs text-muted-foreground">
                 Angka kecil = tanggal Hijri · Pasaran mengikuti kalender Jawa · Waktu dari Digital Falak
