@@ -126,6 +126,10 @@ Escalation rule: if docs and code disagree, report the conflict — do not silen
 
 ## Agent skills
 
+### Subagent discipline
+
+Subagent yang menulis kode wajib memakai worktree sendiri dan tidak boleh mengganti branch di checkout bersama. Perbaikan satu/dua baris dan merge mekanis dikerjakan sesi induk; subagent dipakai untuk slice vertikal.
+
 ### Issue tracker
 
 GitHub issues at `https://github.com/zackyahmad048-hue/LIM-NextJs`. See `docs/agents/issue-tracker.md`.

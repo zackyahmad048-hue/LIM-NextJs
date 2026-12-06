@@ -39,3 +39,7 @@ Create a GitHub issue with appropriate labels and title summarizing the output.
 ## When a skill says "fetch the relevant ticket"
 
 Read it with `gh issue view <number>`.
+
+Nomor urut ticket bukan nomor issue. Sebelum mendispatch implementer, buka issue dengan `gh issue view N` dan cocokkan **judul**nya dengan cakupan ticket.
+
+Spec utama adalah issue tracker; catatan Markdown lokal hanya cadangan bila issue tidak dapat diakses.
