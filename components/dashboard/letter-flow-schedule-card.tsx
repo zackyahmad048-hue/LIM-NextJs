@@ -2,7 +2,7 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 const ease = [0.22, 1, 0.36, 1] as const
 

@@ -6,6 +6,7 @@ import { getTaskQueueData } from "@/modules/shared/application/get-task-queue";
 import type { ActionResult } from "@/types/api";
 import type { TaskQueueData } from "@/modules/shared/domain/task-queue.types";
 import type { LIMSession } from "@/types/auth";
+import { buildDashboardActor } from "@/modules/shared/application/shared-types";
 
 // Read-only: data fetched during render; no revalidatePath needed
 export async function getTaskQueueAction(): Promise<
@@ -20,12 +21,11 @@ export async function getTaskQueueAction(): Promise<
     };
   }
 
-  const actor = {
-    id: session.user.id,
-    role: session.user.role,
-    accountType: session.user.accountType,
-    unitId: null, // Will be populated by tenant context
-  };
+  const actor = buildDashboardActor(
+    session.user.id,
+    session.user.role,
+    session.user.accountType
+  );
 
   return runWithSessionTenant(session, async () => {
     try {

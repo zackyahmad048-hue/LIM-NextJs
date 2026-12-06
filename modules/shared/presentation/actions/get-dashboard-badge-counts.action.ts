@@ -19,15 +19,13 @@ export async function getDashboardBadgeCountsAction(): Promise<
     };
   }
 
-  const actor = {
-    id: session.user.id,
-    role: session.user.role,
-    accountType: session.user.accountType,
-  };
-
   return runWithSessionTenant(session, async () => {
     try {
-      const data = await getDashboardBadgeCounts(actor);
+      const data = await getDashboardBadgeCounts(
+        session.user.id,
+        session.user.role,
+        session.user.accountType
+      );
       return { success: true, data };
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);

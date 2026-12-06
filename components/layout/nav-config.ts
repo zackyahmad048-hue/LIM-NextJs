@@ -43,7 +43,7 @@ export interface NavItem {
   match: string
   exact: boolean
   /** Optional badge key for displaying counts (e.g., 'taskQueue', 'persuratan', 'safari', 'dakwah'). */
-  badge?: string
+  badge?: number | string
 }
 
 export interface NavGroup {
@@ -165,7 +165,7 @@ function resolveGroups(
   badgeCounts?: BadgeCounts,
 ): NavGroup[] {
   return definition
-    .map((group) => {
+    .map((group): NavGroup | null => {
       const resolvedItems = group.items
         .filter((item) => !item.module || canAccessModule(role, item.module))
         .map((item) => {
@@ -184,7 +184,7 @@ function resolveGroups(
           }
         })
       // Grup tanpa item yang boleh diakses tidak ditampilkan.
-      if (resolvedItems.length === 0) return null as unknown as NavGroup
+      if (resolvedItems.length === 0) return null
       return {
         label: group.label,
         items: resolvedItems,

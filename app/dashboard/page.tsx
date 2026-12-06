@@ -1,6 +1,6 @@
 // app/dashboard/page.tsx
 import { DashboardContent } from "@/components/dashboard/dashboard-content";
-import { getSession } from "@/lib/auth";
+import { getSession, runWithSessionTenant } from "@/lib/auth";
 import { canAccessModule } from "@/modules/authentication/domain/permissions";
 import { getDashboardKPIAction } from "@/modules/shared/presentation/actions/get-dashboard-kpi.action";
 import { getTaskQueueAction } from "@/modules/shared/presentation/actions/get-task-queue.action";
@@ -122,22 +122,36 @@ function getProgramLapanganKpis(
 
 export default async function DashboardPage() {
   const session = await getSession();
-  const role = session?.user.role as Role | undefined;
-  const visibleCards = role
-    ? moduleCards.filter((item) => canAccessModule(role, item.module))
-    : [];
+  if (!session) {
+    const { redirect } = await import('next/navigation');
+    redirect('/login?callbackUrl=/dashboard');
+    return null; // Never reached, but satisfies TypeScript
+  }
+  const role = session.user.role as Role;
+  const visibleCards = moduleCards.filter((item) => canAccessModule(role, item.module));
   const visibleModules = visibleCards.map(({ title, description, href }) => ({
     title,
     description,
     href,
   }));
 
-  const [kpiResult, taskQueueResult, letterFlowResult, prayerScheduleResult] = await Promise.all([
-    getDashboardKPIAction(),
-    getTaskQueueAction(),
-    getLetterFlowData(),
-    getPrayerScheduleData(),
-  ]);
+  // Fetch data inside tenant context for unitId scoping
+  // Note: taskQueue and badgeCounts actions already handle tenant context internally
+  // but we call them here for clarity; the application services (letterFlow, prayerSchedule)
+  // also need tenant context for proper unitId filtering
+  const [
+    kpiResult,
+    taskQueueResult,
+    letterFlowResult,
+    prayerScheduleResult,
+  ] = await runWithSessionTenant(session, async () => {
+    return Promise.all([
+      getDashboardKPIAction(),
+      getTaskQueueAction(),
+      getLetterFlowData(),
+      getPrayerScheduleData(),
+    ]);
+  });
 
   const kpiData = kpiResult.success ? kpiResult.data : undefined;
   const kpis = kpiData
@@ -156,7 +170,7 @@ export default async function DashboardPage() {
 
   return (
     <DashboardContent
-      email={session?.user.email ?? "-"}
+      email={session.user.email ?? "-"}
       role={role}
       modules={visibleModules}
       kpis={kpis}

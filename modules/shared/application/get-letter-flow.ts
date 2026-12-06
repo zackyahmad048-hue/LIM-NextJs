@@ -5,6 +5,7 @@
 import { prisma } from '@/lib/prisma'
 import type { LetterStatus } from '@/generated/client'
 import { LETTER_FLOW_STATUS } from '../domain/letter-flow.types'
+import { getTenantContext } from '@/lib/tenant-context'
 
 export async function getLetterFlowData(now: Date = new Date()) {
   // Create today at start of day in UTC timezone for consistency with database storage
@@ -13,10 +14,13 @@ export async function getLetterFlowData(now: Date = new Date()) {
   const sevenDaysAgo = new Date(today)
   sevenDaysAgo.setUTCDate(today.getUTCDate() - 6) // Include today + 6 previous days = 7 days total
 
-  // Query letters within 7-day window, scoped by tenant context (RLS)
+  // Get tenant context for unitId scoping
+  const tenantContext = getTenantContext()
+
   // Cast LETTER_FLOW_STATUS to specific enum type for Prisma compatibility
   const statusArray: LetterStatus[] = [...LETTER_FLOW_STATUS] as LetterStatus[]
-  
+
+  // Query letters within 7-day window, scoped by tenant context (unitId)
   const letters = await prisma.letter.findMany({
     where: {
       deletedAt: null,
@@ -27,6 +31,8 @@ export async function getLetterFlowData(now: Date = new Date()) {
       status: {
         in: statusArray,
       },
+      // Explicit unitId filter when actor has one (not OWNER/Central roles)
+      ...(tenantContext?.unitId ? { unitId: tenantContext.unitId } : {}),
     },
     select: {
       id: true,

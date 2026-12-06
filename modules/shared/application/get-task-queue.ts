@@ -1,19 +1,14 @@
 // modules/shared/application/get-task-queue.ts
 import { prisma } from '@/lib/prisma'
 import type { TaskQueueData, TaskRow, TaskModule } from '@/modules/shared/domain/task-queue.types'
-import type { Role, AccountType } from '@/generated/client'
-
-interface TaskQueueActor {
-  id: string
-  role: Role
-  accountType?: AccountType
-  unitId?: string | null
-}
+import { SAFARI_ROLE_ALLOWLIST, type DashboardActor } from './shared-types'
+import { getTenantContext } from '@/lib/tenant-context'
 
 // Build task row for letter
-async function buildLetterTaskRows(actor: TaskQueueActor): Promise<TaskRow[]> {
+async function buildLetterTaskRows(): Promise<TaskRow[]> {
   // Letters needing review (status REVIEW) or awaiting send (status APPROVED)
-  // Use tenant context for scoping (RLS handles cross-organization safety)
+  // Scoping via tenant context (RLS via unitId)
+  const tenantContext = getTenantContext()
   const rows = await prisma.letter.findMany({
     where: {
       deletedAt: null,
@@ -21,6 +16,8 @@ async function buildLetterTaskRows(actor: TaskQueueActor): Promise<TaskRow[]> {
         { status: 'REVIEW' },
         { status: 'APPROVED' },
       ],
+      // Explicit unitId filter when actor has one (not OWNER/Central roles)
+      ...(tenantContext?.unitId ? { unitId: tenantContext.unitId } : {}),
     },
     orderBy: { createdAt: 'desc' },
     take: 10,
@@ -31,8 +28,6 @@ async function buildLetterTaskRows(actor: TaskQueueActor): Promise<TaskRow[]> {
       createdAt: true,
     },
   })
-  // Scoping via tenant context (RLS via unitId)
-  void actor // actor used for type contract; actual scoping via tenant context
   return rows.map((l) => ({
     id: l.id,
     module: 'letters' as TaskModule,
@@ -46,8 +41,13 @@ async function buildLetterTaskRows(actor: TaskQueueActor): Promise<TaskRow[]> {
 async function buildWkEvaluasiTaskRows(): Promise<TaskRow[]> {
   // Evaluasi kasus with MENUNGGU_PUSAT status
   // Scoping via tenant context (RLS via unitId)
+  const tenantContext = getTenantContext()
   const rows = await prisma.evaluasiKasus.findMany({
-    where: { statusMediasi: 'MENUNGGU_PUSAT' },
+    where: {
+      statusMediasi: 'MENUNGGU_PUSAT',
+      // Explicit unitId filter when actor has one
+      ...(tenantContext?.unitId ? { unitId: tenantContext.unitId } : {}),
+    },
     orderBy: { createdAt: 'desc' },
     take: 10,
     select: {
@@ -70,8 +70,13 @@ async function buildWkEvaluasiTaskRows(): Promise<TaskRow[]> {
 async function buildDakwahTaskRows(): Promise<TaskRow[]> {
   // Dakwah konten with PENDING_REVIEW status
   // Scoping via tenant context (RLS via unitId)
+  const tenantContext = getTenantContext()
   const rows = await prisma.kontenDakwah.findMany({
-    where: { status: 'PENDING_REVIEW' },
+    where: {
+      status: 'PENDING_REVIEW',
+      // Explicit unitId filter when actor has one
+      ...(tenantContext?.unitId ? { unitId: tenantContext.unitId } : {}),
+    },
     orderBy: { createdAt: 'desc' },
     take: 10,
     select: {
@@ -91,14 +96,26 @@ async function buildDakwahTaskRows(): Promise<TaskRow[]> {
 }
 
 // Build task row for safari jurnal pending approval
-async function buildSafariTaskRows(actor: TaskQueueActor): Promise<TaskRow[]> {
-  // Filter for OWNER and ADMIN_BIDANG_SAFARI roles
-  if (!['OWNER', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH'].includes(actor.role)) {
+// Only returns rows for roles in the Safari allowlist with explicit unitId filter
+async function buildSafariTaskRows(actor: DashboardActor): Promise<TaskRow[]> {
+  // Filter for Safari allowlist roles only
+  if (!SAFARI_ROLE_ALLOWLIST.has(actor.role)) {
     return []
   }
 
+  const tenantContext = getTenantContext()
   const rows = await prisma.approvalJurnal.findMany({
-    where: { isApproved: false },
+    where: {
+      isApproved: false,
+      // Explicit unitId filter via nested relation (delegasi.unitId)
+      ...(tenantContext?.unitId
+        ? {
+            delegasi: {
+              unitId: tenantContext.unitId,
+            },
+          }
+        : {}),
+    },
     orderBy: { createdAt: 'desc' },
     take: 10,
     select: {
@@ -118,9 +135,9 @@ async function buildSafariTaskRows(actor: TaskQueueActor): Promise<TaskRow[]> {
 
 // Aggregate task queue from all modules
 // Actor provides the scope for cross-organization safety via tenant context
-export async function getTaskQueueData(actor: TaskQueueActor): Promise<TaskQueueData> {
+export async function getTaskQueueData(actor: DashboardActor): Promise<TaskQueueData> {
   const [letterRows, wkRows, safariRows, dakwahRows] = await Promise.all([
-    buildLetterTaskRows(actor),
+    buildLetterTaskRows(),
     buildWkEvaluasiTaskRows(),
     buildSafariTaskRows(actor),
     buildDakwahTaskRows(),
