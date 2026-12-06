@@ -1,0 +1,102 @@
+// components/layout/nav-config.test.ts
+import { describe, it, expect } from 'vitest'
+import { getNavGroups } from '@/components/layout/nav-config'
+
+describe('getNavGroups', () => {
+  describe('group labels', () => {
+    it('should have correct group names per reference', () => {
+      const ownerGroups = getNavGroups('OWNER')
+      const labels = ownerGroups.map((g) => g.label)
+
+      expect(labels).toContain('Utama')
+      expect(labels).toContain('SEKRETARIAT')
+      expect(labels).toContain('PROGRAM LAPANGAN')
+      expect(labels).toContain('DAKWAH & PUBLIKASI')
+    })
+
+    it('should not show empty groups', () => {
+      // Role with no permissions should result in minimal groups
+      const guestGroups = getNavGroups('GURU_BANTU')
+      expect(guestGroups.length).toBeGreaterThan(0)
+      expect(guestGroups.every((g) => g.items.length > 0)).toBe(true)
+    })
+  })
+
+  describe('Wajib Khidmah sub-items', () => {
+    it('should show Wajib Khidmah sub-items under PROGRAM LAPANGAN', () => {
+      const groups = getNavGroups('OWNER')
+      const programGroup = groups.find((g) => g.label === 'PROGRAM LAPANGAN')
+
+      expect(programGroup).toBeDefined()
+
+      const wajibKhidmahLabels = programGroup!.items.map((i) => i.label)
+      expect(wajibKhidmahLabels).toContain('Penugasan')
+      expect(wajibKhidmahLabels).toContain('Laporan mingguan')
+      expect(wajibKhidmahLabels).toContain('Cross-check')
+      expect(wajibKhidmahLabels).toContain('Evaluasi')
+    })
+
+    it('should show Safari Ramadan and Daerah Binaan under PROGRAM LAPANGAN', () => {
+      const groups = getNavGroups('OWNER')
+      const programGroup = groups.find((g) => g.label === 'PROGRAM LAPANGAN')
+
+      const labels = programGroup!.items.map((i) => i.label)
+      expect(labels).toContain('Safari Ramadan')
+      expect(labels).toContain('Pesantren Ramadan')
+      expect(labels).toContain('Daerah Binaan')
+    })
+  })
+
+  describe('permission filtering', () => {
+    it('should hide persuratan from role without permission', () => {
+      const groups = getNavGroups('GURU_BANTU')
+      const sekretariat = groups.find((g) => g.label === 'SEKRETARIAT')
+
+      // GURU_BANTU has no persuratan access, so SEKRETARIAT group is not shown at all
+      expect(sekretariat).toBeUndefined()
+    })
+
+    it('should show persuratan for role with permission', () => {
+      const groups = getNavGroups('OWNER')
+      const sekretariat = groups.find((g) => g.label === 'SEKRETARIAT')
+
+      expect(sekretariat?.items.some((i) => i.label === 'Persuratan')).toBe(true)
+    })
+
+    it('should hide Safari Ramadan for role without safari permission', () => {
+      const groups = getNavGroups('GURU_BANTU')
+      const programGroup = groups.find((g) => g.label === 'PROGRAM LAPANGAN')
+
+      expect(programGroup?.items.some((i) => i.label === 'Safari Ramadan')).toBe(false)
+    })
+
+    it('should show all PROGRAM LAPANGAN items to OWNER', () => {
+      const groups = getNavGroups('OWNER')
+      const programGroup = groups.find((g) => g.label === 'PROGRAM LAPANGAN')
+
+      expect(programGroup).toBeDefined()
+      const labels = programGroup!.items.map((i) => i.label)
+      expect(labels).toContain('Penugasan')
+      expect(labels).toContain('Laporan mingguan')
+      expect(labels).toContain('Cross-check')
+      expect(labels).toContain('Evaluasi')
+      expect(labels).toContain('Safari Ramadan')
+      expect(labels).toContain('Pesantren Ramadan')
+      expect(labels).toContain('Daerah Binaan')
+    })
+  })
+
+  describe('Wajib Khidmah items match parent when active', () => {
+    it('should have match prefix for all Wajib Khidmah sub-items', () => {
+      const groups = getNavGroups('OWNER')
+      const programGroup = groups.find((g) => g.label === 'PROGRAM LAPANGAN')
+
+      const wajibItemLabels = ['Penugasan', 'Laporan mingguan', 'Cross-check', 'Evaluasi']
+      const wajibItems = programGroup!.items.filter((i) => wajibItemLabels.includes(i.label))
+
+      for (const item of wajibItems) {
+        expect(item.match).toMatch(/^\/dashboard\/wajib-khidmah/)
+      }
+    })
+  })
+})
