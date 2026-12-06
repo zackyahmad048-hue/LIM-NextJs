@@ -41,14 +41,12 @@ const icons: Record<NavIconKey, LucideIcon> = {
 interface SidebarNavProps {
   groups: NavGroup[];
   /**
-   * rail   — sidebar desktop: hanya ikon di `md`, ikon + label mulai `lg`.
+   * rail   — sidebar desktop: always shows icon + label.
    * drawer — di dalam Sheet mobile: selalu ikon + label, target sentuh lebih besar.
    */
   variant: "rail" | "drawer";
   onNavigate?: () => void;
   label: string;
-  /** Hanya untuk variant rail: paksa mode ikon juga di `lg` (sidebar diciutkan pengguna). */
-  collapsed?: boolean;
 }
 
 function isItemActive(pathname: string, item: NavItem): boolean {
@@ -61,7 +59,6 @@ export function SidebarNav({
   variant,
   onNavigate,
   label,
-  collapsed = false,
 }: SidebarNavProps) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
@@ -75,7 +72,7 @@ export function SidebarNav({
           <p
             className={cn(
               "px-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase",
-              isRail && (collapsed ? "hidden" : "hidden lg:block"),
+              isRail && "lg:block",
             )}
           >
             {group.label}
@@ -85,7 +82,7 @@ export function SidebarNav({
               aria-hidden
               className={cn(
                 "mx-2 border-t border-sidebar-border",
-                !collapsed && "lg:hidden",
+                "lg:hidden",
               )}
             />
           )}
@@ -104,10 +101,7 @@ export function SidebarNav({
                     "group/nav relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
                     "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
                     isRail
-                      ? cn(
-                          "min-h-10 justify-center",
-                          !collapsed && "lg:justify-start",
-                        )
+                      ? "min-h-10 w-full justify-start"
                       : "min-h-11",
                     active
                       ? "bg-sidebar-accent text-sidebar-accent-foreground"
@@ -129,8 +123,7 @@ export function SidebarNav({
                   />
                   <span
                     className={cn(
-                      isRail &&
-                        (collapsed ? "sr-only" : "sr-only lg:not-sr-only"),
+                      isRail && "lg:inline-flex",
                     )}
                   >
                     {item.label}
