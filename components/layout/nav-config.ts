@@ -54,20 +54,40 @@ const navDefinition: NavGroupDefinition[] = [
     items: [{ href: '/dashboard', label: 'Ringkasan', icon: 'overview', exact: true }],
   },
   {
-    label: 'Administrasi',
+    label: 'SEKRETARIAT',
     items: [
       { href: '/dashboard/letters', label: 'Persuratan', icon: 'letters', module: 'persuratan' },
-      { href: '/dashboard/pengguna', label: 'Pengguna', icon: 'users', module: 'pengguna' },
     ],
   },
   {
-    label: 'Program',
+    label: 'PROGRAM LAPANGAN',
     items: [
       {
         href: '/dashboard/wajib-khidmah/penugasan',
-        label: 'Wajib Khidmah',
+        label: 'Penugasan',
         icon: 'wajib-khidmah',
         match: '/dashboard/wajib-khidmah',
+        module: 'wajib-khidmah',
+      },
+      {
+        href: '/dashboard/wajib-khidmah/laporan',
+        label: 'Laporan mingguan',
+        icon: 'wajib-khidmah',
+        match: '/dashboard/wajib-khidmah/laporan',
+        module: 'wajib-khidmah',
+      },
+      {
+        href: '/dashboard/wajib-khidmah/cross-check',
+        label: 'Cross-check',
+        icon: 'wajib-khidmah',
+        match: '/dashboard/wajib-khidmah/cross-check',
+        module: 'wajib-khidmah',
+      },
+      {
+        href: '/dashboard/wajib-khidmah/evaluasi',
+        label: 'Evaluasi',
+        icon: 'wajib-khidmah',
+        match: '/dashboard/wajib-khidmah/evaluasi',
         module: 'wajib-khidmah',
       },
       {
@@ -93,7 +113,7 @@ const navDefinition: NavGroupDefinition[] = [
     ],
   },
   {
-    label: 'Konten & Data',
+    label: 'DAKWAH & PUBLIKASI',
     items: [
       {
         href: '/dashboard/cms/artikel',
@@ -128,9 +148,8 @@ const securityDefinition: NavGroupDefinition = {
 
 function resolveGroups(definition: NavGroupDefinition[], role: Role): NavGroup[] {
   return definition
-    .map((group) => ({
-      label: group.label,
-      items: group.items
+    .map((group) => {
+      const resolvedItems = group.items
         .filter((item) => !item.module || canAccessModule(role, item.module))
         .map((item) => ({
           href: item.href,
@@ -138,10 +157,15 @@ function resolveGroups(definition: NavGroupDefinition[], role: Role): NavGroup[]
           icon: item.icon,
           match: item.match ?? item.href,
           exact: item.exact ?? false,
-        })),
-    }))
-    // Grup tanpa item yang boleh diakses tidak ditampilkan.
-    .filter((group) => group.items.length > 0)
+        }))
+      // Grup tanpa item yang boleh diakses tidak ditampilkan.
+      if (resolvedItems.length === 0) return null as unknown as NavGroup
+      return {
+        label: group.label,
+        items: resolvedItems,
+      }
+    })
+    .filter((group): group is NavGroup => group !== null)
 }
 
 // Menu dibangun dari izin role (canAccessModule). Menyembunyikan menu bukan pengamanan —
