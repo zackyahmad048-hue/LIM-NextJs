@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ModuleCard } from "@/components/dashboard/module-card";
 import { KPISection } from "@/components/dashboard/kpi-section";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
+import { TaskQueuePanel } from "@/components/dashboard/task-queue-panel";
 import { StatusDistributionChart } from "@/components/data/status-distribution-chart";
 import {
   MODULE_KPI_TITLES,
@@ -12,6 +13,7 @@ import {
   type ModuleKpiResult,
 } from "@/modules/shared/domain/kpi.types";
 import type { Role } from "@/generated/client";
+import type { TaskRow } from "@/modules/shared/domain/task-queue.types";
 import {
   BookOpenCheck,
   Compass,
@@ -38,6 +40,7 @@ interface DashboardContentProps {
   kpiError?: string | null;
   gregorian: string;
   hijriLabel: string;
+  taskQueue?: TaskRow[];
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -114,6 +117,7 @@ export function DashboardContent({
   kpiError,
   gregorian,
   hijriLabel,
+  taskQueue,
 }: DashboardContentProps) {
   const reduceMotion = useReducedMotion();
   const t = (delay: number) =>
@@ -193,6 +197,8 @@ export function DashboardContent({
           </div>
         )}
       </section>
+
+      {taskQueue && <TaskQueuePanel rows={taskQueue} />}
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { DashboardContent } from "@/components/dashboard/dashboard-content";
 import { getSession } from "@/lib/auth";
 import { canAccessModule } from "@/modules/authentication/domain/permissions";
 import { getDashboardKPIAction } from "@/modules/shared/presentation/actions/get-dashboard-kpi.action";
+import { getTaskQueueAction } from "@/modules/shared/presentation/actions/get-task-queue.action";
 import type { DashboardKpiResult } from "@/modules/shared/domain/kpi.types";
 import { keHijri } from "@/modules/falak/application/kalender-tanggal";
 import type { Role } from "@/generated/client";
@@ -100,7 +101,11 @@ export default async function DashboardPage() {
     href,
   }));
 
-  const kpiResult = await getDashboardKPIAction();
+  const [kpiResult, taskQueueResult] = await Promise.all([
+    getDashboardKPIAction(),
+    getTaskQueueAction(),
+  ]);
+
   const kpiData = kpiResult.success ? kpiResult.data : undefined;
   const kpis = kpiData
     ? visibleCards.flatMap((card): DashboardKpiResult[keyof DashboardKpiResult][] => {
@@ -110,6 +115,9 @@ export default async function DashboardPage() {
     : [];
 
   const { gregorian, hijriLabel } = getCurrentDateInfo();
+  const taskQueue = taskQueueResult.success && taskQueueResult.data
+    ? taskQueueResult.data.rows
+    : undefined;
 
   return (
     <DashboardContent
@@ -120,6 +128,7 @@ export default async function DashboardPage() {
       kpiError={kpiResult.success ? null : kpiResult.error}
       gregorian={gregorian}
       hijriLabel={hijriLabel}
+      taskQueue={taskQueue}
     />
   );
 }
