@@ -1,13 +1,14 @@
-import { prisma } from '@/lib/prisma'
+// modules/safari/presentation/queries/list-delegasi.query.ts
+import { listAllDelegasiPublic, listAllJurnalByDelegasiPublic, listAllApprovalByDelegasiPublic } from '@/modules/safari/application/safari-operations'
+
 export async function listDelegasi(filter?: { titikId?: string; status?: string }) {
-  const where: Record<string, unknown> = {}
-  if (filter?.titikId) where.titikId = filter.titikId
-  if (filter?.status) where.status = filter.status
-  return prisma.delegasiSafari.findMany({ where, orderBy: { createdAt: 'desc' } })
+  return listAllDelegasiPublic(filter)
 }
+
 export async function listJurnalByDelegasi(delegasiId: string) {
-  return prisma.jurnalHarianSafari.findMany({ where: { delegasiId }, orderBy: { tanggal: 'desc' } })
+  return listAllJurnalByDelegasiPublic(delegasiId)
 }
+
 export async function listApprovalByDelegasi(delegasiId: string) {
-  return prisma.approvalJurnal.findMany({ where: { delegasiId }, orderBy: { createdAt: 'desc' } })
+  return listAllApprovalByDelegasiPublic(delegasiId)
 }

@@ -1,9 +1,10 @@
-import { prisma } from '@/lib/prisma'
+// modules/safari/presentation/queries/list-jurnal.query.ts
+import { listAllJurnalPublic, listAllApprovalPublic } from '@/modules/safari/application/safari-operations'
 
 export async function listAllJurnal() {
-  return prisma.jurnalHarianSafari.findMany({ orderBy: { tanggal: 'desc' }, take: 100 })
+  return listAllJurnalPublic()
 }
 
 export async function listAllApproval() {
-  return prisma.approvalJurnal.findMany({ orderBy: { createdAt: 'desc' }, take: 100 })
+  return listAllApprovalPublic()
 }

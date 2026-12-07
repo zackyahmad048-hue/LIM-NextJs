@@ -1,5 +1,6 @@
-import { prisma } from '@/lib/prisma'
+// modules/safari/presentation/queries/list-laporan-sidak.query.ts
+import { listAllLaporanSidakPublic } from '@/modules/safari/application/safari-operations'
 
 export async function listAllLaporanSidak() {
-  return prisma.laporanSidak.findMany({ orderBy: { tanggalSidak: 'desc' }, take: 100 })
+  return listAllLaporanSidakPublic()
 }

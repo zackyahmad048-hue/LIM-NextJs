@@ -229,3 +229,38 @@ export async function createLaporanSidakRecord(input: {
 
 // avoid unused
 void (0 as unknown as StatusDelegasiSafari)
+
+// --- Public listing functions for presentation layer (no actor scoping) ---
+export async function listAllTitikSafariPublic(filter?: { provinsi?: string; kabupaten?: string }) {
+  const where: Prisma.TitikSafariWhereInput = {}
+  if (filter?.provinsi) where.provinsi = filter.provinsi
+  if (filter?.kabupaten) where.kabupaten = filter.kabupaten
+  return prisma.titikSafari.findMany({ where, orderBy: { createdAt: 'desc' } })
+}
+
+export async function listAllDelegasiPublic(filter?: { titikId?: string; status?: string }) {
+  const where: Prisma.DelegasiSafariWhereInput = {}
+  if (filter?.titikId) where.titikId = filter.titikId
+  if (filter?.status) where.status = filter.status as StatusDelegasiSafari
+  return prisma.delegasiSafari.findMany({ where, orderBy: { createdAt: 'desc' } })
+}
+
+export async function listAllJurnalPublic() {
+  return prisma.jurnalHarianSafari.findMany({ orderBy: { tanggal: 'desc' }, take: 100 })
+}
+
+export async function listAllApprovalPublic() {
+  return prisma.approvalJurnal.findMany({ orderBy: { createdAt: 'desc' }, take: 100 })
+}
+
+export async function listAllJurnalByDelegasiPublic(delegasiId: string) {
+  return prisma.jurnalHarianSafari.findMany({ where: { delegasiId }, orderBy: { tanggal: 'desc' } })
+}
+
+export async function listAllApprovalByDelegasiPublic(delegasiId: string) {
+  return prisma.approvalJurnal.findMany({ where: { delegasiId }, orderBy: { createdAt: 'desc' } })
+}
+
+export async function listAllLaporanSidakPublic() {
+  return prisma.laporanSidak.findMany({ orderBy: { tanggalSidak: 'desc' }, take: 100 })
+}
