@@ -1,1 +1,1 @@
-export { listAuditLogs } from '@/modules/audit/infrastructure/audit.service'
+export { listAuditLogs, createAuditLog } from '@/modules/audit/infrastructure/audit.service'

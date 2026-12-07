@@ -1,10 +1,15 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { sendLetterAction } from './send-letter.action'
 import { getSession } from '@/lib/auth'
+import type { LIMSession } from '@/types/auth'
 
 vi.mock('@/lib/auth', () => ({
   getSession: vi.fn(),
   runWithSessionTenant: vi.fn(async (_s: unknown, fn: () => Promise<unknown>) => fn()),
+  authorizePage: vi.fn().mockImplementation(async (session: LIMSession) => {
+    const role = session.user.role
+    return { allowed: role === 'OWNER' || role === 'ADMIN_SEKRETARIAT', scope: 'global' }
+  }),
 }))
 
 vi.mock('next/cache', () => ({

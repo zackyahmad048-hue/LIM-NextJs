@@ -48,7 +48,7 @@ export function StatCard({
         {Icon ? (
           <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
         ) : null}
-        <p className="text-xs font-medium text-muted-foreground">{title}</p>
+        <p className="text-xs font-medium text-foreground">{title}</p>
       </div>
       <p className="mt-2 text-2xl font-semibold tabular-nums text-foreground">
         {value}

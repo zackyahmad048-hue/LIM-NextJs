@@ -2,7 +2,7 @@ import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
 import { ActionForm } from '@/components/forms/action-form'
 import { FormField } from '@/components/forms/form-field'
-import { withRequiredSessionTenant } from '@/lib/auth'
+import { withModuleGuard } from '@/lib/auth'
 import { listDelegasi } from '@/modules/safari/presentation/queries/list-delegasi.query'
 import { createDelegasiAction } from '@/modules/safari/presentation/actions/create-delegasi.action'
 
@@ -10,7 +10,8 @@ import { createDelegasiAction } from '@/modules/safari/presentation/actions/crea
 export const instant = false
 
 export default async function SafariDelegasiPage() {
-  const rows = await withRequiredSessionTenant(() => listDelegasi())
+  const rows = await withModuleGuard('safari', 'read', () => listDelegasi())
+  if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
   return (
     <div className="space-y-8">
       <PageHeader title="Safari Ramadan — Delegasi" />

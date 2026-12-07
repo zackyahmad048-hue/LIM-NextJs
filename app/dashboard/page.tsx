@@ -8,7 +8,7 @@ import { getLetterFlowData } from "@/modules/shared/application/get-letter-flow"
 import { getPrayerScheduleData } from "@/modules/shared/application/get-prayer-schedule";
 import { keHijri } from "@/modules/falak/application/kalender-tanggal";
 import type { Role } from "@/generated/client";
-import type { DashboardKpiResult, ModuleKpiResult } from "@/modules/shared/domain/kpi.types";
+import type { DashboardKpiResult } from "@/modules/shared/domain/kpi.types";
 
 // Membaca sesi tiap request; navigasi boleh menunggu (Cache Components tidak bisa mem-prerender).
 export const instant = false;
@@ -91,35 +91,6 @@ const kpiKeyByModule: Record<string, keyof DashboardKpiResult> = {
   "daerah-binaan": "daerahBinaan",
 };
 
-// Modul Program Lapangan: Wajib Khidmah, Safari Ramadan, Pesantren Ramadan, Daerah Binaan
-const programLapanganModules = [
-  "wajib-khidmah",
-  "safari",
-  "pesantren-ramadan",
-  "daerah-binaan",
-];
-
-// Ambil KPI untuk modul program lapangan berdasarkan role
-function getProgramLapanganKpis(
-  role: Role | undefined,
-  kpiData: DashboardKpiResult | undefined,
-): ModuleKpiResult[] | undefined {
-  if (!role || !kpiData) return undefined;
-
-  const visibleModules = programLapanganModules.filter((module) =>
-    canAccessModule(role, module),
-  );
-
-  if (visibleModules.length === 0) return undefined;
-
-  return visibleModules
-    .map((module) => {
-      const key = kpiKeyByModule[module];
-      return key && kpiData[key] ? kpiData[key] : undefined;
-    })
-    .filter((kpi): kpi is ModuleKpiResult => kpi !== undefined);
-}
-
 export default async function DashboardPage() {
   const session = await getSession();
   if (!session) {
@@ -161,9 +132,12 @@ export default async function DashboardPage() {
       })
     : [];
 
-  const programLapanganKpis = getProgramLapanganKpis(role, kpiData);
-
   const { gregorian, hijriLabel } = getCurrentDateInfo();
+  const refreshedAt = new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Asia/Jakarta",
+  }).format(new Date());
   const taskQueue = taskQueueResult.success && taskQueueResult.data
     ? taskQueueResult.data.rows
     : undefined;
@@ -177,8 +151,8 @@ export default async function DashboardPage() {
       kpiError={kpiResult.success ? null : kpiResult.error}
       gregorian={gregorian}
       hijriLabel={hijriLabel}
+      refreshedAt={refreshedAt}
       taskQueue={taskQueue}
-      programLapanganKpis={programLapanganKpis}
       letterFlow={letterFlowResult}
       prayerSchedule={prayerScheduleResult}
     />

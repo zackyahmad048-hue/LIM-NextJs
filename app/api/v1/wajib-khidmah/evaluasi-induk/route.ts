@@ -1,4 +1,4 @@
-import { createApiHandler, jsonOk, jsonValidationError, buildMeta, requireApiKeyPermission } from '@/lib/api'
+import { createApiHandler, jsonOk, jsonValidationError, buildMeta, authorizeModulePermission } from '@/lib/api'
 import { listEvaluasiInduk, createEvaluasiIndukRecord } from '@/modules/wajib-khidmah/application/wajib-khidmah-operations'
 import { createEvaluasiIndukRequestSchema, toEvaluasiIndukDto } from '@/modules/wajib-khidmah/presentation/dto/wajib-khidmah.dto'
 import { getClientIp } from '@/lib/api/rate-limit'
@@ -14,7 +14,7 @@ export const GET = createApiHandler(
   { auth: 'required', rateLimit: { prefix: 'wk:eval-induk:list', tokens: 60, window: '1 m' } },
   async ({ request, requestId, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'wk', 'read')
+    await authorizeModulePermission(principal, 'wajib-khidmah', 'read')
     const url = new URL(request.url)
     const parsed = querySchema.safeParse(Object.fromEntries(url.searchParams))
     if (!parsed.success) return jsonValidationError(parsed.error.flatten().fieldErrors, requestId)
@@ -27,7 +27,7 @@ export const POST = createApiHandler(
   { auth: 'required', idempotent: true, rateLimit: { prefix: 'wk:eval-induk:create', tokens: 20, window: '1 m' } },
   async ({ request, requestId, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'wk', 'write')
+    await authorizeModulePermission(principal, 'wajib-khidmah', 'create')
     const body = await request.json().catch(() => null)
     const parsed = createEvaluasiIndukRequestSchema.safeParse(body)
     if (!parsed.success) return jsonValidationError(parsed.error.flatten().fieldErrors, requestId)

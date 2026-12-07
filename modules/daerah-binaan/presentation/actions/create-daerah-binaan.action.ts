@@ -2,7 +2,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createDaerahBinaanSchema } from '@/modules/daerah-binaan/domain/daerah-binaan.schema'
 import { createDaerahRecord } from '@/modules/daerah-binaan/application/daerah-binaan-operations'
 import { ApiError } from '@/lib/api/errors'
@@ -17,6 +17,10 @@ export async function createDaerahBinaanAction(formData: FormData): Promise<Acti
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized' }
 
+  const decision = await authorizePage(session, 'daerah-binaan', 'create')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul daerah-binaan.', code: 'FORBIDDEN' }
+  }
   return runWithSessionTenant(session, async () => {
     try {
       const result = await createDaerahRecord(parsed.data, {

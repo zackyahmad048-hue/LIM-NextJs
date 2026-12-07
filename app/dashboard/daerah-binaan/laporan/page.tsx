@@ -1,7 +1,8 @@
 import { PageHeader } from '@/components/layout/page-header'
+import { EmptyState } from '@/components/data/states'
 import { ActionForm } from '@/components/forms/action-form'
 import { FormField } from '@/components/forms/form-field'
-import { withRequiredSessionTenant } from '@/lib/auth'
+import { withModuleGuard } from '@/lib/auth'
 import { listDaerahBinaan } from '@/modules/daerah-binaan/presentation/queries/list-daerah-binaan.query'
 import { createLaporanBulananAction } from '@/modules/daerah-binaan/presentation/actions/create-laporan-bulanan.action'
 
@@ -9,7 +10,8 @@ import { createLaporanBulananAction } from '@/modules/daerah-binaan/presentation
 export const instant = false
 
 export default async function DaerahBinaanLaporanPage() {
-  const daerah = await withRequiredSessionTenant(() => listDaerahBinaan())
+  const daerah = await withModuleGuard('daerah-binaan', 'read', () => listDaerahBinaan())
+  if (daerah === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
   const now = new Date()
   return (
     <div className="max-w-2xl space-y-4">

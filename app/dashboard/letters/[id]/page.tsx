@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { PageHeader } from '@/components/layout/page-header'
+import { EmptyState } from '@/components/data/states'
 import { StatusBadge } from '@/components/data/status-badge'
 import { getLetterById } from '@/modules/letter/presentation/queries/get-letter-by-id.query'
 import { submitForReviewAction } from '@/modules/letter/presentation/actions/submit-for-review.action'
@@ -18,6 +19,10 @@ export default async function LetterDetailPage({ params }: { params: Promise<{ i
   const { id } = await params
   const session = await getSession()
   if (!session) notFound()
+  const decision = await authorizePage(session, 'persuratan', 'read')
+  if (!decision.allowed) {
+    return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul persuratan." />
+  }
   const letter = await runWithSessionTenant(session, () => getLetterById(id, {
     id: session.user.id,
     role: session.user.role as Role,

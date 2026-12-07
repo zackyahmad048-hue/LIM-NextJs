@@ -1,4 +1,4 @@
-import { createApiHandler, jsonOk, jsonValidationError, buildMeta, requireApiKeyPermission } from '@/lib/api'
+import { createApiHandler, jsonOk, jsonValidationError, buildMeta, authorizeModulePermission } from '@/lib/api'
 import { listArticles, createArticleRecord } from '@/modules/cms/application/cms-operations'
 import { createArticleRequestSchema, listArticlesQuerySchema, toArticleDto, toArticleSummaryDto } from '@/modules/cms/presentation/dto/cms.dto'
 
@@ -17,7 +17,7 @@ export const POST = createApiHandler(
   { auth: 'required', rateLimit: { prefix: 'cms:articles:create', tokens: 20, window: '1 m' } },
   async ({ request, requestId, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'cms', 'write')
+    await authorizeModulePermission(principal, 'cms', 'create')
     const body = await request.json().catch(() => null)
     const parsed = createArticleRequestSchema.safeParse(body)
     if (!parsed.success) return jsonValidationError(parsed.error.flatten().fieldErrors, requestId)

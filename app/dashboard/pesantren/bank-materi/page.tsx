@@ -2,7 +2,7 @@ import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
 import { ActionForm } from '@/components/forms/action-form'
 import { FormField } from '@/components/forms/form-field'
-import { withRequiredSessionTenant } from '@/lib/auth'
+import { withModuleGuard } from '@/lib/auth'
 import { listBankMateri } from '@/modules/pesantren-ramadan/presentation/queries/list-sekolah-mitra.query'
 import { createBankMateriAction } from '@/modules/pesantren-ramadan/presentation/actions/create-bank-materi.action'
 
@@ -10,7 +10,8 @@ import { createBankMateriAction } from '@/modules/pesantren-ramadan/presentation
 export const instant = false
 
 export default async function PesantrenBankMateriPage() {
-  const rows = await withRequiredSessionTenant(() => listBankMateri())
+  const rows = await withModuleGuard('pesantren-ramadan', 'read', () => listBankMateri())
+  if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
   return (
     <div className="space-y-8">
       <PageHeader title="Pesantren Ramadan — Bank Materi" />

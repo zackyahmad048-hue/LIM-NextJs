@@ -1,4 +1,4 @@
-import { createApiHandler, jsonOk, jsonValidationError, requireApiKeyPermission } from '@/lib/api'
+import { createApiHandler, jsonOk, jsonValidationError, authorizeModulePermission } from '@/lib/api'
 import { listCategories, createCategoryRecord } from '@/modules/cms/application/cms-operations'
 import { createCategoryRequestSchema, toCategoryDto } from '@/modules/cms/presentation/dto/cms.dto'
 
@@ -14,7 +14,7 @@ export const POST = createApiHandler(
   { auth: 'required', rateLimit: { prefix: 'cms:categories:create', tokens: 20, window: '1 m' } },
   async ({ request, requestId, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'cms', 'write')
+    await authorizeModulePermission(principal, 'cms', 'create')
     const body = await request.json().catch(() => null)
     const parsed = createCategoryRequestSchema.safeParse(body)
     if (!parsed.success) return jsonValidationError(parsed.error.flatten().fieldErrors, requestId)

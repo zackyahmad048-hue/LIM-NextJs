@@ -2,7 +2,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createLetterSchema } from '@/modules/letter/domain/letter.schema'
 import { createLetterRecord } from '@/modules/letter/application/letter-operations'
 import type { ActionResult } from '@/types/api'
@@ -18,6 +18,10 @@ export async function createLetterAction(formData: FormData): Promise<ActionResu
 
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized', code: 'UNAUTHORIZED' }
+  const decision = await authorizePage(session, 'persuratan', 'create')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin membuat surat.', code: 'FORBIDDEN' }
+  }
 
   return runWithSessionTenant(session, async () => {
     try {

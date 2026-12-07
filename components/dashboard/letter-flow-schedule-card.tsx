@@ -121,7 +121,7 @@ interface PrayerTimeRowProps {
 function PrayerTimeRow({ name, time }: PrayerTimeRowProps) {
   return (
     <div className="flex justify-between">
-      <span className="text-sm text-muted-foreground">{name}</span>
+      <span className="text-sm text-foreground/80">{name}</span>
       <span className="text-sm font-medium text-foreground">{time}</span>
     </div>
   )

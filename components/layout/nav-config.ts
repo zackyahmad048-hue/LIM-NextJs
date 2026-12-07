@@ -18,6 +18,11 @@ export type NavIconKey =
   | 'falak'
   | 'security'
   | 'users'
+  | 'unit'
+  | 'periode'
+  | 'jabatan'
+  | 'penugasan'
+  | 'pengguna'
 
 interface NavItemDefinition {
   href?: string
@@ -69,23 +74,6 @@ const navDefinition: NavGroupDefinition[] = [
     label: 'Administrasi',
     items: [
       { href: '/dashboard/letters', label: 'Persuratan', icon: 'letters', module: 'persuratan', badge: 'letters' },
-      {
-        label: 'Database',
-        children: [
-          {
-            href: '/dashboard/safari/titik',
-            label: 'Data Safari Ramadan',
-            icon: 'safari',
-            module: 'safari',
-          },
-          {
-            href: '/dashboard/pesantren/sekolah-mitra',
-            label: 'Data Pesantren Ramadan',
-            icon: 'pesantren',
-            module: 'pesantren-ramadan',
-          },
-        ],
-      },
     ],
   },
   {
@@ -159,22 +147,13 @@ const navDefinition: NavGroupDefinition[] = [
   {
     label: 'Management',
     items: [
-      {
-        href: '/dashboard/cms/artikel',
-        label: 'CMS',
-        icon: 'cms',
-        match: '/dashboard/cms',
-        module: 'cms',
-        children: [
-          {
-            href: '/dashboard/falak/konfigurasi',
-            label: 'Falak',
-            icon: 'falak',
-            match: '/dashboard/falak',
-            module: 'falak',
-          },
-        ],
-      },
+      { href: '/dashboard/cms/artikel', label: 'CMS', icon: 'cms', match: '/dashboard/cms', module: 'cms' },
+      { href: '/dashboard/falak/konfigurasi', label: 'Falak', icon: 'falak', match: '/dashboard/falak', module: 'falak' },
+      { href: '/dashboard/unit', label: 'Unit Organisasi', icon: 'unit', match: '/dashboard/unit', module: 'kepengurusan' },
+      { href: '/dashboard/periode', label: 'Periode Khidmat', icon: 'periode', match: '/dashboard/periode', module: 'kepengurusan' },
+      { href: '/dashboard/jabatan', label: 'Jabatan', icon: 'jabatan', match: '/dashboard/jabatan', module: 'kepengurusan' },
+      { href: '/dashboard/penugasan-struktural', label: 'Penugasan Struktural', icon: 'penugasan', match: '/dashboard/penugasan-struktural', module: 'kepengurusan' },
+      { href: '/dashboard/pengguna', label: 'Pengguna', icon: 'users', match: '/dashboard/pengguna', module: 'pengguna' },
     ],
   },
 ]

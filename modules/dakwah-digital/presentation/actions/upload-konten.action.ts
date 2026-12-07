@@ -2,7 +2,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createKontenSchema } from '@/modules/dakwah-digital/domain/konten-dakwah.schema'
 import { createKontenRecord } from '@/modules/dakwah-digital/application/dakwah-operations'
 import { ApiError } from '@/lib/api/errors'
@@ -17,6 +17,10 @@ export async function uploadKontenAction(formData: FormData): Promise<ActionResu
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized' }
 
+  const decision = await authorizePage(session, 'dakwah-digital', 'create')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul dakwah-digital.', code: 'FORBIDDEN' }
+  }
   return runWithSessionTenant(session, async () => {
     try {
       const result = await createKontenRecord(parsed.data, {

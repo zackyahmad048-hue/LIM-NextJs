@@ -4,7 +4,7 @@
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { z } from 'zod'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { submitLaporanSchema } from '@/modules/wajib-khidmah/domain/laporan-mingguan.schema'
 import { submitLaporan, SubmitLaporanError } from '@/modules/wajib-khidmah/application/submit-laporan'
 import { PrismaLaporanRepository } from '@/modules/wajib-khidmah/infrastructure/prisma-laporan.repository'
@@ -35,6 +35,10 @@ export async function submitLaporanAction(
 
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized: Silakan login terlebih dahulu' }
+  const decision = await authorizePage(session, 'wajib-khidmah', 'create')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul wajib khidmah.', code: 'FORBIDDEN' }
+  }
 
   return runWithSessionTenant(session, async () => {
     const headersList = await headers()
@@ -74,6 +78,10 @@ export async function runCrossCheckAction(
 > {
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized' }
+  const decision = await authorizePage(session, 'wajib-khidmah', 'read')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul wajib khidmah.', code: 'FORBIDDEN' }
+  }
 
   const allowedRoles: Role[] = ['OWNER', 'ADMIN_SEKRETARIAT', 'TIM_WAJIB_KHIDMAH', 'PW', 'PC']
   if (!allowedRoles.includes(session.user.role)) {

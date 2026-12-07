@@ -2,8 +2,10 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { FileText, BookOpenCheck, Megaphone, MapPinned } from "lucide-react";
-import { StatusBadge } from "@/components/data/status-badge";
+import { Button } from "@/components/ui/button";
+import { StatusBadge, type StatusBadgeVariant } from "@/components/data/status-badge";
 import type { TaskRow, TaskModule } from "@/modules/shared/domain/task-queue.types";
 import { useMotionTransition } from "@/components/motion/create-motion-transition";
 
@@ -21,16 +23,24 @@ const taskModuleLabels: Record<TaskModule, string> = {
   safari: "Safari Ramadan",
 };
 
+export function taskStatusVariant(status: string): StatusBadgeVariant {
+  if (status === "REVIEW" || status.startsWith("PENDING_REVIEW") || status.startsWith("Pending Review")) return "info";
+  if (status === "APPROVED" || status === "SENT") return "success";
+  if (status === "Pending Approval") return "warning";
+  if (status.startsWith("Evaluasi BERAT")) return "danger";
+  if (status.startsWith("Evaluasi SEDANG")) return "warning";
+  if (status.startsWith("Evaluasi RINGAN")) return "info";
+  return "neutral";
+}
+
 interface TaskQueuePanelProps {
   rows: TaskRow[];
 }
 
 export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
   const t = useMotionTransition();
-
-  if (rows.length === 0) {
-    return null;
-  }
+  const router = useRouter();
+  const isEmpty = rows.length === 0;
 
   return (
     <motion.section
@@ -49,26 +59,36 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
         >
           Perlu tindakan Anda
         </motion.h2>
-        <motion.a
-          href="#kotak-tugas"
-          onClick={(e) => {
-            e.preventDefault();
-            const panel = document.getElementById("kotak-tugas-panel");
-            if (panel) {
-              panel.scrollIntoView({ behavior: "smooth" });
-            }
-          }}
-          className="text-xs text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary"
-        >
-          Buka Kotak Tugas
-        </motion.a>
+        {!isEmpty && (
+          <motion.a
+            href="#kotak-tugas"
+            onClick={(e) => {
+              e.preventDefault();
+              const panel = document.getElementById("kotak-tugas-panel");
+              if (panel) {
+                panel.scrollIntoView({ behavior: "smooth" });
+              }
+            }}
+            className="text-xs text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary"
+          >
+            Buka Kotak Tugas
+          </motion.a>
+        )}
       </div>
 
       <div
         id="kotak-tugas-panel"
         className="rounded-lg border bg-card/50 backdrop-blur-sm"
       >
-        <ul className="divide-y divide-border">
+        {isEmpty ? (
+          <div className="flex flex-col items-start gap-3 p-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <p>Semua tugas sudah tertangani. Belum ada yang perlu ditindaklanjuti.</p>
+            <Button variant="secondary" size="sm" onClick={() => router.refresh()}>
+              Perbarui data
+            </Button>
+          </div>
+        ) : (
+          <ul className="divide-y divide-border">
           {rows.map((row, index) => (
             <motion.li
               key={`${row.module}-${row.id}`}
@@ -83,7 +103,7 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
                   <span className="font-medium text-foreground">{row.summary}</span>
                 </div>
                 <div className="mt-1 flex items-center gap-2">
-                  <StatusBadge label={row.status} variant="warning" />
+                  <StatusBadge label={row.status} variant={taskStatusVariant(row.status)} />
                   <span className="text-xs text-muted-foreground">
                     {taskModuleLabels[row.module]}
                   </span>
@@ -93,13 +113,14 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
                 href={row.link}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="rounded-md px-2 py-1 text-xs font-medium text-primary hover:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-3 text-sm font-medium text-primary hover:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 Buka
               </motion.a>
             </motion.li>
           ))}
-        </ul>
+          </ul>
+        )}
       </div>
     </motion.section>
   );

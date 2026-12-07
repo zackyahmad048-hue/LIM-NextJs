@@ -1,4 +1,4 @@
-import { createApiHandler, jsonOk, jsonValidationError, requireApiKeyPermission } from '@/lib/api'
+import { createApiHandler, jsonOk, jsonValidationError, authorizeModulePermission } from '@/lib/api'
 import { approveJurnalRecord } from '@/modules/safari/application/safari-operations'
 import { getClientIp } from '@/lib/api/rate-limit'
 import { z } from 'zod'
@@ -13,7 +13,7 @@ export const POST = createApiHandler(
   { auth: 'required', idempotent: true, rateLimit: { prefix: 'safari:jurnal:approve', tokens: 20, window: '1 m' } },
   async ({ request, requestId, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'safari', 'write')
+    await authorizeModulePermission(principal, 'safari', 'approve')
     const body = await request.json().catch(() => null)
     const parsed = bodySchema.safeParse(body)
     if (!parsed.success) return jsonValidationError(parsed.error.flatten().fieldErrors, requestId)

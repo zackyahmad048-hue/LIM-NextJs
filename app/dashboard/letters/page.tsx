@@ -1,9 +1,8 @@
 import Link from 'next/link'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { PageHeader } from '@/components/layout/page-header'
 import { StatusBadge } from '@/components/data/status-badge'
 import { EmptyState } from '@/components/data/states'
-import { canAccessModule } from '@/modules/authentication/domain/permissions'
 import { listLetters } from '@/modules/letter/presentation/queries/list-letters.query'
 import type { Role, AccountType } from '@/generated/client'
 import { letterStatusVariant } from '@/modules/letter/presentation/letter-status-variant'
@@ -13,8 +12,16 @@ export const instant = false
 
 export default async function LettersPage() {
   const session = await getSession()
-  const role = session?.user.role as Role | undefined
-  if (!session || !role || !canAccessModule(role, 'persuratan')) {
+  if (!session) {
+    return (
+      <div className="space-y-4">
+        <PageHeader title="Persuratan" description="Daftar surat" />
+        <EmptyState title="Tidak ada akses" description="Silakan login terlebih dahulu." />
+      </div>
+    )
+  }
+  const decision = await authorizePage(session, 'persuratan', 'read')
+  if (!decision.allowed) {
     return (
       <div className="space-y-4">
         <PageHeader title="Persuratan" description="Daftar surat" />
@@ -25,7 +32,7 @@ export default async function LettersPage() {
 
   const result = await runWithSessionTenant(session, () => listLetters({}, {
     id: session.user.id,
-    role,
+    role: session.user.role as Role,
     accountType: session.user.accountType as AccountType | undefined,
   }))
   const rows = result.items

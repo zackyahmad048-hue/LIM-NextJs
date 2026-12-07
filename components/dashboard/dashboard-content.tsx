@@ -2,12 +2,14 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import { ModuleCard } from "@/components/dashboard/module-card";
 import { KPISection } from "@/components/dashboard/kpi-section";
+import { StatCard } from "@/components/dashboard/stat-card";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { TaskQueuePanel } from "@/components/dashboard/task-queue-panel";
 import { LetterFlowCard, PrayerScheduleCard } from "@/components/dashboard/letter-flow-schedule-card";
-import { ProgramLapanganSection } from "@/components/dashboard/program-lapangan-section";
 import { StatusDistributionChart } from "@/components/data/status-distribution-chart";
 import {
   MODULE_KPI_TITLES,
@@ -43,8 +45,8 @@ interface DashboardContentProps {
   kpiError?: string | null;
   gregorian: string;
   hijriLabel: string;
+  refreshedAt: string;
   taskQueue?: TaskRow[];
-  programLapanganKpis?: ModuleKpiResult[];
   letterFlow?: {
     days: { diketik: number; review: number; approved: number; terkirim: number }[];
     totals: { diketik: number; review: number; approved: number; terkirim: number };
@@ -128,12 +130,13 @@ export function DashboardContent({
   kpiError,
   gregorian,
   hijriLabel,
+  refreshedAt,
   taskQueue,
-  programLapanganKpis,
   letterFlow,
   prayerSchedule,
 }: DashboardContentProps) {
   const t = useMotionTransition();
+  const router = useRouter();
 
   return (
     <div className="space-y-8">
@@ -144,6 +147,10 @@ export function DashboardContent({
         hijriLabel={hijriLabel}
       />
 
+      <p className="text-xs text-muted-foreground">Diperbarui pukul {refreshedAt} WIB</p>
+
+      {taskQueue && <TaskQueuePanel rows={taskQueue} />}
+
       <section aria-label="Indikator kinerja" className="space-y-6">
         {kpiError ? (
           <motion.div
@@ -151,9 +158,12 @@ export function DashboardContent({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={t(0.05)}
-            className="rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+            className="flex flex-col items-start gap-3 rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between"
           >
-            {kpiError}
+            <p>Indikator kinerja tidak dapat dimuat.</p>
+            <Button variant="secondary" size="sm" onClick={() => router.refresh()}>
+              Coba lagi
+            </Button>
           </motion.div>
         ) : kpis.length === 0 ? (
           <motion.div
@@ -165,21 +175,40 @@ export function DashboardContent({
             Indikator kinerja tidak tersedia
           </motion.div>
         ) : (
-          kpis.map((kpi) => (
-            <KPISection
-              key={kpi.module}
-              title={MODULE_KPI_TITLES[kpi.module]}
-              kpi={kpi.items}
-              icon={kpiIcons[kpi.module]}
-              summaryChart={buildSummaryChart(kpi.module, kpi.items)}
-            />
-          ))
+          <>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {kpis.slice(0, 4).flatMap((kpi) => {
+                const item = kpi.items[0];
+                if (!item) return [];
+                return [
+                  <StatCard
+                    key={kpi.module}
+                    title={item.label}
+                    value={item.value}
+                    icon={kpiIcons[kpi.module]}
+                  />,
+                ];
+              })}
+            </div>
+            <details className="rounded-lg border border-border bg-card/40 px-4 py-3 text-sm">
+              <summary className="cursor-pointer font-medium text-foreground">
+                Detail per modul
+              </summary>
+              <div className="mt-4 space-y-6">
+                {kpis.map((kpi) => (
+                  <KPISection
+                    key={kpi.module}
+                    title={MODULE_KPI_TITLES[kpi.module]}
+                    kpi={kpi.items}
+                    icon={kpiIcons[kpi.module]}
+                    summaryChart={buildSummaryChart(kpi.module, kpi.items)}
+                  />
+                ))}
+              </div>
+            </details>
+          </>
         )}
       </section>
-
-      {role && !kpiError && (
-        <ProgramLapanganSection role={role} kpis={programLapanganKpis ?? kpis} />
-      )}
 
       {/* Right column cards: Letter Flow and Prayer Schedule */}
       <section aria-label="Ringkasan tambahan" className="grid gap-4 md:grid-cols-2">
@@ -219,8 +248,6 @@ export function DashboardContent({
           </div>
         )}
       </section>
-
-      {taskQueue && <TaskQueuePanel rows={taskQueue} />}
     </div>
   );
 }

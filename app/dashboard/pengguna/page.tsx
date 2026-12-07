@@ -8,6 +8,7 @@ import { getSession, runWithSessionTenant } from '@/lib/auth'
 import { formatRoleLabel } from '@/components/layout/nav-config'
 import { CREATABLE_ROLES } from '@/modules/authentication/domain/user.schema'
 import { listUsers } from '@/modules/authentication/application/list-users'
+import { auditOrgAccountsAction } from '@/modules/authentication/presentation/actions/audit-org-accounts.action'
 import { createUserAction } from '@/modules/authentication/presentation/actions/create-user.action'
 import type { LIMSession } from '@/types/auth'
 
@@ -20,6 +21,8 @@ export default async function PenggunaPage() {
   if (!session || session.user.role !== 'OWNER') redirect('/dashboard')
 
   const users = await runWithSessionTenant(session, () => listUsers())
+  const audit = await auditOrgAccountsAction()
+  const orphans = audit.data ?? []
 
   return (
     <div className="space-y-8">
@@ -52,6 +55,9 @@ export default async function PenggunaPage() {
                 <option value="ORGANIZATIONAL">Organisasi (PW/PC/Pondok/Lembaga)</option>
               </select>
             </FormField>
+            <FormField label="Unit (wajib PW/PC/Pondok)" name="unitId">
+              <input name="unitId" placeholder="cuid unit" className="w-full rounded-md border bg-transparent px-3 py-2" />
+            </FormField>
           </div>
         </ActionForm>
       </section>
@@ -74,6 +80,26 @@ export default async function PenggunaPage() {
                     {user.accountType === 'ORGANIZATIONAL' ? 'Organisasi' : 'Personal'}
                   </span>
                 </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-medium">Audit: Akun Organisasi Tanpa Unit</h2>
+        <p className="text-sm text-muted-foreground">Akun dengan tipe Organisasi yang belum terhubung ke unit. Hanya laporan — unit belum ditebak.</p>
+        {orphans.length === 0 ? (
+          <EmptyState title="Tidak ada akun organisasi tanpa unit" />
+        ) : (
+          <ul className="rounded-lg border divide-y text-sm">
+            {orphans.map((u) => (
+              <li key={u.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
+                <div className="min-w-0">
+                  <p className="font-medium truncate">{u.name || '—'}</p>
+                  <p className="text-xs text-muted-foreground truncate">{u.email} · {u.role}</p>
+                </div>
+                <span className="text-xs text-muted-foreground">{u.createdAt.toLocaleDateString('id-ID')}</span>
               </li>
             ))}
           </ul>

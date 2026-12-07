@@ -42,14 +42,14 @@ describe('getNavGroups', () => {
   })
 
   describe('Administrasi group', () => {
-    it('should have Persuratan and Database under Administrasi', () => {
+    it('should have Persuratan under Administrasi (Database grup dihapus)', () => {
       const groups = getNavGroups('OWNER')
       const administrasiGroup = groups.find((g) => g.label === 'Administrasi')
 
       expect(administrasiGroup).toBeDefined()
       const labels = administrasiGroup!.items.map((i) => i.label)
       expect(labels).toContain('Persuratan')
-      expect(labels).toContain('Database')
+      expect(labels).not.toContain('Database')
     })
 
     it('should have Persuratan badge', () => {
@@ -59,30 +59,11 @@ describe('getNavGroups', () => {
       expect(persuratanItem?.badge).toBeUndefined()
     })
 
-    it('should show Database children: Data Safari Ramadan and Data Pesantren Ramadan', () => {
-      const groups = getNavGroups('OWNER')
-      const databaseItem = groups.find((g) => g.label === 'Administrasi')?.items.find((i) => i.label === 'Database')
-
-      expect(databaseItem).toBeDefined()
-      expect(databaseItem?.children).toBeDefined()
-      expect(databaseItem?.children?.map((c) => c.label)).toContain('Data Safari Ramadan')
-      expect(databaseItem?.children?.map((c) => c.label)).toContain('Data Pesantren Ramadan')
-    })
-
-    it('should hide persuratan from role without permission', () => {
+    it('should hide Administrasi from role without persuratan permission', () => {
       const groups = getNavGroups('GURU_BANTU')
       const administrasiGroup = groups.find((g) => g.label === 'Administrasi')
 
-      // GURU_BANTU has no persuratan or safari/pesantren access, so Administrasi is hidden
       expect(administrasiGroup).toBeUndefined()
-    })
-
-    it('should show Database children for roles with safari/pesantren access', () => {
-      const groups = getNavGroups('PW')
-      const administrasiGroup = groups.find((g) => g.label === 'Administrasi')
-
-      // PW has both safari and pesantren access
-      expect(administrasiGroup?.items.some((i) => i.label === 'Database')).toBe(true)
     })
   })
 
@@ -146,23 +127,25 @@ describe('getNavGroups', () => {
       expect(managementGroup).toBeDefined()
       const cmsItem = managementGroup!.items.find((i) => i.label === 'CMS')
       expect(cmsItem).toBeDefined()
+      expect(cmsItem?.children).toBeUndefined()
     })
 
-    it('should have Falak as child of CMS', () => {
+    it('should have Falak as direct item under Management (keluar dari CMS)', () => {
       const groups = getNavGroups('OWNER')
-      const cmsItem = groups.find((g) => g.label === 'Management')?.items.find((i) => i.label === 'CMS')
+      const managementGroup = groups.find((g) => g.label === 'Management')
 
-      expect(cmsItem).toBeDefined()
-      expect(cmsItem?.children).toBeDefined()
-      expect(cmsItem?.children?.map((c) => c.label)).toContain('Falak')
+      expect(managementGroup).toBeDefined()
+      const falakItem = managementGroup!.items.find((i) => i.label === 'Falak')
+      expect(falakItem).toBeDefined()
     })
 
-    it('should show CMS to GURU_BANTU via falak child access', () => {
+    it('should show Falak but not CMS to GURU_BANTU', () => {
       const groups = getNavGroups('GURU_BANTU')
-      const cmsItem = groups.find((g) => g.label === 'Management')?.items.find((i) => i.label === 'CMS')
+      const managementGroup = groups.find((g) => g.label === 'Management')
 
-      // GURU_BANTU has falak access, so CMS (parent of Falak) should be shown
-      expect(cmsItem).toBeDefined()
+      expect(managementGroup).toBeDefined()
+      expect(managementGroup!.items.find((i) => i.label === 'Falak')).toBeDefined()
+      expect(managementGroup!.items.find((i) => i.label === 'CMS')).toBeUndefined()
     })
 
     it('should show CMS to CONTENT_MANAGER via direct module access', () => {
@@ -174,12 +157,13 @@ describe('getNavGroups', () => {
       expect(cmsItem).toBeDefined()
     })
 
-    it('should hide Falak from role without falak permission', () => {
-      const groups = getNavGroups('TIM_WAJIB_KHIDMAH')
-      const cmsItem = groups.find((g) => g.label === 'Management')?.items.find((i) => i.label === 'CMS')
+    it('should hide Falak from role without falak permission (CONTENT_MANAGER hanya lihat CMS)', () => {
+      const groups = getNavGroups('CONTENT_MANAGER')
+      const managementGroup = groups.find((g) => g.label === 'Management')
 
-      // TIM_WAJIB_KHIDMAH does not have falak or cms access at dashboard menu level
-      expect(cmsItem).toBeUndefined()
+      expect(managementGroup).toBeDefined()
+      expect(managementGroup!.items.find((i) => i.label === 'CMS')).toBeDefined()
+      expect(managementGroup!.items.find((i) => i.label === 'Falak')).toBeUndefined()
     })
 
     it('should hide Management group when no items accessible', () => {

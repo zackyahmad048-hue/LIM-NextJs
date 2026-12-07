@@ -2,7 +2,7 @@
 'use server'
 
 import { revalidatePath, updateTag } from 'next/cache'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createArticleSchema } from '@/modules/cms/domain/article.schema'
 import { createArticleRecord } from '@/modules/cms/application/cms-operations'
 import { ApiError } from '@/lib/api/errors'
@@ -17,6 +17,10 @@ export async function createArticleAction(formData: FormData): Promise<ActionRes
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized' }
 
+  const decision = await authorizePage(session, 'cms', 'create')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul cms.', code: 'FORBIDDEN' }
+  }
   return runWithSessionTenant(session, async () => {
     try {
       const result = await createArticleRecord(parsed.data, {

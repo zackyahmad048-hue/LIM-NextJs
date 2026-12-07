@@ -3,7 +3,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { Role } from '@/generated/client'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { updateMediasiSchema } from '@/modules/wajib-khidmah/domain/evaluasi.schema'
 import { updateMediasi, EvaluasiError } from '@/modules/wajib-khidmah/application/evaluasi-kasus'
 import { PrismaEvaluasiRepository } from '@/modules/wajib-khidmah/infrastructure/prisma-evaluasi.repository'
@@ -20,6 +20,10 @@ export async function updateMediasiAction(formData: FormData): Promise<ActionRes
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized' }
 
+  const decision = await authorizePage(session, 'wajib-khidmah', 'update')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul wajib-khidmah.', code: 'FORBIDDEN' }
+  }
   return runWithSessionTenant(session, async () => {    if (!ALLOWED.includes(session.user.role)) return { success: false, error: 'Forbidden' }
 
     try {

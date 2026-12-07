@@ -21,15 +21,15 @@ export function DashboardHeader({ email, role, gregorian, hijriLabel }: Dashboar
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-white">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             Konsol Pusat
           </h1>
-          <p className="mt-1 text-sm text-white/70">
+          <p className="mt-1 text-sm text-muted-foreground">
             Masuk sebagai {email}
           </p>
         </div>
         {canCreateLetter && (
-          <Link href="/dashboard/letters/new" className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground hover:bg-primary/80">
+          <Link href="/dashboard/letters/new" className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground hover:bg-primary/80">
             <PlusIcon className="h-4 w-4" />
             Buat surat
           </Link>
