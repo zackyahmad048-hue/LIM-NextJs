@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main, dev, integration/dashboard-konsol-pusat]
   pull_request:
-    branches: [main, dev]
+    branches: [main, dev, integration/dashboard-konsol-pusat]
 
 jobs:
   quality:
