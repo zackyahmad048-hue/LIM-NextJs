@@ -14,6 +14,8 @@ import {
   BAHASA_PENGANTAR_LABEL,
   JENIS_PENDIDIKAN,
   JENIS_PENDIDIKAN_LABEL,
+  JENIS_KEAHLIAN,
+  JENIS_KEAHLIAN_LABEL,
   LOKASI_MADRASAH,
   LOKASI_MADRASAH_LABEL,
   STATUS_PERAN,
@@ -240,7 +242,13 @@ export function PermohonanForm() {
 
       <Section number="5" title="Kebutuhan guru bantu" description="Apa yang akan diamanatkan kepada guru yang dikirim.">
         <CountField name="jumlahGuruDiminta" label="Jumlah guru yang diminta" min={1} errors={errors} />
-        <div className="hidden md:block" />
+        <ChoiceGroup
+          type="radio"
+          name="jenisKeahlian"
+          legend="Jenis keahlian guru"
+          options={JENIS_KEAHLIAN.map((v) => ({ value: v, label: JENIS_KEAHLIAN_LABEL[v] }))}
+          errors={errors}
+        />
         <Field name="tugasDiamanatkan" label="Tugas yang diamanatkan" errors={errors} className="md:col-span-2">
           {(p) => <Textarea {...p} rows={3} className="min-h-24" />}
         </Field>

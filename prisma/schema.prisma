@@ -50,20 +50,20 @@ enum AccountType {
 // ============================================
 
 model User {
-  id            String      @id @default(cuid())
-  name          String?
-  email         String      @unique
-  emailVerified Boolean     @default(false)
-  image         String?
-  role          Role        @default(GURU_BANTU)
-  accountType   AccountType @default(PERSONAL)
-  twoFactorEnabled Boolean  @default(false)
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
-  deletedAt     DateTime?
-  sessions      Session[]
-  accounts      Account[]
-  twoFactors    TwoFactor[]
+  id               String      @id @default(cuid())
+  name             String?
+  email            String      @unique
+  emailVerified    Boolean     @default(false)
+  image            String?
+  role             Role        @default(GURU_BANTU)
+  accountType      AccountType @default(PERSONAL)
+  twoFactorEnabled Boolean     @default(false)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  deletedAt        DateTime?
+  sessions         Session[]
+  accounts         Account[]
+  twoFactors       TwoFactor[]
 
   guruBantuProfile            GuruBantuProfile?
   organizationalAccount       OrganizationalAccount?
@@ -92,6 +92,7 @@ model User {
   lembagaUpdated              Lembaga[]              @relation("LembagaUpdater")
   daerahBinaanPic             DaerahBinaan[]
   penugasanDitanggung         Penugasan[]            @relation("DosenPenanggung")
+  penugasanPengawas           Penugasan[]            @relation("MandatPengawas")
   penugasanDibuat             Penugasan[]            @relation("PenugasanCreator")
   penugasanDiperbarui         Penugasan[]            @relation("PenugasanUpdater")
   laporanMingguanDibuat       LaporanMingguan[]      @relation("LaporanMingguanCreator")
@@ -174,8 +175,8 @@ model UnitOrganisasi {
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
 
-  parent                UnitOrganisasi?         @relation("UnitOrganisasiHierarchy", fields: [parentId], references: [id])
-  children              UnitOrganisasi[]        @relation("UnitOrganisasiHierarchy")
+  parent                UnitOrganisasi?        @relation("UnitOrganisasiHierarchy", fields: [parentId], references: [id])
+  children              UnitOrganisasi[]       @relation("UnitOrganisasiHierarchy")
   jabatan               Jabatan[]
   organizationalAccount OrganizationalAccount?
   lembaga               Lembaga[]
@@ -342,6 +343,12 @@ enum BahasaPengantar {
   LAINNYA
 }
 
+enum JenisKeahlian {
+  SALAF
+  MODERN
+  LAINNYA
+}
+
 enum KategoriLembaga {
   EKSTERNAL
   INTERNAL
@@ -443,7 +450,7 @@ model Lembaga {
 }
 
 model Penugasan {
-  id                String @id @default(cuid())
+  id                String  @id @default(cuid())
   guruBantuId       String
   lembagaId         String
   dosenPenanggungId String
@@ -451,8 +458,10 @@ model Penugasan {
 
   tanggalMulai         DateTime
   tanggalSelesai       DateTime?
+  tanggalSeleksi       DateTime?
   status               StatusPenugasan @default(DIAJUKAN)
   targetJamaahMingguan Int?
+  mandatPengawasId     String?
 
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
@@ -464,6 +473,7 @@ model Penugasan {
   guruBantu        GuruBantuProfile  @relation(fields: [guruBantuId], references: [id], onDelete: Cascade)
   lembaga          Lembaga           @relation(fields: [lembagaId], references: [id], onDelete: Cascade)
   dosenPenanggung  User              @relation("DosenPenanggung", fields: [dosenPenanggungId], references: [id])
+  mandatPengawas   User?             @relation("MandatPengawas", fields: [mandatPengawasId], references: [id])
   createdBy        User?             @relation("PenugasanCreator", fields: [createdById], references: [id])
   updatedBy        User?             @relation("PenugasanUpdater", fields: [updatedById], references: [id])
   laporanMingguan  LaporanMingguan[]
@@ -477,12 +487,13 @@ model Penugasan {
   @@index([unitId])
   @@index([status])
   @@index([dosenPenanggungId])
+  @@index([mandatPengawasId])
   @@index([createdById])
   @@index([updatedById])
 }
 
 model LaporanMingguan {
-  id          String @id @default(cuid())
+  id          String  @id @default(cuid())
   penugasanId String
   pelaporId   String
   rolePelapor Role
@@ -531,13 +542,13 @@ enum StatusAbsensi {
 }
 
 model AbsensiHarian {
-  id           String    @id @default(cuid())
+  id           String        @id @default(cuid())
   penugasanId  String
   userId       String
   tanggal      DateTime
   status       StatusAbsensi @default(HADIR)
   jumlahJamaah Int?
-  keterangan   String? @db.Text
+  keterangan   String?       @db.Text
 
   penugasan Penugasan @relation(fields: [penugasanId], references: [id], onDelete: Cascade)
   user      User      @relation(fields: [userId], references: [id])
@@ -584,7 +595,7 @@ model EvaluasiKasus {
 }
 
 model EvaluasiInduk {
-  id          String @id @default(cuid())
+  id          String  @id @default(cuid())
   penugasanId String
   lembagaId   String
   unitId      String?
@@ -643,6 +654,7 @@ model PermohonanGuruBantu {
   jenisPendidikan     JenisPendidikan[]
   bahasaKitab         BahasaKitab[]
   bahasaPengantar     BahasaPengantar[]
+  jenisKeahlian       JenisKeahlian
   jumlahPengurusPutra Int
   jumlahPengurusPutri Int
   jumlahSantriPutra   Int
@@ -655,6 +667,7 @@ model PermohonanGuruBantu {
   filePdfUrl         String
 
   statusPermohonan StatusPenugasan @default(DIAJUKAN)
+  tahunAjaranId    String?
   diajukanOlehId   String?
   createdAt        DateTime        @default(now())
   updatedAt        DateTime        @updatedAt
@@ -662,10 +675,12 @@ model PermohonanGuruBantu {
   unit         UnitOrganisasi?     @relation(fields: [unitId], references: [id])
   lembaga      Lembaga?            @relation(fields: [lembagaId], references: [id])
   diajukanOleh User?               @relation(fields: [diajukanOlehId], references: [id])
+  tahunAjaran  TahunAjaran?        @relation("PermohonanTahunAjaran", fields: [tahunAjaranId], references: [id])
   riwayat      RiwayatPermohonan[]
 
   @@index([lembagaId])
   @@index([unitId])
+  @@index([tahunAjaranId])
   @@index([statusPermohonan])
   @@index([diajukanOlehId])
 }
@@ -758,12 +773,12 @@ model Letter {
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
-  createdBy  User           @relation("LetterCreator", fields: [createdById], references: [id])
-  reviewedBy User?          @relation("LetterReviewer", fields: [reviewedById], references: [id])
-  approvedBy User?          @relation("LetterApprover", fields: [approvedById], references: [id])
-  updatedBy  User?          @relation("LetterUpdater", fields: [updatedById], references: [id])
+  createdBy  User            @relation("LetterCreator", fields: [createdById], references: [id])
+  reviewedBy User?           @relation("LetterReviewer", fields: [reviewedById], references: [id])
+  approvedBy User?           @relation("LetterApprover", fields: [approvedById], references: [id])
+  updatedBy  User?           @relation("LetterUpdater", fields: [updatedById], references: [id])
   unit       UnitOrganisasi? @relation(fields: [unitId], references: [id])
-  period     LetterPeriod?  @relation(fields: [periodId], references: [id])
+  period     LetterPeriod?   @relation(fields: [periodId], references: [id])
   periodId   String?
 
   logs LetterLog[]
@@ -1253,7 +1268,7 @@ model UmpanBalikPusat {
 }
 
 model UmpanBalikPeserta {
-  id          String   @id @default(cuid())
+  id          String @id @default(cuid())
   penugasanId String
 
   jumlahResponden   Int
@@ -1433,16 +1448,20 @@ enum SumberRiwayat {
 }
 
 model TahunAjaran {
-  id           String   @id @default(cuid())
-  tahun        String   @unique
-  tahunMulai   Int
-  tahunSelesai Int
-  namaAngkatan String?
-  isActive     Boolean  @default(false)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @default(now()) @updatedAt
+  id                      String    @id @default(cuid())
+  tahun                   String    @unique
+  tahunMulai              Int
+  tahunSelesai            Int
+  namaAngkatan            String?
+  isActive                Boolean   @default(false)
+  tanggalBukaPendaftaran  DateTime?
+  tanggalTutupPendaftaran DateTime?
+  tanggalSeleksiLembaga   DateTime?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @default(now()) @updatedAt
 
-  riwayat RiwayatPermohonan[]
+  riwayat    RiwayatPermohonan[]
+  permohonan PermohonanGuruBantu[] @relation("PermohonanTahunAjaran")
 
   @@index([isActive])
 }

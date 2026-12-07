@@ -111,6 +111,13 @@ const navDefinition: NavGroupDefinition[] = [
             match: '/dashboard/wajib-khidmah/evaluasi',
             module: 'wajib-khidmah',
           },
+          {
+            href: '/dashboard/wajib-khidmah/jadwal',
+            label: 'Jadwal tahun ajaran',
+            icon: 'wajib-khidmah',
+            match: '/dashboard/wajib-khidmah/jadwal',
+            module: 'wajib-khidmah',
+          },
         ],
       },
       {

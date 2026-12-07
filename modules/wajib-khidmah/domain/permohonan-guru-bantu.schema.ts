@@ -19,6 +19,7 @@ export const JENIS_PENDIDIKAN = [
 ] as const
 export const BAHASA_KITAB = ['JAWA', 'MADURA', 'SUNDA', 'LAINNYA'] as const
 export const BAHASA_PENGANTAR = ['INDONESIA', 'LAINNYA'] as const
+export const JENIS_KEAHLIAN = ['SALAF', 'MODERN', 'LAINNYA'] as const
 
 export const STATUS_PERAN_LABEL: Record<(typeof STATUS_PERAN)[number], string> = {
   ALUMNI_LIRBOYO: 'Alumni Lirboyo',
@@ -51,6 +52,11 @@ export const BAHASA_KITAB_LABEL: Record<(typeof BAHASA_KITAB)[number], string> =
 }
 export const BAHASA_PENGANTAR_LABEL: Record<(typeof BAHASA_PENGANTAR)[number], string> = {
   INDONESIA: 'Indonesia',
+  LAINNYA: 'Lainnya',
+}
+export const JENIS_KEAHLIAN_LABEL: Record<(typeof JENIS_KEAHLIAN)[number], string> = {
+  SALAF: 'Salaf',
+  MODERN: 'Modern',
   LAINNYA: 'Lainnya',
 }
 
@@ -174,6 +180,7 @@ export const submitPermohonanGuruBantuSchema = z
     jenisPendidikan: z.array(z.enum(JENIS_PENDIDIKAN)).min(1, 'Pilih minimal satu jenis pendidikan'),
     bahasaKitab: z.array(z.enum(BAHASA_KITAB)).min(1, 'Pilih minimal satu bahasa makna kitab'),
     bahasaPengantar: z.array(z.enum(BAHASA_PENGANTAR)).min(1, 'Pilih minimal satu bahasa pengantar'),
+    jenisKeahlian: z.enum(JENIS_KEAHLIAN, { error: 'Pilih jenis keahlian calon guru' }),
     jumlahPengurusPutra: jumlah('Jumlah pengurus putra'),
     jumlahPengurusPutri: jumlah('Jumlah pengurus putri'),
     jumlahSantriPutra: jumlah('Jumlah santri putra'),

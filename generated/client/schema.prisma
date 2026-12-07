@@ -92,6 +92,7 @@ model User {
   lembagaUpdated              Lembaga[]              @relation("LembagaUpdater")
   daerahBinaanPic             DaerahBinaan[]
   penugasanDitanggung         Penugasan[]            @relation("DosenPenanggung")
+  penugasanPengawas           Penugasan[]            @relation("MandatPengawas")
   penugasanDibuat             Penugasan[]            @relation("PenugasanCreator")
   penugasanDiperbarui         Penugasan[]            @relation("PenugasanUpdater")
   laporanMingguanDibuat       LaporanMingguan[]      @relation("LaporanMingguanCreator")
@@ -342,6 +343,12 @@ enum BahasaPengantar {
   LAINNYA
 }
 
+enum JenisKeahlian {
+  SALAF
+  MODERN
+  LAINNYA
+}
+
 enum KategoriLembaga {
   EKSTERNAL
   INTERNAL
@@ -451,8 +458,10 @@ model Penugasan {
 
   tanggalMulai         DateTime
   tanggalSelesai       DateTime?
+  tanggalSeleksi       DateTime?
   status               StatusPenugasan @default(DIAJUKAN)
   targetJamaahMingguan Int?
+  mandatPengawasId     String?
 
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
@@ -464,6 +473,7 @@ model Penugasan {
   guruBantu        GuruBantuProfile  @relation(fields: [guruBantuId], references: [id], onDelete: Cascade)
   lembaga          Lembaga           @relation(fields: [lembagaId], references: [id], onDelete: Cascade)
   dosenPenanggung  User              @relation("DosenPenanggung", fields: [dosenPenanggungId], references: [id])
+  mandatPengawas   User?             @relation("MandatPengawas", fields: [mandatPengawasId], references: [id])
   createdBy        User?             @relation("PenugasanCreator", fields: [createdById], references: [id])
   updatedBy        User?             @relation("PenugasanUpdater", fields: [updatedById], references: [id])
   laporanMingguan  LaporanMingguan[]
@@ -477,6 +487,7 @@ model Penugasan {
   @@index([unitId])
   @@index([status])
   @@index([dosenPenanggungId])
+  @@index([mandatPengawasId])
   @@index([createdById])
   @@index([updatedById])
 }
@@ -643,6 +654,7 @@ model PermohonanGuruBantu {
   jenisPendidikan     JenisPendidikan[]
   bahasaKitab         BahasaKitab[]
   bahasaPengantar     BahasaPengantar[]
+  jenisKeahlian       JenisKeahlian
   jumlahPengurusPutra Int
   jumlahPengurusPutri Int
   jumlahSantriPutra   Int
@@ -655,6 +667,7 @@ model PermohonanGuruBantu {
   filePdfUrl         String
 
   statusPermohonan StatusPenugasan @default(DIAJUKAN)
+  tahunAjaranId    String?
   diajukanOlehId   String?
   createdAt        DateTime        @default(now())
   updatedAt        DateTime        @updatedAt
@@ -662,10 +675,12 @@ model PermohonanGuruBantu {
   unit         UnitOrganisasi?     @relation(fields: [unitId], references: [id])
   lembaga      Lembaga?            @relation(fields: [lembagaId], references: [id])
   diajukanOleh User?               @relation(fields: [diajukanOlehId], references: [id])
+  tahunAjaran  TahunAjaran?        @relation("PermohonanTahunAjaran", fields: [tahunAjaranId], references: [id])
   riwayat      RiwayatPermohonan[]
 
   @@index([lembagaId])
   @@index([unitId])
+  @@index([tahunAjaranId])
   @@index([statusPermohonan])
   @@index([diajukanOlehId])
 }
@@ -1433,16 +1448,20 @@ enum SumberRiwayat {
 }
 
 model TahunAjaran {
-  id           String   @id @default(cuid())
-  tahun        String   @unique
-  tahunMulai   Int
-  tahunSelesai Int
-  namaAngkatan String?
-  isActive     Boolean  @default(false)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @default(now()) @updatedAt
+  id                      String    @id @default(cuid())
+  tahun                   String    @unique
+  tahunMulai              Int
+  tahunSelesai            Int
+  namaAngkatan            String?
+  isActive                Boolean   @default(false)
+  tanggalBukaPendaftaran  DateTime?
+  tanggalTutupPendaftaran DateTime?
+  tanggalSeleksiLembaga   DateTime?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @default(now()) @updatedAt
 
-  riwayat RiwayatPermohonan[]
+  riwayat    RiwayatPermohonan[]
+  permohonan PermohonanGuruBantu[] @relation("PermohonanTahunAjaran")
 
   @@index([isActive])
 }

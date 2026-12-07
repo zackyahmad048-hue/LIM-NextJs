@@ -12,6 +12,7 @@ export function listPermohonanPending(limit = 50) {
       kabupatenKota: true,
       provinsi: true,
       jumlahGuruDiminta: true,
+      jenisKeahlian: true,
       createdAt: true,
     },
   })

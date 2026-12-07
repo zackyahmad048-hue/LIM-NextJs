@@ -3,6 +3,7 @@ import { EmptyState } from '@/components/data/states'
 import { getSession, runWithSessionTenant } from '@/lib/auth'
 import { getWkActionsForRole } from '@/modules/authorization/domain/matrix'
 import { listPermohonanPending } from '@/modules/wajib-khidmah/presentation/queries/list-permohonan.query'
+import { JENIS_KEAHLIAN_LABEL } from '@/modules/wajib-khidmah/domain/permohonan-guru-bantu.schema'
 import { ReviewPermohonanDialog } from './review-permohonan-dialog'
 
 export const instant = false
@@ -37,6 +38,7 @@ export default async function WkPermohonanPage() {
                 <th className="p-3">Lembaga</th>
                 <th className="p-3">Wilayah</th>
                 <th className="p-3">Jumlah GB</th>
+                <th className="p-3">Keahlian</th>
                 <th className="p-3">Tanggal</th>
                 <th className="p-3">Aksi</th>
               </tr>
@@ -47,6 +49,7 @@ export default async function WkPermohonanPage() {
                   <td className="p-3 font-medium">{row.namaLembagaPendidikan}</td>
                   <td className="p-3">{row.kabupatenKota}, {row.provinsi}</td>
                   <td className="p-3">{row.jumlahGuruDiminta}</td>
+                  <td className="p-3">{JENIS_KEAHLIAN_LABEL[row.jenisKeahlian]}</td>
                   <td className="p-3">{dateFormat.format(row.createdAt)}</td>
                   <td className="p-3">
                     <ReviewPermohonanDialog permohonanId={row.id} namaLembaga={row.namaLembagaPendidikan} />

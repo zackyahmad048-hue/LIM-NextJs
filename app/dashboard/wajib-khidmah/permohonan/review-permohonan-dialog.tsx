@@ -13,6 +13,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { Textarea } from '@/components/ui/textarea'
+import { Input } from '@/components/ui/input'
 import { reviewPermohonanAction } from '@/modules/wajib-khidmah/presentation/actions/review-permohonan.action'
 
 interface Props {
@@ -23,6 +24,7 @@ interface Props {
 export function ReviewPermohonanDialog({ permohonanId, namaLembaga }: Props) {
   const [open, setOpen] = useState(false)
   const [catatan, setCatatan] = useState('')
+  const [email, setEmail] = useState('')
   const [pending, startTransition] = useTransition()
 
   function submit(action: 'approve' | 'reject') {
@@ -30,6 +32,7 @@ export function ReviewPermohonanDialog({ permohonanId, namaLembaga }: Props) {
     formData.set('permohonanId', permohonanId)
     formData.set('action', action)
     if (catatan) formData.set('catatan', catatan)
+    if (action === 'approve' && email) formData.set('email', email)
 
     startTransition(async () => {
       const result = await reviewPermohonanAction(formData)
@@ -37,6 +40,7 @@ export function ReviewPermohonanDialog({ permohonanId, namaLembaga }: Props) {
         toast.success(action === 'approve' ? 'Permohonan disetujui' : 'Permohonan ditolak')
         setOpen(false)
         setCatatan('')
+        setEmail('')
         return
       }
       toast.error(result.error ?? 'Gagal memproses permohonan')
@@ -51,6 +55,20 @@ export function ReviewPermohonanDialog({ permohonanId, namaLembaga }: Props) {
           <DialogTitle>Review permohonan</DialogTitle>
           <DialogDescription>{namaLembaga}</DialogDescription>
         </DialogHeader>
+
+        <div className="space-y-2">
+          <label htmlFor="email-review" className="text-sm font-medium">
+            Email lembaga (wajib saat menyetujui)
+          </label>
+          <Input
+            id="email-review"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="lembaga@contoh.or.id"
+          />
+          <p className="text-xs text-muted-foreground">Akun dibuat saat disetujui; tautan reset password dikirim ke email ini.</p>
+        </div>
 
         <div className="space-y-2">
           <label htmlFor="catatan-review" className="text-sm font-medium">

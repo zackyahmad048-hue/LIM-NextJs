@@ -35,6 +35,7 @@ function validInput(): Record<string, unknown> {
     jenisPendidikan: ['MADRASAH_DINIYAH', 'TPQ'],
     bahasaKitab: ['JAWA'],
     bahasaPengantar: ['INDONESIA'],
+    jenisKeahlian: 'MODERN',
     jumlahPengurusPutra: '4',
     jumlahPengurusPutri: '3',
     jumlahSantriPutra: '60',
@@ -103,6 +104,38 @@ describe('submitPermohonanGuruBantuSchema', () => {
     const errors = result.error.flatten().fieldErrors
     expect(errors).toHaveProperty('jenisPendidikan')
     expect(errors).toHaveProperty('jumlahGuruDiminta')
+  })
+
+  it('wajib mengisi jenis keahlian calon guru (salaf/modern/lainnya)', () => {
+    const result = submitPermohonanGuruBantuSchema.safeParse({
+      ...validInput(),
+      jenisKeahlian: undefined,
+    })
+    expect(result.success).toBe(false)
+    if (result.success) return
+    expect(result.error.flatten().fieldErrors).toHaveProperty('jenisKeahlian')
+  })
+
+  it('menerima jenis keahlian SALAF, MODERN, dan LAINNYA', () => {
+    for (const jenis of ['SALAF', 'MODERN', 'LAINNYA'] as const) {
+      const result = submitPermohonanGuruBantuSchema.safeParse({
+        ...validInput(),
+        jenisKeahlian: jenis,
+      })
+      expect(result.success).toBe(true)
+      if (!result.success) return
+      expect(result.data.jenisKeahlian).toBe(jenis)
+    }
+  })
+
+  it('menolak jenis keahlian di luar SALAF/MODERN/LAINNYA', () => {
+    const result = submitPermohonanGuruBantuSchema.safeParse({
+      ...validInput(),
+      jenisKeahlian: 'HYBRID',
+    })
+    expect(result.success).toBe(false)
+    if (result.success) return
+    expect(result.error.flatten().fieldErrors).toHaveProperty('jenisKeahlian')
   })
 })
 

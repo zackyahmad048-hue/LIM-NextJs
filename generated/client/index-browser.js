@@ -278,8 +278,10 @@ exports.Prisma.PenugasanScalarFieldEnum = {
   unitId: 'unitId',
   tanggalMulai: 'tanggalMulai',
   tanggalSelesai: 'tanggalSelesai',
+  tanggalSeleksi: 'tanggalSeleksi',
   status: 'status',
   targetJamaahMingguan: 'targetJamaahMingguan',
+  mandatPengawasId: 'mandatPengawasId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   createdById: 'createdById',
@@ -384,6 +386,7 @@ exports.Prisma.PermohonanGuruBantuScalarFieldEnum = {
   jenisPendidikan: 'jenisPendidikan',
   bahasaKitab: 'bahasaKitab',
   bahasaPengantar: 'bahasaPengantar',
+  jenisKeahlian: 'jenisKeahlian',
   jumlahPengurusPutra: 'jumlahPengurusPutra',
   jumlahPengurusPutri: 'jumlahPengurusPutri',
   jumlahSantriPutra: 'jumlahSantriPutra',
@@ -394,6 +397,7 @@ exports.Prisma.PermohonanGuruBantuScalarFieldEnum = {
   catatanCalonGuru: 'catatanCalonGuru',
   filePdfUrl: 'filePdfUrl',
   statusPermohonan: 'statusPermohonan',
+  tahunAjaranId: 'tahunAjaranId',
   diajukanOlehId: 'diajukanOlehId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -783,6 +787,9 @@ exports.Prisma.TahunAjaranScalarFieldEnum = {
   tahunSelesai: 'tahunSelesai',
   namaAngkatan: 'namaAngkatan',
   isActive: 'isActive',
+  tanggalBukaPendaftaran: 'tanggalBukaPendaftaran',
+  tanggalTutupPendaftaran: 'tanggalTutupPendaftaran',
+  tanggalSeleksiLembaga: 'tanggalSeleksiLembaga',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -987,6 +994,12 @@ exports.StatusPeran = exports.$Enums.StatusPeran = {
 exports.LokasiMadrasah = exports.$Enums.LokasiMadrasah = {
   DALAM_PESANTREN: 'DALAM_PESANTREN',
   LUAR_PESANTREN: 'LUAR_PESANTREN'
+};
+
+exports.JenisKeahlian = exports.$Enums.JenisKeahlian = {
+  SALAF: 'SALAF',
+  MODERN: 'MODERN',
+  LAINNYA: 'LAINNYA'
 };
 
 exports.JenisPendidikan = exports.$Enums.JenisPendidikan = {

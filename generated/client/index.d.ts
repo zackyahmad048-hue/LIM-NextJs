@@ -417,6 +417,15 @@ export const BahasaPengantar: {
 export type BahasaPengantar = (typeof BahasaPengantar)[keyof typeof BahasaPengantar]
 
 
+export const JenisKeahlian: {
+  SALAF: 'SALAF',
+  MODERN: 'MODERN',
+  LAINNYA: 'LAINNYA'
+};
+
+export type JenisKeahlian = (typeof JenisKeahlian)[keyof typeof JenisKeahlian]
+
+
 export const KategoriLembaga: {
   EKSTERNAL: 'EKSTERNAL',
   INTERNAL: 'INTERNAL'
@@ -678,6 +687,10 @@ export const BahasaKitab: typeof $Enums.BahasaKitab
 export type BahasaPengantar = $Enums.BahasaPengantar
 
 export const BahasaPengantar: typeof $Enums.BahasaPengantar
+
+export type JenisKeahlian = $Enums.JenisKeahlian
+
+export const JenisKeahlian: typeof $Enums.JenisKeahlian
 
 export type KategoriLembaga = $Enums.KategoriLembaga
 
@@ -6018,6 +6031,7 @@ export namespace Prisma {
     lembagaUpdated: number
     daerahBinaanPic: number
     penugasanDitanggung: number
+    penugasanPengawas: number
     penugasanDibuat: number
     penugasanDiperbarui: number
     laporanMingguanDibuat: number
@@ -6055,6 +6069,7 @@ export namespace Prisma {
     lembagaUpdated?: boolean | UserCountOutputTypeCountLembagaUpdatedArgs
     daerahBinaanPic?: boolean | UserCountOutputTypeCountDaerahBinaanPicArgs
     penugasanDitanggung?: boolean | UserCountOutputTypeCountPenugasanDitanggungArgs
+    penugasanPengawas?: boolean | UserCountOutputTypeCountPenugasanPengawasArgs
     penugasanDibuat?: boolean | UserCountOutputTypeCountPenugasanDibuatArgs
     penugasanDiperbarui?: boolean | UserCountOutputTypeCountPenugasanDiperbaruiArgs
     laporanMingguanDibuat?: boolean | UserCountOutputTypeCountLaporanMingguanDibuatArgs
@@ -6261,6 +6276,13 @@ export namespace Prisma {
    * UserCountOutputType without action
    */
   export type UserCountOutputTypeCountPenugasanDitanggungArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PenugasanWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountPenugasanPengawasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PenugasanWhereInput
   }
 
@@ -7228,10 +7250,12 @@ export namespace Prisma {
 
   export type TahunAjaranCountOutputType = {
     riwayat: number
+    permohonan: number
   }
 
   export type TahunAjaranCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     riwayat?: boolean | TahunAjaranCountOutputTypeCountRiwayatArgs
+    permohonan?: boolean | TahunAjaranCountOutputTypeCountPermohonanArgs
   }
 
   // Custom InputTypes
@@ -7250,6 +7274,13 @@ export namespace Prisma {
    */
   export type TahunAjaranCountOutputTypeCountRiwayatArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RiwayatPermohonanWhereInput
+  }
+
+  /**
+   * TahunAjaranCountOutputType without action
+   */
+  export type TahunAjaranCountOutputTypeCountPermohonanArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PermohonanGuruBantuWhereInput
   }
 
 
@@ -7530,6 +7561,7 @@ export namespace Prisma {
     lembagaUpdated?: boolean | User$lembagaUpdatedArgs<ExtArgs>
     daerahBinaanPic?: boolean | User$daerahBinaanPicArgs<ExtArgs>
     penugasanDitanggung?: boolean | User$penugasanDitanggungArgs<ExtArgs>
+    penugasanPengawas?: boolean | User$penugasanPengawasArgs<ExtArgs>
     penugasanDibuat?: boolean | User$penugasanDibuatArgs<ExtArgs>
     penugasanDiperbarui?: boolean | User$penugasanDiperbaruiArgs<ExtArgs>
     laporanMingguanDibuat?: boolean | User$laporanMingguanDibuatArgs<ExtArgs>
@@ -7614,6 +7646,7 @@ export namespace Prisma {
     lembagaUpdated?: boolean | User$lembagaUpdatedArgs<ExtArgs>
     daerahBinaanPic?: boolean | User$daerahBinaanPicArgs<ExtArgs>
     penugasanDitanggung?: boolean | User$penugasanDitanggungArgs<ExtArgs>
+    penugasanPengawas?: boolean | User$penugasanPengawasArgs<ExtArgs>
     penugasanDibuat?: boolean | User$penugasanDibuatArgs<ExtArgs>
     penugasanDiperbarui?: boolean | User$penugasanDiperbaruiArgs<ExtArgs>
     laporanMingguanDibuat?: boolean | User$laporanMingguanDibuatArgs<ExtArgs>
@@ -7659,6 +7692,7 @@ export namespace Prisma {
       lembagaUpdated: Prisma.$LembagaPayload<ExtArgs>[]
       daerahBinaanPic: Prisma.$DaerahBinaanPayload<ExtArgs>[]
       penugasanDitanggung: Prisma.$PenugasanPayload<ExtArgs>[]
+      penugasanPengawas: Prisma.$PenugasanPayload<ExtArgs>[]
       penugasanDibuat: Prisma.$PenugasanPayload<ExtArgs>[]
       penugasanDiperbarui: Prisma.$PenugasanPayload<ExtArgs>[]
       laporanMingguanDibuat: Prisma.$LaporanMingguanPayload<ExtArgs>[]
@@ -8103,6 +8137,7 @@ export namespace Prisma {
     lembagaUpdated<T extends User$lembagaUpdatedArgs<ExtArgs> = {}>(args?: Subset<T, User$lembagaUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LembagaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     daerahBinaanPic<T extends User$daerahBinaanPicArgs<ExtArgs> = {}>(args?: Subset<T, User$daerahBinaanPicArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DaerahBinaanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     penugasanDitanggung<T extends User$penugasanDitanggungArgs<ExtArgs> = {}>(args?: Subset<T, User$penugasanDitanggungArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PenugasanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    penugasanPengawas<T extends User$penugasanPengawasArgs<ExtArgs> = {}>(args?: Subset<T, User$penugasanPengawasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PenugasanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     penugasanDibuat<T extends User$penugasanDibuatArgs<ExtArgs> = {}>(args?: Subset<T, User$penugasanDibuatArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PenugasanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     penugasanDiperbarui<T extends User$penugasanDiperbaruiArgs<ExtArgs> = {}>(args?: Subset<T, User$penugasanDiperbaruiArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PenugasanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     laporanMingguanDibuat<T extends User$laporanMingguanDibuatArgs<ExtArgs> = {}>(args?: Subset<T, User$laporanMingguanDibuatArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LaporanMingguanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -9222,6 +9257,30 @@ export namespace Prisma {
    * User.penugasanDitanggung
    */
   export type User$penugasanDitanggungArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Penugasan
+     */
+    select?: PenugasanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Penugasan
+     */
+    omit?: PenugasanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenugasanInclude<ExtArgs> | null
+    where?: PenugasanWhereInput
+    orderBy?: PenugasanOrderByWithRelationInput | PenugasanOrderByWithRelationInput[]
+    cursor?: PenugasanWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PenugasanScalarFieldEnum | PenugasanScalarFieldEnum[]
+  }
+
+  /**
+   * User.penugasanPengawas
+   */
+  export type User$penugasanPengawasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Penugasan
      */
@@ -22798,8 +22857,10 @@ export namespace Prisma {
     unitId: string | null
     tanggalMulai: Date | null
     tanggalSelesai: Date | null
+    tanggalSeleksi: Date | null
     status: $Enums.StatusPenugasan | null
     targetJamaahMingguan: number | null
+    mandatPengawasId: string | null
     createdAt: Date | null
     updatedAt: Date | null
     createdById: string | null
@@ -22815,8 +22876,10 @@ export namespace Prisma {
     unitId: string | null
     tanggalMulai: Date | null
     tanggalSelesai: Date | null
+    tanggalSeleksi: Date | null
     status: $Enums.StatusPenugasan | null
     targetJamaahMingguan: number | null
+    mandatPengawasId: string | null
     createdAt: Date | null
     updatedAt: Date | null
     createdById: string | null
@@ -22832,8 +22895,10 @@ export namespace Prisma {
     unitId: number
     tanggalMulai: number
     tanggalSelesai: number
+    tanggalSeleksi: number
     status: number
     targetJamaahMingguan: number
+    mandatPengawasId: number
     createdAt: number
     updatedAt: number
     createdById: number
@@ -22859,8 +22924,10 @@ export namespace Prisma {
     unitId?: true
     tanggalMulai?: true
     tanggalSelesai?: true
+    tanggalSeleksi?: true
     status?: true
     targetJamaahMingguan?: true
+    mandatPengawasId?: true
     createdAt?: true
     updatedAt?: true
     createdById?: true
@@ -22876,8 +22943,10 @@ export namespace Prisma {
     unitId?: true
     tanggalMulai?: true
     tanggalSelesai?: true
+    tanggalSeleksi?: true
     status?: true
     targetJamaahMingguan?: true
+    mandatPengawasId?: true
     createdAt?: true
     updatedAt?: true
     createdById?: true
@@ -22893,8 +22962,10 @@ export namespace Prisma {
     unitId?: true
     tanggalMulai?: true
     tanggalSelesai?: true
+    tanggalSeleksi?: true
     status?: true
     targetJamaahMingguan?: true
+    mandatPengawasId?: true
     createdAt?: true
     updatedAt?: true
     createdById?: true
@@ -22997,8 +23068,10 @@ export namespace Prisma {
     unitId: string | null
     tanggalMulai: Date
     tanggalSelesai: Date | null
+    tanggalSeleksi: Date | null
     status: $Enums.StatusPenugasan
     targetJamaahMingguan: number | null
+    mandatPengawasId: string | null
     createdAt: Date
     updatedAt: Date
     createdById: string | null
@@ -23033,8 +23106,10 @@ export namespace Prisma {
     unitId?: boolean
     tanggalMulai?: boolean
     tanggalSelesai?: boolean
+    tanggalSeleksi?: boolean
     status?: boolean
     targetJamaahMingguan?: boolean
+    mandatPengawasId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     createdById?: boolean
@@ -23044,6 +23119,7 @@ export namespace Prisma {
     guruBantu?: boolean | GuruBantuProfileDefaultArgs<ExtArgs>
     lembaga?: boolean | LembagaDefaultArgs<ExtArgs>
     dosenPenanggung?: boolean | UserDefaultArgs<ExtArgs>
+    mandatPengawas?: boolean | Penugasan$mandatPengawasArgs<ExtArgs>
     createdBy?: boolean | Penugasan$createdByArgs<ExtArgs>
     updatedBy?: boolean | Penugasan$updatedByArgs<ExtArgs>
     laporanMingguan?: boolean | Penugasan$laporanMingguanArgs<ExtArgs>
@@ -23062,8 +23138,10 @@ export namespace Prisma {
     unitId?: boolean
     tanggalMulai?: boolean
     tanggalSelesai?: boolean
+    tanggalSeleksi?: boolean
     status?: boolean
     targetJamaahMingguan?: boolean
+    mandatPengawasId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     createdById?: boolean
@@ -23073,6 +23151,7 @@ export namespace Prisma {
     guruBantu?: boolean | GuruBantuProfileDefaultArgs<ExtArgs>
     lembaga?: boolean | LembagaDefaultArgs<ExtArgs>
     dosenPenanggung?: boolean | UserDefaultArgs<ExtArgs>
+    mandatPengawas?: boolean | Penugasan$mandatPengawasArgs<ExtArgs>
     createdBy?: boolean | Penugasan$createdByArgs<ExtArgs>
     updatedBy?: boolean | Penugasan$updatedByArgs<ExtArgs>
   }, ExtArgs["result"]["penugasan"]>
@@ -23085,8 +23164,10 @@ export namespace Prisma {
     unitId?: boolean
     tanggalMulai?: boolean
     tanggalSelesai?: boolean
+    tanggalSeleksi?: boolean
     status?: boolean
     targetJamaahMingguan?: boolean
+    mandatPengawasId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     createdById?: boolean
@@ -23096,6 +23177,7 @@ export namespace Prisma {
     guruBantu?: boolean | GuruBantuProfileDefaultArgs<ExtArgs>
     lembaga?: boolean | LembagaDefaultArgs<ExtArgs>
     dosenPenanggung?: boolean | UserDefaultArgs<ExtArgs>
+    mandatPengawas?: boolean | Penugasan$mandatPengawasArgs<ExtArgs>
     createdBy?: boolean | Penugasan$createdByArgs<ExtArgs>
     updatedBy?: boolean | Penugasan$updatedByArgs<ExtArgs>
   }, ExtArgs["result"]["penugasan"]>
@@ -23108,8 +23190,10 @@ export namespace Prisma {
     unitId?: boolean
     tanggalMulai?: boolean
     tanggalSelesai?: boolean
+    tanggalSeleksi?: boolean
     status?: boolean
     targetJamaahMingguan?: boolean
+    mandatPengawasId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     createdById?: boolean
@@ -23117,12 +23201,13 @@ export namespace Prisma {
     deletedAt?: boolean
   }
 
-  export type PenugasanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "guruBantuId" | "lembagaId" | "dosenPenanggungId" | "unitId" | "tanggalMulai" | "tanggalSelesai" | "status" | "targetJamaahMingguan" | "createdAt" | "updatedAt" | "createdById" | "updatedById" | "deletedAt", ExtArgs["result"]["penugasan"]>
+  export type PenugasanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "guruBantuId" | "lembagaId" | "dosenPenanggungId" | "unitId" | "tanggalMulai" | "tanggalSelesai" | "tanggalSeleksi" | "status" | "targetJamaahMingguan" | "mandatPengawasId" | "createdAt" | "updatedAt" | "createdById" | "updatedById" | "deletedAt", ExtArgs["result"]["penugasan"]>
   export type PenugasanInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     unit?: boolean | Penugasan$unitArgs<ExtArgs>
     guruBantu?: boolean | GuruBantuProfileDefaultArgs<ExtArgs>
     lembaga?: boolean | LembagaDefaultArgs<ExtArgs>
     dosenPenanggung?: boolean | UserDefaultArgs<ExtArgs>
+    mandatPengawas?: boolean | Penugasan$mandatPengawasArgs<ExtArgs>
     createdBy?: boolean | Penugasan$createdByArgs<ExtArgs>
     updatedBy?: boolean | Penugasan$updatedByArgs<ExtArgs>
     laporanMingguan?: boolean | Penugasan$laporanMingguanArgs<ExtArgs>
@@ -23137,6 +23222,7 @@ export namespace Prisma {
     guruBantu?: boolean | GuruBantuProfileDefaultArgs<ExtArgs>
     lembaga?: boolean | LembagaDefaultArgs<ExtArgs>
     dosenPenanggung?: boolean | UserDefaultArgs<ExtArgs>
+    mandatPengawas?: boolean | Penugasan$mandatPengawasArgs<ExtArgs>
     createdBy?: boolean | Penugasan$createdByArgs<ExtArgs>
     updatedBy?: boolean | Penugasan$updatedByArgs<ExtArgs>
   }
@@ -23145,6 +23231,7 @@ export namespace Prisma {
     guruBantu?: boolean | GuruBantuProfileDefaultArgs<ExtArgs>
     lembaga?: boolean | LembagaDefaultArgs<ExtArgs>
     dosenPenanggung?: boolean | UserDefaultArgs<ExtArgs>
+    mandatPengawas?: boolean | Penugasan$mandatPengawasArgs<ExtArgs>
     createdBy?: boolean | Penugasan$createdByArgs<ExtArgs>
     updatedBy?: boolean | Penugasan$updatedByArgs<ExtArgs>
   }
@@ -23156,6 +23243,7 @@ export namespace Prisma {
       guruBantu: Prisma.$GuruBantuProfilePayload<ExtArgs>
       lembaga: Prisma.$LembagaPayload<ExtArgs>
       dosenPenanggung: Prisma.$UserPayload<ExtArgs>
+      mandatPengawas: Prisma.$UserPayload<ExtArgs> | null
       createdBy: Prisma.$UserPayload<ExtArgs> | null
       updatedBy: Prisma.$UserPayload<ExtArgs> | null
       laporanMingguan: Prisma.$LaporanMingguanPayload<ExtArgs>[]
@@ -23172,8 +23260,10 @@ export namespace Prisma {
       unitId: string | null
       tanggalMulai: Date
       tanggalSelesai: Date | null
+      tanggalSeleksi: Date | null
       status: $Enums.StatusPenugasan
       targetJamaahMingguan: number | null
+      mandatPengawasId: string | null
       createdAt: Date
       updatedAt: Date
       createdById: string | null
@@ -23577,6 +23667,7 @@ export namespace Prisma {
     guruBantu<T extends GuruBantuProfileDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GuruBantuProfileDefaultArgs<ExtArgs>>): Prisma__GuruBantuProfileClient<$Result.GetResult<Prisma.$GuruBantuProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     lembaga<T extends LembagaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LembagaDefaultArgs<ExtArgs>>): Prisma__LembagaClient<$Result.GetResult<Prisma.$LembagaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     dosenPenanggung<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    mandatPengawas<T extends Penugasan$mandatPengawasArgs<ExtArgs> = {}>(args?: Subset<T, Penugasan$mandatPengawasArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     createdBy<T extends Penugasan$createdByArgs<ExtArgs> = {}>(args?: Subset<T, Penugasan$createdByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     updatedBy<T extends Penugasan$updatedByArgs<ExtArgs> = {}>(args?: Subset<T, Penugasan$updatedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     laporanMingguan<T extends Penugasan$laporanMingguanArgs<ExtArgs> = {}>(args?: Subset<T, Penugasan$laporanMingguanArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LaporanMingguanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -23620,8 +23711,10 @@ export namespace Prisma {
     readonly unitId: FieldRef<"Penugasan", 'String'>
     readonly tanggalMulai: FieldRef<"Penugasan", 'DateTime'>
     readonly tanggalSelesai: FieldRef<"Penugasan", 'DateTime'>
+    readonly tanggalSeleksi: FieldRef<"Penugasan", 'DateTime'>
     readonly status: FieldRef<"Penugasan", 'StatusPenugasan'>
     readonly targetJamaahMingguan: FieldRef<"Penugasan", 'Int'>
+    readonly mandatPengawasId: FieldRef<"Penugasan", 'String'>
     readonly createdAt: FieldRef<"Penugasan", 'DateTime'>
     readonly updatedAt: FieldRef<"Penugasan", 'DateTime'>
     readonly createdById: FieldRef<"Penugasan", 'String'>
@@ -24039,6 +24132,25 @@ export namespace Prisma {
      */
     include?: UnitOrganisasiInclude<ExtArgs> | null
     where?: UnitOrganisasiWhereInput
+  }
+
+  /**
+   * Penugasan.mandatPengawas
+   */
+  export type Penugasan$mandatPengawasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
   }
 
   /**
@@ -30279,6 +30391,7 @@ export namespace Prisma {
     noHpPJ: string | null
     fotoPJUrl: string | null
     lokasiMadrasah: $Enums.LokasiMadrasah | null
+    jenisKeahlian: $Enums.JenisKeahlian | null
     jumlahPengurusPutra: number | null
     jumlahPengurusPutri: number | null
     jumlahSantriPutra: number | null
@@ -30289,6 +30402,7 @@ export namespace Prisma {
     catatanCalonGuru: string | null
     filePdfUrl: string | null
     statusPermohonan: $Enums.StatusPenugasan | null
+    tahunAjaranId: string | null
     diajukanOlehId: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -30319,6 +30433,7 @@ export namespace Prisma {
     noHpPJ: string | null
     fotoPJUrl: string | null
     lokasiMadrasah: $Enums.LokasiMadrasah | null
+    jenisKeahlian: $Enums.JenisKeahlian | null
     jumlahPengurusPutra: number | null
     jumlahPengurusPutri: number | null
     jumlahSantriPutra: number | null
@@ -30329,6 +30444,7 @@ export namespace Prisma {
     catatanCalonGuru: string | null
     filePdfUrl: string | null
     statusPermohonan: $Enums.StatusPenugasan | null
+    tahunAjaranId: string | null
     diajukanOlehId: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -30362,6 +30478,7 @@ export namespace Prisma {
     jenisPendidikan: number
     bahasaKitab: number
     bahasaPengantar: number
+    jenisKeahlian: number
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -30372,6 +30489,7 @@ export namespace Prisma {
     catatanCalonGuru: number
     filePdfUrl: number
     statusPermohonan: number
+    tahunAjaranId: number
     diajukanOlehId: number
     createdAt: number
     updatedAt: number
@@ -30420,6 +30538,7 @@ export namespace Prisma {
     noHpPJ?: true
     fotoPJUrl?: true
     lokasiMadrasah?: true
+    jenisKeahlian?: true
     jumlahPengurusPutra?: true
     jumlahPengurusPutri?: true
     jumlahSantriPutra?: true
@@ -30430,6 +30549,7 @@ export namespace Prisma {
     catatanCalonGuru?: true
     filePdfUrl?: true
     statusPermohonan?: true
+    tahunAjaranId?: true
     diajukanOlehId?: true
     createdAt?: true
     updatedAt?: true
@@ -30460,6 +30580,7 @@ export namespace Prisma {
     noHpPJ?: true
     fotoPJUrl?: true
     lokasiMadrasah?: true
+    jenisKeahlian?: true
     jumlahPengurusPutra?: true
     jumlahPengurusPutri?: true
     jumlahSantriPutra?: true
@@ -30470,6 +30591,7 @@ export namespace Prisma {
     catatanCalonGuru?: true
     filePdfUrl?: true
     statusPermohonan?: true
+    tahunAjaranId?: true
     diajukanOlehId?: true
     createdAt?: true
     updatedAt?: true
@@ -30503,6 +30625,7 @@ export namespace Prisma {
     jenisPendidikan?: true
     bahasaKitab?: true
     bahasaPengantar?: true
+    jenisKeahlian?: true
     jumlahPengurusPutra?: true
     jumlahPengurusPutri?: true
     jumlahSantriPutra?: true
@@ -30513,6 +30636,7 @@ export namespace Prisma {
     catatanCalonGuru?: true
     filePdfUrl?: true
     statusPermohonan?: true
+    tahunAjaranId?: true
     diajukanOlehId?: true
     createdAt?: true
     updatedAt?: true
@@ -30633,6 +30757,7 @@ export namespace Prisma {
     jenisPendidikan: $Enums.JenisPendidikan[]
     bahasaKitab: $Enums.BahasaKitab[]
     bahasaPengantar: $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -30643,6 +30768,7 @@ export namespace Prisma {
     catatanCalonGuru: string
     filePdfUrl: string
     statusPermohonan: $Enums.StatusPenugasan
+    tahunAjaranId: string | null
     diajukanOlehId: string | null
     createdAt: Date
     updatedAt: Date
@@ -30695,6 +30821,7 @@ export namespace Prisma {
     jenisPendidikan?: boolean
     bahasaKitab?: boolean
     bahasaPengantar?: boolean
+    jenisKeahlian?: boolean
     jumlahPengurusPutra?: boolean
     jumlahPengurusPutri?: boolean
     jumlahSantriPutra?: boolean
@@ -30705,12 +30832,14 @@ export namespace Prisma {
     catatanCalonGuru?: boolean
     filePdfUrl?: boolean
     statusPermohonan?: boolean
+    tahunAjaranId?: boolean
     diajukanOlehId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     unit?: boolean | PermohonanGuruBantu$unitArgs<ExtArgs>
     lembaga?: boolean | PermohonanGuruBantu$lembagaArgs<ExtArgs>
     diajukanOleh?: boolean | PermohonanGuruBantu$diajukanOlehArgs<ExtArgs>
+    tahunAjaran?: boolean | PermohonanGuruBantu$tahunAjaranArgs<ExtArgs>
     riwayat?: boolean | PermohonanGuruBantu$riwayatArgs<ExtArgs>
     _count?: boolean | PermohonanGuruBantuCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["permohonanGuruBantu"]>
@@ -30743,6 +30872,7 @@ export namespace Prisma {
     jenisPendidikan?: boolean
     bahasaKitab?: boolean
     bahasaPengantar?: boolean
+    jenisKeahlian?: boolean
     jumlahPengurusPutra?: boolean
     jumlahPengurusPutri?: boolean
     jumlahSantriPutra?: boolean
@@ -30753,12 +30883,14 @@ export namespace Prisma {
     catatanCalonGuru?: boolean
     filePdfUrl?: boolean
     statusPermohonan?: boolean
+    tahunAjaranId?: boolean
     diajukanOlehId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     unit?: boolean | PermohonanGuruBantu$unitArgs<ExtArgs>
     lembaga?: boolean | PermohonanGuruBantu$lembagaArgs<ExtArgs>
     diajukanOleh?: boolean | PermohonanGuruBantu$diajukanOlehArgs<ExtArgs>
+    tahunAjaran?: boolean | PermohonanGuruBantu$tahunAjaranArgs<ExtArgs>
   }, ExtArgs["result"]["permohonanGuruBantu"]>
 
   export type PermohonanGuruBantuSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -30789,6 +30921,7 @@ export namespace Prisma {
     jenisPendidikan?: boolean
     bahasaKitab?: boolean
     bahasaPengantar?: boolean
+    jenisKeahlian?: boolean
     jumlahPengurusPutra?: boolean
     jumlahPengurusPutri?: boolean
     jumlahSantriPutra?: boolean
@@ -30799,12 +30932,14 @@ export namespace Prisma {
     catatanCalonGuru?: boolean
     filePdfUrl?: boolean
     statusPermohonan?: boolean
+    tahunAjaranId?: boolean
     diajukanOlehId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     unit?: boolean | PermohonanGuruBantu$unitArgs<ExtArgs>
     lembaga?: boolean | PermohonanGuruBantu$lembagaArgs<ExtArgs>
     diajukanOleh?: boolean | PermohonanGuruBantu$diajukanOlehArgs<ExtArgs>
+    tahunAjaran?: boolean | PermohonanGuruBantu$tahunAjaranArgs<ExtArgs>
   }, ExtArgs["result"]["permohonanGuruBantu"]>
 
   export type PermohonanGuruBantuSelectScalar = {
@@ -30835,6 +30970,7 @@ export namespace Prisma {
     jenisPendidikan?: boolean
     bahasaKitab?: boolean
     bahasaPengantar?: boolean
+    jenisKeahlian?: boolean
     jumlahPengurusPutra?: boolean
     jumlahPengurusPutri?: boolean
     jumlahSantriPutra?: boolean
@@ -30845,16 +30981,18 @@ export namespace Prisma {
     catatanCalonGuru?: boolean
     filePdfUrl?: boolean
     statusPermohonan?: boolean
+    tahunAjaranId?: boolean
     diajukanOlehId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type PermohonanGuruBantuOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "lembagaId" | "unitId" | "namaLembagaPendidikan" | "rtRw" | "desaKelurahan" | "kecamatan" | "kabupatenKota" | "provinsi" | "noTeleponLembaga" | "mediaSosial" | "namaPengasuh" | "statusPengasuh" | "alumniTahunPengasuh" | "statusPengasuhLainnya" | "noHpPengasuh" | "fotoPengasuhUrl" | "namaPJ" | "statusPJ" | "alumniTahunPJ" | "statusPJLainnya" | "noHpPJ" | "fotoPJUrl" | "lokasiMadrasah" | "jenisPendidikan" | "bahasaKitab" | "bahasaPengantar" | "jumlahPengurusPutra" | "jumlahPengurusPutri" | "jumlahSantriPutra" | "jumlahSantriPutri" | "jumlahGuruDiminta" | "tugasDiamanatkan" | "kitabAkanDiajarkan" | "catatanCalonGuru" | "filePdfUrl" | "statusPermohonan" | "diajukanOlehId" | "createdAt" | "updatedAt", ExtArgs["result"]["permohonanGuruBantu"]>
+  export type PermohonanGuruBantuOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "lembagaId" | "unitId" | "namaLembagaPendidikan" | "rtRw" | "desaKelurahan" | "kecamatan" | "kabupatenKota" | "provinsi" | "noTeleponLembaga" | "mediaSosial" | "namaPengasuh" | "statusPengasuh" | "alumniTahunPengasuh" | "statusPengasuhLainnya" | "noHpPengasuh" | "fotoPengasuhUrl" | "namaPJ" | "statusPJ" | "alumniTahunPJ" | "statusPJLainnya" | "noHpPJ" | "fotoPJUrl" | "lokasiMadrasah" | "jenisPendidikan" | "bahasaKitab" | "bahasaPengantar" | "jenisKeahlian" | "jumlahPengurusPutra" | "jumlahPengurusPutri" | "jumlahSantriPutra" | "jumlahSantriPutri" | "jumlahGuruDiminta" | "tugasDiamanatkan" | "kitabAkanDiajarkan" | "catatanCalonGuru" | "filePdfUrl" | "statusPermohonan" | "tahunAjaranId" | "diajukanOlehId" | "createdAt" | "updatedAt", ExtArgs["result"]["permohonanGuruBantu"]>
   export type PermohonanGuruBantuInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     unit?: boolean | PermohonanGuruBantu$unitArgs<ExtArgs>
     lembaga?: boolean | PermohonanGuruBantu$lembagaArgs<ExtArgs>
     diajukanOleh?: boolean | PermohonanGuruBantu$diajukanOlehArgs<ExtArgs>
+    tahunAjaran?: boolean | PermohonanGuruBantu$tahunAjaranArgs<ExtArgs>
     riwayat?: boolean | PermohonanGuruBantu$riwayatArgs<ExtArgs>
     _count?: boolean | PermohonanGuruBantuCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -30862,11 +31000,13 @@ export namespace Prisma {
     unit?: boolean | PermohonanGuruBantu$unitArgs<ExtArgs>
     lembaga?: boolean | PermohonanGuruBantu$lembagaArgs<ExtArgs>
     diajukanOleh?: boolean | PermohonanGuruBantu$diajukanOlehArgs<ExtArgs>
+    tahunAjaran?: boolean | PermohonanGuruBantu$tahunAjaranArgs<ExtArgs>
   }
   export type PermohonanGuruBantuIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     unit?: boolean | PermohonanGuruBantu$unitArgs<ExtArgs>
     lembaga?: boolean | PermohonanGuruBantu$lembagaArgs<ExtArgs>
     diajukanOleh?: boolean | PermohonanGuruBantu$diajukanOlehArgs<ExtArgs>
+    tahunAjaran?: boolean | PermohonanGuruBantu$tahunAjaranArgs<ExtArgs>
   }
 
   export type $PermohonanGuruBantuPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -30875,6 +31015,7 @@ export namespace Prisma {
       unit: Prisma.$UnitOrganisasiPayload<ExtArgs> | null
       lembaga: Prisma.$LembagaPayload<ExtArgs> | null
       diajukanOleh: Prisma.$UserPayload<ExtArgs> | null
+      tahunAjaran: Prisma.$TahunAjaranPayload<ExtArgs> | null
       riwayat: Prisma.$RiwayatPermohonanPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -30905,6 +31046,7 @@ export namespace Prisma {
       jenisPendidikan: $Enums.JenisPendidikan[]
       bahasaKitab: $Enums.BahasaKitab[]
       bahasaPengantar: $Enums.BahasaPengantar[]
+      jenisKeahlian: $Enums.JenisKeahlian
       jumlahPengurusPutra: number
       jumlahPengurusPutri: number
       jumlahSantriPutra: number
@@ -30915,6 +31057,7 @@ export namespace Prisma {
       catatanCalonGuru: string
       filePdfUrl: string
       statusPermohonan: $Enums.StatusPenugasan
+      tahunAjaranId: string | null
       diajukanOlehId: string | null
       createdAt: Date
       updatedAt: Date
@@ -31315,6 +31458,7 @@ export namespace Prisma {
     unit<T extends PermohonanGuruBantu$unitArgs<ExtArgs> = {}>(args?: Subset<T, PermohonanGuruBantu$unitArgs<ExtArgs>>): Prisma__UnitOrganisasiClient<$Result.GetResult<Prisma.$UnitOrganisasiPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     lembaga<T extends PermohonanGuruBantu$lembagaArgs<ExtArgs> = {}>(args?: Subset<T, PermohonanGuruBantu$lembagaArgs<ExtArgs>>): Prisma__LembagaClient<$Result.GetResult<Prisma.$LembagaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     diajukanOleh<T extends PermohonanGuruBantu$diajukanOlehArgs<ExtArgs> = {}>(args?: Subset<T, PermohonanGuruBantu$diajukanOlehArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    tahunAjaran<T extends PermohonanGuruBantu$tahunAjaranArgs<ExtArgs> = {}>(args?: Subset<T, PermohonanGuruBantu$tahunAjaranArgs<ExtArgs>>): Prisma__TahunAjaranClient<$Result.GetResult<Prisma.$TahunAjaranPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     riwayat<T extends PermohonanGuruBantu$riwayatArgs<ExtArgs> = {}>(args?: Subset<T, PermohonanGuruBantu$riwayatArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RiwayatPermohonanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -31372,6 +31516,7 @@ export namespace Prisma {
     readonly jenisPendidikan: FieldRef<"PermohonanGuruBantu", 'JenisPendidikan[]'>
     readonly bahasaKitab: FieldRef<"PermohonanGuruBantu", 'BahasaKitab[]'>
     readonly bahasaPengantar: FieldRef<"PermohonanGuruBantu", 'BahasaPengantar[]'>
+    readonly jenisKeahlian: FieldRef<"PermohonanGuruBantu", 'JenisKeahlian'>
     readonly jumlahPengurusPutra: FieldRef<"PermohonanGuruBantu", 'Int'>
     readonly jumlahPengurusPutri: FieldRef<"PermohonanGuruBantu", 'Int'>
     readonly jumlahSantriPutra: FieldRef<"PermohonanGuruBantu", 'Int'>
@@ -31382,6 +31527,7 @@ export namespace Prisma {
     readonly catatanCalonGuru: FieldRef<"PermohonanGuruBantu", 'String'>
     readonly filePdfUrl: FieldRef<"PermohonanGuruBantu", 'String'>
     readonly statusPermohonan: FieldRef<"PermohonanGuruBantu", 'StatusPenugasan'>
+    readonly tahunAjaranId: FieldRef<"PermohonanGuruBantu", 'String'>
     readonly diajukanOlehId: FieldRef<"PermohonanGuruBantu", 'String'>
     readonly createdAt: FieldRef<"PermohonanGuruBantu", 'DateTime'>
     readonly updatedAt: FieldRef<"PermohonanGuruBantu", 'DateTime'>
@@ -31835,6 +31981,25 @@ export namespace Prisma {
      */
     include?: UserInclude<ExtArgs> | null
     where?: UserWhereInput
+  }
+
+  /**
+   * PermohonanGuruBantu.tahunAjaran
+   */
+  export type PermohonanGuruBantu$tahunAjaranArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TahunAjaran
+     */
+    select?: TahunAjaranSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TahunAjaran
+     */
+    omit?: TahunAjaranOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TahunAjaranInclude<ExtArgs> | null
+    where?: TahunAjaranWhereInput
   }
 
   /**
@@ -63922,6 +64087,9 @@ export namespace Prisma {
     tahunSelesai: number | null
     namaAngkatan: string | null
     isActive: boolean | null
+    tanggalBukaPendaftaran: Date | null
+    tanggalTutupPendaftaran: Date | null
+    tanggalSeleksiLembaga: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -63933,6 +64101,9 @@ export namespace Prisma {
     tahunSelesai: number | null
     namaAngkatan: string | null
     isActive: boolean | null
+    tanggalBukaPendaftaran: Date | null
+    tanggalTutupPendaftaran: Date | null
+    tanggalSeleksiLembaga: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -63944,6 +64115,9 @@ export namespace Prisma {
     tahunSelesai: number
     namaAngkatan: number
     isActive: number
+    tanggalBukaPendaftaran: number
+    tanggalTutupPendaftaran: number
+    tanggalSeleksiLembaga: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -63967,6 +64141,9 @@ export namespace Prisma {
     tahunSelesai?: true
     namaAngkatan?: true
     isActive?: true
+    tanggalBukaPendaftaran?: true
+    tanggalTutupPendaftaran?: true
+    tanggalSeleksiLembaga?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -63978,6 +64155,9 @@ export namespace Prisma {
     tahunSelesai?: true
     namaAngkatan?: true
     isActive?: true
+    tanggalBukaPendaftaran?: true
+    tanggalTutupPendaftaran?: true
+    tanggalSeleksiLembaga?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -63989,6 +64169,9 @@ export namespace Prisma {
     tahunSelesai?: true
     namaAngkatan?: true
     isActive?: true
+    tanggalBukaPendaftaran?: true
+    tanggalTutupPendaftaran?: true
+    tanggalSeleksiLembaga?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -64087,6 +64270,9 @@ export namespace Prisma {
     tahunSelesai: number
     namaAngkatan: string | null
     isActive: boolean
+    tanggalBukaPendaftaran: Date | null
+    tanggalTutupPendaftaran: Date | null
+    tanggalSeleksiLembaga: Date | null
     createdAt: Date
     updatedAt: Date
     _count: TahunAjaranCountAggregateOutputType | null
@@ -64117,9 +64303,13 @@ export namespace Prisma {
     tahunSelesai?: boolean
     namaAngkatan?: boolean
     isActive?: boolean
+    tanggalBukaPendaftaran?: boolean
+    tanggalTutupPendaftaran?: boolean
+    tanggalSeleksiLembaga?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     riwayat?: boolean | TahunAjaran$riwayatArgs<ExtArgs>
+    permohonan?: boolean | TahunAjaran$permohonanArgs<ExtArgs>
     _count?: boolean | TahunAjaranCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tahunAjaran"]>
 
@@ -64130,6 +64320,9 @@ export namespace Prisma {
     tahunSelesai?: boolean
     namaAngkatan?: boolean
     isActive?: boolean
+    tanggalBukaPendaftaran?: boolean
+    tanggalTutupPendaftaran?: boolean
+    tanggalSeleksiLembaga?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["tahunAjaran"]>
@@ -64141,6 +64334,9 @@ export namespace Prisma {
     tahunSelesai?: boolean
     namaAngkatan?: boolean
     isActive?: boolean
+    tanggalBukaPendaftaran?: boolean
+    tanggalTutupPendaftaran?: boolean
+    tanggalSeleksiLembaga?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["tahunAjaran"]>
@@ -64152,13 +64348,17 @@ export namespace Prisma {
     tahunSelesai?: boolean
     namaAngkatan?: boolean
     isActive?: boolean
+    tanggalBukaPendaftaran?: boolean
+    tanggalTutupPendaftaran?: boolean
+    tanggalSeleksiLembaga?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type TahunAjaranOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tahun" | "tahunMulai" | "tahunSelesai" | "namaAngkatan" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["tahunAjaran"]>
+  export type TahunAjaranOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tahun" | "tahunMulai" | "tahunSelesai" | "namaAngkatan" | "isActive" | "tanggalBukaPendaftaran" | "tanggalTutupPendaftaran" | "tanggalSeleksiLembaga" | "createdAt" | "updatedAt", ExtArgs["result"]["tahunAjaran"]>
   export type TahunAjaranInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     riwayat?: boolean | TahunAjaran$riwayatArgs<ExtArgs>
+    permohonan?: boolean | TahunAjaran$permohonanArgs<ExtArgs>
     _count?: boolean | TahunAjaranCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TahunAjaranIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -64168,6 +64368,7 @@ export namespace Prisma {
     name: "TahunAjaran"
     objects: {
       riwayat: Prisma.$RiwayatPermohonanPayload<ExtArgs>[]
+      permohonan: Prisma.$PermohonanGuruBantuPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -64176,6 +64377,9 @@ export namespace Prisma {
       tahunSelesai: number
       namaAngkatan: string | null
       isActive: boolean
+      tanggalBukaPendaftaran: Date | null
+      tanggalTutupPendaftaran: Date | null
+      tanggalSeleksiLembaga: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["tahunAjaran"]>
@@ -64573,6 +64777,7 @@ export namespace Prisma {
   export interface Prisma__TahunAjaranClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     riwayat<T extends TahunAjaran$riwayatArgs<ExtArgs> = {}>(args?: Subset<T, TahunAjaran$riwayatArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RiwayatPermohonanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    permohonan<T extends TahunAjaran$permohonanArgs<ExtArgs> = {}>(args?: Subset<T, TahunAjaran$permohonanArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermohonanGuruBantuPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -64608,6 +64813,9 @@ export namespace Prisma {
     readonly tahunSelesai: FieldRef<"TahunAjaran", 'Int'>
     readonly namaAngkatan: FieldRef<"TahunAjaran", 'String'>
     readonly isActive: FieldRef<"TahunAjaran", 'Boolean'>
+    readonly tanggalBukaPendaftaran: FieldRef<"TahunAjaran", 'DateTime'>
+    readonly tanggalTutupPendaftaran: FieldRef<"TahunAjaran", 'DateTime'>
+    readonly tanggalSeleksiLembaga: FieldRef<"TahunAjaran", 'DateTime'>
     readonly createdAt: FieldRef<"TahunAjaran", 'DateTime'>
     readonly updatedAt: FieldRef<"TahunAjaran", 'DateTime'>
   }
@@ -65019,6 +65227,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: RiwayatPermohonanScalarFieldEnum | RiwayatPermohonanScalarFieldEnum[]
+  }
+
+  /**
+   * TahunAjaran.permohonan
+   */
+  export type TahunAjaran$permohonanArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PermohonanGuruBantu
+     */
+    select?: PermohonanGuruBantuSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PermohonanGuruBantu
+     */
+    omit?: PermohonanGuruBantuOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PermohonanGuruBantuInclude<ExtArgs> | null
+    where?: PermohonanGuruBantuWhereInput
+    orderBy?: PermohonanGuruBantuOrderByWithRelationInput | PermohonanGuruBantuOrderByWithRelationInput[]
+    cursor?: PermohonanGuruBantuWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PermohonanGuruBantuScalarFieldEnum | PermohonanGuruBantuScalarFieldEnum[]
   }
 
   /**
@@ -71099,8 +71331,10 @@ export namespace Prisma {
     unitId: 'unitId',
     tanggalMulai: 'tanggalMulai',
     tanggalSelesai: 'tanggalSelesai',
+    tanggalSeleksi: 'tanggalSeleksi',
     status: 'status',
     targetJamaahMingguan: 'targetJamaahMingguan',
+    mandatPengawasId: 'mandatPengawasId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     createdById: 'createdById',
@@ -71223,6 +71457,7 @@ export namespace Prisma {
     jenisPendidikan: 'jenisPendidikan',
     bahasaKitab: 'bahasaKitab',
     bahasaPengantar: 'bahasaPengantar',
+    jenisKeahlian: 'jenisKeahlian',
     jumlahPengurusPutra: 'jumlahPengurusPutra',
     jumlahPengurusPutri: 'jumlahPengurusPutri',
     jumlahSantriPutra: 'jumlahSantriPutra',
@@ -71233,6 +71468,7 @@ export namespace Prisma {
     catatanCalonGuru: 'catatanCalonGuru',
     filePdfUrl: 'filePdfUrl',
     statusPermohonan: 'statusPermohonan',
+    tahunAjaranId: 'tahunAjaranId',
     diajukanOlehId: 'diajukanOlehId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -71706,6 +71942,9 @@ export namespace Prisma {
     tahunSelesai: 'tahunSelesai',
     namaAngkatan: 'namaAngkatan',
     isActive: 'isActive',
+    tanggalBukaPendaftaran: 'tanggalBukaPendaftaran',
+    tanggalTutupPendaftaran: 'tanggalTutupPendaftaran',
+    tanggalSeleksiLembaga: 'tanggalSeleksiLembaga',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -72120,6 +72359,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'JenisKeahlian'
+   */
+  export type EnumJenisKeahlianFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JenisKeahlian'>
+    
+
+
+  /**
+   * Reference to a field of type 'JenisKeahlian[]'
+   */
+  export type ListEnumJenisKeahlianFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JenisKeahlian[]'>
+    
+
+
+  /**
    * Reference to a field of type 'LetterType'
    */
   export type EnumLetterTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LetterType'>
@@ -72419,6 +72672,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaListRelationFilter
     daerahBinaanPic?: DaerahBinaanListRelationFilter
     penugasanDitanggung?: PenugasanListRelationFilter
+    penugasanPengawas?: PenugasanListRelationFilter
     penugasanDibuat?: PenugasanListRelationFilter
     penugasanDiperbarui?: PenugasanListRelationFilter
     laporanMingguanDibuat?: LaporanMingguanListRelationFilter
@@ -72470,6 +72724,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaOrderByRelationAggregateInput
     daerahBinaanPic?: DaerahBinaanOrderByRelationAggregateInput
     penugasanDitanggung?: PenugasanOrderByRelationAggregateInput
+    penugasanPengawas?: PenugasanOrderByRelationAggregateInput
     penugasanDibuat?: PenugasanOrderByRelationAggregateInput
     penugasanDiperbarui?: PenugasanOrderByRelationAggregateInput
     laporanMingguanDibuat?: LaporanMingguanOrderByRelationAggregateInput
@@ -72524,6 +72779,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaListRelationFilter
     daerahBinaanPic?: DaerahBinaanListRelationFilter
     penugasanDitanggung?: PenugasanListRelationFilter
+    penugasanPengawas?: PenugasanListRelationFilter
     penugasanDibuat?: PenugasanListRelationFilter
     penugasanDiperbarui?: PenugasanListRelationFilter
     laporanMingguanDibuat?: LaporanMingguanListRelationFilter
@@ -73530,8 +73786,10 @@ export namespace Prisma {
     unitId?: StringNullableFilter<"Penugasan"> | string | null
     tanggalMulai?: DateTimeFilter<"Penugasan"> | Date | string
     tanggalSelesai?: DateTimeNullableFilter<"Penugasan"> | Date | string | null
+    tanggalSeleksi?: DateTimeNullableFilter<"Penugasan"> | Date | string | null
     status?: EnumStatusPenugasanFilter<"Penugasan"> | $Enums.StatusPenugasan
     targetJamaahMingguan?: IntNullableFilter<"Penugasan"> | number | null
+    mandatPengawasId?: StringNullableFilter<"Penugasan"> | string | null
     createdAt?: DateTimeFilter<"Penugasan"> | Date | string
     updatedAt?: DateTimeFilter<"Penugasan"> | Date | string
     createdById?: StringNullableFilter<"Penugasan"> | string | null
@@ -73541,6 +73799,7 @@ export namespace Prisma {
     guruBantu?: XOR<GuruBantuProfileScalarRelationFilter, GuruBantuProfileWhereInput>
     lembaga?: XOR<LembagaScalarRelationFilter, LembagaWhereInput>
     dosenPenanggung?: XOR<UserScalarRelationFilter, UserWhereInput>
+    mandatPengawas?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     updatedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     laporanMingguan?: LaporanMingguanListRelationFilter
@@ -73558,8 +73817,10 @@ export namespace Prisma {
     unitId?: SortOrderInput | SortOrder
     tanggalMulai?: SortOrder
     tanggalSelesai?: SortOrderInput | SortOrder
+    tanggalSeleksi?: SortOrderInput | SortOrder
     status?: SortOrder
     targetJamaahMingguan?: SortOrderInput | SortOrder
+    mandatPengawasId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrderInput | SortOrder
@@ -73569,6 +73830,7 @@ export namespace Prisma {
     guruBantu?: GuruBantuProfileOrderByWithRelationInput
     lembaga?: LembagaOrderByWithRelationInput
     dosenPenanggung?: UserOrderByWithRelationInput
+    mandatPengawas?: UserOrderByWithRelationInput
     createdBy?: UserOrderByWithRelationInput
     updatedBy?: UserOrderByWithRelationInput
     laporanMingguan?: LaporanMingguanOrderByRelationAggregateInput
@@ -73589,8 +73851,10 @@ export namespace Prisma {
     unitId?: StringNullableFilter<"Penugasan"> | string | null
     tanggalMulai?: DateTimeFilter<"Penugasan"> | Date | string
     tanggalSelesai?: DateTimeNullableFilter<"Penugasan"> | Date | string | null
+    tanggalSeleksi?: DateTimeNullableFilter<"Penugasan"> | Date | string | null
     status?: EnumStatusPenugasanFilter<"Penugasan"> | $Enums.StatusPenugasan
     targetJamaahMingguan?: IntNullableFilter<"Penugasan"> | number | null
+    mandatPengawasId?: StringNullableFilter<"Penugasan"> | string | null
     createdAt?: DateTimeFilter<"Penugasan"> | Date | string
     updatedAt?: DateTimeFilter<"Penugasan"> | Date | string
     createdById?: StringNullableFilter<"Penugasan"> | string | null
@@ -73600,6 +73864,7 @@ export namespace Prisma {
     guruBantu?: XOR<GuruBantuProfileScalarRelationFilter, GuruBantuProfileWhereInput>
     lembaga?: XOR<LembagaScalarRelationFilter, LembagaWhereInput>
     dosenPenanggung?: XOR<UserScalarRelationFilter, UserWhereInput>
+    mandatPengawas?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     updatedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     laporanMingguan?: LaporanMingguanListRelationFilter
@@ -73617,8 +73882,10 @@ export namespace Prisma {
     unitId?: SortOrderInput | SortOrder
     tanggalMulai?: SortOrder
     tanggalSelesai?: SortOrderInput | SortOrder
+    tanggalSeleksi?: SortOrderInput | SortOrder
     status?: SortOrder
     targetJamaahMingguan?: SortOrderInput | SortOrder
+    mandatPengawasId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrderInput | SortOrder
@@ -73642,8 +73909,10 @@ export namespace Prisma {
     unitId?: StringNullableWithAggregatesFilter<"Penugasan"> | string | null
     tanggalMulai?: DateTimeWithAggregatesFilter<"Penugasan"> | Date | string
     tanggalSelesai?: DateTimeNullableWithAggregatesFilter<"Penugasan"> | Date | string | null
+    tanggalSeleksi?: DateTimeNullableWithAggregatesFilter<"Penugasan"> | Date | string | null
     status?: EnumStatusPenugasanWithAggregatesFilter<"Penugasan"> | $Enums.StatusPenugasan
     targetJamaahMingguan?: IntNullableWithAggregatesFilter<"Penugasan"> | number | null
+    mandatPengawasId?: StringNullableWithAggregatesFilter<"Penugasan"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Penugasan"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Penugasan"> | Date | string
     createdById?: StringNullableWithAggregatesFilter<"Penugasan"> | string | null
@@ -74145,6 +74414,7 @@ export namespace Prisma {
     jenisPendidikan?: EnumJenisPendidikanNullableListFilter<"PermohonanGuruBantu">
     bahasaKitab?: EnumBahasaKitabNullableListFilter<"PermohonanGuruBantu">
     bahasaPengantar?: EnumBahasaPengantarNullableListFilter<"PermohonanGuruBantu">
+    jenisKeahlian?: EnumJenisKeahlianFilter<"PermohonanGuruBantu"> | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFilter<"PermohonanGuruBantu"> | number
     jumlahPengurusPutri?: IntFilter<"PermohonanGuruBantu"> | number
     jumlahSantriPutra?: IntFilter<"PermohonanGuruBantu"> | number
@@ -74155,12 +74425,14 @@ export namespace Prisma {
     catatanCalonGuru?: StringFilter<"PermohonanGuruBantu"> | string
     filePdfUrl?: StringFilter<"PermohonanGuruBantu"> | string
     statusPermohonan?: EnumStatusPenugasanFilter<"PermohonanGuruBantu"> | $Enums.StatusPenugasan
+    tahunAjaranId?: StringNullableFilter<"PermohonanGuruBantu"> | string | null
     diajukanOlehId?: StringNullableFilter<"PermohonanGuruBantu"> | string | null
     createdAt?: DateTimeFilter<"PermohonanGuruBantu"> | Date | string
     updatedAt?: DateTimeFilter<"PermohonanGuruBantu"> | Date | string
     unit?: XOR<UnitOrganisasiNullableScalarRelationFilter, UnitOrganisasiWhereInput> | null
     lembaga?: XOR<LembagaNullableScalarRelationFilter, LembagaWhereInput> | null
     diajukanOleh?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    tahunAjaran?: XOR<TahunAjaranNullableScalarRelationFilter, TahunAjaranWhereInput> | null
     riwayat?: RiwayatPermohonanListRelationFilter
   }
 
@@ -74192,6 +74464,7 @@ export namespace Prisma {
     jenisPendidikan?: SortOrder
     bahasaKitab?: SortOrder
     bahasaPengantar?: SortOrder
+    jenisKeahlian?: SortOrder
     jumlahPengurusPutra?: SortOrder
     jumlahPengurusPutri?: SortOrder
     jumlahSantriPutra?: SortOrder
@@ -74202,12 +74475,14 @@ export namespace Prisma {
     catatanCalonGuru?: SortOrder
     filePdfUrl?: SortOrder
     statusPermohonan?: SortOrder
+    tahunAjaranId?: SortOrderInput | SortOrder
     diajukanOlehId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     unit?: UnitOrganisasiOrderByWithRelationInput
     lembaga?: LembagaOrderByWithRelationInput
     diajukanOleh?: UserOrderByWithRelationInput
+    tahunAjaran?: TahunAjaranOrderByWithRelationInput
     riwayat?: RiwayatPermohonanOrderByRelationAggregateInput
   }
 
@@ -74242,6 +74517,7 @@ export namespace Prisma {
     jenisPendidikan?: EnumJenisPendidikanNullableListFilter<"PermohonanGuruBantu">
     bahasaKitab?: EnumBahasaKitabNullableListFilter<"PermohonanGuruBantu">
     bahasaPengantar?: EnumBahasaPengantarNullableListFilter<"PermohonanGuruBantu">
+    jenisKeahlian?: EnumJenisKeahlianFilter<"PermohonanGuruBantu"> | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFilter<"PermohonanGuruBantu"> | number
     jumlahPengurusPutri?: IntFilter<"PermohonanGuruBantu"> | number
     jumlahSantriPutra?: IntFilter<"PermohonanGuruBantu"> | number
@@ -74252,12 +74528,14 @@ export namespace Prisma {
     catatanCalonGuru?: StringFilter<"PermohonanGuruBantu"> | string
     filePdfUrl?: StringFilter<"PermohonanGuruBantu"> | string
     statusPermohonan?: EnumStatusPenugasanFilter<"PermohonanGuruBantu"> | $Enums.StatusPenugasan
+    tahunAjaranId?: StringNullableFilter<"PermohonanGuruBantu"> | string | null
     diajukanOlehId?: StringNullableFilter<"PermohonanGuruBantu"> | string | null
     createdAt?: DateTimeFilter<"PermohonanGuruBantu"> | Date | string
     updatedAt?: DateTimeFilter<"PermohonanGuruBantu"> | Date | string
     unit?: XOR<UnitOrganisasiNullableScalarRelationFilter, UnitOrganisasiWhereInput> | null
     lembaga?: XOR<LembagaNullableScalarRelationFilter, LembagaWhereInput> | null
     diajukanOleh?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    tahunAjaran?: XOR<TahunAjaranNullableScalarRelationFilter, TahunAjaranWhereInput> | null
     riwayat?: RiwayatPermohonanListRelationFilter
   }, "id">
 
@@ -74289,6 +74567,7 @@ export namespace Prisma {
     jenisPendidikan?: SortOrder
     bahasaKitab?: SortOrder
     bahasaPengantar?: SortOrder
+    jenisKeahlian?: SortOrder
     jumlahPengurusPutra?: SortOrder
     jumlahPengurusPutri?: SortOrder
     jumlahSantriPutra?: SortOrder
@@ -74299,6 +74578,7 @@ export namespace Prisma {
     catatanCalonGuru?: SortOrder
     filePdfUrl?: SortOrder
     statusPermohonan?: SortOrder
+    tahunAjaranId?: SortOrderInput | SortOrder
     diajukanOlehId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -74340,6 +74620,7 @@ export namespace Prisma {
     jenisPendidikan?: EnumJenisPendidikanNullableListFilter<"PermohonanGuruBantu">
     bahasaKitab?: EnumBahasaKitabNullableListFilter<"PermohonanGuruBantu">
     bahasaPengantar?: EnumBahasaPengantarNullableListFilter<"PermohonanGuruBantu">
+    jenisKeahlian?: EnumJenisKeahlianWithAggregatesFilter<"PermohonanGuruBantu"> | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntWithAggregatesFilter<"PermohonanGuruBantu"> | number
     jumlahPengurusPutri?: IntWithAggregatesFilter<"PermohonanGuruBantu"> | number
     jumlahSantriPutra?: IntWithAggregatesFilter<"PermohonanGuruBantu"> | number
@@ -74350,6 +74631,7 @@ export namespace Prisma {
     catatanCalonGuru?: StringWithAggregatesFilter<"PermohonanGuruBantu"> | string
     filePdfUrl?: StringWithAggregatesFilter<"PermohonanGuruBantu"> | string
     statusPermohonan?: EnumStatusPenugasanWithAggregatesFilter<"PermohonanGuruBantu"> | $Enums.StatusPenugasan
+    tahunAjaranId?: StringNullableWithAggregatesFilter<"PermohonanGuruBantu"> | string | null
     diajukanOlehId?: StringNullableWithAggregatesFilter<"PermohonanGuruBantu"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"PermohonanGuruBantu"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"PermohonanGuruBantu"> | Date | string
@@ -76791,9 +77073,13 @@ export namespace Prisma {
     tahunSelesai?: IntFilter<"TahunAjaran"> | number
     namaAngkatan?: StringNullableFilter<"TahunAjaran"> | string | null
     isActive?: BoolFilter<"TahunAjaran"> | boolean
+    tanggalBukaPendaftaran?: DateTimeNullableFilter<"TahunAjaran"> | Date | string | null
+    tanggalTutupPendaftaran?: DateTimeNullableFilter<"TahunAjaran"> | Date | string | null
+    tanggalSeleksiLembaga?: DateTimeNullableFilter<"TahunAjaran"> | Date | string | null
     createdAt?: DateTimeFilter<"TahunAjaran"> | Date | string
     updatedAt?: DateTimeFilter<"TahunAjaran"> | Date | string
     riwayat?: RiwayatPermohonanListRelationFilter
+    permohonan?: PermohonanGuruBantuListRelationFilter
   }
 
   export type TahunAjaranOrderByWithRelationInput = {
@@ -76803,9 +77089,13 @@ export namespace Prisma {
     tahunSelesai?: SortOrder
     namaAngkatan?: SortOrderInput | SortOrder
     isActive?: SortOrder
+    tanggalBukaPendaftaran?: SortOrderInput | SortOrder
+    tanggalTutupPendaftaran?: SortOrderInput | SortOrder
+    tanggalSeleksiLembaga?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     riwayat?: RiwayatPermohonanOrderByRelationAggregateInput
+    permohonan?: PermohonanGuruBantuOrderByRelationAggregateInput
   }
 
   export type TahunAjaranWhereUniqueInput = Prisma.AtLeast<{
@@ -76818,9 +77108,13 @@ export namespace Prisma {
     tahunSelesai?: IntFilter<"TahunAjaran"> | number
     namaAngkatan?: StringNullableFilter<"TahunAjaran"> | string | null
     isActive?: BoolFilter<"TahunAjaran"> | boolean
+    tanggalBukaPendaftaran?: DateTimeNullableFilter<"TahunAjaran"> | Date | string | null
+    tanggalTutupPendaftaran?: DateTimeNullableFilter<"TahunAjaran"> | Date | string | null
+    tanggalSeleksiLembaga?: DateTimeNullableFilter<"TahunAjaran"> | Date | string | null
     createdAt?: DateTimeFilter<"TahunAjaran"> | Date | string
     updatedAt?: DateTimeFilter<"TahunAjaran"> | Date | string
     riwayat?: RiwayatPermohonanListRelationFilter
+    permohonan?: PermohonanGuruBantuListRelationFilter
   }, "id" | "tahun">
 
   export type TahunAjaranOrderByWithAggregationInput = {
@@ -76830,6 +77124,9 @@ export namespace Prisma {
     tahunSelesai?: SortOrder
     namaAngkatan?: SortOrderInput | SortOrder
     isActive?: SortOrder
+    tanggalBukaPendaftaran?: SortOrderInput | SortOrder
+    tanggalTutupPendaftaran?: SortOrderInput | SortOrder
+    tanggalSeleksiLembaga?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: TahunAjaranCountOrderByAggregateInput
@@ -76849,6 +77146,9 @@ export namespace Prisma {
     tahunSelesai?: IntWithAggregatesFilter<"TahunAjaran"> | number
     namaAngkatan?: StringNullableWithAggregatesFilter<"TahunAjaran"> | string | null
     isActive?: BoolWithAggregatesFilter<"TahunAjaran"> | boolean
+    tanggalBukaPendaftaran?: DateTimeNullableWithAggregatesFilter<"TahunAjaran"> | Date | string | null
+    tanggalTutupPendaftaran?: DateTimeNullableWithAggregatesFilter<"TahunAjaran"> | Date | string | null
+    tanggalSeleksiLembaga?: DateTimeNullableWithAggregatesFilter<"TahunAjaran"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"TahunAjaran"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"TahunAjaran"> | Date | string
   }
@@ -77349,6 +77649,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -77400,6 +77701,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -77451,6 +77753,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -77502,6 +77805,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -78597,6 +78901,7 @@ export namespace Prisma {
     id?: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
     createdAt?: Date | string
@@ -78606,6 +78911,7 @@ export namespace Prisma {
     guruBantu: GuruBantuProfileCreateNestedOneWithoutPenugasanKeluarInput
     lembaga: LembagaCreateNestedOneWithoutPenugasanMasukInput
     dosenPenanggung: UserCreateNestedOneWithoutPenugasanDitanggungInput
+    mandatPengawas?: UserCreateNestedOneWithoutPenugasanPengawasInput
     createdBy?: UserCreateNestedOneWithoutPenugasanDibuatInput
     updatedBy?: UserCreateNestedOneWithoutPenugasanDiperbaruiInput
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutPenugasanInput
@@ -78623,8 +78929,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -78641,6 +78949,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78650,6 +78959,7 @@ export namespace Prisma {
     guruBantu?: GuruBantuProfileUpdateOneRequiredWithoutPenugasanKeluarNestedInput
     lembaga?: LembagaUpdateOneRequiredWithoutPenugasanMasukNestedInput
     dosenPenanggung?: UserUpdateOneRequiredWithoutPenugasanDitanggungNestedInput
+    mandatPengawas?: UserUpdateOneWithoutPenugasanPengawasNestedInput
     createdBy?: UserUpdateOneWithoutPenugasanDibuatNestedInput
     updatedBy?: UserUpdateOneWithoutPenugasanDiperbaruiNestedInput
     laporanMingguan?: LaporanMingguanUpdateManyWithoutPenugasanNestedInput
@@ -78667,8 +78977,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -78689,8 +79001,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -78702,6 +79016,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78717,8 +79032,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -79223,6 +79540,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -79238,6 +79556,7 @@ export namespace Prisma {
     unit?: UnitOrganisasiCreateNestedOneWithoutPermohonanGuruBantuInput
     lembaga?: LembagaCreateNestedOneWithoutPermohonanInput
     diajukanOleh?: UserCreateNestedOneWithoutPermohonanDibuatInput
+    tahunAjaran?: TahunAjaranCreateNestedOneWithoutPermohonanInput
     riwayat?: RiwayatPermohonanCreateNestedManyWithoutPermohonanInput
   }
 
@@ -79269,6 +79588,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -79279,6 +79599,7 @@ export namespace Prisma {
     catatanCalonGuru: string
     filePdfUrl: string
     statusPermohonan?: $Enums.StatusPenugasan
+    tahunAjaranId?: string | null
     diajukanOlehId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -79311,6 +79632,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -79326,6 +79648,7 @@ export namespace Prisma {
     unit?: UnitOrganisasiUpdateOneWithoutPermohonanGuruBantuNestedInput
     lembaga?: LembagaUpdateOneWithoutPermohonanNestedInput
     diajukanOleh?: UserUpdateOneWithoutPermohonanDibuatNestedInput
+    tahunAjaran?: TahunAjaranUpdateOneWithoutPermohonanNestedInput
     riwayat?: RiwayatPermohonanUpdateManyWithoutPermohonanNestedInput
   }
 
@@ -79357,6 +79680,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -79367,6 +79691,7 @@ export namespace Prisma {
     catatanCalonGuru?: StringFieldUpdateOperationsInput | string
     filePdfUrl?: StringFieldUpdateOperationsInput | string
     statusPermohonan?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    tahunAjaranId?: NullableStringFieldUpdateOperationsInput | string | null
     diajukanOlehId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79401,6 +79726,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -79411,6 +79737,7 @@ export namespace Prisma {
     catatanCalonGuru: string
     filePdfUrl: string
     statusPermohonan?: $Enums.StatusPenugasan
+    tahunAjaranId?: string | null
     diajukanOlehId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -79442,6 +79769,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -79484,6 +79812,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -79494,6 +79823,7 @@ export namespace Prisma {
     catatanCalonGuru?: StringFieldUpdateOperationsInput | string
     filePdfUrl?: StringFieldUpdateOperationsInput | string
     statusPermohonan?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    tahunAjaranId?: NullableStringFieldUpdateOperationsInput | string | null
     diajukanOlehId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -82178,9 +82508,13 @@ export namespace Prisma {
     tahunSelesai: number
     namaAngkatan?: string | null
     isActive?: boolean
+    tanggalBukaPendaftaran?: Date | string | null
+    tanggalTutupPendaftaran?: Date | string | null
+    tanggalSeleksiLembaga?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     riwayat?: RiwayatPermohonanCreateNestedManyWithoutTahunAjaranInput
+    permohonan?: PermohonanGuruBantuCreateNestedManyWithoutTahunAjaranInput
   }
 
   export type TahunAjaranUncheckedCreateInput = {
@@ -82190,9 +82524,13 @@ export namespace Prisma {
     tahunSelesai: number
     namaAngkatan?: string | null
     isActive?: boolean
+    tanggalBukaPendaftaran?: Date | string | null
+    tanggalTutupPendaftaran?: Date | string | null
+    tanggalSeleksiLembaga?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     riwayat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutTahunAjaranInput
+    permohonan?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutTahunAjaranInput
   }
 
   export type TahunAjaranUpdateInput = {
@@ -82202,9 +82540,13 @@ export namespace Prisma {
     tahunSelesai?: IntFieldUpdateOperationsInput | number
     namaAngkatan?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    tanggalBukaPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalTutupPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksiLembaga?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     riwayat?: RiwayatPermohonanUpdateManyWithoutTahunAjaranNestedInput
+    permohonan?: PermohonanGuruBantuUpdateManyWithoutTahunAjaranNestedInput
   }
 
   export type TahunAjaranUncheckedUpdateInput = {
@@ -82214,9 +82556,13 @@ export namespace Prisma {
     tahunSelesai?: IntFieldUpdateOperationsInput | number
     namaAngkatan?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    tanggalBukaPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalTutupPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksiLembaga?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     riwayat?: RiwayatPermohonanUncheckedUpdateManyWithoutTahunAjaranNestedInput
+    permohonan?: PermohonanGuruBantuUncheckedUpdateManyWithoutTahunAjaranNestedInput
   }
 
   export type TahunAjaranCreateManyInput = {
@@ -82226,6 +82572,9 @@ export namespace Prisma {
     tahunSelesai: number
     namaAngkatan?: string | null
     isActive?: boolean
+    tanggalBukaPendaftaran?: Date | string | null
+    tanggalTutupPendaftaran?: Date | string | null
+    tanggalSeleksiLembaga?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -82237,6 +82586,9 @@ export namespace Prisma {
     tahunSelesai?: IntFieldUpdateOperationsInput | number
     namaAngkatan?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    tanggalBukaPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalTutupPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksiLembaga?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -82248,6 +82600,9 @@ export namespace Prisma {
     tahunSelesai?: IntFieldUpdateOperationsInput | number
     namaAngkatan?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    tanggalBukaPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalTutupPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksiLembaga?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -83881,8 +84236,10 @@ export namespace Prisma {
     unitId?: SortOrder
     tanggalMulai?: SortOrder
     tanggalSelesai?: SortOrder
+    tanggalSeleksi?: SortOrder
     status?: SortOrder
     targetJamaahMingguan?: SortOrder
+    mandatPengawasId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrder
@@ -83902,8 +84259,10 @@ export namespace Prisma {
     unitId?: SortOrder
     tanggalMulai?: SortOrder
     tanggalSelesai?: SortOrder
+    tanggalSeleksi?: SortOrder
     status?: SortOrder
     targetJamaahMingguan?: SortOrder
+    mandatPengawasId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrder
@@ -83919,8 +84278,10 @@ export namespace Prisma {
     unitId?: SortOrder
     tanggalMulai?: SortOrder
     tanggalSelesai?: SortOrder
+    tanggalSeleksi?: SortOrder
     status?: SortOrder
     targetJamaahMingguan?: SortOrder
+    mandatPengawasId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     createdById?: SortOrder
@@ -84344,6 +84705,18 @@ export namespace Prisma {
     isEmpty?: boolean
   }
 
+  export type EnumJenisKeahlianFilter<$PrismaModel = never> = {
+    equals?: $Enums.JenisKeahlian | EnumJenisKeahlianFieldRefInput<$PrismaModel>
+    in?: $Enums.JenisKeahlian[] | ListEnumJenisKeahlianFieldRefInput<$PrismaModel>
+    notIn?: $Enums.JenisKeahlian[] | ListEnumJenisKeahlianFieldRefInput<$PrismaModel>
+    not?: NestedEnumJenisKeahlianFilter<$PrismaModel> | $Enums.JenisKeahlian
+  }
+
+  export type TahunAjaranNullableScalarRelationFilter = {
+    is?: TahunAjaranWhereInput | null
+    isNot?: TahunAjaranWhereInput | null
+  }
+
   export type PermohonanGuruBantuCountOrderByAggregateInput = {
     id?: SortOrder
     lembagaId?: SortOrder
@@ -84372,6 +84745,7 @@ export namespace Prisma {
     jenisPendidikan?: SortOrder
     bahasaKitab?: SortOrder
     bahasaPengantar?: SortOrder
+    jenisKeahlian?: SortOrder
     jumlahPengurusPutra?: SortOrder
     jumlahPengurusPutri?: SortOrder
     jumlahSantriPutra?: SortOrder
@@ -84382,6 +84756,7 @@ export namespace Prisma {
     catatanCalonGuru?: SortOrder
     filePdfUrl?: SortOrder
     statusPermohonan?: SortOrder
+    tahunAjaranId?: SortOrder
     diajukanOlehId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -84420,6 +84795,7 @@ export namespace Prisma {
     noHpPJ?: SortOrder
     fotoPJUrl?: SortOrder
     lokasiMadrasah?: SortOrder
+    jenisKeahlian?: SortOrder
     jumlahPengurusPutra?: SortOrder
     jumlahPengurusPutri?: SortOrder
     jumlahSantriPutra?: SortOrder
@@ -84430,6 +84806,7 @@ export namespace Prisma {
     catatanCalonGuru?: SortOrder
     filePdfUrl?: SortOrder
     statusPermohonan?: SortOrder
+    tahunAjaranId?: SortOrder
     diajukanOlehId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -84460,6 +84837,7 @@ export namespace Prisma {
     noHpPJ?: SortOrder
     fotoPJUrl?: SortOrder
     lokasiMadrasah?: SortOrder
+    jenisKeahlian?: SortOrder
     jumlahPengurusPutra?: SortOrder
     jumlahPengurusPutri?: SortOrder
     jumlahSantriPutra?: SortOrder
@@ -84470,6 +84848,7 @@ export namespace Prisma {
     catatanCalonGuru?: SortOrder
     filePdfUrl?: SortOrder
     statusPermohonan?: SortOrder
+    tahunAjaranId?: SortOrder
     diajukanOlehId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -84501,6 +84880,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumLokasiMadrasahFilter<$PrismaModel>
     _max?: NestedEnumLokasiMadrasahFilter<$PrismaModel>
+  }
+
+  export type EnumJenisKeahlianWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.JenisKeahlian | EnumJenisKeahlianFieldRefInput<$PrismaModel>
+    in?: $Enums.JenisKeahlian[] | ListEnumJenisKeahlianFieldRefInput<$PrismaModel>
+    notIn?: $Enums.JenisKeahlian[] | ListEnumJenisKeahlianFieldRefInput<$PrismaModel>
+    not?: NestedEnumJenisKeahlianWithAggregatesFilter<$PrismaModel> | $Enums.JenisKeahlian
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumJenisKeahlianFilter<$PrismaModel>
+    _max?: NestedEnumJenisKeahlianFilter<$PrismaModel>
   }
 
   export type PeriodeKhidmatNullableScalarRelationFilter = {
@@ -86302,6 +86691,9 @@ export namespace Prisma {
     tahunSelesai?: SortOrder
     namaAngkatan?: SortOrder
     isActive?: SortOrder
+    tanggalBukaPendaftaran?: SortOrder
+    tanggalTutupPendaftaran?: SortOrder
+    tanggalSeleksiLembaga?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -86318,6 +86710,9 @@ export namespace Prisma {
     tahunSelesai?: SortOrder
     namaAngkatan?: SortOrder
     isActive?: SortOrder
+    tanggalBukaPendaftaran?: SortOrder
+    tanggalTutupPendaftaran?: SortOrder
+    tanggalSeleksiLembaga?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -86329,6 +86724,9 @@ export namespace Prisma {
     tahunSelesai?: SortOrder
     namaAngkatan?: SortOrder
     isActive?: SortOrder
+    tanggalBukaPendaftaran?: SortOrder
+    tanggalTutupPendaftaran?: SortOrder
+    tanggalSeleksiLembaga?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -86856,6 +87254,13 @@ export namespace Prisma {
     connect?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
   }
 
+  export type PenugasanCreateNestedManyWithoutMandatPengawasInput = {
+    create?: XOR<PenugasanCreateWithoutMandatPengawasInput, PenugasanUncheckedCreateWithoutMandatPengawasInput> | PenugasanCreateWithoutMandatPengawasInput[] | PenugasanUncheckedCreateWithoutMandatPengawasInput[]
+    connectOrCreate?: PenugasanCreateOrConnectWithoutMandatPengawasInput | PenugasanCreateOrConnectWithoutMandatPengawasInput[]
+    createMany?: PenugasanCreateManyMandatPengawasInputEnvelope
+    connect?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
+  }
+
   export type PenugasanCreateNestedManyWithoutCreatedByInput = {
     create?: XOR<PenugasanCreateWithoutCreatedByInput, PenugasanUncheckedCreateWithoutCreatedByInput> | PenugasanCreateWithoutCreatedByInput[] | PenugasanUncheckedCreateWithoutCreatedByInput[]
     connectOrCreate?: PenugasanCreateOrConnectWithoutCreatedByInput | PenugasanCreateOrConnectWithoutCreatedByInput[]
@@ -87109,6 +87514,13 @@ export namespace Prisma {
     create?: XOR<PenugasanCreateWithoutDosenPenanggungInput, PenugasanUncheckedCreateWithoutDosenPenanggungInput> | PenugasanCreateWithoutDosenPenanggungInput[] | PenugasanUncheckedCreateWithoutDosenPenanggungInput[]
     connectOrCreate?: PenugasanCreateOrConnectWithoutDosenPenanggungInput | PenugasanCreateOrConnectWithoutDosenPenanggungInput[]
     createMany?: PenugasanCreateManyDosenPenanggungInputEnvelope
+    connect?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
+  }
+
+  export type PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput = {
+    create?: XOR<PenugasanCreateWithoutMandatPengawasInput, PenugasanUncheckedCreateWithoutMandatPengawasInput> | PenugasanCreateWithoutMandatPengawasInput[] | PenugasanUncheckedCreateWithoutMandatPengawasInput[]
+    connectOrCreate?: PenugasanCreateOrConnectWithoutMandatPengawasInput | PenugasanCreateOrConnectWithoutMandatPengawasInput[]
+    createMany?: PenugasanCreateManyMandatPengawasInputEnvelope
     connect?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
   }
 
@@ -87594,6 +88006,20 @@ export namespace Prisma {
     connect?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
     update?: PenugasanUpdateWithWhereUniqueWithoutDosenPenanggungInput | PenugasanUpdateWithWhereUniqueWithoutDosenPenanggungInput[]
     updateMany?: PenugasanUpdateManyWithWhereWithoutDosenPenanggungInput | PenugasanUpdateManyWithWhereWithoutDosenPenanggungInput[]
+    deleteMany?: PenugasanScalarWhereInput | PenugasanScalarWhereInput[]
+  }
+
+  export type PenugasanUpdateManyWithoutMandatPengawasNestedInput = {
+    create?: XOR<PenugasanCreateWithoutMandatPengawasInput, PenugasanUncheckedCreateWithoutMandatPengawasInput> | PenugasanCreateWithoutMandatPengawasInput[] | PenugasanUncheckedCreateWithoutMandatPengawasInput[]
+    connectOrCreate?: PenugasanCreateOrConnectWithoutMandatPengawasInput | PenugasanCreateOrConnectWithoutMandatPengawasInput[]
+    upsert?: PenugasanUpsertWithWhereUniqueWithoutMandatPengawasInput | PenugasanUpsertWithWhereUniqueWithoutMandatPengawasInput[]
+    createMany?: PenugasanCreateManyMandatPengawasInputEnvelope
+    set?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
+    disconnect?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
+    delete?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
+    connect?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
+    update?: PenugasanUpdateWithWhereUniqueWithoutMandatPengawasInput | PenugasanUpdateWithWhereUniqueWithoutMandatPengawasInput[]
+    updateMany?: PenugasanUpdateManyWithWhereWithoutMandatPengawasInput | PenugasanUpdateManyWithWhereWithoutMandatPengawasInput[]
     deleteMany?: PenugasanScalarWhereInput | PenugasanScalarWhereInput[]
   }
 
@@ -88100,6 +88526,20 @@ export namespace Prisma {
     connect?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
     update?: PenugasanUpdateWithWhereUniqueWithoutDosenPenanggungInput | PenugasanUpdateWithWhereUniqueWithoutDosenPenanggungInput[]
     updateMany?: PenugasanUpdateManyWithWhereWithoutDosenPenanggungInput | PenugasanUpdateManyWithWhereWithoutDosenPenanggungInput[]
+    deleteMany?: PenugasanScalarWhereInput | PenugasanScalarWhereInput[]
+  }
+
+  export type PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput = {
+    create?: XOR<PenugasanCreateWithoutMandatPengawasInput, PenugasanUncheckedCreateWithoutMandatPengawasInput> | PenugasanCreateWithoutMandatPengawasInput[] | PenugasanUncheckedCreateWithoutMandatPengawasInput[]
+    connectOrCreate?: PenugasanCreateOrConnectWithoutMandatPengawasInput | PenugasanCreateOrConnectWithoutMandatPengawasInput[]
+    upsert?: PenugasanUpsertWithWhereUniqueWithoutMandatPengawasInput | PenugasanUpsertWithWhereUniqueWithoutMandatPengawasInput[]
+    createMany?: PenugasanCreateManyMandatPengawasInputEnvelope
+    set?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
+    disconnect?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
+    delete?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
+    connect?: PenugasanWhereUniqueInput | PenugasanWhereUniqueInput[]
+    update?: PenugasanUpdateWithWhereUniqueWithoutMandatPengawasInput | PenugasanUpdateWithWhereUniqueWithoutMandatPengawasInput[]
+    updateMany?: PenugasanUpdateManyWithWhereWithoutMandatPengawasInput | PenugasanUpdateManyWithWhereWithoutMandatPengawasInput[]
     deleteMany?: PenugasanScalarWhereInput | PenugasanScalarWhereInput[]
   }
 
@@ -89663,6 +90103,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type UserCreateNestedOneWithoutPenugasanPengawasInput = {
+    create?: XOR<UserCreateWithoutPenugasanPengawasInput, UserUncheckedCreateWithoutPenugasanPengawasInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPenugasanPengawasInput
+    connect?: UserWhereUniqueInput
+  }
+
   export type UserCreateNestedOneWithoutPenugasanDibuatInput = {
     create?: XOR<UserCreateWithoutPenugasanDibuatInput, UserUncheckedCreateWithoutPenugasanDibuatInput>
     connectOrCreate?: UserCreateOrConnectWithoutPenugasanDibuatInput
@@ -89787,6 +90233,16 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutPenugasanDitanggungInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPenugasanDitanggungInput, UserUpdateWithoutPenugasanDitanggungInput>, UserUncheckedUpdateWithoutPenugasanDitanggungInput>
+  }
+
+  export type UserUpdateOneWithoutPenugasanPengawasNestedInput = {
+    create?: XOR<UserCreateWithoutPenugasanPengawasInput, UserUncheckedCreateWithoutPenugasanPengawasInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPenugasanPengawasInput
+    upsert?: UserUpsertWithoutPenugasanPengawasInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPenugasanPengawasInput, UserUpdateWithoutPenugasanPengawasInput>, UserUncheckedUpdateWithoutPenugasanPengawasInput>
   }
 
   export type UserUpdateOneWithoutPenugasanDibuatNestedInput = {
@@ -90269,6 +90725,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type TahunAjaranCreateNestedOneWithoutPermohonanInput = {
+    create?: XOR<TahunAjaranCreateWithoutPermohonanInput, TahunAjaranUncheckedCreateWithoutPermohonanInput>
+    connectOrCreate?: TahunAjaranCreateOrConnectWithoutPermohonanInput
+    connect?: TahunAjaranWhereUniqueInput
+  }
+
   export type RiwayatPermohonanCreateNestedManyWithoutPermohonanInput = {
     create?: XOR<RiwayatPermohonanCreateWithoutPermohonanInput, RiwayatPermohonanUncheckedCreateWithoutPermohonanInput> | RiwayatPermohonanCreateWithoutPermohonanInput[] | RiwayatPermohonanUncheckedCreateWithoutPermohonanInput[]
     connectOrCreate?: RiwayatPermohonanCreateOrConnectWithoutPermohonanInput | RiwayatPermohonanCreateOrConnectWithoutPermohonanInput[]
@@ -90306,6 +90768,10 @@ export namespace Prisma {
     push?: $Enums.BahasaPengantar | $Enums.BahasaPengantar[]
   }
 
+  export type EnumJenisKeahlianFieldUpdateOperationsInput = {
+    set?: $Enums.JenisKeahlian
+  }
+
   export type UnitOrganisasiUpdateOneWithoutPermohonanGuruBantuNestedInput = {
     create?: XOR<UnitOrganisasiCreateWithoutPermohonanGuruBantuInput, UnitOrganisasiUncheckedCreateWithoutPermohonanGuruBantuInput>
     connectOrCreate?: UnitOrganisasiCreateOrConnectWithoutPermohonanGuruBantuInput
@@ -90334,6 +90800,16 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPermohonanDibuatInput, UserUpdateWithoutPermohonanDibuatInput>, UserUncheckedUpdateWithoutPermohonanDibuatInput>
+  }
+
+  export type TahunAjaranUpdateOneWithoutPermohonanNestedInput = {
+    create?: XOR<TahunAjaranCreateWithoutPermohonanInput, TahunAjaranUncheckedCreateWithoutPermohonanInput>
+    connectOrCreate?: TahunAjaranCreateOrConnectWithoutPermohonanInput
+    upsert?: TahunAjaranUpsertWithoutPermohonanInput
+    disconnect?: TahunAjaranWhereInput | boolean
+    delete?: TahunAjaranWhereInput | boolean
+    connect?: TahunAjaranWhereUniqueInput
+    update?: XOR<XOR<TahunAjaranUpdateToOneWithWhereWithoutPermohonanInput, TahunAjaranUpdateWithoutPermohonanInput>, TahunAjaranUncheckedUpdateWithoutPermohonanInput>
   }
 
   export type RiwayatPermohonanUpdateManyWithoutPermohonanNestedInput = {
@@ -91873,11 +92349,25 @@ export namespace Prisma {
     connect?: RiwayatPermohonanWhereUniqueInput | RiwayatPermohonanWhereUniqueInput[]
   }
 
+  export type PermohonanGuruBantuCreateNestedManyWithoutTahunAjaranInput = {
+    create?: XOR<PermohonanGuruBantuCreateWithoutTahunAjaranInput, PermohonanGuruBantuUncheckedCreateWithoutTahunAjaranInput> | PermohonanGuruBantuCreateWithoutTahunAjaranInput[] | PermohonanGuruBantuUncheckedCreateWithoutTahunAjaranInput[]
+    connectOrCreate?: PermohonanGuruBantuCreateOrConnectWithoutTahunAjaranInput | PermohonanGuruBantuCreateOrConnectWithoutTahunAjaranInput[]
+    createMany?: PermohonanGuruBantuCreateManyTahunAjaranInputEnvelope
+    connect?: PermohonanGuruBantuWhereUniqueInput | PermohonanGuruBantuWhereUniqueInput[]
+  }
+
   export type RiwayatPermohonanUncheckedCreateNestedManyWithoutTahunAjaranInput = {
     create?: XOR<RiwayatPermohonanCreateWithoutTahunAjaranInput, RiwayatPermohonanUncheckedCreateWithoutTahunAjaranInput> | RiwayatPermohonanCreateWithoutTahunAjaranInput[] | RiwayatPermohonanUncheckedCreateWithoutTahunAjaranInput[]
     connectOrCreate?: RiwayatPermohonanCreateOrConnectWithoutTahunAjaranInput | RiwayatPermohonanCreateOrConnectWithoutTahunAjaranInput[]
     createMany?: RiwayatPermohonanCreateManyTahunAjaranInputEnvelope
     connect?: RiwayatPermohonanWhereUniqueInput | RiwayatPermohonanWhereUniqueInput[]
+  }
+
+  export type PermohonanGuruBantuUncheckedCreateNestedManyWithoutTahunAjaranInput = {
+    create?: XOR<PermohonanGuruBantuCreateWithoutTahunAjaranInput, PermohonanGuruBantuUncheckedCreateWithoutTahunAjaranInput> | PermohonanGuruBantuCreateWithoutTahunAjaranInput[] | PermohonanGuruBantuUncheckedCreateWithoutTahunAjaranInput[]
+    connectOrCreate?: PermohonanGuruBantuCreateOrConnectWithoutTahunAjaranInput | PermohonanGuruBantuCreateOrConnectWithoutTahunAjaranInput[]
+    createMany?: PermohonanGuruBantuCreateManyTahunAjaranInputEnvelope
+    connect?: PermohonanGuruBantuWhereUniqueInput | PermohonanGuruBantuWhereUniqueInput[]
   }
 
   export type RiwayatPermohonanUpdateManyWithoutTahunAjaranNestedInput = {
@@ -91894,6 +92384,20 @@ export namespace Prisma {
     deleteMany?: RiwayatPermohonanScalarWhereInput | RiwayatPermohonanScalarWhereInput[]
   }
 
+  export type PermohonanGuruBantuUpdateManyWithoutTahunAjaranNestedInput = {
+    create?: XOR<PermohonanGuruBantuCreateWithoutTahunAjaranInput, PermohonanGuruBantuUncheckedCreateWithoutTahunAjaranInput> | PermohonanGuruBantuCreateWithoutTahunAjaranInput[] | PermohonanGuruBantuUncheckedCreateWithoutTahunAjaranInput[]
+    connectOrCreate?: PermohonanGuruBantuCreateOrConnectWithoutTahunAjaranInput | PermohonanGuruBantuCreateOrConnectWithoutTahunAjaranInput[]
+    upsert?: PermohonanGuruBantuUpsertWithWhereUniqueWithoutTahunAjaranInput | PermohonanGuruBantuUpsertWithWhereUniqueWithoutTahunAjaranInput[]
+    createMany?: PermohonanGuruBantuCreateManyTahunAjaranInputEnvelope
+    set?: PermohonanGuruBantuWhereUniqueInput | PermohonanGuruBantuWhereUniqueInput[]
+    disconnect?: PermohonanGuruBantuWhereUniqueInput | PermohonanGuruBantuWhereUniqueInput[]
+    delete?: PermohonanGuruBantuWhereUniqueInput | PermohonanGuruBantuWhereUniqueInput[]
+    connect?: PermohonanGuruBantuWhereUniqueInput | PermohonanGuruBantuWhereUniqueInput[]
+    update?: PermohonanGuruBantuUpdateWithWhereUniqueWithoutTahunAjaranInput | PermohonanGuruBantuUpdateWithWhereUniqueWithoutTahunAjaranInput[]
+    updateMany?: PermohonanGuruBantuUpdateManyWithWhereWithoutTahunAjaranInput | PermohonanGuruBantuUpdateManyWithWhereWithoutTahunAjaranInput[]
+    deleteMany?: PermohonanGuruBantuScalarWhereInput | PermohonanGuruBantuScalarWhereInput[]
+  }
+
   export type RiwayatPermohonanUncheckedUpdateManyWithoutTahunAjaranNestedInput = {
     create?: XOR<RiwayatPermohonanCreateWithoutTahunAjaranInput, RiwayatPermohonanUncheckedCreateWithoutTahunAjaranInput> | RiwayatPermohonanCreateWithoutTahunAjaranInput[] | RiwayatPermohonanUncheckedCreateWithoutTahunAjaranInput[]
     connectOrCreate?: RiwayatPermohonanCreateOrConnectWithoutTahunAjaranInput | RiwayatPermohonanCreateOrConnectWithoutTahunAjaranInput[]
@@ -91906,6 +92410,20 @@ export namespace Prisma {
     update?: RiwayatPermohonanUpdateWithWhereUniqueWithoutTahunAjaranInput | RiwayatPermohonanUpdateWithWhereUniqueWithoutTahunAjaranInput[]
     updateMany?: RiwayatPermohonanUpdateManyWithWhereWithoutTahunAjaranInput | RiwayatPermohonanUpdateManyWithWhereWithoutTahunAjaranInput[]
     deleteMany?: RiwayatPermohonanScalarWhereInput | RiwayatPermohonanScalarWhereInput[]
+  }
+
+  export type PermohonanGuruBantuUncheckedUpdateManyWithoutTahunAjaranNestedInput = {
+    create?: XOR<PermohonanGuruBantuCreateWithoutTahunAjaranInput, PermohonanGuruBantuUncheckedCreateWithoutTahunAjaranInput> | PermohonanGuruBantuCreateWithoutTahunAjaranInput[] | PermohonanGuruBantuUncheckedCreateWithoutTahunAjaranInput[]
+    connectOrCreate?: PermohonanGuruBantuCreateOrConnectWithoutTahunAjaranInput | PermohonanGuruBantuCreateOrConnectWithoutTahunAjaranInput[]
+    upsert?: PermohonanGuruBantuUpsertWithWhereUniqueWithoutTahunAjaranInput | PermohonanGuruBantuUpsertWithWhereUniqueWithoutTahunAjaranInput[]
+    createMany?: PermohonanGuruBantuCreateManyTahunAjaranInputEnvelope
+    set?: PermohonanGuruBantuWhereUniqueInput | PermohonanGuruBantuWhereUniqueInput[]
+    disconnect?: PermohonanGuruBantuWhereUniqueInput | PermohonanGuruBantuWhereUniqueInput[]
+    delete?: PermohonanGuruBantuWhereUniqueInput | PermohonanGuruBantuWhereUniqueInput[]
+    connect?: PermohonanGuruBantuWhereUniqueInput | PermohonanGuruBantuWhereUniqueInput[]
+    update?: PermohonanGuruBantuUpdateWithWhereUniqueWithoutTahunAjaranInput | PermohonanGuruBantuUpdateWithWhereUniqueWithoutTahunAjaranInput[]
+    updateMany?: PermohonanGuruBantuUpdateManyWithWhereWithoutTahunAjaranInput | PermohonanGuruBantuUpdateManyWithWhereWithoutTahunAjaranInput[]
+    deleteMany?: PermohonanGuruBantuScalarWhereInput | PermohonanGuruBantuScalarWhereInput[]
   }
 
   export type LembagaCreateNestedOneWithoutRiwayatInput = {
@@ -92480,6 +92998,13 @@ export namespace Prisma {
     not?: NestedEnumLokasiMadrasahFilter<$PrismaModel> | $Enums.LokasiMadrasah
   }
 
+  export type NestedEnumJenisKeahlianFilter<$PrismaModel = never> = {
+    equals?: $Enums.JenisKeahlian | EnumJenisKeahlianFieldRefInput<$PrismaModel>
+    in?: $Enums.JenisKeahlian[] | ListEnumJenisKeahlianFieldRefInput<$PrismaModel>
+    notIn?: $Enums.JenisKeahlian[] | ListEnumJenisKeahlianFieldRefInput<$PrismaModel>
+    not?: NestedEnumJenisKeahlianFilter<$PrismaModel> | $Enums.JenisKeahlian
+  }
+
   export type NestedEnumStatusPeranWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.StatusPeran | EnumStatusPeranFieldRefInput<$PrismaModel>
     in?: $Enums.StatusPeran[] | ListEnumStatusPeranFieldRefInput<$PrismaModel>
@@ -92498,6 +93023,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumLokasiMadrasahFilter<$PrismaModel>
     _max?: NestedEnumLokasiMadrasahFilter<$PrismaModel>
+  }
+
+  export type NestedEnumJenisKeahlianWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.JenisKeahlian | EnumJenisKeahlianFieldRefInput<$PrismaModel>
+    in?: $Enums.JenisKeahlian[] | ListEnumJenisKeahlianFieldRefInput<$PrismaModel>
+    notIn?: $Enums.JenisKeahlian[] | ListEnumJenisKeahlianFieldRefInput<$PrismaModel>
+    not?: NestedEnumJenisKeahlianWithAggregatesFilter<$PrismaModel> | $Enums.JenisKeahlian
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumJenisKeahlianFilter<$PrismaModel>
+    _max?: NestedEnumJenisKeahlianFilter<$PrismaModel>
   }
 
   export type NestedEnumLetterTypeFilter<$PrismaModel = never> = {
@@ -93201,6 +93736,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -93215,6 +93751,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     unit?: UnitOrganisasiCreateNestedOneWithoutPermohonanGuruBantuInput
     lembaga?: LembagaCreateNestedOneWithoutPermohonanInput
+    tahunAjaran?: TahunAjaranCreateNestedOneWithoutPermohonanInput
     riwayat?: RiwayatPermohonanCreateNestedManyWithoutPermohonanInput
   }
 
@@ -93246,6 +93783,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -93256,6 +93794,7 @@ export namespace Prisma {
     catatanCalonGuru: string
     filePdfUrl: string
     statusPermohonan?: $Enums.StatusPenugasan
+    tahunAjaranId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     riwayat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutPermohonanInput
@@ -94140,6 +94679,7 @@ export namespace Prisma {
     id?: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
     createdAt?: Date | string
@@ -94148,6 +94688,7 @@ export namespace Prisma {
     unit?: UnitOrganisasiCreateNestedOneWithoutPenugasanInput
     guruBantu: GuruBantuProfileCreateNestedOneWithoutPenugasanKeluarInput
     lembaga: LembagaCreateNestedOneWithoutPenugasanMasukInput
+    mandatPengawas?: UserCreateNestedOneWithoutPenugasanPengawasInput
     createdBy?: UserCreateNestedOneWithoutPenugasanDibuatInput
     updatedBy?: UserCreateNestedOneWithoutPenugasanDiperbaruiInput
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutPenugasanInput
@@ -94164,8 +94705,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -94188,10 +94731,11 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type PenugasanCreateWithoutCreatedByInput = {
+  export type PenugasanCreateWithoutMandatPengawasInput = {
     id?: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
     createdAt?: Date | string
@@ -94201,6 +94745,63 @@ export namespace Prisma {
     guruBantu: GuruBantuProfileCreateNestedOneWithoutPenugasanKeluarInput
     lembaga: LembagaCreateNestedOneWithoutPenugasanMasukInput
     dosenPenanggung: UserCreateNestedOneWithoutPenugasanDitanggungInput
+    createdBy?: UserCreateNestedOneWithoutPenugasanDibuatInput
+    updatedBy?: UserCreateNestedOneWithoutPenugasanDiperbaruiInput
+    laporanMingguan?: LaporanMingguanCreateNestedManyWithoutPenugasanInput
+    evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutPenugasanInput
+    evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutPenugasanInput
+    riwayatGuruBantu?: RiwayatGuruBantuCreateNestedOneWithoutPenugasanInput
+    absensiHarian?: AbsensiHarianCreateNestedManyWithoutPenugasanInput
+  }
+
+  export type PenugasanUncheckedCreateWithoutMandatPengawasInput = {
+    id?: string
+    guruBantuId: string
+    lembagaId: string
+    dosenPenanggungId: string
+    unitId?: string | null
+    tanggalMulai: Date | string
+    tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
+    status?: $Enums.StatusPenugasan
+    targetJamaahMingguan?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdById?: string | null
+    updatedById?: string | null
+    deletedAt?: Date | string | null
+    laporanMingguan?: LaporanMingguanUncheckedCreateNestedManyWithoutPenugasanInput
+    evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutPenugasanInput
+    evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutPenugasanInput
+    riwayatGuruBantu?: RiwayatGuruBantuUncheckedCreateNestedOneWithoutPenugasanInput
+    absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutPenugasanInput
+  }
+
+  export type PenugasanCreateOrConnectWithoutMandatPengawasInput = {
+    where: PenugasanWhereUniqueInput
+    create: XOR<PenugasanCreateWithoutMandatPengawasInput, PenugasanUncheckedCreateWithoutMandatPengawasInput>
+  }
+
+  export type PenugasanCreateManyMandatPengawasInputEnvelope = {
+    data: PenugasanCreateManyMandatPengawasInput | PenugasanCreateManyMandatPengawasInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PenugasanCreateWithoutCreatedByInput = {
+    id?: string
+    tanggalMulai: Date | string
+    tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
+    status?: $Enums.StatusPenugasan
+    targetJamaahMingguan?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    unit?: UnitOrganisasiCreateNestedOneWithoutPenugasanInput
+    guruBantu: GuruBantuProfileCreateNestedOneWithoutPenugasanKeluarInput
+    lembaga: LembagaCreateNestedOneWithoutPenugasanMasukInput
+    dosenPenanggung: UserCreateNestedOneWithoutPenugasanDitanggungInput
+    mandatPengawas?: UserCreateNestedOneWithoutPenugasanPengawasInput
     updatedBy?: UserCreateNestedOneWithoutPenugasanDiperbaruiInput
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutPenugasanInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutPenugasanInput
@@ -94217,8 +94818,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     updatedById?: string | null
@@ -94244,6 +94847,7 @@ export namespace Prisma {
     id?: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
     createdAt?: Date | string
@@ -94253,6 +94857,7 @@ export namespace Prisma {
     guruBantu: GuruBantuProfileCreateNestedOneWithoutPenugasanKeluarInput
     lembaga: LembagaCreateNestedOneWithoutPenugasanMasukInput
     dosenPenanggung: UserCreateNestedOneWithoutPenugasanDitanggungInput
+    mandatPengawas?: UserCreateNestedOneWithoutPenugasanPengawasInput
     createdBy?: UserCreateNestedOneWithoutPenugasanDibuatInput
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutPenugasanInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutPenugasanInput
@@ -94269,8 +94874,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -94898,6 +95505,7 @@ export namespace Prisma {
     jenisPendidikan?: EnumJenisPendidikanNullableListFilter<"PermohonanGuruBantu">
     bahasaKitab?: EnumBahasaKitabNullableListFilter<"PermohonanGuruBantu">
     bahasaPengantar?: EnumBahasaPengantarNullableListFilter<"PermohonanGuruBantu">
+    jenisKeahlian?: EnumJenisKeahlianFilter<"PermohonanGuruBantu"> | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFilter<"PermohonanGuruBantu"> | number
     jumlahPengurusPutri?: IntFilter<"PermohonanGuruBantu"> | number
     jumlahSantriPutra?: IntFilter<"PermohonanGuruBantu"> | number
@@ -94908,6 +95516,7 @@ export namespace Prisma {
     catatanCalonGuru?: StringFilter<"PermohonanGuruBantu"> | string
     filePdfUrl?: StringFilter<"PermohonanGuruBantu"> | string
     statusPermohonan?: EnumStatusPenugasanFilter<"PermohonanGuruBantu"> | $Enums.StatusPenugasan
+    tahunAjaranId?: StringNullableFilter<"PermohonanGuruBantu"> | string | null
     diajukanOlehId?: StringNullableFilter<"PermohonanGuruBantu"> | string | null
     createdAt?: DateTimeFilter<"PermohonanGuruBantu"> | Date | string
     updatedAt?: DateTimeFilter<"PermohonanGuruBantu"> | Date | string
@@ -95512,13 +96121,31 @@ export namespace Prisma {
     unitId?: StringNullableFilter<"Penugasan"> | string | null
     tanggalMulai?: DateTimeFilter<"Penugasan"> | Date | string
     tanggalSelesai?: DateTimeNullableFilter<"Penugasan"> | Date | string | null
+    tanggalSeleksi?: DateTimeNullableFilter<"Penugasan"> | Date | string | null
     status?: EnumStatusPenugasanFilter<"Penugasan"> | $Enums.StatusPenugasan
     targetJamaahMingguan?: IntNullableFilter<"Penugasan"> | number | null
+    mandatPengawasId?: StringNullableFilter<"Penugasan"> | string | null
     createdAt?: DateTimeFilter<"Penugasan"> | Date | string
     updatedAt?: DateTimeFilter<"Penugasan"> | Date | string
     createdById?: StringNullableFilter<"Penugasan"> | string | null
     updatedById?: StringNullableFilter<"Penugasan"> | string | null
     deletedAt?: DateTimeNullableFilter<"Penugasan"> | Date | string | null
+  }
+
+  export type PenugasanUpsertWithWhereUniqueWithoutMandatPengawasInput = {
+    where: PenugasanWhereUniqueInput
+    update: XOR<PenugasanUpdateWithoutMandatPengawasInput, PenugasanUncheckedUpdateWithoutMandatPengawasInput>
+    create: XOR<PenugasanCreateWithoutMandatPengawasInput, PenugasanUncheckedCreateWithoutMandatPengawasInput>
+  }
+
+  export type PenugasanUpdateWithWhereUniqueWithoutMandatPengawasInput = {
+    where: PenugasanWhereUniqueInput
+    data: XOR<PenugasanUpdateWithoutMandatPengawasInput, PenugasanUncheckedUpdateWithoutMandatPengawasInput>
+  }
+
+  export type PenugasanUpdateManyWithWhereWithoutMandatPengawasInput = {
+    where: PenugasanScalarWhereInput
+    data: XOR<PenugasanUpdateManyMutationInput, PenugasanUncheckedUpdateManyWithoutMandatPengawasInput>
   }
 
   export type PenugasanUpsertWithWhereUniqueWithoutCreatedByInput = {
@@ -95706,6 +96333,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -95756,6 +96384,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -95822,6 +96451,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -95872,6 +96502,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -95922,6 +96553,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -95972,6 +96604,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -96038,6 +96671,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -96088,6 +96722,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -96507,6 +97142,7 @@ export namespace Prisma {
     id?: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
     createdAt?: Date | string
@@ -96515,6 +97151,7 @@ export namespace Prisma {
     guruBantu: GuruBantuProfileCreateNestedOneWithoutPenugasanKeluarInput
     lembaga: LembagaCreateNestedOneWithoutPenugasanMasukInput
     dosenPenanggung: UserCreateNestedOneWithoutPenugasanDitanggungInput
+    mandatPengawas?: UserCreateNestedOneWithoutPenugasanPengawasInput
     createdBy?: UserCreateNestedOneWithoutPenugasanDibuatInput
     updatedBy?: UserCreateNestedOneWithoutPenugasanDiperbaruiInput
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutPenugasanInput
@@ -96531,8 +97168,10 @@ export namespace Prisma {
     dosenPenanggungId: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -96639,6 +97278,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -96653,6 +97293,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     lembaga?: LembagaCreateNestedOneWithoutPermohonanInput
     diajukanOleh?: UserCreateNestedOneWithoutPermohonanDibuatInput
+    tahunAjaran?: TahunAjaranCreateNestedOneWithoutPermohonanInput
     riwayat?: RiwayatPermohonanCreateNestedManyWithoutPermohonanInput
   }
 
@@ -96683,6 +97324,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -96693,6 +97335,7 @@ export namespace Prisma {
     catatanCalonGuru: string
     filePdfUrl: string
     statusPermohonan?: $Enums.StatusPenugasan
+    tahunAjaranId?: string | null
     diajukanOlehId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -97737,6 +98380,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -97787,6 +98431,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -97905,6 +98550,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -97955,6 +98601,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -98069,6 +98716,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -98119,6 +98767,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -98242,6 +98891,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -98292,6 +98942,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -98405,6 +99056,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -98455,6 +99107,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -98503,6 +99156,7 @@ export namespace Prisma {
     id?: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
     createdAt?: Date | string
@@ -98511,6 +99165,7 @@ export namespace Prisma {
     unit?: UnitOrganisasiCreateNestedOneWithoutPenugasanInput
     lembaga: LembagaCreateNestedOneWithoutPenugasanMasukInput
     dosenPenanggung: UserCreateNestedOneWithoutPenugasanDitanggungInput
+    mandatPengawas?: UserCreateNestedOneWithoutPenugasanPengawasInput
     createdBy?: UserCreateNestedOneWithoutPenugasanDibuatInput
     updatedBy?: UserCreateNestedOneWithoutPenugasanDiperbaruiInput
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutPenugasanInput
@@ -98527,8 +99182,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -98631,6 +99288,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -98681,6 +99339,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -99066,6 +99725,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -99116,6 +99776,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -99171,6 +99832,7 @@ export namespace Prisma {
     lembagaCreated?: LembagaCreateNestedManyWithoutCreatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -99221,6 +99883,7 @@ export namespace Prisma {
     lembagaCreated?: LembagaUncheckedCreateNestedManyWithoutCreatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -99276,6 +99939,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -99326,6 +99990,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -99344,6 +100009,7 @@ export namespace Prisma {
     id?: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
     createdAt?: Date | string
@@ -99352,6 +100018,7 @@ export namespace Prisma {
     unit?: UnitOrganisasiCreateNestedOneWithoutPenugasanInput
     guruBantu: GuruBantuProfileCreateNestedOneWithoutPenugasanKeluarInput
     dosenPenanggung: UserCreateNestedOneWithoutPenugasanDitanggungInput
+    mandatPengawas?: UserCreateNestedOneWithoutPenugasanPengawasInput
     createdBy?: UserCreateNestedOneWithoutPenugasanDibuatInput
     updatedBy?: UserCreateNestedOneWithoutPenugasanDiperbaruiInput
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutPenugasanInput
@@ -99368,8 +100035,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -99452,6 +100121,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -99466,6 +100136,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     unit?: UnitOrganisasiCreateNestedOneWithoutPermohonanGuruBantuInput
     diajukanOleh?: UserCreateNestedOneWithoutPermohonanDibuatInput
+    tahunAjaran?: TahunAjaranCreateNestedOneWithoutPermohonanInput
     riwayat?: RiwayatPermohonanCreateNestedManyWithoutPermohonanInput
   }
 
@@ -99496,6 +100167,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -99506,6 +100178,7 @@ export namespace Prisma {
     catatanCalonGuru: string
     filePdfUrl: string
     statusPermohonan?: $Enums.StatusPenugasan
+    tahunAjaranId?: string | null
     diajukanOlehId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -99764,6 +100437,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -99814,6 +100488,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -99875,6 +100550,7 @@ export namespace Prisma {
     lembagaCreated?: LembagaUpdateManyWithoutCreatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -99925,6 +100601,7 @@ export namespace Prisma {
     lembagaCreated?: LembagaUncheckedUpdateManyWithoutCreatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -99986,6 +100663,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -100036,6 +100714,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -100303,6 +100982,7 @@ export namespace Prisma {
     lembagaCreated?: LembagaCreateNestedManyWithoutCreatedByInput
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -100353,6 +101033,7 @@ export namespace Prisma {
     lembagaCreated?: LembagaUncheckedCreateNestedManyWithoutCreatedByInput
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -100365,6 +101046,113 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutPenugasanDitanggungInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutPenugasanDitanggungInput, UserUncheckedCreateWithoutPenugasanDitanggungInput>
+  }
+
+  export type UserCreateWithoutPenugasanPengawasInput = {
+    id?: string
+    name?: string | null
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.Role
+    accountType?: $Enums.AccountType
+    twoFactorEnabled?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    twoFactors?: TwoFactorCreateNestedManyWithoutUserInput
+    guruBantuProfile?: GuruBantuProfileCreateNestedOneWithoutUserInput
+    organizationalAccount?: OrganizationalAccountCreateNestedOneWithoutUserInput
+    penugasanStruktural?: PenugasanStrukturalCreateNestedManyWithoutUserInput
+    laporanDibuat?: LaporanMingguanCreateNestedManyWithoutPelaporInput
+    kasusDitangani?: EvaluasiKasusCreateNestedManyWithoutMediatorInput
+    evaluasiDibuat?: EvaluasiIndukCreateNestedManyWithoutEvaluatorInput
+    kasusDiinisiasi?: EvaluasiIndukCreateNestedManyWithoutInitiatorInput
+    permohonanDibuat?: PermohonanGuruBantuCreateNestedManyWithoutDiajukanOlehInput
+    lettersCreated?: LetterCreateNestedManyWithoutCreatedByInput
+    lettersReviewed?: LetterCreateNestedManyWithoutReviewedByInput
+    lettersApproved?: LetterCreateNestedManyWithoutApprovedByInput
+    letterLogs?: LetterLogCreateNestedManyWithoutUserInput
+    articlesWritten?: ArticleCreateNestedManyWithoutAuthorInput
+    delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUserInput
+    laporanSidak?: LaporanSidakCreateNestedManyWithoutPenilaiInput
+    penugasanSebagaiPengajar?: PenugasanPesantrenCreateNestedManyWithoutPengajarInput
+    penugasanSebagaiKoordinator?: PenugasanPesantrenCreateNestedManyWithoutKoordinatorInput
+    penilaianPusat?: UmpanBalikPusatCreateNestedManyWithoutPenilaiInput
+    kontenDiunggah?: KontenDakwahCreateNestedManyWithoutPengunggahInput
+    kontenDisetujui?: KontenDakwahCreateNestedManyWithoutPenyetujuInput
+    laporanBinaan?: LaporanBulananBinaanCreateNestedManyWithoutPelaporInput
+    auditLogs?: AuditLogCreateNestedManyWithoutUserInput
+    lembagaOwned?: LembagaCreateNestedOneWithoutUserInput
+    lembagaCreated?: LembagaCreateNestedManyWithoutCreatedByInput
+    lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
+    daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
+    penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
+    penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
+    laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
+    laporanMingguanDiperbarui?: LaporanMingguanCreateNestedManyWithoutUpdatedByInput
+    lettersUpdated?: LetterCreateNestedManyWithoutUpdatedByInput
+    riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
+    absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutPenugasanPengawasInput = {
+    id?: string
+    name?: string | null
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.Role
+    accountType?: $Enums.AccountType
+    twoFactorEnabled?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    twoFactors?: TwoFactorUncheckedCreateNestedManyWithoutUserInput
+    guruBantuProfile?: GuruBantuProfileUncheckedCreateNestedOneWithoutUserInput
+    organizationalAccount?: OrganizationalAccountUncheckedCreateNestedOneWithoutUserInput
+    penugasanStruktural?: PenugasanStrukturalUncheckedCreateNestedManyWithoutUserInput
+    laporanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutPelaporInput
+    kasusDitangani?: EvaluasiKasusUncheckedCreateNestedManyWithoutMediatorInput
+    evaluasiDibuat?: EvaluasiIndukUncheckedCreateNestedManyWithoutEvaluatorInput
+    kasusDiinisiasi?: EvaluasiIndukUncheckedCreateNestedManyWithoutInitiatorInput
+    permohonanDibuat?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutDiajukanOlehInput
+    lettersCreated?: LetterUncheckedCreateNestedManyWithoutCreatedByInput
+    lettersReviewed?: LetterUncheckedCreateNestedManyWithoutReviewedByInput
+    lettersApproved?: LetterUncheckedCreateNestedManyWithoutApprovedByInput
+    letterLogs?: LetterLogUncheckedCreateNestedManyWithoutUserInput
+    articlesWritten?: ArticleUncheckedCreateNestedManyWithoutAuthorInput
+    delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUserInput
+    laporanSidak?: LaporanSidakUncheckedCreateNestedManyWithoutPenilaiInput
+    penugasanSebagaiPengajar?: PenugasanPesantrenUncheckedCreateNestedManyWithoutPengajarInput
+    penugasanSebagaiKoordinator?: PenugasanPesantrenUncheckedCreateNestedManyWithoutKoordinatorInput
+    penilaianPusat?: UmpanBalikPusatUncheckedCreateNestedManyWithoutPenilaiInput
+    kontenDiunggah?: KontenDakwahUncheckedCreateNestedManyWithoutPengunggahInput
+    kontenDisetujui?: KontenDakwahUncheckedCreateNestedManyWithoutPenyetujuInput
+    laporanBinaan?: LaporanBulananBinaanUncheckedCreateNestedManyWithoutPelaporInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
+    lembagaOwned?: LembagaUncheckedCreateNestedOneWithoutUserInput
+    lembagaCreated?: LembagaUncheckedCreateNestedManyWithoutCreatedByInput
+    lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
+    daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
+    penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
+    penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
+    laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
+    laporanMingguanDiperbarui?: LaporanMingguanUncheckedCreateNestedManyWithoutUpdatedByInput
+    lettersUpdated?: LetterUncheckedCreateNestedManyWithoutUpdatedByInput
+    riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
+    absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutPenugasanPengawasInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutPenugasanPengawasInput, UserUncheckedCreateWithoutPenugasanPengawasInput>
   }
 
   export type UserCreateWithoutPenugasanDibuatInput = {
@@ -100409,6 +101197,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
     laporanMingguanDiperbarui?: LaporanMingguanCreateNestedManyWithoutUpdatedByInput
@@ -100459,6 +101248,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
     laporanMingguanDiperbarui?: LaporanMingguanUncheckedCreateNestedManyWithoutUpdatedByInput
@@ -100514,6 +101304,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
     laporanMingguanDiperbarui?: LaporanMingguanCreateNestedManyWithoutUpdatedByInput
@@ -100564,6 +101355,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
     laporanMingguanDiperbarui?: LaporanMingguanUncheckedCreateNestedManyWithoutUpdatedByInput
@@ -100979,6 +101771,7 @@ export namespace Prisma {
     lembagaCreated?: LembagaUpdateManyWithoutCreatedByNestedInput
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -101029,6 +101822,120 @@ export namespace Prisma {
     lembagaCreated?: LembagaUncheckedUpdateManyWithoutCreatedByNestedInput
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
+    penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
+    penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
+    laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
+    laporanMingguanDiperbarui?: LaporanMingguanUncheckedUpdateManyWithoutUpdatedByNestedInput
+    lettersUpdated?: LetterUncheckedUpdateManyWithoutUpdatedByNestedInput
+    riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
+    absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUpsertWithoutPenugasanPengawasInput = {
+    update: XOR<UserUpdateWithoutPenugasanPengawasInput, UserUncheckedUpdateWithoutPenugasanPengawasInput>
+    create: XOR<UserCreateWithoutPenugasanPengawasInput, UserUncheckedCreateWithoutPenugasanPengawasInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutPenugasanPengawasInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutPenugasanPengawasInput, UserUncheckedUpdateWithoutPenugasanPengawasInput>
+  }
+
+  export type UserUpdateWithoutPenugasanPengawasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    accountType?: EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    twoFactors?: TwoFactorUpdateManyWithoutUserNestedInput
+    guruBantuProfile?: GuruBantuProfileUpdateOneWithoutUserNestedInput
+    organizationalAccount?: OrganizationalAccountUpdateOneWithoutUserNestedInput
+    penugasanStruktural?: PenugasanStrukturalUpdateManyWithoutUserNestedInput
+    laporanDibuat?: LaporanMingguanUpdateManyWithoutPelaporNestedInput
+    kasusDitangani?: EvaluasiKasusUpdateManyWithoutMediatorNestedInput
+    evaluasiDibuat?: EvaluasiIndukUpdateManyWithoutEvaluatorNestedInput
+    kasusDiinisiasi?: EvaluasiIndukUpdateManyWithoutInitiatorNestedInput
+    permohonanDibuat?: PermohonanGuruBantuUpdateManyWithoutDiajukanOlehNestedInput
+    lettersCreated?: LetterUpdateManyWithoutCreatedByNestedInput
+    lettersReviewed?: LetterUpdateManyWithoutReviewedByNestedInput
+    lettersApproved?: LetterUpdateManyWithoutApprovedByNestedInput
+    letterLogs?: LetterLogUpdateManyWithoutUserNestedInput
+    articlesWritten?: ArticleUpdateManyWithoutAuthorNestedInput
+    delegasiSafari?: DelegasiSafariUpdateManyWithoutUserNestedInput
+    laporanSidak?: LaporanSidakUpdateManyWithoutPenilaiNestedInput
+    penugasanSebagaiPengajar?: PenugasanPesantrenUpdateManyWithoutPengajarNestedInput
+    penugasanSebagaiKoordinator?: PenugasanPesantrenUpdateManyWithoutKoordinatorNestedInput
+    penilaianPusat?: UmpanBalikPusatUpdateManyWithoutPenilaiNestedInput
+    kontenDiunggah?: KontenDakwahUpdateManyWithoutPengunggahNestedInput
+    kontenDisetujui?: KontenDakwahUpdateManyWithoutPenyetujuNestedInput
+    laporanBinaan?: LaporanBulananBinaanUpdateManyWithoutPelaporNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
+    lembagaOwned?: LembagaUpdateOneWithoutUserNestedInput
+    lembagaCreated?: LembagaUpdateManyWithoutCreatedByNestedInput
+    lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
+    daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
+    penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
+    penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
+    laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
+    laporanMingguanDiperbarui?: LaporanMingguanUpdateManyWithoutUpdatedByNestedInput
+    lettersUpdated?: LetterUpdateManyWithoutUpdatedByNestedInput
+    riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
+    absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutPenugasanPengawasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    accountType?: EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    twoFactors?: TwoFactorUncheckedUpdateManyWithoutUserNestedInput
+    guruBantuProfile?: GuruBantuProfileUncheckedUpdateOneWithoutUserNestedInput
+    organizationalAccount?: OrganizationalAccountUncheckedUpdateOneWithoutUserNestedInput
+    penugasanStruktural?: PenugasanStrukturalUncheckedUpdateManyWithoutUserNestedInput
+    laporanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutPelaporNestedInput
+    kasusDitangani?: EvaluasiKasusUncheckedUpdateManyWithoutMediatorNestedInput
+    evaluasiDibuat?: EvaluasiIndukUncheckedUpdateManyWithoutEvaluatorNestedInput
+    kasusDiinisiasi?: EvaluasiIndukUncheckedUpdateManyWithoutInitiatorNestedInput
+    permohonanDibuat?: PermohonanGuruBantuUncheckedUpdateManyWithoutDiajukanOlehNestedInput
+    lettersCreated?: LetterUncheckedUpdateManyWithoutCreatedByNestedInput
+    lettersReviewed?: LetterUncheckedUpdateManyWithoutReviewedByNestedInput
+    lettersApproved?: LetterUncheckedUpdateManyWithoutApprovedByNestedInput
+    letterLogs?: LetterLogUncheckedUpdateManyWithoutUserNestedInput
+    articlesWritten?: ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+    delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUserNestedInput
+    laporanSidak?: LaporanSidakUncheckedUpdateManyWithoutPenilaiNestedInput
+    penugasanSebagaiPengajar?: PenugasanPesantrenUncheckedUpdateManyWithoutPengajarNestedInput
+    penugasanSebagaiKoordinator?: PenugasanPesantrenUncheckedUpdateManyWithoutKoordinatorNestedInput
+    penilaianPusat?: UmpanBalikPusatUncheckedUpdateManyWithoutPenilaiNestedInput
+    kontenDiunggah?: KontenDakwahUncheckedUpdateManyWithoutPengunggahNestedInput
+    kontenDisetujui?: KontenDakwahUncheckedUpdateManyWithoutPenyetujuNestedInput
+    laporanBinaan?: LaporanBulananBinaanUncheckedUpdateManyWithoutPelaporNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
+    lembagaOwned?: LembagaUncheckedUpdateOneWithoutUserNestedInput
+    lembagaCreated?: LembagaUncheckedUpdateManyWithoutCreatedByNestedInput
+    lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
+    daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
+    penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -101091,6 +101998,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
     laporanMingguanDiperbarui?: LaporanMingguanUpdateManyWithoutUpdatedByNestedInput
@@ -101141,6 +102049,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
     laporanMingguanDiperbarui?: LaporanMingguanUncheckedUpdateManyWithoutUpdatedByNestedInput
@@ -101202,6 +102111,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
     laporanMingguanDiperbarui?: LaporanMingguanUpdateManyWithoutUpdatedByNestedInput
@@ -101252,6 +102162,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
     laporanMingguanDiperbarui?: LaporanMingguanUncheckedUpdateManyWithoutUpdatedByNestedInput
@@ -101414,6 +102325,7 @@ export namespace Prisma {
     id?: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
     createdAt?: Date | string
@@ -101423,6 +102335,7 @@ export namespace Prisma {
     guruBantu: GuruBantuProfileCreateNestedOneWithoutPenugasanKeluarInput
     lembaga: LembagaCreateNestedOneWithoutPenugasanMasukInput
     dosenPenanggung: UserCreateNestedOneWithoutPenugasanDitanggungInput
+    mandatPengawas?: UserCreateNestedOneWithoutPenugasanPengawasInput
     createdBy?: UserCreateNestedOneWithoutPenugasanDibuatInput
     updatedBy?: UserCreateNestedOneWithoutPenugasanDiperbaruiInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutPenugasanInput
@@ -101439,8 +102352,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -101498,6 +102413,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -101548,6 +102464,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -101604,6 +102521,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDiperbarui?: LaporanMingguanCreateNestedManyWithoutUpdatedByInput
@@ -101654,6 +102572,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDiperbarui?: LaporanMingguanUncheckedCreateNestedManyWithoutUpdatedByInput
@@ -101709,6 +102628,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -101759,6 +102679,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -101874,6 +102795,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -101883,6 +102805,7 @@ export namespace Prisma {
     guruBantu?: GuruBantuProfileUpdateOneRequiredWithoutPenugasanKeluarNestedInput
     lembaga?: LembagaUpdateOneRequiredWithoutPenugasanMasukNestedInput
     dosenPenanggung?: UserUpdateOneRequiredWithoutPenugasanDitanggungNestedInput
+    mandatPengawas?: UserUpdateOneWithoutPenugasanPengawasNestedInput
     createdBy?: UserUpdateOneWithoutPenugasanDibuatNestedInput
     updatedBy?: UserUpdateOneWithoutPenugasanDiperbaruiNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutPenugasanNestedInput
@@ -101899,8 +102822,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -101964,6 +102889,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -102014,6 +102940,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -102076,6 +103003,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDiperbarui?: LaporanMingguanUpdateManyWithoutUpdatedByNestedInput
@@ -102126,6 +103054,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDiperbarui?: LaporanMingguanUncheckedUpdateManyWithoutUpdatedByNestedInput
@@ -102187,6 +103116,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -102237,6 +103167,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -102276,6 +103207,7 @@ export namespace Prisma {
     id?: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
     createdAt?: Date | string
@@ -102285,6 +103217,7 @@ export namespace Prisma {
     guruBantu: GuruBantuProfileCreateNestedOneWithoutPenugasanKeluarInput
     lembaga: LembagaCreateNestedOneWithoutPenugasanMasukInput
     dosenPenanggung: UserCreateNestedOneWithoutPenugasanDitanggungInput
+    mandatPengawas?: UserCreateNestedOneWithoutPenugasanPengawasInput
     createdBy?: UserCreateNestedOneWithoutPenugasanDibuatInput
     updatedBy?: UserCreateNestedOneWithoutPenugasanDiperbaruiInput
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutPenugasanInput
@@ -102301,8 +103234,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -102361,6 +103296,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -102411,6 +103347,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -102439,6 +103376,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -102448,6 +103386,7 @@ export namespace Prisma {
     guruBantu?: GuruBantuProfileUpdateOneRequiredWithoutPenugasanKeluarNestedInput
     lembaga?: LembagaUpdateOneRequiredWithoutPenugasanMasukNestedInput
     dosenPenanggung?: UserUpdateOneRequiredWithoutPenugasanDitanggungNestedInput
+    mandatPengawas?: UserUpdateOneWithoutPenugasanPengawasNestedInput
     createdBy?: UserUpdateOneWithoutPenugasanDibuatNestedInput
     updatedBy?: UserUpdateOneWithoutPenugasanDiperbaruiNestedInput
     laporanMingguan?: LaporanMingguanUpdateManyWithoutPenugasanNestedInput
@@ -102464,8 +103403,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -102530,6 +103471,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -102580,6 +103522,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -102761,6 +103704,7 @@ export namespace Prisma {
     id?: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
     createdAt?: Date | string
@@ -102770,6 +103714,7 @@ export namespace Prisma {
     guruBantu: GuruBantuProfileCreateNestedOneWithoutPenugasanKeluarInput
     lembaga: LembagaCreateNestedOneWithoutPenugasanMasukInput
     dosenPenanggung: UserCreateNestedOneWithoutPenugasanDitanggungInput
+    mandatPengawas?: UserCreateNestedOneWithoutPenugasanPengawasInput
     createdBy?: UserCreateNestedOneWithoutPenugasanDibuatInput
     updatedBy?: UserCreateNestedOneWithoutPenugasanDiperbaruiInput
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutPenugasanInput
@@ -102786,8 +103731,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -102845,6 +103792,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -102895,6 +103843,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -102987,6 +103936,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -102996,6 +103946,7 @@ export namespace Prisma {
     guruBantu?: GuruBantuProfileUpdateOneRequiredWithoutPenugasanKeluarNestedInput
     lembaga?: LembagaUpdateOneRequiredWithoutPenugasanMasukNestedInput
     dosenPenanggung?: UserUpdateOneRequiredWithoutPenugasanDitanggungNestedInput
+    mandatPengawas?: UserUpdateOneWithoutPenugasanPengawasNestedInput
     createdBy?: UserUpdateOneWithoutPenugasanDibuatNestedInput
     updatedBy?: UserUpdateOneWithoutPenugasanDiperbaruiNestedInput
     laporanMingguan?: LaporanMingguanUpdateManyWithoutPenugasanNestedInput
@@ -103012,8 +103963,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -103077,6 +104030,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -103127,6 +104081,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -103197,6 +104152,7 @@ export namespace Prisma {
     id?: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
     createdAt?: Date | string
@@ -103206,6 +104162,7 @@ export namespace Prisma {
     guruBantu: GuruBantuProfileCreateNestedOneWithoutPenugasanKeluarInput
     lembaga: LembagaCreateNestedOneWithoutPenugasanMasukInput
     dosenPenanggung: UserCreateNestedOneWithoutPenugasanDitanggungInput
+    mandatPengawas?: UserCreateNestedOneWithoutPenugasanPengawasInput
     createdBy?: UserCreateNestedOneWithoutPenugasanDibuatInput
     updatedBy?: UserCreateNestedOneWithoutPenugasanDiperbaruiInput
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutPenugasanInput
@@ -103222,8 +104179,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -103344,6 +104303,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -103394,6 +104354,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -103449,6 +104410,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -103499,6 +104461,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -103591,6 +104554,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -103600,6 +104564,7 @@ export namespace Prisma {
     guruBantu?: GuruBantuProfileUpdateOneRequiredWithoutPenugasanKeluarNestedInput
     lembaga?: LembagaUpdateOneRequiredWithoutPenugasanMasukNestedInput
     dosenPenanggung?: UserUpdateOneRequiredWithoutPenugasanDitanggungNestedInput
+    mandatPengawas?: UserUpdateOneWithoutPenugasanPengawasNestedInput
     createdBy?: UserUpdateOneWithoutPenugasanDibuatNestedInput
     updatedBy?: UserUpdateOneWithoutPenugasanDiperbaruiNestedInput
     laporanMingguan?: LaporanMingguanUpdateManyWithoutPenugasanNestedInput
@@ -103616,8 +104581,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -103750,6 +104717,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -103800,6 +104768,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -103861,6 +104830,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -103911,6 +104881,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -104081,6 +105052,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -104131,6 +105103,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -104143,6 +105116,41 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutPermohonanDibuatInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutPermohonanDibuatInput, UserUncheckedCreateWithoutPermohonanDibuatInput>
+  }
+
+  export type TahunAjaranCreateWithoutPermohonanInput = {
+    id?: string
+    tahun: string
+    tahunMulai: number
+    tahunSelesai: number
+    namaAngkatan?: string | null
+    isActive?: boolean
+    tanggalBukaPendaftaran?: Date | string | null
+    tanggalTutupPendaftaran?: Date | string | null
+    tanggalSeleksiLembaga?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    riwayat?: RiwayatPermohonanCreateNestedManyWithoutTahunAjaranInput
+  }
+
+  export type TahunAjaranUncheckedCreateWithoutPermohonanInput = {
+    id?: string
+    tahun: string
+    tahunMulai: number
+    tahunSelesai: number
+    namaAngkatan?: string | null
+    isActive?: boolean
+    tanggalBukaPendaftaran?: Date | string | null
+    tanggalTutupPendaftaran?: Date | string | null
+    tanggalSeleksiLembaga?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    riwayat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutTahunAjaranInput
+  }
+
+  export type TahunAjaranCreateOrConnectWithoutPermohonanInput = {
+    where: TahunAjaranWhereUniqueInput
+    create: XOR<TahunAjaranCreateWithoutPermohonanInput, TahunAjaranUncheckedCreateWithoutPermohonanInput>
   }
 
   export type RiwayatPermohonanCreateWithoutPermohonanInput = {
@@ -104371,6 +105379,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -104421,6 +105430,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -104428,6 +105438,47 @@ export namespace Prisma {
     lettersUpdated?: LetterUncheckedUpdateManyWithoutUpdatedByNestedInput
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type TahunAjaranUpsertWithoutPermohonanInput = {
+    update: XOR<TahunAjaranUpdateWithoutPermohonanInput, TahunAjaranUncheckedUpdateWithoutPermohonanInput>
+    create: XOR<TahunAjaranCreateWithoutPermohonanInput, TahunAjaranUncheckedCreateWithoutPermohonanInput>
+    where?: TahunAjaranWhereInput
+  }
+
+  export type TahunAjaranUpdateToOneWithWhereWithoutPermohonanInput = {
+    where?: TahunAjaranWhereInput
+    data: XOR<TahunAjaranUpdateWithoutPermohonanInput, TahunAjaranUncheckedUpdateWithoutPermohonanInput>
+  }
+
+  export type TahunAjaranUpdateWithoutPermohonanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tahun?: StringFieldUpdateOperationsInput | string
+    tahunMulai?: IntFieldUpdateOperationsInput | number
+    tahunSelesai?: IntFieldUpdateOperationsInput | number
+    namaAngkatan?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    tanggalBukaPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalTutupPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksiLembaga?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    riwayat?: RiwayatPermohonanUpdateManyWithoutTahunAjaranNestedInput
+  }
+
+  export type TahunAjaranUncheckedUpdateWithoutPermohonanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tahun?: StringFieldUpdateOperationsInput | string
+    tahunMulai?: IntFieldUpdateOperationsInput | number
+    tahunSelesai?: IntFieldUpdateOperationsInput | number
+    namaAngkatan?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    tanggalBukaPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalTutupPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksiLembaga?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    riwayat?: RiwayatPermohonanUncheckedUpdateManyWithoutTahunAjaranNestedInput
   }
 
   export type RiwayatPermohonanUpsertWithWhereUniqueWithoutPermohonanInput = {
@@ -104742,6 +105793,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -104792,6 +105844,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -104847,6 +105900,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -104897,6 +105951,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -104952,6 +106007,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -105002,6 +106058,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -105058,6 +106115,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -105108,6 +106166,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -105287,6 +106346,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -105337,6 +106397,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -105398,6 +106459,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -105448,6 +106510,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -105509,6 +106572,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -105559,6 +106623,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -105621,6 +106686,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -105671,6 +106737,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -105887,6 +106954,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -105937,6 +107005,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -106062,6 +107131,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -106112,6 +107182,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -106216,6 +107287,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -106266,6 +107338,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -106355,6 +107428,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -106405,6 +107479,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -106659,6 +107734,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -106709,6 +107785,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -106775,6 +107852,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -106825,6 +107903,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -107145,6 +108224,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -107195,6 +108275,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -107461,6 +108542,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -107511,6 +108593,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -107835,6 +108918,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -107885,6 +108969,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -107994,6 +109079,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -108044,6 +109130,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -108660,6 +109747,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -108710,6 +109798,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -108765,6 +109854,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -108815,6 +109905,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -109117,6 +110208,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -109167,6 +110259,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -109228,6 +110321,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -109278,6 +110372,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -109677,6 +110772,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -109727,6 +110823,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -109836,6 +110933,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -109886,6 +110984,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -110073,6 +111172,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -110123,6 +111223,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -110178,6 +111279,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -110228,6 +111330,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -110389,6 +111492,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -110439,6 +111543,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -110500,6 +111605,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -110550,6 +111656,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -110804,6 +111911,7 @@ export namespace Prisma {
     lembagaCreated?: LembagaCreateNestedManyWithoutCreatedByInput
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -110854,6 +111962,7 @@ export namespace Prisma {
     lembagaCreated?: LembagaUncheckedCreateNestedManyWithoutCreatedByInput
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -111023,6 +112132,7 @@ export namespace Prisma {
     lembagaCreated?: LembagaUpdateManyWithoutCreatedByNestedInput
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -111073,6 +112183,7 @@ export namespace Prisma {
     lembagaCreated?: LembagaUncheckedUpdateManyWithoutCreatedByNestedInput
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -111174,6 +112285,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -111224,6 +112336,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -111331,6 +112444,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -111381,6 +112495,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -111432,6 +112547,106 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PermohonanGuruBantuCreateWithoutTahunAjaranInput = {
+    id?: string
+    namaLembagaPendidikan: string
+    rtRw: string
+    desaKelurahan: string
+    kecamatan: string
+    kabupatenKota: string
+    provinsi: string
+    noTeleponLembaga: string
+    mediaSosial?: string | null
+    namaPengasuh: string
+    statusPengasuh: $Enums.StatusPeran
+    alumniTahunPengasuh?: string | null
+    statusPengasuhLainnya?: string | null
+    noHpPengasuh: string
+    fotoPengasuhUrl: string
+    namaPJ: string
+    statusPJ: $Enums.StatusPeran
+    alumniTahunPJ?: string | null
+    statusPJLainnya?: string | null
+    noHpPJ: string
+    fotoPJUrl: string
+    lokasiMadrasah: $Enums.LokasiMadrasah
+    jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
+    bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
+    bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
+    jumlahPengurusPutra: number
+    jumlahPengurusPutri: number
+    jumlahSantriPutra: number
+    jumlahSantriPutri: number
+    jumlahGuruDiminta: number
+    tugasDiamanatkan: string
+    kitabAkanDiajarkan: string
+    catatanCalonGuru: string
+    filePdfUrl: string
+    statusPermohonan?: $Enums.StatusPenugasan
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    unit?: UnitOrganisasiCreateNestedOneWithoutPermohonanGuruBantuInput
+    lembaga?: LembagaCreateNestedOneWithoutPermohonanInput
+    diajukanOleh?: UserCreateNestedOneWithoutPermohonanDibuatInput
+    riwayat?: RiwayatPermohonanCreateNestedManyWithoutPermohonanInput
+  }
+
+  export type PermohonanGuruBantuUncheckedCreateWithoutTahunAjaranInput = {
+    id?: string
+    lembagaId?: string | null
+    unitId?: string | null
+    namaLembagaPendidikan: string
+    rtRw: string
+    desaKelurahan: string
+    kecamatan: string
+    kabupatenKota: string
+    provinsi: string
+    noTeleponLembaga: string
+    mediaSosial?: string | null
+    namaPengasuh: string
+    statusPengasuh: $Enums.StatusPeran
+    alumniTahunPengasuh?: string | null
+    statusPengasuhLainnya?: string | null
+    noHpPengasuh: string
+    fotoPengasuhUrl: string
+    namaPJ: string
+    statusPJ: $Enums.StatusPeran
+    alumniTahunPJ?: string | null
+    statusPJLainnya?: string | null
+    noHpPJ: string
+    fotoPJUrl: string
+    lokasiMadrasah: $Enums.LokasiMadrasah
+    jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
+    bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
+    bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
+    jumlahPengurusPutra: number
+    jumlahPengurusPutri: number
+    jumlahSantriPutra: number
+    jumlahSantriPutri: number
+    jumlahGuruDiminta: number
+    tugasDiamanatkan: string
+    kitabAkanDiajarkan: string
+    catatanCalonGuru: string
+    filePdfUrl: string
+    statusPermohonan?: $Enums.StatusPenugasan
+    diajukanOlehId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    riwayat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutPermohonanInput
+  }
+
+  export type PermohonanGuruBantuCreateOrConnectWithoutTahunAjaranInput = {
+    where: PermohonanGuruBantuWhereUniqueInput
+    create: XOR<PermohonanGuruBantuCreateWithoutTahunAjaranInput, PermohonanGuruBantuUncheckedCreateWithoutTahunAjaranInput>
+  }
+
+  export type PermohonanGuruBantuCreateManyTahunAjaranInputEnvelope = {
+    data: PermohonanGuruBantuCreateManyTahunAjaranInput | PermohonanGuruBantuCreateManyTahunAjaranInput[]
+    skipDuplicates?: boolean
+  }
+
   export type RiwayatPermohonanUpsertWithWhereUniqueWithoutTahunAjaranInput = {
     where: RiwayatPermohonanWhereUniqueInput
     update: XOR<RiwayatPermohonanUpdateWithoutTahunAjaranInput, RiwayatPermohonanUncheckedUpdateWithoutTahunAjaranInput>
@@ -111446,6 +112661,22 @@ export namespace Prisma {
   export type RiwayatPermohonanUpdateManyWithWhereWithoutTahunAjaranInput = {
     where: RiwayatPermohonanScalarWhereInput
     data: XOR<RiwayatPermohonanUpdateManyMutationInput, RiwayatPermohonanUncheckedUpdateManyWithoutTahunAjaranInput>
+  }
+
+  export type PermohonanGuruBantuUpsertWithWhereUniqueWithoutTahunAjaranInput = {
+    where: PermohonanGuruBantuWhereUniqueInput
+    update: XOR<PermohonanGuruBantuUpdateWithoutTahunAjaranInput, PermohonanGuruBantuUncheckedUpdateWithoutTahunAjaranInput>
+    create: XOR<PermohonanGuruBantuCreateWithoutTahunAjaranInput, PermohonanGuruBantuUncheckedCreateWithoutTahunAjaranInput>
+  }
+
+  export type PermohonanGuruBantuUpdateWithWhereUniqueWithoutTahunAjaranInput = {
+    where: PermohonanGuruBantuWhereUniqueInput
+    data: XOR<PermohonanGuruBantuUpdateWithoutTahunAjaranInput, PermohonanGuruBantuUncheckedUpdateWithoutTahunAjaranInput>
+  }
+
+  export type PermohonanGuruBantuUpdateManyWithWhereWithoutTahunAjaranInput = {
+    where: PermohonanGuruBantuScalarWhereInput
+    data: XOR<PermohonanGuruBantuUpdateManyMutationInput, PermohonanGuruBantuUncheckedUpdateManyWithoutTahunAjaranInput>
   }
 
   export type LembagaCreateWithoutRiwayatInput = {
@@ -111518,8 +112749,12 @@ export namespace Prisma {
     tahunSelesai: number
     namaAngkatan?: string | null
     isActive?: boolean
+    tanggalBukaPendaftaran?: Date | string | null
+    tanggalTutupPendaftaran?: Date | string | null
+    tanggalSeleksiLembaga?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    permohonan?: PermohonanGuruBantuCreateNestedManyWithoutTahunAjaranInput
   }
 
   export type TahunAjaranUncheckedCreateWithoutRiwayatInput = {
@@ -111529,8 +112764,12 @@ export namespace Prisma {
     tahunSelesai: number
     namaAngkatan?: string | null
     isActive?: boolean
+    tanggalBukaPendaftaran?: Date | string | null
+    tanggalTutupPendaftaran?: Date | string | null
+    tanggalSeleksiLembaga?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    permohonan?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutTahunAjaranInput
   }
 
   export type TahunAjaranCreateOrConnectWithoutRiwayatInput = {
@@ -111564,6 +112803,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -111579,6 +112819,7 @@ export namespace Prisma {
     unit?: UnitOrganisasiCreateNestedOneWithoutPermohonanGuruBantuInput
     lembaga?: LembagaCreateNestedOneWithoutPermohonanInput
     diajukanOleh?: UserCreateNestedOneWithoutPermohonanDibuatInput
+    tahunAjaran?: TahunAjaranCreateNestedOneWithoutPermohonanInput
   }
 
   export type PermohonanGuruBantuUncheckedCreateWithoutRiwayatInput = {
@@ -111609,6 +112850,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -111619,6 +112861,7 @@ export namespace Prisma {
     catatanCalonGuru: string
     filePdfUrl: string
     statusPermohonan?: $Enums.StatusPenugasan
+    tahunAjaranId?: string | null
     diajukanOlehId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -111671,6 +112914,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -111721,6 +112965,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -111849,8 +113094,12 @@ export namespace Prisma {
     tahunSelesai?: IntFieldUpdateOperationsInput | number
     namaAngkatan?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    tanggalBukaPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalTutupPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksiLembaga?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    permohonan?: PermohonanGuruBantuUpdateManyWithoutTahunAjaranNestedInput
   }
 
   export type TahunAjaranUncheckedUpdateWithoutRiwayatInput = {
@@ -111860,8 +113109,12 @@ export namespace Prisma {
     tahunSelesai?: IntFieldUpdateOperationsInput | number
     namaAngkatan?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    tanggalBukaPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalTutupPendaftaran?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksiLembaga?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    permohonan?: PermohonanGuruBantuUncheckedUpdateManyWithoutTahunAjaranNestedInput
   }
 
   export type PermohonanGuruBantuUpsertWithoutRiwayatInput = {
@@ -111901,6 +113154,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -111916,6 +113170,7 @@ export namespace Prisma {
     unit?: UnitOrganisasiUpdateOneWithoutPermohonanGuruBantuNestedInput
     lembaga?: LembagaUpdateOneWithoutPermohonanNestedInput
     diajukanOleh?: UserUpdateOneWithoutPermohonanDibuatNestedInput
+    tahunAjaran?: TahunAjaranUpdateOneWithoutPermohonanNestedInput
   }
 
   export type PermohonanGuruBantuUncheckedUpdateWithoutRiwayatInput = {
@@ -111946,6 +113201,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -111956,6 +113212,7 @@ export namespace Prisma {
     catatanCalonGuru?: StringFieldUpdateOperationsInput | string
     filePdfUrl?: StringFieldUpdateOperationsInput | string
     statusPermohonan?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    tahunAjaranId?: NullableStringFieldUpdateOperationsInput | string | null
     diajukanOlehId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -112014,6 +113271,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -112064,6 +113322,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -112162,6 +113421,7 @@ export namespace Prisma {
     id?: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
     createdAt?: Date | string
@@ -112171,6 +113431,7 @@ export namespace Prisma {
     guruBantu: GuruBantuProfileCreateNestedOneWithoutPenugasanKeluarInput
     lembaga: LembagaCreateNestedOneWithoutPenugasanMasukInput
     dosenPenanggung: UserCreateNestedOneWithoutPenugasanDitanggungInput
+    mandatPengawas?: UserCreateNestedOneWithoutPenugasanPengawasInput
     createdBy?: UserCreateNestedOneWithoutPenugasanDibuatInput
     updatedBy?: UserCreateNestedOneWithoutPenugasanDiperbaruiInput
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutPenugasanInput
@@ -112187,8 +113448,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -112302,6 +113565,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -112311,6 +113575,7 @@ export namespace Prisma {
     guruBantu?: GuruBantuProfileUpdateOneRequiredWithoutPenugasanKeluarNestedInput
     lembaga?: LembagaUpdateOneRequiredWithoutPenugasanMasukNestedInput
     dosenPenanggung?: UserUpdateOneRequiredWithoutPenugasanDitanggungNestedInput
+    mandatPengawas?: UserUpdateOneWithoutPenugasanPengawasNestedInput
     createdBy?: UserUpdateOneWithoutPenugasanDibuatNestedInput
     updatedBy?: UserUpdateOneWithoutPenugasanDiperbaruiNestedInput
     laporanMingguan?: LaporanMingguanUpdateManyWithoutPenugasanNestedInput
@@ -112327,8 +113592,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -112381,6 +113648,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
@@ -112431,6 +113699,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
     daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
     penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
     penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
     penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
@@ -112497,6 +113766,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
@@ -112547,6 +113817,7 @@ export namespace Prisma {
     lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
     daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
     penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
     penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
     penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
     laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -112691,6 +113962,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -112701,6 +113973,7 @@ export namespace Prisma {
     catatanCalonGuru: string
     filePdfUrl: string
     statusPermohonan?: $Enums.StatusPenugasan
+    tahunAjaranId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -113001,6 +114274,26 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
+    status?: $Enums.StatusPenugasan
+    targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdById?: string | null
+    updatedById?: string | null
+    deletedAt?: Date | string | null
+  }
+
+  export type PenugasanCreateManyMandatPengawasInput = {
+    id?: string
+    guruBantuId: string
+    lembagaId: string
+    dosenPenanggungId: string
+    unitId?: string | null
+    tanggalMulai: Date | string
+    tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
     createdAt?: Date | string
@@ -113018,8 +114311,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     updatedById?: string | null
@@ -113034,8 +114329,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -113484,6 +114781,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -113498,6 +114796,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     unit?: UnitOrganisasiUpdateOneWithoutPermohonanGuruBantuNestedInput
     lembaga?: LembagaUpdateOneWithoutPermohonanNestedInput
+    tahunAjaran?: TahunAjaranUpdateOneWithoutPermohonanNestedInput
     riwayat?: RiwayatPermohonanUpdateManyWithoutPermohonanNestedInput
   }
 
@@ -113529,6 +114828,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -113539,6 +114839,7 @@ export namespace Prisma {
     catatanCalonGuru?: StringFieldUpdateOperationsInput | string
     filePdfUrl?: StringFieldUpdateOperationsInput | string
     statusPermohonan?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    tahunAjaranId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     riwayat?: RiwayatPermohonanUncheckedUpdateManyWithoutPermohonanNestedInput
@@ -113572,6 +114873,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -113582,6 +114884,7 @@ export namespace Prisma {
     catatanCalonGuru?: StringFieldUpdateOperationsInput | string
     filePdfUrl?: StringFieldUpdateOperationsInput | string
     statusPermohonan?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    tahunAjaranId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -114511,6 +115814,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -114519,6 +115823,7 @@ export namespace Prisma {
     unit?: UnitOrganisasiUpdateOneWithoutPenugasanNestedInput
     guruBantu?: GuruBantuProfileUpdateOneRequiredWithoutPenugasanKeluarNestedInput
     lembaga?: LembagaUpdateOneRequiredWithoutPenugasanMasukNestedInput
+    mandatPengawas?: UserUpdateOneWithoutPenugasanPengawasNestedInput
     createdBy?: UserUpdateOneWithoutPenugasanDibuatNestedInput
     updatedBy?: UserUpdateOneWithoutPenugasanDiperbaruiNestedInput
     laporanMingguan?: LaporanMingguanUpdateManyWithoutPenugasanNestedInput
@@ -114535,8 +115840,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -114556,6 +115863,72 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PenugasanUpdateWithoutMandatPengawasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
+    tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    unit?: UnitOrganisasiUpdateOneWithoutPenugasanNestedInput
+    guruBantu?: GuruBantuProfileUpdateOneRequiredWithoutPenugasanKeluarNestedInput
+    lembaga?: LembagaUpdateOneRequiredWithoutPenugasanMasukNestedInput
+    dosenPenanggung?: UserUpdateOneRequiredWithoutPenugasanDitanggungNestedInput
+    createdBy?: UserUpdateOneWithoutPenugasanDibuatNestedInput
+    updatedBy?: UserUpdateOneWithoutPenugasanDiperbaruiNestedInput
+    laporanMingguan?: LaporanMingguanUpdateManyWithoutPenugasanNestedInput
+    evaluasiKasus?: EvaluasiKasusUpdateManyWithoutPenugasanNestedInput
+    evaluasiInduk?: EvaluasiIndukUpdateManyWithoutPenugasanNestedInput
+    riwayatGuruBantu?: RiwayatGuruBantuUpdateOneWithoutPenugasanNestedInput
+    absensiHarian?: AbsensiHarianUpdateManyWithoutPenugasanNestedInput
+  }
+
+  export type PenugasanUncheckedUpdateWithoutMandatPengawasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    guruBantuId?: StringFieldUpdateOperationsInput | string
+    lembagaId?: StringFieldUpdateOperationsInput | string
+    dosenPenanggungId?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
+    tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    laporanMingguan?: LaporanMingguanUncheckedUpdateManyWithoutPenugasanNestedInput
+    evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutPenugasanNestedInput
+    evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutPenugasanNestedInput
+    riwayatGuruBantu?: RiwayatGuruBantuUncheckedUpdateOneWithoutPenugasanNestedInput
+    absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutPenugasanNestedInput
+  }
+
+  export type PenugasanUncheckedUpdateManyWithoutMandatPengawasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    guruBantuId?: StringFieldUpdateOperationsInput | string
+    lembagaId?: StringFieldUpdateOperationsInput | string
+    dosenPenanggungId?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
+    tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -114569,6 +115942,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -114578,6 +115952,7 @@ export namespace Prisma {
     guruBantu?: GuruBantuProfileUpdateOneRequiredWithoutPenugasanKeluarNestedInput
     lembaga?: LembagaUpdateOneRequiredWithoutPenugasanMasukNestedInput
     dosenPenanggung?: UserUpdateOneRequiredWithoutPenugasanDitanggungNestedInput
+    mandatPengawas?: UserUpdateOneWithoutPenugasanPengawasNestedInput
     updatedBy?: UserUpdateOneWithoutPenugasanDiperbaruiNestedInput
     laporanMingguan?: LaporanMingguanUpdateManyWithoutPenugasanNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutPenugasanNestedInput
@@ -114594,8 +115969,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -114615,8 +115992,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -114627,6 +116006,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -114636,6 +116016,7 @@ export namespace Prisma {
     guruBantu?: GuruBantuProfileUpdateOneRequiredWithoutPenugasanKeluarNestedInput
     lembaga?: LembagaUpdateOneRequiredWithoutPenugasanMasukNestedInput
     dosenPenanggung?: UserUpdateOneRequiredWithoutPenugasanDitanggungNestedInput
+    mandatPengawas?: UserUpdateOneWithoutPenugasanPengawasNestedInput
     createdBy?: UserUpdateOneWithoutPenugasanDibuatNestedInput
     laporanMingguan?: LaporanMingguanUpdateManyWithoutPenugasanNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutPenugasanNestedInput
@@ -114652,8 +116033,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -114673,8 +116056,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -115129,8 +116514,10 @@ export namespace Prisma {
     dosenPenanggungId: string
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -115188,6 +116575,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -115198,6 +116586,7 @@ export namespace Prisma {
     catatanCalonGuru: string
     filePdfUrl: string
     statusPermohonan?: $Enums.StatusPenugasan
+    tahunAjaranId?: string | null
     diajukanOlehId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -115565,6 +116954,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -115573,6 +116963,7 @@ export namespace Prisma {
     guruBantu?: GuruBantuProfileUpdateOneRequiredWithoutPenugasanKeluarNestedInput
     lembaga?: LembagaUpdateOneRequiredWithoutPenugasanMasukNestedInput
     dosenPenanggung?: UserUpdateOneRequiredWithoutPenugasanDitanggungNestedInput
+    mandatPengawas?: UserUpdateOneWithoutPenugasanPengawasNestedInput
     createdBy?: UserUpdateOneWithoutPenugasanDibuatNestedInput
     updatedBy?: UserUpdateOneWithoutPenugasanDiperbaruiNestedInput
     laporanMingguan?: LaporanMingguanUpdateManyWithoutPenugasanNestedInput
@@ -115589,8 +116980,10 @@ export namespace Prisma {
     dosenPenanggungId?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -115610,8 +117003,10 @@ export namespace Prisma {
     dosenPenanggungId?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -115716,6 +117111,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -115730,6 +117126,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lembaga?: LembagaUpdateOneWithoutPermohonanNestedInput
     diajukanOleh?: UserUpdateOneWithoutPermohonanDibuatNestedInput
+    tahunAjaran?: TahunAjaranUpdateOneWithoutPermohonanNestedInput
     riwayat?: RiwayatPermohonanUpdateManyWithoutPermohonanNestedInput
   }
 
@@ -115760,6 +117157,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -115770,6 +117168,7 @@ export namespace Prisma {
     catatanCalonGuru?: StringFieldUpdateOperationsInput | string
     filePdfUrl?: StringFieldUpdateOperationsInput | string
     statusPermohonan?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    tahunAjaranId?: NullableStringFieldUpdateOperationsInput | string | null
     diajukanOlehId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -115803,6 +117202,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -115813,6 +117213,7 @@ export namespace Prisma {
     catatanCalonGuru?: StringFieldUpdateOperationsInput | string
     filePdfUrl?: StringFieldUpdateOperationsInput | string
     statusPermohonan?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    tahunAjaranId?: NullableStringFieldUpdateOperationsInput | string | null
     diajukanOlehId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -116283,8 +117684,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -116335,6 +117738,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -116343,6 +117747,7 @@ export namespace Prisma {
     unit?: UnitOrganisasiUpdateOneWithoutPenugasanNestedInput
     lembaga?: LembagaUpdateOneRequiredWithoutPenugasanMasukNestedInput
     dosenPenanggung?: UserUpdateOneRequiredWithoutPenugasanDitanggungNestedInput
+    mandatPengawas?: UserUpdateOneWithoutPenugasanPengawasNestedInput
     createdBy?: UserUpdateOneWithoutPenugasanDibuatNestedInput
     updatedBy?: UserUpdateOneWithoutPenugasanDiperbaruiNestedInput
     laporanMingguan?: LaporanMingguanUpdateManyWithoutPenugasanNestedInput
@@ -116359,8 +117764,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -116380,8 +117787,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -116447,8 +117856,10 @@ export namespace Prisma {
     unitId?: string | null
     tanggalMulai: Date | string
     tanggalSelesai?: Date | string | null
+    tanggalSeleksi?: Date | string | null
     status?: $Enums.StatusPenugasan
     targetJamaahMingguan?: number | null
+    mandatPengawasId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     createdById?: string | null
@@ -116495,6 +117906,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
     jumlahPengurusPutra: number
     jumlahPengurusPutri: number
     jumlahSantriPutra: number
@@ -116505,6 +117917,7 @@ export namespace Prisma {
     catatanCalonGuru: string
     filePdfUrl: string
     statusPermohonan?: $Enums.StatusPenugasan
+    tahunAjaranId?: string | null
     diajukanOlehId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -116611,6 +118024,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -116619,6 +118033,7 @@ export namespace Prisma {
     unit?: UnitOrganisasiUpdateOneWithoutPenugasanNestedInput
     guruBantu?: GuruBantuProfileUpdateOneRequiredWithoutPenugasanKeluarNestedInput
     dosenPenanggung?: UserUpdateOneRequiredWithoutPenugasanDitanggungNestedInput
+    mandatPengawas?: UserUpdateOneWithoutPenugasanPengawasNestedInput
     createdBy?: UserUpdateOneWithoutPenugasanDibuatNestedInput
     updatedBy?: UserUpdateOneWithoutPenugasanDiperbaruiNestedInput
     laporanMingguan?: LaporanMingguanUpdateManyWithoutPenugasanNestedInput
@@ -116635,8 +118050,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -116656,8 +118073,10 @@ export namespace Prisma {
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     tanggalMulai?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalSelesai?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tanggalSeleksi?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
     targetJamaahMingguan?: NullableIntFieldUpdateOperationsInput | number | null
+    mandatPengawasId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
@@ -116727,6 +118146,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -116741,6 +118161,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     unit?: UnitOrganisasiUpdateOneWithoutPermohonanGuruBantuNestedInput
     diajukanOleh?: UserUpdateOneWithoutPermohonanDibuatNestedInput
+    tahunAjaran?: TahunAjaranUpdateOneWithoutPermohonanNestedInput
     riwayat?: RiwayatPermohonanUpdateManyWithoutPermohonanNestedInput
   }
 
@@ -116771,6 +118192,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -116781,6 +118203,7 @@ export namespace Prisma {
     catatanCalonGuru?: StringFieldUpdateOperationsInput | string
     filePdfUrl?: StringFieldUpdateOperationsInput | string
     statusPermohonan?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    tahunAjaranId?: NullableStringFieldUpdateOperationsInput | string | null
     diajukanOlehId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -116814,6 +118237,7 @@ export namespace Prisma {
     jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
     bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
     bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
     jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
     jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
     jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
@@ -116824,6 +118248,7 @@ export namespace Prisma {
     catatanCalonGuru?: StringFieldUpdateOperationsInput | string
     filePdfUrl?: StringFieldUpdateOperationsInput | string
     statusPermohonan?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    tahunAjaranId?: NullableStringFieldUpdateOperationsInput | string | null
     diajukanOlehId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -118163,6 +119588,50 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type PermohonanGuruBantuCreateManyTahunAjaranInput = {
+    id?: string
+    lembagaId?: string | null
+    unitId?: string | null
+    namaLembagaPendidikan: string
+    rtRw: string
+    desaKelurahan: string
+    kecamatan: string
+    kabupatenKota: string
+    provinsi: string
+    noTeleponLembaga: string
+    mediaSosial?: string | null
+    namaPengasuh: string
+    statusPengasuh: $Enums.StatusPeran
+    alumniTahunPengasuh?: string | null
+    statusPengasuhLainnya?: string | null
+    noHpPengasuh: string
+    fotoPengasuhUrl: string
+    namaPJ: string
+    statusPJ: $Enums.StatusPeran
+    alumniTahunPJ?: string | null
+    statusPJLainnya?: string | null
+    noHpPJ: string
+    fotoPJUrl: string
+    lokasiMadrasah: $Enums.LokasiMadrasah
+    jenisPendidikan?: PermohonanGuruBantuCreatejenisPendidikanInput | $Enums.JenisPendidikan[]
+    bahasaKitab?: PermohonanGuruBantuCreatebahasaKitabInput | $Enums.BahasaKitab[]
+    bahasaPengantar?: PermohonanGuruBantuCreatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian: $Enums.JenisKeahlian
+    jumlahPengurusPutra: number
+    jumlahPengurusPutri: number
+    jumlahSantriPutra: number
+    jumlahSantriPutri: number
+    jumlahGuruDiminta: number
+    tugasDiamanatkan: string
+    kitabAkanDiajarkan: string
+    catatanCalonGuru: string
+    filePdfUrl: string
+    statusPermohonan?: $Enums.StatusPenugasan
+    diajukanOlehId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type RiwayatPermohonanUpdateWithoutTahunAjaranInput = {
     id?: StringFieldUpdateOperationsInput | string
     jumlahDiminta?: NullableIntFieldUpdateOperationsInput | number | null
@@ -118206,6 +119675,140 @@ export namespace Prisma {
     sumber?: EnumSumberRiwayatFieldUpdateOperationsInput | $Enums.SumberRiwayat
     permohonanId?: NullableStringFieldUpdateOperationsInput | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PermohonanGuruBantuUpdateWithoutTahunAjaranInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    namaLembagaPendidikan?: StringFieldUpdateOperationsInput | string
+    rtRw?: StringFieldUpdateOperationsInput | string
+    desaKelurahan?: StringFieldUpdateOperationsInput | string
+    kecamatan?: StringFieldUpdateOperationsInput | string
+    kabupatenKota?: StringFieldUpdateOperationsInput | string
+    provinsi?: StringFieldUpdateOperationsInput | string
+    noTeleponLembaga?: StringFieldUpdateOperationsInput | string
+    mediaSosial?: NullableStringFieldUpdateOperationsInput | string | null
+    namaPengasuh?: StringFieldUpdateOperationsInput | string
+    statusPengasuh?: EnumStatusPeranFieldUpdateOperationsInput | $Enums.StatusPeran
+    alumniTahunPengasuh?: NullableStringFieldUpdateOperationsInput | string | null
+    statusPengasuhLainnya?: NullableStringFieldUpdateOperationsInput | string | null
+    noHpPengasuh?: StringFieldUpdateOperationsInput | string
+    fotoPengasuhUrl?: StringFieldUpdateOperationsInput | string
+    namaPJ?: StringFieldUpdateOperationsInput | string
+    statusPJ?: EnumStatusPeranFieldUpdateOperationsInput | $Enums.StatusPeran
+    alumniTahunPJ?: NullableStringFieldUpdateOperationsInput | string | null
+    statusPJLainnya?: NullableStringFieldUpdateOperationsInput | string | null
+    noHpPJ?: StringFieldUpdateOperationsInput | string
+    fotoPJUrl?: StringFieldUpdateOperationsInput | string
+    lokasiMadrasah?: EnumLokasiMadrasahFieldUpdateOperationsInput | $Enums.LokasiMadrasah
+    jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
+    bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
+    bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
+    jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
+    jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
+    jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
+    jumlahSantriPutri?: IntFieldUpdateOperationsInput | number
+    jumlahGuruDiminta?: IntFieldUpdateOperationsInput | number
+    tugasDiamanatkan?: StringFieldUpdateOperationsInput | string
+    kitabAkanDiajarkan?: StringFieldUpdateOperationsInput | string
+    catatanCalonGuru?: StringFieldUpdateOperationsInput | string
+    filePdfUrl?: StringFieldUpdateOperationsInput | string
+    statusPermohonan?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    unit?: UnitOrganisasiUpdateOneWithoutPermohonanGuruBantuNestedInput
+    lembaga?: LembagaUpdateOneWithoutPermohonanNestedInput
+    diajukanOleh?: UserUpdateOneWithoutPermohonanDibuatNestedInput
+    riwayat?: RiwayatPermohonanUpdateManyWithoutPermohonanNestedInput
+  }
+
+  export type PermohonanGuruBantuUncheckedUpdateWithoutTahunAjaranInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    lembagaId?: NullableStringFieldUpdateOperationsInput | string | null
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    namaLembagaPendidikan?: StringFieldUpdateOperationsInput | string
+    rtRw?: StringFieldUpdateOperationsInput | string
+    desaKelurahan?: StringFieldUpdateOperationsInput | string
+    kecamatan?: StringFieldUpdateOperationsInput | string
+    kabupatenKota?: StringFieldUpdateOperationsInput | string
+    provinsi?: StringFieldUpdateOperationsInput | string
+    noTeleponLembaga?: StringFieldUpdateOperationsInput | string
+    mediaSosial?: NullableStringFieldUpdateOperationsInput | string | null
+    namaPengasuh?: StringFieldUpdateOperationsInput | string
+    statusPengasuh?: EnumStatusPeranFieldUpdateOperationsInput | $Enums.StatusPeran
+    alumniTahunPengasuh?: NullableStringFieldUpdateOperationsInput | string | null
+    statusPengasuhLainnya?: NullableStringFieldUpdateOperationsInput | string | null
+    noHpPengasuh?: StringFieldUpdateOperationsInput | string
+    fotoPengasuhUrl?: StringFieldUpdateOperationsInput | string
+    namaPJ?: StringFieldUpdateOperationsInput | string
+    statusPJ?: EnumStatusPeranFieldUpdateOperationsInput | $Enums.StatusPeran
+    alumniTahunPJ?: NullableStringFieldUpdateOperationsInput | string | null
+    statusPJLainnya?: NullableStringFieldUpdateOperationsInput | string | null
+    noHpPJ?: StringFieldUpdateOperationsInput | string
+    fotoPJUrl?: StringFieldUpdateOperationsInput | string
+    lokasiMadrasah?: EnumLokasiMadrasahFieldUpdateOperationsInput | $Enums.LokasiMadrasah
+    jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
+    bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
+    bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
+    jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
+    jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
+    jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
+    jumlahSantriPutri?: IntFieldUpdateOperationsInput | number
+    jumlahGuruDiminta?: IntFieldUpdateOperationsInput | number
+    tugasDiamanatkan?: StringFieldUpdateOperationsInput | string
+    kitabAkanDiajarkan?: StringFieldUpdateOperationsInput | string
+    catatanCalonGuru?: StringFieldUpdateOperationsInput | string
+    filePdfUrl?: StringFieldUpdateOperationsInput | string
+    statusPermohonan?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    diajukanOlehId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    riwayat?: RiwayatPermohonanUncheckedUpdateManyWithoutPermohonanNestedInput
+  }
+
+  export type PermohonanGuruBantuUncheckedUpdateManyWithoutTahunAjaranInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    lembagaId?: NullableStringFieldUpdateOperationsInput | string | null
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    namaLembagaPendidikan?: StringFieldUpdateOperationsInput | string
+    rtRw?: StringFieldUpdateOperationsInput | string
+    desaKelurahan?: StringFieldUpdateOperationsInput | string
+    kecamatan?: StringFieldUpdateOperationsInput | string
+    kabupatenKota?: StringFieldUpdateOperationsInput | string
+    provinsi?: StringFieldUpdateOperationsInput | string
+    noTeleponLembaga?: StringFieldUpdateOperationsInput | string
+    mediaSosial?: NullableStringFieldUpdateOperationsInput | string | null
+    namaPengasuh?: StringFieldUpdateOperationsInput | string
+    statusPengasuh?: EnumStatusPeranFieldUpdateOperationsInput | $Enums.StatusPeran
+    alumniTahunPengasuh?: NullableStringFieldUpdateOperationsInput | string | null
+    statusPengasuhLainnya?: NullableStringFieldUpdateOperationsInput | string | null
+    noHpPengasuh?: StringFieldUpdateOperationsInput | string
+    fotoPengasuhUrl?: StringFieldUpdateOperationsInput | string
+    namaPJ?: StringFieldUpdateOperationsInput | string
+    statusPJ?: EnumStatusPeranFieldUpdateOperationsInput | $Enums.StatusPeran
+    alumniTahunPJ?: NullableStringFieldUpdateOperationsInput | string | null
+    statusPJLainnya?: NullableStringFieldUpdateOperationsInput | string | null
+    noHpPJ?: StringFieldUpdateOperationsInput | string
+    fotoPJUrl?: StringFieldUpdateOperationsInput | string
+    lokasiMadrasah?: EnumLokasiMadrasahFieldUpdateOperationsInput | $Enums.LokasiMadrasah
+    jenisPendidikan?: PermohonanGuruBantuUpdatejenisPendidikanInput | $Enums.JenisPendidikan[]
+    bahasaKitab?: PermohonanGuruBantuUpdatebahasaKitabInput | $Enums.BahasaKitab[]
+    bahasaPengantar?: PermohonanGuruBantuUpdatebahasaPengantarInput | $Enums.BahasaPengantar[]
+    jenisKeahlian?: EnumJenisKeahlianFieldUpdateOperationsInput | $Enums.JenisKeahlian
+    jumlahPengurusPutra?: IntFieldUpdateOperationsInput | number
+    jumlahPengurusPutri?: IntFieldUpdateOperationsInput | number
+    jumlahSantriPutra?: IntFieldUpdateOperationsInput | number
+    jumlahSantriPutri?: IntFieldUpdateOperationsInput | number
+    jumlahGuruDiminta?: IntFieldUpdateOperationsInput | number
+    tugasDiamanatkan?: StringFieldUpdateOperationsInput | string
+    kitabAkanDiajarkan?: StringFieldUpdateOperationsInput | string
+    catatanCalonGuru?: StringFieldUpdateOperationsInput | string
+    filePdfUrl?: StringFieldUpdateOperationsInput | string
+    statusPermohonan?: EnumStatusPenugasanFieldUpdateOperationsInput | $Enums.StatusPenugasan
+    diajukanOlehId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
