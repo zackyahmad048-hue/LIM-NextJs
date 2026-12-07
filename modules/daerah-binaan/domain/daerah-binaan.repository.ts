@@ -16,4 +16,6 @@ export interface DaerahBinaanRepository {
   createDaerah(data: CreateDaerahBinaanData): Promise<DaerahBinaan>
   listDaerah(): Promise<DaerahBinaan[]>
   createLaporan(data: CreateLaporanBulananData): Promise<LaporanBulananBinaan>
+  listDaerahSimple(filter?: { status?: string }): Promise<DaerahBinaan[]>
+  listLaporanBulananSimple(filter?: { daerahBinaanId?: string }): Promise<LaporanBulananBinaan[]>
 }

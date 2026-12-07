@@ -12,4 +12,13 @@ export class PrismaDaerahBinaanRepository implements DaerahBinaanRepository {
   async createLaporan(data: CreateLaporanBulananData) {
     return prisma.laporanBulananBinaan.create({ data })
   }
+  async listDaerahSimple(filter?: { status?: string }) {
+    const where: Record<string, unknown> = {}
+    if (filter?.status) where.status = filter.status
+    return prisma.daerahBinaan.findMany({ where, orderBy: { createdAt: 'desc' } })
+  }
+  async listLaporanBulananSimple(filter?: { daerahBinaanId?: string }) {
+    const where = filter?.daerahBinaanId ? { daerahBinaanId: filter.daerahBinaanId } : {}
+    return prisma.laporanBulananBinaan.findMany({ where, orderBy: { createdAt: 'desc' } })
+  }
 }
