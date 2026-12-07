@@ -1,4 +1,4 @@
-import { Prisma, type Letter, type LetterLog, type LetterStatus, type Role } from '@/generated/client'
+import { Prisma, type Letter, type LetterLog, type LetterStatus, type Role, type AccountType } from '@/generated/client'
 import { prisma } from '@/lib/prisma'
 import { withRetrySerializable } from '@/lib/prisma-transaction'
 import { letterNumberingSchema } from '@/modules/letter/domain/letter-numbering.schema'
@@ -6,8 +6,14 @@ import { generateLetterNumber } from '@/modules/letter/domain/letter-numbering.r
 import { getLetterActionsForRole } from '@/modules/authorization/domain/matrix'
 import type { AuthzSubject } from '@/modules/authorization/domain/permissions'
 import { ApiError } from '@/lib/api/errors'
+import { getDataScope } from '@/modules/authentication/domain/permissions'
 
 export type LetterActor = AuthzSubject & { ipAddress?: string }
+export type PresentationLetterActor = {
+  id: string
+  role: Role
+  accountType?: AccountType
+}
 
 function scopeWhere(subject: AuthzSubject): Prisma.LetterWhereInput {
   if (subject.role === 'OWNER' || subject.role === 'ADMIN_SEKRETARIAT' || subject.role === 'ADMIN_BIDANG_SAFARI' || subject.role === 'ADMIN_BIDANG_PESANTREN_RAMADAN') {
@@ -261,4 +267,43 @@ export async function getPublicVerification(slug: string) {
       status: true,
     },
   })
+}
+
+// Presentation-layer query helpers (no authZ, just RLS via getDataScope)
+function scopeWhereForPresentation(actor: PresentationLetterActor): Prisma.LetterWhereInput {
+  return getDataScope(actor.role, actor.accountType) === 'GLOBAL'
+    ? {}
+    : { createdById: actor.id }
+}
+
+export async function getLetterByIdApp(id: string, actor: PresentationLetterActor) {
+  return prisma.letter.findFirst({
+    where: { id, deletedAt: null, ...scopeWhereForPresentation(actor) },
+  })
+}
+
+export async function listLettersApp(input: {
+  filter: { page: number; limit: number; status?: LetterStatus; type?: 'MASUK' | 'KELUAR'; q?: string }
+  actor: PresentationLetterActor
+}) {
+  const where: Prisma.LetterWhereInput = { deletedAt: null, ...scopeWhereForPresentation(input.actor) }
+  if (input.filter.status) where.status = input.filter.status
+  if (input.filter.type) where.type = input.filter.type
+  if (input.filter.q) {
+    where.OR = [
+      { perihal: { contains: input.filter.q, mode: 'insensitive' } },
+      { nomorSurat: { contains: input.filter.q, mode: 'insensitive' } },
+    ]
+  }
+  const [items, total] = await Promise.all([
+    prisma.letter.findMany({
+      where,
+      skip: (input.filter.page - 1) * input.filter.limit,
+      take: input.filter.limit,
+      orderBy: { createdAt: 'desc' },
+      select: { id: true, nomorSurat: true, perihal: true, status: true, createdAt: true },
+    }),
+    prisma.letter.count({ where }),
+  ])
+  return { items, total }
 }

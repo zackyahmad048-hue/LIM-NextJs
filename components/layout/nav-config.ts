@@ -1,5 +1,8 @@
 import { canAccessModule } from '@/modules/authentication/domain/permissions'
 import type { Role } from '@/generated/client'
+export { Role }
+import type { DashboardBadgeCounts } from '@/modules/shared/application/shared-types'
+export type { DashboardBadgeCounts as BadgeCounts }
 
 // Kunci ikon berupa string agar hasil resolve bisa dilewatkan dari Server ke Client Component.
 // Pemetaan kunci → komponen ikon ada di sidebar-nav.tsx.
@@ -17,15 +20,19 @@ export type NavIconKey =
   | 'users'
 
 interface NavItemDefinition {
-  href: string
+  href?: string
   label: string
-  icon: NavIconKey
+  icon?: NavIconKey
   /** Prefix rute untuk menandai item aktif. Default: sama dengan href. */
   match?: string
   /** Aktif hanya bila pathname persis sama (mis. Ringkasan). */
   exact?: boolean
   /** Kunci modul pada canAccessModule. Tanpa module = tampil untuk semua role. */
   module?: string
+  /** Badge key for displaying real counts. Count looked up from badgeCounts map. */
+  badge?: string
+  /** Optional nested children items. Resolved and filtered by permission. */
+  children?: NavItemDefinition[]
 }
 
 interface NavGroupDefinition {
@@ -36,9 +43,13 @@ interface NavGroupDefinition {
 export interface NavItem {
   href: string
   label: string
-  icon: NavIconKey
+  icon: NavIconKey | null
   match: string
   exact: boolean
+  /** Optional badge key for displaying counts (e.g., 'taskQueue', 'persuratan', 'safari', 'dakwah'). */
+  badge?: number | string
+  /** Optional nested children items. Resolved and filtered by permission. */
+  children?: NavItem[]
 }
 
 export interface NavGroup {
@@ -50,24 +61,69 @@ export interface NavGroup {
 const navDefinition: NavGroupDefinition[] = [
   {
     label: 'Utama',
-    items: [{ href: '/dashboard', label: 'Ringkasan', icon: 'overview', exact: true }],
+    items: [
+      { href: '/dashboard', label: 'Ringkasan', icon: 'overview', exact: true, badge: 'taskQueue' },
+    ],
   },
   {
     label: 'Administrasi',
     items: [
-      { href: '/dashboard/letters', label: 'Persuratan', icon: 'letters', module: 'persuratan' },
-      { href: '/dashboard/pengguna', label: 'Pengguna', icon: 'users', module: 'pengguna' },
+      { href: '/dashboard/letters', label: 'Persuratan', icon: 'letters', module: 'persuratan', badge: 'letters' },
+      {
+        label: 'Database',
+        children: [
+          {
+            href: '/dashboard/safari/titik',
+            label: 'Data Safari Ramadan',
+            icon: 'safari',
+            module: 'safari',
+          },
+          {
+            href: '/dashboard/pesantren/sekolah-mitra',
+            label: 'Data Pesantren Ramadan',
+            icon: 'pesantren',
+            module: 'pesantren-ramadan',
+          },
+        ],
+      },
     ],
   },
   {
     label: 'Program',
     items: [
       {
-        href: '/dashboard/wajib-khidmah/penugasan',
         label: 'Wajib Khidmah',
-        icon: 'wajib-khidmah',
-        match: '/dashboard/wajib-khidmah',
         module: 'wajib-khidmah',
+        children: [
+          {
+            href: '/dashboard/wajib-khidmah/penugasan',
+            label: 'Penugasan',
+            icon: 'wajib-khidmah',
+            match: '/dashboard/wajib-khidmah',
+            module: 'wajib-khidmah',
+          },
+          {
+            href: '/dashboard/wajib-khidmah/laporan',
+            label: 'Laporan mingguan',
+            icon: 'wajib-khidmah',
+            match: '/dashboard/wajib-khidmah/laporan',
+            module: 'wajib-khidmah',
+          },
+          {
+            href: '/dashboard/wajib-khidmah/cross-check',
+            label: 'Cross-check',
+            icon: 'wajib-khidmah',
+            match: '/dashboard/wajib-khidmah/cross-check',
+            module: 'wajib-khidmah',
+          },
+          {
+            href: '/dashboard/wajib-khidmah/evaluasi',
+            label: 'Evaluasi',
+            icon: 'wajib-khidmah',
+            match: '/dashboard/wajib-khidmah/evaluasi',
+            module: 'wajib-khidmah',
+          },
+        ],
       },
       {
         href: '/dashboard/safari/titik',
@@ -75,6 +131,7 @@ const navDefinition: NavGroupDefinition[] = [
         icon: 'safari',
         match: '/dashboard/safari',
         module: 'safari',
+        badge: 'safari',
       },
       {
         href: '/dashboard/pesantren/sekolah-mitra',
@@ -82,6 +139,14 @@ const navDefinition: NavGroupDefinition[] = [
         icon: 'pesantren',
         match: '/dashboard/pesantren',
         module: 'pesantren-ramadan',
+      },
+      {
+        href: '/dashboard/dakwah/konten',
+        label: 'Dakwah Digital',
+        icon: 'dakwah',
+        match: '/dashboard/dakwah',
+        module: 'dakwah-digital',
+        badge: 'dakwah',
       },
       {
         href: '/dashboard/daerah-binaan',
@@ -92,7 +157,7 @@ const navDefinition: NavGroupDefinition[] = [
     ],
   },
   {
-    label: 'Konten & Data',
+    label: 'Management',
     items: [
       {
         href: '/dashboard/cms/artikel',
@@ -100,20 +165,15 @@ const navDefinition: NavGroupDefinition[] = [
         icon: 'cms',
         match: '/dashboard/cms',
         module: 'cms',
-      },
-      {
-        href: '/dashboard/dakwah/konten',
-        label: 'Dakwah Digital',
-        icon: 'dakwah',
-        match: '/dashboard/dakwah',
-        module: 'dakwah-digital',
-      },
-      {
-        href: '/dashboard/falak/konfigurasi',
-        label: 'Falak',
-        icon: 'falak',
-        match: '/dashboard/falak',
-        module: 'falak',
+        children: [
+          {
+            href: '/dashboard/falak/konfigurasi',
+            label: 'Falak',
+            icon: 'falak',
+            match: '/dashboard/falak',
+            module: 'falak',
+          },
+        ],
       },
     ],
   },
@@ -125,28 +185,71 @@ const securityDefinition: NavGroupDefinition = {
   items: [],
 }
 
-function resolveGroups(definition: NavGroupDefinition[], role: Role): NavGroup[] {
+function resolveItem(item: NavItemDefinition, role: Role, badgeCounts?: DashboardBadgeCounts): NavItem | null {
+  const countKey = item.badge
+  const rawCount = countKey ? badgeCounts?.[countKey] : undefined
+  const count = typeof rawCount === 'number' && rawCount > 0 ? rawCount : undefined
+
+  if (item.children) {
+    const resolvedChildren = item.children
+      .map((child) => resolveItem(child, role, badgeCounts))
+      .filter((child): child is NavItem => child !== null)
+
+    const parentAllowed = !item.module || canAccessModule(role, item.module)
+    if (resolvedChildren.length === 0 && !parentAllowed) return null
+
+    if (resolvedChildren.length > 0) {
+      return {
+        href: item.href ?? resolvedChildren[0].href,
+        label: item.label,
+        icon: item.icon ?? resolvedChildren[0].icon,
+        match: item.match ?? item.href ?? resolvedChildren[0].match,
+        exact: item.exact ?? false,
+        badge: count,
+        children: resolvedChildren,
+      }
+    }
+    // Semua anak tersembunyi, tetapi induknya diizinkan → tampil sebagai item mandiri.
+  }
+
+  if (item.module && !canAccessModule(role, item.module)) return null
+  if (!item.href) return null
+
+  return {
+    href: item.href,
+    label: item.label,
+    icon: item.icon ?? 'overview',
+    match: item.match ?? item.href,
+    exact: item.exact ?? false,
+    badge: count,
+  }
+}
+
+function resolveGroups(
+  definition: NavGroupDefinition[],
+  role: Role,
+  badgeCounts?: DashboardBadgeCounts,
+): NavGroup[] {
   return definition
-    .map((group) => ({
-      label: group.label,
-      items: group.items
-        .filter((item) => !item.module || canAccessModule(role, item.module))
-        .map((item) => ({
-          href: item.href,
-          label: item.label,
-          icon: item.icon,
-          match: item.match ?? item.href,
-          exact: item.exact ?? false,
-        })),
-    }))
-    // Grup tanpa item yang boleh diakses tidak ditampilkan.
-    .filter((group) => group.items.length > 0)
+    .map((group): NavGroup | null => {
+      const resolvedItems = group.items
+        .map((item) => resolveItem(item, role, badgeCounts))
+        .filter((item): item is NavItem => item !== null)
+
+      // Grup tanpa item yang boleh diakses tidak ditampilkan.
+      if (resolvedItems.length === 0) return null
+      return {
+        label: group.label,
+        items: resolvedItems,
+      }
+    })
+    .filter((group): group is NavGroup => group !== null)
 }
 
 // Menu dibangun dari izin role (canAccessModule). Menyembunyikan menu bukan pengamanan —
 // Server Action dan proxy.ts tetap memeriksa akses.
-export function getNavGroups(role: Role): NavGroup[] {
-  return resolveGroups(navDefinition, role)
+export function getNavGroups(role: Role, badgeCounts?: DashboardBadgeCounts): NavGroup[] {
+  return resolveGroups(navDefinition, role, badgeCounts)
 }
 
 export function getAccountNavGroups(role: Role): NavGroup[] {

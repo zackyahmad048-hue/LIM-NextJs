@@ -1,15 +1,21 @@
 // components/dashboard/dashboard-content.tsx
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ModuleCard } from "@/components/dashboard/module-card";
 import { KPISection } from "@/components/dashboard/kpi-section";
+import { DashboardHeader } from "@/components/dashboard/dashboard-header";
+import { TaskQueuePanel } from "@/components/dashboard/task-queue-panel";
+import { LetterFlowCard, PrayerScheduleCard } from "@/components/dashboard/letter-flow-schedule-card";
+import { ProgramLapanganSection } from "@/components/dashboard/program-lapangan-section";
 import { StatusDistributionChart } from "@/components/data/status-distribution-chart";
 import {
   MODULE_KPI_TITLES,
   type ModuleKpiKey,
   type ModuleKpiResult,
 } from "@/modules/shared/domain/kpi.types";
+import type { Role } from "@/generated/client";
+import type { TaskRow } from "@/modules/shared/domain/task-queue.types";
 import {
   BookOpenCheck,
   Compass,
@@ -21,6 +27,7 @@ import {
   Newspaper,
   type LucideIcon,
 } from "lucide-react";
+import { useMotionTransition } from "@/components/motion/create-motion-transition";
 
 interface DashboardModule {
   title: string;
@@ -30,13 +37,24 @@ interface DashboardModule {
 
 interface DashboardContentProps {
   email: string;
-  isOwner: boolean;
+  role?: Role;
   modules: DashboardModule[];
   kpis: ModuleKpiResult[];
   kpiError?: string | null;
+  gregorian: string;
+  hijriLabel: string;
+  taskQueue?: TaskRow[];
+  programLapanganKpis?: ModuleKpiResult[];
+  letterFlow?: {
+    days: { diketik: number; review: number; approved: number; terkirim: number }[];
+    totals: { diketik: number; review: number; approved: number; terkirim: number };
+  };
+  prayerSchedule?: {
+    times: { subuh: string; terbit: string; dzuhur: string; ashar: string; maghrib: string; isya: string } | null;
+    location: string | null;
+    showCard: boolean;
+  };
 }
-
-const ease = [0.22, 1, 0.36, 1] as const;
 
 // Ikon per modul KPI, sejajar dengan peta ikon sidebar-nav.tsx.
 const kpiIcons: Record<ModuleKpiKey, LucideIcon> = {
@@ -104,27 +122,27 @@ function buildSummaryChart(module: ModuleKpiKey, items: ModuleKpiResult['items']
 
 export function DashboardContent({
   email,
-  isOwner,
+  role,
   modules,
   kpis,
   kpiError,
+  gregorian,
+  hijriLabel,
+  taskQueue,
+  programLapanganKpis,
+  letterFlow,
+  prayerSchedule,
 }: DashboardContentProps) {
-  const reduceMotion = useReducedMotion();
-  const t = (delay: number) =>
-    reduceMotion ? { duration: 0.01 } : { duration: 0.45, ease, delay };
+  const t = useMotionTransition();
 
   return (
-    <div className="space-y-8 dashboard-photo">
-      <motion.div
-        initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={t(0)}
-      >
-        <h1 className="text-2xl font-semibold tracking-tight text-white">
-          {isOwner ? "Konsol Pusat" : "Ringkasan"}
-        </h1>
-        <p className="mt-1 text-sm text-white/70">Masuk sebagai {email}</p>
-      </motion.div>
+    <div className="space-y-8">
+      <DashboardHeader
+        email={email}
+        role={role}
+        gregorian={gregorian}
+        hijriLabel={hijriLabel}
+      />
 
       <section aria-label="Indikator kinerja" className="space-y-6">
         {kpiError ? (
@@ -136,6 +154,15 @@ export function DashboardContent({
             className="rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
           >
             {kpiError}
+          </motion.div>
+        ) : kpis.length === 0 ? (
+          <motion.div
+            initial={{ opacity: 0, y: 0 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={t(0.05)}
+            className="rounded-2xl border border-border bg-card px-4 py-6 text-center text-muted-foreground"
+          >
+            Indikator kinerja tidak tersedia
           </motion.div>
         ) : (
           kpis.map((kpi) => (
@@ -150,9 +177,19 @@ export function DashboardContent({
         )}
       </section>
 
+      {role && !kpiError && (
+        <ProgramLapanganSection role={role} kpis={programLapanganKpis ?? kpis} />
+      )}
+
+      {/* Right column cards: Letter Flow and Prayer Schedule */}
+      <section aria-label="Ringkasan tambahan" className="grid gap-4 md:grid-cols-2">
+        <LetterFlowCard data={letterFlow ?? { days: [], totals: { diketik: 0, review: 0, approved: 0, terkirim: 0 } }} />
+        <PrayerScheduleCard data={prayerSchedule ?? { times: null, location: null, showCard: false }} />
+      </section>
+
       <section>
         <motion.h2
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
+          initial={{ opacity: 0, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
           transition={t(0.05)}
           className="mb-4 text-lg font-semibold text-foreground"
@@ -182,6 +219,8 @@ export function DashboardContent({
           </div>
         )}
       </section>
+
+      {taskQueue && <TaskQueuePanel rows={taskQueue} />}
     </div>
   );
 }

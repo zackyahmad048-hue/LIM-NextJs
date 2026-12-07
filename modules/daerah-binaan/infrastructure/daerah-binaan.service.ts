@@ -67,3 +67,15 @@ export async function createLaporanBulananRecord(input: { daerahBinaanId: string
   await checkWilayahAccess(actor, daerah.provinsi, daerah.kabupaten)
   return prisma.laporanBulananBinaan.create({ data: { ...input, pelaporId: actor.userId } })
 }
+
+// Presentation-layer query helpers (no authZ, simple queries)
+export async function listDaerahBinaanSimple(filter?: { status?: string }) {
+  const where: Prisma.DaerahBinaanWhereInput = {}
+  if (filter?.status) where.status = filter.status as never
+  return prisma.daerahBinaan.findMany({ where, orderBy: { createdAt: 'desc' } })
+}
+
+export async function listLaporanBulananBinaanSimple(daerahBinaanId?: string) {
+  const where = daerahBinaanId ? { daerahBinaanId } : {}
+  return prisma.laporanBulananBinaan.findMany({ where, orderBy: { createdAt: 'desc' } })
+}

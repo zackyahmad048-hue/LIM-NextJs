@@ -49,7 +49,7 @@ test('deteksi lokasi memperbarui nama lokasi, jadwal, dan mode istiwa', async ({
 
   // Tunggu widget ter-hydrate & jadwal awal termuat (klik sebelum hydration akan terbuang)
   await expect(page.getByText('Dzuhur', { exact: true })).toBeVisible({ timeout: 15000 })
-  await page.getByRole('button', { name: 'Deteksi lokasi saya' }).click()
+  await page.getByRole('button', { name: 'Gunakan lokasi saya' }).click()
 
   // Nama lokasi berubah dari default Lirboyo
   await expect(page.locator('[title="Surabaya, Jawa Timur"]')).toBeVisible()

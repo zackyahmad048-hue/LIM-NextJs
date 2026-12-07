@@ -12,5 +12,13 @@ export {
   listApprovalByDelegasi,
   listLaporanSidak,
   createLaporanSidakRecord,
+  // Public listing functions for presentation layer
+  listAllTitikSafariPublic,
+  listAllDelegasiPublic,
+  listAllJurnalPublic,
+  listAllApprovalPublic,
+  listAllJurnalByDelegasiPublic,
+  listAllApprovalByDelegasiPublic,
+  listAllLaporanSidakPublic,
   type SafariActor,
 } from '@/modules/safari/infrastructure/safari.service'

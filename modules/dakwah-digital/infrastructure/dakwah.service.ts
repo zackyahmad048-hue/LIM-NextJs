@@ -62,3 +62,16 @@ export async function registerEventRecord(input: { kontenId: string; namaPeserta
   if (k.status !== 'PUBLISHED') throw new ApiError('CONFLICT', 'Event belum dipublikasikan', 409)
   return prisma.pendaftaranEvent.create({ data: input })
 }
+
+// Presentation-layer query helpers (no authZ, simple queries)
+export async function listKontenSimple(filter?: { status?: string; jenisKonten?: string }) {
+  const where: Prisma.KontenDakwahWhereInput = {}
+  if (filter?.status) where.status = filter.status as never
+  if (filter?.jenisKonten) where.jenisKonten = filter.jenisKonten as never
+  return prisma.kontenDakwah.findMany({ where, orderBy: { createdAt: 'desc' } })
+}
+
+export async function listPendaftaranEventSimple(kontenId?: string) {
+  const where = kontenId ? { kontenId } : {}
+  return prisma.pendaftaranEvent.findMany({ where, orderBy: { createdAt: 'desc' } })
+}

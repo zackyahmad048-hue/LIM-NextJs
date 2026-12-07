@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
@@ -18,6 +19,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import { ease } from "@/components/motion/create-motion-transition";
 import type {
   NavGroup,
   NavIconKey,
@@ -41,14 +44,12 @@ const icons: Record<NavIconKey, LucideIcon> = {
 interface SidebarNavProps {
   groups: NavGroup[];
   /**
-   * rail   — sidebar desktop: hanya ikon di `md`, ikon + label mulai `lg`.
+   * rail   — sidebar desktop: always shows icon + label.
    * drawer — di dalam Sheet mobile: selalu ikon + label, target sentuh lebih besar.
    */
   variant: "rail" | "drawer";
   onNavigate?: () => void;
   label: string;
-  /** Hanya untuk variant rail: paksa mode ikon juga di `lg` (sidebar diciutkan pengguna). */
-  collapsed?: boolean;
 }
 
 function isItemActive(pathname: string, item: NavItem): boolean {
@@ -56,12 +57,205 @@ function isItemActive(pathname: string, item: NavItem): boolean {
   return pathname === item.match || pathname.startsWith(`${item.match}/`);
 }
 
+// Check if any descendant is active
+function isAnyDescendantActive(pathname: string, item: NavItem): boolean {
+  if (isItemActive(pathname, item)) return true;
+  if (item.children) {
+    return item.children.some((child) => isAnyDescendantActive(pathname, child));
+  }
+  return false;
+}
+
+function RenderNavItem({
+  item,
+  pathname,
+  isRail,
+  onNavigate,
+}: {
+  item: NavItem;
+  pathname: string;
+  isRail: boolean;
+  onNavigate?: () => void;
+}) {
+  const active = isAnyDescendantActive(pathname, item);
+  const hasChildren = item.children && item.children.length > 0;
+  const Icon = icons[item.icon ?? 'overview'];
+
+  return (
+    <li key={item.href} className="relative">
+      <div className="flex items-center">
+        <Link
+          href={item.href}
+          onClick={onNavigate}
+          title={isRail ? item.label : undefined}
+          aria-current={active ? "page" : undefined}
+          className={cn(
+            "group/nav relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
+            "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
+            isRail
+              ? "min-h-10 w-full justify-start"
+              : "min-h-11 w-full justify-between",
+            active
+              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+              : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
+          )}
+        >
+          {active && (
+            <span
+              aria-hidden
+              className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-sidebar-primary"
+            />
+          )}
+          <Icon
+            aria-hidden
+            className={cn(
+              "size-5 shrink-0 transition-colors",
+              active && "text-sidebar-primary",
+            )}
+          />
+          <span
+            className={cn(
+              isRail && "lg:inline-flex",
+            )}
+          >
+            {item.label}
+          </span>
+          {hasChildren && (
+            <svg
+              className="ml-auto size-4 opacity-60"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path d="M6 9l6 6 6-6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
+        </Link>
+        {item.badge !== undefined && (
+          <Badge variant="secondary" className="ml-2 w-5 h-5 flex items-center justify-center p-0">
+            {item.badge}
+          </Badge>
+        )}
+      </div>
+      {hasChildren && item.children && (
+        <ul className="mt-1 flex flex-col gap-1 pl-4">
+          {item.children.map((child) => (
+            <RenderNavItem
+              key={child.href}
+              item={child}
+              pathname={pathname}
+              isRail={isRail}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
+
+function RenderNavItemDrawer ({
+  item,
+  pathname,
+  isRail,
+  reduceMotion,
+  itemIndex,
+  onNavigate,
+}: {
+  item: NavItem;
+  pathname: string;
+  isRail: boolean;
+  reduceMotion: boolean;
+  itemIndex: number;
+  onNavigate?: () => void;
+}) {
+  const active = isAnyDescendantActive(pathname, item);
+  const hasChildren = item.children && item.children.length > 0;
+  const Icon = icons[item.icon ?? 'overview'];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: reduceMotion ? 0 : 10 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={reduceMotion
+        ? { duration: 0.01 }
+        : {
+            duration: 0.24,
+            delay: 0.03 + itemIndex * 0.03,
+            ease,
+          }
+      }
+    >
+      <div className="flex items-center">
+        <Link
+          href={item.href}
+          onClick={onNavigate}
+          title={isRail ? item.label : undefined}
+          aria-current={active ? "page" : undefined}
+          className={cn(
+            "group/nav relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
+            "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
+            "min-h-11 w-full justify-between",
+            active
+              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+              : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
+          )}
+        >
+          {active && (
+            <span
+              aria-hidden
+              className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-sidebar-primary"
+            />
+          )}
+          <Icon
+            aria-hidden
+            className={cn(
+              "size-5 shrink-0 transition-colors",
+              active && "text-sidebar-primary",
+            )}
+          />
+          <span className="lg:inline-flex">{item.label}</span>
+          {hasChildren && (
+            <svg
+              className="ml-auto size-4 opacity-60"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path d="M6 9l6 6 6-6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
+        </Link>
+        {item.badge !== undefined && (
+          <Badge variant="secondary" className="ml-2 w-5 h-5 flex items-center justify-center p-0">
+            {item.badge}
+          </Badge>
+        )}
+      </div>
+      {hasChildren && item.children && (
+        <ul className="mt-1 flex flex-col gap-1 pl-4">
+          {item.children.map((child, childIndex) => (
+            <RenderNavItemDrawer
+              key={child.href}
+              item={child}
+              pathname={pathname}
+              isRail={isRail}
+              reduceMotion={reduceMotion}
+              itemIndex={itemIndex + 1 + childIndex}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </ul>
+      )}
+    </motion.div>
+  );
+}
+
 export function SidebarNav({
   groups,
   variant,
   onNavigate,
   label,
-  collapsed = false,
 }: SidebarNavProps) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
@@ -75,7 +269,7 @@ export function SidebarNav({
           <p
             className={cn(
               "px-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase",
-              isRail && (collapsed ? "hidden" : "hidden lg:block"),
+              isRail && "lg:block",
             )}
           >
             {group.label}
@@ -85,81 +279,107 @@ export function SidebarNav({
               aria-hidden
               className={cn(
                 "mx-2 border-t border-sidebar-border",
-                !collapsed && "lg:hidden",
+                "lg:hidden",
               )}
             />
           )}
           <ul className="flex flex-col gap-1">
             {group.items.map((item) => {
-              const Icon = icons[item.icon];
-              const active = isItemActive(pathname, item);
               const itemIndex = drawerIndex++;
-              const content = (
-                <Link
-                  href={item.href}
-                  onClick={onNavigate}
-                  title={isRail ? item.label : undefined}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "group/nav relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
-                    "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
-                    isRail
-                      ? cn(
-                          "min-h-10 justify-center",
-                          !collapsed && "lg:justify-start",
-                        )
-                      : "min-h-11",
-                    active
-                      ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                      : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
-                  )}
-                >
-                  {active && (
-                    <span
-                      aria-hidden
-                      className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-sidebar-primary"
-                    />
-                  )}
-                  <Icon
-                    aria-hidden
-                    className={cn(
-                      "size-5 shrink-0 transition-colors",
-                      active && "text-sidebar-primary",
-                    )}
-                  />
-                  <span
-                    className={cn(
-                      isRail &&
-                        (collapsed ? "sr-only" : "sr-only lg:not-sr-only"),
-                    )}
-                  >
-                    {item.label}
-                  </span>
-                </Link>
-              );
+              const hasChildren = item.children && item.children.length > 0;
 
+              // Rail variant renders top-level items inline
+              if (variant === "rail") {
+                return (
+                  <React.Fragment key={item.href}>
+                    <RenderNavItem
+                      item={item}
+                      pathname={pathname}
+                      isRail={isRail}
+                      onNavigate={onNavigate}
+                    />
+                  </React.Fragment>
+                );
+              }
+
+              // Drawer variant with animation
+              if (hasChildren) {
+                return (
+                  <React.Fragment key={item.href}>
+                    <RenderNavItemDrawer
+                      item={item}
+                      pathname={pathname}
+                      isRail={isRail}
+                      reduceMotion={reduceMotion ?? false}
+                      itemIndex={itemIndex}
+                      onNavigate={onNavigate}
+                    />
+                  </React.Fragment>
+                );
+              }
+
+              // Leaf item without children (drawer variant)
+              const Icon = icons[item.icon ?? 'overview'];
+              const active = isAnyDescendantActive(pathname, item);
               return (
-                <li key={item.href}>
-                  {isRail ? (
-                    content
-                  ) : (
-                    <motion.div
-                      initial={{ opacity: 0, x: reduceMotion ? 0 : 10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={
-                        reduceMotion
-                          ? { duration: 0.01 }
-                          : {
-                              duration: 0.24,
-                              delay: 0.03 + itemIndex * 0.03,
-                              ease: [0.22, 1, 0.36, 1],
-                            }
+                <motion.div
+                  key={item.href}
+                  initial={{ opacity: 0, x: reduceMotion ? 0 : 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={reduceMotion
+                    ? { duration: 0.01 }
+                    : {
+                        duration: 0.24,
+                        delay: 0.03 + itemIndex * 0.03,
+                        ease,
                       }
+                  }
+                >
+                  <div className="flex items-center">
+                    <Link
+                      href={item.href}
+                      onClick={onNavigate}
+                      title={isRail ? item.label : undefined}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "group/nav relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
+                        "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
+                        isRail
+                          ? "min-h-10 w-full justify-start"
+                          : "min-h-11 w-full justify-between",
+                        active
+                          ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                          : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
+                      )}
                     >
-                      {content}
-                    </motion.div>
-                  )}
-                </li>
+                      {active && (
+                        <span
+                          aria-hidden
+                          className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-sidebar-primary"
+                        />
+                      )}
+                      <Icon
+                        aria-hidden
+                        className={cn(
+                          "size-5 shrink-0 transition-colors",
+                          active && "text-sidebar-primary",
+                        )}
+                      />
+                      <span
+                        className={cn(
+                          isRail && "lg:inline-flex",
+                        )}
+                      >
+                        {item.label}
+                      </span>
+                    </Link>
+                    {item.badge !== undefined && (
+                      <Badge variant="secondary" className="ml-2 w-5 h-5 flex items-center justify-center p-0">
+                        {item.badge}
+                      </Badge>
+                    )}
+                  </div>
+                </motion.div>
               );
             })}
           </ul>

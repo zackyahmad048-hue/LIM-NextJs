@@ -1,1 +1,1 @@
-export { listDaerah, createDaerahRecord, listLaporanBulanan, createLaporanBulananRecord, type BinaanActor } from '@/modules/daerah-binaan/infrastructure/daerah-binaan.service'
+export { listDaerah, createDaerahRecord, listLaporanBulanan, createLaporanBulananRecord, listDaerahBinaanSimple, listLaporanBulananBinaanSimple, type BinaanActor } from '@/modules/daerah-binaan/infrastructure/daerah-binaan.service'

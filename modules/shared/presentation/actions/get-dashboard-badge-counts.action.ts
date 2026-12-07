@@ -1,0 +1,40 @@
+// modules/shared/presentation/actions/get-dashboard-badge-counts.action.ts
+"use server";
+
+import { getSession, runWithSessionTenant } from "@/lib/auth";
+import { getDashboardBadgeCounts } from "@/modules/shared/application/get-dashboard-badge-counts";
+import type { DashboardBadgeCounts } from "@/modules/shared/application/shared-types";
+import type { ActionResult } from "@/types/api";
+import type { LIMSession } from "@/types/auth";
+
+export async function getDashboardBadgeCountsAction(): Promise<
+  ActionResult<DashboardBadgeCounts>
+> {
+  const session = (await getSession()) as LIMSession | null;
+  if (!session) {
+    return {
+      success: false,
+      error: "Unauthorized: Silakan login terlebih dahulu",
+      code: "UNAUTHORIZED",
+    };
+  }
+
+  return runWithSessionTenant(session, async () => {
+    try {
+      const data = await getDashboardBadgeCounts(
+        session.user.id,
+        session.user.role,
+        session.user.accountType
+      );
+      return { success: true, data };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error("[getDashboardBadgeCountsAction]", message);
+      return {
+        success: false,
+        error: "Data badge sedang tidak tersedia. Silakan coba lagi.",
+        code: "INTERNAL_ERROR",
+      };
+    }
+  });
+}

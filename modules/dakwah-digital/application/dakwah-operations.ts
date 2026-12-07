@@ -1,1 +1,1 @@
-export { listKonten, createKontenRecord, approveKontenRecord, publishKontenRecord, registerEventRecord, type DakwahActor } from '@/modules/dakwah-digital/infrastructure/dakwah.service'
+export { listKonten, createKontenRecord, approveKontenRecord, publishKontenRecord, registerEventRecord, listKontenSimple, listPendaftaranEventSimple, type DakwahActor } from '@/modules/dakwah-digital/infrastructure/dakwah.service'

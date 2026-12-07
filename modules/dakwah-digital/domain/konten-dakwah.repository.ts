@@ -17,4 +17,6 @@ export interface KontenDakwahRepository {
   findById(id: string): Promise<KontenDakwah | null>
   updateStatus(id: string, status: 'DRAFT' | 'PENDING_REVIEW' | 'APPROVED' | 'PUBLISHED' | 'REJECTED', extra?: { disetujuiOlehId?: string }): Promise<KontenDakwah>
   registerEvent(data: { kontenId: string; namaPeserta: string; email: string; noHp: string; asalInstansi?: string }): Promise<PendaftaranEvent>
+  listKonten(filter?: { status?: string; jenisKonten?: string }): Promise<KontenDakwah[]>
+  listPendaftaranEvent(filter?: { kontenId?: string }): Promise<PendaftaranEvent[]>
 }

@@ -16,4 +16,14 @@ export class PrismaKontenDakwahRepository implements KontenDakwahRepository {
   async registerEvent(data: { kontenId: string; namaPeserta: string; email: string; noHp: string; asalInstansi?: string }) {
     return prisma.pendaftaranEvent.create({ data })
   }
+  async listKonten(filter?: { status?: string; jenisKonten?: string }) {
+    const where: Record<string, unknown> = {}
+    if (filter?.status) where.status = filter.status
+    if (filter?.jenisKonten) where.jenisKonten = filter.jenisKonten
+    return prisma.kontenDakwah.findMany({ where, orderBy: { createdAt: 'desc' } })
+  }
+  async listPendaftaranEvent(filter?: { kontenId?: string }) {
+    const where = filter?.kontenId ? { kontenId: filter.kontenId } : {}
+    return prisma.pendaftaranEvent.findMany({ where, orderBy: { createdAt: 'desc' } })
+  }
 }
