@@ -7,7 +7,6 @@ import { KPISection } from "@/components/dashboard/kpi-section";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { TaskQueuePanel } from "@/components/dashboard/task-queue-panel";
 import { LetterFlowCard, PrayerScheduleCard } from "@/components/dashboard/letter-flow-schedule-card";
-import { ProgramLapanganSection } from "@/components/dashboard/program-lapangan-section";
 import { StatusDistributionChart } from "@/components/data/status-distribution-chart";
 import {
   MODULE_KPI_TITLES,
@@ -44,7 +43,6 @@ interface DashboardContentProps {
   gregorian: string;
   hijriLabel: string;
   taskQueue?: TaskRow[];
-  programLapanganKpis?: ModuleKpiResult[];
   letterFlow?: {
     days: { diketik: number; review: number; approved: number; terkirim: number }[];
     totals: { diketik: number; review: number; approved: number; terkirim: number };
@@ -129,7 +127,6 @@ export function DashboardContent({
   gregorian,
   hijriLabel,
   taskQueue,
-  programLapanganKpis,
   letterFlow,
   prayerSchedule,
 }: DashboardContentProps) {
@@ -178,10 +175,6 @@ export function DashboardContent({
           ))
         )}
       </section>
-
-      {role && !kpiError && (
-        <ProgramLapanganSection role={role} kpis={programLapanganKpis ?? kpis} />
-      )}
 
       {/* Right column cards: Letter Flow and Prayer Schedule */}
       <section aria-label="Ringkasan tambahan" className="grid gap-4 md:grid-cols-2">
