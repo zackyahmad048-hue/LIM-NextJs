@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { ModuleCard } from "@/components/dashboard/module-card";
 import { KPISection } from "@/components/dashboard/kpi-section";
+import { StatCard } from "@/components/dashboard/stat-card";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { TaskQueuePanel } from "@/components/dashboard/task-queue-panel";
 import { LetterFlowCard, PrayerScheduleCard } from "@/components/dashboard/letter-flow-schedule-card";
@@ -174,15 +175,38 @@ export function DashboardContent({
             Indikator kinerja tidak tersedia
           </motion.div>
         ) : (
-          kpis.map((kpi) => (
-            <KPISection
-              key={kpi.module}
-              title={MODULE_KPI_TITLES[kpi.module]}
-              kpi={kpi.items}
-              icon={kpiIcons[kpi.module]}
-              summaryChart={buildSummaryChart(kpi.module, kpi.items)}
-            />
-          ))
+          <>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {kpis.slice(0, 4).flatMap((kpi) => {
+                const item = kpi.items[0];
+                if (!item) return [];
+                return [
+                  <StatCard
+                    key={kpi.module}
+                    title={item.label}
+                    value={item.value}
+                    icon={kpiIcons[kpi.module]}
+                  />,
+                ];
+              })}
+            </div>
+            <details className="rounded-lg border border-border bg-card/40 px-4 py-3 text-sm">
+              <summary className="cursor-pointer font-medium text-foreground">
+                Detail per modul
+              </summary>
+              <div className="mt-4 space-y-6">
+                {kpis.map((kpi) => (
+                  <KPISection
+                    key={kpi.module}
+                    title={MODULE_KPI_TITLES[kpi.module]}
+                    kpi={kpi.items}
+                    icon={kpiIcons[kpi.module]}
+                    summaryChart={buildSummaryChart(kpi.module, kpi.items)}
+                  />
+                ))}
+              </div>
+            </details>
+          </>
         )}
       </section>
 

@@ -129,7 +129,7 @@ export function SidebarShell({
       </Sheet>
 
       {/* Desktop full-height sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col gap-2 overflow-y-auto border-r border-sidebar-border bg-sidebar/70 text-sidebar-foreground backdrop-blur-md transition-[width] duration-200 motion-reduce:transition-none md:flex md:h-screen lg:w-72 dark:bg-sidebar/60">
+      <aside className="hidden w-64 shrink-0 flex-col gap-2 overflow-y-auto border-r border-sidebar-border bg-sidebar/70 text-sidebar-foreground backdrop-blur-md transition-[width] duration-200 motion-reduce:transition-none md:sticky md:top-0 md:flex md:h-screen lg:w-72 dark:bg-sidebar/60">
         {/* Logo/Header */}
         <Link
           href="/dashboard"
