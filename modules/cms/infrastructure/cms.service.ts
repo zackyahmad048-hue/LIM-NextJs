@@ -50,6 +50,42 @@ export async function getArticleBySlug(slug: string) {
   return item
 }
 
+export async function getArticleBySlugWithFields(slug: string) {
+  return prisma.article.findFirst({
+    where: { slug, status: 'PUBLISHED' },
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      excerpt: true,
+      content: true,
+      coverImageUrl: true,
+      publishedAt: true,
+      authorId: true,
+    },
+  })
+}
+
+export async function listArticlesPublic(input: { status?: ArticleStatus; categoryId?: string; take?: number }) {
+  const where: Prisma.ArticleWhereInput = {}
+  if (input.status) where.status = input.status
+  if (input.categoryId) where.categoryId = input.categoryId
+  return prisma.article.findMany({
+    where,
+    orderBy: { createdAt: 'desc' },
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      excerpt: true,
+      status: true,
+      publishedAt: true,
+      createdAt: true,
+    },
+    ...(input.take ? { take: input.take } : {}),
+  })
+}
+
 export async function createArticleRecord(input: { title: string; slug: string; excerpt?: string; content: string; categoryId: string; coverImageUrl?: string }, actor: CmsActor) {
   assertCan(actor, 'create')
   return prisma.article.create({ data: { ...input, authorId: actor.userId, status: 'DRAFT' } })
