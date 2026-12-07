@@ -144,6 +144,8 @@ export function DashboardContent({
         hijriLabel={hijriLabel}
       />
 
+      {taskQueue && <TaskQueuePanel rows={taskQueue} />}
+
       <section aria-label="Indikator kinerja" className="space-y-6">
         {kpiError ? (
           <motion.div
@@ -219,8 +221,6 @@ export function DashboardContent({
           </div>
         )}
       </section>
-
-      {taskQueue && <TaskQueuePanel rows={taskQueue} />}
     </div>
   );
 }
