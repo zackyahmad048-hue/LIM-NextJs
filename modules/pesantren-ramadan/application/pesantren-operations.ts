@@ -6,4 +6,12 @@ export {
   listUmpanBalikPusat, createUmpanBalikPusatRecord,
   listUmpanBalikPeserta, createUmpanBalikPesertaRecord,
   type PesantrenActor,
+  // Simple list functions for presentation layer
+  listLaporanHarianPengajarSimple,
+  listLaporanHarianKoordinatorSimple,
+  listUmpanBalikPusatSimple,
+  listUmpanBalikPesertaSimple,
+  listPenugasanPesantrenSimple,
+  listSekolahMitraSimple,
+  listBankMateriSimple,
 } from '@/modules/pesantren-ramadan/infrastructure/pesantren.service'
