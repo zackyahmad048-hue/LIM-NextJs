@@ -29,7 +29,7 @@ export function DashboardHeader({ email, role, gregorian, hijriLabel }: Dashboar
           </p>
         </div>
         {canCreateLetter && (
-          <Link href="/dashboard/letters/new" className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground hover:bg-primary/80">
+          <Link href="/dashboard/letters/new" className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground hover:bg-primary/80">
             <PlusIcon className="h-4 w-4" />
             Buat surat
           </Link>
