@@ -7,6 +7,10 @@ export function findUserByEmail(email: string) {
   return prisma.user.findUnique({ where: { email }, select: { id: true } })
 }
 
+export function findUserById(id: string) {
+  return prisma.user.findUnique({ where: { id }, select: { id: true, name: true, email: true, role: true, accountType: true } })
+}
+
 export function listUsers() {
   return prisma.user.findMany({
     where: { deletedAt: null },
@@ -27,5 +31,20 @@ export function setUserRoleAndType(email: string, role: Role, accountType: Accou
     where: { email },
     data: { role, accountType, emailVerified: true },
     select: { id: true },
+  })
+}
+
+/** Buat akun organisasi dalam satu transaksi: set role/tipe + tautkan ke unit. */
+export async function createUserWithOrg(email: string, role: Role, accountType: AccountType, unitId: string) {
+  return prisma.$transaction(async (tx) => {
+    const user = await tx.user.update({
+      where: { email },
+      data: { role, accountType, emailVerified: true },
+      select: { id: true },
+    })
+    await tx.organizationalAccount.create({
+      data: { userId: user.id, unitId },
+    })
+    return user
   })
 }

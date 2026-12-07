@@ -27,4 +27,20 @@ describe('createUserSchema', () => {
   it('menolak email tidak valid', () => {
     expect(createUserSchema.safeParse({ ...valid, email: 'bukan-email' }).success).toBe(false)
   })
+
+  it('menolak role organisasi tanpa unitId', () => {
+    expect(createUserSchema.safeParse({ ...valid, role: 'PW' }).success).toBe(false)
+    expect(createUserSchema.safeParse({ ...valid, role: 'PC' }).success).toBe(false)
+    expect(createUserSchema.safeParse({ ...valid, role: 'PONDOK_INTERNAL' }).success).toBe(false)
+  })
+
+  it('menerima role organisasi dengan unitId', () => {
+    expect(createUserSchema.safeParse({ ...valid, role: 'PW', unitId: 'clx000000000000000000000001' }).success).toBe(true)
+    expect(createUserSchema.safeParse({ ...valid, role: 'PONDOK_INTERNAL', unitId: 'clx000000000000000000000002' }).success).toBe(true)
+  })
+
+  it('menerima role non-organisasi tanpa unitId', () => {
+    expect(createUserSchema.safeParse({ ...valid, role: 'GURU_BANTU', accountType: 'PERSONAL' }).success).toBe(true)
+    expect(createUserSchema.safeParse({ ...valid, role: 'ADMIN_SEKRETARIAT', accountType: 'PERSONAL' }).success).toBe(true)
+  })
 })

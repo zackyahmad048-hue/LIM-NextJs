@@ -29,6 +29,7 @@ enum Role {
   // === LEVEL WILAYAH & CABANG ===
   PW
   PC
+  PAC
   // === ROLE OPERASIONAL (Temporer per Kegiatan) ===
   PANITIA_SAFARI_DAERAH
   DELEGASI_SAFARI_DAERAH

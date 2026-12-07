@@ -253,6 +253,16 @@ export function getDaerahBinaanActionsForRole(role: Role): PermissionAction[] {
   return []
 }
 
+export function getKepengurusanActionsForRole(role: Role): PermissionAction[] {
+  if (role === 'OWNER' || role === 'ADMIN_SEKRETARIAT' || role === 'PW' || role === 'PC' || role === 'PAC') return ['read', 'create', 'update', 'delete']
+  return []
+}
+
+export function getPenggunaActionsForRole(role: Role): PermissionAction[] {
+  if (role === 'OWNER') return ['read', 'create', 'update', 'delete']
+  return []
+}
+
 export function xLimAuthForDaerahBinaan(action: PermissionAction): XLimAuth {
   const all: Role[] = ['OWNER', 'PW', 'PC']
   if (action === 'read') return { roles: all, scope: 'global', permissions: ['daerah_binaan:read'] }
@@ -303,6 +313,8 @@ const MODULE_ACTIONS: Record<string, (role: Role) => PermissionAction[]> = {
   'cms': getCmsActionsForRole,
   'dakwah-digital': getDakwahActionsForRole,
   'daerah-binaan': getDaerahBinaanActionsForRole,
+  'kepengurusan': getKepengurusanActionsForRole,
+  'pengguna': getPenggunaActionsForRole,
 }
 
 // Scope data per role (berdasarkan 06.RBAC.md: 🌍 global / 🏢 organisasi / 👤 sendiri).
@@ -311,6 +323,7 @@ export function getModuleScopeForRole(role: Role, module: string): Scope | null 
   if (PUSAT_ROLES.includes(role)) return 'global'
   if (role === 'PW') return 'pw'
   if (role === 'PC') return 'pc'
+  if (role === 'PAC') return 'pc' // PAC berada di bawah PC
   if (SELF_ROLES.includes(role)) return 'self'
   if (role === 'LEMBAGA_EKSTERNAL') return 'lembaga'
   if (role === 'PONDOK_INTERNAL') return 'pw' // organisasi terhubung ke unit
