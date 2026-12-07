@@ -83,7 +83,7 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
         {isEmpty ? (
           <div className="flex flex-col items-start gap-3 p-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <p>Semua tugas sudah tertangani. Belum ada yang perlu ditindaklanjuti.</p>
-            <Button variant="outline" size="sm" onClick={() => router.refresh()}>
+            <Button variant="secondary" size="sm" onClick={() => router.refresh()}>
               Perbarui data
             </Button>
           </div>
@@ -113,7 +113,7 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
                 href={row.link}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="rounded-md px-2 py-1 text-xs font-medium text-primary hover:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-3 text-sm font-medium text-primary hover:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 Buka
               </motion.a>

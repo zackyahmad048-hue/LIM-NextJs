@@ -21,10 +21,10 @@ export function DashboardHeader({ email, role, gregorian, hijriLabel }: Dashboar
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-white">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             Konsol Pusat
           </h1>
-          <p className="mt-1 text-sm text-white/70">
+          <p className="mt-1 text-sm text-muted-foreground">
             Masuk sebagai {email}
           </p>
         </div>

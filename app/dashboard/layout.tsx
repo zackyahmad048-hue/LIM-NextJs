@@ -70,11 +70,17 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   return (
     <MotionProvider>
       <div className="relative flex min-h-[100dvh] text-foreground">
+        <a
+          href="#konten-utama"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:text-foreground focus:ring-2 focus:ring-ring"
+        >
+          Lewati ke konten
+        </a>
         <DashboardBackground />
         <noscript>{motionFallback}</noscript>
         <Sidebar role={role} user={session.user} badgeCounts={badgeCounts} />
         <div className="flex min-w-0 flex-1 flex-col">
-          <main id="konten-utama" className="flex-1 p-4 text-white md:p-6 lg:p-8">
+          <main id="konten-utama" className="dashboard-photo flex-1 p-4 md:p-6 lg:p-8">
             <div className="mx-auto w-full max-w-7xl">
               <Breadcrumbs />
               {children}
