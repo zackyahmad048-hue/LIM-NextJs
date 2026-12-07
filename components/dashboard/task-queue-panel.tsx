@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { FileText, BookOpenCheck, Megaphone, MapPinned } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/data/status-badge";
+import { StatusBadge, type StatusBadgeVariant } from "@/components/data/status-badge";
 import type { TaskRow, TaskModule } from "@/modules/shared/domain/task-queue.types";
 import { useMotionTransition } from "@/components/motion/create-motion-transition";
 
@@ -22,6 +22,16 @@ const taskModuleLabels: Record<TaskModule, string> = {
   "dakwah-digital": "Dakwah Digital",
   safari: "Safari Ramadan",
 };
+
+export function taskStatusVariant(status: string): StatusBadgeVariant {
+  if (status === "REVIEW" || status.startsWith("PENDING_REVIEW") || status.startsWith("Pending Review")) return "info";
+  if (status === "APPROVED" || status === "SENT") return "success";
+  if (status === "Pending Approval") return "warning";
+  if (status.startsWith("Evaluasi BERAT")) return "danger";
+  if (status.startsWith("Evaluasi SEDANG")) return "warning";
+  if (status.startsWith("Evaluasi RINGAN")) return "info";
+  return "neutral";
+}
 
 interface TaskQueuePanelProps {
   rows: TaskRow[];
@@ -93,7 +103,7 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
                   <span className="font-medium text-foreground">{row.summary}</span>
                 </div>
                 <div className="mt-1 flex items-center gap-2">
-                  <StatusBadge label={row.status} variant="warning" />
+                  <StatusBadge label={row.status} variant={taskStatusVariant(row.status)} />
                   <span className="text-xs text-muted-foreground">
                     {taskModuleLabels[row.module]}
                   </span>
