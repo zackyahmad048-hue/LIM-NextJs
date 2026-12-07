@@ -15,6 +15,18 @@ const eslintConfig = defineConfig([
     "generated/**",
     "next-env.d.ts",
   ]),
+  {
+    files: ["modules/**/presentation/**/*.{ts,tsx}", "modules/**/domain/**/*.{ts,tsx}"],
+    ignores: ["**/*.test.ts", "**/*.test.tsx"],
+    rules: {
+      "no-restricted-imports": ["error", {
+        paths: [
+          { name: "@/lib/prisma", message: "Prisma hanya boleh di-import di layer infrastructure/." },
+          { name: "@prisma/client", message: "Gunakan @/generated/client hanya di layer infrastructure/." },
+        ],
+      }],
+    },
+  },
 ]);
 
 export default eslintConfig;

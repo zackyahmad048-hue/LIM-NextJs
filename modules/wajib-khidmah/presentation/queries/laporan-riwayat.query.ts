@@ -11,18 +11,6 @@ import {
   detailLembaga as detailLembagaApp,
 } from '@/modules/wajib-khidmah/application/queries/laporan-riwayat.query'
 
-export {
-  rekapPerTahun,
-  rekapWilayah,
-  kualitasData,
-  polaPengajuan,
-  topLembaga,
-  daftarGbPerTahun,
-  daftarKasus,
-  cariLembaga,
-  detailLembaga,
-}
-
 // Re-export with presentation-layer signatures
 export function rekapPerTahun() {
   return rekapPerTahunApp()

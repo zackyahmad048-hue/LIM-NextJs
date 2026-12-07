@@ -1,5 +1,6 @@
 // modules/wajib-khidmah/application/queries/cross-check.repository.ts
 import { prisma } from '@/lib/prisma'
+import type { LaporanData } from '@/modules/wajib-khidmah/domain/cross-check.rules'
 
 export interface PenugasanScope {
   id: string
@@ -9,17 +10,7 @@ export interface PenugasanScope {
   }
 }
 
-export interface LaporanForCrossCheck {
-  id: string
-  pelaporId: string
-  rolePelapor: 'GURU_BANTU' | 'LEMBAGA_EKSTERNAL'
-  periodeMinggu: number
-  periodeTahun: number
-  jumlahHariHadir: number
-  jumlahJamaahDilakukan: number
-  aktivitasMingguan: string
-  statusHonor: 'SUDAH_SESUAI' | 'BELUM' | 'SEBAGIAN' | 'TIDAK_BERLAKU'
-}
+export type LaporanForCrossCheck = LaporanData
 
 export async function getPenugasanWithLembaga(id: string): Promise<PenugasanScope | null> {
   return prisma.penugasan.findUnique({
@@ -28,10 +19,10 @@ export async function getPenugasanWithLembaga(id: string): Promise<PenugasanScop
   })
 }
 
-export async function getOrganizationalAccountWithUnit(userId: string): Promise<{ unit?: { wilayah?: string } } | null> {
+export async function getOrganizationalAccountWithUnit(userId: string) {
   return prisma.organizationalAccount.findUnique({
     where: { userId },
-    include: { unit: true },
+    select: { unit: { select: { wilayah: true } } },
   })
 }
 
@@ -41,7 +32,7 @@ export async function getLaporanByPenugasanAndRole(
   periodeMinggu: number,
   periodeTahun: number
 ): Promise<LaporanForCrossCheck | null> {
-  return prisma.laporanMingguan.findFirst({
+  const row = await prisma.laporanMingguan.findFirst({
     where: { penugasanId, rolePelapor, periodeMinggu, periodeTahun },
     select: {
       id: true,
@@ -55,4 +46,5 @@ export async function getLaporanByPenugasanAndRole(
       statusHonor: true,
     },
   })
+  return row as LaporanForCrossCheck | null
 }

@@ -203,18 +203,7 @@ const KATEGORI_KASUS: [RegExp, string][] = [
   [/blacklist|tidak sambung/i, 'BLACKLIST'],
 ]
 
-export interface DaftarKasusItem {
-  riwayatId: string
-  tahun: string
-  lembagaId: string
-  lembaga: string
-  kabupaten: string
-  kategori: string[]
-  catatan: string
-  isBlacklist: boolean
-}
-
-export async function daftarKasus(): Promise<DaftarKasusItem[]> {
+export async function daftarKasus() {
   const rows = await prisma.riwayatPermohonan.findMany({
     where: {
       OR: [
@@ -280,23 +269,7 @@ export async function cariLembaga(q: string, limit = 10) {
   })
 }
 
-export interface DetailLembagaResult {
-  id: string
-  namaLembaga: string
-  kabupaten: string | null
-  provinsi: string | null
-  status: string
-  parent?: { id: string; namaLembaga: string } | null
-  children?: { id: string; namaLembaga: string }[]
-  riwayat: Array<{
-    tahun: string
-    namaAngkatan: string | null
-    guruBantu: Array<{ namaGuruBantu: string; penugasanId: string }>
-  }>
-  ringkasan: { frekuensiMengajukan: number; frekuensiDapat: number; totalGbDiterima: number }
-}
-
-export async function detailLembaga(id: string): Promise<DetailLembagaResult | null> {
+export async function detailLembaga(id: string) {
   const l = await prisma.lembaga.findUnique({
     where: { id },
     include: {
