@@ -3,6 +3,9 @@ import { betterAuth } from 'better-auth'
 import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { apiKey } from '@better-auth/api-key'
 import { prisma } from '@/lib/prisma'
+import { checkModulePermission, requireModulePermission } from '@/modules/authorization/application/guard'
+import { loadAuthzSubject } from '@/lib/auth-subject'
+import type { AuthzDecision, PermissionAction } from '@/modules/authorization/domain/permissions'
 import type { LIMSession } from '@/types/auth'
 
 // Deployment bisa diakses dari beberapa host (domain produksi, branch/preview Vercel, localhost).
@@ -131,6 +134,45 @@ export async function withRequiredSessionTenant<T>(fn: (session: LIMSession) => 
     redirect('/login')
   }
   return runWithSessionTenant(session!, () => fn(session!))
+}
+
+// Bangun AuthzContext dari sesi (subjek + organisasi/lembaga) untuk guard per-modul.
+export async function getAuthzContext(session: LIMSession): Promise<{ subject: Awaited<ReturnType<typeof loadAuthzSubject>> }> {
+  const subject = await loadAuthzSubject(session.user)
+  return { subject }
+}
+
+// Cek akses halaman; catat `ACCESS_DENIED` ke AuditLog saat ditolak, tidak lempar (halaman menanggapi sendiri).
+export async function authorizePage(
+  session: LIMSession,
+  module: string,
+  action: PermissionAction
+): Promise<AuthzDecision> {
+  const ctx = await getAuthzContext(session)
+  try {
+    return await requireModulePermission(ctx, module, action) // diizinkan → decision; ditolak → lempar FORBIDDEN setelah audit
+  } catch (error) {
+    const err = error as Error & { code?: string }
+    if (err.code === 'FORBIDDEN') return checkModulePermission(ctx, module, action) // decision dengan reason/scope, audit sudah dicatat
+    throw error
+  }
+}
+
+// Jalankan fn dalam tenant context hanya jika akses modul diizinkan; null saat ditolak (halaman render EmptyState).
+export async function withModuleGuard<T>(
+  module: string,
+  action: PermissionAction,
+  fn: (session: LIMSession) => Promise<T>
+): Promise<T | null> {
+  const session = await getSession()
+  if (!session) {
+    const { redirect } = await import('next/navigation')
+    redirect('/login')
+    return null as never
+  }
+  const decision = await authorizePage(session, module, action)
+  if (!decision.allowed) return null
+  return runWithSessionTenant(session, () => fn(session))
 }
 
 // ✅ TAMBAHKAN INI: Type inference untuk session dengan field custom

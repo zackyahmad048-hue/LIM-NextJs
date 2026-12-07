@@ -2,7 +2,7 @@ import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
 import { ActionForm } from '@/components/forms/action-form'
 import { FormField } from '@/components/forms/form-field'
-import { withRequiredSessionTenant } from '@/lib/auth'
+import { withModuleGuard } from '@/lib/auth'
 import { listUmpanBalikPusat, listUmpanBalikPeserta } from '@/modules/pesantren-ramadan/presentation/queries/list-laporan-harian.query'
 import { createUmpanBalikPusatAction } from '@/modules/pesantren-ramadan/presentation/actions/create-umpan-balik-pusat.action'
 import { createUmpanBalikPesertaAction } from '@/modules/pesantren-ramadan/presentation/actions/create-umpan-balik-peserta.action'
@@ -11,9 +11,11 @@ import { createUmpanBalikPesertaAction } from '@/modules/pesantren-ramadan/prese
 export const instant = false
 
 export default async function PesantrenUmpanBalikPage() {
-  const [pusat, peserta] = await withRequiredSessionTenant(() =>
+  const result = await withModuleGuard('pesantren-ramadan', 'read', () =>
     Promise.all([listUmpanBalikPusat(), listUmpanBalikPeserta()]),
   )
+  if (result === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
+  const [pusat, peserta] = result
   return (
     <div className="space-y-8">
       <PageHeader title="Pesantren Ramadan — Umpan Balik" />

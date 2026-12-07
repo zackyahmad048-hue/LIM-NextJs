@@ -2,7 +2,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createBankMateriSchema } from '@/modules/pesantren-ramadan/domain/sekolah-mitra.schema'
 import { createMateriRecord } from '@/modules/pesantren-ramadan/application/pesantren-operations'
 import { ApiError } from '@/lib/api/errors'
@@ -21,6 +21,10 @@ export async function createBankMateriAction(formData: FormData): Promise<Action
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized' }
 
+  const decision = await authorizePage(session, 'pesantren-ramadan', 'create')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul pesantren-ramadan.', code: 'FORBIDDEN' }
+  }
   return runWithSessionTenant(session, async () => {
     try {
       const result = await createMateriRecord(parsed.data, {

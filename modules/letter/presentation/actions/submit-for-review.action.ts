@@ -4,7 +4,7 @@
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { z } from 'zod'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { submitLetterForReview } from '@/modules/letter/application/letter-operations'
 import type { ActionResult } from '@/types/api'
 import type { Letter } from '@/generated/client'
@@ -20,6 +20,10 @@ export async function submitForReviewAction(formData: FormData): Promise<ActionR
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized', code: 'UNAUTHORIZED' }
 
+  const decision = await authorizePage(session, 'persuratan', 'review')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul persuratan.', code: 'FORBIDDEN' }
+  }
   return runWithSessionTenant(session, async () => {
     try {
       const h = await headers()

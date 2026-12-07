@@ -1,7 +1,8 @@
 import { PageHeader } from '@/components/layout/page-header'
+import { EmptyState } from '@/components/data/states'
 import { ActionForm } from '@/components/forms/action-form'
 import { FormField } from '@/components/forms/form-field'
-import { withRequiredSessionTenant } from '@/lib/auth'
+import { withModuleGuard } from '@/lib/auth'
 import { listPenugasan } from '@/modules/wajib-khidmah/presentation/queries/list-penugasan.query'
 import { submitLaporanAction } from '@/modules/wajib-khidmah/presentation/actions/submit-laporan.action'
 
@@ -9,7 +10,8 @@ import { submitLaporanAction } from '@/modules/wajib-khidmah/presentation/action
 export const instant = false
 
 export default async function WkLaporanPage() {
-  const penugasan = await withRequiredSessionTenant(() => listPenugasan())
+  const penugasan = await withModuleGuard('wajib-khidmah', 'read', () => listPenugasan())
+  if (penugasan === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
   const now = new Date()
   return (
     <div className="max-w-2xl space-y-4">

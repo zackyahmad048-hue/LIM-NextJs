@@ -2,7 +2,7 @@ import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
 import { ActionForm } from '@/components/forms/action-form'
 import { FormField } from '@/components/forms/form-field'
-import { withRequiredSessionTenant } from '@/lib/auth'
+import { withModuleGuard } from '@/lib/auth'
 import { listPendaftaranEvent } from '@/modules/dakwah-digital/presentation/queries/list-konten.query'
 import { registerEventAction } from '@/modules/dakwah-digital/presentation/actions/register-event.action'
 
@@ -10,7 +10,8 @@ import { registerEventAction } from '@/modules/dakwah-digital/presentation/actio
 export const instant = false
 
 export default async function DakwahEventPage() {
-  const rows = await withRequiredSessionTenant(() => listPendaftaranEvent())
+  const rows = await withModuleGuard('dakwah-digital', 'read', () => listPendaftaranEvent())
+  if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
   return (
     <div className="space-y-8">
       <PageHeader title="Dakwah Digital — Event" />

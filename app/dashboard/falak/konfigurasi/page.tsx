@@ -2,7 +2,7 @@ import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
 import { ActionForm } from '@/components/forms/action-form'
 import { FormField } from '@/components/forms/form-field'
-import { withRequiredSessionTenant } from '@/lib/auth'
+import { withModuleGuard } from '@/lib/auth'
 import { listJadwalShalat } from '@/modules/falak/presentation/queries/list-jadwal.query'
 import { generateJadwalAction } from '@/modules/falak/presentation/actions/generate-jadwal.action'
 
@@ -14,12 +14,14 @@ const fieldOrder = [
 export const instant = false
 
 export default async function FalakJadwalPage() {
-  const rows = await withRequiredSessionTenant(async () => {
+  const result = await withModuleGuard('falak', 'read', async () => {
     const today = new Date()
     const to = new Date(today)
     to.setDate(to.getDate() + 7)
     return listJadwalShalat(today, to)
   })
+  if (result === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
+  const rows = result
   return (
     <div className="space-y-8">
       <PageHeader title="Falak — Jadwal Shalat" description="7 hari ke depan" />

@@ -3,7 +3,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createJurnalSchema } from '@/modules/safari/domain/delegasi-safari.schema'
 import { createJurnalRecord } from '@/modules/safari/application/safari-operations'
 import type { ActionResult } from '@/types/api'
@@ -22,6 +22,10 @@ export async function createJurnalAction(formData: FormData): Promise<ActionResu
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized', code: 'UNAUTHORIZED' }
 
+  const decision = await authorizePage(session, 'safari', 'create')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul safari.', code: 'FORBIDDEN' }
+  }
   return runWithSessionTenant(session, async () => {
     try {
       const h = await headers()

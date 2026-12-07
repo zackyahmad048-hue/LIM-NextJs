@@ -1,7 +1,7 @@
 // modules/wajib-khidmah/presentation/actions/submit-absensi.action.ts
 'use server'
 
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createAbsensiSchema } from '@/modules/wajib-khidmah/domain/absensi.types'
 import { submitAbsensi, SubmitAbsensiError } from '@/modules/wajib-khidmah/application/submit-absensi'
 import { PrismaAbsensiRepository } from '@/modules/wajib-khidmah/infrastructure/prisma-absensi.repository'
@@ -26,6 +26,10 @@ export async function submitAbsensiAction(
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized: Silakan login terlebih dahulu' }
 
+  const decision = await authorizePage(session, 'wajib-khidmah', 'create')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul wajib-khidmah.', code: 'FORBIDDEN' }
+  }
   return runWithSessionTenant(session, async () => {
     const headersList = await (await import('next/headers')).headers()
     const ipAddress = headersList.get('x-forwarded-for')?.split(',')[0]?.trim() || '127.0.0.1'

@@ -4,7 +4,7 @@
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { z } from 'zod'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { sendLetterRecord } from '@/modules/letter/application/letter-operations'
 import type { ActionResult } from '@/types/api'
 import type { Letter } from '@/generated/client'
@@ -24,6 +24,10 @@ export async function sendLetterAction(formData: FormData): Promise<ActionResult
   const session = (await getSession()) as LIMSession | null
   if (!session) {
     return { success: false, error: 'Unauthorized: Silakan login terlebih dahulu', code: 'UNAUTHORIZED' }
+  }
+  const decision = await authorizePage(session, 'persuratan', 'send')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul persuratan.', code: 'FORBIDDEN' }
   }
 
   return runWithSessionTenant(session, async () => {

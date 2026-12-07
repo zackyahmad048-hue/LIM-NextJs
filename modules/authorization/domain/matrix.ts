@@ -198,7 +198,7 @@ export const falakMatrix: ModuleMatrix = {
 export function getFalakActionsForRole(role: Role): PermissionAction[] {
   if (role === 'OWNER') return ['read', 'create', 'update', 'delete']
   if (['ADMIN_SEKRETARIAT', 'PW', 'PC', 'GURU_BANTU', 'LEMBAGA_EKSTERNAL', 'PONDOK_INTERNAL'].includes(role)) return ['read']
-  return ['read'] // jadwal is public-readable; public endpoints handled separately
+  return [] // jadwal shalat publik dibaca lewat endpoint publik; modul dashboard terbatas pada daftar di atas
 }
 
 export function xLimAuthForFalak(action: PermissionAction): XLimAuth {
@@ -283,4 +283,46 @@ export function xLimAuthForLetter(action: PermissionAction): XLimAuth {
 
 export function xLimAuthPublic(): XLimAuth {
   return { public: true }
+}
+
+// === Guard generik per modul (sumber kebenaran untuk otorisasi route/action) ===
+
+const PUSAT_ROLES: Role[] = [
+  'OWNER', 'ADMIN_SEKRETARIAT', 'TIM_WAJIB_KHIDMAH', 'CONTENT_MANAGER',
+  'ADMIN_BIDANG_SAFARI', 'ADMIN_BIDANG_PESANTREN_RAMADAN',
+]
+const SELF_ROLES: Role[] = ['GURU_BANTU', 'DELEGASI_SAFARI_DAERAH', 'PENGAJAR_PESANTREN_RAMADAN', 'PANITIA_SAFARI_DAERAH']
+
+// Modul yang didukung guard + aksi yang dimiliki per role. Cocokkan ke canAccessModule di authentication/domain/permissions.
+const MODULE_ACTIONS: Record<string, (role: Role) => PermissionAction[]> = {
+  'persuratan': getLetterActionsForRole,
+  'wajib-khidmah': getWkActionsForRole,
+  'safari': getSafariActionsForRole,
+  'pesantren-ramadan': getPesantrenActionsForRole,
+  'falak': getFalakActionsForRole,
+  'cms': getCmsActionsForRole,
+  'dakwah-digital': getDakwahActionsForRole,
+  'daerah-binaan': getDaerahBinaanActionsForRole,
+}
+
+// Scope data per role (berdasarkan 06.RBAC.md: 🌍 global / 🏢 organisasi / 👤 sendiri).
+export function getModuleScopeForRole(role: Role, module: string): Scope | null {
+  if (!isModuleAllowed(role, module)) return null
+  if (PUSAT_ROLES.includes(role)) return 'global'
+  if (role === 'PW') return 'pw'
+  if (role === 'PC') return 'pc'
+  if (SELF_ROLES.includes(role)) return 'self'
+  if (role === 'LEMBAGA_EKSTERNAL') return 'lembaga'
+  if (role === 'PONDOK_INTERNAL') return 'pw' // organisasi terhubung ke unit
+  return null
+}
+
+export function getModuleActionsForRole(role: Role, module: string): PermissionAction[] {
+  const fn = MODULE_ACTIONS[module]
+  if (!fn) return []
+  return fn(role)
+}
+
+export function isModuleAllowed(role: Role, module: string): boolean {
+  return getModuleActionsForRole(role, module).length > 0
 }

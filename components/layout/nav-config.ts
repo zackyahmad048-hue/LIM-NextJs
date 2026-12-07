@@ -69,23 +69,6 @@ const navDefinition: NavGroupDefinition[] = [
     label: 'Administrasi',
     items: [
       { href: '/dashboard/letters', label: 'Persuratan', icon: 'letters', module: 'persuratan', badge: 'letters' },
-      {
-        label: 'Database',
-        children: [
-          {
-            href: '/dashboard/safari/titik',
-            label: 'Data Safari Ramadan',
-            icon: 'safari',
-            module: 'safari',
-          },
-          {
-            href: '/dashboard/pesantren/sekolah-mitra',
-            label: 'Data Pesantren Ramadan',
-            icon: 'pesantren',
-            module: 'pesantren-ramadan',
-          },
-        ],
-      },
     ],
   },
   {
@@ -159,22 +142,8 @@ const navDefinition: NavGroupDefinition[] = [
   {
     label: 'Management',
     items: [
-      {
-        href: '/dashboard/cms/artikel',
-        label: 'CMS',
-        icon: 'cms',
-        match: '/dashboard/cms',
-        module: 'cms',
-        children: [
-          {
-            href: '/dashboard/falak/konfigurasi',
-            label: 'Falak',
-            icon: 'falak',
-            match: '/dashboard/falak',
-            module: 'falak',
-          },
-        ],
-      },
+      { href: '/dashboard/cms/artikel', label: 'CMS', icon: 'cms', match: '/dashboard/cms', module: 'cms' },
+      { href: '/dashboard/falak/konfigurasi', label: 'Falak', icon: 'falak', match: '/dashboard/falak', module: 'falak' },
     ],
   },
 ]

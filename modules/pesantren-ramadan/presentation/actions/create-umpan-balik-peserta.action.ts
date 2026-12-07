@@ -2,7 +2,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createUmpanBalikPesertaSchema } from '@/modules/pesantren-ramadan/domain/umpan-balik.schema'
 import { createUmpanBalikPesertaRecord } from '@/modules/pesantren-ramadan/application/pesantren-operations'
 import { ApiError } from '@/lib/api/errors'
@@ -22,6 +22,10 @@ export async function createUmpanBalikPesertaAction(formData: FormData): Promise
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized' }
 
+  const decision = await authorizePage(session, 'pesantren-ramadan', 'create')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul pesantren-ramadan.', code: 'FORBIDDEN' }
+  }
   return runWithSessionTenant(session, async () => {
     try {
       const result = await createUmpanBalikPesertaRecord(parsed.data, {

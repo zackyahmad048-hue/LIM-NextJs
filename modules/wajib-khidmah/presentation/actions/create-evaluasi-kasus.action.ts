@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createEvaluasiKasusSchema } from '@/modules/wajib-khidmah/domain/evaluasi.schema'
 import { createEvaluasiKasusRecord } from '@/modules/wajib-khidmah/application/wajib-khidmah-operations'
 import type { ActionResult } from '@/types/api'
@@ -17,6 +17,10 @@ export async function createEvaluasiKasusAction(formData: FormData): Promise<Act
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized', code: 'UNAUTHORIZED' }
 
+  const decision = await authorizePage(session, 'wajib-khidmah', 'create')
+  if (!decision.allowed) {
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul wajib-khidmah.', code: 'FORBIDDEN' }
+  }
   return runWithSessionTenant(session, async () => {
     try {
       const h = await headers()
