@@ -1,4 +1,4 @@
-import { createApiHandler, jsonOk, jsonValidationError, buildMeta, requireApiKeyPermission } from '@/lib/api'
+import { createApiHandler, jsonOk, jsonValidationError, buildMeta, authorizeModulePermission } from '@/lib/api'
 import { listSekolah, createSekolahRecord } from '@/modules/pesantren-ramadan/application/pesantren-operations'
 import { listQuerySchema, createSekolahRequestSchema, toSekolahDto } from '@/modules/pesantren-ramadan/presentation/dto/pesantren.dto'
 
@@ -6,7 +6,7 @@ export const GET = createApiHandler(
   { auth: 'required', rateLimit: { prefix: 'pesantren:sekolah:list', tokens: 60, window: '1 m' } },
   async ({ request, requestId, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'pesantren', 'read')
+    await authorizeModulePermission(principal, 'pesantren-ramadan', 'read')
     const url = new URL(request.url)
     const parsed = listQuerySchema.safeParse(Object.fromEntries(url.searchParams))
     if (!parsed.success) return jsonValidationError(parsed.error.flatten().fieldErrors, requestId)
@@ -18,7 +18,7 @@ export const POST = createApiHandler(
   { auth: 'required', rateLimit: { prefix: 'pesantren:sekolah:create', tokens: 20, window: '1 m' } },
   async ({ request, requestId, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'pesantren', 'write')
+    await authorizeModulePermission(principal, 'pesantren-ramadan', 'create')
     const body = await request.json().catch(() => null)
     const parsed = createSekolahRequestSchema.safeParse(body)
     if (!parsed.success) return jsonValidationError(parsed.error.flatten().fieldErrors, requestId)

@@ -1,4 +1,4 @@
-import { createApiHandler, jsonOk, jsonValidationError, requireApiKeyPermission } from '@/lib/api'
+import { createApiHandler, jsonOk, jsonValidationError, authorizeModulePermission } from '@/lib/api'
 import { letterIdParamSchema, toLetterLogDto } from '@/modules/letter/presentation/dto/letter.dto'
 import { listLetterLogs } from '@/modules/letter/application/letter-operations'
 
@@ -6,7 +6,7 @@ export const GET = createApiHandler<{ id: string }>(
   { auth: 'required', rateLimit: { prefix: 'letters:logs', tokens: 60, window: '1 m' } },
   async ({ requestId, params, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'letters', 'read')
+    await authorizeModulePermission(principal, 'persuratan', 'read')
 
     const parsed = letterIdParamSchema.safeParse(params)
     if (!parsed.success) return jsonValidationError(parsed.error.flatten().fieldErrors, requestId)

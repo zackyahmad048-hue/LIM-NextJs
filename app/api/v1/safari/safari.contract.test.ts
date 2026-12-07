@@ -5,6 +5,7 @@ vi.mock('@/lib/api/auth', () => ({
   authenticateRequest: vi.fn(),
   requireAuth: vi.fn(),
   requireApiKeyPermission: vi.fn(),
+  authorizeModulePermission: vi.fn().mockResolvedValue({ allowed: true, scope: 'global' }),
   getOrganizationalIdentity: vi.fn(),
 }))
 

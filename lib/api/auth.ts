@@ -1,7 +1,13 @@
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
-import type { AuthzSubject } from '@/modules/authorization/domain/permissions'
+import type {
+  AuthzContext,
+  AuthzDecision,
+  AuthzSubject,
+  PermissionAction,
+} from '@/modules/authorization/domain/permissions'
 import { loadAuthzSubject } from '@/lib/auth-subject'
+import { requireModulePermission } from '@/modules/authorization/application/guard'
 import { ApiError } from './errors'
 
 export type AuthMethod = 'session' | 'api-key'
@@ -121,5 +127,28 @@ export async function getOrganizationalIdentity(userId: string): Promise<{
     namaPengisi: org.user.name ?? null,
     jabatanPengisi: org.unit.namaUnit ?? null,
     organisasiId: org.unitId,
+  }
+}
+
+/**
+ * Guard per-modul untuk rute API v1. Pakai matriks otorisasi yang sama dengan
+ * halaman dan Server Action (modules/authorization). Catat `ACCESS_DENIED` ke
+ * AuditLog saat ditolak, lalu lempar FORBIDDEN (403) agar jsonError memetakan
+ * ke status HTTP yang tepat.
+ */
+export async function authorizeModulePermission(
+  principal: ApiPrincipal,
+  module: string,
+  action: PermissionAction
+): Promise<AuthzDecision> {
+  const ctx: AuthzContext = { subject: principal.subject }
+  try {
+    return await requireModulePermission(ctx, module, action)
+  } catch (error) {
+    const err = error as Error & { code?: string }
+    if (err.code === 'FORBIDDEN') {
+      throw new ApiError('FORBIDDEN', err.message ?? 'Akses ditolak', 403)
+    }
+    throw error
   }
 }

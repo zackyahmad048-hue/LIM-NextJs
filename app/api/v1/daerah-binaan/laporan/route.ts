@@ -1,4 +1,4 @@
-import { createApiHandler, jsonOk, jsonValidationError, buildMeta, requireApiKeyPermission } from '@/lib/api'
+import { createApiHandler, jsonOk, jsonValidationError, buildMeta, authorizeModulePermission } from '@/lib/api'
 import { listLaporanBulanan, createLaporanBulananRecord } from '@/modules/daerah-binaan/application/daerah-binaan-operations'
 import { listQuerySchema, createLaporanBulananRequestSchema, toLaporanBulananDto } from '@/modules/daerah-binaan/presentation/dto/daerah-binaan.dto'
 
@@ -6,7 +6,7 @@ export const GET = createApiHandler(
   { auth: 'required', rateLimit: { prefix: 'binaan:laporan:list', tokens: 60, window: '1 m' } },
   async ({ request, requestId, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'daerah_binaan', 'read')
+    await authorizeModulePermission(principal, 'daerah-binaan', 'read')
     const url = new URL(request.url)
     const parsed = listQuerySchema.safeParse(Object.fromEntries(url.searchParams))
     if (!parsed.success) return jsonValidationError(parsed.error.flatten().fieldErrors, requestId)
@@ -19,7 +19,7 @@ export const POST = createApiHandler(
   { auth: 'required', idempotent: true, rateLimit: { prefix: 'binaan:laporan:create', tokens: 20, window: '1 m' } },
   async ({ request, requestId, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'daerah_binaan', 'write')
+    await authorizeModulePermission(principal, 'daerah-binaan', 'create')
     const body = await request.json().catch(() => null)
     const parsed = createLaporanBulananRequestSchema.safeParse(body)
     if (!parsed.success) return jsonValidationError(parsed.error.flatten().fieldErrors, requestId)

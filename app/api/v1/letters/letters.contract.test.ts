@@ -5,8 +5,14 @@ vi.mock('@/lib/api/auth', () => ({
   authenticateRequest: vi.fn(),
   requireAuth: vi.fn(),
   requireApiKeyPermission: vi.fn(),
+  authorizeModulePermission: vi.fn().mockResolvedValue({ allowed: true, scope: 'global' }),
   getOrganizationalIdentity: vi.fn(),
 }))
+
+vi.mock('@/lib/api/rate-limit', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/api/rate-limit')>()
+  return { ...actual, enforceRateLimit: vi.fn().mockResolvedValue(undefined), getClientIp: vi.fn().mockReturnValue('127.0.0.1') }
+})
 
 vi.mock('@/modules/letter/application/letter-operations', () => ({
   listLetters: vi.fn(),

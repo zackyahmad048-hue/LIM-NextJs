@@ -1,4 +1,4 @@
-import { createApiHandler, jsonOk, jsonValidationError, requireApiKeyPermission } from '@/lib/api'
+import { createApiHandler, jsonOk, jsonValidationError, authorizeModulePermission } from '@/lib/api'
 import { publishArticleRecord } from '@/modules/cms/application/cms-operations'
 import { idParamSchema, toArticleDto } from '@/modules/cms/presentation/dto/cms.dto'
 import { getClientIp } from '@/lib/api/rate-limit'
@@ -7,7 +7,7 @@ export const POST = createApiHandler<{ id: string }>(
   { auth: 'required', idempotent: true, rateLimit: { prefix: 'cms:articles:publish', tokens: 20, window: '1 m' } },
   async ({ request, requestId, params, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'cms', 'write')
+    await authorizeModulePermission(principal, 'cms', 'approve')
     const parsed = idParamSchema.safeParse(params)
     if (!parsed.success) return jsonValidationError(parsed.error.flatten().fieldErrors, requestId)
     const ipAddress = getClientIp(request)

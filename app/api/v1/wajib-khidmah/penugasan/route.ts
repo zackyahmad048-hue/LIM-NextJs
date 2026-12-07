@@ -1,4 +1,4 @@
-import { createApiHandler, jsonOk, jsonValidationError, buildMeta, requireApiKeyPermission } from '@/lib/api'
+import { createApiHandler, jsonOk, jsonValidationError, buildMeta, authorizeModulePermission } from '@/lib/api'
 import { listPenugasan } from '@/modules/wajib-khidmah/application/wajib-khidmah-operations'
 import { listPenugasanQuerySchema, toPenugasanDto } from '@/modules/wajib-khidmah/presentation/dto/wajib-khidmah.dto'
 
@@ -6,7 +6,7 @@ export const GET = createApiHandler(
   { auth: 'required', rateLimit: { prefix: 'wk:penugasan:list', tokens: 60, window: '1 m' } },
   async ({ request, requestId, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'wk', 'read')
+    await authorizeModulePermission(principal, 'wajib-khidmah', 'read')
     const url = new URL(request.url)
     const parsed = listPenugasanQuerySchema.safeParse(Object.fromEntries(url.searchParams))
     if (!parsed.success) return jsonValidationError(parsed.error.flatten().fieldErrors, requestId)

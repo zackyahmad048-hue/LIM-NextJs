@@ -1,4 +1,4 @@
-import { createApiHandler, jsonOk, jsonValidationError, buildMeta, requireApiKeyPermission } from '@/lib/api'
+import { createApiHandler, jsonOk, jsonValidationError, buildMeta, authorizeModulePermission } from '@/lib/api'
 import { createLetterRequestSchema, toLetterDto, toLetterSummaryDto } from '@/modules/letter/presentation/dto/letter.dto'
 import { listLetters, createLetterRecord } from '@/modules/letter/application/letter-operations'
 import { letterFilterSchema } from '@/modules/letter/domain/letter.schema'
@@ -7,7 +7,7 @@ export const GET = createApiHandler(
   { auth: 'required', rateLimit: { prefix: 'letters:list', tokens: 60, window: '1 m' } },
   async ({ request, requestId, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'letters', 'read')
+    await authorizeModulePermission(principal, 'persuratan', 'read')
 
     const url = new URL(request.url)
     const parsed = letterFilterSchema.safeParse(Object.fromEntries(url.searchParams))
@@ -33,7 +33,7 @@ export const POST = createApiHandler(
   { auth: 'required', rateLimit: { prefix: 'letters:create', tokens: 30, window: '1 m' } },
   async ({ request, requestId, principal }) => {
     if (!principal) throw new Error('unreachable')
-    requireApiKeyPermission(principal, 'letters', 'write')
+    await authorizeModulePermission(principal, 'persuratan', 'create')
 
     const body = await request.json().catch(() => null)
     const parsed = createLetterRequestSchema.safeParse(body)
