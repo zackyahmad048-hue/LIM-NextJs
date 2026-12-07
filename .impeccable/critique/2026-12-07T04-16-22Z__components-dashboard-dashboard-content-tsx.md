@@ -10,6 +10,7 @@ target_fingerprint: "sha256:153df41a2da4f396e33c19feb9331b61e501a88136df84775577
 target_path: /home/linux/LIM-NextJs/components/dashboard/dashboard-content.tsx
 timestamp: 2026-12-07T04-16-22Z
 slug: components-dashboard-dashboard-content-tsx
+closed: true
 ---
 ## Design Health Score
 
