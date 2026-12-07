@@ -1,17 +1,19 @@
-import { prisma } from '@/lib/prisma'
+import {
+  listLaporanHarianPengajarSimple,
+  listLaporanHarianKoordinatorSimple,
+  listUmpanBalikPusatSimple,
+  listUmpanBalikPesertaSimple,
+} from '@/modules/pesantren-ramadan/application/pesantren-operations'
+
 export async function listLaporanHarianPengajar(penugasanId?: string) {
-  const where = penugasanId ? { penugasanId } : {}
-  return prisma.laporanHarianPengajar.findMany({ where, orderBy: { tanggal: 'desc' } })
+  return listLaporanHarianPengajarSimple(penugasanId)
 }
 export async function listLaporanHarianKoordinator(penugasanId?: string) {
-  const where = penugasanId ? { penugasanId } : {}
-  return prisma.laporanHarianKoordinator.findMany({ where, orderBy: { tanggal: 'desc' } })
+  return listLaporanHarianKoordinatorSimple(penugasanId)
 }
 export async function listUmpanBalikPusat(penugasanId?: string) {
-  const where = penugasanId ? { penugasanId } : {}
-  return prisma.umpanBalikPusat.findMany({ where, orderBy: { createdAt: 'desc' } })
+  return listUmpanBalikPusatSimple(penugasanId)
 }
 export async function listUmpanBalikPeserta(penugasanId?: string) {
-  const where = penugasanId ? { penugasanId } : {}
-  return prisma.umpanBalikPeserta.findMany({ where, orderBy: { createdAt: 'desc' } })
+  return listUmpanBalikPesertaSimple(penugasanId)
 }

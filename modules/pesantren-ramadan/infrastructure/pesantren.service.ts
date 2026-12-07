@@ -128,3 +128,31 @@ export async function createUmpanBalikPesertaRecord(input: { penugasanId: string
   if (!['OWNER', 'ADMIN_BIDANG_PESANTREN_RAMADAN', 'PW', 'PC'].includes(actor.role)) throw new ApiError('FORBIDDEN', 'Tidak diizinkan', 403)
   return prisma.umpanBalikPeserta.create({ data: input })
 }
+
+// Simple list functions for presentation layer (no pagination, no auth)
+export function listLaporanHarianPengajarSimple(penugasanId?: string) {
+  if (penugasanId) return prisma.laporanHarianPengajar.findMany({ where: { penugasanId }, orderBy: { tanggal: 'desc' } })
+  return prisma.laporanHarianPengajar.findMany({ orderBy: { tanggal: 'desc' } })
+}
+export function listLaporanHarianKoordinatorSimple(penugasanId?: string) {
+  if (penugasanId) return prisma.laporanHarianKoordinator.findMany({ where: { penugasanId }, orderBy: { tanggal: 'desc' } })
+  return prisma.laporanHarianKoordinator.findMany({ orderBy: { tanggal: 'desc' } })
+}
+export function listUmpanBalikPusatSimple(penugasanId?: string) {
+  if (penugasanId) return prisma.umpanBalikPusat.findMany({ where: { penugasanId }, orderBy: { createdAt: 'desc' } })
+  return prisma.umpanBalikPusat.findMany({ orderBy: { createdAt: 'desc' } })
+}
+export function listUmpanBalikPesertaSimple(penugasanId?: string) {
+  if (penugasanId) return prisma.umpanBalikPeserta.findMany({ where: { penugasanId }, orderBy: { createdAt: 'desc' } })
+  return prisma.umpanBalikPeserta.findMany({ orderBy: { createdAt: 'desc' } })
+}
+export function listPenugasanPesantrenSimple() {
+  return prisma.penugasanPesantren.findMany({ orderBy: { createdAt: 'desc' } })
+}
+export function listSekolahMitraSimple() {
+  return prisma.sekolahMitra.findMany({ orderBy: { createdAt: 'desc' } })
+}
+export function listBankMateriSimple(targetJenjang?: string) {
+  const where = targetJenjang ? { targetJenjang: targetJenjang as never } : {}
+  return prisma.bankMateri.findMany({ where, orderBy: { createdAt: 'desc' } })
+}

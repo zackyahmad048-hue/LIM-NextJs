@@ -1,12 +1,11 @@
 // modules/pesantren-ramadan/presentation/queries/list-sekolah-mitra.query.ts
-import { prisma } from '@/lib/prisma'
+import { listSekolahMitraSimple, listBankMateriSimple } from '@/modules/pesantren-ramadan/application/pesantren-operations'
 import type { JenjangSekolah } from '@/generated/client'
 
 export async function listSekolahMitra() {
-  return prisma.sekolahMitra.findMany({ orderBy: { createdAt: 'desc' } })
+  return listSekolahMitraSimple()
 }
 
 export async function listBankMateri(targetJenjang?: string) {
-  const where = targetJenjang ? { targetJenjang: targetJenjang as JenjangSekolah } : {}
-  return prisma.bankMateri.findMany({ where, orderBy: { createdAt: 'desc' } })
+  return listBankMateriSimple(targetJenjang as JenjangSekolah | undefined)
 }
