@@ -2,7 +2,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { FileText, BookOpenCheck, Megaphone, MapPinned } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/data/status-badge";
 import type { TaskRow, TaskModule } from "@/modules/shared/domain/task-queue.types";
 import { useMotionTransition } from "@/components/motion/create-motion-transition";
@@ -27,10 +29,8 @@ interface TaskQueuePanelProps {
 
 export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
   const t = useMotionTransition();
-
-  if (rows.length === 0) {
-    return null;
-  }
+  const router = useRouter();
+  const isEmpty = rows.length === 0;
 
   return (
     <motion.section
@@ -49,26 +49,36 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
         >
           Perlu tindakan Anda
         </motion.h2>
-        <motion.a
-          href="#kotak-tugas"
-          onClick={(e) => {
-            e.preventDefault();
-            const panel = document.getElementById("kotak-tugas-panel");
-            if (panel) {
-              panel.scrollIntoView({ behavior: "smooth" });
-            }
-          }}
-          className="text-xs text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary"
-        >
-          Buka Kotak Tugas
-        </motion.a>
+        {!isEmpty && (
+          <motion.a
+            href="#kotak-tugas"
+            onClick={(e) => {
+              e.preventDefault();
+              const panel = document.getElementById("kotak-tugas-panel");
+              if (panel) {
+                panel.scrollIntoView({ behavior: "smooth" });
+              }
+            }}
+            className="text-xs text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary"
+          >
+            Buka Kotak Tugas
+          </motion.a>
+        )}
       </div>
 
       <div
         id="kotak-tugas-panel"
         className="rounded-lg border bg-card/50 backdrop-blur-sm"
       >
-        <ul className="divide-y divide-border">
+        {isEmpty ? (
+          <div className="flex flex-col items-start gap-3 p-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <p>Semua tugas sudah tertangani. Belum ada yang perlu ditindaklanjuti.</p>
+            <Button variant="outline" size="sm" onClick={() => router.refresh()}>
+              Perbarui data
+            </Button>
+          </div>
+        ) : (
+          <ul className="divide-y divide-border">
           {rows.map((row, index) => (
             <motion.li
               key={`${row.module}-${row.id}`}
@@ -99,7 +109,8 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
               </motion.a>
             </motion.li>
           ))}
-        </ul>
+          </ul>
+        )}
       </div>
     </motion.section>
   );
