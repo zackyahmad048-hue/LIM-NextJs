@@ -1,17 +1,6 @@
-import { prisma } from '@/lib/prisma'
+// modules/wajib-khidmah/presentation/queries/list-permohonan.query.ts
+import { listPermohonanPending as listPermohonanPendingApp } from '@/modules/wajib-khidmah/application/queries/list-permohonan.query'
 
 export function listPermohonanPending(limit = 50) {
-  return prisma.permohonanGuruBantu.findMany({
-    where: { statusPermohonan: 'DIAJUKAN' },
-    orderBy: { createdAt: 'desc' },
-    take: limit,
-    select: {
-      id: true,
-      namaLembagaPendidikan: true,
-      kabupatenKota: true,
-      provinsi: true,
-      jumlahGuruDiminta: true,
-      createdAt: true,
-    },
-  })
+  return listPermohonanPendingApp(limit)
 }

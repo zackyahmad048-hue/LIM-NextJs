@@ -4,14 +4,18 @@
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { z } from 'zod'
-import { prisma } from '@/lib/prisma'
 import { getSession, runWithSessionTenant } from '@/lib/auth'
 import { submitLaporanSchema } from '@/modules/wajib-khidmah/domain/laporan-mingguan.schema'
 import { submitLaporan, SubmitLaporanError } from '@/modules/wajib-khidmah/application/submit-laporan'
 import { PrismaLaporanRepository } from '@/modules/wajib-khidmah/infrastructure/prisma-laporan.repository'
 import type { ActionResult } from '@/types/api'
-import type { LaporanMingguan } from '@/generated/client'
+import type { LaporanMingguan, Role } from '@/generated/client'
 import type { LIMSession } from '@/types/auth'
+import {
+  getPenugasanWithLembaga,
+  getOrganizationalAccountWithUnit,
+  getLaporanByPenugasanAndRole,
+} from '@/modules/wajib-khidmah/application/queries/cross-check.repository'
 
 export async function submitLaporanAction(
   formData: FormData
@@ -65,11 +69,13 @@ export async function runCrossCheckAction(
   penugasanId: string,
   periodeMinggu: number,
   periodeTahun: number
-): Promise<ActionResult<{ hasMismatch: boolean; summary: { selisihHari: number; selisihJamaah: number } }>> {
+): Promise<
+  ActionResult<{ hasMismatch: boolean; summary: { selisihHari: number; selisihJamaah: number } }>
+> {
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized' }
 
-  const allowedRoles = ['OWNER', 'ADMIN_SEKRETARIAT', 'TIM_WAJIB_KHIDMAH', 'PW', 'PC']
+  const allowedRoles: Role[] = ['OWNER', 'ADMIN_SEKRETARIAT', 'TIM_WAJIB_KHIDMAH', 'PW', 'PC']
   if (!allowedRoles.includes(session.user.role)) {
     return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk menjalankan cross-check' }
   }
@@ -77,41 +83,47 @@ export async function runCrossCheckAction(
   return runWithSessionTenant(session, async () => {
     try {
       if (session.user.role === 'PW' || session.user.role === 'PC') {
-        const penugasan = await prisma.penugasan.findUnique({
-          where: { id: penugasanId },
-          include: { lembaga: { select: { provinsi: true, kabupaten: true } } },
-        })
+        const penugasan = await getPenugasanWithLembaga(penugasanId)
         if (!penugasan) return { success: false, error: 'Penugasan tidak ditemukan' }
-        const orgAccount = await prisma.organizationalAccount.findUnique({
-          where: { userId: session.user.id },
-          include: { unit: true },
-        })
+        const orgAccount = await getOrganizationalAccountWithUnit(session.user.id)
         const unitWilayah = orgAccount?.unit?.wilayah
         if (!unitWilayah) return { success: false, error: 'Forbidden: Akun organisasi tidak terhubung ke unit' }
-        const inWilayah = session.user.role === 'PW'
-          ? penugasan.lembaga.provinsi === unitWilayah
-          : penugasan.lembaga.kabupaten === unitWilayah
+        const inWilayah =
+          session.user.role === 'PW'
+            ? penugasan.lembaga.provinsi === unitWilayah
+            : penugasan.lembaga.kabupaten === unitWilayah
         if (!inWilayah) return { success: false, error: 'Forbidden: Penugasan di luar wilayah Anda' }
       }
 
       const [laporanGuru, laporanLembaga] = await Promise.all([
-        prisma.laporanMingguan.findFirst({ where: { penugasanId, rolePelapor: 'GURU_BANTU', periodeMinggu, periodeTahun } }),
-        prisma.laporanMingguan.findFirst({ where: { penugasanId, rolePelapor: 'LEMBAGA_EKSTERNAL', periodeMinggu, periodeTahun } }),
+        getLaporanByPenugasanAndRole(penugasanId, 'GURU_BANTU', periodeMinggu, periodeTahun),
+        getLaporanByPenugasanAndRole(penugasanId, 'LEMBAGA_EKSTERNAL', periodeMinggu, periodeTahun),
       ])
 
       const toLaporanData = (r: typeof laporanGuru) =>
-        r ? {
-          id: r.id, pelaporId: r.pelaporId,
-          rolePelapor: r.rolePelapor as 'GURU_BANTU' | 'LEMBAGA_EKSTERNAL',
-          periodeMinggu: r.periodeMinggu, periodeTahun: r.periodeTahun,
-          jumlahHariHadir: r.jumlahHariHadir, jumlahJamaahDilakukan: r.jumlahJamaahDilakukan,
-          aktivitasMingguan: r.aktivitasMingguan,
-          statusHonor: r.statusHonor as 'SUDAH_SESUAI' | 'BELUM' | 'SEBAGIAN' | 'TIDAK_BERLAKU',
-        } : null
+        r
+          ? {
+              id: r.id,
+              pelaporId: r.pelaporId,
+              rolePelapor: r.rolePelapor,
+              periodeMinggu: r.periodeMinggu,
+              periodeTahun: r.periodeTahun,
+              jumlahHariHadir: r.jumlahHariHadir,
+              jumlahJamaahDilakukan: r.jumlahJamaahDilakukan,
+              aktivitasMingguan: r.aktivitasMingguan,
+              statusHonor: r.statusHonor,
+            }
+          : null
 
       const { crossCheckLaporan } = await import('@/modules/wajib-khidmah/domain/cross-check.rules')
       const result = crossCheckLaporan(toLaporanData(laporanGuru), toLaporanData(laporanLembaga))
-      return { success: true, data: { hasMismatch: result.hasMismatch, summary: { selisihHari: result.summary.selisihHari, selisihJamaah: result.summary.selisihJamaah } } }
+      return {
+        success: true,
+        data: {
+          hasMismatch: result.hasMismatch,
+          summary: { selisihHari: result.summary.selisihHari, selisihJamaah: result.summary.selisihJamaah },
+        },
+      }
     } catch (error) {
       console.error('[runCrossCheckAction] Error:', error)
       return { success: false, error: 'Gagal menjalankan cross-check' }
