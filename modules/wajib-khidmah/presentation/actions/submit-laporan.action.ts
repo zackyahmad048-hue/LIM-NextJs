@@ -3,14 +3,13 @@
 
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
-import { z } from 'zod'
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { submitLaporanSchema } from '@/modules/wajib-khidmah/domain/laporan-mingguan.schema'
-import { submitLaporan, SubmitLaporanError } from '@/modules/wajib-khidmah/application/submit-laporan'
-import { PrismaLaporanRepository } from '@/modules/wajib-khidmah/infrastructure/prisma-laporan.repository'
+import { submitLaporanRecord } from '@/modules/wajib-khidmah/application/wajib-khidmah-operations'
 import type { ActionResult } from '@/types/api'
 import type { LaporanMingguan, Role } from '@/generated/client'
 import type { LIMSession } from '@/types/auth'
+import { ApiError } from '@/lib/api/errors'
 import {
   getPenugasanWithLembaga,
   getOrganizationalAccountWithUnit,
@@ -45,24 +44,18 @@ export async function submitLaporanAction(
     const ipAddress = headersList.get('x-forwarded-for')?.split(',')[0]?.trim() || '127.0.0.1'
 
     try {
-      const repo = new PrismaLaporanRepository()
-      const result = await submitLaporan(repo, parsedForm.data, session, ipAddress)
+      const result = await submitLaporanRecord(parsedForm.data, {
+        userId: session.user.id,
+        role: session.user.role,
+        accountType: session.user.accountType,
+        ipAddress,
+      })
       revalidatePath('/dashboard/wajib-khidmah/laporan', 'page')
       revalidatePath('/dashboard/wajib-khidmah/penugasan', 'page')
       return { success: true, data: result }
     } catch (error) {
       console.error('[submitLaporanAction] Error:', error)
-      if (error instanceof SubmitLaporanError) {
-        return { success: false, error: error.message }
-      }
-      if (error instanceof z.ZodError) {
-        return { success: false, errors: error.flatten().fieldErrors }
-      }
-      const { Prisma } = await import('@/generated/client')
-      if (error instanceof Prisma.PrismaClientKnownRequestError) {
-        if (error.code === 'P2002') return { success: false, error: 'Laporan untuk periode ini sudah ada (duplikasi)' }
-        if (error.code === 'P2025') return { success: false, error: 'Data referensi tidak ditemukan. Silakan muat ulang halaman.' }
-      }
+      if (error instanceof ApiError) return { success: false, error: error.message, code: error.code }
       return { success: false, error: 'Gagal mengirim laporan. Silakan coba lagi.' }
     }
   })

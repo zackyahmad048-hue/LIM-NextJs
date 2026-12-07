@@ -5,6 +5,7 @@ export {
   listLaporan,
   getLaporanById,
   submitLaporanRecord,
+  submitAbsensiRecord,
   createEvaluasiKasusRecord,
   listEvaluasiKasus,
   createEvaluasiIndukRecord,

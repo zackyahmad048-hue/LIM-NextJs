@@ -1,4 +1,4 @@
-import { Prisma, type Role, type StatusHonor } from '@/generated/client'
+import { Prisma, type Role, type StatusHonor, type StatusAbsensi } from '@/generated/client'
 import { randomUUID } from 'node:crypto'
 import { prisma } from '@/lib/prisma'
 import { auth } from '@/lib/auth'
@@ -262,6 +262,88 @@ export async function submitLaporanRecord(input: {
   return laporan
 }
 
+// --- Absensi Harian ---
+export async function submitAbsensiRecord(input: {
+  penugasanId: string
+  tanggal: Date
+  status: StatusAbsensi
+  jumlahJamaah?: number | null
+  keterangan?: string | null
+}, actor: WkActor) {
+  if (actor.role !== 'GURU_BANTU' && actor.role !== 'LEMBAGA_EKSTERNAL') {
+    throw new ApiError('FORBIDDEN', 'Hanya Guru Bantu atau Lembaga Eksternal yang dapat mengirim absensi', 403)
+  }
+
+  const penugasan = await prisma.penugasan.findUnique({
+    where: { id: input.penugasanId },
+    include: { lembaga: true, guruBantu: true },
+  })
+  if (!penugasan) throw new ApiError('NOT_FOUND', 'Penugasan tidak ditemukan', 404)
+
+  if (penugasan.lembaga.status !== 'MITRA_AKTIF') {
+    throw new ApiError('CONFLICT', 'Lembaga tidak memenuhi syarat', 409)
+  }
+  if (actor.role === 'GURU_BANTU' && penugasan.guruBantu.userId !== actor.userId) {
+    throw new ApiError('FORBIDDEN', 'Anda tidak memiliki akses ke penugasan ini', 403)
+  }
+  if (actor.role === 'LEMBAGA_EKSTERNAL' && penugasan.lembaga.userId !== actor.userId) {
+    throw new ApiError('FORBIDDEN', 'Anda tidak memiliki akses ke penugasan ini', 403)
+  }
+  if (penugasan.status !== 'DIAKTIFKAN') {
+    throw new ApiError('CONFLICT', `Penugasan tidak aktif (status: ${penugasan.status})`, 409)
+  }
+
+  const start = new Date(input.tanggal)
+  start.setHours(0, 0, 0, 0)
+  const end = new Date(input.tanggal)
+  end.setHours(23, 59, 59, 999)
+
+  const existing = await prisma.absensiHarian.findFirst({
+    where: {
+      penugasanId: input.penugasanId,
+      userId: actor.userId,
+      tanggal: { gte: start, lte: end },
+    },
+  })
+
+  const absensi = existing
+    ? await prisma.absensiHarian.update({
+        where: { id: existing.id },
+        data: {
+          status: input.status,
+          jumlahJamaah: input.jumlahJamaah ?? null,
+          keterangan: input.keterangan ?? null,
+        },
+      })
+    : await prisma.absensiHarian.create({
+        data: {
+          penugasanId: input.penugasanId,
+          userId: actor.userId,
+          tanggal: input.tanggal,
+          status: input.status,
+          jumlahJamaah: input.jumlahJamaah ?? null,
+          keterangan: input.keterangan ?? null,
+        },
+      })
+
+  await prisma.auditLog.create({
+    data: {
+      userId: actor.userId,
+      action: 'ABSENSI_HARIAN_SUBMITTED',
+      entity: 'AbsensiHarian',
+      entityId: absensi.id,
+      metadata: {
+        penugasanId: input.penugasanId,
+        tanggal: input.tanggal.toISOString().slice(0, 10),
+        status: input.status,
+      },
+      ipAddress: actor.ipAddress,
+    },
+  })
+
+  return absensi
+}
+
 // --- Evaluasi Kasus ---
 export async function createEvaluasiKasusRecord(input: {
   penugasanId: string
@@ -397,6 +479,7 @@ export async function reviewPermohonanRecord(input: ReviewPermohonanInput, actor
   // Akun LEMBAGA_EKSTERNAL dibuat saat approve. Password acak tidak pernah dibagikan;
   // pengguna membuat password sendiri lewat tautan reset.
   let lembagaUserId: string | undefined
+  let userCreated = false
   if (approved && !permohonan.lembaga?.userId) {
     if (!input.email) throw new ApiError('VALIDATION_ERROR', 'Email lembaga wajib diisi saat menyetujui', 422)
     try {
@@ -408,6 +491,7 @@ export async function reviewPermohonanRecord(input: ReviewPermohonanInput, actor
         accountType: 'ORGANIZATIONAL',
       })
       lembagaUserId = user.id
+      userCreated = true
     } catch (error) {
       if (error instanceof UserError) throw new ApiError('CONFLICT', error.message, 409)
       throw error
@@ -415,7 +499,8 @@ export async function reviewPermohonanRecord(input: ReviewPermohonanInput, actor
     await auth.api.requestPasswordReset({ body: { email: input.email, redirectTo: '/reset-password' } })
   }
 
-  return prisma.$transaction(async (tx) => {
+  try {
+    return await prisma.$transaction(async (tx) => {
     let lembagaId = permohonan.lembagaId
 
     if (!lembagaId) {
@@ -496,6 +581,14 @@ export async function reviewPermohonanRecord(input: ReviewPermohonanInput, actor
 
     return updated
   })
+  } catch (error) {
+    // Compensasi: jika transaksi gagal setelah user LEMBAGA_EKSTERNAL dibuat,
+    // hapus user yatim agar tidak ada akun tanpa lembaga.
+    if (userCreated && lembagaUserId) {
+      await prisma.user.delete({ where: { id: lembagaUserId } }).catch(() => {})
+    }
+    throw error
+  }
 }
 
 // --- Permohonan Guru Bantu (submit publik, tanpa login) ---
