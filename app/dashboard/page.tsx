@@ -133,6 +133,11 @@ export default async function DashboardPage() {
     : [];
 
   const { gregorian, hijriLabel } = getCurrentDateInfo();
+  const refreshedAt = new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Asia/Jakarta",
+  }).format(new Date());
   const taskQueue = taskQueueResult.success && taskQueueResult.data
     ? taskQueueResult.data.rows
     : undefined;
@@ -146,6 +151,7 @@ export default async function DashboardPage() {
       kpiError={kpiResult.success ? null : kpiResult.error}
       gregorian={gregorian}
       hijriLabel={hijriLabel}
+      refreshedAt={refreshedAt}
       taskQueue={taskQueue}
       letterFlow={letterFlowResult}
       prayerSchedule={prayerScheduleResult}

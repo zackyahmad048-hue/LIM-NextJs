@@ -2,6 +2,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import { ModuleCard } from "@/components/dashboard/module-card";
 import { KPISection } from "@/components/dashboard/kpi-section";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
@@ -42,6 +44,7 @@ interface DashboardContentProps {
   kpiError?: string | null;
   gregorian: string;
   hijriLabel: string;
+  refreshedAt: string;
   taskQueue?: TaskRow[];
   letterFlow?: {
     days: { diketik: number; review: number; approved: number; terkirim: number }[];
@@ -126,11 +129,13 @@ export function DashboardContent({
   kpiError,
   gregorian,
   hijriLabel,
+  refreshedAt,
   taskQueue,
   letterFlow,
   prayerSchedule,
 }: DashboardContentProps) {
   const t = useMotionTransition();
+  const router = useRouter();
 
   return (
     <div className="space-y-8">
@@ -141,6 +146,8 @@ export function DashboardContent({
         hijriLabel={hijriLabel}
       />
 
+      <p className="text-xs text-muted-foreground">Diperbarui pukul {refreshedAt} WIB</p>
+
       {taskQueue && <TaskQueuePanel rows={taskQueue} />}
 
       <section aria-label="Indikator kinerja" className="space-y-6">
@@ -150,9 +157,12 @@ export function DashboardContent({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={t(0.05)}
-            className="rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+            className="flex flex-col items-start gap-3 rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between"
           >
-            {kpiError}
+            <p>Indikator kinerja tidak dapat dimuat.</p>
+            <Button variant="secondary" size="sm" onClick={() => router.refresh()}>
+              Coba lagi
+            </Button>
           </motion.div>
         ) : kpis.length === 0 ? (
           <motion.div
