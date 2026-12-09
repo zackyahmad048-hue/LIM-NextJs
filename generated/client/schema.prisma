@@ -80,6 +80,7 @@ model User {
   articlesWritten             Article[]
   delegasiSafari              DelegasiSafari[]
   laporanSidak                LaporanSidak[]
+  jurnalHarianDikirim         JurnalHarianSafari[]   @relation("PengirimJurnal")
   penugasanSebagaiPengajar    PenugasanPesantren[]   @relation("PengajarPesantren")
   penugasanSebagaiKoordinator PenugasanPesantren[]   @relation("KoordinatorPesantren")
   penilaianPusat              UmpanBalikPusat[]
@@ -100,6 +101,7 @@ model User {
   lettersUpdated              Letter[]               @relation("LetterUpdater")
   riwayatDibuat               RiwayatPermohonan[]
   absensiHarian               AbsensiHarian[]
+  laporan5Dibuat              Laporan5[]             @relation("Laporan5Creator")
 
   @@index([email])
   @@index([role])
@@ -186,12 +188,14 @@ model UnitOrganisasi {
   permohonanGuruBantu   PermohonanGuruBantu[]
   evaluasiKasus         EvaluasiKasus[]
   evaluasiInduk         EvaluasiInduk[]
-  titikSafari           TitikSafari[]
+  titikMukim            TitikMukim[]
+  titikDakwah           TitikDakwah[]
   delegasiSafari        DelegasiSafari[]
   sekolahMitra          SekolahMitra[]
   penugasanPesantren    PenugasanPesantren[]
   kontenDakwah          KontenDakwah[]
   daerahBinaan          DaerahBinaan[]
+  laporan5              Laporan5[]             @relation("Laporan5Unit")
 
   @@index([levelCode])
   @@index([parentId])
@@ -1011,69 +1015,161 @@ enum StatusPenugasanPesantren {
   EVALUASI_BURUK
 }
 
-model TitikSafari {
+enum JenisKegiatan {
+  KULTUM
+  MUASAROH
+  IMAM_TARAWIH
+  TPQ_MADIN
+  NGAJI_KUPING
+  KUPPUR_HAI
+  ZIARAH
+  BAKTIF_SOSIAL
+  KEGIATAN_LAINNYA
+}
+
+enum JenisMediator {
+  PENGHUBUNG
+  PENGANTAR
+  PENGELOL
+}
+
+enum StatusMediator {
+  AKTIF
+  TIDAK_AKTIF
+}
+
+enum StatusBasecamp {
+  AKTIF
+  TIDAK_AKTIF
+  DISELESAI
+}
+
+enum KategoriDelegasi {
+  WAJIB
+  NORMAL
+  QODLO
+}
+
+enum LokasiKegiatan {
+  TITIK_MUKIM
+  TITIK_DAKWAH
+}
+
+enum TipeDakwah {
+  MASJID
+  MUSHOLA
+  LANGGAR
+  LAINNYA
+}
+
+model TitikMukim {
   id        String  @id @default(cuid())
   unitId    String?
-  namaTitik String
+  nama      String
   alamat    String  @db.Text
   provinsi  String
   kabupaten String
   kecamatan String
   desa      String
+  dusun     String?
   picNama   String?
   picNoHp   String?
+  kapasitas Int     @default(4)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  unit     UnitOrganisasi?  @relation(fields: [unitId], references: [id])
-  delegasi DelegasiSafari[]
+  unit        UnitOrganisasi?  @relation(fields: [unitId], references: [id])
+  delegasi    DelegasiSafari[] // delegasi yang tinggal di sini
+  titikDakwah TitikDakwah[] // titik dakwah yang dikelola dari mukim ini
+
+  @@index([unitId])
+  @@index([provinsi, kabupaten])
+}
+
+model TitikDakwah {
+  id         String     @id @default(cuid())
+  unitId     String?
+  nama       String
+  alamat     String     @db.Text
+  provinsi   String
+  kabupaten  String
+  kecamatan  String
+  desa       String
+  dusun      String?
+  tipeDakwah TipeDakwah @default(MASJID)
+  picNama    String?
+  picNoHp    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  unit         UnitOrganisasi?  @relation(fields: [unitId], references: [id])
+  titikMukimId String?
+  titikMukim   TitikMukim?      @relation(fields: [titikMukimId], references: [id])
+  delegasi     DelegasiSafari[] // delegasi yang tugas di sini
 
   @@index([unitId])
   @@index([provinsi, kabupaten])
 }
 
 model DelegasiSafari {
-  id      String  @id @default(cuid())
-  titikId String
-  userId  String
-  unitId  String?
+  id            String  @id @default(cuid())
+  titikMukimId  String
+  titikDakwahId String
+  userId        String
+  unitId        String?
 
   namaLengkap String
   noHp        String
   asalPondok  String?
 
-  status      StatusDelegasiSafari @default(AKTIF)
-  alasanGugur String?              @db.Text
+  status             StatusDelegasiSafari @default(AKTIF)
+  alasanGugur        String?              @db.Text
+  kategoriDelegasi   KategoriDelegasi     @default(NORMAL)
+  sertifikasiAlQuran Boolean              @default(false)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   unit           UnitOrganisasi?      @relation(fields: [unitId], references: [id])
-  titik          TitikSafari          @relation(fields: [titikId], references: [id], onDelete: Cascade)
+  titikMukim     TitikMukim           @relation(fields: [titikMukimId], references: [id], onDelete: Cascade)
+  titikDakwah    TitikDakwah          @relation(fields: [titikDakwahId], references: [id], onDelete: Cascade)
   user           User                 @relation(fields: [userId], references: [id])
   jurnalHarian   JurnalHarianSafari[]
   approvalJurnal ApprovalJurnal[]
   laporanSidak   LaporanSidak[]
+  mediatorLinks  DelegasiMediator[]
+  basecampLinks  DelegasiBasecamp[]
 
-  @@unique([titikId, userId])
-  @@index([titikId])
+  @@unique([titikMukimId, userId])
+  @@unique([titikDakwahId, userId])
+  @@index([titikMukimId])
+  @@index([titikDakwahId])
   @@index([userId])
   @@index([unitId])
   @@index([status])
 }
 
 model JurnalHarianSafari {
-  id           String   @id @default(cuid())
-  delegasiId   String
-  tanggal      DateTime
-  kegiatan     String   @db.Text
-  jumlahJamaah Int?
-  catatan      String?  @db.Text
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @default(now()) @updatedAt
+  id            String         @id @default(cuid())
+  delegasiId    String
+  tanggal       DateTime
+  kegiatan      String         @db.Text
+  jenisKegiatan JenisKegiatan
+  lokasi        LokasiKegiatan
+  jumlahJamaah  Int?
+  catatan       String?        @db.Text
+
+  dikirimKePusat Boolean   @default(false)
+  tanggalDikirim DateTime?
+  dikirimOlehId  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   delegasi DelegasiSafari @relation(fields: [delegasiId], references: [id], onDelete: Cascade)
+  pengirim User?          @relation("PengirimJurnal", fields: [dikirimOlehId], references: [id])
 
   @@unique([delegasiId, tanggal])
   @@index([delegasiId])
@@ -1116,6 +1212,104 @@ model LaporanSidak {
 
   @@index([delegasiId])
   @@index([penilaiId])
+}
+
+model Laporan5 {
+  id          String         @id @default(cuid())
+  unitId      String?
+  nomor       Int // 1, 2, 3, 4, 5
+  judul       String
+  isi         String         @db.Text
+  tanggal     DateTime
+  status      StatusLaporan5 @default(DRAFT)
+  createdById String
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  unit      UnitOrganisasi? @relation("Laporan5Unit", fields: [unitId], references: [id])
+  createdBy User            @relation("Laporan5Creator", fields: [createdById], references: [id])
+
+  @@unique([unitId, nomor])
+  @@index([unitId])
+}
+
+enum StatusLaporan5 {
+  DRAFT
+  DIKIRIM
+  DITERIMA
+  DITOLAK
+}
+
+model Mediator {
+  id        String         @id @default(cuid())
+  nama      String
+  noHp      String
+  email     String?
+  alamat    String?        @db.Text
+  kecamatan String
+  kabupaten String
+  provinsi  String
+  peran     JenisMediator  @default(PENGHUBUNG)
+  status    StatusMediator @default(AKTIF)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  delegasi DelegasiMediator[]
+
+  @@index([provinsi, kabupaten])
+}
+
+model DelegasiMediator {
+  id         String   @id @default(cuid())
+  delegasiId String
+  mediatorId String
+  tanggal    DateTime
+  aktivitas  String?  @db.Text
+
+  createdAt DateTime @default(now())
+
+  delegasi DelegasiSafari @relation(fields: [delegasiId], references: [id])
+  mediator Mediator       @relation(fields: [mediatorId], references: [id])
+
+  @@unique([delegasiId, mediatorId, tanggal])
+}
+
+model Basecamp {
+  id              String         @id @default(cuid())
+  nama            String
+  alamat          String         @db.Text
+  provinsi        String
+  kabupaten       String
+  kecamatan       String
+  dusun           String?
+  kapasitas       Int            @default(1)
+  penanggungJawab String?
+  noHp            String?
+  status          StatusBasecamp @default(AKTIF)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  delegasi DelegasiBasecamp[]
+
+  @@index([provinsi, kabupaten])
+}
+
+model DelegasiBasecamp {
+  id            String    @id @default(cuid())
+  delegasiId    String
+  basecampId    String
+  tanggalMasuk  DateTime
+  tanggalKeluar DateTime?
+  keterangan    String?   @db.Text
+
+  createdAt DateTime @default(now())
+
+  delegasi DelegasiSafari @relation(fields: [delegasiId], references: [id])
+  basecamp Basecamp       @relation(fields: [basecampId], references: [id])
+
+  @@unique([delegasiId, basecampId, tanggalMasuk])
 }
 
 model SekolahMitra {

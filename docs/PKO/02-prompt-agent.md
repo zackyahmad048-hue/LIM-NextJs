@@ -37,7 +37,7 @@ K3: TIM_WAJIB_KHIDMAH mencatat hasil seleksi guru bantu (role DOSEN sudah tidak 
 K4: Laporan kegiatan untuk program kerja Safari Ramadan (PKO hal. 29).
 K5: Jadwal pendaftaran & seleksi lembaga dikonfigurasi per tahun ajaran (batas pendaftaran + tanggal seleksi disimpan sebagai data, bukan dicocokkan paksa ke satu bulan Hijriah).
 K6: Ya, PSR Pusat = ADMIN_BIDANG_SAFARI.
-K7: Pending (tidak perlu dipublikasikan saat ini).
+K7: Laporan keuangan tidak dibuat untuk web app, hanya untuk internal.
 K8: Untuk Pesantren Ramadan; koordinator melalui penugasan, bukan role baru.
 K9: Disetujui — hak akses fitur baru di tabel §5 disetujui.
 

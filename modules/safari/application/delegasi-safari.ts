@@ -8,7 +8,8 @@ export class DelegasiError extends Error {
 
 export async function createDelegasi(repo: DelegasiRepository, input: CreateDelegasiInput) {
   const data: CreateDelegasiData = {
-    titikId: input.titikId,
+    titikMukimId: input.titikMukimId,
+    titikDakwahId: input.titikDakwahId,
     userId: input.userId,
     namaLengkap: input.namaLengkap,
     noHp: input.noHp,
@@ -29,6 +30,8 @@ export async function createJurnal(repo: DelegasiRepository, input: CreateJurnal
     delegasiId: input.delegasiId,
     tanggal: input.tanggal,
     kegiatan: input.kegiatan,
+    jenisKegiatan: input.jenisKegiatan,
+    lokasi: input.lokasi,
     jumlahJamaah: input.jumlahJamaah,
     catatan: input.catatan,
   })
