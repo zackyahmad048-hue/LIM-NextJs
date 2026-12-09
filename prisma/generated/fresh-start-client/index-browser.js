@@ -243,6 +243,9 @@ exports.Prisma.LaporanSafariIIScalarFieldEnum = {
   cekDataDelegasiDanMediator: 'cekDataDelegasiDanMediator',
   sowanTokohMasyarakat: 'sowanTokohMasyarakat',
   catatanPenerimaan: 'catatanPenerimaan',
+  createdById: 'createdById',
+  unitId: 'unitId',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -258,6 +261,9 @@ exports.Prisma.LaporanSafariIIIScalarFieldEnum = {
   perkembanganKegiatanDelegasi: 'perkembanganKegiatanDelegasi',
   muasyarahDanAnjangsana: 'muasyarahDanAnjangsana',
   catatanPenerimaan: 'catatanPenerimaan',
+  createdById: 'createdById',
+  unitId: 'unitId',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -273,6 +279,9 @@ exports.Prisma.LaporanSafariIVScalarFieldEnum = {
   perkembanganProgramPanitia: 'perkembanganProgramPanitia',
   perkembanganMuasyarah: 'perkembanganMuasyarah',
   catatanPenerimaan: 'catatanPenerimaan',
+  createdById: 'createdById',
+  unitId: 'unitId',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -287,6 +296,9 @@ exports.Prisma.LaporanSafariVScalarFieldEnum = {
   masukanDariMasyarakat: 'masukanDariMasyarakat',
   tindakLanjut: 'tindakLanjut',
   catatanPenerimaan: 'catatanPenerimaan',
+  createdById: 'createdById',
+  unitId: 'unitId',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

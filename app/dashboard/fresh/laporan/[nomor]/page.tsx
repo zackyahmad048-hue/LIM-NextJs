@@ -13,6 +13,7 @@ import { listLaporan, listPanitiaSafari } from '@/modules/fresh-start/applicatio
 import { findAkunByEmail } from '@/modules/fresh-start/application/akun-service'
 import { bisaIsiPanitiaManaPun } from '@/modules/fresh-start/application/panitia-akses'
 import { saveLaporanAction } from '@/modules/fresh-start/presentation/actions/save-laporan.action'
+import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 import { LaporanForm } from '@/modules/fresh-start/presentation/components/laporan-form'
 
 export default async function FreshLaporanFormPage({ params }: { params: Promise<{ nomor: string }> }) {
@@ -29,14 +30,20 @@ export default async function FreshLaporanFormPage({ params }: { params: Promise
   const session = await getSession()
   if (!session) return <EmptyState title="Tidak ada akses" description="Anda harus masuk terlebih dahulu." />
 
-  const [semuaPanitia, rows] = await Promise.all([listPanitiaSafari(), listLaporan(nomor)])
-  let panitia = semuaPanitia
-  if (!bisaIsiPanitiaManaPun(session.user.role)) {
-    const akun = await findAkunByEmail(session.user.email)
-    panitia = akun?.panitiaSafariDaerahId
-      ? semuaPanitia.filter((item) => item.id === akun.panitiaSafariDaerahId)
+  const pengelola = bisaIsiPanitiaManaPun(session.user.role)
+  const { semuaPanitia, rows, akunPanitiaId } = await runWithFreshActor(
+    { email: session.user.email, role: session.user.role },
+    async (db) => {
+      const akun = pengelola ? null : await findAkunByEmail(session.user.email, db)
+      const [semua, daftar] = await Promise.all([listPanitiaSafari(db), listLaporan(nomor, db)])
+      return { semuaPanitia: semua, rows: daftar, akunPanitiaId: akun?.panitiaSafariDaerahId ?? null }
+    },
+  )
+  const panitia = pengelola
+    ? semuaPanitia
+    : akunPanitiaId
+      ? semuaPanitia.filter((item) => item.id === akunPanitiaId)
       : []
-  }
   if (panitia.length === 0) {
     return (
       <EmptyState

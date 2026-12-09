@@ -10373,6 +10373,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator: string | null
     sowanTokohMasyarakat: string | null
     catatanPenerimaan: string | null
+    createdById: string | null
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -10389,6 +10392,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator: string | null
     sowanTokohMasyarakat: string | null
     catatanPenerimaan: string | null
+    createdById: string | null
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -10405,6 +10411,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator: number
     sowanTokohMasyarakat: number
     catatanPenerimaan: number
+    createdById: number
+    unitId: number
+    deletedAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -10423,6 +10432,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: true
     sowanTokohMasyarakat?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -10439,6 +10451,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: true
     sowanTokohMasyarakat?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -10455,6 +10470,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: true
     sowanTokohMasyarakat?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -10544,6 +10562,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator: string | null
     sowanTokohMasyarakat: string | null
     catatanPenerimaan: string | null
+    createdById: string
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: LaporanSafariIICountAggregateOutputType | null
@@ -10577,6 +10598,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: boolean
     sowanTokohMasyarakat?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -10594,6 +10618,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: boolean
     sowanTokohMasyarakat?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -10611,6 +10638,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: boolean
     sowanTokohMasyarakat?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -10628,11 +10658,14 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: boolean
     sowanTokohMasyarakat?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type LaporanSafariIIOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "panitiaSafariDaerahId" | "periode" | "status" | "cekKegiatanDelegasi" | "konsumsi" | "kondisiEkonomiMasyarakat" | "sikapPerhatianPcPwHimasal" | "cekDataDelegasiDanMediator" | "sowanTokohMasyarakat" | "catatanPenerimaan" | "createdAt" | "updatedAt", ExtArgs["result"]["laporanSafariII"]>
+  export type LaporanSafariIIOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "panitiaSafariDaerahId" | "periode" | "status" | "cekKegiatanDelegasi" | "konsumsi" | "kondisiEkonomiMasyarakat" | "sikapPerhatianPcPwHimasal" | "cekDataDelegasiDanMediator" | "sowanTokohMasyarakat" | "catatanPenerimaan" | "createdById" | "unitId" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["laporanSafariII"]>
   export type LaporanSafariIIInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
   }
@@ -10660,6 +10693,9 @@ export namespace Prisma {
       cekDataDelegasiDanMediator: string | null
       sowanTokohMasyarakat: string | null
       catatanPenerimaan: string | null
+      createdById: string
+      unitId: string | null
+      deletedAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["laporanSafariII"]>
@@ -11097,6 +11133,9 @@ export namespace Prisma {
     readonly cekDataDelegasiDanMediator: FieldRef<"LaporanSafariII", 'String'>
     readonly sowanTokohMasyarakat: FieldRef<"LaporanSafariII", 'String'>
     readonly catatanPenerimaan: FieldRef<"LaporanSafariII", 'String'>
+    readonly createdById: FieldRef<"LaporanSafariII", 'String'>
+    readonly unitId: FieldRef<"LaporanSafariII", 'String'>
+    readonly deletedAt: FieldRef<"LaporanSafariII", 'DateTime'>
     readonly createdAt: FieldRef<"LaporanSafariII", 'DateTime'>
     readonly updatedAt: FieldRef<"LaporanSafariII", 'DateTime'>
   }
@@ -11534,6 +11573,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi: string | null
     muasyarahDanAnjangsana: string | null
     catatanPenerimaan: string | null
+    createdById: string | null
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -11549,6 +11591,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi: string | null
     muasyarahDanAnjangsana: string | null
     catatanPenerimaan: string | null
+    createdById: string | null
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -11564,6 +11609,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi: number
     muasyarahDanAnjangsana: number
     catatanPenerimaan: number
+    createdById: number
+    unitId: number
+    deletedAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -11581,6 +11629,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: true
     muasyarahDanAnjangsana?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -11596,6 +11647,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: true
     muasyarahDanAnjangsana?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -11611,6 +11665,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: true
     muasyarahDanAnjangsana?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -11699,6 +11756,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi: string | null
     muasyarahDanAnjangsana: string | null
     catatanPenerimaan: string | null
+    createdById: string
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: LaporanSafariIIICountAggregateOutputType | null
@@ -11731,6 +11791,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: boolean
     muasyarahDanAnjangsana?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -11747,6 +11810,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: boolean
     muasyarahDanAnjangsana?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -11763,6 +11829,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: boolean
     muasyarahDanAnjangsana?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -11779,11 +11848,14 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: boolean
     muasyarahDanAnjangsana?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type LaporanSafariIIIOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "panitiaSafariDaerahId" | "periode" | "status" | "tingkatKeagamaanMasyarakat" | "teknisPemantauanPcPwBsr" | "partisipasiMasyarakat" | "perkembanganKegiatanDelegasi" | "muasyarahDanAnjangsana" | "catatanPenerimaan" | "createdAt" | "updatedAt", ExtArgs["result"]["laporanSafariIII"]>
+  export type LaporanSafariIIIOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "panitiaSafariDaerahId" | "periode" | "status" | "tingkatKeagamaanMasyarakat" | "teknisPemantauanPcPwBsr" | "partisipasiMasyarakat" | "perkembanganKegiatanDelegasi" | "muasyarahDanAnjangsana" | "catatanPenerimaan" | "createdById" | "unitId" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["laporanSafariIII"]>
   export type LaporanSafariIIIInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
   }
@@ -11810,6 +11882,9 @@ export namespace Prisma {
       perkembanganKegiatanDelegasi: string | null
       muasyarahDanAnjangsana: string | null
       catatanPenerimaan: string | null
+      createdById: string
+      unitId: string | null
+      deletedAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["laporanSafariIII"]>
@@ -12246,6 +12321,9 @@ export namespace Prisma {
     readonly perkembanganKegiatanDelegasi: FieldRef<"LaporanSafariIII", 'String'>
     readonly muasyarahDanAnjangsana: FieldRef<"LaporanSafariIII", 'String'>
     readonly catatanPenerimaan: FieldRef<"LaporanSafariIII", 'String'>
+    readonly createdById: FieldRef<"LaporanSafariIII", 'String'>
+    readonly unitId: FieldRef<"LaporanSafariIII", 'String'>
+    readonly deletedAt: FieldRef<"LaporanSafariIII", 'DateTime'>
     readonly createdAt: FieldRef<"LaporanSafariIII", 'DateTime'>
     readonly updatedAt: FieldRef<"LaporanSafariIII", 'DateTime'>
   }
@@ -12683,6 +12761,9 @@ export namespace Prisma {
     perkembanganProgramPanitia: string | null
     perkembanganMuasyarah: string | null
     catatanPenerimaan: string | null
+    createdById: string | null
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -12698,6 +12779,9 @@ export namespace Prisma {
     perkembanganProgramPanitia: string | null
     perkembanganMuasyarah: string | null
     catatanPenerimaan: string | null
+    createdById: string | null
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -12713,6 +12797,9 @@ export namespace Prisma {
     perkembanganProgramPanitia: number
     perkembanganMuasyarah: number
     catatanPenerimaan: number
+    createdById: number
+    unitId: number
+    deletedAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -12730,6 +12817,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: true
     perkembanganMuasyarah?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -12745,6 +12835,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: true
     perkembanganMuasyarah?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -12760,6 +12853,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: true
     perkembanganMuasyarah?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -12848,6 +12944,9 @@ export namespace Prisma {
     perkembanganProgramPanitia: string | null
     perkembanganMuasyarah: string | null
     catatanPenerimaan: string | null
+    createdById: string
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: LaporanSafariIVCountAggregateOutputType | null
@@ -12880,6 +12979,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: boolean
     perkembanganMuasyarah?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -12896,6 +12998,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: boolean
     perkembanganMuasyarah?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -12912,6 +13017,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: boolean
     perkembanganMuasyarah?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -12928,11 +13036,14 @@ export namespace Prisma {
     perkembanganProgramPanitia?: boolean
     perkembanganMuasyarah?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type LaporanSafariIVOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "panitiaSafariDaerahId" | "periode" | "status" | "laporanHasilSidak" | "tanggapanMasyarakat" | "tingkatDayaSerapMateri" | "perkembanganProgramPanitia" | "perkembanganMuasyarah" | "catatanPenerimaan" | "createdAt" | "updatedAt", ExtArgs["result"]["laporanSafariIV"]>
+  export type LaporanSafariIVOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "panitiaSafariDaerahId" | "periode" | "status" | "laporanHasilSidak" | "tanggapanMasyarakat" | "tingkatDayaSerapMateri" | "perkembanganProgramPanitia" | "perkembanganMuasyarah" | "catatanPenerimaan" | "createdById" | "unitId" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["laporanSafariIV"]>
   export type LaporanSafariIVInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
   }
@@ -12959,6 +13070,9 @@ export namespace Prisma {
       perkembanganProgramPanitia: string | null
       perkembanganMuasyarah: string | null
       catatanPenerimaan: string | null
+      createdById: string
+      unitId: string | null
+      deletedAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["laporanSafariIV"]>
@@ -13395,6 +13509,9 @@ export namespace Prisma {
     readonly perkembanganProgramPanitia: FieldRef<"LaporanSafariIV", 'String'>
     readonly perkembanganMuasyarah: FieldRef<"LaporanSafariIV", 'String'>
     readonly catatanPenerimaan: FieldRef<"LaporanSafariIV", 'String'>
+    readonly createdById: FieldRef<"LaporanSafariIV", 'String'>
+    readonly unitId: FieldRef<"LaporanSafariIV", 'String'>
+    readonly deletedAt: FieldRef<"LaporanSafariIV", 'DateTime'>
     readonly createdAt: FieldRef<"LaporanSafariIV", 'DateTime'>
     readonly updatedAt: FieldRef<"LaporanSafariIV", 'DateTime'>
   }
@@ -13831,6 +13948,9 @@ export namespace Prisma {
     masukanDariMasyarakat: string | null
     tindakLanjut: string | null
     catatanPenerimaan: string | null
+    createdById: string | null
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -13845,6 +13965,9 @@ export namespace Prisma {
     masukanDariMasyarakat: string | null
     tindakLanjut: string | null
     catatanPenerimaan: string | null
+    createdById: string | null
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -13859,6 +13982,9 @@ export namespace Prisma {
     masukanDariMasyarakat: number
     tindakLanjut: number
     catatanPenerimaan: number
+    createdById: number
+    unitId: number
+    deletedAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -13875,6 +14001,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: true
     tindakLanjut?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -13889,6 +14018,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: true
     tindakLanjut?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -13903,6 +14035,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: true
     tindakLanjut?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -13990,6 +14125,9 @@ export namespace Prisma {
     masukanDariMasyarakat: string | null
     tindakLanjut: string | null
     catatanPenerimaan: string | null
+    createdById: string
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: LaporanSafariVCountAggregateOutputType | null
@@ -14021,6 +14159,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: boolean
     tindakLanjut?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -14036,6 +14177,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: boolean
     tindakLanjut?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -14051,6 +14195,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: boolean
     tindakLanjut?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -14066,11 +14213,14 @@ export namespace Prisma {
     masukanDariMasyarakat?: boolean
     tindakLanjut?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type LaporanSafariVOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "panitiaSafariDaerahId" | "periode" | "status" | "teknisPenutupanDanPemulangan" | "validasiDataDelegasi" | "masukanDariMasyarakat" | "tindakLanjut" | "catatanPenerimaan" | "createdAt" | "updatedAt", ExtArgs["result"]["laporanSafariV"]>
+  export type LaporanSafariVOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "panitiaSafariDaerahId" | "periode" | "status" | "teknisPenutupanDanPemulangan" | "validasiDataDelegasi" | "masukanDariMasyarakat" | "tindakLanjut" | "catatanPenerimaan" | "createdById" | "unitId" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["laporanSafariV"]>
   export type LaporanSafariVInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
   }
@@ -14096,6 +14246,9 @@ export namespace Prisma {
       masukanDariMasyarakat: string | null
       tindakLanjut: string | null
       catatanPenerimaan: string | null
+      createdById: string
+      unitId: string | null
+      deletedAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["laporanSafariV"]>
@@ -14531,6 +14684,9 @@ export namespace Prisma {
     readonly masukanDariMasyarakat: FieldRef<"LaporanSafariV", 'String'>
     readonly tindakLanjut: FieldRef<"LaporanSafariV", 'String'>
     readonly catatanPenerimaan: FieldRef<"LaporanSafariV", 'String'>
+    readonly createdById: FieldRef<"LaporanSafariV", 'String'>
+    readonly unitId: FieldRef<"LaporanSafariV", 'String'>
+    readonly deletedAt: FieldRef<"LaporanSafariV", 'DateTime'>
     readonly createdAt: FieldRef<"LaporanSafariV", 'DateTime'>
     readonly updatedAt: FieldRef<"LaporanSafariV", 'DateTime'>
   }
@@ -15104,6 +15260,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator: 'cekDataDelegasiDanMediator',
     sowanTokohMasyarakat: 'sowanTokohMasyarakat',
     catatanPenerimaan: 'catatanPenerimaan',
+    createdById: 'createdById',
+    unitId: 'unitId',
+    deletedAt: 'deletedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -15122,6 +15281,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi: 'perkembanganKegiatanDelegasi',
     muasyarahDanAnjangsana: 'muasyarahDanAnjangsana',
     catatanPenerimaan: 'catatanPenerimaan',
+    createdById: 'createdById',
+    unitId: 'unitId',
+    deletedAt: 'deletedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -15140,6 +15302,9 @@ export namespace Prisma {
     perkembanganProgramPanitia: 'perkembanganProgramPanitia',
     perkembanganMuasyarah: 'perkembanganMuasyarah',
     catatanPenerimaan: 'catatanPenerimaan',
+    createdById: 'createdById',
+    unitId: 'unitId',
+    deletedAt: 'deletedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -15157,6 +15322,9 @@ export namespace Prisma {
     masukanDariMasyarakat: 'masukanDariMasyarakat',
     tindakLanjut: 'tindakLanjut',
     catatanPenerimaan: 'catatanPenerimaan',
+    createdById: 'createdById',
+    unitId: 'unitId',
+    deletedAt: 'deletedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -16031,6 +16199,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: StringNullableFilter<"LaporanSafariII"> | string | null
     sowanTokohMasyarakat?: StringNullableFilter<"LaporanSafariII"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariII"> | string | null
+    createdById?: StringFilter<"LaporanSafariII"> | string
+    unitId?: StringNullableFilter<"LaporanSafariII"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariII"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariII"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariII"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
@@ -16048,6 +16219,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: SortOrderInput | SortOrder
     sowanTokohMasyarakat?: SortOrderInput | SortOrder
     catatanPenerimaan?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     panitiaSafariDaerah?: PanitiaSafariDaerahOrderByWithRelationInput
@@ -16069,6 +16243,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: StringNullableFilter<"LaporanSafariII"> | string | null
     sowanTokohMasyarakat?: StringNullableFilter<"LaporanSafariII"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariII"> | string | null
+    createdById?: StringFilter<"LaporanSafariII"> | string
+    unitId?: StringNullableFilter<"LaporanSafariII"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariII"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariII"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariII"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
@@ -16086,6 +16263,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: SortOrderInput | SortOrder
     sowanTokohMasyarakat?: SortOrderInput | SortOrder
     catatanPenerimaan?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: LaporanSafariIICountOrderByAggregateInput
@@ -16108,6 +16288,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: StringNullableWithAggregatesFilter<"LaporanSafariII"> | string | null
     sowanTokohMasyarakat?: StringNullableWithAggregatesFilter<"LaporanSafariII"> | string | null
     catatanPenerimaan?: StringNullableWithAggregatesFilter<"LaporanSafariII"> | string | null
+    createdById?: StringWithAggregatesFilter<"LaporanSafariII"> | string
+    unitId?: StringNullableWithAggregatesFilter<"LaporanSafariII"> | string | null
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"LaporanSafariII"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"LaporanSafariII"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"LaporanSafariII"> | Date | string
   }
@@ -16126,6 +16309,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: StringNullableFilter<"LaporanSafariIII"> | string | null
     muasyarahDanAnjangsana?: StringNullableFilter<"LaporanSafariIII"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariIII"> | string | null
+    createdById?: StringFilter<"LaporanSafariIII"> | string
+    unitId?: StringNullableFilter<"LaporanSafariIII"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariIII"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariIII"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariIII"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
@@ -16142,6 +16328,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: SortOrderInput | SortOrder
     muasyarahDanAnjangsana?: SortOrderInput | SortOrder
     catatanPenerimaan?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     panitiaSafariDaerah?: PanitiaSafariDaerahOrderByWithRelationInput
@@ -16162,6 +16351,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: StringNullableFilter<"LaporanSafariIII"> | string | null
     muasyarahDanAnjangsana?: StringNullableFilter<"LaporanSafariIII"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariIII"> | string | null
+    createdById?: StringFilter<"LaporanSafariIII"> | string
+    unitId?: StringNullableFilter<"LaporanSafariIII"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariIII"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariIII"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariIII"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
@@ -16178,6 +16370,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: SortOrderInput | SortOrder
     muasyarahDanAnjangsana?: SortOrderInput | SortOrder
     catatanPenerimaan?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: LaporanSafariIIICountOrderByAggregateInput
@@ -16199,6 +16394,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: StringNullableWithAggregatesFilter<"LaporanSafariIII"> | string | null
     muasyarahDanAnjangsana?: StringNullableWithAggregatesFilter<"LaporanSafariIII"> | string | null
     catatanPenerimaan?: StringNullableWithAggregatesFilter<"LaporanSafariIII"> | string | null
+    createdById?: StringWithAggregatesFilter<"LaporanSafariIII"> | string
+    unitId?: StringNullableWithAggregatesFilter<"LaporanSafariIII"> | string | null
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"LaporanSafariIII"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"LaporanSafariIII"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"LaporanSafariIII"> | Date | string
   }
@@ -16217,6 +16415,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: StringNullableFilter<"LaporanSafariIV"> | string | null
     perkembanganMuasyarah?: StringNullableFilter<"LaporanSafariIV"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariIV"> | string | null
+    createdById?: StringFilter<"LaporanSafariIV"> | string
+    unitId?: StringNullableFilter<"LaporanSafariIV"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariIV"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariIV"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariIV"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
@@ -16233,6 +16434,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: SortOrderInput | SortOrder
     perkembanganMuasyarah?: SortOrderInput | SortOrder
     catatanPenerimaan?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     panitiaSafariDaerah?: PanitiaSafariDaerahOrderByWithRelationInput
@@ -16253,6 +16457,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: StringNullableFilter<"LaporanSafariIV"> | string | null
     perkembanganMuasyarah?: StringNullableFilter<"LaporanSafariIV"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariIV"> | string | null
+    createdById?: StringFilter<"LaporanSafariIV"> | string
+    unitId?: StringNullableFilter<"LaporanSafariIV"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariIV"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariIV"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariIV"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
@@ -16269,6 +16476,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: SortOrderInput | SortOrder
     perkembanganMuasyarah?: SortOrderInput | SortOrder
     catatanPenerimaan?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: LaporanSafariIVCountOrderByAggregateInput
@@ -16290,6 +16500,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: StringNullableWithAggregatesFilter<"LaporanSafariIV"> | string | null
     perkembanganMuasyarah?: StringNullableWithAggregatesFilter<"LaporanSafariIV"> | string | null
     catatanPenerimaan?: StringNullableWithAggregatesFilter<"LaporanSafariIV"> | string | null
+    createdById?: StringWithAggregatesFilter<"LaporanSafariIV"> | string
+    unitId?: StringNullableWithAggregatesFilter<"LaporanSafariIV"> | string | null
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"LaporanSafariIV"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"LaporanSafariIV"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"LaporanSafariIV"> | Date | string
   }
@@ -16307,6 +16520,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: StringNullableFilter<"LaporanSafariV"> | string | null
     tindakLanjut?: StringNullableFilter<"LaporanSafariV"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariV"> | string | null
+    createdById?: StringFilter<"LaporanSafariV"> | string
+    unitId?: StringNullableFilter<"LaporanSafariV"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariV"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariV"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariV"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
@@ -16322,6 +16538,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: SortOrderInput | SortOrder
     tindakLanjut?: SortOrderInput | SortOrder
     catatanPenerimaan?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     panitiaSafariDaerah?: PanitiaSafariDaerahOrderByWithRelationInput
@@ -16341,6 +16560,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: StringNullableFilter<"LaporanSafariV"> | string | null
     tindakLanjut?: StringNullableFilter<"LaporanSafariV"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariV"> | string | null
+    createdById?: StringFilter<"LaporanSafariV"> | string
+    unitId?: StringNullableFilter<"LaporanSafariV"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariV"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariV"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariV"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
@@ -16356,6 +16578,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: SortOrderInput | SortOrder
     tindakLanjut?: SortOrderInput | SortOrder
     catatanPenerimaan?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: LaporanSafariVCountOrderByAggregateInput
@@ -16376,6 +16601,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: StringNullableWithAggregatesFilter<"LaporanSafariV"> | string | null
     tindakLanjut?: StringNullableWithAggregatesFilter<"LaporanSafariV"> | string | null
     catatanPenerimaan?: StringNullableWithAggregatesFilter<"LaporanSafariV"> | string | null
+    createdById?: StringWithAggregatesFilter<"LaporanSafariV"> | string
+    unitId?: StringNullableWithAggregatesFilter<"LaporanSafariV"> | string | null
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"LaporanSafariV"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"LaporanSafariV"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"LaporanSafariV"> | Date | string
   }
@@ -17192,6 +17420,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: string | null
     sowanTokohMasyarakat?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     panitiaSafariDaerah: PanitiaSafariDaerahCreateNestedOneWithoutLaporanIIInput
@@ -17209,6 +17440,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: string | null
     sowanTokohMasyarakat?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17224,6 +17458,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: NullableStringFieldUpdateOperationsInput | string | null
     sowanTokohMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneRequiredWithoutLaporanIINestedInput
@@ -17241,6 +17478,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: NullableStringFieldUpdateOperationsInput | string | null
     sowanTokohMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17257,6 +17497,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: string | null
     sowanTokohMasyarakat?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17272,6 +17515,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: NullableStringFieldUpdateOperationsInput | string | null
     sowanTokohMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17288,6 +17534,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: NullableStringFieldUpdateOperationsInput | string | null
     sowanTokohMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17302,6 +17551,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: string | null
     muasyarahDanAnjangsana?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     panitiaSafariDaerah: PanitiaSafariDaerahCreateNestedOneWithoutLaporanIIIInput
@@ -17318,6 +17570,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: string | null
     muasyarahDanAnjangsana?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17332,6 +17587,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: NullableStringFieldUpdateOperationsInput | string | null
     muasyarahDanAnjangsana?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneRequiredWithoutLaporanIIINestedInput
@@ -17348,6 +17606,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: NullableStringFieldUpdateOperationsInput | string | null
     muasyarahDanAnjangsana?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17363,6 +17624,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: string | null
     muasyarahDanAnjangsana?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17377,6 +17641,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: NullableStringFieldUpdateOperationsInput | string | null
     muasyarahDanAnjangsana?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17392,6 +17659,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: NullableStringFieldUpdateOperationsInput | string | null
     muasyarahDanAnjangsana?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17406,6 +17676,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: string | null
     perkembanganMuasyarah?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     panitiaSafariDaerah: PanitiaSafariDaerahCreateNestedOneWithoutLaporanIVInput
@@ -17422,6 +17695,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: string | null
     perkembanganMuasyarah?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17436,6 +17712,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: NullableStringFieldUpdateOperationsInput | string | null
     perkembanganMuasyarah?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneRequiredWithoutLaporanIVNestedInput
@@ -17452,6 +17731,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: NullableStringFieldUpdateOperationsInput | string | null
     perkembanganMuasyarah?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17467,6 +17749,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: string | null
     perkembanganMuasyarah?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17481,6 +17766,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: NullableStringFieldUpdateOperationsInput | string | null
     perkembanganMuasyarah?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17496,6 +17784,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: NullableStringFieldUpdateOperationsInput | string | null
     perkembanganMuasyarah?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17509,6 +17800,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: string | null
     tindakLanjut?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     panitiaSafariDaerah: PanitiaSafariDaerahCreateNestedOneWithoutLaporanVInput
@@ -17524,6 +17818,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: string | null
     tindakLanjut?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17537,6 +17834,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     tindakLanjut?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneRequiredWithoutLaporanVNestedInput
@@ -17552,6 +17852,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     tindakLanjut?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17566,6 +17869,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: string | null
     tindakLanjut?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17579,6 +17885,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     tindakLanjut?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17593,6 +17902,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     tindakLanjut?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -18377,6 +18689,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: SortOrder
     sowanTokohMasyarakat?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18393,6 +18708,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: SortOrder
     sowanTokohMasyarakat?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18409,6 +18727,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: SortOrder
     sowanTokohMasyarakat?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18429,6 +18750,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: SortOrder
     muasyarahDanAnjangsana?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18444,6 +18768,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: SortOrder
     muasyarahDanAnjangsana?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18459,6 +18786,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: SortOrder
     muasyarahDanAnjangsana?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18479,6 +18809,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: SortOrder
     perkembanganMuasyarah?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18494,6 +18827,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: SortOrder
     perkembanganMuasyarah?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18509,6 +18845,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: SortOrder
     perkembanganMuasyarah?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18528,6 +18867,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: SortOrder
     tindakLanjut?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18542,6 +18884,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: SortOrder
     tindakLanjut?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18556,6 +18901,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: SortOrder
     tindakLanjut?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -19714,6 +20062,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: string | null
     sowanTokohMasyarakat?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -19729,6 +20080,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: string | null
     sowanTokohMasyarakat?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -19753,6 +20107,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: string | null
     muasyarahDanAnjangsana?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -19767,6 +20124,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: string | null
     muasyarahDanAnjangsana?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -19791,6 +20151,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: string | null
     perkembanganMuasyarah?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -19805,6 +20168,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: string | null
     perkembanganMuasyarah?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -19828,6 +20194,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: string | null
     tindakLanjut?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -19841,6 +20210,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: string | null
     tindakLanjut?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -20061,6 +20433,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: StringNullableFilter<"LaporanSafariII"> | string | null
     sowanTokohMasyarakat?: StringNullableFilter<"LaporanSafariII"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariII"> | string | null
+    createdById?: StringFilter<"LaporanSafariII"> | string
+    unitId?: StringNullableFilter<"LaporanSafariII"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariII"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariII"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariII"> | Date | string
   }
@@ -20095,6 +20470,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: StringNullableFilter<"LaporanSafariIII"> | string | null
     muasyarahDanAnjangsana?: StringNullableFilter<"LaporanSafariIII"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariIII"> | string | null
+    createdById?: StringFilter<"LaporanSafariIII"> | string
+    unitId?: StringNullableFilter<"LaporanSafariIII"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariIII"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariIII"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariIII"> | Date | string
   }
@@ -20129,6 +20507,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: StringNullableFilter<"LaporanSafariIV"> | string | null
     perkembanganMuasyarah?: StringNullableFilter<"LaporanSafariIV"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariIV"> | string | null
+    createdById?: StringFilter<"LaporanSafariIV"> | string
+    unitId?: StringNullableFilter<"LaporanSafariIV"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariIV"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariIV"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariIV"> | Date | string
   }
@@ -20162,6 +20543,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: StringNullableFilter<"LaporanSafariV"> | string | null
     tindakLanjut?: StringNullableFilter<"LaporanSafariV"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariV"> | string | null
+    createdById?: StringFilter<"LaporanSafariV"> | string
+    unitId?: StringNullableFilter<"LaporanSafariV"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariV"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariV"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariV"> | Date | string
   }
@@ -20916,6 +21300,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: string | null
     sowanTokohMasyarakat?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -20930,6 +21317,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: string | null
     muasyarahDanAnjangsana?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -20944,6 +21334,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: string | null
     perkembanganMuasyarah?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -20957,6 +21350,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: string | null
     tindakLanjut?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -21117,6 +21513,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: NullableStringFieldUpdateOperationsInput | string | null
     sowanTokohMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21132,6 +21531,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: NullableStringFieldUpdateOperationsInput | string | null
     sowanTokohMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21147,6 +21549,9 @@ export namespace Prisma {
     cekDataDelegasiDanMediator?: NullableStringFieldUpdateOperationsInput | string | null
     sowanTokohMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21161,6 +21566,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: NullableStringFieldUpdateOperationsInput | string | null
     muasyarahDanAnjangsana?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21175,6 +21583,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: NullableStringFieldUpdateOperationsInput | string | null
     muasyarahDanAnjangsana?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21189,6 +21600,9 @@ export namespace Prisma {
     perkembanganKegiatanDelegasi?: NullableStringFieldUpdateOperationsInput | string | null
     muasyarahDanAnjangsana?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21203,6 +21617,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: NullableStringFieldUpdateOperationsInput | string | null
     perkembanganMuasyarah?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21217,6 +21634,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: NullableStringFieldUpdateOperationsInput | string | null
     perkembanganMuasyarah?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21231,6 +21651,9 @@ export namespace Prisma {
     perkembanganProgramPanitia?: NullableStringFieldUpdateOperationsInput | string | null
     perkembanganMuasyarah?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21244,6 +21667,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     tindakLanjut?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21257,6 +21683,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     tindakLanjut?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21270,6 +21699,9 @@ export namespace Prisma {
     masukanDariMasyarakat?: NullableStringFieldUpdateOperationsInput | string | null
     tindakLanjut?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

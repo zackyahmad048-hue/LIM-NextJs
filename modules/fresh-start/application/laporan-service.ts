@@ -1,5 +1,6 @@
 // Application layer: orkestrasi tulis/baca laporan ke DB dev fresh-start.
 import { freshPrisma } from '@/modules/fresh-start/infrastructure/fresh-prisma'
+import type { FreshDb } from '@/modules/fresh-start/infrastructure/fresh-actor'
 import type { LaporanInput, NomorLaporan, LaporanDetail } from '@/modules/fresh-start/domain/laporan.schema'
 
 const pilihanPanitia = {
@@ -7,8 +8,8 @@ const pilihanPanitia = {
   orderBy: { kodeIndeks: 'asc' as const },
 }
 
-export async function listPanitiaSafari() {
-  return freshPrisma.panitiaSafariDaerah.findMany(pilihanPanitia)
+export async function listPanitiaSafari(db: FreshDb = freshPrisma) {
+  return db.panitiaSafariDaerah.findMany(pilihanPanitia)
 }
 
 const pilihanBaris = {
@@ -22,13 +23,13 @@ const pilihanBaris = {
   },
 }
 
-export async function listLaporan(nomor: NomorLaporan) {
+export async function listLaporan(nomor: NomorLaporan, db: FreshDb = freshPrisma) {
   switch (nomor) {
-    case 1: return freshPrisma.laporanSafariI.findMany(pilihanBaris)
-    case 2: return freshPrisma.laporanSafariII.findMany(pilihanBaris)
-    case 3: return freshPrisma.laporanSafariIII.findMany(pilihanBaris)
-    case 4: return freshPrisma.laporanSafariIV.findMany(pilihanBaris)
-    case 5: return freshPrisma.laporanSafariV.findMany(pilihanBaris)
+    case 1: return db.laporanSafariI.findMany(pilihanBaris)
+    case 2: return db.laporanSafariII.findMany(pilihanBaris)
+    case 3: return db.laporanSafariIII.findMany(pilihanBaris)
+    case 4: return db.laporanSafariIV.findMany(pilihanBaris)
+    case 5: return db.laporanSafariV.findMany(pilihanBaris)
   }
 }
 
@@ -36,6 +37,7 @@ export async function findLaporan(
   nomor: NomorLaporan,
   periode: string,
   panitiaSafariDaerahId?: string,
+  db: FreshDb = freshPrisma,
 ): Promise<LaporanDetail | null> {
   const select = {
     id: true,
@@ -45,11 +47,11 @@ export async function findLaporan(
   } as const
 
   const LAPORAN_MODELS = {
-    1: freshPrisma.laporanSafariI,
-    2: freshPrisma.laporanSafariII,
-    3: freshPrisma.laporanSafariIII,
-    4: freshPrisma.laporanSafariIV,
-    5: freshPrisma.laporanSafariV,
+    1: db.laporanSafariI,
+    2: db.laporanSafariII,
+    3: db.laporanSafariIII,
+    4: db.laporanSafariIV,
+    5: db.laporanSafariV,
   }
 
   const result = await (LAPORAN_MODELS[nomor] as unknown as {
@@ -70,7 +72,7 @@ export async function findLaporan(
   return result[0] ?? null
 }
 
-export async function saveLaporan1(input: LaporanInput<1>, createdById: string) {
+export async function saveLaporan1(input: LaporanInput<1>, createdById: string, db: FreshDb = freshPrisma) {
   const where = {
     panitiaSafariDaerahId_periode: {
       panitiaSafariDaerahId: input.panitiaSafariDaerahId,
@@ -78,45 +80,45 @@ export async function saveLaporan1(input: LaporanInput<1>, createdById: string) 
     },
   }
   // LaporanSafariI.createdById NOT NULL di DB production; update tidak menimpa pembuat awal.
-  return freshPrisma.laporanSafariI.upsert({ where, create: { ...input, createdById }, update: input })
+  return db.laporanSafariI.upsert({ where, create: { ...input, createdById }, update: input })
 }
 
-export async function saveLaporan2(input: LaporanInput<2>) {
+export async function saveLaporan2(input: LaporanInput<2>, createdById: string, db: FreshDb = freshPrisma) {
   const where = {
     panitiaSafariDaerahId_periode: {
       panitiaSafariDaerahId: input.panitiaSafariDaerahId,
       periode: input.periode,
     },
   }
-  return freshPrisma.laporanSafariII.upsert({ where, create: input, update: input })
+  return db.laporanSafariII.upsert({ where, create: { ...input, createdById }, update: input })
 }
 
-export async function saveLaporan3(input: LaporanInput<3>) {
+export async function saveLaporan3(input: LaporanInput<3>, createdById: string, db: FreshDb = freshPrisma) {
   const where = {
     panitiaSafariDaerahId_periode: {
       panitiaSafariDaerahId: input.panitiaSafariDaerahId,
       periode: input.periode,
     },
   }
-  return freshPrisma.laporanSafariIII.upsert({ where, create: input, update: input })
+  return db.laporanSafariIII.upsert({ where, create: { ...input, createdById }, update: input })
 }
 
-export async function saveLaporan4(input: LaporanInput<4>) {
+export async function saveLaporan4(input: LaporanInput<4>, createdById: string, db: FreshDb = freshPrisma) {
   const where = {
     panitiaSafariDaerahId_periode: {
       panitiaSafariDaerahId: input.panitiaSafariDaerahId,
       periode: input.periode,
     },
   }
-  return freshPrisma.laporanSafariIV.upsert({ where, create: input, update: input })
+  return db.laporanSafariIV.upsert({ where, create: { ...input, createdById }, update: input })
 }
 
-export async function saveLaporan5(input: LaporanInput<5>) {
+export async function saveLaporan5(input: LaporanInput<5>, createdById: string, db: FreshDb = freshPrisma) {
   const where = {
     panitiaSafariDaerahId_periode: {
       panitiaSafariDaerahId: input.panitiaSafariDaerahId,
       periode: input.periode,
     },
   }
-  return freshPrisma.laporanSafariV.upsert({ where, create: input, update: input })
+  return db.laporanSafariV.upsert({ where, create: { ...input, createdById }, update: input })
 }

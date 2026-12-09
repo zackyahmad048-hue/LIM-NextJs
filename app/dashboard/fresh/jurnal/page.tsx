@@ -4,6 +4,7 @@ import { getSession } from '@/lib/auth'
 import { listJurnalHarian, listDelegasi, type PilihanJurnal } from '@/modules/fresh-start/application/jurnal-service'
 import { upsertJurnalAction } from '@/modules/fresh-start/presentation/actions/jurnal.action'
 import { JurnalForm } from '@/modules/fresh-start/presentation/components/jurnal-form'
+import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 
 export default async function JurnalPage({ searchParams }: { searchParams: Promise<{ tanggal: string }> }) {
   const session = await getSession()
@@ -15,7 +16,10 @@ export default async function JurnalPage({ searchParams }: { searchParams: Promi
     return <EmptyState title="Tanggal tidak valid" description="Parameter tanggal tidak boleh kosong." />
   }
 
-  const [pilihanDelegasi, jurnal] = await Promise.all([listDelegasi(), listJurnalHarian(tanggalDate)])
+  const [pilihanDelegasi, jurnal] = await runWithFreshActor(
+    { email: session.user.email, role: session.user.role },
+    (db) => Promise.all([listDelegasi(db), listJurnalHarian(tanggalDate, db)]),
+  )
 
   const delegasiMap = new Map(
     pilihanDelegasi.map((d) => [d.id, d.namaDelegasi])

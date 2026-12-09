@@ -21,13 +21,19 @@ vi.mock("@/modules/fresh-start/application/audit-service", () => ({
 
 vi.mock("@/modules/fresh-start/infrastructure/fresh-prisma", () => {
   const model = () => ({ findFirst: vi.fn(), findMany: vi.fn(), update: vi.fn() });
+  const models = {
+    laporanSafariI: model(),
+    laporanSafariII: model(),
+    laporanSafariIII: model(),
+    laporanSafariIV: model(),
+    laporanSafariV: model(),
+  };
+  const tx = { ...models, $executeRaw: vi.fn(async () => []) };
   return {
     freshPrisma: {
-      laporanSafariI: model(),
-      laporanSafariII: model(),
-      laporanSafariIII: model(),
-      laporanSafariIV: model(),
-      laporanSafariV: model(),
+      ...models,
+      $executeRaw: vi.fn(async () => []),
+      $transaction: vi.fn(async (cb: (tx: unknown) => Promise<unknown>) => cb(tx)),
     },
   };
 });

@@ -1,5 +1,6 @@
 // Application layer: orkestrasi CRUD jurnal harian ke DB dev fresh-start.
 import { freshPrisma } from '@/modules/fresh-start/infrastructure/fresh-prisma'
+import type { FreshDb } from '@/modules/fresh-start/infrastructure/fresh-actor'
 import type { JurnalInput } from '@/modules/fresh-start/domain/jurnal.schema'
 
 export type PilihanJurnal = {
@@ -35,15 +36,15 @@ export type PilihanJurnal = {
 
 export type PilihanDelegasi = { id: string; namaDelegasi: string; titikDakwah: string; titikMukim: string }
 
-export async function listDelegasi() {
-  return freshPrisma.delegasiSafariRamadan.findMany({
+export async function listDelegasi(db: FreshDb = freshPrisma) {
+  return db.delegasiSafariRamadan.findMany({
     select: { id: true, namaDelegasi: true, titikDakwah: true, titikMukim: true } as const,
     orderBy: { namaDelegasi: 'asc' as const },
   })
 }
 
-export async function findJurnalById(id: string) {
-  return freshPrisma.jurnalHarianSafariRamadan.findUnique({
+export async function findJurnalById(id: string, db: FreshDb = freshPrisma) {
+  return db.jurnalHarianSafariRamadan.findUnique({
     where: { id },
     select: {
       id: true,
@@ -78,8 +79,8 @@ export async function findJurnalById(id: string) {
   })
 }
 
-export async function listJurnalHarian(tanggal: Date) {
-  return freshPrisma.jurnalHarianSafariRamadan.findMany({
+export async function listJurnalHarian(tanggal: Date, db: FreshDb = freshPrisma) {
+  return db.jurnalHarianSafariRamadan.findMany({
     where: { tanggal: { gte: tanggal, lt: new Date(tanggal.getTime() + 86400000) } },
     select: {
       id: true,
@@ -114,7 +115,7 @@ export async function listJurnalHarian(tanggal: Date) {
   })
 }
 
-export async function upsertJurnal(input: JurnalInput): Promise<void> {
+export async function upsertJurnal(input: JurnalInput, db: FreshDb = freshPrisma): Promise<void> {
   const jurnal = {
     delegasiId: input.delegasiId,
     tanggal: input.tanggal,
@@ -152,7 +153,7 @@ export async function upsertJurnal(input: JurnalInput): Promise<void> {
     },
   }
 
-  await freshPrisma.jurnalHarianSafariRamadan.upsert({
+  await db.jurnalHarianSafariRamadan.upsert({
     where,
     create: jurnal,
     update: jurnal,
@@ -160,8 +161,8 @@ export async function upsertJurnal(input: JurnalInput): Promise<void> {
 }
 
 // Helper untuk mengambil delegasi by id (untuk ditampilkan di tabel jurnal)
-export async function getDelegasiById(id: string) {
-  return freshPrisma.delegasiSafariRamadan.findUnique({
+export async function getDelegasiById(id: string, db: FreshDb = freshPrisma) {
+  return db.delegasiSafariRamadan.findUnique({
     where: { id },
     select: { id: true, namaDelegasi: true, titikDakwah: true, titikMukim: true } as const,
   })

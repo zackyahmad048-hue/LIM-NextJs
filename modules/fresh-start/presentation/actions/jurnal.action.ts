@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { getSession } from '@/lib/auth'
 import { jurnalSchema } from '@/modules/fresh-start/domain/jurnal.schema'
 import { upsertJurnal } from '@/modules/fresh-start/application/jurnal-service'
+import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 import type { LaporanFormState } from '@/modules/fresh-start/presentation/laporan-form.types'
 
 export async function upsertJurnalAction(
@@ -20,7 +21,9 @@ export async function upsertJurnalAction(
   }
 
   try {
-    await upsertJurnal(validasi.data)
+    await runWithFreshActor({ email: session.user.email, role: session.user.role }, (db) =>
+      upsertJurnal(validasi.data, db),
+    )
     revalidatePath(`/dashboard/fresh/jurnal`)
     return { ok: true, message: 'Jurnal tersimpan.' }
   } catch {
