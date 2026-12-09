@@ -47,6 +47,9 @@ export default async function LaporanDetailPage({ params }: Props) {
   const status = laporan?.status ?? 'DRAFT'
   const periodeAda = laporan?.periode ?? periode
 
+  const isDikirim = status === 'DIKIRIM'
+  const isDraft = status === 'DRAFT'
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -70,7 +73,38 @@ export default async function LaporanDetailPage({ params }: Props) {
           nomor={nomor}
           periode={periodeAda}
         />
-        {boleh && status === 'DRAFT' && (
+
+        {/* Aksi untuk role pengelola */}
+        {boleh && isDikirim && (
+          <div className="mt-4 flex gap-3">
+            <form action={async () => {
+              await fetch(`/api/fresh/laporan/${nomor}/proses`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ periode: periodeAda, action: 'TERIMA' }),
+              })
+              window.location.reload()
+            }}>
+              <button type="button" className="rounded-md bg-success px-3 py-1.5 text-sm font-medium text-success-foreground hover:bg-success/90">
+                Terima
+              </button>
+            </form>
+            <form action={async () => {
+              await fetch(`/api/fresh/laporan/${nomor}/proses`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ periode: periodeAda, action: 'DITOLAK' }),
+              })
+              window.location.reload()
+            }}>
+              <button type="button" className="rounded-md bg-destructive px-3 py-1.5 text-sm font-medium text-destructive-foreground hover:bg-destructive/90">
+                Tolak
+              </button>
+            </form>
+          </div>
+        )}
+
+        {isDraft && boleh && (
           <form action={async () => {
             await fetch(`/api/fresh/laporan/${nomor}/kirim`, {
               method: 'POST',
@@ -79,10 +113,21 @@ export default async function LaporanDetailPage({ params }: Props) {
             })
             window.location.reload()
           }}>
-            <button type="submit" className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+            <button type="submit" className="mt-4 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
               Kirim Laporan
             </button>
           </form>
+        )}
+
+        {status === 'DITERIMA' && (
+          <div className="mt-4 rounded-md bg-success/10 border border-success/20 p-3 text-sm">
+            <span className="font-medium">Laporan sudah diterima.</span>
+          </div>
+        )}
+        {status === 'DITOLAK' && (
+          <div className="mt-4 rounded-md bg-destructive/10 border border-destructive/20 p-3 text-sm">
+            <span className="font-medium">Laporan ditolak.</span>
+          </div>
         )}
       </section>
     </div>

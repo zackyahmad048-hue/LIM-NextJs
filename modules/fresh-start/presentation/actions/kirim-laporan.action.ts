@@ -22,6 +22,7 @@ type LaporanSelect = {
 export async function kirimLaporanAction(
   nomor: NomorLaporan,
   periode: string,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _prev: LaporanFormState,
 ): Promise<LaporanFormState> {
   const session = await getSession()

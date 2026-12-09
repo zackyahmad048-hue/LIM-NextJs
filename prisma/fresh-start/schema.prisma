@@ -31,6 +31,8 @@ enum JenisAkun {
 enum StatusLaporanSafari {
   DRAFT
   DIKIRIM
+  DITERIMA
+  DITOLAK
 }
 
 // Katalog metadata modul — akar hierarki gambar. Tanpa FK ke data bisnis (15.A/17.A).
@@ -186,6 +188,7 @@ model LaporanSafariI {
   titikDakwah              String?
   titikMukim               String?
   mckDanFasilitas          String?
+  catatanPenerimaan        String?
   createdAt                DateTime             @default(now())
   updatedAt                DateTime             @updatedAt
 
@@ -207,6 +210,7 @@ model LaporanSafariII {
   sikapPerhatianPcPwHimasal      String?
   cekDataDelegasiDanMediator     String?
   sowanTokohMasyarakat           String?
+  catatanPenerimaan              String?
   createdAt                      DateTime            @default(now())
   updatedAt                      DateTime            @updatedAt
 
@@ -226,6 +230,7 @@ model LaporanSafariIII {
   partisipasiMasyarakat         String?
   perkembanganKegiatanDelegasi  String?
   muasyarahDanAnjangsana        String?
+  catatanPenerimaan             String?
   createdAt                     DateTime            @default(now())
   updatedAt                     DateTime            @updatedAt
 
@@ -246,6 +251,7 @@ model LaporanSafariIV {
   tingkatDayaSerapMateri        String?
   perkembanganProgramPanitia    String?
   perkembanganMuasyarah         String?
+  catatanPenerimaan             String?
   createdAt                     DateTime            @default(now())
   updatedAt                     DateTime            @updatedAt
 
@@ -265,6 +271,7 @@ model LaporanSafariV {
   validasiDataDelegasi            String?
   masukanDariMasyarakat           String?
   tindakLanjut                    String?
+  catatanPenerimaan               String?
   createdAt                       DateTime            @default(now())
   updatedAt                       DateTime            @updatedAt
 

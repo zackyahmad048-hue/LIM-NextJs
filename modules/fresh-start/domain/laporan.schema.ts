@@ -116,10 +116,10 @@ export const laporanSchemas = {
 } as const
 
 // Tipe hasil query laporan untuk detail view
-export type LaporanDetail = {
+export interface LaporanDetail {
   id: string
   periode: string
-  status: 'DRAFT' | 'DIKIRIM'
+  status: 'DRAFT' | 'DIKIRIM' | 'DITERIMA' | 'DITOLAK'
   panitiaSafariDaerah: { kodeIndeks: string; nama: string }
 }
 
