@@ -1,0 +1,168 @@
+// Application layer: orkestrasi CRUD jurnal harian ke DB dev fresh-start.
+import { freshPrisma } from '@/modules/fresh-start/infrastructure/fresh-prisma'
+import type { JurnalInput } from '@/modules/fresh-start/domain/jurnal.schema'
+
+export type PilihanJurnal = {
+  id: string
+  tanggal: Date
+  kultumDilaksanakan: boolean
+  kultumIsi: string | null
+  kultumJumlahJamaah: number | null
+  kultumCatatan: string | null
+  muasyarohDilaksanakan: boolean
+  muasyarohCatatan: string | null
+  imamSubuh: boolean
+  imamDzuhur: boolean
+  imamAshar: boolean
+  imamMaghrib: boolean
+  imamIsya: boolean
+  imamTarawihDilaksanakan: boolean
+  mengajarTpqDilaksanakan: boolean
+  jumlahSantriTpq: number | null
+  pelajaranTpq: string | null
+  kuliahSubuhDilaksanakan: boolean
+  kulsubIsi: string | null
+  kulsubJumlahJamaah: number | null
+  kulsubCatatan: string | null
+  ziarahMakamDilaksanakan: boolean
+  ziarahCatatan: string | null
+  baktiSosialDilaksanakan: boolean
+  baktiSosialCatatan: string | null
+  adaKendala: boolean
+  kendalaCatatan: string | null
+  delegasiId: string
+}
+
+export type PilihanDelegasi = { id: string; namaDelegasi: string; titikDakwah: string; titikMukim: string }
+
+export async function listDelegasi() {
+  return freshPrisma.delegasiSafariRamadan.findMany({
+    select: { id: true, namaDelegasi: true, titikDakwah: true, titikMukim: true } as const,
+    orderBy: { namaDelegasi: 'asc' as const },
+  })
+}
+
+export async function findJurnalById(id: string) {
+  return freshPrisma.jurnalHarianSafariRamadan.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      tanggal: true,
+      kultumDilaksanakan: true,
+      kultumIsi: true,
+      kultumJumlahJamaah: true,
+      kultumCatatan: true,
+      muasyarohDilaksanakan: true,
+      muasyarohCatatan: true,
+      imamSubuh: true,
+      imamDzuhur: true,
+      imamAshar: true,
+      imamMaghrib: true,
+      imamIsya: true,
+      imamTarawihDilaksanakan: true,
+      mengajarTpqDilaksanakan: true,
+      jumlahSantriTpq: true,
+      pelajaranTpq: true,
+      kuliahSubuhDilaksanakan: true,
+      kulsubIsi: true,
+      kulsubJumlahJamaah: true,
+      kulsubCatatan: true,
+      ziarahMakamDilaksanakan: true,
+      ziarahCatatan: true,
+      baktiSosialDilaksanakan: true,
+      baktiSosialCatatan: true,
+      adaKendala: true,
+      kendalaCatatan: true,
+      delegasiId: true,
+    } as const,
+  })
+}
+
+export async function listJurnalHarian(tanggal: Date) {
+  return freshPrisma.jurnalHarianSafariRamadan.findMany({
+    where: { tanggal: { gte: tanggal, lt: new Date(tanggal.getTime() + 86400000) } },
+    select: {
+      id: true,
+      tanggal: true,
+      kultumDilaksanakan: true,
+      kultumIsi: true,
+      kultumJumlahJamaah: true,
+      kultumCatatan: true,
+      muasyarohDilaksanakan: true,
+      muasyarohCatatan: true,
+      imamSubuh: true,
+      imamDzuhur: true,
+      imamAshar: true,
+      imamMaghrib: true,
+      imamIsya: true,
+      imamTarawihDilaksanakan: true,
+      mengajarTpqDilaksanakan: true,
+      jumlahSantriTpq: true,
+      pelajaranTpq: true,
+      kuliahSubuhDilaksanakan: true,
+      kulsubIsi: true,
+      kulsubJumlahJamaah: true,
+      kulsubCatatan: true,
+      ziarahMakamDilaksanakan: true,
+      ziarahCatatan: true,
+      baktiSosialDilaksanakan: true,
+      baktiSosialCatatan: true,
+      adaKendala: true,
+      kendalaCatatan: true,
+      delegasiId: true,
+    } as const,
+  })
+}
+
+export async function upsertJurnal(input: JurnalInput): Promise<void> {
+  const jurnal = {
+    delegasiId: input.delegasiId,
+    tanggal: input.tanggal,
+    kultumDilaksanakan: input.kultum.dilaksanakan,
+    kultumIsi: input.kultum.isi,
+    kultumJumlahJamaah: input.kultum.jumlahJamaah,
+    kultumCatatan: input.kultum.catatan,
+    muasyarohDilaksanakan: input.muasyaroh.dilaksanakan,
+    muasyarohCatatan: input.muasyaroh.catatan,
+    imamSubuh: input.imam.subuh,
+    imamDzuhur: input.imam.dzuhur,
+    imamAshar: input.imam.ashar,
+    imamMaghrib: input.imam.maghrib,
+    imamIsya: input.imam.isya,
+    imamTarawihDilaksanakan: input.tarawih.dilaksanakan,
+    mengajarTpqDilaksanakan: input.tpq.dilaksanakan,
+    jumlahSantriTpq: input.tpq.jumlahSantri,
+    pelajaranTpq: input.tpq.pelajaran,
+    kuliahSubuhDilaksanakan: input.kuliahSubuh.dilaksanakan,
+    kulsubIsi: input.kuliahSubuh.isi,
+    kulsubJumlahJamaah: input.kuliahSubuh.jumlahJamaah,
+    kulsubCatatan: input.kuliahSubuh.catatan,
+    ziarahMakamDilaksanakan: input.ziarah.dilaksanakan,
+    ziarahCatatan: input.ziarah.catatan,
+    baktiSosialDilaksanakan: input.bakti.dilaksanakan,
+    baktiSosialCatatan: input.bakti.catatan,
+    adaKendala: input.kendala.ada,
+    kendalaCatatan: input.kendala.catatan,
+  }
+
+  const where = {
+    delegasiId_tanggal: {
+      delegasiId: input.delegasiId,
+      tanggal: input.tanggal,
+    },
+  }
+
+  await freshPrisma.jurnalHarianSafariRamadan.upsert({
+    where,
+    create: jurnal,
+    update: jurnal,
+  })
+}
+
+// Helper untuk mengambil delegasi by id (untuk ditampilkan di tabel jurnal)
+export async function getDelegasiById(id: string) {
+  return freshPrisma.delegasiSafariRamadan.findUnique({
+    where: { id },
+    select: { id: true, namaDelegasi: true, titikDakwah: true, titikMukim: true } as const,
+  })
+}

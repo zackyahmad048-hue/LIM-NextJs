@@ -16,10 +16,17 @@ export default async function FreshLaporanIndexPage() {
       <PageHeader
         title="Laporan Safari Ramadan (Dev)"
         description="Kerangka fresh-start — menulis ke DB dev terisolasi, bukan database produksi."
+        actions={
+          <>
+            {session?.user.role === 'OWNER' && (
+              <Link href="/dashboard/fresh/akun" className="text-sm underline">Pemetaan Akun → Panitia (Owner)</Link>
+            )}
+            <Link href={`/dashboard/fresh/jurnal?tanggal=${new Date().toISOString().split('T')[0]}`} className="text-sm underline">
+              Jurnal Harian
+            </Link>
+          </>
+        }
       />
-      {session?.user.role === 'OWNER' && (
-        <Link href="/dashboard/fresh/akun" className="text-sm underline">Pemetaan Akun → Panitia (Owner)</Link>
-      )}
       <ul className="space-y-2">
         {NOMOR_LAPORAN.map((nomor) => (
           <li key={nomor}>
