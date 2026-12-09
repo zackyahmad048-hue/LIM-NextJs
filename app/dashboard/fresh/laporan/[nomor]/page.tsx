@@ -1,0 +1,72 @@
+import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import { PageHeader } from '@/components/layout/page-header'
+import { EmptyState } from '@/components/data/states'
+import { withModuleGuard } from '@/lib/auth'
+import {
+  NOMOR_LAPORAN,
+  LAPORAN_JUDUL,
+  LAPORAN_FIELDS,
+  type NomorLaporan,
+} from '@/modules/fresh-start/domain/laporan.schema'
+import { listLaporan, listPanitiaSafari } from '@/modules/fresh-start/application/laporan-service'
+import { saveLaporanAction } from '@/modules/fresh-start/presentation/actions/save-laporan.action'
+import { LaporanForm } from '@/modules/fresh-start/presentation/components/laporan-form'
+
+export default async function FreshLaporanFormPage({ params }: { params: Promise<{ nomor: string }> }) {
+  const { nomor: raw } = await params
+  const angka = Number(raw)
+  if (!NOMOR_LAPORAN.includes(angka as NomorLaporan)) notFound()
+  const nomor = angka as NomorLaporan
+
+  const allowed = await withModuleGuard('safari', 'read', async () => true)
+  if (allowed === null) {
+    return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
+  }
+
+  const [panitia, rows] = await Promise.all([listPanitiaSafari(), listLaporan(nomor)])
+
+  return (
+    <div className="space-y-6">
+      <PageHeader title={LAPORAN_JUDUL[nomor]} description="Isian per butir — tersimpan di DB dev fresh-start." />
+      <Link href="/dashboard/fresh/laporan" className="text-sm underline">Kembali ke daftar laporan</Link>
+
+      <section className="max-w-3xl space-y-3 rounded-lg border p-4">
+        <h2 className="font-medium">Isi Laporan</h2>
+        <LaporanForm
+          action={saveLaporanAction.bind(null, nomor)}
+          fields={LAPORAN_FIELDS[nomor]}
+          panitia={panitia}
+        />
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-medium">Laporan tersimpan</h2>
+        {rows.length === 0 ? (
+          <EmptyState title="Belum ada laporan" />
+        ) : (
+          <div className="overflow-x-auto rounded-lg border">
+            <table className="w-full text-sm">
+              <thead className="bg-muted/50 text-left">
+                <tr>
+                  <th className="p-3">Panitia</th>
+                  <th className="p-3">Periode</th>
+                  <th className="p-3">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.id} className="border-t">
+                    <td className="p-3">{row.panitiaSafariDaerah.kodeIndeks} — {row.panitiaSafariDaerah.nama}</td>
+                    <td className="p-3">{row.periode}</td>
+                    <td className="p-3">{row.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </div>
+  )
+}

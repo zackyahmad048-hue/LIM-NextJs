@@ -9,8 +9,8 @@ generator client {
 
 datasource db {
   provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
+  url       = env("FRESH_DATABASE_URL")
+  directUrl = env("FRESH_DIRECT_URL")
 }
 
 enum TingkatKepengurusan {

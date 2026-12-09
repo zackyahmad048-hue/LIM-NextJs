@@ -1,0 +1,253 @@
+// FRESH-START SCHEMA — ADR-014 (Accepted 2026-12-09)
+// Dev/DB baru terisolasi. Jangan pakai schema ini untuk produksi.
+// Tidak ada tenant/unitId/RLS (26.B/33.A), tidak ada FK ke data bisnis (23.A).
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/fresh-start-client"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("FRESH_DATABASE_URL")
+  directUrl = env("FRESH_DIRECT_URL")
+}
+
+enum TingkatKepengurusan {
+  PP
+  BIDANG_PP
+  PW
+  PC
+}
+
+enum JenisAkun {
+  OWNER
+  ADMIN_SEKRETARIAT
+  ADMIN_SAFARI_RAMADAN
+  PANITIA_SAFARI_DAERAH
+}
+
+// Status pelaporan; penerimaan/penolakan baru diputuskan di akhir kegiatan (23 Ramadan).
+enum StatusLaporanSafari {
+  DRAFT
+  DIKIRIM
+}
+
+// Katalog metadata modul — akar hierarki gambar. Tanpa FK ke data bisnis (15.A/17.A).
+model ModulSistem {
+  id        String   @id @default(cuid())
+  kode      String   @unique
+  nama      String
+  parentId  String?
+  urutan    Int
+  route     String?
+  iconKey   String?
+  deskripsi String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parent   ModulSistem?  @relation("ModulSistemTree", fields: [parentId], references: [id])
+  children ModulSistem[] @relation("ModulSistemTree")
+
+  @@index([parentId])
+}
+
+// Master Panitia Safari Daerah = kepanitiaan safari daerah (kode indeks jadi acuan modul).
+model PanitiaSafariDaerah {
+  id         String              @id @default(cuid())
+  nama       String
+  kodeIndeks String              @unique
+  tingkat    TingkatKepengurusan
+  parentId   String?
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+
+  parent   PanitiaSafariDaerah?    @relation("PanitiaHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children PanitiaSafariDaerah[]   @relation("PanitiaHierarchy")
+  delegasi DelegasiSafariRamadan[]
+
+  laporanI   LaporanSafariI[]
+  laporanII  LaporanSafariII[]
+  laporanIII LaporanSafariIII[]
+  laporanIV  LaporanSafariIV[]
+  laporanV   LaporanSafariV[]
+}
+
+// Master delegasi Safari Ramadan. Hubungan ke panitia disambungkan lewat FK (pengecualian ADR-014).
+model DelegasiSafariRamadan {
+  id                    String   @id @default(cuid())
+  namaDelegasi          String
+  panitiaSafariDaerahId String
+  titikDakwah           String
+  titikMukim            String
+  namaMediator          String
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  panitiaSafariDaerah PanitiaSafariDaerah @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
+
+  @@index([panitiaSafariDaerahId])
+}
+
+// Akun untuk panitia/admin/owner. Tanpa FK ke tabel lain (keputusan Q3).
+model Akun {
+  id        String    @id @default(cuid())
+  nama      String
+  jenisAkun JenisAkun
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+// Jurnal harian. delegasiId sengaja tanpa @relation/FK (34h.A); ditambah Owner nanti.
+model JurnalHarianSafariRamadan {
+  id         String   @id @default(cuid())
+  delegasiId String
+  tanggal    DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Kegiatan prioritas
+  kultumDilaksanakan Boolean @default(false)
+  kultumIsi          String?
+  kultumJumlahJamaah Int?
+  kultumCatatan      String?
+
+  muasyarohDilaksanakan Boolean @default(false)
+  muasyarohCatatan      String?
+
+  // Imam shalat fardlu
+  imamSubuh   Boolean @default(false)
+  imamDzuhur  Boolean @default(false)
+  imamAshar   Boolean @default(false)
+  imamMaghrib Boolean @default(false)
+  imamIsya    Boolean @default(false)
+
+  // Kegiatan penunjang
+  imamTarawihDilaksanakan Boolean @default(false)
+
+  mengajarTpqDilaksanakan Boolean @default(false)
+  jumlahSantriTpq         Int?
+  pelajaranTpq            String?
+
+  kuliahSubuhDilaksanakan Boolean @default(false)
+  kulsubIsi               String?
+  kulsubJumlahJamaah      Int?
+  kulsubCatatan           String?
+
+  ziarahMakamDilaksanakan Boolean @default(false)
+  ziarahCatatan           String?
+
+  baktiSosialDilaksanakan Boolean @default(false)
+  baktiSosialCatatan      String?
+
+  // Kendala
+  adaKendala     Boolean @default(false)
+  kendalaCatatan String?
+
+  // 1 jurnal per delegasi per hari. Index delegasiId sudah tercakup oleh composite ini.
+  @@unique([delegasiId, tanggal])
+  @@index([tanggal])
+}
+
+// Laporan I — jumlah/kategori delegasi, pemberangkatan, lokasi, titik, MCK.
+model LaporanSafariI {
+  id                     String              @id @default(cuid())
+  panitiaSafariDaerahId  String
+  periode                String
+  status                 StatusLaporanSafari @default(DRAFT)
+  jumlahDelegasiWajib    Int                 @default(0)
+  jumlahDelegasiNonWajib Int                 @default(0)
+  jumlahDelegasiQodlo    Int                 @default(0)
+  teknisPemberangkatan   String?
+  lokasiSafariDakwah     String?
+  titikDakwah            String?
+  titikMukim             String?
+  mckDanFasilitas        String?
+  createdAt              DateTime            @default(now())
+  updatedAt              DateTime            @updatedAt
+
+  panitiaSafariDaerah PanitiaSafariDaerah @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
+
+  @@unique([panitiaSafariDaerahId, periode])
+  @@index([panitiaSafariDaerahId])
+}
+
+// Laporan II — kegiatan delegasi, konsumsi, kondisi ekonomi, pimpinan, data, tokoh.
+model LaporanSafariII {
+  id                         String              @id @default(cuid())
+  panitiaSafariDaerahId      String
+  periode                    String
+  status                     StatusLaporanSafari @default(DRAFT)
+  cekKegiatanDelegasi        String?
+  konsumsi                   String?
+  kondisiEkonomiMasyarakat   String?
+  sikapPerhatianPcPwHimasal  String?
+  cekDataDelegasiDanMediator String?
+  sowanTokohMasyarakat       String?
+  createdAt                  DateTime            @default(now())
+  updatedAt                  DateTime            @updatedAt
+
+  panitiaSafariDaerah PanitiaSafariDaerah @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
+
+  @@unique([panitiaSafariDaerahId, periode])
+}
+
+// Laporan III — keagamaan, pemantauan, partisipasi, kegiatan, muasyarah.
+model LaporanSafariIII {
+  id                           String              @id @default(cuid())
+  panitiaSafariDaerahId        String
+  periode                      String
+  status                       StatusLaporanSafari @default(DRAFT)
+  tingkatKeagamaanMasyarakat   String?
+  teknisPemantauanPcPwBsr      String?
+  partisipasiMasyarakat        String?
+  perkembanganKegiatanDelegasi String?
+  muasyarahDanAnjangsana       String?
+  createdAt                    DateTime            @default(now())
+  updatedAt                    DateTime            @updatedAt
+
+  panitiaSafariDaerah PanitiaSafariDaerah @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
+
+  @@unique([panitiaSafariDaerahId, periode])
+  @@index([panitiaSafariDaerahId])
+}
+
+// Laporan IV — sidak, tanggapan, daya serap, program panitia, muasyarah.
+model LaporanSafariIV {
+  id                         String              @id @default(cuid())
+  panitiaSafariDaerahId      String
+  periode                    String
+  status                     StatusLaporanSafari @default(DRAFT)
+  laporanHasilSidak          String?
+  tanggapanMasyarakat        String?
+  tingkatDayaSerapMateri     String?
+  perkembanganProgramPanitia String?
+  perkembanganMuasyarah      String?
+  createdAt                  DateTime            @default(now())
+  updatedAt                  DateTime            @updatedAt
+
+  panitiaSafariDaerah PanitiaSafariDaerah @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
+
+  @@unique([panitiaSafariDaerahId, periode])
+  @@index([panitiaSafariDaerahId])
+}
+
+// Laporan V — penutupan, validasi data, masukan, tindak lanjut.
+model LaporanSafariV {
+  id                           String              @id @default(cuid())
+  panitiaSafariDaerahId        String
+  periode                      String
+  status                       StatusLaporanSafari @default(DRAFT)
+  teknisPenutupanDanPemulangan String?
+  validasiDataDelegasi         String?
+  masukanDariMasyarakat        String?
+  tindakLanjut                 String?
+  createdAt                    DateTime            @default(now())
+  updatedAt                    DateTime            @updatedAt
+
+  panitiaSafariDaerah PanitiaSafariDaerah @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
+
+  @@unique([panitiaSafariDaerahId, periode])
+  @@index([panitiaSafariDaerahId])
+}

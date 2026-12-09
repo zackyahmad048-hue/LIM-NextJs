@@ -129,6 +129,13 @@ const navDefinition: NavGroupDefinition[] = [
         badge: 'safari',
       },
       {
+        href: '/dashboard/fresh/laporan',
+        label: 'Laporan Safari (Dev)',
+        icon: 'safari',
+        match: '/dashboard/fresh/laporan',
+        module: 'safari',
+      },
+      {
         href: '/dashboard/pesantren/sekolah-mitra',
         label: 'Pesantren Ramadan',
         icon: 'pesantren',
