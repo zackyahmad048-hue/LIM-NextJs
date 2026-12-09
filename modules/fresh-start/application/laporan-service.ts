@@ -1,6 +1,6 @@
 // Application layer: orkestrasi tulis/baca laporan ke DB dev fresh-start.
 import { freshPrisma } from '@/modules/fresh-start/infrastructure/fresh-prisma'
-import type { LaporanInput, NomorLaporan } from '@/modules/fresh-start/domain/laporan.schema'
+import type { LaporanInput, NomorLaporan, LaporanDetail } from '@/modules/fresh-start/domain/laporan.schema'
 
 const pilihanPanitia = {
   select: { id: true, kodeIndeks: true, nama: true },
@@ -30,6 +30,37 @@ export async function listLaporan(nomor: NomorLaporan) {
     case 4: return freshPrisma.laporanSafariIV.findMany(pilihanBaris)
     case 5: return freshPrisma.laporanSafariV.findMany(pilihanBaris)
   }
+}
+
+export async function findLaporan(nomor: NomorLaporan, periode: string): Promise<LaporanDetail | null> {
+  const select = {
+    id: true,
+    periode: true,
+    status: true,
+    panitiaSafariDaerah: { select: { kodeIndeks: true, nama: true } },
+  } as const
+
+  const LAPORAN_MODELS = {
+    1: freshPrisma.laporanSafariI,
+    2: freshPrisma.laporanSafariII,
+    3: freshPrisma.laporanSafariIII,
+    4: freshPrisma.laporanSafariIV,
+    5: freshPrisma.laporanSafariV,
+  }
+
+  const result = await (LAPORAN_MODELS[nomor] as unknown as {
+    findMany: (args: {
+      where: { periode: string }
+      select: typeof select
+      take: number
+    }) => Promise<LaporanDetail[]>
+  }).findMany({
+    where: { periode },
+    select: select,
+    take: 1,
+  })
+
+  return result[0] ?? null
 }
 
 export async function saveLaporan1(input: LaporanInput<1>) {

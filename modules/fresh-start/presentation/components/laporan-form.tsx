@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { FieldError } from '@/components/forms/action-form'
 import type { FieldDef } from '@/modules/fresh-start/domain/laporan.schema'
@@ -8,19 +8,42 @@ import type { LaporanFormState } from '@/modules/fresh-start/presentation/lapora
 
 type PanitiaPilihan = { id: string; kodeIndeks: string; nama: string }
 
-export function LaporanForm({
-  action,
-  fields,
-  panitia,
-}: {
+type LaporanFormProps = {
   action: (state: LaporanFormState, formData: FormData) => Promise<LaporanFormState>
   fields: FieldDef[]
   panitia: PanitiaPilihan[]
-}) {
-  const [state, formAction, pending] = useActionState(action, { ok: false })
+  nomor: number
+  periode?: string
+}
+
+export function LaporanForm({ action, fields, panitia, nomor, periode }: LaporanFormProps) {
+  const [state, setState] = useState<LaporanFormState>({ ok: false, message: '' })
+  const [pending, setPending] = useState(false)
+
+  const handleSubmit = async (formData: FormData) => {
+    setPending(true)
+    const result = await action(state, formData)
+    setState(result)
+    setPending(false)
+  }
+
+  const handleKirim = async () => {
+    if (!periode) return
+    setPending(true)
+    const response = await fetch(`/api/fresh/laporan/${nomor}/kirim`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ periode }),
+    })
+    if (!response.ok) {
+      setPending(false)
+      return
+    }
+    window.location.reload()
+  }
 
   return (
-    <form action={formAction} className="space-y-5">
+    <form action={handleSubmit} className="space-y-5">
       <div aria-live="polite">
         {state.message && (
           <p className={state.ok ? 'rounded-md bg-success/10 p-2 text-sm text-success' : 'rounded-md bg-destructive/10 p-2 text-sm text-destructive'}>
@@ -73,16 +96,16 @@ export function LaporanForm({
         ))}
       </div>
 
-      <div className="space-y-1">
-        <label htmlFor="status" className="text-sm font-medium">Status</label>
-        <select id="status" name="status" className="w-full rounded-md border bg-transparent px-3 py-2 text-sm">
-          <option value="DRAFT">Draft</option>
-          <option value="DIKIRIM">Dikirim</option>
-        </select>
-        <FieldError errors={state.errors} name="status" />
-      </div>
+      <input type="hidden" name="status" value="DRAFT" />
 
-      <Button type="submit" disabled={pending}>{pending ? 'Menyimpan…' : 'Simpan Laporan'}</Button>
+      <div className="flex gap-3">
+        <Button type="submit" disabled={pending}>{pending ? 'Menyimpan…' : 'Simpan Draft'}</Button>
+        {periode && (
+          <Button type="button" variant="outline" onClick={handleKirim} disabled={pending}>
+            Kirim
+          </Button>
+        )}
+      </div>
     </form>
   )
 }

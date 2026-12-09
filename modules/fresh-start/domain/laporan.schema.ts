@@ -115,4 +115,12 @@ export const laporanSchemas = {
   }),
 } as const
 
+// Tipe hasil query laporan untuk detail view
+export type LaporanDetail = {
+  id: string
+  periode: string
+  status: 'DRAFT' | 'DIKIRIM'
+  panitiaSafariDaerah: { kodeIndeks: string; nama: string }
+}
+
 export type LaporanInput<N extends NomorLaporan> = z.infer<(typeof laporanSchemas)[N]>

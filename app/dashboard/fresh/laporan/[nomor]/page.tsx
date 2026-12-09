@@ -57,6 +57,8 @@ export default async function FreshLaporanFormPage({ params }: { params: Promise
           action={saveLaporanAction.bind(null, nomor)}
           fields={LAPORAN_FIELDS[nomor]}
           panitia={panitia}
+          nomor={nomor}
+          periode={rows.length > 0 ? rows[0].periode : undefined}
         />
       </section>
 
