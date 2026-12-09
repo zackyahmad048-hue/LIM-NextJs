@@ -1,5 +1,5 @@
 // app/dashboard/safari/page.tsx
-import { getSession, runWithSessionTenant, withModuleGuard } from "@/lib/auth";
+import { withModuleGuard } from "@/lib/auth";
 import { getSafariDashboardAction } from "@/modules/safari/presentation/actions/get-safari-dashboard.action";
 import { SafariDashboardClient } from "./safari-dashboard-client";
 

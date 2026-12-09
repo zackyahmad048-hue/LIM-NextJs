@@ -31,7 +31,11 @@ async function withTenantConfig<T>(tx: unknown, fn: () => Promise<T>): Promise<T
 type InteractiveTxArg = (tx: unknown) => Promise<unknown>
 
 function buildPrisma() {
-  const base = new PrismaClient()
+  // Neon scale-to-zero + burst transaksi membuat start transaksi bisa >2s.
+  // Longgarkan maxWait/timeout agar dashboard tidak gagal saat compute bangun.
+  const base = new PrismaClient({
+    transactionOptions: { maxWait: 15_000, timeout: 15_000 },
+  })
 
   const extended = base.$extends({
     query: {

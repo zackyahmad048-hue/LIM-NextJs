@@ -29,7 +29,7 @@ export default async function SafariLaporan5Page() {
             <FormField label="Nomor Laporan" name="nomor">
               <select name="nomor" required className="w-full rounded-md border bg-transparent px-3 py-2">
                 <option value="">Pilih nomor</option>
-                {Object.entries(JUDUL_LAPORAN).map(([num, judul]) => (
+                {Object.entries(JUDUL_LAPORAN).map(([num]) => (
                   <option key={num} value={num}>Laporan {num}</option>
                 ))}
               </select>

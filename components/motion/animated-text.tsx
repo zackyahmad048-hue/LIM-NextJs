@@ -11,7 +11,6 @@ type AnimatedTextProps = {
   delay?: number;
   stepDuration?: number;
   threshold?: number;
-  rootMargin?: string;
   onAnimationComplete?: () => void;
 };
 
@@ -23,7 +22,6 @@ export function AnimatedText({
   delay = 500,
   stepDuration = 0.6,
   threshold = 0.1,
-  rootMargin = "0px",
   onAnimationComplete,
 }: AnimatedTextProps) {
   const ref = useRef<HTMLSpanElement>(null);

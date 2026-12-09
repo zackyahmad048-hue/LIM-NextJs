@@ -2,7 +2,7 @@
 import { prisma } from "@/lib/prisma";
 import { getTenantContext } from "@/lib/tenant-context";
 import { tenantUnitIdFilter } from "@/lib/tenant-query-helpers";
-import type { SafariDashboardData, SafariDashboardCard, SafariDashboardQueueItem } from "@/modules/safari/domain/safari-dashboard.types";
+import type { SafariDashboardCard, SafariDashboardQueueItem } from "@/modules/safari/domain/safari-dashboard.types";
 import type { DashboardActor } from "@/modules/shared/application/shared-types";
 
 // Role allowlist for Safari dashboard
@@ -28,7 +28,6 @@ async function getCards(actor: DashboardActor): Promise<SafariDashboardCard[]> {
     totalTitikMukim,
     totalTitikDakwah,
     totalLaporan5,
-    jurnalPendingApproval,
     jurnalToday,
   ] = await Promise.all([
     prisma.delegasiSafari.count({
@@ -49,14 +48,6 @@ async function getCards(actor: DashboardActor): Promise<SafariDashboardCard[]> {
     prisma.laporan5.count({
       where: {
         ...(unitId ? tenantUnitIdFilter(tenantContext) : {}),
-      },
-    }),
-    prisma.approvalJurnal.count({
-      where: {
-        isApproved: false,
-        ...(tenantContext?.unitId
-          ? { delegasi: { unitId: tenantContext.unitId } }
-          : {}),
       },
     }),
     prisma.jurnalHarianSafari.count({
