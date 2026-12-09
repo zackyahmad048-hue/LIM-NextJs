@@ -7,11 +7,11 @@ import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { approveJurnalSchema } from '@/modules/safari/domain/approval-jurnal.schema'
 import { approveJurnalRecord } from '@/modules/safari/application/safari-operations'
 import type { ActionResult } from '@/types/api'
-import type { ApprovalJurnal } from '@/generated/client'
+import type { ApprovalJurnalRecord } from '@/modules/safari/domain/approval-jurnal.repository'
 import type { LIMSession } from '@/types/auth'
 import { ApiError } from '@/lib/api/errors'
 
-export async function approveJurnalAction(formData: FormData): Promise<ActionResult<ApprovalJurnal>> {
+export async function approveJurnalAction(formData: FormData): Promise<ActionResult<ApprovalJurnalRecord>> {
   const raw = Object.fromEntries(formData)
   const parsed = approveJurnalSchema.safeParse({
     ...raw,

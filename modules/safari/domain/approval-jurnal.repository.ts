@@ -1,5 +1,16 @@
 // modules/safari/domain/approval-jurnal.repository.ts
-import type { ApprovalJurnal } from '@/generated/client'
+
+export interface ApprovalJurnalRecord {
+  id: string
+  delegasiId: string
+  approverRole: string
+  approverName: string
+  approverJabatan: string | null
+  isApproved: boolean
+  tanggalApproval: Date | null
+  createdAt: Date
+  updatedAt: Date
+}
 
 export interface CreateApprovalData {
   delegasiId: string
@@ -10,6 +21,6 @@ export interface CreateApprovalData {
 }
 
 export interface ApprovalJurnalRepository {
-  create(data: CreateApprovalData): Promise<ApprovalJurnal>
-  findByDelegasi(delegasiId: string): Promise<ApprovalJurnal[]>
+  create(data: CreateApprovalData): Promise<ApprovalJurnalRecord>
+  findByDelegasi(delegasiId: string): Promise<ApprovalJurnalRecord[]>
 }

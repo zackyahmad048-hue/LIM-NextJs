@@ -7,11 +7,11 @@ import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createBasecampSchema } from '@/modules/safari/domain/basecamp.schema'
 import { createBasecampRecord } from '@/modules/safari/application/safari-operations'
 import type { ActionResult } from '@/types/api'
-import type { Basecamp } from '@/generated/client'
+import type { BasecampRecord } from '@/modules/safari/domain/basecamp.repository'
 import type { LIMSession } from '@/types/auth'
 import { ApiError } from '@/lib/api/errors'
 
-export async function createBasecampAction(formData: FormData): Promise<ActionResult<Basecamp>> {
+export async function createBasecampAction(formData: FormData): Promise<ActionResult<BasecampRecord>> {
   const parsed = createBasecampSchema.safeParse(Object.fromEntries(formData))
   if (!parsed.success) return { success: false, errors: parsed.error.flatten().fieldErrors }
 

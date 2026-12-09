@@ -1,5 +1,17 @@
 // modules/safari/domain/laporan5.repository.ts
-import type { Laporan5 } from '@/generated/client'
+
+export interface Laporan5Record {
+  id: string
+  unitId: string | null
+  nomor: number
+  judul: string
+  isi: string
+  tanggal: Date
+  status: 'DRAFT' | 'DIKIRIM' | 'DITERIMA' | 'DITOLAK'
+  createdById: string
+  createdAt: Date
+  updatedAt: Date
+}
 
 export interface CreateLaporan5Data {
   unitId?: string
@@ -12,9 +24,9 @@ export interface CreateLaporan5Data {
 }
 
 export interface Laporan5Repository {
-  create(data: CreateLaporan5Data): Promise<Laporan5>
-  findMany(filter?: { unitId?: string; status?: string }): Promise<Laporan5[]>
-  findById(id: string): Promise<Laporan5 | null>
-  findByUnitAndNomor(unitId: string, nomor: number): Promise<Laporan5 | null>
-  updateStatus(id: string, status: 'DRAFT' | 'DIKIRIM' | 'DITERIMA' | 'DITOLAK'): Promise<Laporan5>
+  create(data: CreateLaporan5Data): Promise<Laporan5Record>
+  findMany(filter?: { unitId?: string; status?: string }): Promise<Laporan5Record[]>
+  findById(id: string): Promise<Laporan5Record | null>
+  findByUnitAndNomor(unitId: string, nomor: number): Promise<Laporan5Record | null>
+  updateStatus(id: string, status: 'DRAFT' | 'DIKIRIM' | 'DITERIMA' | 'DITOLAK'): Promise<Laporan5Record>
 }

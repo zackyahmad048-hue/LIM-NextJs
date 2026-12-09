@@ -1,5 +1,22 @@
 // modules/safari/domain/titik-dakwah.repository.ts
-import type { TitikDakwah } from '@/generated/client'
+
+export interface TitikDakwahRecord {
+  id: string
+  unitId: string | null
+  nama: string
+  alamat: string
+  provinsi: string
+  kabupaten: string
+  kecamatan: string
+  desa: string
+  dusun: string | null
+  tipeDakwah: 'MASJID' | 'MUSHOLA' | 'LANGGAR' | 'LAINNYA'
+  picNama: string | null
+  picNoHp: string | null
+  createdAt: Date
+  updatedAt: Date
+  titikMukimId: string | null
+}
 
 export interface CreateTitikDakwahData {
   nama: string
@@ -17,7 +34,7 @@ export interface CreateTitikDakwahData {
 }
 
 export interface TitikDakwahRepository {
-  create(data: CreateTitikDakwahData): Promise<TitikDakwah>
-  findMany(filter?: { provinsi?: string; kabupaten?: string; unitId?: string; titikMukimId?: string }): Promise<TitikDakwah[]>
-  findById(id: string): Promise<TitikDakwah | null>
+  create(data: CreateTitikDakwahData): Promise<TitikDakwahRecord>
+  findMany(filter?: { provinsi?: string; kabupaten?: string; unitId?: string; titikMukimId?: string }): Promise<TitikDakwahRecord[]>
+  findById(id: string): Promise<TitikDakwahRecord | null>
 }

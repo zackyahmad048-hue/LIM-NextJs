@@ -7,11 +7,11 @@ import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createLaporan5Schema } from '@/modules/safari/domain/laporan5.schema'
 import { createLaporan5Record } from '@/modules/safari/application/safari-operations'
 import type { ActionResult } from '@/types/api'
-import type { Laporan5 } from '@/generated/client'
+import type { Laporan5Record } from '@/modules/safari/domain/laporan5.repository'
 import type { LIMSession } from '@/types/auth'
 import { ApiError } from '@/lib/api/errors'
 
-export async function createLaporan5Action(formData: FormData): Promise<ActionResult<Laporan5>> {
+export async function createLaporan5Action(formData: FormData): Promise<ActionResult<Laporan5Record>> {
   const parsed = createLaporan5Schema.safeParse(Object.fromEntries(formData))
   if (!parsed.success) return { success: false, errors: parsed.error.flatten().fieldErrors }
 

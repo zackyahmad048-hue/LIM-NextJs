@@ -1,5 +1,17 @@
 // modules/safari/domain/laporan-sidak.repository.ts
-import type { LaporanSidak } from '@/generated/client'
+
+export interface LaporanSidakRecord {
+  id: string
+  delegasiId: string
+  penilaiId: string
+  tanggalSidak: Date
+  kondisiKegiatan: string
+  kondisiDelegasi: string
+  kendala: string | null
+  rekomendasi: string | null
+  createdAt: Date
+  updatedAt: Date
+}
 
 export interface CreateLaporanSidakData {
   delegasiId: string
@@ -12,6 +24,6 @@ export interface CreateLaporanSidakData {
 }
 
 export interface LaporanSidakRepository {
-  create(data: CreateLaporanSidakData): Promise<LaporanSidak>
-  findByDelegasi(delegasiId: string): Promise<LaporanSidak[]>
+  create(data: CreateLaporanSidakData): Promise<LaporanSidakRecord>
+  findByDelegasi(delegasiId: string): Promise<LaporanSidakRecord[]>
 }

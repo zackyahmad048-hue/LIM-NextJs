@@ -7,11 +7,11 @@ import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createLaporanSidakSchema } from '@/modules/safari/domain/laporan-sidak.schema'
 import { createLaporanSidakRecord } from '@/modules/safari/application/safari-operations'
 import type { ActionResult } from '@/types/api'
-import type { LaporanSidak } from '@/generated/client'
+import type { LaporanSidakRecord } from '@/modules/safari/domain/laporan-sidak.repository'
 import type { LIMSession } from '@/types/auth'
 import { ApiError } from '@/lib/api/errors'
 
-export async function createLaporanSidakAction(formData: FormData): Promise<ActionResult<LaporanSidak>> {
+export async function createLaporanSidakAction(formData: FormData): Promise<ActionResult<LaporanSidakRecord>> {
   const raw = Object.fromEntries(formData)
   const parsed = createLaporanSidakSchema.safeParse(raw)
   if (!parsed.success) return { success: false, errors: parsed.error.flatten().fieldErrors }
