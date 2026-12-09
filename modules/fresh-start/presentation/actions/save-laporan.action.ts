@@ -39,8 +39,7 @@ export async function saveLaporanAction(
     }
     revalidatePath(`/dashboard/fresh/laporan/${nomor}`)
     return { ok: true, message: 'Laporan tersimpan.' }
-  } catch (error) {
-    console.error('[saveLaporanAction]', error)
+  } catch {
     return { ok: false, message: 'Gagal menyimpan laporan. Periksa koneksi DB dev.' }
   }
 }
