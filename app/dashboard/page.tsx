@@ -1,5 +1,6 @@
 // app/dashboard/page.tsx
 import { DashboardContent } from "@/components/dashboard/dashboard-content";
+import { OwnerDashboardOverview } from "@/components/dashboard/owner-dashboard-overview";
 import { getSession, runWithSessionTenant } from "@/lib/auth";
 import { canAccessModule } from "@/modules/authentication/domain/permissions";
 import { getDashboardKPIAction } from "@/modules/shared/presentation/actions/get-dashboard-kpi.action";
@@ -141,6 +142,19 @@ export default async function DashboardPage() {
   const taskQueue = taskQueueResult.success && taskQueueResult.data
     ? taskQueueResult.data.rows
     : undefined;
+
+  if (role === "OWNER") {
+    return (
+      <OwnerDashboardOverview
+        email={session.user.email ?? "-"}
+        gregorian={gregorian}
+        hijriLabel={hijriLabel}
+        refreshedAt={refreshedAt}
+        kpis={kpis}
+        taskQueue={taskQueue}
+      />
+    );
+  }
 
   return (
     <DashboardContent
