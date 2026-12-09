@@ -28,6 +28,11 @@ enum JenisAkun {
   PANITIA_SAFARI_DAERAH
 }
 
+enum JenisPondok {
+  INDUK
+  UNIT
+}
+
 // Status pelaporan; penerimaan/penolakan baru diputuskan di akhir kegiatan (23 Ramadan).
 enum StatusLaporanSafari {
   DRAFT
@@ -83,15 +88,26 @@ model PanitiaSafariDaerah {
 }
 
 // Master delegasi Safari Ramadan. Hubungan ke panitia disambungkan lewat FK (pengecualian ADR-014).
+// Field profil sesuai rancangan E-Jurnal Owner (diisi saat pendaftaran akun).
 model DelegasiSafariRamadan {
-  id                    String   @id @default(cuid())
+  id                    String       @id @default(cuid())
   namaDelegasi          String
   panitiaSafariDaerahId String
   titikDakwah           String
   titikMukim            String
   namaMediator          String
-  createdAt             DateTime @default(now())
-  updatedAt             DateTime @updatedAt
+  asalDaerah            String?
+  jenisPondok           JenisPondok?
+  himpunanPelajar       String?
+  unitPondok            String?
+  kamar                 String?
+  dusun                 String?
+  rtRw                  String?
+  desa                  String?
+  kecamatan             String?
+  kabupatenKota         String?
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
 
   panitiaSafariDaerah PanitiaSafariDaerah @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
 
@@ -159,6 +175,9 @@ model JurnalHarianSafariRamadan {
   jumlahSantriTpq         Int?
   pelajaranTpq            String?
 
+  ngajiKupingDilaksanakan Boolean @default(false)
+  ngajiKupingMateri       String?
+
   kuliahSubuhDilaksanakan Boolean @default(false)
   kulsubIsi               String?
   kulsubJumlahJamaah      Int?
@@ -170,9 +189,13 @@ model JurnalHarianSafariRamadan {
   baktiSosialDilaksanakan Boolean @default(false)
   baktiSosialCatatan      String?
 
+  kegiatanPositifLain String?
+
   // Kendala
   adaKendala     Boolean @default(false)
   kendalaCatatan String?
+
+  catatanUmum String?
 
   // 1 jurnal per delegasi per hari. Index delegasiId sudah tercakup oleh composite ini.
   @@unique([delegasiId, tanggal])

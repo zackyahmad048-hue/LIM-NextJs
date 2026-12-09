@@ -93,6 +93,14 @@ export const JenisAkun: {
 export type JenisAkun = (typeof JenisAkun)[keyof typeof JenisAkun]
 
 
+export const JenisPondok: {
+  INDUK: 'INDUK',
+  UNIT: 'UNIT'
+};
+
+export type JenisPondok = (typeof JenisPondok)[keyof typeof JenisPondok]
+
+
 export const StatusLaporanSafari: {
   DRAFT: 'DRAFT',
   DIKIRIM: 'DIKIRIM',
@@ -111,6 +119,10 @@ export const TingkatKepengurusan: typeof $Enums.TingkatKepengurusan
 export type JenisAkun = $Enums.JenisAkun
 
 export const JenisAkun: typeof $Enums.JenisAkun
+
+export type JenisPondok = $Enums.JenisPondok
+
+export const JenisPondok: typeof $Enums.JenisPondok
 
 export type StatusLaporanSafari = $Enums.StatusLaporanSafari
 
@@ -4520,6 +4532,16 @@ export namespace Prisma {
     titikDakwah: string | null
     titikMukim: string | null
     namaMediator: string | null
+    asalDaerah: string | null
+    jenisPondok: $Enums.JenisPondok | null
+    himpunanPelajar: string | null
+    unitPondok: string | null
+    kamar: string | null
+    dusun: string | null
+    rtRw: string | null
+    desa: string | null
+    kecamatan: string | null
+    kabupatenKota: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -4531,6 +4553,16 @@ export namespace Prisma {
     titikDakwah: string | null
     titikMukim: string | null
     namaMediator: string | null
+    asalDaerah: string | null
+    jenisPondok: $Enums.JenisPondok | null
+    himpunanPelajar: string | null
+    unitPondok: string | null
+    kamar: string | null
+    dusun: string | null
+    rtRw: string | null
+    desa: string | null
+    kecamatan: string | null
+    kabupatenKota: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -4542,6 +4574,16 @@ export namespace Prisma {
     titikDakwah: number
     titikMukim: number
     namaMediator: number
+    asalDaerah: number
+    jenisPondok: number
+    himpunanPelajar: number
+    unitPondok: number
+    kamar: number
+    dusun: number
+    rtRw: number
+    desa: number
+    kecamatan: number
+    kabupatenKota: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -4555,6 +4597,16 @@ export namespace Prisma {
     titikDakwah?: true
     titikMukim?: true
     namaMediator?: true
+    asalDaerah?: true
+    jenisPondok?: true
+    himpunanPelajar?: true
+    unitPondok?: true
+    kamar?: true
+    dusun?: true
+    rtRw?: true
+    desa?: true
+    kecamatan?: true
+    kabupatenKota?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -4566,6 +4618,16 @@ export namespace Prisma {
     titikDakwah?: true
     titikMukim?: true
     namaMediator?: true
+    asalDaerah?: true
+    jenisPondok?: true
+    himpunanPelajar?: true
+    unitPondok?: true
+    kamar?: true
+    dusun?: true
+    rtRw?: true
+    desa?: true
+    kecamatan?: true
+    kabupatenKota?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -4577,6 +4639,16 @@ export namespace Prisma {
     titikDakwah?: true
     titikMukim?: true
     namaMediator?: true
+    asalDaerah?: true
+    jenisPondok?: true
+    himpunanPelajar?: true
+    unitPondok?: true
+    kamar?: true
+    dusun?: true
+    rtRw?: true
+    desa?: true
+    kecamatan?: true
+    kabupatenKota?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -4661,6 +4733,16 @@ export namespace Prisma {
     titikDakwah: string
     titikMukim: string
     namaMediator: string
+    asalDaerah: string | null
+    jenisPondok: $Enums.JenisPondok | null
+    himpunanPelajar: string | null
+    unitPondok: string | null
+    kamar: string | null
+    dusun: string | null
+    rtRw: string | null
+    desa: string | null
+    kecamatan: string | null
+    kabupatenKota: string | null
     createdAt: Date
     updatedAt: Date
     _count: DelegasiSafariRamadanCountAggregateOutputType | null
@@ -4689,6 +4771,16 @@ export namespace Prisma {
     titikDakwah?: boolean
     titikMukim?: boolean
     namaMediator?: boolean
+    asalDaerah?: boolean
+    jenisPondok?: boolean
+    himpunanPelajar?: boolean
+    unitPondok?: boolean
+    kamar?: boolean
+    dusun?: boolean
+    rtRw?: boolean
+    desa?: boolean
+    kecamatan?: boolean
+    kabupatenKota?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -4701,6 +4793,16 @@ export namespace Prisma {
     titikDakwah?: boolean
     titikMukim?: boolean
     namaMediator?: boolean
+    asalDaerah?: boolean
+    jenisPondok?: boolean
+    himpunanPelajar?: boolean
+    unitPondok?: boolean
+    kamar?: boolean
+    dusun?: boolean
+    rtRw?: boolean
+    desa?: boolean
+    kecamatan?: boolean
+    kabupatenKota?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -4713,6 +4815,16 @@ export namespace Prisma {
     titikDakwah?: boolean
     titikMukim?: boolean
     namaMediator?: boolean
+    asalDaerah?: boolean
+    jenisPondok?: boolean
+    himpunanPelajar?: boolean
+    unitPondok?: boolean
+    kamar?: boolean
+    dusun?: boolean
+    rtRw?: boolean
+    desa?: boolean
+    kecamatan?: boolean
+    kabupatenKota?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -4725,11 +4837,21 @@ export namespace Prisma {
     titikDakwah?: boolean
     titikMukim?: boolean
     namaMediator?: boolean
+    asalDaerah?: boolean
+    jenisPondok?: boolean
+    himpunanPelajar?: boolean
+    unitPondok?: boolean
+    kamar?: boolean
+    dusun?: boolean
+    rtRw?: boolean
+    desa?: boolean
+    kecamatan?: boolean
+    kabupatenKota?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type DelegasiSafariRamadanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "namaDelegasi" | "panitiaSafariDaerahId" | "titikDakwah" | "titikMukim" | "namaMediator" | "createdAt" | "updatedAt", ExtArgs["result"]["delegasiSafariRamadan"]>
+  export type DelegasiSafariRamadanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "namaDelegasi" | "panitiaSafariDaerahId" | "titikDakwah" | "titikMukim" | "namaMediator" | "asalDaerah" | "jenisPondok" | "himpunanPelajar" | "unitPondok" | "kamar" | "dusun" | "rtRw" | "desa" | "kecamatan" | "kabupatenKota" | "createdAt" | "updatedAt", ExtArgs["result"]["delegasiSafariRamadan"]>
   export type DelegasiSafariRamadanInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
   }
@@ -4752,6 +4874,16 @@ export namespace Prisma {
       titikDakwah: string
       titikMukim: string
       namaMediator: string
+      asalDaerah: string | null
+      jenisPondok: $Enums.JenisPondok | null
+      himpunanPelajar: string | null
+      unitPondok: string | null
+      kamar: string | null
+      dusun: string | null
+      rtRw: string | null
+      desa: string | null
+      kecamatan: string | null
+      kabupatenKota: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["delegasiSafariRamadan"]>
@@ -5184,6 +5316,16 @@ export namespace Prisma {
     readonly titikDakwah: FieldRef<"DelegasiSafariRamadan", 'String'>
     readonly titikMukim: FieldRef<"DelegasiSafariRamadan", 'String'>
     readonly namaMediator: FieldRef<"DelegasiSafariRamadan", 'String'>
+    readonly asalDaerah: FieldRef<"DelegasiSafariRamadan", 'String'>
+    readonly jenisPondok: FieldRef<"DelegasiSafariRamadan", 'JenisPondok'>
+    readonly himpunanPelajar: FieldRef<"DelegasiSafariRamadan", 'String'>
+    readonly unitPondok: FieldRef<"DelegasiSafariRamadan", 'String'>
+    readonly kamar: FieldRef<"DelegasiSafariRamadan", 'String'>
+    readonly dusun: FieldRef<"DelegasiSafariRamadan", 'String'>
+    readonly rtRw: FieldRef<"DelegasiSafariRamadan", 'String'>
+    readonly desa: FieldRef<"DelegasiSafariRamadan", 'String'>
+    readonly kecamatan: FieldRef<"DelegasiSafariRamadan", 'String'>
+    readonly kabupatenKota: FieldRef<"DelegasiSafariRamadan", 'String'>
     readonly createdAt: FieldRef<"DelegasiSafariRamadan", 'DateTime'>
     readonly updatedAt: FieldRef<"DelegasiSafariRamadan", 'DateTime'>
   }
@@ -7765,6 +7907,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan: boolean | null
     jumlahSantriTpq: number | null
     pelajaranTpq: string | null
+    ngajiKupingDilaksanakan: boolean | null
+    ngajiKupingMateri: string | null
     kuliahSubuhDilaksanakan: boolean | null
     kulsubIsi: string | null
     kulsubJumlahJamaah: number | null
@@ -7773,8 +7917,10 @@ export namespace Prisma {
     ziarahCatatan: string | null
     baktiSosialDilaksanakan: boolean | null
     baktiSosialCatatan: string | null
+    kegiatanPositifLain: string | null
     adaKendala: boolean | null
     kendalaCatatan: string | null
+    catatanUmum: string | null
   }
 
   export type JurnalHarianSafariRamadanMaxAggregateOutputType = {
@@ -7798,6 +7944,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan: boolean | null
     jumlahSantriTpq: number | null
     pelajaranTpq: string | null
+    ngajiKupingDilaksanakan: boolean | null
+    ngajiKupingMateri: string | null
     kuliahSubuhDilaksanakan: boolean | null
     kulsubIsi: string | null
     kulsubJumlahJamaah: number | null
@@ -7806,8 +7954,10 @@ export namespace Prisma {
     ziarahCatatan: string | null
     baktiSosialDilaksanakan: boolean | null
     baktiSosialCatatan: string | null
+    kegiatanPositifLain: string | null
     adaKendala: boolean | null
     kendalaCatatan: string | null
+    catatanUmum: string | null
   }
 
   export type JurnalHarianSafariRamadanCountAggregateOutputType = {
@@ -7831,6 +7981,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan: number
     jumlahSantriTpq: number
     pelajaranTpq: number
+    ngajiKupingDilaksanakan: number
+    ngajiKupingMateri: number
     kuliahSubuhDilaksanakan: number
     kulsubIsi: number
     kulsubJumlahJamaah: number
@@ -7839,8 +7991,10 @@ export namespace Prisma {
     ziarahCatatan: number
     baktiSosialDilaksanakan: number
     baktiSosialCatatan: number
+    kegiatanPositifLain: number
     adaKendala: number
     kendalaCatatan: number
+    catatanUmum: number
     _all: number
   }
 
@@ -7878,6 +8032,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: true
     jumlahSantriTpq?: true
     pelajaranTpq?: true
+    ngajiKupingDilaksanakan?: true
+    ngajiKupingMateri?: true
     kuliahSubuhDilaksanakan?: true
     kulsubIsi?: true
     kulsubJumlahJamaah?: true
@@ -7886,8 +8042,10 @@ export namespace Prisma {
     ziarahCatatan?: true
     baktiSosialDilaksanakan?: true
     baktiSosialCatatan?: true
+    kegiatanPositifLain?: true
     adaKendala?: true
     kendalaCatatan?: true
+    catatanUmum?: true
   }
 
   export type JurnalHarianSafariRamadanMaxAggregateInputType = {
@@ -7911,6 +8069,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: true
     jumlahSantriTpq?: true
     pelajaranTpq?: true
+    ngajiKupingDilaksanakan?: true
+    ngajiKupingMateri?: true
     kuliahSubuhDilaksanakan?: true
     kulsubIsi?: true
     kulsubJumlahJamaah?: true
@@ -7919,8 +8079,10 @@ export namespace Prisma {
     ziarahCatatan?: true
     baktiSosialDilaksanakan?: true
     baktiSosialCatatan?: true
+    kegiatanPositifLain?: true
     adaKendala?: true
     kendalaCatatan?: true
+    catatanUmum?: true
   }
 
   export type JurnalHarianSafariRamadanCountAggregateInputType = {
@@ -7944,6 +8106,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: true
     jumlahSantriTpq?: true
     pelajaranTpq?: true
+    ngajiKupingDilaksanakan?: true
+    ngajiKupingMateri?: true
     kuliahSubuhDilaksanakan?: true
     kulsubIsi?: true
     kulsubJumlahJamaah?: true
@@ -7952,8 +8116,10 @@ export namespace Prisma {
     ziarahCatatan?: true
     baktiSosialDilaksanakan?: true
     baktiSosialCatatan?: true
+    kegiatanPositifLain?: true
     adaKendala?: true
     kendalaCatatan?: true
+    catatanUmum?: true
     _all?: true
   }
 
@@ -8064,6 +8230,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan: boolean
     jumlahSantriTpq: number | null
     pelajaranTpq: string | null
+    ngajiKupingDilaksanakan: boolean
+    ngajiKupingMateri: string | null
     kuliahSubuhDilaksanakan: boolean
     kulsubIsi: string | null
     kulsubJumlahJamaah: number | null
@@ -8072,8 +8240,10 @@ export namespace Prisma {
     ziarahCatatan: string | null
     baktiSosialDilaksanakan: boolean
     baktiSosialCatatan: string | null
+    kegiatanPositifLain: string | null
     adaKendala: boolean
     kendalaCatatan: string | null
+    catatanUmum: string | null
     _count: JurnalHarianSafariRamadanCountAggregateOutputType | null
     _avg: JurnalHarianSafariRamadanAvgAggregateOutputType | null
     _sum: JurnalHarianSafariRamadanSumAggregateOutputType | null
@@ -8116,6 +8286,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: boolean
     jumlahSantriTpq?: boolean
     pelajaranTpq?: boolean
+    ngajiKupingDilaksanakan?: boolean
+    ngajiKupingMateri?: boolean
     kuliahSubuhDilaksanakan?: boolean
     kulsubIsi?: boolean
     kulsubJumlahJamaah?: boolean
@@ -8124,8 +8296,10 @@ export namespace Prisma {
     ziarahCatatan?: boolean
     baktiSosialDilaksanakan?: boolean
     baktiSosialCatatan?: boolean
+    kegiatanPositifLain?: boolean
     adaKendala?: boolean
     kendalaCatatan?: boolean
+    catatanUmum?: boolean
   }, ExtArgs["result"]["jurnalHarianSafariRamadan"]>
 
   export type JurnalHarianSafariRamadanSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -8149,6 +8323,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: boolean
     jumlahSantriTpq?: boolean
     pelajaranTpq?: boolean
+    ngajiKupingDilaksanakan?: boolean
+    ngajiKupingMateri?: boolean
     kuliahSubuhDilaksanakan?: boolean
     kulsubIsi?: boolean
     kulsubJumlahJamaah?: boolean
@@ -8157,8 +8333,10 @@ export namespace Prisma {
     ziarahCatatan?: boolean
     baktiSosialDilaksanakan?: boolean
     baktiSosialCatatan?: boolean
+    kegiatanPositifLain?: boolean
     adaKendala?: boolean
     kendalaCatatan?: boolean
+    catatanUmum?: boolean
   }, ExtArgs["result"]["jurnalHarianSafariRamadan"]>
 
   export type JurnalHarianSafariRamadanSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -8182,6 +8360,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: boolean
     jumlahSantriTpq?: boolean
     pelajaranTpq?: boolean
+    ngajiKupingDilaksanakan?: boolean
+    ngajiKupingMateri?: boolean
     kuliahSubuhDilaksanakan?: boolean
     kulsubIsi?: boolean
     kulsubJumlahJamaah?: boolean
@@ -8190,8 +8370,10 @@ export namespace Prisma {
     ziarahCatatan?: boolean
     baktiSosialDilaksanakan?: boolean
     baktiSosialCatatan?: boolean
+    kegiatanPositifLain?: boolean
     adaKendala?: boolean
     kendalaCatatan?: boolean
+    catatanUmum?: boolean
   }, ExtArgs["result"]["jurnalHarianSafariRamadan"]>
 
   export type JurnalHarianSafariRamadanSelectScalar = {
@@ -8215,6 +8397,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: boolean
     jumlahSantriTpq?: boolean
     pelajaranTpq?: boolean
+    ngajiKupingDilaksanakan?: boolean
+    ngajiKupingMateri?: boolean
     kuliahSubuhDilaksanakan?: boolean
     kulsubIsi?: boolean
     kulsubJumlahJamaah?: boolean
@@ -8223,11 +8407,13 @@ export namespace Prisma {
     ziarahCatatan?: boolean
     baktiSosialDilaksanakan?: boolean
     baktiSosialCatatan?: boolean
+    kegiatanPositifLain?: boolean
     adaKendala?: boolean
     kendalaCatatan?: boolean
+    catatanUmum?: boolean
   }
 
-  export type JurnalHarianSafariRamadanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "delegasiId" | "tanggal" | "createdAt" | "updatedAt" | "kultumDilaksanakan" | "kultumIsi" | "kultumJumlahJamaah" | "kultumCatatan" | "muasyarohDilaksanakan" | "muasyarohCatatan" | "imamSubuh" | "imamDzuhur" | "imamAshar" | "imamMaghrib" | "imamIsya" | "imamTarawihDilaksanakan" | "mengajarTpqDilaksanakan" | "jumlahSantriTpq" | "pelajaranTpq" | "kuliahSubuhDilaksanakan" | "kulsubIsi" | "kulsubJumlahJamaah" | "kulsubCatatan" | "ziarahMakamDilaksanakan" | "ziarahCatatan" | "baktiSosialDilaksanakan" | "baktiSosialCatatan" | "adaKendala" | "kendalaCatatan", ExtArgs["result"]["jurnalHarianSafariRamadan"]>
+  export type JurnalHarianSafariRamadanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "delegasiId" | "tanggal" | "createdAt" | "updatedAt" | "kultumDilaksanakan" | "kultumIsi" | "kultumJumlahJamaah" | "kultumCatatan" | "muasyarohDilaksanakan" | "muasyarohCatatan" | "imamSubuh" | "imamDzuhur" | "imamAshar" | "imamMaghrib" | "imamIsya" | "imamTarawihDilaksanakan" | "mengajarTpqDilaksanakan" | "jumlahSantriTpq" | "pelajaranTpq" | "ngajiKupingDilaksanakan" | "ngajiKupingMateri" | "kuliahSubuhDilaksanakan" | "kulsubIsi" | "kulsubJumlahJamaah" | "kulsubCatatan" | "ziarahMakamDilaksanakan" | "ziarahCatatan" | "baktiSosialDilaksanakan" | "baktiSosialCatatan" | "kegiatanPositifLain" | "adaKendala" | "kendalaCatatan" | "catatanUmum", ExtArgs["result"]["jurnalHarianSafariRamadan"]>
 
   export type $JurnalHarianSafariRamadanPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "JurnalHarianSafariRamadan"
@@ -8253,6 +8439,8 @@ export namespace Prisma {
       mengajarTpqDilaksanakan: boolean
       jumlahSantriTpq: number | null
       pelajaranTpq: string | null
+      ngajiKupingDilaksanakan: boolean
+      ngajiKupingMateri: string | null
       kuliahSubuhDilaksanakan: boolean
       kulsubIsi: string | null
       kulsubJumlahJamaah: number | null
@@ -8261,8 +8449,10 @@ export namespace Prisma {
       ziarahCatatan: string | null
       baktiSosialDilaksanakan: boolean
       baktiSosialCatatan: string | null
+      kegiatanPositifLain: string | null
       adaKendala: boolean
       kendalaCatatan: string | null
+      catatanUmum: string | null
     }, ExtArgs["result"]["jurnalHarianSafariRamadan"]>
     composites: {}
   }
@@ -8706,6 +8896,8 @@ export namespace Prisma {
     readonly mengajarTpqDilaksanakan: FieldRef<"JurnalHarianSafariRamadan", 'Boolean'>
     readonly jumlahSantriTpq: FieldRef<"JurnalHarianSafariRamadan", 'Int'>
     readonly pelajaranTpq: FieldRef<"JurnalHarianSafariRamadan", 'String'>
+    readonly ngajiKupingDilaksanakan: FieldRef<"JurnalHarianSafariRamadan", 'Boolean'>
+    readonly ngajiKupingMateri: FieldRef<"JurnalHarianSafariRamadan", 'String'>
     readonly kuliahSubuhDilaksanakan: FieldRef<"JurnalHarianSafariRamadan", 'Boolean'>
     readonly kulsubIsi: FieldRef<"JurnalHarianSafariRamadan", 'String'>
     readonly kulsubJumlahJamaah: FieldRef<"JurnalHarianSafariRamadan", 'Int'>
@@ -8714,8 +8906,10 @@ export namespace Prisma {
     readonly ziarahCatatan: FieldRef<"JurnalHarianSafariRamadan", 'String'>
     readonly baktiSosialDilaksanakan: FieldRef<"JurnalHarianSafariRamadan", 'Boolean'>
     readonly baktiSosialCatatan: FieldRef<"JurnalHarianSafariRamadan", 'String'>
+    readonly kegiatanPositifLain: FieldRef<"JurnalHarianSafariRamadan", 'String'>
     readonly adaKendala: FieldRef<"JurnalHarianSafariRamadan", 'Boolean'>
     readonly kendalaCatatan: FieldRef<"JurnalHarianSafariRamadan", 'String'>
+    readonly catatanUmum: FieldRef<"JurnalHarianSafariRamadan", 'String'>
   }
     
 
@@ -15155,6 +15349,16 @@ export namespace Prisma {
     titikDakwah: 'titikDakwah',
     titikMukim: 'titikMukim',
     namaMediator: 'namaMediator',
+    asalDaerah: 'asalDaerah',
+    jenisPondok: 'jenisPondok',
+    himpunanPelajar: 'himpunanPelajar',
+    unitPondok: 'unitPondok',
+    kamar: 'kamar',
+    dusun: 'dusun',
+    rtRw: 'rtRw',
+    desa: 'desa',
+    kecamatan: 'kecamatan',
+    kabupatenKota: 'kabupatenKota',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -15209,6 +15413,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan: 'mengajarTpqDilaksanakan',
     jumlahSantriTpq: 'jumlahSantriTpq',
     pelajaranTpq: 'pelajaranTpq',
+    ngajiKupingDilaksanakan: 'ngajiKupingDilaksanakan',
+    ngajiKupingMateri: 'ngajiKupingMateri',
     kuliahSubuhDilaksanakan: 'kuliahSubuhDilaksanakan',
     kulsubIsi: 'kulsubIsi',
     kulsubJumlahJamaah: 'kulsubJumlahJamaah',
@@ -15217,8 +15423,10 @@ export namespace Prisma {
     ziarahCatatan: 'ziarahCatatan',
     baktiSosialDilaksanakan: 'baktiSosialDilaksanakan',
     baktiSosialCatatan: 'baktiSosialCatatan',
+    kegiatanPositifLain: 'kegiatanPositifLain',
     adaKendala: 'adaKendala',
-    kendalaCatatan: 'kendalaCatatan'
+    kendalaCatatan: 'kendalaCatatan',
+    catatanUmum: 'catatanUmum'
   };
 
   export type JurnalHarianSafariRamadanScalarFieldEnum = (typeof JurnalHarianSafariRamadanScalarFieldEnum)[keyof typeof JurnalHarianSafariRamadanScalarFieldEnum]
@@ -15438,6 +15646,20 @@ export namespace Prisma {
    * Reference to a field of type 'TingkatKepengurusan[]'
    */
   export type ListEnumTingkatKepengurusanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TingkatKepengurusan[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'JenisPondok'
+   */
+  export type EnumJenisPondokFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JenisPondok'>
+    
+
+
+  /**
+   * Reference to a field of type 'JenisPondok[]'
+   */
+  export type ListEnumJenisPondokFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JenisPondok[]'>
     
 
 
@@ -15694,6 +15916,16 @@ export namespace Prisma {
     titikDakwah?: StringFilter<"DelegasiSafariRamadan"> | string
     titikMukim?: StringFilter<"DelegasiSafariRamadan"> | string
     namaMediator?: StringFilter<"DelegasiSafariRamadan"> | string
+    asalDaerah?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    jenisPondok?: EnumJenisPondokNullableFilter<"DelegasiSafariRamadan"> | $Enums.JenisPondok | null
+    himpunanPelajar?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    unitPondok?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    kamar?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    dusun?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    rtRw?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    desa?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    kecamatan?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    kabupatenKota?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
     createdAt?: DateTimeFilter<"DelegasiSafariRamadan"> | Date | string
     updatedAt?: DateTimeFilter<"DelegasiSafariRamadan"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
@@ -15706,6 +15938,16 @@ export namespace Prisma {
     titikDakwah?: SortOrder
     titikMukim?: SortOrder
     namaMediator?: SortOrder
+    asalDaerah?: SortOrderInput | SortOrder
+    jenisPondok?: SortOrderInput | SortOrder
+    himpunanPelajar?: SortOrderInput | SortOrder
+    unitPondok?: SortOrderInput | SortOrder
+    kamar?: SortOrderInput | SortOrder
+    dusun?: SortOrderInput | SortOrder
+    rtRw?: SortOrderInput | SortOrder
+    desa?: SortOrderInput | SortOrder
+    kecamatan?: SortOrderInput | SortOrder
+    kabupatenKota?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     panitiaSafariDaerah?: PanitiaSafariDaerahOrderByWithRelationInput
@@ -15721,6 +15963,16 @@ export namespace Prisma {
     titikDakwah?: StringFilter<"DelegasiSafariRamadan"> | string
     titikMukim?: StringFilter<"DelegasiSafariRamadan"> | string
     namaMediator?: StringFilter<"DelegasiSafariRamadan"> | string
+    asalDaerah?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    jenisPondok?: EnumJenisPondokNullableFilter<"DelegasiSafariRamadan"> | $Enums.JenisPondok | null
+    himpunanPelajar?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    unitPondok?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    kamar?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    dusun?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    rtRw?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    desa?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    kecamatan?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    kabupatenKota?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
     createdAt?: DateTimeFilter<"DelegasiSafariRamadan"> | Date | string
     updatedAt?: DateTimeFilter<"DelegasiSafariRamadan"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
@@ -15733,6 +15985,16 @@ export namespace Prisma {
     titikDakwah?: SortOrder
     titikMukim?: SortOrder
     namaMediator?: SortOrder
+    asalDaerah?: SortOrderInput | SortOrder
+    jenisPondok?: SortOrderInput | SortOrder
+    himpunanPelajar?: SortOrderInput | SortOrder
+    unitPondok?: SortOrderInput | SortOrder
+    kamar?: SortOrderInput | SortOrder
+    dusun?: SortOrderInput | SortOrder
+    rtRw?: SortOrderInput | SortOrder
+    desa?: SortOrderInput | SortOrder
+    kecamatan?: SortOrderInput | SortOrder
+    kabupatenKota?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: DelegasiSafariRamadanCountOrderByAggregateInput
@@ -15750,6 +16012,16 @@ export namespace Prisma {
     titikDakwah?: StringWithAggregatesFilter<"DelegasiSafariRamadan"> | string
     titikMukim?: StringWithAggregatesFilter<"DelegasiSafariRamadan"> | string
     namaMediator?: StringWithAggregatesFilter<"DelegasiSafariRamadan"> | string
+    asalDaerah?: StringNullableWithAggregatesFilter<"DelegasiSafariRamadan"> | string | null
+    jenisPondok?: EnumJenisPondokNullableWithAggregatesFilter<"DelegasiSafariRamadan"> | $Enums.JenisPondok | null
+    himpunanPelajar?: StringNullableWithAggregatesFilter<"DelegasiSafariRamadan"> | string | null
+    unitPondok?: StringNullableWithAggregatesFilter<"DelegasiSafariRamadan"> | string | null
+    kamar?: StringNullableWithAggregatesFilter<"DelegasiSafariRamadan"> | string | null
+    dusun?: StringNullableWithAggregatesFilter<"DelegasiSafariRamadan"> | string | null
+    rtRw?: StringNullableWithAggregatesFilter<"DelegasiSafariRamadan"> | string | null
+    desa?: StringNullableWithAggregatesFilter<"DelegasiSafariRamadan"> | string | null
+    kecamatan?: StringNullableWithAggregatesFilter<"DelegasiSafariRamadan"> | string | null
+    kabupatenKota?: StringNullableWithAggregatesFilter<"DelegasiSafariRamadan"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"DelegasiSafariRamadan"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"DelegasiSafariRamadan"> | Date | string
   }
@@ -15905,6 +16177,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: BoolFilter<"JurnalHarianSafariRamadan"> | boolean
     jumlahSantriTpq?: IntNullableFilter<"JurnalHarianSafariRamadan"> | number | null
     pelajaranTpq?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
+    ngajiKupingDilaksanakan?: BoolFilter<"JurnalHarianSafariRamadan"> | boolean
+    ngajiKupingMateri?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
     kuliahSubuhDilaksanakan?: BoolFilter<"JurnalHarianSafariRamadan"> | boolean
     kulsubIsi?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
     kulsubJumlahJamaah?: IntNullableFilter<"JurnalHarianSafariRamadan"> | number | null
@@ -15913,8 +16187,10 @@ export namespace Prisma {
     ziarahCatatan?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
     baktiSosialDilaksanakan?: BoolFilter<"JurnalHarianSafariRamadan"> | boolean
     baktiSosialCatatan?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
+    kegiatanPositifLain?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
     adaKendala?: BoolFilter<"JurnalHarianSafariRamadan"> | boolean
     kendalaCatatan?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
+    catatanUmum?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
   }
 
   export type JurnalHarianSafariRamadanOrderByWithRelationInput = {
@@ -15938,6 +16214,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: SortOrder
     jumlahSantriTpq?: SortOrderInput | SortOrder
     pelajaranTpq?: SortOrderInput | SortOrder
+    ngajiKupingDilaksanakan?: SortOrder
+    ngajiKupingMateri?: SortOrderInput | SortOrder
     kuliahSubuhDilaksanakan?: SortOrder
     kulsubIsi?: SortOrderInput | SortOrder
     kulsubJumlahJamaah?: SortOrderInput | SortOrder
@@ -15946,8 +16224,10 @@ export namespace Prisma {
     ziarahCatatan?: SortOrderInput | SortOrder
     baktiSosialDilaksanakan?: SortOrder
     baktiSosialCatatan?: SortOrderInput | SortOrder
+    kegiatanPositifLain?: SortOrderInput | SortOrder
     adaKendala?: SortOrder
     kendalaCatatan?: SortOrderInput | SortOrder
+    catatanUmum?: SortOrderInput | SortOrder
   }
 
   export type JurnalHarianSafariRamadanWhereUniqueInput = Prisma.AtLeast<{
@@ -15975,6 +16255,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: BoolFilter<"JurnalHarianSafariRamadan"> | boolean
     jumlahSantriTpq?: IntNullableFilter<"JurnalHarianSafariRamadan"> | number | null
     pelajaranTpq?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
+    ngajiKupingDilaksanakan?: BoolFilter<"JurnalHarianSafariRamadan"> | boolean
+    ngajiKupingMateri?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
     kuliahSubuhDilaksanakan?: BoolFilter<"JurnalHarianSafariRamadan"> | boolean
     kulsubIsi?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
     kulsubJumlahJamaah?: IntNullableFilter<"JurnalHarianSafariRamadan"> | number | null
@@ -15983,8 +16265,10 @@ export namespace Prisma {
     ziarahCatatan?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
     baktiSosialDilaksanakan?: BoolFilter<"JurnalHarianSafariRamadan"> | boolean
     baktiSosialCatatan?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
+    kegiatanPositifLain?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
     adaKendala?: BoolFilter<"JurnalHarianSafariRamadan"> | boolean
     kendalaCatatan?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
+    catatanUmum?: StringNullableFilter<"JurnalHarianSafariRamadan"> | string | null
   }, "id" | "delegasiId_tanggal">
 
   export type JurnalHarianSafariRamadanOrderByWithAggregationInput = {
@@ -16008,6 +16292,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: SortOrder
     jumlahSantriTpq?: SortOrderInput | SortOrder
     pelajaranTpq?: SortOrderInput | SortOrder
+    ngajiKupingDilaksanakan?: SortOrder
+    ngajiKupingMateri?: SortOrderInput | SortOrder
     kuliahSubuhDilaksanakan?: SortOrder
     kulsubIsi?: SortOrderInput | SortOrder
     kulsubJumlahJamaah?: SortOrderInput | SortOrder
@@ -16016,8 +16302,10 @@ export namespace Prisma {
     ziarahCatatan?: SortOrderInput | SortOrder
     baktiSosialDilaksanakan?: SortOrder
     baktiSosialCatatan?: SortOrderInput | SortOrder
+    kegiatanPositifLain?: SortOrderInput | SortOrder
     adaKendala?: SortOrder
     kendalaCatatan?: SortOrderInput | SortOrder
+    catatanUmum?: SortOrderInput | SortOrder
     _count?: JurnalHarianSafariRamadanCountOrderByAggregateInput
     _avg?: JurnalHarianSafariRamadanAvgOrderByAggregateInput
     _max?: JurnalHarianSafariRamadanMaxOrderByAggregateInput
@@ -16049,6 +16337,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: BoolWithAggregatesFilter<"JurnalHarianSafariRamadan"> | boolean
     jumlahSantriTpq?: IntNullableWithAggregatesFilter<"JurnalHarianSafariRamadan"> | number | null
     pelajaranTpq?: StringNullableWithAggregatesFilter<"JurnalHarianSafariRamadan"> | string | null
+    ngajiKupingDilaksanakan?: BoolWithAggregatesFilter<"JurnalHarianSafariRamadan"> | boolean
+    ngajiKupingMateri?: StringNullableWithAggregatesFilter<"JurnalHarianSafariRamadan"> | string | null
     kuliahSubuhDilaksanakan?: BoolWithAggregatesFilter<"JurnalHarianSafariRamadan"> | boolean
     kulsubIsi?: StringNullableWithAggregatesFilter<"JurnalHarianSafariRamadan"> | string | null
     kulsubJumlahJamaah?: IntNullableWithAggregatesFilter<"JurnalHarianSafariRamadan"> | number | null
@@ -16057,8 +16347,10 @@ export namespace Prisma {
     ziarahCatatan?: StringNullableWithAggregatesFilter<"JurnalHarianSafariRamadan"> | string | null
     baktiSosialDilaksanakan?: BoolWithAggregatesFilter<"JurnalHarianSafariRamadan"> | boolean
     baktiSosialCatatan?: StringNullableWithAggregatesFilter<"JurnalHarianSafariRamadan"> | string | null
+    kegiatanPositifLain?: StringNullableWithAggregatesFilter<"JurnalHarianSafariRamadan"> | string | null
     adaKendala?: BoolWithAggregatesFilter<"JurnalHarianSafariRamadan"> | boolean
     kendalaCatatan?: StringNullableWithAggregatesFilter<"JurnalHarianSafariRamadan"> | string | null
+    catatanUmum?: StringNullableWithAggregatesFilter<"JurnalHarianSafariRamadan"> | string | null
   }
 
   export type LaporanSafariIWhereInput = {
@@ -16823,6 +17115,16 @@ export namespace Prisma {
     titikDakwah: string
     titikMukim: string
     namaMediator: string
+    asalDaerah?: string | null
+    jenisPondok?: $Enums.JenisPondok | null
+    himpunanPelajar?: string | null
+    unitPondok?: string | null
+    kamar?: string | null
+    dusun?: string | null
+    rtRw?: string | null
+    desa?: string | null
+    kecamatan?: string | null
+    kabupatenKota?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     panitiaSafariDaerah: PanitiaSafariDaerahCreateNestedOneWithoutDelegasiInput
@@ -16835,6 +17137,16 @@ export namespace Prisma {
     titikDakwah: string
     titikMukim: string
     namaMediator: string
+    asalDaerah?: string | null
+    jenisPondok?: $Enums.JenisPondok | null
+    himpunanPelajar?: string | null
+    unitPondok?: string | null
+    kamar?: string | null
+    dusun?: string | null
+    rtRw?: string | null
+    desa?: string | null
+    kecamatan?: string | null
+    kabupatenKota?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -16845,6 +17157,16 @@ export namespace Prisma {
     titikDakwah?: StringFieldUpdateOperationsInput | string
     titikMukim?: StringFieldUpdateOperationsInput | string
     namaMediator?: StringFieldUpdateOperationsInput | string
+    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
+    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
+    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
+    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
+    kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
+    desa?: NullableStringFieldUpdateOperationsInput | string | null
+    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
+    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneRequiredWithoutDelegasiNestedInput
@@ -16857,6 +17179,16 @@ export namespace Prisma {
     titikDakwah?: StringFieldUpdateOperationsInput | string
     titikMukim?: StringFieldUpdateOperationsInput | string
     namaMediator?: StringFieldUpdateOperationsInput | string
+    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
+    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
+    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
+    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
+    kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
+    desa?: NullableStringFieldUpdateOperationsInput | string | null
+    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
+    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16868,6 +17200,16 @@ export namespace Prisma {
     titikDakwah: string
     titikMukim: string
     namaMediator: string
+    asalDaerah?: string | null
+    jenisPondok?: $Enums.JenisPondok | null
+    himpunanPelajar?: string | null
+    unitPondok?: string | null
+    kamar?: string | null
+    dusun?: string | null
+    rtRw?: string | null
+    desa?: string | null
+    kecamatan?: string | null
+    kabupatenKota?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -16878,6 +17220,16 @@ export namespace Prisma {
     titikDakwah?: StringFieldUpdateOperationsInput | string
     titikMukim?: StringFieldUpdateOperationsInput | string
     namaMediator?: StringFieldUpdateOperationsInput | string
+    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
+    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
+    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
+    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
+    kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
+    desa?: NullableStringFieldUpdateOperationsInput | string | null
+    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
+    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16889,6 +17241,16 @@ export namespace Prisma {
     titikDakwah?: StringFieldUpdateOperationsInput | string
     titikMukim?: StringFieldUpdateOperationsInput | string
     namaMediator?: StringFieldUpdateOperationsInput | string
+    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
+    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
+    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
+    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
+    kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
+    desa?: NullableStringFieldUpdateOperationsInput | string | null
+    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
+    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17053,6 +17415,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: boolean
     jumlahSantriTpq?: number | null
     pelajaranTpq?: string | null
+    ngajiKupingDilaksanakan?: boolean
+    ngajiKupingMateri?: string | null
     kuliahSubuhDilaksanakan?: boolean
     kulsubIsi?: string | null
     kulsubJumlahJamaah?: number | null
@@ -17061,8 +17425,10 @@ export namespace Prisma {
     ziarahCatatan?: string | null
     baktiSosialDilaksanakan?: boolean
     baktiSosialCatatan?: string | null
+    kegiatanPositifLain?: string | null
     adaKendala?: boolean
     kendalaCatatan?: string | null
+    catatanUmum?: string | null
   }
 
   export type JurnalHarianSafariRamadanUncheckedCreateInput = {
@@ -17086,6 +17452,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: boolean
     jumlahSantriTpq?: number | null
     pelajaranTpq?: string | null
+    ngajiKupingDilaksanakan?: boolean
+    ngajiKupingMateri?: string | null
     kuliahSubuhDilaksanakan?: boolean
     kulsubIsi?: string | null
     kulsubJumlahJamaah?: number | null
@@ -17094,8 +17462,10 @@ export namespace Prisma {
     ziarahCatatan?: string | null
     baktiSosialDilaksanakan?: boolean
     baktiSosialCatatan?: string | null
+    kegiatanPositifLain?: string | null
     adaKendala?: boolean
     kendalaCatatan?: string | null
+    catatanUmum?: string | null
   }
 
   export type JurnalHarianSafariRamadanUpdateInput = {
@@ -17119,6 +17489,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
     jumlahSantriTpq?: NullableIntFieldUpdateOperationsInput | number | null
     pelajaranTpq?: NullableStringFieldUpdateOperationsInput | string | null
+    ngajiKupingDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
+    ngajiKupingMateri?: NullableStringFieldUpdateOperationsInput | string | null
     kuliahSubuhDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
     kulsubIsi?: NullableStringFieldUpdateOperationsInput | string | null
     kulsubJumlahJamaah?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17127,8 +17499,10 @@ export namespace Prisma {
     ziarahCatatan?: NullableStringFieldUpdateOperationsInput | string | null
     baktiSosialDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
     baktiSosialCatatan?: NullableStringFieldUpdateOperationsInput | string | null
+    kegiatanPositifLain?: NullableStringFieldUpdateOperationsInput | string | null
     adaKendala?: BoolFieldUpdateOperationsInput | boolean
     kendalaCatatan?: NullableStringFieldUpdateOperationsInput | string | null
+    catatanUmum?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type JurnalHarianSafariRamadanUncheckedUpdateInput = {
@@ -17152,6 +17526,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
     jumlahSantriTpq?: NullableIntFieldUpdateOperationsInput | number | null
     pelajaranTpq?: NullableStringFieldUpdateOperationsInput | string | null
+    ngajiKupingDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
+    ngajiKupingMateri?: NullableStringFieldUpdateOperationsInput | string | null
     kuliahSubuhDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
     kulsubIsi?: NullableStringFieldUpdateOperationsInput | string | null
     kulsubJumlahJamaah?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17160,8 +17536,10 @@ export namespace Prisma {
     ziarahCatatan?: NullableStringFieldUpdateOperationsInput | string | null
     baktiSosialDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
     baktiSosialCatatan?: NullableStringFieldUpdateOperationsInput | string | null
+    kegiatanPositifLain?: NullableStringFieldUpdateOperationsInput | string | null
     adaKendala?: BoolFieldUpdateOperationsInput | boolean
     kendalaCatatan?: NullableStringFieldUpdateOperationsInput | string | null
+    catatanUmum?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type JurnalHarianSafariRamadanCreateManyInput = {
@@ -17185,6 +17563,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: boolean
     jumlahSantriTpq?: number | null
     pelajaranTpq?: string | null
+    ngajiKupingDilaksanakan?: boolean
+    ngajiKupingMateri?: string | null
     kuliahSubuhDilaksanakan?: boolean
     kulsubIsi?: string | null
     kulsubJumlahJamaah?: number | null
@@ -17193,8 +17573,10 @@ export namespace Prisma {
     ziarahCatatan?: string | null
     baktiSosialDilaksanakan?: boolean
     baktiSosialCatatan?: string | null
+    kegiatanPositifLain?: string | null
     adaKendala?: boolean
     kendalaCatatan?: string | null
+    catatanUmum?: string | null
   }
 
   export type JurnalHarianSafariRamadanUpdateManyMutationInput = {
@@ -17218,6 +17600,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
     jumlahSantriTpq?: NullableIntFieldUpdateOperationsInput | number | null
     pelajaranTpq?: NullableStringFieldUpdateOperationsInput | string | null
+    ngajiKupingDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
+    ngajiKupingMateri?: NullableStringFieldUpdateOperationsInput | string | null
     kuliahSubuhDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
     kulsubIsi?: NullableStringFieldUpdateOperationsInput | string | null
     kulsubJumlahJamaah?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17226,8 +17610,10 @@ export namespace Prisma {
     ziarahCatatan?: NullableStringFieldUpdateOperationsInput | string | null
     baktiSosialDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
     baktiSosialCatatan?: NullableStringFieldUpdateOperationsInput | string | null
+    kegiatanPositifLain?: NullableStringFieldUpdateOperationsInput | string | null
     adaKendala?: BoolFieldUpdateOperationsInput | boolean
     kendalaCatatan?: NullableStringFieldUpdateOperationsInput | string | null
+    catatanUmum?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type JurnalHarianSafariRamadanUncheckedUpdateManyInput = {
@@ -17251,6 +17637,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
     jumlahSantriTpq?: NullableIntFieldUpdateOperationsInput | number | null
     pelajaranTpq?: NullableStringFieldUpdateOperationsInput | string | null
+    ngajiKupingDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
+    ngajiKupingMateri?: NullableStringFieldUpdateOperationsInput | string | null
     kuliahSubuhDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
     kulsubIsi?: NullableStringFieldUpdateOperationsInput | string | null
     kulsubJumlahJamaah?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17259,8 +17647,10 @@ export namespace Prisma {
     ziarahCatatan?: NullableStringFieldUpdateOperationsInput | string | null
     baktiSosialDilaksanakan?: BoolFieldUpdateOperationsInput | boolean
     baktiSosialCatatan?: NullableStringFieldUpdateOperationsInput | string | null
+    kegiatanPositifLain?: NullableStringFieldUpdateOperationsInput | string | null
     adaKendala?: BoolFieldUpdateOperationsInput | boolean
     kendalaCatatan?: NullableStringFieldUpdateOperationsInput | string | null
+    catatanUmum?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type LaporanSafariICreateInput = {
@@ -18245,6 +18635,13 @@ export namespace Prisma {
     _max?: NestedEnumTingkatKepengurusanFilter<$PrismaModel>
   }
 
+  export type EnumJenisPondokNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.JenisPondok | EnumJenisPondokFieldRefInput<$PrismaModel> | null
+    in?: $Enums.JenisPondok[] | ListEnumJenisPondokFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.JenisPondok[] | ListEnumJenisPondokFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumJenisPondokNullableFilter<$PrismaModel> | $Enums.JenisPondok | null
+  }
+
   export type PanitiaSafariDaerahScalarRelationFilter = {
     is?: PanitiaSafariDaerahWhereInput
     isNot?: PanitiaSafariDaerahWhereInput
@@ -18257,6 +18654,16 @@ export namespace Prisma {
     titikDakwah?: SortOrder
     titikMukim?: SortOrder
     namaMediator?: SortOrder
+    asalDaerah?: SortOrder
+    jenisPondok?: SortOrder
+    himpunanPelajar?: SortOrder
+    unitPondok?: SortOrder
+    kamar?: SortOrder
+    dusun?: SortOrder
+    rtRw?: SortOrder
+    desa?: SortOrder
+    kecamatan?: SortOrder
+    kabupatenKota?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18268,6 +18675,16 @@ export namespace Prisma {
     titikDakwah?: SortOrder
     titikMukim?: SortOrder
     namaMediator?: SortOrder
+    asalDaerah?: SortOrder
+    jenisPondok?: SortOrder
+    himpunanPelajar?: SortOrder
+    unitPondok?: SortOrder
+    kamar?: SortOrder
+    dusun?: SortOrder
+    rtRw?: SortOrder
+    desa?: SortOrder
+    kecamatan?: SortOrder
+    kabupatenKota?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18279,8 +18696,28 @@ export namespace Prisma {
     titikDakwah?: SortOrder
     titikMukim?: SortOrder
     namaMediator?: SortOrder
+    asalDaerah?: SortOrder
+    jenisPondok?: SortOrder
+    himpunanPelajar?: SortOrder
+    unitPondok?: SortOrder
+    kamar?: SortOrder
+    dusun?: SortOrder
+    rtRw?: SortOrder
+    desa?: SortOrder
+    kecamatan?: SortOrder
+    kabupatenKota?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type EnumJenisPondokNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.JenisPondok | EnumJenisPondokFieldRefInput<$PrismaModel> | null
+    in?: $Enums.JenisPondok[] | ListEnumJenisPondokFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.JenisPondok[] | ListEnumJenisPondokFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumJenisPondokNullableWithAggregatesFilter<$PrismaModel> | $Enums.JenisPondok | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumJenisPondokNullableFilter<$PrismaModel>
+    _max?: NestedEnumJenisPondokNullableFilter<$PrismaModel>
   }
 
   export type EnumJenisAkunFilter<$PrismaModel = never> = {
@@ -18444,6 +18881,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: SortOrder
     jumlahSantriTpq?: SortOrder
     pelajaranTpq?: SortOrder
+    ngajiKupingDilaksanakan?: SortOrder
+    ngajiKupingMateri?: SortOrder
     kuliahSubuhDilaksanakan?: SortOrder
     kulsubIsi?: SortOrder
     kulsubJumlahJamaah?: SortOrder
@@ -18452,8 +18891,10 @@ export namespace Prisma {
     ziarahCatatan?: SortOrder
     baktiSosialDilaksanakan?: SortOrder
     baktiSosialCatatan?: SortOrder
+    kegiatanPositifLain?: SortOrder
     adaKendala?: SortOrder
     kendalaCatatan?: SortOrder
+    catatanUmum?: SortOrder
   }
 
   export type JurnalHarianSafariRamadanAvgOrderByAggregateInput = {
@@ -18483,6 +18924,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: SortOrder
     jumlahSantriTpq?: SortOrder
     pelajaranTpq?: SortOrder
+    ngajiKupingDilaksanakan?: SortOrder
+    ngajiKupingMateri?: SortOrder
     kuliahSubuhDilaksanakan?: SortOrder
     kulsubIsi?: SortOrder
     kulsubJumlahJamaah?: SortOrder
@@ -18491,8 +18934,10 @@ export namespace Prisma {
     ziarahCatatan?: SortOrder
     baktiSosialDilaksanakan?: SortOrder
     baktiSosialCatatan?: SortOrder
+    kegiatanPositifLain?: SortOrder
     adaKendala?: SortOrder
     kendalaCatatan?: SortOrder
+    catatanUmum?: SortOrder
   }
 
   export type JurnalHarianSafariRamadanMinOrderByAggregateInput = {
@@ -18516,6 +18961,8 @@ export namespace Prisma {
     mengajarTpqDilaksanakan?: SortOrder
     jumlahSantriTpq?: SortOrder
     pelajaranTpq?: SortOrder
+    ngajiKupingDilaksanakan?: SortOrder
+    ngajiKupingMateri?: SortOrder
     kuliahSubuhDilaksanakan?: SortOrder
     kulsubIsi?: SortOrder
     kulsubJumlahJamaah?: SortOrder
@@ -18524,8 +18971,10 @@ export namespace Prisma {
     ziarahCatatan?: SortOrder
     baktiSosialDilaksanakan?: SortOrder
     baktiSosialCatatan?: SortOrder
+    kegiatanPositifLain?: SortOrder
     adaKendala?: SortOrder
     kendalaCatatan?: SortOrder
+    catatanUmum?: SortOrder
   }
 
   export type JurnalHarianSafariRamadanSumOrderByAggregateInput = {
@@ -19352,6 +19801,10 @@ export namespace Prisma {
     connect?: PanitiaSafariDaerahWhereUniqueInput
   }
 
+  export type NullableEnumJenisPondokFieldUpdateOperationsInput = {
+    set?: $Enums.JenisPondok | null
+  }
+
   export type PanitiaSafariDaerahUpdateOneRequiredWithoutDelegasiNestedInput = {
     create?: XOR<PanitiaSafariDaerahCreateWithoutDelegasiInput, PanitiaSafariDaerahUncheckedCreateWithoutDelegasiInput>
     connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutDelegasiInput
@@ -19630,6 +20083,23 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTingkatKepengurusanFilter<$PrismaModel>
     _max?: NestedEnumTingkatKepengurusanFilter<$PrismaModel>
+  }
+
+  export type NestedEnumJenisPondokNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.JenisPondok | EnumJenisPondokFieldRefInput<$PrismaModel> | null
+    in?: $Enums.JenisPondok[] | ListEnumJenisPondokFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.JenisPondok[] | ListEnumJenisPondokFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumJenisPondokNullableFilter<$PrismaModel> | $Enums.JenisPondok | null
+  }
+
+  export type NestedEnumJenisPondokNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.JenisPondok | EnumJenisPondokFieldRefInput<$PrismaModel> | null
+    in?: $Enums.JenisPondok[] | ListEnumJenisPondokFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.JenisPondok[] | ListEnumJenisPondokFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumJenisPondokNullableWithAggregatesFilter<$PrismaModel> | $Enums.JenisPondok | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumJenisPondokNullableFilter<$PrismaModel>
+    _max?: NestedEnumJenisPondokNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumJenisAkunFilter<$PrismaModel = never> = {
@@ -19977,6 +20447,16 @@ export namespace Prisma {
     titikDakwah: string
     titikMukim: string
     namaMediator: string
+    asalDaerah?: string | null
+    jenisPondok?: $Enums.JenisPondok | null
+    himpunanPelajar?: string | null
+    unitPondok?: string | null
+    kamar?: string | null
+    dusun?: string | null
+    rtRw?: string | null
+    desa?: string | null
+    kecamatan?: string | null
+    kabupatenKota?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -19987,6 +20467,16 @@ export namespace Prisma {
     titikDakwah: string
     titikMukim: string
     namaMediator: string
+    asalDaerah?: string | null
+    jenisPondok?: $Enums.JenisPondok | null
+    himpunanPelajar?: string | null
+    unitPondok?: string | null
+    kamar?: string | null
+    dusun?: string | null
+    rtRw?: string | null
+    desa?: string | null
+    kecamatan?: string | null
+    kabupatenKota?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -20358,6 +20848,16 @@ export namespace Prisma {
     titikDakwah?: StringFilter<"DelegasiSafariRamadan"> | string
     titikMukim?: StringFilter<"DelegasiSafariRamadan"> | string
     namaMediator?: StringFilter<"DelegasiSafariRamadan"> | string
+    asalDaerah?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    jenisPondok?: EnumJenisPondokNullableFilter<"DelegasiSafariRamadan"> | $Enums.JenisPondok | null
+    himpunanPelajar?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    unitPondok?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    kamar?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    dusun?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    rtRw?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    desa?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    kecamatan?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
+    kabupatenKota?: StringNullableFilter<"DelegasiSafariRamadan"> | string | null
     createdAt?: DateTimeFilter<"DelegasiSafariRamadan"> | Date | string
     updatedAt?: DateTimeFilter<"DelegasiSafariRamadan"> | Date | string
   }
@@ -21265,6 +21765,16 @@ export namespace Prisma {
     titikDakwah: string
     titikMukim: string
     namaMediator: string
+    asalDaerah?: string | null
+    jenisPondok?: $Enums.JenisPondok | null
+    himpunanPelajar?: string | null
+    unitPondok?: string | null
+    kamar?: string | null
+    dusun?: string | null
+    rtRw?: string | null
+    desa?: string | null
+    kecamatan?: string | null
+    kabupatenKota?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -21418,6 +21928,16 @@ export namespace Prisma {
     titikDakwah?: StringFieldUpdateOperationsInput | string
     titikMukim?: StringFieldUpdateOperationsInput | string
     namaMediator?: StringFieldUpdateOperationsInput | string
+    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
+    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
+    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
+    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
+    kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
+    desa?: NullableStringFieldUpdateOperationsInput | string | null
+    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
+    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21428,6 +21948,16 @@ export namespace Prisma {
     titikDakwah?: StringFieldUpdateOperationsInput | string
     titikMukim?: StringFieldUpdateOperationsInput | string
     namaMediator?: StringFieldUpdateOperationsInput | string
+    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
+    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
+    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
+    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
+    kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
+    desa?: NullableStringFieldUpdateOperationsInput | string | null
+    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
+    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21438,6 +21968,16 @@ export namespace Prisma {
     titikDakwah?: StringFieldUpdateOperationsInput | string
     titikMukim?: StringFieldUpdateOperationsInput | string
     namaMediator?: StringFieldUpdateOperationsInput | string
+    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
+    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
+    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
+    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
+    kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
+    desa?: NullableStringFieldUpdateOperationsInput | string | null
+    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
+    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
