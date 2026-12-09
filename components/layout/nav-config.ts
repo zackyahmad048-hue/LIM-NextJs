@@ -121,7 +121,7 @@ const navDefinition: NavGroupDefinition[] = [
         ],
       },
       {
-        href: '/dashboard/safari/titik',
+        href: '/dashboard/safari',
         label: 'Safari Ramadan',
         icon: 'safari',
         match: '/dashboard/safari',

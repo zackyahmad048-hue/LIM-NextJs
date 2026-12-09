@@ -19,7 +19,7 @@ const VARIANT_NAMES = ['Tenang', 'Redaksi', 'Padat']
 const MODULES = [
   { module: 'persuratan', title: 'Persuratan', description: 'Administrasi & tata kelola surat', href: '/dashboard/letters', Icon: FileText },
   { module: 'wajib-khidmah', title: 'Wajib Khidmah', description: 'Penugasan & laporan guru bantu', href: '/dashboard/wajib-khidmah/penugasan', Icon: BookOpenCheck },
-  { module: 'safari', title: 'Safari Ramadan', description: 'Titik, delegasi & jurnal harian', href: '/dashboard/safari/titik', Icon: MapPinned },
+  { module: 'safari', title: 'Safari Ramadan', description: 'Titik, delegasi & jurnal harian', href: '/dashboard/safari', Icon: MapPinned },
   { module: 'pesantren-ramadan', title: 'Pesantren Ramadan', description: 'Sekolah mitra & laporan pengajar', href: '/dashboard/pesantren/sekolah-mitra', Icon: GraduationCap },
   { module: 'daerah-binaan', title: 'Daerah Binaan', description: 'Laporan wilayah binaan bulanan', href: '/dashboard/daerah-binaan', Icon: Map },
   { module: 'cms', title: 'CMS', description: 'Artikel & konten portal', href: '/dashboard/cms/artikel', Icon: Newspaper },

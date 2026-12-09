@@ -46,7 +46,7 @@ const moduleCards = [
     module: "safari",
     title: "Safari Ramadan",
     description: "Titik, delegasi & jurnal harian",
-    href: "/dashboard/safari/titik",
+    href: "/dashboard/safari",
   },
   {
     module: "pesantren-ramadan",
