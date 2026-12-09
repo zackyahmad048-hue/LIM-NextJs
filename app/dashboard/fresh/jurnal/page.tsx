@@ -5,8 +5,9 @@ import { listJurnalHarian, listDelegasi, type PilihanJurnal } from '@/modules/fr
 import { listPanitiaSafari } from '@/modules/fresh-start/application/laporan-service'
 import { findAkunByEmail } from '@/modules/fresh-start/application/akun-service'
 import { bisaIsiPanitiaManaPun } from '@/modules/fresh-start/application/panitia-akses'
-import { upsertJurnalAction } from '@/modules/fresh-start/presentation/actions/jurnal.action'
+import { upsertJurnalAction, tambahDelegasiAction } from '@/modules/fresh-start/presentation/actions/jurnal.action'
 import { JurnalForm } from '@/modules/fresh-start/presentation/components/jurnal-form'
+import { DelegasiForm } from '@/modules/fresh-start/presentation/components/delegasi-form'
 import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 
 export default async function JurnalPage({ searchParams }: { searchParams: Promise<{ tanggal: string }> }) {
@@ -57,14 +58,27 @@ export default async function JurnalPage({ searchParams }: { searchParams: Promi
       />
 
       <section className="space-y-3">
+        <h2 className="font-medium">Profil Delegasi</h2>
+        <p className="text-sm text-muted-foreground">
+          Diisi sekali saat delegasi dibuat/didaftarkan. Jurnal harian di bawah tidak mengisi profil lagi.
+        </p>
+        <DelegasiForm action={tambahDelegasiAction} panitia={panitiaPilihan} />
+      </section>
+
+      <section className="space-y-3">
         <h2 className="font-medium">E-Jurnal Harian</h2>
         {pilihanDelegasi.length === 0 && panitiaPilihan.length === 0 ? (
           <EmptyState
             title="Belum ada panitia yang dipetakan"
             description="Akun Anda belum dihubungkan ke Panitia Safari Daerah. Hubungi Owner di halaman Pemetaan Akun."
           />
+        ) : pilihanDelegasi.length === 0 ? (
+          <EmptyState
+            title="Belum ada delegasi"
+            description="Tambahkan delegasi pada Profil Delegasi di atas terlebih dahulu, lalu isi jurnal hariannya di sini."
+          />
         ) : (
-          <JurnalForm tanggal={tanggalDate} action={upsertJurnalAction} delegasi={pilihanDelegasi} panitia={panitiaPilihan} />
+          <JurnalForm tanggal={tanggalDate} action={upsertJurnalAction} delegasi={pilihanDelegasi} />
         )}
       </section>
 

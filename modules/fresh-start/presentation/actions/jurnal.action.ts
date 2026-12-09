@@ -3,14 +3,13 @@
 import { revalidatePath } from 'next/cache'
 import { getSession } from '@/lib/auth'
 import { jurnalSchema, jurnalDariFormData, profilDelegasiSchema } from '@/modules/fresh-start/domain/jurnal.schema'
-import { upsertJurnal, createDelegasi, updateProfilDelegasi, findDelegasiById } from '@/modules/fresh-start/application/jurnal-service'
+import { upsertJurnal, createDelegasi, findDelegasiById } from '@/modules/fresh-start/application/jurnal-service'
 import { panitiaYangBolehDiisi } from '@/modules/fresh-start/application/panitia-akses'
 import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 import type { LaporanFormState } from '@/modules/fresh-start/presentation/laporan-form.types'
 
-// Satu form sesuai rancangan E-Jurnal: profil delegasi + komplemen jurnal harian.
-// delegasiId kosong = delegasi baru (profil wajib lengkap); terisi = profil
-// yang tampil di form diperbarui lalu jurnal hari itu disimpan.
+// Komplemen jurnal harian untuk delegasi yang sudah terdaftar (profil
+// diisi sekali lewat tambahDelegasiAction, bukan di form ini).
 export async function upsertJurnalAction(
   _prev: LaporanFormState,
   formData: FormData
@@ -20,57 +19,68 @@ export async function upsertJurnalAction(
 
   const input = jurnalDariFormData(Object.fromEntries(formData))
 
+  const jurnalValidasi = jurnalSchema.safeParse({
+    ...input.jurnal,
+    delegasiId: input.delegasiId,
+    tanggal: input.tanggal,
+  })
+  if (!jurnalValidasi.success) {
+    return { ok: false, message: 'Periksa kembali isian jurnal.', errors: jurnalValidasi.error.flatten().fieldErrors }
+  }
+
   try {
     return await runWithFreshActor({ email: session.user.email, role: session.user.role }, async (db) => {
-      let delegasiId = input.delegasiId
-      let panitiaSafariDaerahId = input.panitiaSafariDaerahId
-
-      if (delegasiId) {
-        const existing = await findDelegasiById(delegasiId, db)
-        if (!existing) return { ok: false, message: 'Delegasi tidak ditemukan.' }
-        panitiaSafariDaerahId = existing.panitiaSafariDaerahId
-      }
+      const delegasi = await findDelegasiById(input.delegasiId, db)
+      if (!delegasi) return { ok: false, message: 'Delegasi tidak ditemukan.' }
 
       const boleh = await panitiaYangBolehDiisi(
         session.user.role,
         session.user.email,
-        panitiaSafariDaerahId,
+        delegasi.panitiaSafariDaerahId,
         db,
       )
       if (!boleh) {
         return { ok: false, message: 'Akun Anda hanya boleh mengisi jurnal Panitia Safari Daerahnya sendiri.' }
       }
 
-      const profilValidasi = profilDelegasiSchema.safeParse({
-        ...input.profil,
-        panitiaSafariDaerahId,
-      })
-      if (!profilValidasi.success) {
-        return { ok: false, message: 'Periksa kembali profil delegasi.', errors: profilValidasi.error.flatten().fieldErrors }
-      }
-
-      // Validasi jurnal dulu (delegasiId asli disuntikkan setelah delegasi dibuat/ditemukan).
-      const jurnalValidasi = jurnalSchema.safeParse({
-        ...input.jurnal,
-        delegasiId: delegasiId || 'baru',
-        tanggal: input.tanggal,
-      })
-      if (!jurnalValidasi.success) {
-        return { ok: false, message: 'Periksa kembali isian jurnal.', errors: jurnalValidasi.error.flatten().fieldErrors }
-      }
-
-      if (!delegasiId) {
-        const delegasi = await createDelegasi(profilValidasi.data, db)
-        delegasiId = delegasi.id
-      } else {
-        await updateProfilDelegasi(delegasiId, profilValidasi.data, db)
-      }
-
-      await upsertJurnal({ ...jurnalValidasi.data, delegasiId }, db)
+      await upsertJurnal(jurnalValidasi.data, db)
       revalidatePath('/dashboard/fresh/jurnal')
       return { ok: true, message: 'Jurnal tersimpan.' }
     })
   } catch {
     return { ok: false, message: 'Gagal menyimpan jurnal. Periksa koneksi DB dev.' }
+  }
+}
+
+// Registrasi delegasi: profil lengkap diisi sekali di sini.
+export async function tambahDelegasiAction(
+  _prev: LaporanFormState,
+  formData: FormData
+): Promise<LaporanFormState> {
+  const session = await getSession()
+  if (!session) return { ok: false, message: 'Anda harus masuk terlebih dahulu.' }
+
+  const validasi = profilDelegasiSchema.safeParse(Object.fromEntries(formData))
+  if (!validasi.success) {
+    return { ok: false, message: 'Periksa kembali isian delegasi.', errors: validasi.error.flatten().fieldErrors }
+  }
+
+  try {
+    return await runWithFreshActor({ email: session.user.email, role: session.user.role }, async (db) => {
+      const boleh = await panitiaYangBolehDiisi(
+        session.user.role,
+        session.user.email,
+        validasi.data.panitiaSafariDaerahId,
+        db,
+      )
+      if (!boleh) {
+        return { ok: false, message: 'Akun Anda hanya boleh menambah delegasi Panitia Safari Daerahnya sendiri.' }
+      }
+      await createDelegasi(validasi.data, db)
+      revalidatePath('/dashboard/fresh/jurnal')
+      return { ok: true, message: 'Delegasi tersimpan.' }
+    })
+  } catch {
+    return { ok: false, message: 'Gagal menyimpan delegasi. Periksa koneksi DB dev.' }
   }
 }

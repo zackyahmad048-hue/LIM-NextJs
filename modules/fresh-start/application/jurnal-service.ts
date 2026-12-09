@@ -203,10 +203,6 @@ export async function createDelegasi(input: DelegasiBaruInput, db: FreshDb = fre
   return db.delegasiSafariRamadan.create({ data: input })
 }
 
-export async function updateProfilDelegasi(id: string, input: DelegasiBaruInput, db: FreshDb = freshPrisma) {
-  return db.delegasiSafariRamadan.update({ where: { id }, data: input })
-}
-
 export async function findDelegasiById(id: string, db: FreshDb = freshPrisma) {
   return db.delegasiSafariRamadan.findUnique({
     where: { id },
