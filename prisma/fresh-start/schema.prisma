@@ -3,8 +3,9 @@
 // Migration path: buat RLS policy, sync data ke production database.
 
 generator client {
-  provider = "prisma-client-js"
-  output   = "../generated/fresh-start-client"
+  provider      = "prisma-client-js"
+  output        = "../generated/fresh-start-client"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
