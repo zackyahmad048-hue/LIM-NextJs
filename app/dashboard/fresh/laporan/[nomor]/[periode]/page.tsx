@@ -16,6 +16,7 @@ import { LaporanForm } from '@/modules/fresh-start/presentation/components/lapor
 import { saveLaporanAction } from '@/modules/fresh-start/presentation/actions/save-laporan.action'
 import { kirimLaporanAction } from '@/modules/fresh-start/presentation/actions/kirim-laporan.action'
 import { prosesLaporanAction } from '@/modules/fresh-start/presentation/actions/proses-laporan.action'
+import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 
 type Props = {
   params: Promise<{ nomor: string; periode: string }>
@@ -36,14 +37,19 @@ export default async function LaporanDetailPage({ params }: Props) {
   if (!session) return <EmptyState title="Tidak ada akses" description="Anda harus masuk terlebih dahulu." />
 
   const boleh = await bisaIsiPanitiaManaPun(session.user.role)
-  const akun = boleh ? null : await findAkunByEmail(session.user.email)
-  const panitiaSendiriId = akun?.panitiaSafariDaerahId ?? undefined
-
-  const [semuaPanitia, laporan] = await Promise.all([
-    listPanitiaSafari(),
-    // Non-pengelola hanya melihat laporan panitianya; pengelola ambil yang terakhir diubah.
-    findLaporan(nomor, periode, panitiaSendiriId),
-  ])
+  const { semuaPanitia, laporan, panitiaSendiriId } = await runWithFreshActor(
+    { email: session.user.email, role: session.user.role },
+    async (db) => {
+      const akun = boleh ? null : await findAkunByEmail(session.user.email, db)
+      const panitiaSendiriId = akun?.panitiaSafariDaerahId ?? undefined
+      const [semua, lap] = await Promise.all([
+        listPanitiaSafari(db),
+        // Non-pengelola hanya melihat laporan panitianya; pengelola ambil yang terakhir diubah.
+        findLaporan(nomor, periode, panitiaSendiriId, db),
+      ])
+      return { semuaPanitia: semua, laporan: lap, panitiaSendiriId }
+    },
+  )
 
   const panitia = boleh
     ? semuaPanitia

@@ -6,6 +6,7 @@ import { listPanitiaSafari } from '@/modules/fresh-start/application/laporan-ser
 import { listAkun } from '@/modules/fresh-start/application/akun-service'
 import { simpanAkunAction } from '@/modules/fresh-start/presentation/actions/simpan-akun.action'
 import { AkunForm } from '@/modules/fresh-start/presentation/components/akun-form'
+import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 
 export default async function FreshAkunPage() {
   const session = await getSession()
@@ -14,7 +15,10 @@ export default async function FreshAkunPage() {
     return <EmptyState title="Tidak ada akses" description="Hanya Owner yang boleh memetakan akun ke panitia." />
   }
 
-  const [akun, panitia] = await Promise.all([listAkun(), listPanitiaSafari()])
+  const [akun, panitia] = await runWithFreshActor(
+    { email: session.user.email, role: session.user.role },
+    (db) => Promise.all([listAkun(db), listPanitiaSafari(db)]),
+  )
 
   return (
     <div className="space-y-6">

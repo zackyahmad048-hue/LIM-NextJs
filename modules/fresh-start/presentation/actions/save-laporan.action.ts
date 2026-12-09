@@ -13,6 +13,7 @@ import {
 import type { LaporanFormState } from '@/modules/fresh-start/presentation/laporan-form.types'
 import { panitiaYangBolehDiisi } from '@/modules/fresh-start/application/panitia-akses'
 import { catatAudit } from '@/modules/fresh-start/application/audit-service'
+import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 
 export async function saveLaporanAction(
   nomor: NomorLaporan,
@@ -31,28 +32,30 @@ export async function saveLaporanAction(
     return { ok: false, message: 'Periksa kembali isian laporan.', errors: validasi.error.flatten().fieldErrors }
   }
 
-  const boleh = await panitiaYangBolehDiisi(session.user.role, session.user.email, validasi.data.panitiaSafariDaerahId)
-  if (!boleh) {
-    await catatAudit({
-      action: 'ACCESS_DENIED',
-      actorEmail: session.user.email,
-      entity: 'Laporan',
-      entityId: validasi.data.panitiaSafariDaerahId || 'unknown',
-      metadata: { nomor },
-    })
-    return { ok: false, message: 'Akun Anda hanya boleh mengisi laporan Panitia Safari Daerahnya sendiri.' }
-  }
-
   try {
-    switch (nomor) {
-      case 1: await saveLaporan1(laporanSchemas[1].parse(raw), session.user.id); break
-      case 2: await saveLaporan2(laporanSchemas[2].parse(raw), session.user.id); break
-      case 3: await saveLaporan3(laporanSchemas[3].parse(raw), session.user.id); break
-      case 4: await saveLaporan4(laporanSchemas[4].parse(raw), session.user.id); break
-      case 5: await saveLaporan5(laporanSchemas[5].parse(raw), session.user.id); break
-    }
-    revalidatePath(`/dashboard/fresh/laporan/${nomor}`)
-    return { ok: true, message: 'Laporan tersimpan.' }
+    return await runWithFreshActor({ email: session.user.email, role: session.user.role }, async (db) => {
+      const boleh = await panitiaYangBolehDiisi(session.user.role, session.user.email, validasi.data.panitiaSafariDaerahId, db)
+      if (!boleh) {
+        await catatAudit({
+          action: 'ACCESS_DENIED',
+          actorEmail: session.user.email,
+          entity: 'Laporan',
+          entityId: validasi.data.panitiaSafariDaerahId || 'unknown',
+          metadata: { nomor },
+        }, db)
+        return { ok: false, message: 'Akun Anda hanya boleh mengisi laporan Panitia Safari Daerahnya sendiri.' }
+      }
+
+      switch (nomor) {
+        case 1: await saveLaporan1(laporanSchemas[1].parse(raw), session.user.id, db); break
+        case 2: await saveLaporan2(laporanSchemas[2].parse(raw), session.user.id, db); break
+        case 3: await saveLaporan3(laporanSchemas[3].parse(raw), session.user.id, db); break
+        case 4: await saveLaporan4(laporanSchemas[4].parse(raw), session.user.id, db); break
+        case 5: await saveLaporan5(laporanSchemas[5].parse(raw), session.user.id, db); break
+      }
+      revalidatePath(`/dashboard/fresh/laporan/${nomor}`)
+      return { ok: true, message: 'Laporan tersimpan.' }
+    })
   } catch {
     return { ok: false, message: 'Gagal menyimpan laporan. Periksa koneksi DB dev.' }
   }

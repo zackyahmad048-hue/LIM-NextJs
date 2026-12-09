@@ -5,6 +5,7 @@ import { getSession } from '@/lib/auth'
 import { simpanAkunSchema } from '@/modules/fresh-start/domain/akun.schema'
 import { simpanAkun } from '@/modules/fresh-start/application/akun-service'
 import { catatAudit } from '@/modules/fresh-start/application/audit-service'
+import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 import type { LaporanFormState } from '@/modules/fresh-start/presentation/laporan-form.types'
 
 export async function simpanAkunAction(
@@ -21,16 +22,18 @@ export async function simpanAkunAction(
   }
 
   try {
-    const akun = await simpanAkun(validasi.data)
-    await catatAudit({
-      action: 'AKUN_DIPETAKAN',
-      actorEmail: session.user.email,
-      entity: 'Akun',
-      entityId: akun.id,
-      metadata: {
-        jenisAkun: validasi.data.jenisAkun,
-        panitiaSafariDaerahId: validasi.data.panitiaSafariDaerahId,
-      },
+    await runWithFreshActor({ email: session.user.email, role: session.user.role }, async (db) => {
+      const akun = await simpanAkun(validasi.data, db)
+      await catatAudit({
+        action: 'AKUN_DIPETAKAN',
+        actorEmail: session.user.email,
+        entity: 'Akun',
+        entityId: akun.id,
+        metadata: {
+          jenisAkun: validasi.data.jenisAkun,
+          panitiaSafariDaerahId: validasi.data.panitiaSafariDaerahId,
+        },
+      }, db)
     })
     revalidatePath('/dashboard/fresh/akun')
     revalidatePath('/dashboard/fresh/laporan')

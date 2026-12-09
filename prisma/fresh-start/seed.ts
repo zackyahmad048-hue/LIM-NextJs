@@ -1,4 +1,5 @@
 import { freshPrisma } from '@/modules/fresh-start/infrastructure/fresh-prisma'
+import { runWithFreshBypass } from '@/modules/fresh-start/infrastructure/fresh-actor'
 import { KODE_INDEKS, type KodeIndeksRow } from './seed-data'
 
 // Urutkan secara topologi: PP dulu, lalu turunan
@@ -28,12 +29,14 @@ function topologicalSort(rows: KodeIndeksRow[]): KodeIndeksRow[] {
 }
 
 async function main() {
+  // Seed berjalan di luar request: satu-satunya jalur sah memakai bypass RLS.
+  await runWithFreshBypass(async (db) => {
   console.log('🌱 Starting fresh-start seed...')
 
   console.log(`📊 Seeding ${KODE_INDEKS.length} kode indeks kepanliaian...`)
 
   // Hapus data lama
-  await freshPrisma.panitiaSafariDaerah.deleteMany()
+  await db.panitiaSafariDaerah.deleteMany()
   console.log('🗑️  Deleted existing panitia')
 
   // Urutkan: PP dulu (tanpa parent), lalu turunan
@@ -41,7 +44,7 @@ async function main() {
 
   // Buat semua dulu tanpa parentId
   for (const row of sorted) {
-    await freshPrisma.panitiaSafariDaerah.create({
+    await db.panitiaSafariDaerah.create({
       data: {
         kodeIndeks: row.kodeIndeks,
         nama: row.nama,
@@ -54,12 +57,12 @@ async function main() {
 
   // Sekarang update parentId semua yang punya parent
   for (const row of sorted.filter(r => r.parentKode)) {
-    const parent = await freshPrisma.panitiaSafariDaerah.findUnique({
+    const parent = await db.panitiaSafariDaerah.findUnique({
       where: { kodeIndeks: row.parentKode! },
       select: { id: true },
     })
     if (parent) {
-      await freshPrisma.panitiaSafariDaerah.update({
+      await db.panitiaSafariDaerah.update({
         where: { kodeIndeks: row.kodeIndeks },
         data: { parentId: parent.id },
       })
@@ -68,8 +71,9 @@ async function main() {
   console.log('🔗 parentId terupdate untuk hierarki')
 
   // Verifikasi
-  const count = await freshPrisma.panitiaSafariDaerah.count()
+  const count = await db.panitiaSafariDaerah.count()
   console.log(`📈 Total PanitiaSafariDaerah di DB: ${count}`)
+  })
 }
 
 main()
