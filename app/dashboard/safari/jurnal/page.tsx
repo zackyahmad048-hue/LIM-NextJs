@@ -23,6 +23,31 @@ export default async function SafariJurnalPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField label="Delegasi ID" name="delegasiId"><input name="delegasiId" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
             <FormField label="Tanggal" name="tanggal"><input name="tanggal" type="date" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
+            <FormField label="Jenis Kegiatan" name="jenisKegiatan">
+              <select name="jenisKegiatan" required className="w-full rounded-md border bg-transparent px-3 py-2">
+                <option value="">Pilih jenis kegiatan</option>
+                <optgroup label="Kegiatan Prioritas">
+                  <option value="KULTUM">Kultum usai Tarawih</option>
+                  <option value="MUASAROH">Muasyaroh</option>
+                </optgroup>
+                <optgroup label="Kegiatan Penunjang">
+                  <option value="IMAM_TARAWIH">Imam Tarawih</option>
+                  <option value="TPQ_MADIN">TPQ / Madin</option>
+                  <option value="NGAJI_KUPING">Ngaji Kuping</option>
+                  <option value="KUPPUR_HAI">Kuliah Subuh (Kulsub)</option>
+                  <option value="ZIARAH">Ziarah</option>
+                  <option value="BAKTIF_SOSIAL">Bakti Sosial</option>
+                  <option value="KEGIATAN_LAINNYA">Kegiatan Lainnya</option>
+                </optgroup>
+              </select>
+            </FormField>
+            <FormField label="Lokasi" name="lokasi">
+              <select name="lokasi" required className="w-full rounded-md border bg-transparent px-3 py-2">
+                <option value="">Pilih lokasi</option>
+                <option value="TITIK_MUKIM">Titik Mukim</option>
+                <option value="TITIK_DAKWAH">Titik Dakwah</option>
+              </select>
+            </FormField>
             <FormField label="Jumlah jamaah (ops.)" name="jumlahJamaah"><input name="jumlahJamaah" type="number" min={0} className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
           </div>
           <div className="space-y-4">
@@ -40,7 +65,10 @@ export default async function SafariJurnalPage() {
                 <div>
                   <p className="font-medium">{new Date(j.tanggal).toLocaleDateString('id-ID')} · delegasi {j.delegasiId}</p>
                   <p className="text-muted-foreground">{j.kegiatan}</p>
-                  {j.jumlahJamaah !== null && <p className="text-xs text-muted-foreground">Jamaah: {j.jumlahJamaah}</p>}
+                  <p className="text-xs text-muted-foreground">
+                    {j.jenisKegiatan} · {j.lokasi}
+                    {j.jumlahJamaah !== null && ` · Jamaah: ${j.jumlahJamaah}`}
+                  </p>
                 </div>
                 <TransitionButton action={approveJurnalAction} id={j.delegasiId} fieldName="delegasiId" label="Approve" />
               </li>

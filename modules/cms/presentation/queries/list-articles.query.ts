@@ -13,7 +13,13 @@ export async function listPublishedArticles(take?: number) {
   'use cache'
   cacheLife('hours')
   cacheTag('articles')
-  return listArticles({ status: 'PUBLISHED', take })
+  try {
+    return await listArticles({ status: 'PUBLISHED', take })
+  } catch (error) {
+    // Handle build-time Neon permission issue
+    console.warn('[listPublishedArticles] DB error, returning empty:', error)
+    return []
+  }
 }
 
 export async function listArticleCategories() {

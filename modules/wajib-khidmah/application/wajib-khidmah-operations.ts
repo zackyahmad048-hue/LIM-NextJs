@@ -1,14 +1,18 @@
 export {
   listPenugasan,
   getPenugasanById,
+  createPenugasanRecord,
   listLaporan,
   getLaporanById,
   submitLaporanRecord,
+  submitAbsensiRecord,
   createEvaluasiKasusRecord,
   listEvaluasiKasus,
   createEvaluasiIndukRecord,
   listEvaluasiInduk,
   reviewPermohonanRecord,
   createPermohonanGuruBantuRecord,
+  listTahunAjaran,
+  updateJadwalTahunAjaranRecord,
   type WkActor,
 } from '@/modules/wajib-khidmah/infrastructure/wajib-khidmah.service'

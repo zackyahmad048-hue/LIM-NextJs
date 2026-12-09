@@ -1026,13 +1026,13 @@
           "catatanEvaluasi"
         ]
       },
-      "SafariTitik": {
+      "SafariTitikMukim": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string"
           },
-          "namaTitik": {
+          "nama": {
             "type": "string"
           },
           "alamat": {
@@ -1050,6 +1050,12 @@
           "desa": {
             "type": "string"
           },
+          "dusun": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "picNama": {
             "type": [
               "string",
@@ -1057,6 +1063,91 @@
             ]
           },
           "picNoHp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kapasitas": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "nama",
+          "alamat",
+          "provinsi",
+          "kabupaten",
+          "kecamatan",
+          "desa",
+          "dusun",
+          "picNama",
+          "picNoHp",
+          "kapasitas",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "SafariTitikDakwah": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nama": {
+            "type": "string"
+          },
+          "alamat": {
+            "type": "string"
+          },
+          "provinsi": {
+            "type": "string"
+          },
+          "kabupaten": {
+            "type": "string"
+          },
+          "kecamatan": {
+            "type": "string"
+          },
+          "desa": {
+            "type": "string"
+          },
+          "dusun": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tipeDakwah": {
+            "type": "string",
+            "enum": [
+              "MASJID",
+              "MUSHOLA",
+              "LANGGAR",
+              "LAINNYA"
+            ]
+          },
+          "picNama": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "picNoHp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "titikMukimId": {
             "type": [
               "string",
               "null"
@@ -1073,14 +1164,17 @@
         },
         "required": [
           "id",
-          "namaTitik",
+          "nama",
           "alamat",
           "provinsi",
           "kabupaten",
           "kecamatan",
           "desa",
+          "dusun",
+          "tipeDakwah",
           "picNama",
           "picNoHp",
+          "titikMukimId",
           "createdAt",
           "updatedAt"
         ]
@@ -1091,7 +1185,10 @@
           "id": {
             "type": "string"
           },
-          "titikId": {
+          "titikMukimId": {
+            "type": "string"
+          },
+          "titikDakwahId": {
             "type": "string"
           },
           "userId": {
@@ -1124,6 +1221,17 @@
               "null"
             ]
           },
+          "kategoriDelegasi": {
+            "type": "string",
+            "enum": [
+              "WAJIB",
+              "NORMAL",
+              "QODLO"
+            ]
+          },
+          "sertifikasiAlQuran": {
+            "type": "boolean"
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
@@ -1135,13 +1243,16 @@
         },
         "required": [
           "id",
-          "titikId",
+          "titikMukimId",
+          "titikDakwahId",
           "userId",
           "namaLengkap",
           "noHp",
           "asalPondok",
           "status",
           "alasanGugur",
+          "kategoriDelegasi",
+          "sertifikasiAlQuran",
           "createdAt",
           "updatedAt"
         ]
@@ -1162,6 +1273,27 @@
           "kegiatan": {
             "type": "string"
           },
+          "jenisKegiatan": {
+            "type": "string",
+            "enum": [
+              "KULTUM",
+              "MUASAROH",
+              "IMAM_TARAWIH",
+              "TPQ_MADIN",
+              "NGAJI_KUPING",
+              "KUPPUR_HAI",
+              "ZIARAH",
+              "BAKTIF_SOSIAL",
+              "KEGIATAN_LAINNYA"
+            ]
+          },
+          "lokasi": {
+            "type": "string",
+            "enum": [
+              "TITIK_MUKIM",
+              "TITIK_DAKWAH"
+            ]
+          },
           "jumlahJamaah": {
             "type": [
               "integer",
@@ -1174,6 +1306,16 @@
               "null"
             ]
           },
+          "dikirimKePusat": {
+            "type": "boolean"
+          },
+          "tanggalDikirim": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
@@ -1184,8 +1326,12 @@
           "delegasiId",
           "tanggal",
           "kegiatan",
+          "jenisKegiatan",
+          "lokasi",
           "jumlahJamaah",
           "catatan",
+          "dikirimKePusat",
+          "tanggalDikirim",
           "createdAt"
         ]
       },
@@ -1240,10 +1386,10 @@
           "createdAt"
         ]
       },
-      "SafariCreateTitikRequest": {
+      "SafariCreateTitikMukimRequest": {
         "type": "object",
         "properties": {
-          "namaTitik": {
+          "nama": {
             "type": "string",
             "minLength": 2,
             "maxLength": 200
@@ -1268,6 +1414,10 @@
             "type": "string",
             "minLength": 2
           },
+          "dusun": {
+            "type": "string",
+            "maxLength": 100
+          },
           "picNama": {
             "type": "string",
             "maxLength": 200
@@ -1275,10 +1425,14 @@
           "picNoHp": {
             "type": "string",
             "maxLength": 30
+          },
+          "kapasitas": {
+            "type": "integer",
+            "exclusiveMinimum": 0
           }
         },
         "required": [
-          "namaTitik",
+          "nama",
           "alamat",
           "provinsi",
           "kabupaten",
@@ -1286,10 +1440,10 @@
           "desa"
         ]
       },
-      "SafariUpdateTitikRequest": {
+      "SafariUpdateTitikMukimRequest": {
         "type": "object",
         "properties": {
-          "namaTitik": {
+          "nama": {
             "type": "string",
             "minLength": 2,
             "maxLength": 200
@@ -1314,6 +1468,10 @@
             "type": "string",
             "minLength": 2
           },
+          "dusun": {
+            "type": "string",
+            "maxLength": 100
+          },
           "picNama": {
             "type": "string",
             "maxLength": 200
@@ -1321,13 +1479,137 @@
           "picNoHp": {
             "type": "string",
             "maxLength": 30
+          },
+          "kapasitas": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          }
+        }
+      },
+      "SafariCreateTitikDakwahRequest": {
+        "type": "object",
+        "properties": {
+          "nama": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "alamat": {
+            "type": "string",
+            "minLength": 5
+          },
+          "provinsi": {
+            "type": "string",
+            "minLength": 2
+          },
+          "kabupaten": {
+            "type": "string",
+            "minLength": 2
+          },
+          "kecamatan": {
+            "type": "string",
+            "minLength": 2
+          },
+          "desa": {
+            "type": "string",
+            "minLength": 2
+          },
+          "dusun": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "tipeDakwah": {
+            "type": "string",
+            "enum": [
+              "MASJID",
+              "MUSHOLA",
+              "LANGGAR",
+              "LAINNYA"
+            ]
+          },
+          "picNama": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "picNoHp": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "titikMukimId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nama",
+          "alamat",
+          "provinsi",
+          "kabupaten",
+          "kecamatan",
+          "desa"
+        ]
+      },
+      "SafariUpdateTitikDakwahRequest": {
+        "type": "object",
+        "properties": {
+          "nama": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "alamat": {
+            "type": "string",
+            "minLength": 5
+          },
+          "provinsi": {
+            "type": "string",
+            "minLength": 2
+          },
+          "kabupaten": {
+            "type": "string",
+            "minLength": 2
+          },
+          "kecamatan": {
+            "type": "string",
+            "minLength": 2
+          },
+          "desa": {
+            "type": "string",
+            "minLength": 2
+          },
+          "dusun": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "tipeDakwah": {
+            "type": "string",
+            "enum": [
+              "MASJID",
+              "MUSHOLA",
+              "LANGGAR",
+              "LAINNYA"
+            ]
+          },
+          "picNama": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "picNoHp": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "titikMukimId": {
+            "type": "string"
           }
         }
       },
       "SafariCreateDelegasiRequest": {
         "type": "object",
         "properties": {
-          "titikId": {
+          "titikMukimId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "titikDakwahId": {
             "type": "string",
             "minLength": 1
           },
@@ -1348,10 +1630,22 @@
           "asalPondok": {
             "type": "string",
             "maxLength": 200
+          },
+          "kategoriDelegasi": {
+            "type": "string",
+            "enum": [
+              "WAJIB",
+              "NORMAL",
+              "QODLO"
+            ]
+          },
+          "sertifikasiAlQuran": {
+            "type": "boolean"
           }
         },
         "required": [
-          "titikId",
+          "titikMukimId",
+          "titikDakwahId",
           "userId",
           "namaLengkap",
           "noHp"
@@ -1380,6 +1674,27 @@
             "type": "string",
             "minLength": 5
           },
+          "jenisKegiatan": {
+            "type": "string",
+            "enum": [
+              "KULTUM",
+              "MUASAROH",
+              "IMAM_TARAWIH",
+              "TPQ_MADIN",
+              "NGAJI_KUPING",
+              "KUPPUR_HAI",
+              "ZIARAH",
+              "BAKTIF_SOSIAL",
+              "KEGIATAN_LAINNYA"
+            ]
+          },
+          "lokasi": {
+            "type": "string",
+            "enum": [
+              "TITIK_MUKIM",
+              "TITIK_DAKWAH"
+            ]
+          },
           "jumlahJamaah": {
             "type": "integer",
             "minimum": 0
@@ -1392,7 +1707,9 @@
         "required": [
           "delegasiId",
           "tanggal",
-          "kegiatan"
+          "kegiatan",
+          "jenisKegiatan",
+          "lokasi"
         ]
       },
       "SafariCreateLaporanSidakRequest": {
@@ -5231,12 +5548,12 @@
         }
       }
     },
-    "/safari/titik": {
+    "/safari/titik-mukim": {
       "get": {
         "tags": [
           "Safari"
         ],
-        "summary": "Daftar titik safari",
+        "summary": "Daftar titik mukim",
         "security": [
           {
             "BearerAuth": []
@@ -5286,7 +5603,15 @@
               "type": "string"
             },
             "required": false,
-            "name": "titikId",
+            "name": "titikMukimId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "titikDakwahId",
             "in": "query"
           },
           {
@@ -5331,7 +5656,7 @@
                     "data": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/SafariTitik"
+                        "$ref": "#/components/schemas/SafariTitikMukim"
                       }
                     },
                     "requestId": {
@@ -5379,7 +5704,7 @@
         "tags": [
           "Safari"
         ],
-        "summary": "Buat titik safari",
+        "summary": "Buat titik mukim",
         "security": [
           {
             "BearerAuth": []
@@ -5405,7 +5730,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SafariCreateTitikRequest"
+                "$ref": "#/components/schemas/SafariCreateTitikMukimRequest"
               }
             }
           }
@@ -5425,7 +5750,7 @@
                       ]
                     },
                     "data": {
-                      "$ref": "#/components/schemas/SafariTitik"
+                      "$ref": "#/components/schemas/SafariTitikMukim"
                     },
                     "requestId": {
                       "type": "string"
@@ -5475,12 +5800,12 @@
         }
       }
     },
-    "/safari/titik/{id}": {
+    "/safari/titik-mukim/{id}": {
       "get": {
         "tags": [
           "Safari"
         ],
-        "summary": "Detail titik safari",
+        "summary": "Detail titik mukim",
         "security": [
           {
             "BearerAuth": []
@@ -5528,7 +5853,7 @@
                       ]
                     },
                     "data": {
-                      "$ref": "#/components/schemas/SafariTitik"
+                      "$ref": "#/components/schemas/SafariTitikMukim"
                     },
                     "requestId": {
                       "type": "string"
@@ -5581,7 +5906,7 @@
         "tags": [
           "Safari"
         ],
-        "summary": "Ubah titik safari",
+        "summary": "Ubah titik mukim",
         "security": [
           {
             "BearerAuth": []
@@ -5617,7 +5942,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SafariUpdateTitikRequest"
+                "$ref": "#/components/schemas/SafariUpdateTitikMukimRequest"
               }
             }
           }
@@ -5637,7 +5962,481 @@
                       ]
                     },
                     "data": {
-                      "$ref": "#/components/schemas/SafariTitik"
+                      "$ref": "#/components/schemas/SafariTitikMukim"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/safari/titik-dakwah": {
+      "get": {
+        "tags": [
+          "Safari"
+        ],
+        "summary": "Daftar titik dakwah",
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "CookieAuth": []
+          }
+        ],
+        "x-lim-auth": {
+          "roles": [
+            "OWNER",
+            "ADMIN_BIDANG_SAFARI",
+            "PW",
+            "PC",
+            "PANITIA_SAFARI_DAERAH",
+            "DELEGASI_SAFARI_DAERAH"
+          ],
+          "scope": "global",
+          "permissions": [
+            "safari:read"
+          ]
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "default": 1
+            },
+            "required": false,
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "titikMukimId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "titikDakwahId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "delegasiId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "provinsi",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "kabupaten",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SafariTitikDakwah"
+                      }
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMeta"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Safari"
+        ],
+        "summary": "Buat titik dakwah",
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "CookieAuth": []
+          }
+        ],
+        "x-lim-auth": {
+          "roles": [
+            "OWNER",
+            "ADMIN_BIDANG_SAFARI",
+            "PW",
+            "PC",
+            "DELEGASI_SAFARI_DAERAH"
+          ],
+          "scope": "global",
+          "permissions": [
+            "safari:write"
+          ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SafariCreateTitikDakwahRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/SafariTitikDakwah"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/safari/titik-dakwah/{id}": {
+      "get": {
+        "tags": [
+          "Safari"
+        ],
+        "summary": "Detail titik dakwah",
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "CookieAuth": []
+          }
+        ],
+        "x-lim-auth": {
+          "roles": [
+            "OWNER",
+            "ADMIN_BIDANG_SAFARI",
+            "PW",
+            "PC",
+            "PANITIA_SAFARI_DAERAH",
+            "DELEGASI_SAFARI_DAERAH"
+          ],
+          "scope": "global",
+          "permissions": [
+            "safari:read"
+          ]
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/SafariTitikDakwah"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Safari"
+        ],
+        "summary": "Ubah titik dakwah",
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "CookieAuth": []
+          }
+        ],
+        "x-lim-auth": {
+          "roles": [
+            "OWNER",
+            "ADMIN_BIDANG_SAFARI",
+            "PW",
+            "PC",
+            "DELEGASI_SAFARI_DAERAH"
+          ],
+          "scope": "global",
+          "permissions": [
+            "safari:write"
+          ]
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SafariUpdateTitikDakwahRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/SafariTitikDakwah"
                     },
                     "requestId": {
                       "type": "string"
@@ -5752,7 +6551,15 @@
               "type": "string"
             },
             "required": false,
-            "name": "titikId",
+            "name": "titikMukimId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "titikDakwahId",
             "in": "query"
           },
           {
@@ -6109,7 +6916,15 @@
               "type": "string"
             },
             "required": false,
-            "name": "titikId",
+            "name": "titikMukimId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "titikDakwahId",
             "in": "query"
           },
           {
@@ -6491,7 +7306,15 @@
               "type": "string"
             },
             "required": false,
-            "name": "titikId",
+            "name": "titikMukimId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "titikDakwahId",
             "in": "query"
           },
           {

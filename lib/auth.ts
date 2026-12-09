@@ -5,6 +5,7 @@ import { apiKey } from '@better-auth/api-key'
 import { prisma } from '@/lib/prisma'
 import { checkModulePermission, requireModulePermission } from '@/modules/authorization/application/guard'
 import { loadAuthzSubject } from '@/lib/auth-subject'
+import { runWithTenantContext, tenantContextFromSubject } from '@/lib/tenant-context'
 import type { AuthzDecision, PermissionAction } from '@/modules/authorization/domain/permissions'
 import type { LIMSession } from '@/types/auth'
 
@@ -113,10 +114,6 @@ export async function getCurrentUser() {
 }
 
 export async function runWithSessionTenant<T>(session: LIMSession, fn: () => Promise<T>): Promise<T> {
-  const [{ runWithTenantContext, tenantContextFromSubject }, { loadAuthzSubject }] = await Promise.all([
-    import('@/lib/tenant-context'),
-    import('@/lib/auth-subject'),
-  ])
   const subject = await loadAuthzSubject(session.user)
   return runWithTenantContext(tenantContextFromSubject(subject), fn)
 }

@@ -3,11 +3,11 @@
 
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createAbsensiSchema } from '@/modules/wajib-khidmah/domain/absensi.types'
-import { submitAbsensi, SubmitAbsensiError } from '@/modules/wajib-khidmah/application/submit-absensi'
-import { PrismaAbsensiRepository } from '@/modules/wajib-khidmah/infrastructure/prisma-absensi.repository'
+import { submitAbsensiRecord } from '@/modules/wajib-khidmah/application/wajib-khidmah-operations'
 import type { ActionResult } from '@/types/api'
 import type { AbsensiHarian } from '@/generated/client'
 import type { LIMSession } from '@/types/auth'
+import { ApiError } from '@/lib/api/errors'
 
 export async function submitAbsensiAction(
   formData: FormData
@@ -28,22 +28,27 @@ export async function submitAbsensiAction(
 
   const decision = await authorizePage(session, 'wajib-khidmah', 'create')
   if (!decision.allowed) {
-    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul wajib-khidmah.', code: 'FORBIDDEN' }
+    return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul wajib-kidmah.', code: 'FORBIDDEN' }
   }
   return runWithSessionTenant(session, async () => {
     const headersList = await (await import('next/headers')).headers()
     const ipAddress = headersList.get('x-forwarded-for')?.split(',')[0]?.trim() || '127.0.0.1'
 
     try {
-      const repo = new PrismaAbsensiRepository()
-      const result = await submitAbsensi(repo, parsedForm.data, session, ipAddress)
+      const result = await submitAbsensiRecord({
+        ...parsedForm.data,
+        tanggal: new Date(parsedForm.data.tanggal),
+      }, {
+        userId: session.user.id,
+        role: session.user.role,
+        accountType: session.user.accountType,
+        ipAddress,
+      })
       ;(await import('next/cache')).revalidatePath('/dashboard/wajib-khidmah/laporan', 'page')
       return { success: true, data: result }
     } catch (error) {
       console.error('[submitAbsensiAction] Error:', error)
-      if (error instanceof SubmitAbsensiError) {
-        return { success: false, error: error.message }
-      }
+      if (error instanceof ApiError) return { success: false, error: error.message, code: error.code }
       return { success: false, error: 'Gagal mengirim absensi' }
     }
   })

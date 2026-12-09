@@ -32,13 +32,13 @@ menyebut docs/adr/: tanyakan lokasi yang dipakai sebelum menulis ADR.
 
 ## KEPUTUSAN (diisi pemilik proyek)
 K1: IYA — PAC dijadikan role & unit baru di bawah PC, lewat ADR.
-K2:
-K3:
-K4:
-K5:
-K6:
-K7:
-K8:
+K2: Ya — laporan perkembangan Wajib Khidmah 2x sebulan (PKO hal. 61), data mingguan lama dipertahankan (tidak dihapus).
+K3: TIM_WAJIB_KHIDMAH mencatat hasil seleksi guru bantu (role DOSEN sudah tidak ada, ADR-008).
+K4: Laporan kegiatan untuk program kerja Safari Ramadan (PKO hal. 29).
+K5: Jadwal pendaftaran & seleksi lembaga dikonfigurasi per tahun ajaran (batas pendaftaran + tanggal seleksi disimpan sebagai data, bukan dicocokkan paksa ke satu bulan Hijriah).
+K6: Ya, PSR Pusat = ADMIN_BIDANG_SAFARI.
+K7: Laporan keuangan tidak dibuat untuk web app, hanya untuk internal.
+K8: Untuk Pesantren Ramadan; koordinator melalui penugasan, bukan role baru.
 K9: Disetujui — hak akses fitur baru di tabel §5 disetujui.
 
 ---

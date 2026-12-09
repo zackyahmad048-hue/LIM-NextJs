@@ -1,10 +1,12 @@
 // app/dashboard/page.tsx
 import { DashboardContent } from "@/components/dashboard/dashboard-content";
+import { OwnerDashboardOverview } from "@/components/dashboard/owner-dashboard-overview";
 import { getSession, runWithSessionTenant } from "@/lib/auth";
 import { canAccessModule } from "@/modules/authentication/domain/permissions";
 import { getDashboardKPIAction } from "@/modules/shared/presentation/actions/get-dashboard-kpi.action";
 import { getTaskQueueAction } from "@/modules/shared/presentation/actions/get-task-queue.action";
 import { getLetterFlowData } from "@/modules/shared/application/get-letter-flow";
+import { getOwnerDashboardExtras } from "@/modules/shared/application/get-owner-dashboard-extras";
 import { getPrayerScheduleData } from "@/modules/shared/application/get-prayer-schedule";
 import { keHijri } from "@/modules/falak/application/kalender-tanggal";
 import type { Role } from "@/generated/client";
@@ -45,7 +47,7 @@ const moduleCards = [
     module: "safari",
     title: "Safari Ramadan",
     description: "Titik, delegasi & jurnal harian",
-    href: "/dashboard/safari/titik",
+    href: "/dashboard/safari",
   },
   {
     module: "pesantren-ramadan",
@@ -115,12 +117,14 @@ export default async function DashboardPage() {
     taskQueueResult,
     letterFlowResult,
     prayerScheduleResult,
+    ownerExtras,
   ] = await runWithSessionTenant(session, async () => {
     return Promise.all([
       getDashboardKPIAction(),
       getTaskQueueAction(),
       getLetterFlowData(),
       getPrayerScheduleData(),
+      role === "OWNER" ? getOwnerDashboardExtras() : Promise.resolve(null),
     ]);
   });
 
@@ -141,6 +145,21 @@ export default async function DashboardPage() {
   const taskQueue = taskQueueResult.success && taskQueueResult.data
     ? taskQueueResult.data.rows
     : undefined;
+
+  if (role === "OWNER" && ownerExtras) {
+    return (
+      <OwnerDashboardOverview
+        name={session.user.name ?? session.user.email ?? "Owner"}
+        email={session.user.email ?? "-"}
+        gregorian={gregorian}
+        hijriLabel={hijriLabel}
+        refreshedAt={refreshedAt}
+        kpis={kpis}
+        taskQueue={taskQueue}
+        extras={ownerExtras}
+      />
+    );
+  }
 
   return (
     <DashboardContent

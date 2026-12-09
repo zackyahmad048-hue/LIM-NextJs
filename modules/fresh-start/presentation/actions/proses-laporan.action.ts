@@ -1,0 +1,95 @@
+'use server'
+
+import { revalidatePath } from 'next/cache'
+import { getSession } from '@/lib/auth'
+import { freshPrisma } from '@/modules/fresh-start/infrastructure/fresh-prisma'
+import type { NomorLaporan } from '@/modules/fresh-start/domain/laporan.schema'
+import type { LaporanFormState } from '@/modules/fresh-start/presentation/laporan-form.types'
+import { catatAudit } from '@/modules/fresh-start/application/audit-service'
+import { bisaIsiPanitiaManaPun } from '@/modules/fresh-start/application/panitia-akses'
+
+type LaporanRecord = {
+  id: string
+  status: 'DRAFT' | 'DIKIRIM' | 'DITERIMA' | 'DITOLAK'
+  panitiaSafariDaerahId: string | null
+}
+
+type LaporanSelect = {
+  id: true
+  status: true
+  panitiaSafariDaerahId: true
+}
+
+export async function prosesLaporanAction(
+  nomor: NomorLaporan,
+  panitiaSafariDaerahId: string,
+  periode: string,
+  action: 'TERIMA' | 'TOLAK',
+  _prev: LaporanFormState,
+  catatan?: string,
+): Promise<LaporanFormState> {
+  const session = await getSession()
+  if (!session) return { ok: false, message: 'Anda harus masuk terlebih dahulu.' }
+
+  const boleh = await bisaIsiPanitiaManaPun(session.user.role)
+  if (!boleh) {
+    return { ok: false, message: 'Hanya role pengelola yang bisa memproses laporan.' }
+  }
+
+  const LAPORAN_MODELS = {
+    1: freshPrisma.laporanSafariI,
+    2: freshPrisma.laporanSafariII,
+    3: freshPrisma.laporanSafariIII,
+    4: freshPrisma.laporanSafariIV,
+    5: freshPrisma.laporanSafariV,
+  }
+
+  const model = LAPORAN_MODELS[nomor] as unknown as {
+    findFirst: (args: {
+      where: { panitiaSafariDaerahId: string; periode: string }
+      select: LaporanSelect
+    }) => Promise<LaporanRecord | null>
+    update: (args: {
+      where: { id: string }
+      data: { status: 'DITERIMA' | 'DITOLAK'; catatanPenerimaan?: string }
+    }) => Promise<void>
+  }
+
+  // Kunci unik laporan adalah (panitia, periode) — periode saja bisa milik panitia lain.
+  const record = await model.findFirst({
+    where: { panitiaSafariDaerahId, periode },
+    select: {
+      id: true,
+      status: true,
+      panitiaSafariDaerahId: true,
+    },
+  })
+
+  if (!record) {
+    return { ok: false, message: 'Laporan tidak ditemukan.' }
+  }
+  if (record.status !== 'DIKIRIM') {
+    return { ok: false, message: `Laporan berstatus ${record.status}; hanya DIKIRIM yang bisa diproses.` }
+  }
+
+  try {
+    await model.update({
+      where: { id: record.id },
+      data: {
+        status: action as 'DITERIMA' | 'DITOLAK',
+        catatanPenerimaan: catatan,
+      },
+    })
+    await catatAudit({
+      action: action === 'TERIMA' ? 'LAPORAN_DITERIMA' : 'LAPORAN_DITOLAK',
+      actorEmail: session.user.email,
+      entity: 'Laporan',
+      entityId: record.id,
+      metadata: { nomor, periode, panitiaSafariDaerahId, catatan },
+    })
+    revalidatePath(`/dashboard/fresh/laporan/${nomor}`)
+    return { ok: true, message: `Laporan berhasil ${action === 'TERIMA' ? 'diterima' : 'ditolak'}.` }
+  } catch {
+    return { ok: false, message: 'Gagal memproses laporan. Periksa koneksi DB dev.' }
+  }
+}

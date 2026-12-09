@@ -1,11 +1,16 @@
-import { Prisma, type Role, type StatusHonor } from '@/generated/client'
+import { Prisma, type Role, type StatusHonor, type StatusAbsensi } from '@/generated/client'
+import { randomUUID } from 'node:crypto'
 import { prisma } from '@/lib/prisma'
+import { auth } from '@/lib/auth'
 import { ApiError } from '@/lib/api/errors'
+import { createUserAccount, UserError } from '@/modules/authentication/application/create-user'
 import type { AuthzSubject } from '@/modules/authorization/domain/permissions'
 import { getWkActionsForRole } from '@/modules/authorization/domain/matrix'
 import { buildRiwayatReview } from '@/modules/wajib-khidmah/domain/permohonan-review.rules'
 import type { ReviewPermohonanInput } from '@/modules/wajib-khidmah/domain/permohonan-review.schema'
 import type { SubmitPermohonanGuruBantuInput } from '@/modules/wajib-khidmah/domain/permohonan-guru-bantu.schema'
+import type { CreatePenugasanInput } from '@/modules/wajib-khidmah/domain/penugasan.schema'
+import type { UpdateJadwalTahunAjaranInput } from '@/modules/wajib-khidmah/domain/tahun-ajaran.schema'
 
 export type WkActor = AuthzSubject & { ipAddress?: string; name?: string }
 
@@ -14,10 +19,10 @@ function assertCan(subject: AuthzSubject, action: 'read' | 'create' | 'update' |
   if (!allowed.includes(action)) throw new ApiError('FORBIDDEN', 'Anda tidak memiliki izin untuk aksi ini', 403)
 }
 
-// shortcut: scoping berbasis relasi user pada penugasan/lembaga; PW/PC belum dipetakan ke unit wilayah spesifik karena model belum menyimpan scope wilayah eksplisit.
+// shortcut: scoping berbasis relasi user pada penugasan/lembaga; PW/PC dibatasi ke penugasan yang mereka pegang mandat pengawasnya.
 async function penugasanScope(subject: AuthzSubject): Promise<Prisma.PenugasanWhereInput> {
   if (subject.role === 'OWNER' || subject.role === 'TIM_WAJIB_KHIDMAH') return {}
-  if (subject.role === 'PW' || subject.role === 'PC') return {} // shortcut: butuh scope wilayah
+  if (subject.role === 'PW' || subject.role === 'PC') return { mandatPengawasId: subject.userId }
   if (subject.role === 'GURU_BANTU') {
     const profile = await prisma.guruBantuProfile.findUnique({ where: { userId: subject.userId }, select: { id: true } })
     if (!profile) return { id: '__none__' }
@@ -33,8 +38,68 @@ async function penugasanScope(subject: AuthzSubject): Promise<Prisma.PenugasanWh
 
 async function laporanScope(subject: AuthzSubject): Promise<Prisma.LaporanMingguanWhereInput> {
   if (subject.role === 'OWNER' || subject.role === 'TIM_WAJIB_KHIDMAH') return {}
-  if (subject.role === 'PW' || subject.role === 'PC') return {} // shortcut: butuh scope wilayah
+  if (subject.role === 'PW' || subject.role === 'PC') return { penugasan: { mandatPengawasId: subject.userId } }
   return { pelaporId: subject.userId }
+}
+
+// --- Penugasan (pembuatan oleh pusat setelah seleksi) ---
+export async function createPenugasanRecord(input: CreatePenugasanInput, actor: WkActor) {
+  assertCan(actor, 'create')
+  if (actor.role !== 'OWNER' && actor.role !== 'TIM_WAJIB_KHIDMAH') {
+    throw new ApiError('FORBIDDEN', 'Hanya Owner atau Tim Wajib Khidmah yang dapat membuat penugasan', 403)
+  }
+
+  const [guruBantu, lembaga] = await Promise.all([
+    prisma.guruBantuProfile.findUnique({ where: { id: input.guruBantuId }, select: { id: true } }),
+    prisma.lembaga.findUnique({ where: { id: input.lembagaId }, select: { id: true, unitId: true, status: true } }),
+  ])
+  if (!guruBantu) throw new ApiError('NOT_FOUND', 'Profil guru bantu tidak ditemukan', 404)
+  if (!lembaga) throw new ApiError('NOT_FOUND', 'Lembaga tidak ditemukan', 404)
+  if (lembaga.status !== 'MITRA_AKTIF') {
+    throw new ApiError('CONFLICT', 'Lembaga belum berstatus mitra aktif', 409)
+  }
+
+  if (input.mandatPengawasId) {
+    const pengawas = await prisma.user.findFirst({
+      where: { id: input.mandatPengawasId, deletedAt: null },
+      select: { role: true },
+    })
+    if (!pengawas || (pengawas.role !== 'PW' && pengawas.role !== 'PC')) {
+      throw new ApiError('VALIDATION_ERROR', 'Mandat pengawas hanya untuk akun PW atau PC', 422)
+    }
+  }
+
+  return prisma.$transaction(async (tx) => {
+    const created = await tx.penugasan.create({
+      data: {
+        guruBantuId: input.guruBantuId,
+        lembagaId: input.lembagaId,
+        dosenPenanggungId: input.dosenPenanggungId,
+        unitId: input.unitId ?? lembaga.unitId ?? undefined,
+        tanggalMulai: input.tanggalMulai,
+        tanggalSeleksi: input.tanggalSeleksi,
+        mandatPengawasId: input.mandatPengawasId,
+        targetJamaahMingguan: input.targetJamaahMingguan,
+        status: 'DIAKTIFKAN',
+        createdById: actor.userId,
+      },
+    })
+    await tx.auditLog.create({
+      data: {
+        userId: actor.userId,
+        action: 'PENUGASAN_CREATED',
+        entity: 'Penugasan',
+        entityId: created.id,
+        metadata: {
+          guruBantuId: input.guruBantuId,
+          lembagaId: input.lembagaId,
+          mandatPengawasId: input.mandatPengawasId ?? null,
+        },
+        ipAddress: actor.ipAddress,
+      },
+    })
+    return created
+  })
 }
 
 // --- Penugasan ---
@@ -197,6 +262,88 @@ export async function submitLaporanRecord(input: {
   return laporan
 }
 
+// --- Absensi Harian ---
+export async function submitAbsensiRecord(input: {
+  penugasanId: string
+  tanggal: Date
+  status: StatusAbsensi
+  jumlahJamaah?: number | null
+  keterangan?: string | null
+}, actor: WkActor) {
+  if (actor.role !== 'GURU_BANTU' && actor.role !== 'LEMBAGA_EKSTERNAL') {
+    throw new ApiError('FORBIDDEN', 'Hanya Guru Bantu atau Lembaga Eksternal yang dapat mengirim absensi', 403)
+  }
+
+  const penugasan = await prisma.penugasan.findUnique({
+    where: { id: input.penugasanId },
+    include: { lembaga: true, guruBantu: true },
+  })
+  if (!penugasan) throw new ApiError('NOT_FOUND', 'Penugasan tidak ditemukan', 404)
+
+  if (penugasan.lembaga.status !== 'MITRA_AKTIF') {
+    throw new ApiError('CONFLICT', 'Lembaga tidak memenuhi syarat', 409)
+  }
+  if (actor.role === 'GURU_BANTU' && penugasan.guruBantu.userId !== actor.userId) {
+    throw new ApiError('FORBIDDEN', 'Anda tidak memiliki akses ke penugasan ini', 403)
+  }
+  if (actor.role === 'LEMBAGA_EKSTERNAL' && penugasan.lembaga.userId !== actor.userId) {
+    throw new ApiError('FORBIDDEN', 'Anda tidak memiliki akses ke penugasan ini', 403)
+  }
+  if (penugasan.status !== 'DIAKTIFKAN') {
+    throw new ApiError('CONFLICT', `Penugasan tidak aktif (status: ${penugasan.status})`, 409)
+  }
+
+  const start = new Date(input.tanggal)
+  start.setHours(0, 0, 0, 0)
+  const end = new Date(input.tanggal)
+  end.setHours(23, 59, 59, 999)
+
+  const existing = await prisma.absensiHarian.findFirst({
+    where: {
+      penugasanId: input.penugasanId,
+      userId: actor.userId,
+      tanggal: { gte: start, lte: end },
+    },
+  })
+
+  const absensi = existing
+    ? await prisma.absensiHarian.update({
+        where: { id: existing.id },
+        data: {
+          status: input.status,
+          jumlahJamaah: input.jumlahJamaah ?? null,
+          keterangan: input.keterangan ?? null,
+        },
+      })
+    : await prisma.absensiHarian.create({
+        data: {
+          penugasanId: input.penugasanId,
+          userId: actor.userId,
+          tanggal: input.tanggal,
+          status: input.status,
+          jumlahJamaah: input.jumlahJamaah ?? null,
+          keterangan: input.keterangan ?? null,
+        },
+      })
+
+  await prisma.auditLog.create({
+    data: {
+      userId: actor.userId,
+      action: 'ABSENSI_HARIAN_SUBMITTED',
+      entity: 'AbsensiHarian',
+      entityId: absensi.id,
+      metadata: {
+        penugasanId: input.penugasanId,
+        tanggal: input.tanggal.toISOString().slice(0, 10),
+        status: input.status,
+      },
+      ipAddress: actor.ipAddress,
+    },
+  })
+
+  return absensi
+}
+
 // --- Evaluasi Kasus ---
 export async function createEvaluasiKasusRecord(input: {
   penugasanId: string
@@ -314,7 +461,7 @@ export async function reviewPermohonanRecord(input: ReviewPermohonanInput, actor
 
   const permohonan = await prisma.permohonanGuruBantu.findUnique({
     where: { id: input.permohonanId },
-    include: { lembaga: true },
+    include: { lembaga: true, tahunAjaran: true },
   })
   if (!permohonan) throw new ApiError('NOT_FOUND', 'Permohonan tidak ditemukan', 404)
   if (permohonan.statusPermohonan !== 'DIAJUKAN') {
@@ -322,13 +469,38 @@ export async function reviewPermohonanRecord(input: ReviewPermohonanInput, actor
   }
 
   const tahunAjaran =
+    permohonan.tahunAjaran ??
     (await prisma.tahunAjaran.findFirst({ where: { isActive: true } })) ??
     (await prisma.tahunAjaran.findFirst({ orderBy: { tahunMulai: 'desc' } }))
   if (!tahunAjaran) throw new ApiError('CONFLICT', 'Tahun ajaran belum tersedia', 409)
 
   const approved = input.action === 'approve'
 
-  return prisma.$transaction(async (tx) => {
+  // Akun LEMBAGA_EKSTERNAL dibuat saat approve. Password acak tidak pernah dibagikan;
+  // pengguna membuat password sendiri lewat tautan reset.
+  let lembagaUserId: string | undefined
+  let userCreated = false
+  if (approved && !permohonan.lembaga?.userId) {
+    if (!input.email) throw new ApiError('VALIDATION_ERROR', 'Email lembaga wajib diisi saat menyetujui', 422)
+    try {
+      const user = await createUserAccount({
+        name: permohonan.namaLembagaPendidikan,
+        email: input.email,
+        password: randomUUID(),
+        role: 'LEMBAGA_EKSTERNAL',
+        accountType: 'ORGANIZATIONAL',
+      })
+      lembagaUserId = user.id
+      userCreated = true
+    } catch (error) {
+      if (error instanceof UserError) throw new ApiError('CONFLICT', error.message, 409)
+      throw error
+    }
+    await auth.api.requestPasswordReset({ body: { email: input.email, redirectTo: '/reset-password' } })
+  }
+
+  try {
+    return await prisma.$transaction(async (tx) => {
     let lembagaId = permohonan.lembagaId
 
     if (!lembagaId) {
@@ -347,12 +519,16 @@ export async function reviewPermohonanRecord(input: ReviewPermohonanInput, actor
           kabupaten: permohonan.kabupatenKota,
           kategori: 'EKSTERNAL',
           status: approved ? 'MITRA_AKTIF' : 'CALON',
+          userId: lembagaUserId,
           catatanKhusus: input.catatan ?? null,
         },
       })
       lembagaId = lembaga.id
     } else if (approved) {
-      await tx.lembaga.update({ where: { id: lembagaId }, data: { status: 'MITRA_AKTIF' } })
+      await tx.lembaga.update({
+        where: { id: lembagaId },
+        data: { status: 'MITRA_AKTIF', ...(lembagaUserId ? { userId: lembagaUserId } : {}) },
+      })
     }
 
     // Guard status di dalam transaksi: dua reviewer bersamaan tidak boleh memproses ulang.
@@ -405,12 +581,75 @@ export async function reviewPermohonanRecord(input: ReviewPermohonanInput, actor
 
     return updated
   })
+  } catch (error) {
+    // Compensasi: jika transaksi gagal setelah user LEMBAGA_EKSTERNAL dibuat,
+    // hapus user yatim agar tidak ada akun tanpa lembaga.
+    if (userCreated && lembagaUserId) {
+      await prisma.user.delete({ where: { id: lembagaUserId } }).catch(() => {})
+    }
+    throw error
+  }
 }
 
 // --- Permohonan Guru Bantu (submit publik, tanpa login) ---
 export async function createPermohonanGuruBantuRecord(input: SubmitPermohonanGuruBantuInput) {
+  const tahunAjaran = await prisma.tahunAjaran.findFirst({ where: { isActive: true } })
+
+  // K5: jadwal pendaftaran per tahun ajaran. Null = belum dibatasi.
+  if (tahunAjaran) {
+    const now = new Date()
+    if (tahunAjaran.tanggalBukaPendaftaran && now < tahunAjaran.tanggalBukaPendaftaran) {
+      throw new ApiError('CONFLICT', 'Pendaftaran belum dibuka', 409)
+    }
+    if (tahunAjaran.tanggalTutupPendaftaran && now > tahunAjaran.tanggalTutupPendaftaran) {
+      throw new ApiError('CONFLICT', 'Pendaftaran sudah ditutup', 409)
+    }
+  }
+
   return prisma.permohonanGuruBantu.create({
-    data: { ...input, statusPermohonan: 'DIAJUKAN' },
+    data: { ...input, tahunAjaranId: tahunAjaran?.id, statusPermohonan: 'DIAJUKAN' },
     select: { id: true, createdAt: true },
+  })
+}
+
+// --- Tahun Ajaran: jadwal pendaftaran & seleksi (K5) ---
+export async function listTahunAjaran(actor: WkActor) {
+  assertCan(actor, 'read')
+  return prisma.tahunAjaran.findMany({ orderBy: { tahunMulai: 'desc' } })
+}
+
+export async function updateJadwalTahunAjaranRecord(input: UpdateJadwalTahunAjaranInput, actor: WkActor) {
+  assertCan(actor, 'update')
+  if (actor.role !== 'OWNER' && actor.role !== 'TIM_WAJIB_KHIDMAH') {
+    throw new ApiError('FORBIDDEN', 'Hanya Owner atau Tim Wajib Khidmah yang dapat mengatur jadwal', 403)
+  }
+
+  const existing = await prisma.tahunAjaran.findUnique({ where: { id: input.tahunAjaranId }, select: { id: true } })
+  if (!existing) throw new ApiError('NOT_FOUND', 'Tahun ajaran tidak ditemukan', 404)
+
+  return prisma.$transaction(async (tx) => {
+    const updated = await tx.tahunAjaran.update({
+      where: { id: input.tahunAjaranId },
+      data: {
+        tanggalBukaPendaftaran: input.tanggalBukaPendaftaran ?? null,
+        tanggalTutupPendaftaran: input.tanggalTutupPendaftaran ?? null,
+        tanggalSeleksiLembaga: input.tanggalSeleksiLembaga ?? null,
+      },
+    })
+    await tx.auditLog.create({
+      data: {
+        userId: actor.userId,
+        action: 'JADWAL_TAHUN_AJARAN_UPDATED',
+        entity: 'TahunAjaran',
+        entityId: updated.id,
+        metadata: {
+          tanggalBukaPendaftaran: updated.tanggalBukaPendaftaran,
+          tanggalTutupPendaftaran: updated.tanggalTutupPendaftaran,
+          tanggalSeleksiLembaga: updated.tanggalSeleksiLembaga,
+        },
+        ipAddress: actor.ipAddress,
+      },
+    })
+    return updated
   })
 }

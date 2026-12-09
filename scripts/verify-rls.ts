@@ -1,5 +1,5 @@
 // Verifies RLS on the DB behind DATABASE_URL (must be the runtime role, e.g. lim_app).
-// Checks: role is not bypassing RLS, 13 tenant tables have FORCE RLS + 4 policies,
+// Checks: role is not bypassing RLS, every tenant table has FORCE RLS + 4 tenant policies,
 // and row visibility/insert/delete behave per policy. All fixture rows are rolled back.
 // Usage: bun scripts/verify-rls.ts
 import { PrismaClient, Prisma } from '@/generated/client'
@@ -7,7 +7,9 @@ import { PrismaClient, Prisma } from '@/generated/client'
 const TENANT_TABLES = [
   'DaerahBinaan', 'DelegasiSafari', 'EvaluasiInduk', 'EvaluasiKasus', 'KontenDakwah',
   'LaporanMingguan', 'Lembaga', 'Letter', 'Penugasan', 'PenugasanPesantren',
-  'PermohonanGuruBantu', 'SekolahMitra', 'TitikSafari',
+  'PermohonanGuruBantu', 'SekolahMitra',
+  'TitikMukim', 'TitikDakwah', 'Laporan5', 'JurnalHarianSafari', 'ApprovalJurnal',
+  'LaporanSidak', 'DelegasiMediator', 'DelegasiBasecamp', 'Mediator', 'Basecamp',
 ]
 
 const failures: string[] = []
@@ -34,6 +36,11 @@ const L3 = 'rls_verify_lembaga_unit2'  // unitId U2, createdBy B
 const LT1 = 'rls_verify_letter_public'
 const LT2 = 'rls_verify_letter_deleted'
 const LT3 = 'rls_verify_letter_noslug'
+const TM1 = 'rls_verify_titik_mukim_1'  // unitId U1
+const TM2 = 'rls_verify_titik_mukim_2'  // unitId U2
+const TD1 = 'rls_verify_titik_dakwah_1' // unitId U1
+const DG1 = 'rls_verify_delegasi_a'     // unitId U1, userId USER_A
+const JR1 = 'rls_verify_jurnal_a'       // delegasi DG1
 const FIXTURE_PREFIX = 'rls_verify_'
 
 type Tx = Prisma.TransactionClient
@@ -42,6 +49,18 @@ async function setScope(tx: Tx, scope: string | null, unitId: string | null = nu
   await tx.$executeRaw`SELECT set_config('app.scope', ${scope}, true)`
   await tx.$executeRaw`SELECT set_config('app.unit_id', ${unitId}, true)`
   await tx.$executeRaw`SELECT set_config('app.user_id', ${userId}, true)`
+}
+
+async function visibleTitikMukim(tx: Tx) {
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "TitikMukim" WHERE id IN (${TM1}, ${TM2}) ORDER BY id`
+  return rows.map((r) => r.id)
+}
+
+async function visibleJurnal(tx: Tx) {
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "JurnalHarianSafari" WHERE id = ${JR1}`
+  return rows.map((r) => r.id)
 }
 
 async function visibleLembaga(tx: Tx) {
@@ -62,14 +81,16 @@ async function main() {
     SELECT c.relname, c.relrowsecurity, c.relforcerowsecurity
     FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
     WHERE n.nspname = 'public' AND c.relname = ANY(${TENANT_TABLES})`
-  check('all 13 tenant tables have FORCE RLS', [tables.filter((t) => t.relrowsecurity && t.relforcerowsecurity).length, tables.length], [13, 13])
+  check('every tenant table has FORCE RLS', [tables.filter((t) => t.relrowsecurity && t.relforcerowsecurity).length, tables.length], [TENANT_TABLES.length, TENANT_TABLES.length])
 
-  const policies = await prisma.$queryRaw<{ tablename: string; count: bigint }[]>`
-    SELECT tablename, count(*) AS count FROM pg_policies
-    WHERE schemaname = 'public' AND tablename = ANY(${TENANT_TABLES})
-    GROUP BY tablename`
-  const perTable = Object.fromEntries(policies.map((p) => [p.tablename, Number(p.count)]))
-  check('4 policies on every tenant table', TENANT_TABLES.filter((t) => perTable[t] !== 4), [])
+  const policies = await prisma.$queryRaw<{ policyname: string }[]>`
+    SELECT policyname FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = ANY(${TENANT_TABLES})`
+  const policyNames = new Set(policies.map((p) => p.policyname))
+  const expectedPolicies = TENANT_TABLES.flatMap((t) =>
+    ['select', 'insert', 'update', 'delete'].map((cmd) => `${t}_tenant_${cmd}`),
+  )
+  check('4 tenant policies on every tenant table', expectedPolicies.filter((n) => !policyNames.has(n)), [])
 
   try {
     await prisma.$transaction(async (tx) => {
@@ -88,6 +109,15 @@ async function main() {
         (${LT1}, 'KELUAR', 'PUSAT', 'Publik', 'isi', 'rls-verify-public', ${USER_A}, ${U1}, now(), NULL),
         (${LT2}, 'KELUAR', 'PUSAT', 'Terhapus', 'isi', 'rls-verify-deleted', ${USER_A}, ${U1}, now(), now()),
         (${LT3}, 'KELUAR', 'PUSAT', 'Tanpa slug', 'isi', NULL, ${USER_A}, ${U1}, now(), NULL)`
+      await tx.$executeRaw`INSERT INTO "TitikMukim"(id, "nama", "alamat", provinsi, kabupaten, kecamatan, desa, "unitId", "updatedAt") VALUES
+        (${TM1}, 'TM 1', 'Alamat', 'Jawa Timur', 'Surabaya', 'Kec', 'Desa', ${U1}, now()),
+        (${TM2}, 'TM 2', 'Alamat', 'Jawa Timur', 'Sidoarjo', 'Kec', 'Desa', ${U2}, now())`
+      await tx.$executeRaw`INSERT INTO "TitikDakwah"(id, "nama", "alamat", provinsi, kabupaten, kecamatan, desa, "unitId", "updatedAt") VALUES
+        (${TD1}, 'TD 1', 'Alamat', 'Jawa Timur', 'Surabaya', 'Kec', 'Desa', ${U1}, now())`
+      await tx.$executeRaw`INSERT INTO "DelegasiSafari"(id, "titikMukimId", "titikDakwahId", "userId", "namaLengkap", "noHp", "unitId", "updatedAt") VALUES
+        (${DG1}, ${TM1}, ${TD1}, ${USER_A}, 'Delegasi A', '0812', ${U1}, now())`
+      await tx.$executeRaw`INSERT INTO "JurnalHarianSafari"(id, "delegasiId", tanggal, kegiatan, "jenisKegiatan", lokasi, "updatedAt") VALUES
+        (${JR1}, ${DG1}, now(), 'Kultum', 'KULTUM', 'TITIK_MUKIM', now())`
 
       await setScope(tx, null)
       check('no context: Lembaga invisible', (await visibleLembaga(tx)).length, 0)
@@ -105,6 +135,16 @@ async function main() {
 
       await setScope(tx, 'SELF', null, USER_A)
       check('SELF: sees own created row only', await visibleLembaga(tx), [L1])
+      check('SELF: delegate sees own jurnal', await visibleJurnal(tx), [JR1])
+      await setScope(tx, null)
+      check('no context: TitikMukim invisible', (await visibleTitikMukim(tx)).length, 0)
+      check('no context: Jurnal invisible', (await visibleJurnal(tx)).length, 0)
+      await setScope(tx, 'UNIT', U1)
+      check('UNIT 1: sees own TitikMukim only', await visibleTitikMukim(tx), [TM1])
+      await setScope(tx, 'UNIT', U2)
+      check('UNIT 2: sees own TitikMukim only', await visibleTitikMukim(tx), [TM2])
+      await setScope(tx, 'PUSAT')
+      check('PUSAT: sees all TitikMukim', (await visibleTitikMukim(tx)).length, 2)
 
       await setScope(tx, 'PUBLIC')
       check('PUBLIC: no Lembaga access', (await visibleLembaga(tx)).length, 0)
@@ -147,7 +187,11 @@ async function main() {
       SELECT (SELECT count(*) FROM "Lembaga" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
            + (SELECT count(*) FROM "Letter" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
            + (SELECT count(*) FROM "User" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
-           + (SELECT count(*) FROM "UnitOrganisasi" WHERE id LIKE ${FIXTURE_PREFIX + '%'}) AS n`
+           + (SELECT count(*) FROM "UnitOrganisasi" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
+           + (SELECT count(*) FROM "TitikMukim" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
+           + (SELECT count(*) FROM "TitikDakwah" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
+           + (SELECT count(*) FROM "DelegasiSafari" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
+           + (SELECT count(*) FROM "JurnalHarianSafari" WHERE id LIKE ${FIXTURE_PREFIX + '%'}) AS n`
   })
   check('fixtures rolled back', Number(leftovers[0].n), 0)
 

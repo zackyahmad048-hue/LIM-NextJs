@@ -14,7 +14,7 @@ export const submitLaporanSchema = z.object({
     .number()
     .int('Periode minggu harus bilangan bulat')
     .min(1, 'Periode minggu minimal 1')
-    .max(53, 'Periode minggu maksimal 53')
+    .max(26, 'Periode minggu maksimal 26 (laporan 2x sebulan)')
     .finite('Periode minggu tidak valid'),
 
   periodeTahun: z

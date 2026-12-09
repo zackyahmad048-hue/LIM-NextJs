@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  async redirects() {
+    return [
+      // Old TitikSafari route was split into titik-mukim + titik-dakwah.
+      { source: '/dashboard/safari/titik/:path*', destination: '/dashboard/safari', permanent: false },
+    ]
+  },
   images: {
     qualities: [75],
   },

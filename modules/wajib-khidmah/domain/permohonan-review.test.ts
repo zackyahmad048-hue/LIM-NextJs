@@ -4,13 +4,32 @@ import { buildRiwayatReview } from './permohonan-review.rules'
 
 describe('reviewPermohonanSchema', () => {
   it('accepts approve without catatan', () => {
-    const r = reviewPermohonanSchema.safeParse({ permohonanId: 'p1', action: 'approve' })
+    const r = reviewPermohonanSchema.safeParse({ permohonanId: 'p1', action: 'approve', email: 'lembaga@contoh.or.id' })
     expect(r.success).toBe(true)
   })
 
   it('rejects unknown action', () => {
     const r = reviewPermohonanSchema.safeParse({ permohonanId: 'p1', action: 'delete' })
     expect(r.success).toBe(false)
+  })
+
+  it('mewajibkan email lembaga saat approve (akun LEMBAGA_EKSTERNAL)', () => {
+    const r = reviewPermohonanSchema.safeParse({ permohonanId: 'p1', action: 'approve' })
+    expect(r.success).toBe(false)
+    if (r.success) return
+    expect(r.error.flatten().fieldErrors).toHaveProperty('email')
+  })
+
+  it('menolak format email tidak valid saat approve', () => {
+    const r = reviewPermohonanSchema.safeParse({ permohonanId: 'p1', action: 'approve', email: 'bukan-email' })
+    expect(r.success).toBe(false)
+    if (r.success) return
+    expect(r.error.flatten().fieldErrors).toHaveProperty('email')
+  })
+
+  it('tidak mewajibkan email saat reject', () => {
+    const r = reviewPermohonanSchema.safeParse({ permohonanId: 'p1', action: 'reject' })
+    expect(r.success).toBe(true)
   })
 })
 
