@@ -19,3 +19,7 @@ _Avoid_: peserta, delegasi (tanpa konteks Safari)
 **Jurnal Harian Safari Ramadan**:
 Catatan kegiatan harian per Delegasi Safari Ramadan, maksimal satu entri per tanggal.
 _Avoid_: laporan mingguan, buku jurnal
+
+**Laporan Safari**:
+Satu dari lima laporan berkala Panitia Safari Daerah selama Ramadan (I–V), berisi butir-butir yang diisi per kolom.
+_Avoid_: laporan mingguan, LPJ
