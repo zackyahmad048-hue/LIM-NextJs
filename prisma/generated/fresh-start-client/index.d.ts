@@ -24,6 +24,11 @@ export type ModulSistem = $Result.DefaultSelection<Prisma.$ModulSistemPayload>
  */
 export type PanitiaSafariDaerah = $Result.DefaultSelection<Prisma.$PanitiaSafariDaerahPayload>
 /**
+ * Model Basecamp
+ * 
+ */
+export type Basecamp = $Result.DefaultSelection<Prisma.$BasecampPayload>
+/**
  * Model DelegasiSafariRamadan
  * 
  */
@@ -101,6 +106,15 @@ export const JenisPondok: {
 export type JenisPondok = (typeof JenisPondok)[keyof typeof JenisPondok]
 
 
+export const StatusBasecamp: {
+  AKTIF: 'AKTIF',
+  TIDAK_AKTIF: 'TIDAK_AKTIF',
+  DISELESAI: 'DISELESAI'
+};
+
+export type StatusBasecamp = (typeof StatusBasecamp)[keyof typeof StatusBasecamp]
+
+
 export const StatusLaporanSafari: {
   DRAFT: 'DRAFT',
   DIKIRIM: 'DIKIRIM',
@@ -123,6 +137,10 @@ export const JenisAkun: typeof $Enums.JenisAkun
 export type JenisPondok = $Enums.JenisPondok
 
 export const JenisPondok: typeof $Enums.JenisPondok
+
+export type StatusBasecamp = $Enums.StatusBasecamp
+
+export const StatusBasecamp: typeof $Enums.StatusBasecamp
 
 export type StatusLaporanSafari = $Enums.StatusLaporanSafari
 
@@ -265,6 +283,16 @@ export class PrismaClient<
     * ```
     */
   get panitiaSafariDaerah(): Prisma.PanitiaSafariDaerahDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.basecamp`: Exposes CRUD operations for the **Basecamp** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Basecamps
+    * const basecamps = await prisma.basecamp.findMany()
+    * ```
+    */
+  get basecamp(): Prisma.BasecampDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.delegasiSafariRamadan`: Exposes CRUD operations for the **DelegasiSafariRamadan** model.
@@ -798,6 +826,7 @@ export namespace Prisma {
   export const ModelName: {
     ModulSistem: 'ModulSistem',
     PanitiaSafariDaerah: 'PanitiaSafariDaerah',
+    Basecamp: 'Basecamp',
     DelegasiSafariRamadan: 'DelegasiSafariRamadan',
     Akun: 'Akun',
     AuditLog: 'AuditLog',
@@ -825,7 +854,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "modulSistem" | "panitiaSafariDaerah" | "delegasiSafariRamadan" | "akun" | "auditLog" | "jurnalHarianSafariRamadan" | "laporanSafariI" | "laporanSafariII" | "laporanSafariIII" | "laporanSafariIV" | "laporanSafariV"
+      modelProps: "modulSistem" | "panitiaSafariDaerah" | "basecamp" | "delegasiSafariRamadan" | "akun" | "auditLog" | "jurnalHarianSafariRamadan" | "laporanSafariI" | "laporanSafariII" | "laporanSafariIII" | "laporanSafariIV" | "laporanSafariV"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -974,6 +1003,80 @@ export namespace Prisma {
           count: {
             args: Prisma.PanitiaSafariDaerahCountArgs<ExtArgs>
             result: $Utils.Optional<PanitiaSafariDaerahCountAggregateOutputType> | number
+          }
+        }
+      }
+      Basecamp: {
+        payload: Prisma.$BasecampPayload<ExtArgs>
+        fields: Prisma.BasecampFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BasecampFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BasecampPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BasecampFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BasecampPayload>
+          }
+          findFirst: {
+            args: Prisma.BasecampFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BasecampPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BasecampFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BasecampPayload>
+          }
+          findMany: {
+            args: Prisma.BasecampFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BasecampPayload>[]
+          }
+          create: {
+            args: Prisma.BasecampCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BasecampPayload>
+          }
+          createMany: {
+            args: Prisma.BasecampCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BasecampCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BasecampPayload>[]
+          }
+          delete: {
+            args: Prisma.BasecampDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BasecampPayload>
+          }
+          update: {
+            args: Prisma.BasecampUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BasecampPayload>
+          }
+          deleteMany: {
+            args: Prisma.BasecampDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BasecampUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BasecampUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BasecampPayload>[]
+          }
+          upsert: {
+            args: Prisma.BasecampUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BasecampPayload>
+          }
+          aggregate: {
+            args: Prisma.BasecampAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBasecamp>
+          }
+          groupBy: {
+            args: Prisma.BasecampGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BasecampGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BasecampCountArgs<ExtArgs>
+            result: $Utils.Optional<BasecampCountAggregateOutputType> | number
           }
         }
       }
@@ -1741,6 +1844,7 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     modulSistem?: ModulSistemOmit
     panitiaSafariDaerah?: PanitiaSafariDaerahOmit
+    basecamp?: BasecampOmit
     delegasiSafariRamadan?: DelegasiSafariRamadanOmit
     akun?: AkunOmit
     auditLog?: AuditLogOmit
@@ -1869,6 +1973,7 @@ export namespace Prisma {
     laporanIV: number
     laporanV: number
     akun: number
+    basecamp: number
   }
 
   export type PanitiaSafariDaerahCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1880,6 +1985,7 @@ export namespace Prisma {
     laporanIV?: boolean | PanitiaSafariDaerahCountOutputTypeCountLaporanIVArgs
     laporanV?: boolean | PanitiaSafariDaerahCountOutputTypeCountLaporanVArgs
     akun?: boolean | PanitiaSafariDaerahCountOutputTypeCountAkunArgs
+    basecamp?: boolean | PanitiaSafariDaerahCountOutputTypeCountBasecampArgs
   }
 
   // Custom InputTypes
@@ -1947,6 +2053,13 @@ export namespace Prisma {
    */
   export type PanitiaSafariDaerahCountOutputTypeCountAkunArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AkunWhereInput
+  }
+
+  /**
+   * PanitiaSafariDaerahCountOutputType without action
+   */
+  export type PanitiaSafariDaerahCountOutputTypeCountBasecampArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BasecampWhereInput
   }
 
 
@@ -3370,6 +3483,7 @@ export namespace Prisma {
     laporanIV?: boolean | PanitiaSafariDaerah$laporanIVArgs<ExtArgs>
     laporanV?: boolean | PanitiaSafariDaerah$laporanVArgs<ExtArgs>
     akun?: boolean | PanitiaSafariDaerah$akunArgs<ExtArgs>
+    basecamp?: boolean | PanitiaSafariDaerah$basecampArgs<ExtArgs>
     _count?: boolean | PanitiaSafariDaerahCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["panitiaSafariDaerah"]>
 
@@ -3419,6 +3533,7 @@ export namespace Prisma {
     laporanIV?: boolean | PanitiaSafariDaerah$laporanIVArgs<ExtArgs>
     laporanV?: boolean | PanitiaSafariDaerah$laporanVArgs<ExtArgs>
     akun?: boolean | PanitiaSafariDaerah$akunArgs<ExtArgs>
+    basecamp?: boolean | PanitiaSafariDaerah$basecampArgs<ExtArgs>
     _count?: boolean | PanitiaSafariDaerahCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PanitiaSafariDaerahIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3440,6 +3555,7 @@ export namespace Prisma {
       laporanIV: Prisma.$LaporanSafariIVPayload<ExtArgs>[]
       laporanV: Prisma.$LaporanSafariVPayload<ExtArgs>[]
       akun: Prisma.$AkunPayload<ExtArgs>[]
+      basecamp: Prisma.$BasecampPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3853,6 +3969,7 @@ export namespace Prisma {
     laporanIV<T extends PanitiaSafariDaerah$laporanIVArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerah$laporanIVArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LaporanSafariIVPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     laporanV<T extends PanitiaSafariDaerah$laporanVArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerah$laporanVArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LaporanSafariVPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     akun<T extends PanitiaSafariDaerah$akunArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerah$akunArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    basecamp<T extends PanitiaSafariDaerah$basecampArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerah$basecampArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BasecampPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4497,6 +4614,30 @@ export namespace Prisma {
   }
 
   /**
+   * PanitiaSafariDaerah.basecamp
+   */
+  export type PanitiaSafariDaerah$basecampArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Basecamp
+     */
+    select?: BasecampSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Basecamp
+     */
+    omit?: BasecampOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BasecampInclude<ExtArgs> | null
+    where?: BasecampWhereInput
+    orderBy?: BasecampOrderByWithRelationInput | BasecampOrderByWithRelationInput[]
+    cursor?: BasecampWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BasecampScalarFieldEnum | BasecampScalarFieldEnum[]
+  }
+
+  /**
    * PanitiaSafariDaerah without action
    */
   export type PanitiaSafariDaerahDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4512,6 +4653,1215 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Basecamp
+   */
+
+  export type AggregateBasecamp = {
+    _count: BasecampCountAggregateOutputType | null
+    _avg: BasecampAvgAggregateOutputType | null
+    _sum: BasecampSumAggregateOutputType | null
+    _min: BasecampMinAggregateOutputType | null
+    _max: BasecampMaxAggregateOutputType | null
+  }
+
+  export type BasecampAvgAggregateOutputType = {
+    kapasitas: number | null
+  }
+
+  export type BasecampSumAggregateOutputType = {
+    kapasitas: number | null
+  }
+
+  export type BasecampMinAggregateOutputType = {
+    id: string | null
+    panitiaSafariDaerahId: string | null
+    nama: string | null
+    alamat: string | null
+    provinsi: string | null
+    kabupaten: string | null
+    kecamatan: string | null
+    dusun: string | null
+    kapasitas: number | null
+    penanggungJawab: string | null
+    noHp: string | null
+    status: $Enums.StatusBasecamp | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type BasecampMaxAggregateOutputType = {
+    id: string | null
+    panitiaSafariDaerahId: string | null
+    nama: string | null
+    alamat: string | null
+    provinsi: string | null
+    kabupaten: string | null
+    kecamatan: string | null
+    dusun: string | null
+    kapasitas: number | null
+    penanggungJawab: string | null
+    noHp: string | null
+    status: $Enums.StatusBasecamp | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type BasecampCountAggregateOutputType = {
+    id: number
+    panitiaSafariDaerahId: number
+    nama: number
+    alamat: number
+    provinsi: number
+    kabupaten: number
+    kecamatan: number
+    dusun: number
+    kapasitas: number
+    penanggungJawab: number
+    noHp: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type BasecampAvgAggregateInputType = {
+    kapasitas?: true
+  }
+
+  export type BasecampSumAggregateInputType = {
+    kapasitas?: true
+  }
+
+  export type BasecampMinAggregateInputType = {
+    id?: true
+    panitiaSafariDaerahId?: true
+    nama?: true
+    alamat?: true
+    provinsi?: true
+    kabupaten?: true
+    kecamatan?: true
+    dusun?: true
+    kapasitas?: true
+    penanggungJawab?: true
+    noHp?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type BasecampMaxAggregateInputType = {
+    id?: true
+    panitiaSafariDaerahId?: true
+    nama?: true
+    alamat?: true
+    provinsi?: true
+    kabupaten?: true
+    kecamatan?: true
+    dusun?: true
+    kapasitas?: true
+    penanggungJawab?: true
+    noHp?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type BasecampCountAggregateInputType = {
+    id?: true
+    panitiaSafariDaerahId?: true
+    nama?: true
+    alamat?: true
+    provinsi?: true
+    kabupaten?: true
+    kecamatan?: true
+    dusun?: true
+    kapasitas?: true
+    penanggungJawab?: true
+    noHp?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type BasecampAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Basecamp to aggregate.
+     */
+    where?: BasecampWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Basecamps to fetch.
+     */
+    orderBy?: BasecampOrderByWithRelationInput | BasecampOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BasecampWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Basecamps from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Basecamps.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Basecamps
+    **/
+    _count?: true | BasecampCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BasecampAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BasecampSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BasecampMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BasecampMaxAggregateInputType
+  }
+
+  export type GetBasecampAggregateType<T extends BasecampAggregateArgs> = {
+        [P in keyof T & keyof AggregateBasecamp]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBasecamp[P]>
+      : GetScalarType<T[P], AggregateBasecamp[P]>
+  }
+
+
+
+
+  export type BasecampGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BasecampWhereInput
+    orderBy?: BasecampOrderByWithAggregationInput | BasecampOrderByWithAggregationInput[]
+    by: BasecampScalarFieldEnum[] | BasecampScalarFieldEnum
+    having?: BasecampScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BasecampCountAggregateInputType | true
+    _avg?: BasecampAvgAggregateInputType
+    _sum?: BasecampSumAggregateInputType
+    _min?: BasecampMinAggregateInputType
+    _max?: BasecampMaxAggregateInputType
+  }
+
+  export type BasecampGroupByOutputType = {
+    id: string
+    panitiaSafariDaerahId: string
+    nama: string
+    alamat: string
+    provinsi: string
+    kabupaten: string
+    kecamatan: string
+    dusun: string | null
+    kapasitas: number
+    penanggungJawab: string | null
+    noHp: string | null
+    status: $Enums.StatusBasecamp
+    createdAt: Date
+    updatedAt: Date
+    _count: BasecampCountAggregateOutputType | null
+    _avg: BasecampAvgAggregateOutputType | null
+    _sum: BasecampSumAggregateOutputType | null
+    _min: BasecampMinAggregateOutputType | null
+    _max: BasecampMaxAggregateOutputType | null
+  }
+
+  type GetBasecampGroupByPayload<T extends BasecampGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BasecampGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BasecampGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BasecampGroupByOutputType[P]>
+            : GetScalarType<T[P], BasecampGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BasecampSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    panitiaSafariDaerahId?: boolean
+    nama?: boolean
+    alamat?: boolean
+    provinsi?: boolean
+    kabupaten?: boolean
+    kecamatan?: boolean
+    dusun?: boolean
+    kapasitas?: boolean
+    penanggungJawab?: boolean
+    noHp?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["basecamp"]>
+
+  export type BasecampSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    panitiaSafariDaerahId?: boolean
+    nama?: boolean
+    alamat?: boolean
+    provinsi?: boolean
+    kabupaten?: boolean
+    kecamatan?: boolean
+    dusun?: boolean
+    kapasitas?: boolean
+    penanggungJawab?: boolean
+    noHp?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["basecamp"]>
+
+  export type BasecampSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    panitiaSafariDaerahId?: boolean
+    nama?: boolean
+    alamat?: boolean
+    provinsi?: boolean
+    kabupaten?: boolean
+    kecamatan?: boolean
+    dusun?: boolean
+    kapasitas?: boolean
+    penanggungJawab?: boolean
+    noHp?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["basecamp"]>
+
+  export type BasecampSelectScalar = {
+    id?: boolean
+    panitiaSafariDaerahId?: boolean
+    nama?: boolean
+    alamat?: boolean
+    provinsi?: boolean
+    kabupaten?: boolean
+    kecamatan?: boolean
+    dusun?: boolean
+    kapasitas?: boolean
+    penanggungJawab?: boolean
+    noHp?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type BasecampOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "panitiaSafariDaerahId" | "nama" | "alamat" | "provinsi" | "kabupaten" | "kecamatan" | "dusun" | "kapasitas" | "penanggungJawab" | "noHp" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["basecamp"]>
+  export type BasecampInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
+  }
+  export type BasecampIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
+  }
+  export type BasecampIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
+  }
+
+  export type $BasecampPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Basecamp"
+    objects: {
+      panitiaSafariDaerah: Prisma.$PanitiaSafariDaerahPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      panitiaSafariDaerahId: string
+      nama: string
+      alamat: string
+      provinsi: string
+      kabupaten: string
+      kecamatan: string
+      dusun: string | null
+      kapasitas: number
+      penanggungJawab: string | null
+      noHp: string | null
+      status: $Enums.StatusBasecamp
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["basecamp"]>
+    composites: {}
+  }
+
+  type BasecampGetPayload<S extends boolean | null | undefined | BasecampDefaultArgs> = $Result.GetResult<Prisma.$BasecampPayload, S>
+
+  type BasecampCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BasecampFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BasecampCountAggregateInputType | true
+    }
+
+  export interface BasecampDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Basecamp'], meta: { name: 'Basecamp' } }
+    /**
+     * Find zero or one Basecamp that matches the filter.
+     * @param {BasecampFindUniqueArgs} args - Arguments to find a Basecamp
+     * @example
+     * // Get one Basecamp
+     * const basecamp = await prisma.basecamp.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BasecampFindUniqueArgs>(args: SelectSubset<T, BasecampFindUniqueArgs<ExtArgs>>): Prisma__BasecampClient<$Result.GetResult<Prisma.$BasecampPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Basecamp that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BasecampFindUniqueOrThrowArgs} args - Arguments to find a Basecamp
+     * @example
+     * // Get one Basecamp
+     * const basecamp = await prisma.basecamp.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BasecampFindUniqueOrThrowArgs>(args: SelectSubset<T, BasecampFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BasecampClient<$Result.GetResult<Prisma.$BasecampPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Basecamp that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BasecampFindFirstArgs} args - Arguments to find a Basecamp
+     * @example
+     * // Get one Basecamp
+     * const basecamp = await prisma.basecamp.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BasecampFindFirstArgs>(args?: SelectSubset<T, BasecampFindFirstArgs<ExtArgs>>): Prisma__BasecampClient<$Result.GetResult<Prisma.$BasecampPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Basecamp that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BasecampFindFirstOrThrowArgs} args - Arguments to find a Basecamp
+     * @example
+     * // Get one Basecamp
+     * const basecamp = await prisma.basecamp.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BasecampFindFirstOrThrowArgs>(args?: SelectSubset<T, BasecampFindFirstOrThrowArgs<ExtArgs>>): Prisma__BasecampClient<$Result.GetResult<Prisma.$BasecampPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Basecamps that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BasecampFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Basecamps
+     * const basecamps = await prisma.basecamp.findMany()
+     * 
+     * // Get first 10 Basecamps
+     * const basecamps = await prisma.basecamp.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const basecampWithIdOnly = await prisma.basecamp.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BasecampFindManyArgs>(args?: SelectSubset<T, BasecampFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BasecampPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Basecamp.
+     * @param {BasecampCreateArgs} args - Arguments to create a Basecamp.
+     * @example
+     * // Create one Basecamp
+     * const Basecamp = await prisma.basecamp.create({
+     *   data: {
+     *     // ... data to create a Basecamp
+     *   }
+     * })
+     * 
+     */
+    create<T extends BasecampCreateArgs>(args: SelectSubset<T, BasecampCreateArgs<ExtArgs>>): Prisma__BasecampClient<$Result.GetResult<Prisma.$BasecampPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Basecamps.
+     * @param {BasecampCreateManyArgs} args - Arguments to create many Basecamps.
+     * @example
+     * // Create many Basecamps
+     * const basecamp = await prisma.basecamp.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BasecampCreateManyArgs>(args?: SelectSubset<T, BasecampCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Basecamps and returns the data saved in the database.
+     * @param {BasecampCreateManyAndReturnArgs} args - Arguments to create many Basecamps.
+     * @example
+     * // Create many Basecamps
+     * const basecamp = await prisma.basecamp.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Basecamps and only return the `id`
+     * const basecampWithIdOnly = await prisma.basecamp.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BasecampCreateManyAndReturnArgs>(args?: SelectSubset<T, BasecampCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BasecampPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Basecamp.
+     * @param {BasecampDeleteArgs} args - Arguments to delete one Basecamp.
+     * @example
+     * // Delete one Basecamp
+     * const Basecamp = await prisma.basecamp.delete({
+     *   where: {
+     *     // ... filter to delete one Basecamp
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BasecampDeleteArgs>(args: SelectSubset<T, BasecampDeleteArgs<ExtArgs>>): Prisma__BasecampClient<$Result.GetResult<Prisma.$BasecampPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Basecamp.
+     * @param {BasecampUpdateArgs} args - Arguments to update one Basecamp.
+     * @example
+     * // Update one Basecamp
+     * const basecamp = await prisma.basecamp.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BasecampUpdateArgs>(args: SelectSubset<T, BasecampUpdateArgs<ExtArgs>>): Prisma__BasecampClient<$Result.GetResult<Prisma.$BasecampPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Basecamps.
+     * @param {BasecampDeleteManyArgs} args - Arguments to filter Basecamps to delete.
+     * @example
+     * // Delete a few Basecamps
+     * const { count } = await prisma.basecamp.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BasecampDeleteManyArgs>(args?: SelectSubset<T, BasecampDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Basecamps.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BasecampUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Basecamps
+     * const basecamp = await prisma.basecamp.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BasecampUpdateManyArgs>(args: SelectSubset<T, BasecampUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Basecamps and returns the data updated in the database.
+     * @param {BasecampUpdateManyAndReturnArgs} args - Arguments to update many Basecamps.
+     * @example
+     * // Update many Basecamps
+     * const basecamp = await prisma.basecamp.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Basecamps and only return the `id`
+     * const basecampWithIdOnly = await prisma.basecamp.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BasecampUpdateManyAndReturnArgs>(args: SelectSubset<T, BasecampUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BasecampPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Basecamp.
+     * @param {BasecampUpsertArgs} args - Arguments to update or create a Basecamp.
+     * @example
+     * // Update or create a Basecamp
+     * const basecamp = await prisma.basecamp.upsert({
+     *   create: {
+     *     // ... data to create a Basecamp
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Basecamp we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BasecampUpsertArgs>(args: SelectSubset<T, BasecampUpsertArgs<ExtArgs>>): Prisma__BasecampClient<$Result.GetResult<Prisma.$BasecampPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Basecamps.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BasecampCountArgs} args - Arguments to filter Basecamps to count.
+     * @example
+     * // Count the number of Basecamps
+     * const count = await prisma.basecamp.count({
+     *   where: {
+     *     // ... the filter for the Basecamps we want to count
+     *   }
+     * })
+    **/
+    count<T extends BasecampCountArgs>(
+      args?: Subset<T, BasecampCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BasecampCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Basecamp.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BasecampAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BasecampAggregateArgs>(args: Subset<T, BasecampAggregateArgs>): Prisma.PrismaPromise<GetBasecampAggregateType<T>>
+
+    /**
+     * Group by Basecamp.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BasecampGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BasecampGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BasecampGroupByArgs['orderBy'] }
+        : { orderBy?: BasecampGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BasecampGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBasecampGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Basecamp model
+   */
+  readonly fields: BasecampFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Basecamp.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BasecampClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    panitiaSafariDaerah<T extends PanitiaSafariDaerahDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerahDefaultArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Basecamp model
+   */
+  interface BasecampFieldRefs {
+    readonly id: FieldRef<"Basecamp", 'String'>
+    readonly panitiaSafariDaerahId: FieldRef<"Basecamp", 'String'>
+    readonly nama: FieldRef<"Basecamp", 'String'>
+    readonly alamat: FieldRef<"Basecamp", 'String'>
+    readonly provinsi: FieldRef<"Basecamp", 'String'>
+    readonly kabupaten: FieldRef<"Basecamp", 'String'>
+    readonly kecamatan: FieldRef<"Basecamp", 'String'>
+    readonly dusun: FieldRef<"Basecamp", 'String'>
+    readonly kapasitas: FieldRef<"Basecamp", 'Int'>
+    readonly penanggungJawab: FieldRef<"Basecamp", 'String'>
+    readonly noHp: FieldRef<"Basecamp", 'String'>
+    readonly status: FieldRef<"Basecamp", 'StatusBasecamp'>
+    readonly createdAt: FieldRef<"Basecamp", 'DateTime'>
+    readonly updatedAt: FieldRef<"Basecamp", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Basecamp findUnique
+   */
+  export type BasecampFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Basecamp
+     */
+    select?: BasecampSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Basecamp
+     */
+    omit?: BasecampOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BasecampInclude<ExtArgs> | null
+    /**
+     * Filter, which Basecamp to fetch.
+     */
+    where: BasecampWhereUniqueInput
+  }
+
+  /**
+   * Basecamp findUniqueOrThrow
+   */
+  export type BasecampFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Basecamp
+     */
+    select?: BasecampSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Basecamp
+     */
+    omit?: BasecampOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BasecampInclude<ExtArgs> | null
+    /**
+     * Filter, which Basecamp to fetch.
+     */
+    where: BasecampWhereUniqueInput
+  }
+
+  /**
+   * Basecamp findFirst
+   */
+  export type BasecampFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Basecamp
+     */
+    select?: BasecampSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Basecamp
+     */
+    omit?: BasecampOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BasecampInclude<ExtArgs> | null
+    /**
+     * Filter, which Basecamp to fetch.
+     */
+    where?: BasecampWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Basecamps to fetch.
+     */
+    orderBy?: BasecampOrderByWithRelationInput | BasecampOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Basecamps.
+     */
+    cursor?: BasecampWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Basecamps from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Basecamps.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Basecamps.
+     */
+    distinct?: BasecampScalarFieldEnum | BasecampScalarFieldEnum[]
+  }
+
+  /**
+   * Basecamp findFirstOrThrow
+   */
+  export type BasecampFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Basecamp
+     */
+    select?: BasecampSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Basecamp
+     */
+    omit?: BasecampOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BasecampInclude<ExtArgs> | null
+    /**
+     * Filter, which Basecamp to fetch.
+     */
+    where?: BasecampWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Basecamps to fetch.
+     */
+    orderBy?: BasecampOrderByWithRelationInput | BasecampOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Basecamps.
+     */
+    cursor?: BasecampWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Basecamps from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Basecamps.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Basecamps.
+     */
+    distinct?: BasecampScalarFieldEnum | BasecampScalarFieldEnum[]
+  }
+
+  /**
+   * Basecamp findMany
+   */
+  export type BasecampFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Basecamp
+     */
+    select?: BasecampSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Basecamp
+     */
+    omit?: BasecampOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BasecampInclude<ExtArgs> | null
+    /**
+     * Filter, which Basecamps to fetch.
+     */
+    where?: BasecampWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Basecamps to fetch.
+     */
+    orderBy?: BasecampOrderByWithRelationInput | BasecampOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Basecamps.
+     */
+    cursor?: BasecampWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Basecamps from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Basecamps.
+     */
+    skip?: number
+    distinct?: BasecampScalarFieldEnum | BasecampScalarFieldEnum[]
+  }
+
+  /**
+   * Basecamp create
+   */
+  export type BasecampCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Basecamp
+     */
+    select?: BasecampSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Basecamp
+     */
+    omit?: BasecampOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BasecampInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Basecamp.
+     */
+    data: XOR<BasecampCreateInput, BasecampUncheckedCreateInput>
+  }
+
+  /**
+   * Basecamp createMany
+   */
+  export type BasecampCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Basecamps.
+     */
+    data: BasecampCreateManyInput | BasecampCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Basecamp createManyAndReturn
+   */
+  export type BasecampCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Basecamp
+     */
+    select?: BasecampSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Basecamp
+     */
+    omit?: BasecampOmit<ExtArgs> | null
+    /**
+     * The data used to create many Basecamps.
+     */
+    data: BasecampCreateManyInput | BasecampCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BasecampIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Basecamp update
+   */
+  export type BasecampUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Basecamp
+     */
+    select?: BasecampSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Basecamp
+     */
+    omit?: BasecampOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BasecampInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Basecamp.
+     */
+    data: XOR<BasecampUpdateInput, BasecampUncheckedUpdateInput>
+    /**
+     * Choose, which Basecamp to update.
+     */
+    where: BasecampWhereUniqueInput
+  }
+
+  /**
+   * Basecamp updateMany
+   */
+  export type BasecampUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Basecamps.
+     */
+    data: XOR<BasecampUpdateManyMutationInput, BasecampUncheckedUpdateManyInput>
+    /**
+     * Filter which Basecamps to update
+     */
+    where?: BasecampWhereInput
+    /**
+     * Limit how many Basecamps to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Basecamp updateManyAndReturn
+   */
+  export type BasecampUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Basecamp
+     */
+    select?: BasecampSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Basecamp
+     */
+    omit?: BasecampOmit<ExtArgs> | null
+    /**
+     * The data used to update Basecamps.
+     */
+    data: XOR<BasecampUpdateManyMutationInput, BasecampUncheckedUpdateManyInput>
+    /**
+     * Filter which Basecamps to update
+     */
+    where?: BasecampWhereInput
+    /**
+     * Limit how many Basecamps to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BasecampIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Basecamp upsert
+   */
+  export type BasecampUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Basecamp
+     */
+    select?: BasecampSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Basecamp
+     */
+    omit?: BasecampOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BasecampInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Basecamp to update in case it exists.
+     */
+    where: BasecampWhereUniqueInput
+    /**
+     * In case the Basecamp found by the `where` argument doesn't exist, create a new Basecamp with this data.
+     */
+    create: XOR<BasecampCreateInput, BasecampUncheckedCreateInput>
+    /**
+     * In case the Basecamp was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BasecampUpdateInput, BasecampUncheckedUpdateInput>
+  }
+
+  /**
+   * Basecamp delete
+   */
+  export type BasecampDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Basecamp
+     */
+    select?: BasecampSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Basecamp
+     */
+    omit?: BasecampOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BasecampInclude<ExtArgs> | null
+    /**
+     * Filter which Basecamp to delete.
+     */
+    where: BasecampWhereUniqueInput
+  }
+
+  /**
+   * Basecamp deleteMany
+   */
+  export type BasecampDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Basecamps to delete
+     */
+    where?: BasecampWhereInput
+    /**
+     * Limit how many Basecamps to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Basecamp without action
+   */
+  export type BasecampDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Basecamp
+     */
+    select?: BasecampSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Basecamp
+     */
+    omit?: BasecampOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BasecampInclude<ExtArgs> | null
   }
 
 
@@ -15342,6 +16692,26 @@ export namespace Prisma {
   export type PanitiaSafariDaerahScalarFieldEnum = (typeof PanitiaSafariDaerahScalarFieldEnum)[keyof typeof PanitiaSafariDaerahScalarFieldEnum]
 
 
+  export const BasecampScalarFieldEnum: {
+    id: 'id',
+    panitiaSafariDaerahId: 'panitiaSafariDaerahId',
+    nama: 'nama',
+    alamat: 'alamat',
+    provinsi: 'provinsi',
+    kabupaten: 'kabupaten',
+    kecamatan: 'kecamatan',
+    dusun: 'dusun',
+    kapasitas: 'kapasitas',
+    penanggungJawab: 'penanggungJawab',
+    noHp: 'noHp',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type BasecampScalarFieldEnum = (typeof BasecampScalarFieldEnum)[keyof typeof BasecampScalarFieldEnum]
+
+
   export const DelegasiSafariRamadanScalarFieldEnum: {
     id: 'id',
     namaDelegasi: 'namaDelegasi',
@@ -15650,6 +17020,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'StatusBasecamp'
+   */
+  export type EnumStatusBasecampFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusBasecamp'>
+    
+
+
+  /**
+   * Reference to a field of type 'StatusBasecamp[]'
+   */
+  export type ListEnumStatusBasecampFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusBasecamp[]'>
+    
+
+
+  /**
    * Reference to a field of type 'JenisPondok'
    */
   export type EnumJenisPondokFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JenisPondok'>
@@ -15833,6 +17217,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVListRelationFilter
     laporanV?: LaporanSafariVListRelationFilter
     akun?: AkunListRelationFilter
+    basecamp?: BasecampListRelationFilter
   }
 
   export type PanitiaSafariDaerahOrderByWithRelationInput = {
@@ -15853,6 +17238,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVOrderByRelationAggregateInput
     laporanV?: LaporanSafariVOrderByRelationAggregateInput
     akun?: AkunOrderByRelationAggregateInput
+    basecamp?: BasecampOrderByRelationAggregateInput
   }
 
   export type PanitiaSafariDaerahWhereUniqueInput = Prisma.AtLeast<{
@@ -15876,6 +17262,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVListRelationFilter
     laporanV?: LaporanSafariVListRelationFilter
     akun?: AkunListRelationFilter
+    basecamp?: BasecampListRelationFilter
   }, "id" | "kodeIndeks">
 
   export type PanitiaSafariDaerahOrderByWithAggregationInput = {
@@ -15904,6 +17291,108 @@ export namespace Prisma {
     akunId?: StringNullableWithAggregatesFilter<"PanitiaSafariDaerah"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"PanitiaSafariDaerah"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"PanitiaSafariDaerah"> | Date | string
+  }
+
+  export type BasecampWhereInput = {
+    AND?: BasecampWhereInput | BasecampWhereInput[]
+    OR?: BasecampWhereInput[]
+    NOT?: BasecampWhereInput | BasecampWhereInput[]
+    id?: StringFilter<"Basecamp"> | string
+    panitiaSafariDaerahId?: StringFilter<"Basecamp"> | string
+    nama?: StringFilter<"Basecamp"> | string
+    alamat?: StringFilter<"Basecamp"> | string
+    provinsi?: StringFilter<"Basecamp"> | string
+    kabupaten?: StringFilter<"Basecamp"> | string
+    kecamatan?: StringFilter<"Basecamp"> | string
+    dusun?: StringNullableFilter<"Basecamp"> | string | null
+    kapasitas?: IntFilter<"Basecamp"> | number
+    penanggungJawab?: StringNullableFilter<"Basecamp"> | string | null
+    noHp?: StringNullableFilter<"Basecamp"> | string | null
+    status?: EnumStatusBasecampFilter<"Basecamp"> | $Enums.StatusBasecamp
+    createdAt?: DateTimeFilter<"Basecamp"> | Date | string
+    updatedAt?: DateTimeFilter<"Basecamp"> | Date | string
+    panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
+  }
+
+  export type BasecampOrderByWithRelationInput = {
+    id?: SortOrder
+    panitiaSafariDaerahId?: SortOrder
+    nama?: SortOrder
+    alamat?: SortOrder
+    provinsi?: SortOrder
+    kabupaten?: SortOrder
+    kecamatan?: SortOrder
+    dusun?: SortOrderInput | SortOrder
+    kapasitas?: SortOrder
+    penanggungJawab?: SortOrderInput | SortOrder
+    noHp?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    panitiaSafariDaerah?: PanitiaSafariDaerahOrderByWithRelationInput
+  }
+
+  export type BasecampWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: BasecampWhereInput | BasecampWhereInput[]
+    OR?: BasecampWhereInput[]
+    NOT?: BasecampWhereInput | BasecampWhereInput[]
+    panitiaSafariDaerahId?: StringFilter<"Basecamp"> | string
+    nama?: StringFilter<"Basecamp"> | string
+    alamat?: StringFilter<"Basecamp"> | string
+    provinsi?: StringFilter<"Basecamp"> | string
+    kabupaten?: StringFilter<"Basecamp"> | string
+    kecamatan?: StringFilter<"Basecamp"> | string
+    dusun?: StringNullableFilter<"Basecamp"> | string | null
+    kapasitas?: IntFilter<"Basecamp"> | number
+    penanggungJawab?: StringNullableFilter<"Basecamp"> | string | null
+    noHp?: StringNullableFilter<"Basecamp"> | string | null
+    status?: EnumStatusBasecampFilter<"Basecamp"> | $Enums.StatusBasecamp
+    createdAt?: DateTimeFilter<"Basecamp"> | Date | string
+    updatedAt?: DateTimeFilter<"Basecamp"> | Date | string
+    panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
+  }, "id">
+
+  export type BasecampOrderByWithAggregationInput = {
+    id?: SortOrder
+    panitiaSafariDaerahId?: SortOrder
+    nama?: SortOrder
+    alamat?: SortOrder
+    provinsi?: SortOrder
+    kabupaten?: SortOrder
+    kecamatan?: SortOrder
+    dusun?: SortOrderInput | SortOrder
+    kapasitas?: SortOrder
+    penanggungJawab?: SortOrderInput | SortOrder
+    noHp?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: BasecampCountOrderByAggregateInput
+    _avg?: BasecampAvgOrderByAggregateInput
+    _max?: BasecampMaxOrderByAggregateInput
+    _min?: BasecampMinOrderByAggregateInput
+    _sum?: BasecampSumOrderByAggregateInput
+  }
+
+  export type BasecampScalarWhereWithAggregatesInput = {
+    AND?: BasecampScalarWhereWithAggregatesInput | BasecampScalarWhereWithAggregatesInput[]
+    OR?: BasecampScalarWhereWithAggregatesInput[]
+    NOT?: BasecampScalarWhereWithAggregatesInput | BasecampScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Basecamp"> | string
+    panitiaSafariDaerahId?: StringWithAggregatesFilter<"Basecamp"> | string
+    nama?: StringWithAggregatesFilter<"Basecamp"> | string
+    alamat?: StringWithAggregatesFilter<"Basecamp"> | string
+    provinsi?: StringWithAggregatesFilter<"Basecamp"> | string
+    kabupaten?: StringWithAggregatesFilter<"Basecamp"> | string
+    kecamatan?: StringWithAggregatesFilter<"Basecamp"> | string
+    dusun?: StringNullableWithAggregatesFilter<"Basecamp"> | string | null
+    kapasitas?: IntWithAggregatesFilter<"Basecamp"> | number
+    penanggungJawab?: StringNullableWithAggregatesFilter<"Basecamp"> | string | null
+    noHp?: StringNullableWithAggregatesFilter<"Basecamp"> | string | null
+    status?: EnumStatusBasecampWithAggregatesFilter<"Basecamp"> | $Enums.StatusBasecamp
+    createdAt?: DateTimeWithAggregatesFilter<"Basecamp"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Basecamp"> | Date | string
   }
 
   export type DelegasiSafariRamadanWhereInput = {
@@ -17018,6 +18507,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateInput = {
@@ -17037,6 +18527,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUpdateInput = {
@@ -17056,6 +18547,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateInput = {
@@ -17075,6 +18567,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahCreateManyInput = {
@@ -17105,6 +18598,124 @@ export namespace Prisma {
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
     akunId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BasecampCreateInput = {
+    id?: string
+    nama: string
+    alamat: string
+    provinsi: string
+    kabupaten: string
+    kecamatan: string
+    dusun?: string | null
+    kapasitas?: number
+    penanggungJawab?: string | null
+    noHp?: string | null
+    status?: $Enums.StatusBasecamp
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    panitiaSafariDaerah: PanitiaSafariDaerahCreateNestedOneWithoutBasecampInput
+  }
+
+  export type BasecampUncheckedCreateInput = {
+    id?: string
+    panitiaSafariDaerahId: string
+    nama: string
+    alamat: string
+    provinsi: string
+    kabupaten: string
+    kecamatan: string
+    dusun?: string | null
+    kapasitas?: number
+    penanggungJawab?: string | null
+    noHp?: string | null
+    status?: $Enums.StatusBasecamp
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BasecampUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    alamat?: StringFieldUpdateOperationsInput | string
+    provinsi?: StringFieldUpdateOperationsInput | string
+    kabupaten?: StringFieldUpdateOperationsInput | string
+    kecamatan?: StringFieldUpdateOperationsInput | string
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    kapasitas?: IntFieldUpdateOperationsInput | number
+    penanggungJawab?: NullableStringFieldUpdateOperationsInput | string | null
+    noHp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusBasecampFieldUpdateOperationsInput | $Enums.StatusBasecamp
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneRequiredWithoutBasecampNestedInput
+  }
+
+  export type BasecampUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    panitiaSafariDaerahId?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    alamat?: StringFieldUpdateOperationsInput | string
+    provinsi?: StringFieldUpdateOperationsInput | string
+    kabupaten?: StringFieldUpdateOperationsInput | string
+    kecamatan?: StringFieldUpdateOperationsInput | string
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    kapasitas?: IntFieldUpdateOperationsInput | number
+    penanggungJawab?: NullableStringFieldUpdateOperationsInput | string | null
+    noHp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusBasecampFieldUpdateOperationsInput | $Enums.StatusBasecamp
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BasecampCreateManyInput = {
+    id?: string
+    panitiaSafariDaerahId: string
+    nama: string
+    alamat: string
+    provinsi: string
+    kabupaten: string
+    kecamatan: string
+    dusun?: string | null
+    kapasitas?: number
+    penanggungJawab?: string | null
+    noHp?: string | null
+    status?: $Enums.StatusBasecamp
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BasecampUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    alamat?: StringFieldUpdateOperationsInput | string
+    provinsi?: StringFieldUpdateOperationsInput | string
+    kabupaten?: StringFieldUpdateOperationsInput | string
+    kecamatan?: StringFieldUpdateOperationsInput | string
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    kapasitas?: IntFieldUpdateOperationsInput | number
+    penanggungJawab?: NullableStringFieldUpdateOperationsInput | string | null
+    noHp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusBasecampFieldUpdateOperationsInput | $Enums.StatusBasecamp
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BasecampUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    panitiaSafariDaerahId?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    alamat?: StringFieldUpdateOperationsInput | string
+    provinsi?: StringFieldUpdateOperationsInput | string
+    kabupaten?: StringFieldUpdateOperationsInput | string
+    kecamatan?: StringFieldUpdateOperationsInput | string
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    kapasitas?: IntFieldUpdateOperationsInput | number
+    penanggungJawab?: NullableStringFieldUpdateOperationsInput | string | null
+    noHp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusBasecampFieldUpdateOperationsInput | $Enums.StatusBasecamp
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -18560,6 +20171,12 @@ export namespace Prisma {
     none?: AkunWhereInput
   }
 
+  export type BasecampListRelationFilter = {
+    every?: BasecampWhereInput
+    some?: BasecampWhereInput
+    none?: BasecampWhereInput
+  }
+
   export type PanitiaSafariDaerahOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -18589,6 +20206,10 @@ export namespace Prisma {
   }
 
   export type AkunOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BasecampOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -18635,16 +20256,92 @@ export namespace Prisma {
     _max?: NestedEnumTingkatKepengurusanFilter<$PrismaModel>
   }
 
-  export type EnumJenisPondokNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.JenisPondok | EnumJenisPondokFieldRefInput<$PrismaModel> | null
-    in?: $Enums.JenisPondok[] | ListEnumJenisPondokFieldRefInput<$PrismaModel> | null
-    notIn?: $Enums.JenisPondok[] | ListEnumJenisPondokFieldRefInput<$PrismaModel> | null
-    not?: NestedEnumJenisPondokNullableFilter<$PrismaModel> | $Enums.JenisPondok | null
+  export type EnumStatusBasecampFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBasecamp | EnumStatusBasecampFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBasecamp[] | ListEnumStatusBasecampFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusBasecamp[] | ListEnumStatusBasecampFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusBasecampFilter<$PrismaModel> | $Enums.StatusBasecamp
   }
 
   export type PanitiaSafariDaerahScalarRelationFilter = {
     is?: PanitiaSafariDaerahWhereInput
     isNot?: PanitiaSafariDaerahWhereInput
+  }
+
+  export type BasecampCountOrderByAggregateInput = {
+    id?: SortOrder
+    panitiaSafariDaerahId?: SortOrder
+    nama?: SortOrder
+    alamat?: SortOrder
+    provinsi?: SortOrder
+    kabupaten?: SortOrder
+    kecamatan?: SortOrder
+    dusun?: SortOrder
+    kapasitas?: SortOrder
+    penanggungJawab?: SortOrder
+    noHp?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BasecampAvgOrderByAggregateInput = {
+    kapasitas?: SortOrder
+  }
+
+  export type BasecampMaxOrderByAggregateInput = {
+    id?: SortOrder
+    panitiaSafariDaerahId?: SortOrder
+    nama?: SortOrder
+    alamat?: SortOrder
+    provinsi?: SortOrder
+    kabupaten?: SortOrder
+    kecamatan?: SortOrder
+    dusun?: SortOrder
+    kapasitas?: SortOrder
+    penanggungJawab?: SortOrder
+    noHp?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BasecampMinOrderByAggregateInput = {
+    id?: SortOrder
+    panitiaSafariDaerahId?: SortOrder
+    nama?: SortOrder
+    alamat?: SortOrder
+    provinsi?: SortOrder
+    kabupaten?: SortOrder
+    kecamatan?: SortOrder
+    dusun?: SortOrder
+    kapasitas?: SortOrder
+    penanggungJawab?: SortOrder
+    noHp?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BasecampSumOrderByAggregateInput = {
+    kapasitas?: SortOrder
+  }
+
+  export type EnumStatusBasecampWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBasecamp | EnumStatusBasecampFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBasecamp[] | ListEnumStatusBasecampFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusBasecamp[] | ListEnumStatusBasecampFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusBasecampWithAggregatesFilter<$PrismaModel> | $Enums.StatusBasecamp
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusBasecampFilter<$PrismaModel>
+    _max?: NestedEnumStatusBasecampFilter<$PrismaModel>
+  }
+
+  export type EnumJenisPondokNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.JenisPondok | EnumJenisPondokFieldRefInput<$PrismaModel> | null
+    in?: $Enums.JenisPondok[] | ListEnumJenisPondokFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.JenisPondok[] | ListEnumJenisPondokFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumJenisPondokNullableFilter<$PrismaModel> | $Enums.JenisPondok | null
   }
 
   export type DelegasiSafariRamadanCountOrderByAggregateInput = {
@@ -19501,6 +21198,13 @@ export namespace Prisma {
     connect?: AkunWhereUniqueInput | AkunWhereUniqueInput[]
   }
 
+  export type BasecampCreateNestedManyWithoutPanitiaSafariDaerahInput = {
+    create?: XOR<BasecampCreateWithoutPanitiaSafariDaerahInput, BasecampUncheckedCreateWithoutPanitiaSafariDaerahInput> | BasecampCreateWithoutPanitiaSafariDaerahInput[] | BasecampUncheckedCreateWithoutPanitiaSafariDaerahInput[]
+    connectOrCreate?: BasecampCreateOrConnectWithoutPanitiaSafariDaerahInput | BasecampCreateOrConnectWithoutPanitiaSafariDaerahInput[]
+    createMany?: BasecampCreateManyPanitiaSafariDaerahInputEnvelope
+    connect?: BasecampWhereUniqueInput | BasecampWhereUniqueInput[]
+  }
+
   export type PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput = {
     create?: XOR<PanitiaSafariDaerahCreateWithoutParentInput, PanitiaSafariDaerahUncheckedCreateWithoutParentInput> | PanitiaSafariDaerahCreateWithoutParentInput[] | PanitiaSafariDaerahUncheckedCreateWithoutParentInput[]
     connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutParentInput | PanitiaSafariDaerahCreateOrConnectWithoutParentInput[]
@@ -19555,6 +21259,13 @@ export namespace Prisma {
     connectOrCreate?: AkunCreateOrConnectWithoutPanitiaSafariDaerahInput | AkunCreateOrConnectWithoutPanitiaSafariDaerahInput[]
     createMany?: AkunCreateManyPanitiaSafariDaerahInputEnvelope
     connect?: AkunWhereUniqueInput | AkunWhereUniqueInput[]
+  }
+
+  export type BasecampUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput = {
+    create?: XOR<BasecampCreateWithoutPanitiaSafariDaerahInput, BasecampUncheckedCreateWithoutPanitiaSafariDaerahInput> | BasecampCreateWithoutPanitiaSafariDaerahInput[] | BasecampUncheckedCreateWithoutPanitiaSafariDaerahInput[]
+    connectOrCreate?: BasecampCreateOrConnectWithoutPanitiaSafariDaerahInput | BasecampCreateOrConnectWithoutPanitiaSafariDaerahInput[]
+    createMany?: BasecampCreateManyPanitiaSafariDaerahInputEnvelope
+    connect?: BasecampWhereUniqueInput | BasecampWhereUniqueInput[]
   }
 
   export type EnumTingkatKepengurusanFieldUpdateOperationsInput = {
@@ -19683,6 +21394,20 @@ export namespace Prisma {
     deleteMany?: AkunScalarWhereInput | AkunScalarWhereInput[]
   }
 
+  export type BasecampUpdateManyWithoutPanitiaSafariDaerahNestedInput = {
+    create?: XOR<BasecampCreateWithoutPanitiaSafariDaerahInput, BasecampUncheckedCreateWithoutPanitiaSafariDaerahInput> | BasecampCreateWithoutPanitiaSafariDaerahInput[] | BasecampUncheckedCreateWithoutPanitiaSafariDaerahInput[]
+    connectOrCreate?: BasecampCreateOrConnectWithoutPanitiaSafariDaerahInput | BasecampCreateOrConnectWithoutPanitiaSafariDaerahInput[]
+    upsert?: BasecampUpsertWithWhereUniqueWithoutPanitiaSafariDaerahInput | BasecampUpsertWithWhereUniqueWithoutPanitiaSafariDaerahInput[]
+    createMany?: BasecampCreateManyPanitiaSafariDaerahInputEnvelope
+    set?: BasecampWhereUniqueInput | BasecampWhereUniqueInput[]
+    disconnect?: BasecampWhereUniqueInput | BasecampWhereUniqueInput[]
+    delete?: BasecampWhereUniqueInput | BasecampWhereUniqueInput[]
+    connect?: BasecampWhereUniqueInput | BasecampWhereUniqueInput[]
+    update?: BasecampUpdateWithWhereUniqueWithoutPanitiaSafariDaerahInput | BasecampUpdateWithWhereUniqueWithoutPanitiaSafariDaerahInput[]
+    updateMany?: BasecampUpdateManyWithWhereWithoutPanitiaSafariDaerahInput | BasecampUpdateManyWithWhereWithoutPanitiaSafariDaerahInput[]
+    deleteMany?: BasecampScalarWhereInput | BasecampScalarWhereInput[]
+  }
+
   export type PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput = {
     create?: XOR<PanitiaSafariDaerahCreateWithoutParentInput, PanitiaSafariDaerahUncheckedCreateWithoutParentInput> | PanitiaSafariDaerahCreateWithoutParentInput[] | PanitiaSafariDaerahUncheckedCreateWithoutParentInput[]
     connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutParentInput | PanitiaSafariDaerahCreateOrConnectWithoutParentInput[]
@@ -19793,6 +21518,38 @@ export namespace Prisma {
     update?: AkunUpdateWithWhereUniqueWithoutPanitiaSafariDaerahInput | AkunUpdateWithWhereUniqueWithoutPanitiaSafariDaerahInput[]
     updateMany?: AkunUpdateManyWithWhereWithoutPanitiaSafariDaerahInput | AkunUpdateManyWithWhereWithoutPanitiaSafariDaerahInput[]
     deleteMany?: AkunScalarWhereInput | AkunScalarWhereInput[]
+  }
+
+  export type BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput = {
+    create?: XOR<BasecampCreateWithoutPanitiaSafariDaerahInput, BasecampUncheckedCreateWithoutPanitiaSafariDaerahInput> | BasecampCreateWithoutPanitiaSafariDaerahInput[] | BasecampUncheckedCreateWithoutPanitiaSafariDaerahInput[]
+    connectOrCreate?: BasecampCreateOrConnectWithoutPanitiaSafariDaerahInput | BasecampCreateOrConnectWithoutPanitiaSafariDaerahInput[]
+    upsert?: BasecampUpsertWithWhereUniqueWithoutPanitiaSafariDaerahInput | BasecampUpsertWithWhereUniqueWithoutPanitiaSafariDaerahInput[]
+    createMany?: BasecampCreateManyPanitiaSafariDaerahInputEnvelope
+    set?: BasecampWhereUniqueInput | BasecampWhereUniqueInput[]
+    disconnect?: BasecampWhereUniqueInput | BasecampWhereUniqueInput[]
+    delete?: BasecampWhereUniqueInput | BasecampWhereUniqueInput[]
+    connect?: BasecampWhereUniqueInput | BasecampWhereUniqueInput[]
+    update?: BasecampUpdateWithWhereUniqueWithoutPanitiaSafariDaerahInput | BasecampUpdateWithWhereUniqueWithoutPanitiaSafariDaerahInput[]
+    updateMany?: BasecampUpdateManyWithWhereWithoutPanitiaSafariDaerahInput | BasecampUpdateManyWithWhereWithoutPanitiaSafariDaerahInput[]
+    deleteMany?: BasecampScalarWhereInput | BasecampScalarWhereInput[]
+  }
+
+  export type PanitiaSafariDaerahCreateNestedOneWithoutBasecampInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutBasecampInput, PanitiaSafariDaerahUncheckedCreateWithoutBasecampInput>
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutBasecampInput
+    connect?: PanitiaSafariDaerahWhereUniqueInput
+  }
+
+  export type EnumStatusBasecampFieldUpdateOperationsInput = {
+    set?: $Enums.StatusBasecamp
+  }
+
+  export type PanitiaSafariDaerahUpdateOneRequiredWithoutBasecampNestedInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutBasecampInput, PanitiaSafariDaerahUncheckedCreateWithoutBasecampInput>
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutBasecampInput
+    upsert?: PanitiaSafariDaerahUpsertWithoutBasecampInput
+    connect?: PanitiaSafariDaerahWhereUniqueInput
+    update?: XOR<XOR<PanitiaSafariDaerahUpdateToOneWithWhereWithoutBasecampInput, PanitiaSafariDaerahUpdateWithoutBasecampInput>, PanitiaSafariDaerahUncheckedUpdateWithoutBasecampInput>
   }
 
   export type PanitiaSafariDaerahCreateNestedOneWithoutDelegasiInput = {
@@ -20085,6 +21842,23 @@ export namespace Prisma {
     _max?: NestedEnumTingkatKepengurusanFilter<$PrismaModel>
   }
 
+  export type NestedEnumStatusBasecampFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBasecamp | EnumStatusBasecampFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBasecamp[] | ListEnumStatusBasecampFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusBasecamp[] | ListEnumStatusBasecampFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusBasecampFilter<$PrismaModel> | $Enums.StatusBasecamp
+  }
+
+  export type NestedEnumStatusBasecampWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusBasecamp | EnumStatusBasecampFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusBasecamp[] | ListEnumStatusBasecampFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusBasecamp[] | ListEnumStatusBasecampFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusBasecampWithAggregatesFilter<$PrismaModel> | $Enums.StatusBasecamp
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusBasecampFilter<$PrismaModel>
+    _max?: NestedEnumStatusBasecampFilter<$PrismaModel>
+  }
+
   export type NestedEnumJenisPondokNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.JenisPondok | EnumJenisPondokFieldRefInput<$PrismaModel> | null
     in?: $Enums.JenisPondok[] | ListEnumJenisPondokFieldRefInput<$PrismaModel> | null
@@ -20370,6 +22144,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateWithoutChildrenInput = {
@@ -20388,6 +22163,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahCreateOrConnectWithoutChildrenInput = {
@@ -20411,6 +22187,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateWithoutParentInput = {
@@ -20429,6 +22206,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahCreateOrConnectWithoutParentInput = {
@@ -20745,6 +22523,48 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type BasecampCreateWithoutPanitiaSafariDaerahInput = {
+    id?: string
+    nama: string
+    alamat: string
+    provinsi: string
+    kabupaten: string
+    kecamatan: string
+    dusun?: string | null
+    kapasitas?: number
+    penanggungJawab?: string | null
+    noHp?: string | null
+    status?: $Enums.StatusBasecamp
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BasecampUncheckedCreateWithoutPanitiaSafariDaerahInput = {
+    id?: string
+    nama: string
+    alamat: string
+    provinsi: string
+    kabupaten: string
+    kecamatan: string
+    dusun?: string | null
+    kapasitas?: number
+    penanggungJawab?: string | null
+    noHp?: string | null
+    status?: $Enums.StatusBasecamp
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BasecampCreateOrConnectWithoutPanitiaSafariDaerahInput = {
+    where: BasecampWhereUniqueInput
+    create: XOR<BasecampCreateWithoutPanitiaSafariDaerahInput, BasecampUncheckedCreateWithoutPanitiaSafariDaerahInput>
+  }
+
+  export type BasecampCreateManyPanitiaSafariDaerahInputEnvelope = {
+    data: BasecampCreateManyPanitiaSafariDaerahInput | BasecampCreateManyPanitiaSafariDaerahInput[]
+    skipDuplicates?: boolean
+  }
+
   export type PanitiaSafariDaerahUpsertWithoutChildrenInput = {
     update: XOR<PanitiaSafariDaerahUpdateWithoutChildrenInput, PanitiaSafariDaerahUncheckedUpdateWithoutChildrenInput>
     create: XOR<PanitiaSafariDaerahCreateWithoutChildrenInput, PanitiaSafariDaerahUncheckedCreateWithoutChildrenInput>
@@ -20772,6 +22592,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateWithoutChildrenInput = {
@@ -20790,6 +22611,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUpsertWithWhereUniqueWithoutParentInput = {
@@ -21079,6 +22901,134 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Akun"> | Date | string
   }
 
+  export type BasecampUpsertWithWhereUniqueWithoutPanitiaSafariDaerahInput = {
+    where: BasecampWhereUniqueInput
+    update: XOR<BasecampUpdateWithoutPanitiaSafariDaerahInput, BasecampUncheckedUpdateWithoutPanitiaSafariDaerahInput>
+    create: XOR<BasecampCreateWithoutPanitiaSafariDaerahInput, BasecampUncheckedCreateWithoutPanitiaSafariDaerahInput>
+  }
+
+  export type BasecampUpdateWithWhereUniqueWithoutPanitiaSafariDaerahInput = {
+    where: BasecampWhereUniqueInput
+    data: XOR<BasecampUpdateWithoutPanitiaSafariDaerahInput, BasecampUncheckedUpdateWithoutPanitiaSafariDaerahInput>
+  }
+
+  export type BasecampUpdateManyWithWhereWithoutPanitiaSafariDaerahInput = {
+    where: BasecampScalarWhereInput
+    data: XOR<BasecampUpdateManyMutationInput, BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahInput>
+  }
+
+  export type BasecampScalarWhereInput = {
+    AND?: BasecampScalarWhereInput | BasecampScalarWhereInput[]
+    OR?: BasecampScalarWhereInput[]
+    NOT?: BasecampScalarWhereInput | BasecampScalarWhereInput[]
+    id?: StringFilter<"Basecamp"> | string
+    panitiaSafariDaerahId?: StringFilter<"Basecamp"> | string
+    nama?: StringFilter<"Basecamp"> | string
+    alamat?: StringFilter<"Basecamp"> | string
+    provinsi?: StringFilter<"Basecamp"> | string
+    kabupaten?: StringFilter<"Basecamp"> | string
+    kecamatan?: StringFilter<"Basecamp"> | string
+    dusun?: StringNullableFilter<"Basecamp"> | string | null
+    kapasitas?: IntFilter<"Basecamp"> | number
+    penanggungJawab?: StringNullableFilter<"Basecamp"> | string | null
+    noHp?: StringNullableFilter<"Basecamp"> | string | null
+    status?: EnumStatusBasecampFilter<"Basecamp"> | $Enums.StatusBasecamp
+    createdAt?: DateTimeFilter<"Basecamp"> | Date | string
+    updatedAt?: DateTimeFilter<"Basecamp"> | Date | string
+  }
+
+  export type PanitiaSafariDaerahCreateWithoutBasecampInput = {
+    id?: string
+    nama: string
+    kodeIndeks: string
+    tingkat: $Enums.TingkatKepengurusan
+    akunId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
+    children?: PanitiaSafariDaerahCreateNestedManyWithoutParentInput
+    delegasi?: DelegasiSafariRamadanCreateNestedManyWithoutPanitiaSafariDaerahInput
+    laporanI?: LaporanSafariICreateNestedManyWithoutPanitiaSafariDaerahInput
+    laporanII?: LaporanSafariIICreateNestedManyWithoutPanitiaSafariDaerahInput
+    laporanIII?: LaporanSafariIIICreateNestedManyWithoutPanitiaSafariDaerahInput
+    laporanIV?: LaporanSafariIVCreateNestedManyWithoutPanitiaSafariDaerahInput
+    laporanV?: LaporanSafariVCreateNestedManyWithoutPanitiaSafariDaerahInput
+    akun?: AkunCreateNestedManyWithoutPanitiaSafariDaerahInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedCreateWithoutBasecampInput = {
+    id?: string
+    nama: string
+    kodeIndeks: string
+    tingkat: $Enums.TingkatKepengurusan
+    parentId?: string | null
+    akunId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
+    delegasi?: DelegasiSafariRamadanUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    laporanI?: LaporanSafariIUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    laporanII?: LaporanSafariIIUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    laporanIII?: LaporanSafariIIIUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    laporanIV?: LaporanSafariIVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    laporanV?: LaporanSafariVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    akun?: AkunUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+  }
+
+  export type PanitiaSafariDaerahCreateOrConnectWithoutBasecampInput = {
+    where: PanitiaSafariDaerahWhereUniqueInput
+    create: XOR<PanitiaSafariDaerahCreateWithoutBasecampInput, PanitiaSafariDaerahUncheckedCreateWithoutBasecampInput>
+  }
+
+  export type PanitiaSafariDaerahUpsertWithoutBasecampInput = {
+    update: XOR<PanitiaSafariDaerahUpdateWithoutBasecampInput, PanitiaSafariDaerahUncheckedUpdateWithoutBasecampInput>
+    create: XOR<PanitiaSafariDaerahCreateWithoutBasecampInput, PanitiaSafariDaerahUncheckedCreateWithoutBasecampInput>
+    where?: PanitiaSafariDaerahWhereInput
+  }
+
+  export type PanitiaSafariDaerahUpdateToOneWithWhereWithoutBasecampInput = {
+    where?: PanitiaSafariDaerahWhereInput
+    data: XOR<PanitiaSafariDaerahUpdateWithoutBasecampInput, PanitiaSafariDaerahUncheckedUpdateWithoutBasecampInput>
+  }
+
+  export type PanitiaSafariDaerahUpdateWithoutBasecampInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
+    children?: PanitiaSafariDaerahUpdateManyWithoutParentNestedInput
+    delegasi?: DelegasiSafariRamadanUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    laporanI?: LaporanSafariIUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    laporanII?: LaporanSafariIIUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    laporanIII?: LaporanSafariIIIUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    laporanIV?: LaporanSafariIVUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    laporanV?: LaporanSafariVUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    akun?: AkunUpdateManyWithoutPanitiaSafariDaerahNestedInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedUpdateWithoutBasecampInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
+    delegasi?: DelegasiSafariRamadanUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    laporanI?: LaporanSafariIUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    laporanII?: LaporanSafariIIUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    laporanIII?: LaporanSafariIIIUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    laporanIV?: LaporanSafariIVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    laporanV?: LaporanSafariVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    akun?: AkunUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+  }
+
   export type PanitiaSafariDaerahCreateWithoutDelegasiInput = {
     id?: string
     nama: string
@@ -21095,6 +23045,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateWithoutDelegasiInput = {
@@ -21113,6 +23064,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahCreateOrConnectWithoutDelegasiInput = {
@@ -21147,6 +23099,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateWithoutDelegasiInput = {
@@ -21165,6 +23118,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahCreateWithoutAkunInput = {
@@ -21183,6 +23137,7 @@ export namespace Prisma {
     laporanIII?: LaporanSafariIIICreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanIV?: LaporanSafariIVCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateWithoutAkunInput = {
@@ -21201,6 +23156,7 @@ export namespace Prisma {
     laporanIII?: LaporanSafariIIIUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanIV?: LaporanSafariIVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahCreateOrConnectWithoutAkunInput = {
@@ -21235,6 +23191,7 @@ export namespace Prisma {
     laporanIII?: LaporanSafariIIIUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanIV?: LaporanSafariIVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateWithoutAkunInput = {
@@ -21253,6 +23210,7 @@ export namespace Prisma {
     laporanIII?: LaporanSafariIIIUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanIV?: LaporanSafariIVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahCreateWithoutLaporanIInput = {
@@ -21271,6 +23229,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateWithoutLaporanIInput = {
@@ -21289,6 +23248,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahCreateOrConnectWithoutLaporanIInput = {
@@ -21323,6 +23283,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateWithoutLaporanIInput = {
@@ -21341,6 +23302,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahCreateWithoutLaporanIIInput = {
@@ -21359,6 +23321,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateWithoutLaporanIIInput = {
@@ -21377,6 +23340,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahCreateOrConnectWithoutLaporanIIInput = {
@@ -21411,6 +23375,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateWithoutLaporanIIInput = {
@@ -21429,6 +23394,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahCreateWithoutLaporanIIIInput = {
@@ -21447,6 +23413,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateWithoutLaporanIIIInput = {
@@ -21465,6 +23432,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahCreateOrConnectWithoutLaporanIIIInput = {
@@ -21499,6 +23467,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateWithoutLaporanIIIInput = {
@@ -21517,6 +23486,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahCreateWithoutLaporanIVInput = {
@@ -21535,6 +23505,7 @@ export namespace Prisma {
     laporanIII?: LaporanSafariIIICreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateWithoutLaporanIVInput = {
@@ -21553,6 +23524,7 @@ export namespace Prisma {
     laporanIII?: LaporanSafariIIIUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanV?: LaporanSafariVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahCreateOrConnectWithoutLaporanIVInput = {
@@ -21587,6 +23559,7 @@ export namespace Prisma {
     laporanIII?: LaporanSafariIIIUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateWithoutLaporanIVInput = {
@@ -21605,6 +23578,7 @@ export namespace Prisma {
     laporanIII?: LaporanSafariIIIUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahCreateWithoutLaporanVInput = {
@@ -21623,6 +23597,7 @@ export namespace Prisma {
     laporanIII?: LaporanSafariIIICreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanIV?: LaporanSafariIVCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateWithoutLaporanVInput = {
@@ -21641,6 +23616,7 @@ export namespace Prisma {
     laporanIII?: LaporanSafariIIIUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     laporanIV?: LaporanSafariIVUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
     akun?: AkunUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
+    basecamp?: BasecampUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahCreateOrConnectWithoutLaporanVInput = {
@@ -21675,6 +23651,7 @@ export namespace Prisma {
     laporanIII?: LaporanSafariIIIUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanIV?: LaporanSafariIVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateWithoutLaporanVInput = {
@@ -21693,6 +23670,7 @@ export namespace Prisma {
     laporanIII?: LaporanSafariIIIUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanIV?: LaporanSafariIVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type ModulSistemCreateManyParentInput = {
@@ -21876,6 +23854,22 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type BasecampCreateManyPanitiaSafariDaerahInput = {
+    id?: string
+    nama: string
+    alamat: string
+    provinsi: string
+    kabupaten: string
+    kecamatan: string
+    dusun?: string | null
+    kapasitas?: number
+    penanggungJawab?: string | null
+    noHp?: string | null
+    status?: $Enums.StatusBasecamp
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type PanitiaSafariDaerahUpdateWithoutParentInput = {
     id?: StringFieldUpdateOperationsInput | string
     nama?: StringFieldUpdateOperationsInput | string
@@ -21892,6 +23886,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateWithoutParentInput = {
@@ -21910,6 +23905,7 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     akun?: AkunUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+    basecamp?: BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateManyWithoutParentInput = {
@@ -22269,6 +24265,54 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     jenisAkun?: EnumJenisAkunFieldUpdateOperationsInput | $Enums.JenisAkun
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BasecampUpdateWithoutPanitiaSafariDaerahInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    alamat?: StringFieldUpdateOperationsInput | string
+    provinsi?: StringFieldUpdateOperationsInput | string
+    kabupaten?: StringFieldUpdateOperationsInput | string
+    kecamatan?: StringFieldUpdateOperationsInput | string
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    kapasitas?: IntFieldUpdateOperationsInput | number
+    penanggungJawab?: NullableStringFieldUpdateOperationsInput | string | null
+    noHp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusBasecampFieldUpdateOperationsInput | $Enums.StatusBasecamp
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BasecampUncheckedUpdateWithoutPanitiaSafariDaerahInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    alamat?: StringFieldUpdateOperationsInput | string
+    provinsi?: StringFieldUpdateOperationsInput | string
+    kabupaten?: StringFieldUpdateOperationsInput | string
+    kecamatan?: StringFieldUpdateOperationsInput | string
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    kapasitas?: IntFieldUpdateOperationsInput | number
+    penanggungJawab?: NullableStringFieldUpdateOperationsInput | string | null
+    noHp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusBasecampFieldUpdateOperationsInput | $Enums.StatusBasecamp
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    alamat?: StringFieldUpdateOperationsInput | string
+    provinsi?: StringFieldUpdateOperationsInput | string
+    kabupaten?: StringFieldUpdateOperationsInput | string
+    kecamatan?: StringFieldUpdateOperationsInput | string
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    kapasitas?: IntFieldUpdateOperationsInput | number
+    penanggungJawab?: NullableStringFieldUpdateOperationsInput | string | null
+    noHp?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumStatusBasecampFieldUpdateOperationsInput | $Enums.StatusBasecamp
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
