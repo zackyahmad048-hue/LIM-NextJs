@@ -19,6 +19,8 @@ type LaporanFormProps = {
 export function LaporanForm({ action, fields, panitia, nomor, periode }: LaporanFormProps) {
   const [state, setState] = useState<LaporanFormState>({ ok: false, message: '' })
   const [pending, setPending] = useState(false)
+  const [panitiaId, setPanitiaId] = useState('')
+  const [periodeValue, setPeriodeValue] = useState(periode ?? '')
 
   const handleSubmit = async (formData: FormData) => {
     setPending(true)
@@ -28,12 +30,15 @@ export function LaporanForm({ action, fields, panitia, nomor, periode }: Laporan
   }
 
   const handleKirim = async () => {
-    if (!periode) return
+    if (!panitiaId || !periodeValue) {
+      setState({ ok: false, message: 'Pilih panitia dan isi periode, simpan draft terlebih dahulu.' })
+      return
+    }
     setPending(true)
     const response = await fetch(`/api/fresh/laporan/${nomor}/kirim`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ periode }),
+      body: JSON.stringify({ panitiaSafariDaerahId: panitiaId, periode: periodeValue }),
     })
     if (!response.ok) {
       setPending(false)
@@ -55,7 +60,7 @@ export function LaporanForm({ action, fields, panitia, nomor, periode }: Laporan
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1">
           <label htmlFor="panitiaSafariDaerahId" className="text-sm font-medium">Panitia Safari Daerah</label>
-          <select id="panitiaSafariDaerahId" name="panitiaSafariDaerahId" required className="w-full rounded-md border bg-transparent px-3 py-2 text-sm">
+          <select id="panitiaSafariDaerahId" name="panitiaSafariDaerahId" required value={panitiaId} onChange={(e) => setPanitiaId(e.target.value)} className="w-full rounded-md border bg-transparent px-3 py-2 text-sm">
             <option value="">Pilih panitia</option>
             {panitia.map((item) => (
               <option key={item.id} value={item.id}>{item.kodeIndeks} — {item.nama}</option>
@@ -65,7 +70,7 @@ export function LaporanForm({ action, fields, panitia, nomor, periode }: Laporan
         </div>
         <div className="space-y-1">
           <label htmlFor="periode" className="text-sm font-medium">Periode</label>
-          <input id="periode" name="periode" required placeholder="mis. 1448H" className="w-full rounded-md border bg-transparent px-3 py-2 text-sm" />
+          <input id="periode" name="periode" required placeholder="mis. 1448H" value={periodeValue} onChange={(e) => setPeriodeValue(e.target.value)} className="w-full rounded-md border bg-transparent px-3 py-2 text-sm" />
           <FieldError errors={state.errors} name="periode" />
         </div>
       </div>
@@ -100,11 +105,9 @@ export function LaporanForm({ action, fields, panitia, nomor, periode }: Laporan
 
       <div className="flex gap-3">
         <Button type="submit" disabled={pending}>{pending ? 'Menyimpan…' : 'Simpan Draft'}</Button>
-        {periode && (
-          <Button type="button" variant="outline" onClick={handleKirim} disabled={pending}>
-            Kirim
-          </Button>
-        )}
+        <Button type="button" variant="outline" onClick={handleKirim} disabled={pending}>
+          Kirim
+        </Button>
       </div>
     </form>
   )

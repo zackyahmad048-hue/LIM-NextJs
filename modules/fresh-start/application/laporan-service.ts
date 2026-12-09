@@ -18,7 +18,7 @@ const pilihanBaris = {
     id: true,
     periode: true,
     status: true,
-    panitiaSafariDaerah: { select: { kodeIndeks: true, nama: true } },
+    panitiaSafariDaerah: { select: { id: true, kodeIndeks: true, nama: true } },
   },
 }
 
@@ -32,12 +32,16 @@ export async function listLaporan(nomor: NomorLaporan) {
   }
 }
 
-export async function findLaporan(nomor: NomorLaporan, periode: string): Promise<LaporanDetail | null> {
+export async function findLaporan(
+  nomor: NomorLaporan,
+  periode: string,
+  panitiaSafariDaerahId?: string,
+): Promise<LaporanDetail | null> {
   const select = {
     id: true,
     periode: true,
     status: true,
-    panitiaSafariDaerah: { select: { kodeIndeks: true, nama: true } },
+    panitiaSafariDaerah: { select: { id: true, kodeIndeks: true, nama: true } },
   } as const
 
   const LAPORAN_MODELS = {
@@ -50,27 +54,31 @@ export async function findLaporan(nomor: NomorLaporan, periode: string): Promise
 
   const result = await (LAPORAN_MODELS[nomor] as unknown as {
     findMany: (args: {
-      where: { periode: string }
+      where: { periode: string; panitiaSafariDaerahId?: string }
       select: typeof select
+      orderBy: { updatedAt: 'desc' }[]
       take: number
     }) => Promise<LaporanDetail[]>
   }).findMany({
-    where: { periode },
+    // Kunci unik laporan adalah (panitia, periode); periode saja ambigu antar-panitia.
+    where: { periode, ...(panitiaSafariDaerahId ? { panitiaSafariDaerahId } : {}) },
     select: select,
+    orderBy: [{ updatedAt: 'desc' }],
     take: 1,
   })
 
   return result[0] ?? null
 }
 
-export async function saveLaporan1(input: LaporanInput<1>) {
+export async function saveLaporan1(input: LaporanInput<1>, createdById: string) {
   const where = {
     panitiaSafariDaerahId_periode: {
       panitiaSafariDaerahId: input.panitiaSafariDaerahId,
       periode: input.periode,
     },
   }
-  return freshPrisma.laporanSafariI.upsert({ where, create: input, update: input })
+  // LaporanSafariI.createdById NOT NULL di DB production; update tidak menimpa pembuat awal.
+  return freshPrisma.laporanSafariI.upsert({ where, create: { ...input, createdById }, update: input })
 }
 
 export async function saveLaporan2(input: LaporanInput<2>) {

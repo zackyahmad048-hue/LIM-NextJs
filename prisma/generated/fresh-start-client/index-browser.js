@@ -141,6 +141,7 @@ exports.Prisma.PanitiaSafariDaerahScalarFieldEnum = {
   kodeIndeks: 'kodeIndeks',
   tingkat: 'tingkat',
   parentId: 'parentId',
+  akunId: 'akunId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -223,6 +224,9 @@ exports.Prisma.LaporanSafariIScalarFieldEnum = {
   titikMukim: 'titikMukim',
   mckDanFasilitas: 'mckDanFasilitas',
   catatanPenerimaan: 'catatanPenerimaan',
+  createdById: 'createdById',
+  unitId: 'unitId',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

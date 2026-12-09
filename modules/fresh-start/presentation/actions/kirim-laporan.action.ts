@@ -6,10 +6,11 @@ import { freshPrisma } from '@/modules/fresh-start/infrastructure/fresh-prisma'
 import type { NomorLaporan } from '@/modules/fresh-start/domain/laporan.schema'
 import type { LaporanFormState } from '@/modules/fresh-start/presentation/laporan-form.types'
 import { catatAudit } from '@/modules/fresh-start/application/audit-service'
+import { panitiaYangBolehDiisi } from '@/modules/fresh-start/application/panitia-akses'
 
 type LaporanRecord = {
   id: string
-  status: 'DRAFT' | 'DIKIRIM'
+  status: 'DRAFT' | 'DIKIRIM' | 'DITERIMA' | 'DITOLAK'
   panitiaSafariDaerahId: string | null
 }
 
@@ -21,6 +22,7 @@ type LaporanSelect = {
 
 export async function kirimLaporanAction(
   nomor: NomorLaporan,
+  panitiaSafariDaerahId: string,
   periode: string,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _prev: LaporanFormState,
@@ -37,33 +39,30 @@ export async function kirimLaporanAction(
   }
 
   const model = LAPORAN_MODELS[nomor] as unknown as {
-    findMany: (args: {
-      where: { panitiaSafariDaerahId: { not: null }; periode: string }
+    findFirst: (args: {
+      where: { panitiaSafariDaerahId: string; periode: string }
       select: LaporanSelect
-      take: number
-    }) => Promise<LaporanRecord[]>
+    }) => Promise<LaporanRecord | null>
     update: (args: { where: { id: string }; data: { status: 'DIKIRIM' } }) => Promise<void>
   }
 
-  const laporan = await model.findMany({
-    where: {
-      panitiaSafariDaerahId: { not: null },
-      periode,
-    },
+  // Kunci unik laporan adalah (panitia, periode) — periode saja bisa milik panitia lain.
+  const record = await model.findFirst({
+    where: { panitiaSafariDaerahId, periode },
     select: {
       id: true,
       status: true,
       panitiaSafariDaerahId: true,
     },
-    take: 1,
   })
 
-  if (!laporan[0]) {
+  if (!record) {
     return { ok: false, message: 'Laporan tidak ditemukan.' }
   }
-  const record = laporan[0]
+  if (record.status !== 'DRAFT') {
+    return { ok: false, message: `Laporan sudah berstatus ${record.status}; hanya DRAFT yang bisa dikirim.` }
+  }
 
-  const { panitiaYangBolehDiisi } = await import('@/modules/fresh-start/application/panitia-akses')
   const boleh = await panitiaYangBolehDiisi(session.user.role, session.user.email, record.panitiaSafariDaerahId ?? '')
   if (!boleh) {
     await catatAudit({
@@ -86,7 +85,7 @@ export async function kirimLaporanAction(
       actorEmail: session.user.email,
       entity: 'Laporan',
       entityId: record.id,
-      metadata: { nomor, periode },
+      metadata: { nomor, periode, panitiaSafariDaerahId },
     })
     revalidatePath(`/dashboard/fresh/laporan/${nomor}`)
     return { ok: true, message: 'Laporan berhasil dikirim.' }

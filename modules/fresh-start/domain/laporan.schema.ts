@@ -120,7 +120,7 @@ export interface LaporanDetail {
   id: string
   periode: string
   status: 'DRAFT' | 'DIKIRIM' | 'DITERIMA' | 'DITOLAK'
-  panitiaSafariDaerah: { kodeIndeks: string; nama: string }
+  panitiaSafariDaerah: { id: string; kodeIndeks: string; nama: string }
 }
 
 export type LaporanInput<N extends NomorLaporan> = z.infer<(typeof laporanSchemas)[N]>

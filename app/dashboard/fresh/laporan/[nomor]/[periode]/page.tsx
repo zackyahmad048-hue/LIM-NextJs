@@ -14,6 +14,8 @@ import { findAkunByEmail } from '@/modules/fresh-start/application/akun-service'
 import { bisaIsiPanitiaManaPun } from '@/modules/fresh-start/application/panitia-akses'
 import { LaporanForm } from '@/modules/fresh-start/presentation/components/laporan-form'
 import { saveLaporanAction } from '@/modules/fresh-start/presentation/actions/save-laporan.action'
+import { kirimLaporanAction } from '@/modules/fresh-start/presentation/actions/kirim-laporan.action'
+import { prosesLaporanAction } from '@/modules/fresh-start/presentation/actions/proses-laporan.action'
 
 type Props = {
   params: Promise<{ nomor: string; periode: string }>
@@ -33,16 +35,21 @@ export default async function LaporanDetailPage({ params }: Props) {
   const session = await getSession()
   if (!session) return <EmptyState title="Tidak ada akses" description="Anda harus masuk terlebih dahulu." />
 
-  const [semuaPanitia, laporan] = await Promise.all([listPanitiaSafari(), findLaporan(nomor, periode)])
-
   const boleh = await bisaIsiPanitiaManaPun(session.user.role)
-  let panitia = semuaPanitia
-  if (!boleh) {
-    const akun = await findAkunByEmail(session.user.email)
-    panitia = akun?.panitiaSafariDaerahId
-      ? semuaPanitia.filter((item) => item.id === akun.panitiaSafariDaerahId)
+  const akun = boleh ? null : await findAkunByEmail(session.user.email)
+  const panitiaSendiriId = akun?.panitiaSafariDaerahId ?? undefined
+
+  const [semuaPanitia, laporan] = await Promise.all([
+    listPanitiaSafari(),
+    // Non-pengelola hanya melihat laporan panitianya; pengelola ambil yang terakhir diubah.
+    findLaporan(nomor, periode, panitiaSendiriId),
+  ])
+
+  const panitia = boleh
+    ? semuaPanitia
+    : panitiaSendiriId
+      ? semuaPanitia.filter((item) => item.id === panitiaSendiriId)
       : []
-  }
 
   const status = laporan?.status ?? 'DRAFT'
   const periodeAda = laporan?.periode ?? periode
@@ -75,43 +82,31 @@ export default async function LaporanDetailPage({ params }: Props) {
         />
 
         {/* Aksi untuk role pengelola */}
-        {boleh && isDikirim && (
+        {boleh && isDikirim && laporan && (
           <div className="mt-4 flex gap-3">
             <form action={async () => {
-              await fetch(`/api/fresh/laporan/${nomor}/proses`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ periode: periodeAda, action: 'TERIMA' }),
-              })
-              window.location.reload()
+              'use server'
+              await prosesLaporanAction(nomor, laporan.panitiaSafariDaerah.id, periodeAda, 'TERIMA', { ok: false, message: '' })
             }}>
-              <button type="button" className="rounded-md bg-success px-3 py-1.5 text-sm font-medium text-success-foreground hover:bg-success/90">
+              <button type="submit" className="rounded-md bg-success px-3 py-1.5 text-sm font-medium text-success-foreground hover:bg-success/90">
                 Terima
               </button>
             </form>
             <form action={async () => {
-              await fetch(`/api/fresh/laporan/${nomor}/proses`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ periode: periodeAda, action: 'DITOLAK' }),
-              })
-              window.location.reload()
+              'use server'
+              await prosesLaporanAction(nomor, laporan.panitiaSafariDaerah.id, periodeAda, 'TOLAK', { ok: false, message: '' })
             }}>
-              <button type="button" className="rounded-md bg-destructive px-3 py-1.5 text-sm font-medium text-destructive-foreground hover:bg-destructive/90">
+              <button type="submit" className="rounded-md bg-destructive px-3 py-1.5 text-sm font-medium text-destructive-foreground hover:bg-destructive/90">
                 Tolak
               </button>
             </form>
           </div>
         )}
 
-        {isDraft && boleh && (
+        {isDraft && boleh && laporan && (
           <form action={async () => {
-            await fetch(`/api/fresh/laporan/${nomor}/kirim`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ periode: periodeAda }),
-            })
-            window.location.reload()
+            'use server'
+            await kirimLaporanAction(nomor, laporan.panitiaSafariDaerah.id, periodeAda, { ok: false, message: '' })
           }}>
             <button type="submit" className="mt-4 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
               Kirim Laporan

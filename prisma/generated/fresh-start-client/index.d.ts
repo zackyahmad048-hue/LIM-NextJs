@@ -3177,6 +3177,7 @@ export namespace Prisma {
     kodeIndeks: string | null
     tingkat: $Enums.TingkatKepengurusan | null
     parentId: string | null
+    akunId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3187,6 +3188,7 @@ export namespace Prisma {
     kodeIndeks: string | null
     tingkat: $Enums.TingkatKepengurusan | null
     parentId: string | null
+    akunId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3197,6 +3199,7 @@ export namespace Prisma {
     kodeIndeks: number
     tingkat: number
     parentId: number
+    akunId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -3209,6 +3212,7 @@ export namespace Prisma {
     kodeIndeks?: true
     tingkat?: true
     parentId?: true
+    akunId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3219,6 +3223,7 @@ export namespace Prisma {
     kodeIndeks?: true
     tingkat?: true
     parentId?: true
+    akunId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3229,6 +3234,7 @@ export namespace Prisma {
     kodeIndeks?: true
     tingkat?: true
     parentId?: true
+    akunId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -3312,6 +3318,7 @@ export namespace Prisma {
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
     parentId: string | null
+    akunId: string | null
     createdAt: Date
     updatedAt: Date
     _count: PanitiaSafariDaerahCountAggregateOutputType | null
@@ -3339,6 +3346,7 @@ export namespace Prisma {
     kodeIndeks?: boolean
     tingkat?: boolean
     parentId?: boolean
+    akunId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
@@ -3359,6 +3367,7 @@ export namespace Prisma {
     kodeIndeks?: boolean
     tingkat?: boolean
     parentId?: boolean
+    akunId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
@@ -3370,6 +3379,7 @@ export namespace Prisma {
     kodeIndeks?: boolean
     tingkat?: boolean
     parentId?: boolean
+    akunId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
@@ -3381,11 +3391,12 @@ export namespace Prisma {
     kodeIndeks?: boolean
     tingkat?: boolean
     parentId?: boolean
+    akunId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type PanitiaSafariDaerahOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nama" | "kodeIndeks" | "tingkat" | "parentId" | "createdAt" | "updatedAt", ExtArgs["result"]["panitiaSafariDaerah"]>
+  export type PanitiaSafariDaerahOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nama" | "kodeIndeks" | "tingkat" | "parentId" | "akunId" | "createdAt" | "updatedAt", ExtArgs["result"]["panitiaSafariDaerah"]>
   export type PanitiaSafariDaerahInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
     children?: boolean | PanitiaSafariDaerah$childrenArgs<ExtArgs>
@@ -3424,6 +3435,7 @@ export namespace Prisma {
       kodeIndeks: string
       tingkat: $Enums.TingkatKepengurusan
       parentId: string | null
+      akunId: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["panitiaSafariDaerah"]>
@@ -3863,6 +3875,7 @@ export namespace Prisma {
     readonly kodeIndeks: FieldRef<"PanitiaSafariDaerah", 'String'>
     readonly tingkat: FieldRef<"PanitiaSafariDaerah", 'TingkatKepengurusan'>
     readonly parentId: FieldRef<"PanitiaSafariDaerah", 'String'>
+    readonly akunId: FieldRef<"PanitiaSafariDaerah", 'String'>
     readonly createdAt: FieldRef<"PanitiaSafariDaerah", 'DateTime'>
     readonly updatedAt: FieldRef<"PanitiaSafariDaerah", 'DateTime'>
   }
@@ -9107,6 +9120,9 @@ export namespace Prisma {
     titikMukim: string | null
     mckDanFasilitas: string | null
     catatanPenerimaan: string | null
+    createdById: string | null
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -9125,6 +9141,9 @@ export namespace Prisma {
     titikMukim: string | null
     mckDanFasilitas: string | null
     catatanPenerimaan: string | null
+    createdById: string | null
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -9143,6 +9162,9 @@ export namespace Prisma {
     titikMukim: number
     mckDanFasilitas: number
     catatanPenerimaan: number
+    createdById: number
+    unitId: number
+    deletedAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -9175,6 +9197,9 @@ export namespace Prisma {
     titikMukim?: true
     mckDanFasilitas?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -9193,6 +9218,9 @@ export namespace Prisma {
     titikMukim?: true
     mckDanFasilitas?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -9211,6 +9239,9 @@ export namespace Prisma {
     titikMukim?: true
     mckDanFasilitas?: true
     catatanPenerimaan?: true
+    createdById?: true
+    unitId?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -9316,6 +9347,9 @@ export namespace Prisma {
     titikMukim: string | null
     mckDanFasilitas: string | null
     catatanPenerimaan: string | null
+    createdById: string
+    unitId: string | null
+    deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: LaporanSafariICountAggregateOutputType | null
@@ -9353,6 +9387,9 @@ export namespace Prisma {
     titikMukim?: boolean
     mckDanFasilitas?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -9372,6 +9409,9 @@ export namespace Prisma {
     titikMukim?: boolean
     mckDanFasilitas?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -9391,6 +9431,9 @@ export namespace Prisma {
     titikMukim?: boolean
     mckDanFasilitas?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -9410,11 +9453,14 @@ export namespace Prisma {
     titikMukim?: boolean
     mckDanFasilitas?: boolean
     catatanPenerimaan?: boolean
+    createdById?: boolean
+    unitId?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type LaporanSafariIOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "panitiaSafariDaerahId" | "periode" | "status" | "jumlahDelegasiWajib" | "jumlahDelegasiNonWajib" | "jumlahDelegasiQodlo" | "teknisPemberangkatan" | "lokasiSafariDakwah" | "titikDakwah" | "titikMukim" | "mckDanFasilitas" | "catatanPenerimaan" | "createdAt" | "updatedAt", ExtArgs["result"]["laporanSafariI"]>
+  export type LaporanSafariIOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "panitiaSafariDaerahId" | "periode" | "status" | "jumlahDelegasiWajib" | "jumlahDelegasiNonWajib" | "jumlahDelegasiQodlo" | "teknisPemberangkatan" | "lokasiSafariDakwah" | "titikDakwah" | "titikMukim" | "mckDanFasilitas" | "catatanPenerimaan" | "createdById" | "unitId" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["laporanSafariI"]>
   export type LaporanSafariIInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
   }
@@ -9444,6 +9490,9 @@ export namespace Prisma {
       titikMukim: string | null
       mckDanFasilitas: string | null
       catatanPenerimaan: string | null
+      createdById: string
+      unitId: string | null
+      deletedAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["laporanSafariI"]>
@@ -9883,6 +9932,9 @@ export namespace Prisma {
     readonly titikMukim: FieldRef<"LaporanSafariI", 'String'>
     readonly mckDanFasilitas: FieldRef<"LaporanSafariI", 'String'>
     readonly catatanPenerimaan: FieldRef<"LaporanSafariI", 'String'>
+    readonly createdById: FieldRef<"LaporanSafariI", 'String'>
+    readonly unitId: FieldRef<"LaporanSafariI", 'String'>
+    readonly deletedAt: FieldRef<"LaporanSafariI", 'DateTime'>
     readonly createdAt: FieldRef<"LaporanSafariI", 'DateTime'>
     readonly updatedAt: FieldRef<"LaporanSafariI", 'DateTime'>
   }
@@ -14932,6 +14984,7 @@ export namespace Prisma {
     kodeIndeks: 'kodeIndeks',
     tingkat: 'tingkat',
     parentId: 'parentId',
+    akunId: 'akunId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -15029,6 +15082,9 @@ export namespace Prisma {
     titikMukim: 'titikMukim',
     mckDanFasilitas: 'mckDanFasilitas',
     catatanPenerimaan: 'catatanPenerimaan',
+    createdById: 'createdById',
+    unitId: 'unitId',
+    deletedAt: 'deletedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -15375,6 +15431,7 @@ export namespace Prisma {
     kodeIndeks?: StringFilter<"PanitiaSafariDaerah"> | string
     tingkat?: EnumTingkatKepengurusanFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
     parentId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    akunId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
     createdAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
     updatedAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
     parent?: XOR<PanitiaSafariDaerahNullableScalarRelationFilter, PanitiaSafariDaerahWhereInput> | null
@@ -15394,6 +15451,7 @@ export namespace Prisma {
     kodeIndeks?: SortOrder
     tingkat?: SortOrder
     parentId?: SortOrderInput | SortOrder
+    akunId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     parent?: PanitiaSafariDaerahOrderByWithRelationInput
@@ -15416,6 +15474,7 @@ export namespace Prisma {
     nama?: StringFilter<"PanitiaSafariDaerah"> | string
     tingkat?: EnumTingkatKepengurusanFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
     parentId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    akunId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
     createdAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
     updatedAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
     parent?: XOR<PanitiaSafariDaerahNullableScalarRelationFilter, PanitiaSafariDaerahWhereInput> | null
@@ -15435,6 +15494,7 @@ export namespace Prisma {
     kodeIndeks?: SortOrder
     tingkat?: SortOrder
     parentId?: SortOrderInput | SortOrder
+    akunId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: PanitiaSafariDaerahCountOrderByAggregateInput
@@ -15451,6 +15511,7 @@ export namespace Prisma {
     kodeIndeks?: StringWithAggregatesFilter<"PanitiaSafariDaerah"> | string
     tingkat?: EnumTingkatKepengurusanWithAggregatesFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
     parentId?: StringNullableWithAggregatesFilter<"PanitiaSafariDaerah"> | string | null
+    akunId?: StringNullableWithAggregatesFilter<"PanitiaSafariDaerah"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"PanitiaSafariDaerah"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"PanitiaSafariDaerah"> | Date | string
   }
@@ -15849,6 +15910,9 @@ export namespace Prisma {
     titikMukim?: StringNullableFilter<"LaporanSafariI"> | string | null
     mckDanFasilitas?: StringNullableFilter<"LaporanSafariI"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariI"> | string | null
+    createdById?: StringFilter<"LaporanSafariI"> | string
+    unitId?: StringNullableFilter<"LaporanSafariI"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariI"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariI"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariI"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
@@ -15868,6 +15932,9 @@ export namespace Prisma {
     titikMukim?: SortOrderInput | SortOrder
     mckDanFasilitas?: SortOrderInput | SortOrder
     catatanPenerimaan?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     panitiaSafariDaerah?: PanitiaSafariDaerahOrderByWithRelationInput
@@ -15891,6 +15958,9 @@ export namespace Prisma {
     titikMukim?: StringNullableFilter<"LaporanSafariI"> | string | null
     mckDanFasilitas?: StringNullableFilter<"LaporanSafariI"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariI"> | string | null
+    createdById?: StringFilter<"LaporanSafariI"> | string
+    unitId?: StringNullableFilter<"LaporanSafariI"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariI"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariI"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariI"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
@@ -15910,6 +15980,9 @@ export namespace Prisma {
     titikMukim?: SortOrderInput | SortOrder
     mckDanFasilitas?: SortOrderInput | SortOrder
     catatanPenerimaan?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: LaporanSafariICountOrderByAggregateInput
@@ -15936,6 +16009,9 @@ export namespace Prisma {
     titikMukim?: StringNullableWithAggregatesFilter<"LaporanSafariI"> | string | null
     mckDanFasilitas?: StringNullableWithAggregatesFilter<"LaporanSafariI"> | string | null
     catatanPenerimaan?: StringNullableWithAggregatesFilter<"LaporanSafariI"> | string | null
+    createdById?: StringWithAggregatesFilter<"LaporanSafariI"> | string
+    unitId?: StringNullableWithAggregatesFilter<"LaporanSafariI"> | string | null
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"LaporanSafariI"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"LaporanSafariI"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"LaporanSafariI"> | Date | string
   }
@@ -16410,6 +16486,7 @@ export namespace Prisma {
     nama: string
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
@@ -16429,6 +16506,7 @@ export namespace Prisma {
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
     parentId?: string | null
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
@@ -16446,6 +16524,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
@@ -16465,6 +16544,7 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
@@ -16483,6 +16563,7 @@ export namespace Prisma {
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
     parentId?: string | null
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -16492,6 +16573,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16502,6 +16584,7 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16965,6 +17048,9 @@ export namespace Prisma {
     titikMukim?: string | null
     mckDanFasilitas?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     panitiaSafariDaerah: PanitiaSafariDaerahCreateNestedOneWithoutLaporanIInput
@@ -16984,6 +17070,9 @@ export namespace Prisma {
     titikMukim?: string | null
     mckDanFasilitas?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17001,6 +17090,9 @@ export namespace Prisma {
     titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
     mckDanFasilitas?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneRequiredWithoutLaporanINestedInput
@@ -17020,6 +17112,9 @@ export namespace Prisma {
     titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
     mckDanFasilitas?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17038,6 +17133,9 @@ export namespace Prisma {
     titikMukim?: string | null
     mckDanFasilitas?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17055,6 +17153,9 @@ export namespace Prisma {
     titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
     mckDanFasilitas?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17073,6 +17174,9 @@ export namespace Prisma {
     titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
     mckDanFasilitas?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17792,6 +17896,7 @@ export namespace Prisma {
     kodeIndeks?: SortOrder
     tingkat?: SortOrder
     parentId?: SortOrder
+    akunId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -17802,6 +17907,7 @@ export namespace Prisma {
     kodeIndeks?: SortOrder
     tingkat?: SortOrder
     parentId?: SortOrder
+    akunId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -17812,6 +17918,7 @@ export namespace Prisma {
     kodeIndeks?: SortOrder
     tingkat?: SortOrder
     parentId?: SortOrder
+    akunId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18138,6 +18245,17 @@ export namespace Prisma {
     not?: NestedEnumStatusLaporanSafariFilter<$PrismaModel> | $Enums.StatusLaporanSafari
   }
 
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type LaporanSafariIPanitiaSafariDaerahIdPeriodeCompoundUniqueInput = {
     panitiaSafariDaerahId: string
     periode: string
@@ -18157,6 +18275,9 @@ export namespace Prisma {
     titikMukim?: SortOrder
     mckDanFasilitas?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18181,6 +18302,9 @@ export namespace Prisma {
     titikMukim?: SortOrder
     mckDanFasilitas?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18199,6 +18323,9 @@ export namespace Prisma {
     titikMukim?: SortOrder
     mckDanFasilitas?: SortOrder
     catatanPenerimaan?: SortOrder
+    createdById?: SortOrder
+    unitId?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -18217,6 +18344,20 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumStatusLaporanSafariFilter<$PrismaModel>
     _max?: NestedEnumStatusLaporanSafariFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type LaporanSafariIIPanitiaSafariDaerahIdPeriodeCompoundUniqueInput = {
@@ -18909,6 +19050,10 @@ export namespace Prisma {
     set?: $Enums.StatusLaporanSafari
   }
 
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
   export type PanitiaSafariDaerahUpdateOneRequiredWithoutLaporanINestedInput = {
     create?: XOR<PanitiaSafariDaerahCreateWithoutLaporanIInput, PanitiaSafariDaerahUncheckedCreateWithoutLaporanIInput>
     connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutLaporanIInput
@@ -19213,6 +19358,17 @@ export namespace Prisma {
     not?: NestedEnumStatusLaporanSafariFilter<$PrismaModel> | $Enums.StatusLaporanSafari
   }
 
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type NestedEnumStatusLaporanSafariWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.StatusLaporanSafari | EnumStatusLaporanSafariFieldRefInput<$PrismaModel>
     in?: $Enums.StatusLaporanSafari[] | ListEnumStatusLaporanSafariFieldRefInput<$PrismaModel>
@@ -19221,6 +19377,20 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumStatusLaporanSafariFilter<$PrismaModel>
     _max?: NestedEnumStatusLaporanSafariFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type ModulSistemCreateWithoutChildrenInput = {
@@ -19371,6 +19541,7 @@ export namespace Prisma {
     nama: string
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
@@ -19389,6 +19560,7 @@ export namespace Prisma {
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
     parentId?: string | null
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     delegasi?: DelegasiSafariRamadanUncheckedCreateNestedManyWithoutPanitiaSafariDaerahInput
@@ -19410,6 +19582,7 @@ export namespace Prisma {
     nama: string
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: PanitiaSafariDaerahCreateNestedManyWithoutParentInput
@@ -19427,6 +19600,7 @@ export namespace Prisma {
     nama: string
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
@@ -19492,6 +19666,9 @@ export namespace Prisma {
     titikMukim?: string | null
     mckDanFasilitas?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -19509,6 +19686,9 @@ export namespace Prisma {
     titikMukim?: string | null
     mckDanFasilitas?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -19719,6 +19899,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
@@ -19737,6 +19918,7 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     delegasi?: DelegasiSafariRamadanUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
@@ -19773,6 +19955,7 @@ export namespace Prisma {
     kodeIndeks?: StringFilter<"PanitiaSafariDaerah"> | string
     tingkat?: EnumTingkatKepengurusanFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
     parentId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    akunId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
     createdAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
     updatedAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
   }
@@ -19840,6 +20023,9 @@ export namespace Prisma {
     titikMukim?: StringNullableFilter<"LaporanSafariI"> | string | null
     mckDanFasilitas?: StringNullableFilter<"LaporanSafariI"> | string | null
     catatanPenerimaan?: StringNullableFilter<"LaporanSafariI"> | string | null
+    createdById?: StringFilter<"LaporanSafariI"> | string
+    unitId?: StringNullableFilter<"LaporanSafariI"> | string | null
+    deletedAt?: DateTimeNullableFilter<"LaporanSafariI"> | Date | string | null
     createdAt?: DateTimeFilter<"LaporanSafariI"> | Date | string
     updatedAt?: DateTimeFilter<"LaporanSafariI"> | Date | string
   }
@@ -20014,6 +20200,7 @@ export namespace Prisma {
     nama: string
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
@@ -20032,6 +20219,7 @@ export namespace Prisma {
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
     parentId?: string | null
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
@@ -20064,6 +20252,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
@@ -20082,6 +20271,7 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
@@ -20098,6 +20288,7 @@ export namespace Prisma {
     nama: string
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
@@ -20116,6 +20307,7 @@ export namespace Prisma {
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
     parentId?: string | null
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
@@ -20148,6 +20340,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
@@ -20166,6 +20359,7 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
@@ -20182,6 +20376,7 @@ export namespace Prisma {
     nama: string
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
@@ -20200,6 +20395,7 @@ export namespace Prisma {
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
     parentId?: string | null
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
@@ -20232,6 +20428,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
@@ -20250,6 +20447,7 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
@@ -20266,6 +20464,7 @@ export namespace Prisma {
     nama: string
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
@@ -20284,6 +20483,7 @@ export namespace Prisma {
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
     parentId?: string | null
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
@@ -20316,6 +20516,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
@@ -20334,6 +20535,7 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
@@ -20350,6 +20552,7 @@ export namespace Prisma {
     nama: string
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
@@ -20368,6 +20571,7 @@ export namespace Prisma {
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
     parentId?: string | null
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
@@ -20400,6 +20604,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
@@ -20418,6 +20623,7 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
@@ -20434,6 +20640,7 @@ export namespace Prisma {
     nama: string
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
@@ -20452,6 +20659,7 @@ export namespace Prisma {
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
     parentId?: string | null
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
@@ -20484,6 +20692,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
@@ -20502,6 +20711,7 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
@@ -20518,6 +20728,7 @@ export namespace Prisma {
     nama: string
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
@@ -20536,6 +20747,7 @@ export namespace Prisma {
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
     parentId?: string | null
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
@@ -20568,6 +20780,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
@@ -20586,6 +20799,7 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
@@ -20656,6 +20870,7 @@ export namespace Prisma {
     nama: string
     kodeIndeks: string
     tingkat: $Enums.TingkatKepengurusan
+    akunId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -20683,6 +20898,9 @@ export namespace Prisma {
     titikMukim?: string | null
     mckDanFasilitas?: string | null
     catatanPenerimaan?: string | null
+    createdById: string
+    unitId?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -20757,6 +20975,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: PanitiaSafariDaerahUpdateManyWithoutParentNestedInput
@@ -20774,6 +20993,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
@@ -20791,6 +21011,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    akunId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -20838,6 +21059,9 @@ export namespace Prisma {
     titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
     mckDanFasilitas?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -20855,6 +21079,9 @@ export namespace Prisma {
     titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
     mckDanFasilitas?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -20872,6 +21099,9 @@ export namespace Prisma {
     titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
     mckDanFasilitas?: NullableStringFieldUpdateOperationsInput | string | null
     catatanPenerimaan?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

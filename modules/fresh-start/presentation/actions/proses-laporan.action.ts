@@ -22,6 +22,7 @@ type LaporanSelect = {
 
 export async function prosesLaporanAction(
   nomor: NomorLaporan,
+  panitiaSafariDaerahId: string,
   periode: string,
   action: 'TERIMA' | 'TOLAK',
   _prev: LaporanFormState,
@@ -44,31 +45,32 @@ export async function prosesLaporanAction(
   }
 
   const model = LAPORAN_MODELS[nomor] as unknown as {
-    findMany: (args: {
-      where: { periode: string }
+    findFirst: (args: {
+      where: { panitiaSafariDaerahId: string; periode: string }
       select: LaporanSelect
-      take: number
-    }) => Promise<LaporanRecord[]>
+    }) => Promise<LaporanRecord | null>
     update: (args: {
       where: { id: string }
       data: { status: 'DITERIMA' | 'DITOLAK'; catatanPenerimaan?: string }
     }) => Promise<void>
   }
 
-  const laporan = await model.findMany({
-    where: { periode },
+  // Kunci unik laporan adalah (panitia, periode) — periode saja bisa milik panitia lain.
+  const record = await model.findFirst({
+    where: { panitiaSafariDaerahId, periode },
     select: {
       id: true,
       status: true,
       panitiaSafariDaerahId: true,
     },
-    take: 1,
   })
 
-  if (!laporan[0]) {
+  if (!record) {
     return { ok: false, message: 'Laporan tidak ditemukan.' }
   }
-  const record = laporan[0]
+  if (record.status !== 'DIKIRIM') {
+    return { ok: false, message: `Laporan berstatus ${record.status}; hanya DIKIRIM yang bisa diproses.` }
+  }
 
   try {
     await model.update({
@@ -83,7 +85,7 @@ export async function prosesLaporanAction(
       actorEmail: session.user.email,
       entity: 'Laporan',
       entityId: record.id,
-      metadata: { nomor, periode, catatan },
+      metadata: { nomor, periode, panitiaSafariDaerahId, catatan },
     })
     revalidatePath(`/dashboard/fresh/laporan/${nomor}`)
     return { ok: true, message: `Laporan berhasil ${action === 'TERIMA' ? 'diterima' : 'ditolak'}.` }
