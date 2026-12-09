@@ -7,7 +7,6 @@ import {
   CalendarDays,
   CheckCircle2,
   ClipboardList,
-  FileText,
   GraduationCap,
   MapPinned,
   Users,
