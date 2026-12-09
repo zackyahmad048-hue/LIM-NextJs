@@ -46,10 +46,10 @@ export async function saveLaporanAction(
   try {
     switch (nomor) {
       case 1: await saveLaporan1(laporanSchemas[1].parse(raw), session.user.id); break
-      case 2: await saveLaporan2(laporanSchemas[2].parse(raw)); break
-      case 3: await saveLaporan3(laporanSchemas[3].parse(raw)); break
-      case 4: await saveLaporan4(laporanSchemas[4].parse(raw)); break
-      case 5: await saveLaporan5(laporanSchemas[5].parse(raw)); break
+      case 2: await saveLaporan2(laporanSchemas[2].parse(raw), session.user.id); break
+      case 3: await saveLaporan3(laporanSchemas[3].parse(raw), session.user.id); break
+      case 4: await saveLaporan4(laporanSchemas[4].parse(raw), session.user.id); break
+      case 5: await saveLaporan5(laporanSchemas[5].parse(raw), session.user.id); break
     }
     revalidatePath(`/dashboard/fresh/laporan/${nomor}`)
     return { ok: true, message: 'Laporan tersimpan.' }

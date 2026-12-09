@@ -222,12 +222,20 @@ model LaporanSafariII {
   cekDataDelegasiDanMediator     String?
   sowanTokohMasyarakat           String?
   catatanPenerimaan              String?
+  // Production fields
+  createdById                    String
+  unitId                         String?
+  deletedAt                      DateTime?
   createdAt                      DateTime            @default(now())
   updatedAt                      DateTime            @updatedAt
 
   panitiaSafariDaerah PanitiaSafariDaerah @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
 
   @@unique([panitiaSafariDaerahId, periode])
+  @@index([panitiaSafariDaerahId])
+  @@index([createdById])
+  @@index([unitId])
+  @@index([deletedAt, createdAt])
 }
 
 // Laporan III — keagamaan, pemantauan, partisipasi, kegiatan, muasyarah.
@@ -242,6 +250,10 @@ model LaporanSafariIII {
   perkembanganKegiatanDelegasi  String?
   muasyarahDanAnjangsana        String?
   catatanPenerimaan             String?
+  // Production fields
+  createdById                   String
+  unitId                        String?
+  deletedAt                     DateTime?
   createdAt                     DateTime            @default(now())
   updatedAt                     DateTime            @updatedAt
 
@@ -249,6 +261,9 @@ model LaporanSafariIII {
 
   @@unique([panitiaSafariDaerahId, periode])
   @@index([panitiaSafariDaerahId])
+  @@index([createdById])
+  @@index([unitId])
+  @@index([deletedAt, createdAt])
 }
 
 // Laporan IV — sidak, tanggapan, daya serap, program panitia, muasyarah.
@@ -263,6 +278,10 @@ model LaporanSafariIV {
   perkembanganProgramPanitia    String?
   perkembanganMuasyarah         String?
   catatanPenerimaan             String?
+  // Production fields
+  createdById                   String
+  unitId                        String?
+  deletedAt                     DateTime?
   createdAt                     DateTime            @default(now())
   updatedAt                     DateTime            @updatedAt
 
@@ -270,6 +289,9 @@ model LaporanSafariIV {
 
   @@unique([panitiaSafariDaerahId, periode])
   @@index([panitiaSafariDaerahId])
+  @@index([createdById])
+  @@index([unitId])
+  @@index([deletedAt, createdAt])
 }
 
 // Laporan V — penutupan, validasi data, masukan, tindak lanjut.
@@ -283,6 +305,10 @@ model LaporanSafariV {
   masukanDariMasyarakat           String?
   tindakLanjut                    String?
   catatanPenerimaan               String?
+  // Production fields
+  createdById                     String
+  unitId                          String?
+  deletedAt                       DateTime?
   createdAt                       DateTime            @default(now())
   updatedAt                       DateTime            @updatedAt
 
@@ -290,4 +316,7 @@ model LaporanSafariV {
 
   @@unique([panitiaSafariDaerahId, periode])
   @@index([panitiaSafariDaerahId])
+  @@index([createdById])
+  @@index([unitId])
+  @@index([deletedAt, createdAt])
 }

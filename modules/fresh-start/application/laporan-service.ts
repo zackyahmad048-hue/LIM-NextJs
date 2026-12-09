@@ -81,42 +81,42 @@ export async function saveLaporan1(input: LaporanInput<1>, createdById: string) 
   return freshPrisma.laporanSafariI.upsert({ where, create: { ...input, createdById }, update: input })
 }
 
-export async function saveLaporan2(input: LaporanInput<2>) {
+export async function saveLaporan2(input: LaporanInput<2>, createdById: string) {
   const where = {
     panitiaSafariDaerahId_periode: {
       panitiaSafariDaerahId: input.panitiaSafariDaerahId,
       periode: input.periode,
     },
   }
-  return freshPrisma.laporanSafariII.upsert({ where, create: input, update: input })
+  return freshPrisma.laporanSafariII.upsert({ where, create: { ...input, createdById }, update: input })
 }
 
-export async function saveLaporan3(input: LaporanInput<3>) {
+export async function saveLaporan3(input: LaporanInput<3>, createdById: string) {
   const where = {
     panitiaSafariDaerahId_periode: {
       panitiaSafariDaerahId: input.panitiaSafariDaerahId,
       periode: input.periode,
     },
   }
-  return freshPrisma.laporanSafariIII.upsert({ where, create: input, update: input })
+  return freshPrisma.laporanSafariIII.upsert({ where, create: { ...input, createdById }, update: input })
 }
 
-export async function saveLaporan4(input: LaporanInput<4>) {
+export async function saveLaporan4(input: LaporanInput<4>, createdById: string) {
   const where = {
     panitiaSafariDaerahId_periode: {
       panitiaSafariDaerahId: input.panitiaSafariDaerahId,
       periode: input.periode,
     },
   }
-  return freshPrisma.laporanSafariIV.upsert({ where, create: input, update: input })
+  return freshPrisma.laporanSafariIV.upsert({ where, create: { ...input, createdById }, update: input })
 }
 
-export async function saveLaporan5(input: LaporanInput<5>) {
+export async function saveLaporan5(input: LaporanInput<5>, createdById: string) {
   const where = {
     panitiaSafariDaerahId_periode: {
       panitiaSafariDaerahId: input.panitiaSafariDaerahId,
       periode: input.periode,
     },
   }
-  return freshPrisma.laporanSafariV.upsert({ where, create: input, update: input })
+  return freshPrisma.laporanSafariV.upsert({ where, create: { ...input, createdById }, update: input })
 }

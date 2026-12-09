@@ -1,6 +1,6 @@
 // modules/fresh-start/application/laporan-service.test.ts
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { saveLaporan1, findLaporan } from "./laporan-service";
+import { saveLaporan1, saveLaporan2, findLaporan } from "./laporan-service";
 import { freshPrisma } from "@/modules/fresh-start/infrastructure/fresh-prisma";
 import type { LaporanInput } from "@/modules/fresh-start/domain/laporan.schema";
 
@@ -18,7 +18,21 @@ vi.mock("@/modules/fresh-start/infrastructure/fresh-prisma", () => {
 });
 
 type ModelMock = { upsert: ReturnType<typeof vi.fn>; findMany: ReturnType<typeof vi.fn> };
-const mockI = (freshPrisma as unknown as { laporanSafariI: ModelMock }).laporanSafariI;
+const mockStore = freshPrisma as unknown as { laporanSafariI: ModelMock; laporanSafariII: ModelMock };
+const mockI = mockStore.laporanSafariI;
+const mockII = mockStore.laporanSafariII;
+
+const input2: LaporanInput<2> = {
+  panitiaSafariDaerahId: "panitia-a",
+  periode: "1448H",
+  status: "DRAFT",
+  cekKegiatanDelegasi: undefined,
+  konsumsi: undefined,
+  kondisiEkonomiMasyarakat: undefined,
+  sikapPerhatianPcPwHimasal: undefined,
+  cekDataDelegasiDanMediator: undefined,
+  sowanTokohMasyarakat: undefined,
+};
 
 const input1: LaporanInput<1> = {
   panitiaSafariDaerahId: "panitia-a",
@@ -50,6 +64,22 @@ describe("laporan-service", () => {
       update: Record<string, unknown>;
     };
     expect(args.create.createdById).toBe("user-1");
+    expect(args.update.createdById).toBeUndefined();
+  });
+
+  it("saveLaporan2 juga mengisi createdById pada create", async () => {
+    // Arrange
+    mockII.upsert.mockResolvedValue({ id: "lap-2" });
+
+    // Act
+    await saveLaporan2(input2, "user-2");
+
+    // Assert
+    const args = mockII.upsert.mock.calls[0][0] as {
+      create: Record<string, unknown>;
+      update: Record<string, unknown>;
+    };
+    expect(args.create.createdById).toBe("user-2");
     expect(args.update.createdById).toBeUndefined();
   });
 
