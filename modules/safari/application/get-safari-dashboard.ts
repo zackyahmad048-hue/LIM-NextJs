@@ -15,14 +15,19 @@ const SAFARI_DASHBOARD_ROLES = new Set([
   "DELEGASI_SAFARI_DAERAH",
 ]);
 
-// Get role-specific cards
-async function getCards(actor: DashboardActor): Promise<SafariDashboardCard[]> {
-  if (!SAFARI_DASHBOARD_ROLES.has(actor.role)) return [];
+type SafariCounts = {
+  totalDelegasi: number;
+  totalTitikMukim: number;
+  totalTitikDakwah: number;
+  totalLaporan5: number;
+  jurnalToday: number;
+};
 
+// Semua count dashboard dihitung sekali; cards dan summary memakai hasil yang sama.
+async function getSafariCounts(): Promise<SafariCounts> {
   const tenantContext = getTenantContext();
   const unitId = tenantContext?.unitId;
 
-  // Count queries for different entities
   const [
     totalDelegasi,
     totalTitikMukim,
@@ -60,6 +65,15 @@ async function getCards(actor: DashboardActor): Promise<SafariDashboardCard[]> {
       },
     }),
   ]);
+
+  return { totalDelegasi, totalTitikMukim, totalTitikDakwah, totalLaporan5, jurnalToday };
+}
+
+// Get role-specific cards
+function buildCards(actor: DashboardActor, counts: SafariCounts): SafariDashboardCard[] {
+  if (!SAFARI_DASHBOARD_ROLES.has(actor.role)) return [];
+
+  const { totalDelegasi, totalTitikMukim, totalTitikDakwah, totalLaporan5, jurnalToday } = counts;
 
   const cards: Record<string, SafariDashboardCard[]> = {
     ADMIN_BIDANG_SAFARI: [
@@ -225,32 +239,10 @@ export async function getSafariDashboardData(actor: DashboardActor) {
   }
 
   const tenantContext = getTenantContext();
-  const unitId = tenantContext?.unitId;
 
-  const [
-    cards,
-    queue,
-    totalDelegasi,
-    totalTitikMukim,
-    totalTitikDakwah,
-    totalLaporan5,
-    jurnalPendingApproval,
-    jurnalToday,
-  ] = await Promise.all([
-    getCards(actor),
+  const [counts, queue, jurnalPendingApproval] = await Promise.all([
+    getSafariCounts(),
     getQueue(actor),
-    prisma.delegasiSafari.count({
-      where: { ...(unitId ? tenantUnitIdFilter(getTenantContext()) : {}) },
-    }),
-    prisma.titikMukim.count({
-      where: { ...(unitId ? tenantUnitIdFilter(getTenantContext()) : {}) },
-    }),
-    prisma.titikDakwah.count({
-      where: { ...(unitId ? tenantUnitIdFilter(getTenantContext()) : {}) },
-    }),
-    prisma.laporan5.count({
-      where: { ...(unitId ? tenantUnitIdFilter(getTenantContext()) : {}) },
-    }),
     prisma.approvalJurnal.count({
       where: {
         isApproved: false,
@@ -259,28 +251,15 @@ export async function getSafariDashboardData(actor: DashboardActor) {
           : {}),
       },
     }),
-    prisma.jurnalHarianSafari.count({
-      where: {
-        tanggal: {
-          gte: new Date(new Date().setHours(0, 0, 0, 0)),
-          lt: new Date(new Date().setHours(23, 59, 59, 999)),
-        },
-        ...(unitId ? tenantUnitIdFilter(getTenantContext()) : {}),
-      },
-    }),
   ]);
 
   return {
     role: actor.role,
-    cards,
+    cards: buildCards(actor, counts),
     queue,
     summary: {
-      totalDelegasi,
-      totalTitikMukim,
-      totalTitikDakwah,
-      totalLaporan5,
+      ...counts,
       jurnalPendingApproval,
-      jurnalToday,
     },
   };
 }
