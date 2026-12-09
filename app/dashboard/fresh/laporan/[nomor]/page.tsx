@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
-import { withModuleGuard } from '@/lib/auth'
+import { getSession, withModuleGuard } from '@/lib/auth'
 import {
   NOMOR_LAPORAN,
   LAPORAN_JUDUL,
@@ -10,6 +10,8 @@ import {
   type NomorLaporan,
 } from '@/modules/fresh-start/domain/laporan.schema'
 import { listLaporan, listPanitiaSafari } from '@/modules/fresh-start/application/laporan-service'
+import { findAkunByEmail } from '@/modules/fresh-start/application/akun-service'
+import { bisaIsiPanitiaManaPun } from '@/modules/fresh-start/application/panitia-akses'
 import { saveLaporanAction } from '@/modules/fresh-start/presentation/actions/save-laporan.action'
 import { LaporanForm } from '@/modules/fresh-start/presentation/components/laporan-form'
 
@@ -24,7 +26,25 @@ export default async function FreshLaporanFormPage({ params }: { params: Promise
     return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
   }
 
-  const [panitia, rows] = await Promise.all([listPanitiaSafari(), listLaporan(nomor)])
+  const session = await getSession()
+  if (!session) return <EmptyState title="Tidak ada akses" description="Anda harus masuk terlebih dahulu." />
+
+  const [semuaPanitia, rows] = await Promise.all([listPanitiaSafari(), listLaporan(nomor)])
+  let panitia = semuaPanitia
+  if (!bisaIsiPanitiaManaPun(session.user.role)) {
+    const akun = await findAkunByEmail(session.user.email)
+    panitia = akun?.panitiaSafariDaerahId
+      ? semuaPanitia.filter((item) => item.id === akun.panitiaSafariDaerahId)
+      : []
+  }
+  if (panitia.length === 0) {
+    return (
+      <EmptyState
+        title="Belum ada panitia yang dipetakan"
+        description="Akun Anda belum dihubungkan ke Panitia Safari Daerah. Hubungi Owner di halaman Pemetaan Akun."
+      />
+    )
+  }
 
   return (
     <div className="space-y-6">

@@ -72,6 +72,7 @@ model PanitiaSafariDaerah {
   laporanIII LaporanSafariIII[]
   laporanIV  LaporanSafariIV[]
   laporanV   LaporanSafariV[]
+  akun        Akun[]
 }
 
 // Master delegasi Safari Ramadan. Hubungan ke panitia disambungkan lewat FK (pengecualian ADR-014).
@@ -90,13 +91,34 @@ model DelegasiSafariRamadan {
   @@index([panitiaSafariDaerahId])
 }
 
-// Akun untuk panitia/admin/owner. Tanpa FK ke tabel lain (keputusan Q3).
+// Akun untuk panitia/admin/owner. Dipetakan ke email sesi login dan ke Panitia (Addendum 4).
 model Akun {
-  id        String    @id @default(cuid())
-  nama      String
-  jenisAkun JenisAkun
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  id                    String              @id @default(cuid())
+  nama                  String
+  email                 String              @unique
+  jenisAkun             JenisAkun
+  panitiaSafariDaerahId String?
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+
+  panitiaSafariDaerah PanitiaSafariDaerah? @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
+
+  @@index([panitiaSafariDaerahId])
+}
+
+// Jejak audit untuk perubahan hak akses dan penolakan akses (04.SECURITY.md §8).
+model AuditLog {
+  id         String   @id @default(cuid())
+  action     String
+  actorEmail String
+  entity     String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([action])
+  @@index([actorEmail])
+  @@index([createdAt])
 }
 
 // Jurnal harian. delegasiId sengaja tanpa @relation/FK (34h.A); ditambah Owner nanti.

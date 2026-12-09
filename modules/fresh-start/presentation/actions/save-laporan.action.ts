@@ -11,6 +11,8 @@ import {
   saveLaporan5,
 } from '@/modules/fresh-start/application/laporan-service'
 import type { LaporanFormState } from '@/modules/fresh-start/presentation/laporan-form.types'
+import { panitiaYangBolehDiisi } from '@/modules/fresh-start/application/panitia-akses'
+import { catatAudit } from '@/modules/fresh-start/application/audit-service'
 
 export async function saveLaporanAction(
   nomor: NomorLaporan,
@@ -27,6 +29,18 @@ export async function saveLaporanAction(
   const validasi = laporanSchemas[nomor].safeParse(raw)
   if (!validasi.success) {
     return { ok: false, message: 'Periksa kembali isian laporan.', errors: validasi.error.flatten().fieldErrors }
+  }
+
+  const boleh = await panitiaYangBolehDiisi(session.user.role, session.user.email, validasi.data.panitiaSafariDaerahId)
+  if (!boleh) {
+    await catatAudit({
+      action: 'ACCESS_DENIED',
+      actorEmail: session.user.email,
+      entity: 'Laporan',
+      entityId: validasi.data.panitiaSafariDaerahId || 'unknown',
+      metadata: { nomor },
+    })
+    return { ok: false, message: 'Akun Anda hanya boleh mengisi laporan Panitia Safari Daerahnya sendiri.' }
   }
 
   try {
