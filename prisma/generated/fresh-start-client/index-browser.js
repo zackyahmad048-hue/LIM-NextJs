@@ -159,9 +159,21 @@ exports.Prisma.DelegasiSafariRamadanScalarFieldEnum = {
 exports.Prisma.AkunScalarFieldEnum = {
   id: 'id',
   nama: 'nama',
+  email: 'email',
   jenisAkun: 'jenisAkun',
+  panitiaSafariDaerahId: 'panitiaSafariDaerahId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AuditLogScalarFieldEnum = {
+  id: 'id',
+  action: 'action',
+  actorEmail: 'actorEmail',
+  entity: 'entity',
+  entityId: 'entityId',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.JurnalHarianSafariRamadanScalarFieldEnum = {
@@ -210,6 +222,7 @@ exports.Prisma.LaporanSafariIScalarFieldEnum = {
   titikDakwah: 'titikDakwah',
   titikMukim: 'titikMukim',
   mckDanFasilitas: 'mckDanFasilitas',
+  catatanPenerimaan: 'catatanPenerimaan',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -225,6 +238,7 @@ exports.Prisma.LaporanSafariIIScalarFieldEnum = {
   sikapPerhatianPcPwHimasal: 'sikapPerhatianPcPwHimasal',
   cekDataDelegasiDanMediator: 'cekDataDelegasiDanMediator',
   sowanTokohMasyarakat: 'sowanTokohMasyarakat',
+  catatanPenerimaan: 'catatanPenerimaan',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -239,6 +253,7 @@ exports.Prisma.LaporanSafariIIIScalarFieldEnum = {
   partisipasiMasyarakat: 'partisipasiMasyarakat',
   perkembanganKegiatanDelegasi: 'perkembanganKegiatanDelegasi',
   muasyarahDanAnjangsana: 'muasyarahDanAnjangsana',
+  catatanPenerimaan: 'catatanPenerimaan',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -253,6 +268,7 @@ exports.Prisma.LaporanSafariIVScalarFieldEnum = {
   tingkatDayaSerapMateri: 'tingkatDayaSerapMateri',
   perkembanganProgramPanitia: 'perkembanganProgramPanitia',
   perkembanganMuasyarah: 'perkembanganMuasyarah',
+  catatanPenerimaan: 'catatanPenerimaan',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -266,6 +282,7 @@ exports.Prisma.LaporanSafariVScalarFieldEnum = {
   validasiDataDelegasi: 'validasiDataDelegasi',
   masukanDariMasyarakat: 'masukanDariMasyarakat',
   tindakLanjut: 'tindakLanjut',
+  catatanPenerimaan: 'catatanPenerimaan',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -273,6 +290,11 @@ exports.Prisma.LaporanSafariVScalarFieldEnum = {
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
 };
 
 exports.Prisma.QueryMode = {
@@ -283,6 +305,12 @@ exports.Prisma.QueryMode = {
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
+};
+
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
 };
 exports.TingkatKepengurusan = exports.$Enums.TingkatKepengurusan = {
   PP: 'PP',
@@ -300,7 +328,9 @@ exports.JenisAkun = exports.$Enums.JenisAkun = {
 
 exports.StatusLaporanSafari = exports.$Enums.StatusLaporanSafari = {
   DRAFT: 'DRAFT',
-  DIKIRIM: 'DIKIRIM'
+  DIKIRIM: 'DIKIRIM',
+  DITERIMA: 'DITERIMA',
+  DITOLAK: 'DITOLAK'
 };
 
 exports.Prisma.ModelName = {
@@ -308,6 +338,7 @@ exports.Prisma.ModelName = {
   PanitiaSafariDaerah: 'PanitiaSafariDaerah',
   DelegasiSafariRamadan: 'DelegasiSafariRamadan',
   Akun: 'Akun',
+  AuditLog: 'AuditLog',
   JurnalHarianSafariRamadan: 'JurnalHarianSafariRamadan',
   LaporanSafariI: 'LaporanSafariI',
   LaporanSafariII: 'LaporanSafariII',

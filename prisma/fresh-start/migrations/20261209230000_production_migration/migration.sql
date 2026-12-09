@@ -1,5 +1,55 @@
 -- CreateEnum
-CREATE TYPE "StatusLaporanSafari" AS ENUM ('DRAFT', 'DIKIRIM');
+CREATE TYPE "TingkatKepengurusan" AS ENUM ('PP', 'BIDANG_PP', 'PW', 'PC');
+
+-- CreateEnum
+CREATE TYPE "JenisAkun" AS ENUM ('OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_SAFARI_RAMADAN', 'PANITIA_SAFARI_DAERAH');
+
+-- CreateEnum
+CREATE TYPE "StatusLaporanSafari" AS ENUM ('DRAFT', 'DIKIRIM', 'DITERIMA', 'DITOLAK');
+
+-- AlterTable
+ALTER TABLE "DelegasiSafariRamadan" DROP COLUMN "kepanitiaanSafariDaerah",
+ADD COLUMN     "panitiaSafariDaerahId" TEXT NOT NULL;
+
+-- CreateTable
+CREATE TABLE "PanitiaSafariDaerah" (
+    "id" TEXT NOT NULL,
+    "nama" TEXT NOT NULL,
+    "kodeIndeks" TEXT NOT NULL,
+    "tingkat" "TingkatKepengurusan" NOT NULL,
+    "parentId" TEXT,
+    "akunId" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "PanitiaSafariDaerah_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "Akun" (
+    "id" TEXT NOT NULL,
+    "nama" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "jenisAkun" "JenisAkun" NOT NULL,
+    "panitiaSafariDaerahId" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Akun_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "AuditLog" (
+    "id" TEXT NOT NULL,
+    "action" TEXT NOT NULL,
+    "actorEmail" TEXT NOT NULL,
+    "entity" TEXT NOT NULL,
+    "entityId" TEXT NOT NULL,
+    "metadata" JSONB,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "AuditLog_pkey" PRIMARY KEY ("id")
+);
 
 -- CreateTable
 CREATE TABLE "LaporanSafariI" (
@@ -15,6 +65,10 @@ CREATE TABLE "LaporanSafariI" (
     "titikDakwah" TEXT,
     "titikMukim" TEXT,
     "mckDanFasilitas" TEXT,
+    "catatanPenerimaan" TEXT,
+    "createdById" TEXT NOT NULL,
+    "unitId" TEXT,
+    "deletedAt" TIMESTAMP(3),
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -33,6 +87,7 @@ CREATE TABLE "LaporanSafariII" (
     "sikapPerhatianPcPwHimasal" TEXT,
     "cekDataDelegasiDanMediator" TEXT,
     "sowanTokohMasyarakat" TEXT,
+    "catatanPenerimaan" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -50,6 +105,7 @@ CREATE TABLE "LaporanSafariIII" (
     "partisipasiMasyarakat" TEXT,
     "perkembanganKegiatanDelegasi" TEXT,
     "muasyarahDanAnjangsana" TEXT,
+    "catatanPenerimaan" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -67,6 +123,7 @@ CREATE TABLE "LaporanSafariIV" (
     "tingkatDayaSerapMateri" TEXT,
     "perkembanganProgramPanitia" TEXT,
     "perkembanganMuasyarah" TEXT,
+    "catatanPenerimaan" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -83,6 +140,7 @@ CREATE TABLE "LaporanSafariV" (
     "validasiDataDelegasi" TEXT,
     "masukanDariMasyarakat" TEXT,
     "tindakLanjut" TEXT,
+    "catatanPenerimaan" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -90,7 +148,40 @@ CREATE TABLE "LaporanSafariV" (
 );
 
 -- CreateIndex
+CREATE UNIQUE INDEX "PanitiaSafariDaerah_kodeIndeks_key" ON "PanitiaSafariDaerah"("kodeIndeks");
+
+-- CreateIndex
+CREATE INDEX "PanitiaSafariDaerah_parentId_idx" ON "PanitiaSafariDaerah"("parentId");
+
+-- CreateIndex
+CREATE INDEX "PanitiaSafariDaerah_akunId_idx" ON "PanitiaSafariDaerah"("akunId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Akun_email_key" ON "Akun"("email");
+
+-- CreateIndex
+CREATE INDEX "Akun_panitiaSafariDaerahId_idx" ON "Akun"("panitiaSafariDaerahId");
+
+-- CreateIndex
+CREATE INDEX "AuditLog_action_idx" ON "AuditLog"("action");
+
+-- CreateIndex
+CREATE INDEX "AuditLog_actorEmail_idx" ON "AuditLog"("actorEmail");
+
+-- CreateIndex
+CREATE INDEX "AuditLog_createdAt_idx" ON "AuditLog"("createdAt");
+
+-- CreateIndex
 CREATE INDEX "LaporanSafariI_panitiaSafariDaerahId_idx" ON "LaporanSafariI"("panitiaSafariDaerahId");
+
+-- CreateIndex
+CREATE INDEX "LaporanSafariI_createdById_idx" ON "LaporanSafariI"("createdById");
+
+-- CreateIndex
+CREATE INDEX "LaporanSafariI_unitId_idx" ON "LaporanSafariI"("unitId");
+
+-- CreateIndex
+CREATE INDEX "LaporanSafariI_deletedAt_createdAt_idx" ON "LaporanSafariI"("deletedAt", "createdAt");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "LaporanSafariI_panitiaSafariDaerahId_periode_key" ON "LaporanSafariI"("panitiaSafariDaerahId", "periode");
@@ -116,6 +207,18 @@ CREATE INDEX "LaporanSafariV_panitiaSafariDaerahId_idx" ON "LaporanSafariV"("pan
 -- CreateIndex
 CREATE UNIQUE INDEX "LaporanSafariV_panitiaSafariDaerahId_periode_key" ON "LaporanSafariV"("panitiaSafariDaerahId", "periode");
 
+-- CreateIndex
+CREATE INDEX "DelegasiSafariRamadan_panitiaSafariDaerahId_idx" ON "DelegasiSafariRamadan"("panitiaSafariDaerahId");
+
+-- AddForeignKey
+ALTER TABLE "PanitiaSafariDaerah" ADD CONSTRAINT "PanitiaSafariDaerah_parentId_fkey" FOREIGN KEY ("parentId") REFERENCES "PanitiaSafariDaerah"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "DelegasiSafariRamadan" ADD CONSTRAINT "DelegasiSafariRamadan_panitiaSafariDaerahId_fkey" FOREIGN KEY ("panitiaSafariDaerahId") REFERENCES "PanitiaSafariDaerah"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Akun" ADD CONSTRAINT "Akun_panitiaSafariDaerahId_fkey" FOREIGN KEY ("panitiaSafariDaerahId") REFERENCES "PanitiaSafariDaerah"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
 -- AddForeignKey
 ALTER TABLE "LaporanSafariI" ADD CONSTRAINT "LaporanSafariI_panitiaSafariDaerahId_fkey" FOREIGN KEY ("panitiaSafariDaerahId") REFERENCES "PanitiaSafariDaerah"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
@@ -130,3 +233,4 @@ ALTER TABLE "LaporanSafariIV" ADD CONSTRAINT "LaporanSafariIV_panitiaSafariDaera
 
 -- AddForeignKey
 ALTER TABLE "LaporanSafariV" ADD CONSTRAINT "LaporanSafariV_panitiaSafariDaerahId_fkey" FOREIGN KEY ("panitiaSafariDaerahId") REFERENCES "PanitiaSafariDaerah"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+

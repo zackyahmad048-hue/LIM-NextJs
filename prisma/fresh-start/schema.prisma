@@ -1,6 +1,6 @@
-// FRESH-START SCHEMA — ADR-014 (Accepted 2026-12-09)
-// Dev/DB baru terisolasi. Jangan pakai schema ini untuk produksi.
-// Tidak ada tenant/unitId/RLS (26.B/33.A), tidak ada FK ke data bisnis (23.A).
+// FRESH-START SCHEMA — ADR-014 + ADR-015 (Production Migration)
+// Production: Dengan RLS & tenant isolation via akunId/unitId.
+// Migration path: buat RLS policy, sync data ke production database.
 
 generator client {
   provider = "prisma-client-js"
@@ -62,6 +62,7 @@ model PanitiaSafariDaerah {
   kodeIndeks String              @unique
   tingkat    TingkatKepengurusan
   parentId   String?
+  akunId     String?             // Production: link ke User di production schema
   createdAt  DateTime            @default(now())
   updatedAt  DateTime            @updatedAt
 
@@ -74,7 +75,10 @@ model PanitiaSafariDaerah {
   laporanIII LaporanSafariIII[]
   laporanIV  LaporanSafariIV[]
   laporanV   LaporanSafariV[]
-  akun        Akun[]
+  akun       Akun[]
+
+  @@index([parentId])
+  @@index([akunId])
 }
 
 // Master delegasi Safari Ramadan. Hubungan ke panitia disambungkan lewat FK (pengecualian ADR-014).
@@ -189,6 +193,10 @@ model LaporanSafariI {
   titikMukim               String?
   mckDanFasilitas          String?
   catatanPenerimaan        String?
+  // Production fields
+  createdById              String
+  unitId                   String?
+  deletedAt                DateTime?
   createdAt                DateTime             @default(now())
   updatedAt                DateTime             @updatedAt
 
@@ -196,6 +204,9 @@ model LaporanSafariI {
 
   @@unique([panitiaSafariDaerahId, periode])
   @@index([panitiaSafariDaerahId])
+  @@index([createdById])
+  @@index([unitId])
+  @@index([deletedAt, createdAt])
 }
 
 // Laporan II — kegiatan delegasi, konsumsi, kondisi ekonomi, pimpinan, data, tokoh.
