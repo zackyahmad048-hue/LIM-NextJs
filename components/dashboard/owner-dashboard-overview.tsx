@@ -144,7 +144,7 @@ export function OwnerDashboardOverview({
       <section aria-label="Ringkasan program" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {programs.map((program) => (
           <Link key={program.kicker} href={program.href} className="group block rounded-4xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <Card className="h-full min-h-[210px] gap-0 transition duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/30 group-hover:shadow-lg">
+            <Card className="h-full min-h-52.5 gap-0 transition duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/30 group-hover:shadow-lg">
               <CardHeader className="gap-1.5">
                 <div className="flex items-center gap-2">
                   <span className={cn("size-1.5 rounded-full", program.dot)} />
@@ -174,7 +174,7 @@ export function OwnerDashboardOverview({
       </section>
 
       <section className="grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <Card className="min-h-[460px]">
+        <Card className="min-h-115">
           <CardHeader className="flex-row items-start justify-between gap-4">
             <div>
               <CardTitle className="flex items-center gap-2">
@@ -193,7 +193,7 @@ export function OwnerDashboardOverview({
             </Link>
           </CardHeader>
           <CardContent className="flex-1">
-            <div className="relative h-[320px] overflow-hidden rounded-2xl border bg-muted/30 sm:h-[380px]">
+            <div className="relative h-80 overflow-hidden rounded-2xl border bg-muted/30 sm:h-95">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 760 320"
