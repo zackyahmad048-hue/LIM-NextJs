@@ -153,6 +153,16 @@ exports.Prisma.DelegasiSafariRamadanScalarFieldEnum = {
   titikDakwah: 'titikDakwah',
   titikMukim: 'titikMukim',
   namaMediator: 'namaMediator',
+  asalDaerah: 'asalDaerah',
+  jenisPondok: 'jenisPondok',
+  himpunanPelajar: 'himpunanPelajar',
+  unitPondok: 'unitPondok',
+  kamar: 'kamar',
+  dusun: 'dusun',
+  rtRw: 'rtRw',
+  desa: 'desa',
+  kecamatan: 'kecamatan',
+  kabupatenKota: 'kabupatenKota',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -198,6 +208,8 @@ exports.Prisma.JurnalHarianSafariRamadanScalarFieldEnum = {
   mengajarTpqDilaksanakan: 'mengajarTpqDilaksanakan',
   jumlahSantriTpq: 'jumlahSantriTpq',
   pelajaranTpq: 'pelajaranTpq',
+  ngajiKupingDilaksanakan: 'ngajiKupingDilaksanakan',
+  ngajiKupingMateri: 'ngajiKupingMateri',
   kuliahSubuhDilaksanakan: 'kuliahSubuhDilaksanakan',
   kulsubIsi: 'kulsubIsi',
   kulsubJumlahJamaah: 'kulsubJumlahJamaah',
@@ -206,8 +218,10 @@ exports.Prisma.JurnalHarianSafariRamadanScalarFieldEnum = {
   ziarahCatatan: 'ziarahCatatan',
   baktiSosialDilaksanakan: 'baktiSosialDilaksanakan',
   baktiSosialCatatan: 'baktiSosialCatatan',
+  kegiatanPositifLain: 'kegiatanPositifLain',
   adaKendala: 'adaKendala',
-  kendalaCatatan: 'kendalaCatatan'
+  kendalaCatatan: 'kendalaCatatan',
+  catatanUmum: 'catatanUmum'
 };
 
 exports.Prisma.LaporanSafariIScalarFieldEnum = {
@@ -333,6 +347,11 @@ exports.TingkatKepengurusan = exports.$Enums.TingkatKepengurusan = {
   BIDANG_PP: 'BIDANG_PP',
   PW: 'PW',
   PC: 'PC'
+};
+
+exports.JenisPondok = exports.$Enums.JenisPondok = {
+  INDUK: 'INDUK',
+  UNIT: 'UNIT'
 };
 
 exports.JenisAkun = exports.$Enums.JenisAkun = {

@@ -21,6 +21,8 @@ export type PilihanJurnal = {
   mengajarTpqDilaksanakan: boolean
   jumlahSantriTpq: number | null
   pelajaranTpq: string | null
+  ngajiKupingDilaksanakan: boolean
+  ngajiKupingMateri: string | null
   kuliahSubuhDilaksanakan: boolean
   kulsubIsi: string | null
   kulsubJumlahJamaah: number | null
@@ -29,16 +31,40 @@ export type PilihanJurnal = {
   ziarahCatatan: string | null
   baktiSosialDilaksanakan: boolean
   baktiSosialCatatan: string | null
+  kegiatanPositifLain: string | null
   adaKendala: boolean
   kendalaCatatan: string | null
+  catatanUmum: string | null
   delegasiId: string
 }
 
-export type PilihanDelegasi = { id: string; namaDelegasi: string; titikDakwah: string; titikMukim: string }
+export type PilihanDelegasi = {
+  id: string
+  namaDelegasi: string
+  panitiaSafariDaerahId: string
+  asalDaerah: string | null
+  jenisPondok: 'INDUK' | 'UNIT' | null
+  himpunanPelajar: string | null
+  unitPondok: string | null
+  kamar: string | null
+  titikDakwah: string
+  titikMukim: string
+  dusun: string | null
+  rtRw: string | null
+  desa: string | null
+  kecamatan: string | null
+  kabupatenKota: string | null
+  namaMediator: string
+}
 
 export async function listDelegasi(db: FreshDb = freshPrisma) {
   return db.delegasiSafariRamadan.findMany({
-    select: { id: true, namaDelegasi: true, titikDakwah: true, titikMukim: true } as const,
+    select: {
+      id: true, namaDelegasi: true, panitiaSafariDaerahId: true, asalDaerah: true,
+      jenisPondok: true, himpunanPelajar: true, unitPondok: true, kamar: true,
+      titikDakwah: true, titikMukim: true, dusun: true, rtRw: true, desa: true,
+      kecamatan: true, kabupatenKota: true, namaMediator: true,
+    } as const,
     orderBy: { namaDelegasi: 'asc' as const },
   })
 }
@@ -64,6 +90,8 @@ export async function findJurnalById(id: string, db: FreshDb = freshPrisma) {
       mengajarTpqDilaksanakan: true,
       jumlahSantriTpq: true,
       pelajaranTpq: true,
+      ngajiKupingDilaksanakan: true,
+      ngajiKupingMateri: true,
       kuliahSubuhDilaksanakan: true,
       kulsubIsi: true,
       kulsubJumlahJamaah: true,
@@ -72,8 +100,10 @@ export async function findJurnalById(id: string, db: FreshDb = freshPrisma) {
       ziarahCatatan: true,
       baktiSosialDilaksanakan: true,
       baktiSosialCatatan: true,
+      kegiatanPositifLain: true,
       adaKendala: true,
       kendalaCatatan: true,
+      catatanUmum: true,
       delegasiId: true,
     } as const,
   })
@@ -100,6 +130,8 @@ export async function listJurnalHarian(tanggal: Date, db: FreshDb = freshPrisma)
       mengajarTpqDilaksanakan: true,
       jumlahSantriTpq: true,
       pelajaranTpq: true,
+      ngajiKupingDilaksanakan: true,
+      ngajiKupingMateri: true,
       kuliahSubuhDilaksanakan: true,
       kulsubIsi: true,
       kulsubJumlahJamaah: true,
@@ -108,8 +140,10 @@ export async function listJurnalHarian(tanggal: Date, db: FreshDb = freshPrisma)
       ziarahCatatan: true,
       baktiSosialDilaksanakan: true,
       baktiSosialCatatan: true,
+      kegiatanPositifLain: true,
       adaKendala: true,
       kendalaCatatan: true,
+      catatanUmum: true,
       delegasiId: true,
     } as const,
   })
@@ -134,6 +168,9 @@ export async function upsertJurnal(input: JurnalInput, db: FreshDb = freshPrisma
     mengajarTpqDilaksanakan: input.tpq.dilaksanakan,
     jumlahSantriTpq: input.tpq.jumlahSantri,
     pelajaranTpq: input.tpq.pelajaran,
+
+    ngajiKupingDilaksanakan: input.ngajiKuping.dilaksanakan,
+    ngajiKupingMateri: input.ngajiKuping.materi,
     kuliahSubuhDilaksanakan: input.kuliahSubuh.dilaksanakan,
     kulsubIsi: input.kuliahSubuh.isi,
     kulsubJumlahJamaah: input.kuliahSubuh.jumlahJamaah,
@@ -142,8 +179,10 @@ export async function upsertJurnal(input: JurnalInput, db: FreshDb = freshPrisma
     ziarahCatatan: input.ziarah.catatan,
     baktiSosialDilaksanakan: input.bakti.dilaksanakan,
     baktiSosialCatatan: input.bakti.catatan,
+    kegiatanPositifLain: input.kegiatanPositifLain,
     adaKendala: input.kendala.ada,
     kendalaCatatan: input.kendala.catatan,
+    catatanUmum: input.catatanUmum,
   }
 
   const where = {
@@ -162,6 +201,17 @@ export async function upsertJurnal(input: JurnalInput, db: FreshDb = freshPrisma
 
 export async function createDelegasi(input: DelegasiBaruInput, db: FreshDb = freshPrisma) {
   return db.delegasiSafariRamadan.create({ data: input })
+}
+
+export async function updateProfilDelegasi(id: string, input: DelegasiBaruInput, db: FreshDb = freshPrisma) {
+  return db.delegasiSafariRamadan.update({ where: { id }, data: input })
+}
+
+export async function findDelegasiById(id: string, db: FreshDb = freshPrisma) {
+  return db.delegasiSafariRamadan.findUnique({
+    where: { id },
+    select: { id: true, panitiaSafariDaerahId: true },
+  })
 }
 
 // Helper untuk mengambil delegasi by id (untuk ditampilkan di tabel jurnal)

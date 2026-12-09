@@ -5,9 +5,8 @@ import { listJurnalHarian, listDelegasi, type PilihanJurnal } from '@/modules/fr
 import { listPanitiaSafari } from '@/modules/fresh-start/application/laporan-service'
 import { findAkunByEmail } from '@/modules/fresh-start/application/akun-service'
 import { bisaIsiPanitiaManaPun } from '@/modules/fresh-start/application/panitia-akses'
-import { upsertJurnalAction, tambahDelegasiAction } from '@/modules/fresh-start/presentation/actions/jurnal.action'
+import { upsertJurnalAction } from '@/modules/fresh-start/presentation/actions/jurnal.action'
 import { JurnalForm } from '@/modules/fresh-start/presentation/components/jurnal-form'
-import { DelegasiForm } from '@/modules/fresh-start/presentation/components/delegasi-form'
 import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 
 export default async function JurnalPage({ searchParams }: { searchParams: Promise<{ tanggal: string }> }) {
@@ -58,25 +57,20 @@ export default async function JurnalPage({ searchParams }: { searchParams: Promi
       />
 
       <section className="space-y-3">
-        <h2 className="font-medium">Tambah Delegasi</h2>
-        <DelegasiForm action={tambahDelegasiAction} panitia={panitiaPilihan} />
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="font-medium">Input Jurnal</h2>
-        {pilihanDelegasi.length === 0 ? (
+        <h2 className="font-medium">E-Jurnal Harian</h2>
+        {pilihanDelegasi.length === 0 && panitiaPilihan.length === 0 ? (
           <EmptyState
-            title="Belum ada delegasi"
-            description="Tambahkan delegasi pada formulir di atas terlebih dahulu, lalu isi jurnalnya di sini."
+            title="Belum ada panitia yang dipetakan"
+            description="Akun Anda belum dihubungkan ke Panitia Safari Daerah. Hubungi Owner di halaman Pemetaan Akun."
           />
         ) : (
-          <JurnalForm tanggal={tanggalDate} action={upsertJurnalAction} delegasi={pilihanDelegasi} />
+          <JurnalForm tanggal={tanggalDate} action={upsertJurnalAction} delegasi={pilihanDelegasi} panitia={panitiaPilihan} />
         )}
       </section>
 
       {jurnal.length > 0 && (
         <section className="space-y-3">
-          <h3 className="font-medium">Jurnal hari ini</h3>
+          <h3 className="font-medium">Roster Jurnal — {tanggalDate.toLocaleDateString('id-ID')}</h3>
           <div className="overflow-x-auto rounded-lg border">
             <table className="w-full text-sm">
               <thead className="bg-muted/50 text-left">
@@ -85,7 +79,14 @@ export default async function JurnalPage({ searchParams }: { searchParams: Promi
                   <th className="p-3">Kultum</th>
                   <th className="p-3">Muasyaroh</th>
                   <th className="p-3">Imam</th>
+                  <th className="p-3">Tarawih</th>
                   <th className="p-3">TPQ</th>
+                  <th className="p-3">Ngaji Kuping</th>
+                  <th className="p-3">Kuliah Shubuh</th>
+                  <th className="p-3">Ziarah</th>
+                  <th className="p-3">Bakti Sosial</th>
+                  <th className="p-3">Kegiatan Positif</th>
+                  <th className="p-3">Kendala</th>
                 </tr>
               </thead>
               <tbody>
@@ -94,7 +95,7 @@ export default async function JurnalPage({ searchParams }: { searchParams: Promi
                     <td className="p-3">{delegasiMap.get(item.delegasiId) || '-'}</td>
                     <td className="p-3">
                       {item.kultumDilaksanakan ? '✓' : '—'}
-                      {item.kultumJumlahJamaah && ` (${item.kultumJumlahJamaah} jamaah)`}
+                      {item.kultumJumlahJamaah ? ` (${item.kultumJumlahJamaah})` : ''}
                     </td>
                     <td className="p-3">{item.muasyarohDilaksanakan ? '✓' : '—'}</td>
                     <td className="p-3">
@@ -102,9 +103,16 @@ export default async function JurnalPage({ searchParams }: { searchParams: Promi
                         .map((v) => (v ? '✓' : '—'))
                         .join(' ')}
                     </td>
+                    <td className="p-3">{item.imamTarawihDilaksanakan ? '✓' : '—'}</td>
                     <td className="p-3">
-                      {item.mengajarTpqDilaksanakan ? `✓ (${item.jumlahSantriTpq} santri)` : '—'}
+                      {item.mengajarTpqDilaksanakan ? `✓ (${item.jumlahSantriTpq ?? 0} santri)` : '—'}
                     </td>
+                    <td className="p-3">{item.ngajiKupingDilaksanakan ? '✓' : '—'}</td>
+                    <td className="p-3">{item.kuliahSubuhDilaksanakan ? '✓' : '—'}</td>
+                    <td className="p-3">{item.ziarahMakamDilaksanakan ? '✓' : '—'}</td>
+                    <td className="p-3">{item.baktiSosialDilaksanakan ? '✓' : '—'}</td>
+                    <td className="p-3">{item.kegiatanPositifLain || '—'}</td>
+                    <td className="p-3">{item.kendalaCatatan || '—'}</td>
                   </tr>
                 ))}
               </tbody>
