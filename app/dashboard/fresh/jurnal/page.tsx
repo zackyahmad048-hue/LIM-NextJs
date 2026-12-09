@@ -5,8 +5,6 @@ import { listJurnalHarian, listDelegasi, type PilihanJurnal } from '@/modules/fr
 import { upsertJurnalAction } from '@/modules/fresh-start/presentation/actions/jurnal.action'
 import { JurnalForm } from '@/modules/fresh-start/presentation/components/jurnal-form'
 
-export const revalidate = 0
-
 export default async function JurnalPage({ searchParams }: { searchParams: Promise<{ tanggal: string }> }) {
   const session = await getSession()
   if (!session) return <EmptyState title="Tidak ada akses" description="Anda harus masuk terlebih dahulu." />
