@@ -14,14 +14,9 @@ const optUpper = z
   .optional()
   .or(z.literal(''))
   .transform((val) => (val === '' || val === undefined ? undefined : upperCase(val)))
-const optText = (max = 200) =>
-  z
-    .string()
-    .trim()
-    .max(max)
-    .optional()
-    .or(z.literal(''))
-    .transform((val) => (val === '' || val === undefined ? undefined : val))
+const reqText = (max = 200) => z.string().trim().min(1, 'Wajib diisi').max(max)
+const reqUpper = z.string().trim().min(1, 'Wajib diisi').max(200).transform(upperCase)
+const reqCatatan = z.string().trim().min(1, 'Wajib diisi').max(2000)
 
 export const UNIT_PONDOK_OPTIONS = [
   'PPHMC',
@@ -40,18 +35,18 @@ export const profilDelegasiSchema = z
   .object({
     namaDelegasi: z.string().trim().min(1, 'Nama delegasi wajib diisi').max(200).transform(sentenceCase),
     panitiaSafariDaerahId: z.string().min(1, 'Pilih panitia safari daerah'),
-    asalDaerah: optText(),
-    jenisPondok: z.union([z.enum(['INDUK', 'UNIT']), z.literal('')]).optional().transform((v) => (v === '' || v === undefined ? undefined : v)),
+    asalDaerah: reqText(),
+    jenisPondok: z.enum(['INDUK', 'UNIT'], { message: 'Pilih jenis pondok (induk/unit)' }),
     himpunanPelajar: optUpper,
     unitPondok: z.union([z.enum(UNIT_PONDOK_OPTIONS), z.literal('')]).optional().transform((v) => (v === '' || v === undefined ? undefined : v)),
-    kamar: optUpper,
+    kamar: reqUpper,
     titikDakwah: z.string().trim().min(1, 'Titik dakwah wajib diisi').max(200),
     titikMukim: z.string().trim().min(1, 'Titik mukim wajib diisi').max(200),
-    dusun: optText(),
-    rtRw: optText(20),
-    desa: optText(),
-    kecamatan: optText(),
-    kabupatenKota: optText(),
+    dusun: reqText(),
+    rtRw: reqText(20),
+    desa: reqText(),
+    kecamatan: reqText(),
+    kabupatenKota: reqText(),
     namaMediator: z.string().trim().min(1, 'Nama mediator wajib diisi').max(200),
   })
   .superRefine((val, ctx) => {
@@ -130,12 +125,12 @@ export const jurnalSchema = z
       dilaksanakan: z.boolean(),
       catatan: stringOptional,
     }),
-    kegiatanPositifLain: stringOptional,
+    kegiatanPositifLain: reqCatatan,
     kendala: z.object({
       ada: z.boolean(),
-      catatan: stringOptional,
+      catatan: reqCatatan,
     }),
-    catatanUmum: stringOptional,
+    catatanUmum: reqCatatan,
   })
   .superRefine((val, ctx) => {
     wajibBila(ctx, val.kultum.dilaksanakan, val.kultum.isi, ['kultum', 'isi'], 'Materi kultum wajib diisi bila kultum dilaksanakan')
@@ -150,10 +145,12 @@ export const jurnalSchema = z
 
 export type JurnalInput = z.infer<typeof jurnalSchema>
 
-// FormData browser mengirim kunci bertitik ("kultum.dilaksanakan"),
-// checkbox hanya hadir bila dicentang ("on"), dan angka sebagai string.
-// Ubah ke bentuk {delegasiId, panitiaSafariDaerahId, tanggal, profil, jurnal}
-// yang divalidasi profilDelegasiSchema + jurnalSchema oleh action.
+// Form jurnal hanya untuk komplemen harian; profil delegasi diisi sekali
+// saat delegasi dibuat (form terpisah). FormData browser mengirim kunci
+// bertitik ("kultum.dilaksanakan"), checkbox hanya hadir bila dicentang
+// ("on"), dan angka sebagai string — ubah ke objek jurnal bertipe.
+// Input kondisional yang checkbox-nya mati tidak terkirim browser
+// (disabled), sehingga terbaca undefined/false di sini.
 export function jurnalDariFormData(raw: Record<string, unknown>) {
   const str = (key: string) => (typeof raw[key] === 'string' ? raw[key] : undefined)
   const bool = (key: string) => raw[key] === 'on' || raw[key] === 'true'
@@ -168,25 +165,7 @@ export function jurnalDariFormData(raw: Record<string, unknown>) {
 
   return {
     delegasiId: str('delegasiId') ?? '',
-    panitiaSafariDaerahId: str('panitiaSafariDaerahId') ?? '',
     tanggal: str('tanggal'),
-    profil: {
-      namaDelegasi: str('namaDelegasi'),
-      panitiaSafariDaerahId: str('panitiaSafariDaerahId'),
-      asalDaerah: str('asalDaerah'),
-      jenisPondok: str('jenisPondok'),
-      himpunanPelajar: str('himpunanPelajar'),
-      unitPondok: str('unitPondok'),
-      kamar: str('kamar'),
-      titikDakwah: str('titikDakwah'),
-      titikMukim: str('titikMukim'),
-      dusun: str('dusun'),
-      rtRw: str('rtRw'),
-      desa: str('desa'),
-      kecamatan: str('kecamatan'),
-      kabupatenKota: str('kabupatenKota'),
-      namaMediator: str('namaMediator'),
-    },
     jurnal: {
       tanggal: str('tanggal'),
       kultum: {
