@@ -1,0 +1,139 @@
+// FRESH-START SCHEMA — ADR-014 (Accepted 2026-12-09)
+// Dev/DB baru terisolasi. Jangan pakai schema ini untuk produksi.
+// Tidak ada tenant/unitId/RLS (26.B/33.A), tidak ada FK ke data bisnis (23.A).
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/fresh-start-client"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum TingkatKepengurusan {
+  PP
+  BIDANG_PP
+  PW
+  PC
+}
+
+enum JenisAkun {
+  OWNER
+  ADMIN_SEKRETARIAT
+  ADMIN_SAFARI_RAMADAN
+  PANITIA_SAFARI_DAERAH
+}
+
+// Katalog metadata modul — akar hierarki gambar. Tanpa FK ke data bisnis (15.A/17.A).
+model ModulSistem {
+  id        String   @id @default(cuid())
+  kode      String   @unique
+  nama      String
+  parentId  String?
+  urutan    Int
+  route     String?
+  iconKey   String?
+  deskripsi String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parent   ModulSistem?  @relation("ModulSistemTree", fields: [parentId], references: [id])
+  children ModulSistem[] @relation("ModulSistemTree")
+
+  @@index([parentId])
+}
+
+// Master Panitia Safari Daerah = kepanitiaan safari daerah (kode indeks jadi acuan modul).
+model PanitiaSafariDaerah {
+  id         String              @id @default(cuid())
+  nama       String
+  kodeIndeks String              @unique
+  tingkat    TingkatKepengurusan
+  parentId   String?
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+
+  parent   PanitiaSafariDaerah?  @relation("PanitiaHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children PanitiaSafariDaerah[] @relation("PanitiaHierarchy")
+  delegasi DelegasiSafariRamadan[]
+}
+
+// Master delegasi Safari Ramadan. Hubungan ke panitia disambungkan lewat FK (pengecualian ADR-014).
+model DelegasiSafariRamadan {
+  id                    String   @id @default(cuid())
+  namaDelegasi          String
+  panitiaSafariDaerahId String
+  titikDakwah           String
+  titikMukim            String
+  namaMediator          String
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  panitiaSafariDaerah PanitiaSafariDaerah @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
+
+  @@index([panitiaSafariDaerahId])
+}
+
+// Akun untuk panitia/admin/owner. Tanpa FK ke tabel lain (keputusan Q3).
+model Akun {
+  id        String    @id @default(cuid())
+  nama      String
+  jenisAkun JenisAkun
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+// Jurnal harian. delegasiId sengaja tanpa @relation/FK (34h.A); ditambah Owner nanti.
+model JurnalHarianSafariRamadan {
+  id         String   @id @default(cuid())
+  delegasiId String
+  tanggal    DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Kegiatan prioritas
+  kultumDilaksanakan Boolean @default(false)
+  kultumIsi          String?
+  kultumJumlahJamaah Int?
+  kultumCatatan      String?
+
+  muasyarohDilaksanakan Boolean @default(false)
+  muasyarohCatatan      String?
+
+  // Imam shalat fardlu
+  imamSubuh   Boolean @default(false)
+  imamDzuhur  Boolean @default(false)
+  imamAshar   Boolean @default(false)
+  imamMaghrib Boolean @default(false)
+  imamIsya    Boolean @default(false)
+
+  // Kegiatan penunjang
+  imamTarawihDilaksanakan Boolean @default(false)
+
+  mengajarTpqDilaksanakan Boolean @default(false)
+  jumlahSantriTpq         Int?
+  pelajaranTpq            String?
+
+  kuliahSubuhDilaksanakan Boolean @default(false)
+  kulsubIsi               String?
+  kulsubJumlahJamaah      Int?
+  kulsubCatatan           String?
+
+  ziarahMakamDilaksanakan Boolean @default(false)
+  ziarahCatatan           String?
+
+  baktiSosialDilaksanakan Boolean @default(false)
+  baktiSosialCatatan      String?
+
+  // Kendala
+  adaKendala     Boolean @default(false)
+  kendalaCatatan String?
+
+  // 1 jurnal per delegasi per hari. Index delegasiId sudah tercakup oleh composite ini.
+  @@unique([delegasiId, tanggal])
+  @@index([tanggal])
+}
