@@ -14,6 +14,9 @@ function getFreshPrisma(): PrismaClient {
 export const freshPrisma = new Proxy({} as PrismaClient, {
   get(target, prop) {
     const client = getFreshPrisma()
-    return Reflect.get(client, prop, client)
+    const value = Reflect.get(client, prop, client)
+    // Method Prisma ($transaction, $executeRaw, dst.) memakai `this` internal;
+    // tanpa bind, transaksi interaktif gagal "Transaction not found" (P2028).
+    return typeof value === 'function' ? value.bind(client) : value
   },
 })
