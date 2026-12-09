@@ -1,7 +1,7 @@
 // Application layer: orkestrasi CRUD jurnal harian ke DB dev fresh-start.
 import { freshPrisma } from '@/modules/fresh-start/infrastructure/fresh-prisma'
 import type { FreshDb } from '@/modules/fresh-start/infrastructure/fresh-actor'
-import type { JurnalInput } from '@/modules/fresh-start/domain/jurnal.schema'
+import type { JurnalInput, DelegasiBaruInput } from '@/modules/fresh-start/domain/jurnal.schema'
 
 export type PilihanJurnal = {
   id: string
@@ -158,6 +158,10 @@ export async function upsertJurnal(input: JurnalInput, db: FreshDb = freshPrisma
     create: jurnal,
     update: jurnal,
   })
+}
+
+export async function createDelegasi(input: DelegasiBaruInput, db: FreshDb = freshPrisma) {
+  return db.delegasiSafariRamadan.create({ data: input })
 }
 
 // Helper untuk mengambil delegasi by id (untuk ditampilkan di tabel jurnal)

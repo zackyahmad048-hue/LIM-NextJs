@@ -47,7 +47,9 @@ export function JurnalForm({ tanggal, action, delegasi }: JurnalFormProps) {
     <>
       {state.message && (
         <div className={`rounded-md p-3 text-sm ${state.ok ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive'}`}>
-          {state.message}
+          {state.ok
+            ? state.message
+            : [state.message, ...(state.errors ? Object.values(state.errors).flat() : [])].join(' ')}
         </div>
       )}
       <form action={handleSubmit} className="space-y-6">
