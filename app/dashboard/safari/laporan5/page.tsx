@@ -7,11 +7,11 @@ import { listAllLaporan5Public } from '@/modules/safari/application/safari-opera
 import { createLaporan5Action } from '@/modules/safari/presentation/actions/create-laporan5.action'
 
 const JUDUL_LAPORAN = {
-  1: 'Laporan I — Jumlah Delegasi, Teknis Pemberangkatan, Lokasi, Titik Dakwah, Titik Mukim, MCK & Fasilitas',
-  2: 'Laporan II — Cek Kegiatan, Konsumsi, Ekonomi Masyarakat, Perhatian PC/PW LIM/HIMASAL, Cek Data Delegasi & Mediator, Sowan Tokoh',
-  3: 'Laporan III — Tingkat Keagamaan, Teknis Pemantauan, Partisipasi, Perkembangan Kegiatan, Muasyarah & Anjangsana',
-  4: 'Laporan IV — Hasil Sidak, Tanggapan Masyarakat, Daya Serap Materi, Perkembangan Program Panitia, Perkembangan Muasyarah',
-  5: 'Laporan V — Teknis Penutupan & Pemulangan, Validasi Data Delegasi, Masukan Masyarakat, Tindak Lanjut',
+  1: 'Laporan I: Jumlah Delegasi, Teknis Pemberangkatan, Lokasi, Titik Dakwah, Titik Mukim, MCK & Fasilitas',
+  2: 'Laporan II: Cek Kegiatan, Konsumsi, Ekonomi Masyarakat, Perhatian PC/PW LIM/HIMASAL, Cek Data Delegasi & Mediator, Sowan Tokoh',
+  3: 'Laporan III: Tingkat Keagamaan, Teknis Pemantauan, Partisipasi, Perkembangan Kegiatan, Muasyarah & Anjangsana',
+  4: 'Laporan IV: Hasil Sidak, Tanggapan Masyarakat, Daya Serap Materi, Perkembangan Program Panitia, Perkembangan Muasyarah',
+  5: 'Laporan V: Teknis Penutupan & Pemulangan, Validasi Data Delegasi, Masukan Masyarakat, Tindak Lanjut',
 }
 
 export const instant = false
@@ -21,7 +21,7 @@ export default async function SafariLaporan5Page() {
   if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
   return (
     <div className="space-y-6">
-      <PageHeader title="Safari Ramadan — Laporan 5 (I-V)" description="Laporan panitia daerah ke Pusat (PP BSR)" />
+      <PageHeader title="Safari Ramadan: Laporan 5 (I-V)" description="Laporan panitia daerah ke Pusat (PP BSR)" />
       <section className="max-w-2xl space-y-3">
         <h2 className="font-medium">Buat Laporan Baru</h2>
         <ActionForm action={createLaporan5Action} submitLabel="Simpan Laporan">

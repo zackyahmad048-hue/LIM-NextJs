@@ -45,10 +45,10 @@ export default async function SafariDashboardPage() {
 
   const cards = fresh
     ? [
-        { label: "Jumlah Delegasi", value: fresh.ringkasan.delegasi },
-        { label: "Jumlah Titik Dakwah", value: fresh.ringkasan.titikDakwah },
-        { label: "Jumlah Kepanitiaan", value: fresh.ringkasan.kepanitiaan },
-        { label: "Jumlah Jurnal yang Telah Masuk", value: fresh.ringkasan.jurnalMasuk },
+        { label: "Jumlah Delegasi", hint: "Delegasi terdaftar", value: fresh.ringkasan.delegasi },
+        { label: "Jumlah Titik Dakwah", hint: "Titik dakwah unik dari delegasi", value: fresh.ringkasan.titikDakwah },
+        { label: "Jumlah Kepanitiaan", hint: "Panitia safari daerah terindeks", value: fresh.ringkasan.kepanitiaan },
+        { label: "Jumlah Jurnal yang Telah Masuk", hint: "Formulir jurnal terkirim", value: fresh.ringkasan.jurnalMasuk },
       ]
     : [];
 
@@ -61,6 +61,7 @@ export default async function SafariDashboardPage() {
               <div key={card.label} className="rounded-lg border p-4">
                 <p className="text-sm text-muted-foreground">{card.label}</p>
                 <p className="mt-1 text-2xl font-bold">{card.value}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{card.hint}</p>
               </div>
             ))}
           </div>
@@ -92,17 +93,17 @@ export default async function SafariDashboardPage() {
                       <tr key={d.id} className="border-t">
                         <td className="p-3 whitespace-nowrap font-medium">{d.namaDelegasi}</td>
                         <td className="p-3 whitespace-nowrap">
-                          {d.panitiaSafariDaerah.kodeIndeks} — {d.panitiaSafariDaerah.nama}
+                          {d.panitiaSafariDaerah.kodeIndeks} · {d.panitiaSafariDaerah.nama}
                         </td>
-                        <td className="p-3 whitespace-nowrap">{d.asalDaerah || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{d.asalDaerah || "-"}</td>
                         <td className="p-3 whitespace-nowrap">
                           {d.jenisPondok === "INDUK"
-                            ? `Induk${d.himpunanPelajar ? ` — ${d.himpunanPelajar}` : ""}`
+                            ? `Induk${d.himpunanPelajar ? ` · ${d.himpunanPelajar}` : ""}`
                             : d.jenisPondok === "UNIT"
-                              ? `Unit — ${d.unitPondok ?? "—"}`
-                              : "—"}
+                              ? `Unit · ${d.unitPondok ?? "-"}`
+                              : "-"}
                         </td>
-                        <td className="p-3 whitespace-nowrap">{d.kamar || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{d.kamar || "-"}</td>
                         <td className="p-3">{d.titikMukim}</td>
                         <td className="p-3">{d.titikDakwah}</td>
                         <td className="p-3 whitespace-nowrap">{d.namaMediator}</td>

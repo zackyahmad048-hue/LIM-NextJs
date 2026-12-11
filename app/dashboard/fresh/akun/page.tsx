@@ -46,7 +46,7 @@ export default async function FreshAkunPage() {
                     <td className="p-3">{item.nama}</td>
                     <td className="p-3">{item.email}</td>
                     <td className="p-3">{item.jenisAkun}</td>
-                    <td className="p-3">{item.panitiaSafariDaerah ? `${item.panitiaSafariDaerah.kodeIndeks} — ${item.panitiaSafariDaerah.nama}` : '—'}</td>
+                    <td className="p-3">{item.panitiaSafariDaerah ? `${item.panitiaSafariDaerah.kodeIndeks} · ${item.panitiaSafariDaerah.nama}` : '-'}</td>
                   </tr>
                 ))}
               </tbody>

@@ -16,7 +16,7 @@ export default async function SafariJurnalPage() {
   if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
   return (
     <div className="space-y-8">
-      <PageHeader title="Safari Ramadan — Jurnal Harian" />
+      <PageHeader title="Safari Ramadan: Jurnal Harian" />
       <section className="max-w-2xl space-y-3">
         <h2 className="font-medium">Kirim Jurnal</h2>
         <ActionForm action={createJurnalAction} submitLabel="Kirim Jurnal">
