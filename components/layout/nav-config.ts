@@ -130,7 +130,7 @@ const navDefinition: NavGroupDefinition[] = [
       },
       {
         href: '/dashboard/fresh/laporan',
-        label: 'Laporan Safari (Dev)',
+        label: 'Input Laporan Safari',
         icon: 'safari',
         match: '/dashboard/fresh/laporan',
         module: 'safari',

@@ -37,6 +37,7 @@
     "@neondatabase/serverless": "^1.2.1",
     "@prisma/client": "6",
     "@scalar/nextjs-api-reference": "^0.12.21",
+    "@tanstack/react-table": "8",
     "@tremor/react": "^3.18.7",
     "@upstash/ratelimit": "^2.2.1",
     "@upstash/redis": "^1.41.0",

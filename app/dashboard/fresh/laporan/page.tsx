@@ -14,8 +14,8 @@ export default async function FreshLaporanIndexPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Laporan Safari Ramadan (Dev)"
-        description="Kerangka fresh-start — menulis ke DB dev terisolasi, bukan database produksi."
+        title="Laporan Safari Daerah"
+        description="Pengisian laporan panitia daerah ke pusat (I–V)."
         actions={
           <>
             {session?.user.role === 'OWNER' && (

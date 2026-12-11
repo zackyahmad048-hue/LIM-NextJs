@@ -15,6 +15,7 @@ import { bisaIsiPanitiaManaPun } from '@/modules/fresh-start/application/panitia
 import { saveLaporanAction } from '@/modules/fresh-start/presentation/actions/save-laporan.action'
 import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 import { LaporanForm } from '@/modules/fresh-start/presentation/components/laporan-form'
+import { LaporanTable } from '@/modules/fresh-start/presentation/components/laporan-table'
 
 export default async function FreshLaporanFormPage({ params }: { params: Promise<{ nomor: string }> }) {
   const { nomor: raw } = await params
@@ -55,7 +56,7 @@ export default async function FreshLaporanFormPage({ params }: { params: Promise
 
   return (
     <div className="space-y-6">
-      <PageHeader title={LAPORAN_JUDUL[nomor]} description="Isian per butir — tersimpan di DB dev fresh-start." />
+      <PageHeader title={LAPORAN_JUDUL[nomor]} description="Isian per butir laporan panitia daerah." />
       <Link href="/dashboard/fresh/laporan" className="text-sm underline">Kembali ke daftar laporan</Link>
 
       <section className="max-w-3xl space-y-3 rounded-lg border p-4">
@@ -74,26 +75,7 @@ export default async function FreshLaporanFormPage({ params }: { params: Promise
         {rows.length === 0 ? (
           <EmptyState title="Belum ada laporan" />
         ) : (
-          <div className="overflow-x-auto rounded-lg border">
-            <table className="w-full text-sm">
-              <thead className="bg-muted/50 text-left">
-                <tr>
-                  <th className="p-3">Panitia</th>
-                  <th className="p-3">Periode</th>
-                  <th className="p-3">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.id} className="border-t">
-                    <td className="p-3">{row.panitiaSafariDaerah.kodeIndeks} — {row.panitiaSafariDaerah.nama}</td>
-                    <td className="p-3">{row.periode}</td>
-                    <td className="p-3">{row.status}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <LaporanTable rows={rows} fields={LAPORAN_FIELDS[nomor]} nomor={nomor} />
         )}
       </section>
     </div>
