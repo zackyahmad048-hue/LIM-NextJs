@@ -146,6 +146,23 @@ exports.Prisma.PanitiaSafariDaerahScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.BasecampScalarFieldEnum = {
+  id: 'id',
+  panitiaSafariDaerahId: 'panitiaSafariDaerahId',
+  nama: 'nama',
+  alamat: 'alamat',
+  provinsi: 'provinsi',
+  kabupaten: 'kabupaten',
+  kecamatan: 'kecamatan',
+  dusun: 'dusun',
+  kapasitas: 'kapasitas',
+  penanggungJawab: 'penanggungJawab',
+  noHp: 'noHp',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.DelegasiSafariRamadanScalarFieldEnum = {
   id: 'id',
   namaDelegasi: 'namaDelegasi',
@@ -349,6 +366,12 @@ exports.TingkatKepengurusan = exports.$Enums.TingkatKepengurusan = {
   PC: 'PC'
 };
 
+exports.StatusBasecamp = exports.$Enums.StatusBasecamp = {
+  AKTIF: 'AKTIF',
+  TIDAK_AKTIF: 'TIDAK_AKTIF',
+  DISELESAI: 'DISELESAI'
+};
+
 exports.JenisPondok = exports.$Enums.JenisPondok = {
   INDUK: 'INDUK',
   UNIT: 'UNIT'
@@ -371,6 +394,7 @@ exports.StatusLaporanSafari = exports.$Enums.StatusLaporanSafari = {
 exports.Prisma.ModelName = {
   ModulSistem: 'ModulSistem',
   PanitiaSafariDaerah: 'PanitiaSafariDaerah',
+  Basecamp: 'Basecamp',
   DelegasiSafariRamadan: 'DelegasiSafariRamadan',
   Akun: 'Akun',
   AuditLog: 'AuditLog',

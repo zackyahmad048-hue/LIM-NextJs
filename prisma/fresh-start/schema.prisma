@@ -33,6 +33,12 @@ enum JenisPondok {
   UNIT
 }
 
+enum StatusBasecamp {
+  AKTIF
+  TIDAK_AKTIF
+  DISELESAI
+}
+
 // Status pelaporan; penerimaan/penolakan baru diputuskan di akhir kegiatan (23 Ramadan).
 enum StatusLaporanSafari {
   DRAFT
@@ -82,9 +88,33 @@ model PanitiaSafariDaerah {
   laporanIV  LaporanSafariIV[]
   laporanV   LaporanSafariV[]
   akun       Akun[]
+  basecamp   Basecamp[]
 
   @@index([parentId])
   @@index([akunId])
+}
+
+// Basecamp/posko delegasi per Panitia Safari Daerah.
+model Basecamp {
+  id                      String           @id @default(cuid())
+  panitiaSafariDaerahId   String
+  nama                    String
+  alamat                  String
+  provinsi                String
+  kabupaten               String
+  kecamatan               String
+  dusun                    String?
+  kapasitas               Int              @default(1)
+  penanggungJawab         String?
+  noHp                    String?
+  status                  StatusBasecamp   @default(AKTIF)
+  createdAt               DateTime         @default(now())
+  updatedAt               DateTime         @updatedAt
+
+  panitiaSafariDaerah PanitiaSafariDaerah @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
+
+  @@index([panitiaSafariDaerahId])
+  @@index([provinsi, kabupaten])
 }
 
 // Master delegasi Safari Ramadan. Hubungan ke panitia disambungkan lewat FK (pengecualian ADR-014).
