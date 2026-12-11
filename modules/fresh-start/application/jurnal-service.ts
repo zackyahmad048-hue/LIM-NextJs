@@ -42,6 +42,7 @@ export type PilihanDelegasi = {
   id: string
   namaDelegasi: string
   panitiaSafariDaerahId: string
+  panitiaSafariDaerah: { kodeIndeks: string; nama: string }
   asalDaerah: string | null
   jenisPondok: 'INDUK' | 'UNIT' | null
   himpunanPelajar: string | null
@@ -64,6 +65,7 @@ export async function listDelegasi(db: FreshDb = freshPrisma) {
       jenisPondok: true, himpunanPelajar: true, unitPondok: true, kamar: true,
       titikDakwah: true, titikMukim: true, dusun: true, rtRw: true, desa: true,
       kecamatan: true, kabupatenKota: true, namaMediator: true,
+      panitiaSafariDaerah: { select: { kodeIndeks: true, nama: true } },
     } as const,
     orderBy: { namaDelegasi: 'asc' as const },
   })
@@ -197,6 +199,23 @@ export async function upsertJurnal(input: JurnalInput, db: FreshDb = freshPrisma
     create: jurnal,
     update: jurnal,
   })
+}
+
+// Ringkasan kartu dashboard Safari Ramadan: delegasi, titik dakwah unik,
+// kepanitiaan (master Panitia Safari Daerah), dan jurnal yang telah masuk.
+export async function getRingkasanSafari(db: FreshDb = freshPrisma) {
+  const [jumlahDelegasi, titikDakwahRows, kepanitiaan, jurnalMasuk] = await Promise.all([
+    db.delegasiSafariRamadan.count(),
+    db.delegasiSafariRamadan.findMany({ select: { titikDakwah: true }, distinct: ['titikDakwah'] }),
+    db.panitiaSafariDaerah.count(),
+    db.jurnalHarianSafariRamadan.count(),
+  ])
+  return {
+    delegasi: jumlahDelegasi,
+    titikDakwah: titikDakwahRows.length,
+    kepanitiaan,
+    jurnalMasuk,
+  }
 }
 
 export async function createDelegasi(input: DelegasiBaruInput, db: FreshDb = freshPrisma) {
