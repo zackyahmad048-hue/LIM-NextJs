@@ -8,6 +8,7 @@ export type FreshDb = Pick<
   PrismaClient,
   | 'modulSistem'
   | 'panitiaSafariDaerah'
+  | 'basecamp'
   | 'delegasiSafariRamadan'
   | 'akun'
   | 'auditLog'
