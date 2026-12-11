@@ -232,7 +232,7 @@ function resolveGroups(
     .filter((group): group is NavGroup => group !== null)
 }
 
-// Menu dibangun dari izin role (canAccessModule). Menyembunyikan menu bukan pengamanan —
+// Menu dibangun dari izin role (canAccessModule). Menyembunyikan menu bukan pengamanan.
 // Server Action dan proxy.ts tetap memeriksa akses.
 export function getNavGroups(role: Role, badgeCounts?: DashboardBadgeCounts): NavGroup[] {
   return resolveGroups(navDefinition, role, badgeCounts)

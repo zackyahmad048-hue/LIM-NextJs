@@ -46,7 +46,7 @@ export function DelegasiForm({ action, panitia }: DelegasiFormProps) {
           <select name="panitiaSafariDaerahId" required defaultValue="" className={inputClass}>
             <option value="" disabled>Pilih safari daerah</option>
             {panitia.map((item) => (
-              <option key={item.id} value={item.id}>{item.kodeIndeks} — {item.nama}</option>
+              <option key={item.id} value={item.id}>{item.kodeIndeks} · {item.nama}</option>
             ))}
           </select>
         </label>

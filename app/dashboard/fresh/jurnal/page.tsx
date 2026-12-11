@@ -85,24 +85,27 @@ export default async function JurnalPage({ searchParams }: { searchParams: Promi
 
       {jurnal.length > 0 && (
         <section className="space-y-3">
-          <h3 className="font-medium">Roster Jurnal — {tanggalDate.toLocaleDateString('id-ID')}</h3>
+          <h3 className="font-medium">Roster Jurnal: {tanggalDate.toLocaleDateString('id-ID')}</h3>
+          <p className="text-sm text-muted-foreground">
+            Tanda centang berarti dilaksanakan, strip berarti tidak. Imam berurutan: Shubuh, Dzuhur, Ashar, Maghrib, Isya.
+          </p>
           <RosterTable
             items={jurnal.map((item: PilihanJurnal) => ({
               id: item.id,
               delegasiNama: delegasiMap.get(item.delegasiId) || '-',
-              kultum: item.kultumDilaksanakan ? `✓${item.kultumJumlahJamaah ? ` (${item.kultumJumlahJamaah})` : ''}` : '—',
-              muasyaroh: item.muasyarohDilaksanakan ? '✓' : '—',
+              kultum: item.kultumDilaksanakan ? `✓${item.kultumJumlahJamaah ? ` (${item.kultumJumlahJamaah})` : ''}` : '-',
+              muasyaroh: item.muasyarohDilaksanakan ? '✓' : '-',
               imam: [item.imamSubuh, item.imamDzuhur, item.imamAshar, item.imamMaghrib, item.imamIsya]
-                .map((v) => (v ? '✓' : '—'))
+                .map((v) => (v ? '✓' : '-'))
                 .join(' '),
-              tarawih: item.imamTarawihDilaksanakan ? '✓' : '—',
-              tpq: item.mengajarTpqDilaksanakan ? `✓ (${item.jumlahSantriTpq ?? 0} santri)` : '—',
-              ngajiKuping: item.ngajiKupingDilaksanakan ? '✓' : '—',
-              kuliahSubuh: item.kuliahSubuhDilaksanakan ? '✓' : '—',
-              ziarah: item.ziarahMakamDilaksanakan ? '✓' : '—',
-              bakti: item.baktiSosialDilaksanakan ? '✓' : '—',
-              kegiatanPositif: item.kegiatanPositifLain || '—',
-              kendala: item.kendalaCatatan || '—',
+              tarawih: item.imamTarawihDilaksanakan ? '✓' : '-',
+              tpq: item.mengajarTpqDilaksanakan ? `✓ (${item.jumlahSantriTpq ?? 0} santri)` : '-',
+              ngajiKuping: item.ngajiKupingDilaksanakan ? '✓' : '-',
+              kuliahSubuh: item.kuliahSubuhDilaksanakan ? '✓' : '-',
+              ziarah: item.ziarahMakamDilaksanakan ? '✓' : '-',
+              bakti: item.baktiSosialDilaksanakan ? '✓' : '-',
+              kegiatanPositif: item.kegiatanPositifLain || '-',
+              kendala: item.kendalaCatatan || '-',
             }))}
           />
         </section>

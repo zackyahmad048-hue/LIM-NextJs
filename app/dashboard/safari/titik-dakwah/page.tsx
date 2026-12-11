@@ -12,7 +12,7 @@ export default async function SafariTitikDakwahPage() {
   const rows = await withRequiredSessionTenant(() => listTitikDakwah())
   return (
     <div className="space-y-6">
-      <PageHeader title="Safari Ramadan — Titik Dakwah" description="Tempat kegiatan dakwah (masjid, mushola, langgar)" />
+      <PageHeader title="Safari Ramadan: Titik Dakwah" description="Tempat kegiatan dakwah (masjid, mushola, langgar)" />
       <section className="max-w-2xl space-y-3">
         <h2 className="font-medium">Tambah Titik Dakwah</h2>
         <ActionForm action={createTitikDakwahAction} submitLabel="Simpan Titik Dakwah">
@@ -51,7 +51,7 @@ export default async function SafariTitikDakwahPage() {
                     <td className="p-3">{t.nama}</td>
                     <td className="p-3">{t.tipeDakwah}</td>
                     <td className="p-3">{t.kabupaten}, {t.provinsi}</td>
-                    <td className="p-3">{t.picNama ?? '—'}</td>
+                    <td className="p-3">{t.picNama ?? '-'}</td>
                   </tr>
                 ))}
               </tbody>

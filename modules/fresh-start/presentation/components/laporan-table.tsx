@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import type { ColumnDef } from '@tanstack/react-table'
 import { DataTable } from '@/components/data/data-table'
+import { Badge } from '@/components/ui/badge'
 import type { LaporanRow } from '@/modules/fresh-start/application/laporan-service'
 import type { FieldDef } from '@/modules/fresh-start/domain/laporan.schema'
 
@@ -17,21 +18,40 @@ export function LaporanTable({ rows, fields, nomor }: LaporanTableProps) {
     {
       id: 'panitia',
       header: 'Panitia',
-      accessorFn: (row) => `${row.panitiaSafariDaerah.kodeIndeks} — ${row.panitiaSafariDaerah.nama}`,
+      accessorFn: (row) => `${row.panitiaSafariDaerah.kodeIndeks} · ${row.panitiaSafariDaerah.nama}`,
       cell: ({ row }) => (
         <span className="whitespace-nowrap">
-          {row.original.panitiaSafariDaerah.kodeIndeks} — {row.original.panitiaSafariDaerah.nama}
+          {row.original.panitiaSafariDaerah.kodeIndeks} · {row.original.panitiaSafariDaerah.nama}
         </span>
       ),
     },
     { id: 'periode', header: 'Periode', accessorKey: 'periode' },
-    { id: 'status', header: 'Status', accessorKey: 'status' },
+    {
+      id: 'status',
+      header: 'Status',
+      accessorKey: 'status',
+      cell: ({ row }) => (
+        <Badge
+          variant={
+            row.original.status === 'DITERIMA'
+              ? 'default'
+              : row.original.status === 'DITOLAK'
+                ? 'destructive'
+                : row.original.status === 'DIKIRIM'
+                  ? 'outline'
+                  : 'secondary'
+          }
+        >
+          {row.original.status}
+        </Badge>
+      ),
+    },
     ...fields.map(
       (field): ColumnDef<LaporanRow, unknown> => ({
         id: field.name,
         header: field.label,
         accessorFn: (row) => row.nilai[field.name] ?? '',
-        cell: ({ row }) => <span className="block max-w-xs break-words">{row.original.nilai[field.name] ?? '—'}</span>,
+        cell: ({ row }) => <span className="block max-w-xs break-words">{row.original.nilai[field.name] ?? '-'}</span>,
       }),
     ),
     {

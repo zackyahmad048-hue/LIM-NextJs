@@ -13,7 +13,7 @@ export default async function SafariMediatorPage() {
   if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
   return (
     <div className="space-y-6">
-      <PageHeader title="Safari Ramadan — Mediator" description="Penghubung delegasi dengan masyarakat" />
+      <PageHeader title="Safari Ramadan: Mediator" description="Penghubung delegasi dengan masyarakat" />
       <section className="max-w-2xl space-y-3">
         <h2 className="font-medium">Tambah Mediator</h2>
         <ActionForm action={createMediatorAction} submitLabel="Simpan Mediator">

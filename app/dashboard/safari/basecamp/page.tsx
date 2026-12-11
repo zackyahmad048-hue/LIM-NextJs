@@ -13,7 +13,7 @@ export default async function SafariBasecampPage() {
   if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
   return (
     <div className="space-y-6">
-      <PageHeader title="Safari Ramadan — Basecamp" description="Tempat tinggal delegasi (kapasitas maksimal 4 orang)" />
+      <PageHeader title="Safari Ramadan: Basecamp" description="Tempat tinggal delegasi (kapasitas maksimal 4 orang)" />
       <section className="max-w-2xl space-y-3">
         <h2 className="font-medium">Tambah Basecamp</h2>
         <ActionForm action={createBasecampAction} submitLabel="Simpan Basecamp">
@@ -49,7 +49,7 @@ export default async function SafariBasecampPage() {
                     <td className="p-3">{b.nama}</td>
                     <td className="p-3">{b.kabupaten}, {b.provinsi}</td>
                     <td className="p-3">{b.kapasitas} orang</td>
-                    <td className="p-3">{b.penanggungJawab ?? '—'}</td>
+                    <td className="p-3">{b.penanggungJawab ?? '-'}</td>
                     <td className="p-3">{b.status}</td>
                   </tr>
                 ))}

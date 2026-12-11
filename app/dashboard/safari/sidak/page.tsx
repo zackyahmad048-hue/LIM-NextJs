@@ -14,7 +14,7 @@ export default async function SafariSidakPage() {
   if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
   return (
     <div className="space-y-8">
-      <PageHeader title="Safari Ramadan — Laporan Sidak" />
+      <PageHeader title="Safari Ramadan: Laporan Sidak" />
       <section className="max-w-2xl space-y-3">
         <h2 className="font-medium">Tambah Laporan Sidak</h2>
         <ActionForm action={createLaporanSidakAction} submitLabel="Simpan Sidak">

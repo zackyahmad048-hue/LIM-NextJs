@@ -14,7 +14,7 @@ export default async function SafariDelegasiPage() {
   if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
   return (
     <div className="space-y-8">
-      <PageHeader title="Safari Ramadan — Delegasi" />
+      <PageHeader title="Safari Ramadan: Delegasi" />
       <section className="max-w-2xl space-y-3">
         <h2 className="font-medium">Tambah Delegasi</h2>
         <ActionForm action={createDelegasiAction} submitLabel="Simpan Delegasi">
