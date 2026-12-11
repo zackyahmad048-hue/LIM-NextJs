@@ -8,6 +8,7 @@ import { bisaIsiPanitiaManaPun } from '@/modules/fresh-start/application/panitia
 import { upsertJurnalAction, tambahDelegasiAction } from '@/modules/fresh-start/presentation/actions/jurnal.action'
 import { JurnalForm } from '@/modules/fresh-start/presentation/components/jurnal-form'
 import { DelegasiForm } from '@/modules/fresh-start/presentation/components/delegasi-form'
+import { RosterTable } from '@/modules/fresh-start/presentation/components/roster-table'
 import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 
 export default async function JurnalPage({ searchParams }: { searchParams: Promise<{ tanggal: string }> }) {
@@ -85,53 +86,25 @@ export default async function JurnalPage({ searchParams }: { searchParams: Promi
       {jurnal.length > 0 && (
         <section className="space-y-3">
           <h3 className="font-medium">Roster Jurnal — {tanggalDate.toLocaleDateString('id-ID')}</h3>
-          <div className="overflow-x-auto rounded-lg border">
-            <table className="w-full text-sm">
-              <thead className="bg-muted/50 text-left">
-                <tr className="border-b">
-                  <th className="p-3">Delegasi</th>
-                  <th className="p-3">Kultum</th>
-                  <th className="p-3">Muasyaroh</th>
-                  <th className="p-3">Imam</th>
-                  <th className="p-3">Tarawih</th>
-                  <th className="p-3">TPQ</th>
-                  <th className="p-3">Ngaji Kuping</th>
-                  <th className="p-3">Kuliah Shubuh</th>
-                  <th className="p-3">Ziarah</th>
-                  <th className="p-3">Bakti Sosial</th>
-                  <th className="p-3">Kegiatan Positif</th>
-                  <th className="p-3">Kendala</th>
-                </tr>
-              </thead>
-              <tbody>
-                {jurnal.map((item: PilihanJurnal) => (
-                  <tr key={item.id} className="border-t">
-                    <td className="p-3">{delegasiMap.get(item.delegasiId) || '-'}</td>
-                    <td className="p-3">
-                      {item.kultumDilaksanakan ? '✓' : '—'}
-                      {item.kultumJumlahJamaah ? ` (${item.kultumJumlahJamaah})` : ''}
-                    </td>
-                    <td className="p-3">{item.muasyarohDilaksanakan ? '✓' : '—'}</td>
-                    <td className="p-3">
-                      {[item.imamSubuh, item.imamDzuhur, item.imamAshar, item.imamMaghrib, item.imamIsya]
-                        .map((v) => (v ? '✓' : '—'))
-                        .join(' ')}
-                    </td>
-                    <td className="p-3">{item.imamTarawihDilaksanakan ? '✓' : '—'}</td>
-                    <td className="p-3">
-                      {item.mengajarTpqDilaksanakan ? `✓ (${item.jumlahSantriTpq ?? 0} santri)` : '—'}
-                    </td>
-                    <td className="p-3">{item.ngajiKupingDilaksanakan ? '✓' : '—'}</td>
-                    <td className="p-3">{item.kuliahSubuhDilaksanakan ? '✓' : '—'}</td>
-                    <td className="p-3">{item.ziarahMakamDilaksanakan ? '✓' : '—'}</td>
-                    <td className="p-3">{item.baktiSosialDilaksanakan ? '✓' : '—'}</td>
-                    <td className="p-3">{item.kegiatanPositifLain || '—'}</td>
-                    <td className="p-3">{item.kendalaCatatan || '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <RosterTable
+            items={jurnal.map((item: PilihanJurnal) => ({
+              id: item.id,
+              delegasiNama: delegasiMap.get(item.delegasiId) || '-',
+              kultum: item.kultumDilaksanakan ? `✓${item.kultumJumlahJamaah ? ` (${item.kultumJumlahJamaah})` : ''}` : '—',
+              muasyaroh: item.muasyarohDilaksanakan ? '✓' : '—',
+              imam: [item.imamSubuh, item.imamDzuhur, item.imamAshar, item.imamMaghrib, item.imamIsya]
+                .map((v) => (v ? '✓' : '—'))
+                .join(' '),
+              tarawih: item.imamTarawihDilaksanakan ? '✓' : '—',
+              tpq: item.mengajarTpqDilaksanakan ? `✓ (${item.jumlahSantriTpq ?? 0} santri)` : '—',
+              ngajiKuping: item.ngajiKupingDilaksanakan ? '✓' : '—',
+              kuliahSubuh: item.kuliahSubuhDilaksanakan ? '✓' : '—',
+              ziarah: item.ziarahMakamDilaksanakan ? '✓' : '—',
+              bakti: item.baktiSosialDilaksanakan ? '✓' : '—',
+              kegiatanPositif: item.kegiatanPositifLain || '—',
+              kendala: item.kendalaCatatan || '—',
+            }))}
+          />
         </section>
       )}
     </div>

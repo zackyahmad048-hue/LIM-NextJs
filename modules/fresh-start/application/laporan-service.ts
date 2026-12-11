@@ -1,7 +1,7 @@
 // Application layer: orkestrasi tulis/baca laporan ke DB dev fresh-start.
 import { freshPrisma } from '@/modules/fresh-start/infrastructure/fresh-prisma'
 import type { FreshDb } from '@/modules/fresh-start/infrastructure/fresh-actor'
-import type { LaporanInput, NomorLaporan, LaporanDetail } from '@/modules/fresh-start/domain/laporan.schema'
+import { LAPORAN_FIELDS, type LaporanInput, type NomorLaporan, type LaporanDetail } from '@/modules/fresh-start/domain/laporan.schema'
 
 const pilihanPanitia = {
   select: { id: true, kodeIndeks: true, nama: true },
@@ -12,25 +12,59 @@ export async function listPanitiaSafari(db: FreshDb = freshPrisma) {
   return db.panitiaSafariDaerah.findMany(pilihanPanitia)
 }
 
-const pilihanBaris = {
-  take: 20,
-  orderBy: [{ periode: 'desc' as const }],
-  select: {
+export interface LaporanRow {
+  id: string
+  periode: string
+  status: 'DRAFT' | 'DIKIRIM' | 'DITERIMA' | 'DITOLAK'
+  panitiaSafariDaerah: { id: string; kodeIndeks: string; nama: string }
+  nilai: Record<string, string | number | null>
+}
+
+function pilihNilai(
+  row: Record<string, unknown>,
+  fields: readonly { name: string }[],
+): Record<string, string | number | null> {
+  return Object.fromEntries(
+    fields.map((f) => {
+      const v = row[f.name]
+      return [f.name, typeof v === 'string' || typeof v === 'number' ? v : null]
+    }),
+  )
+}
+
+export async function listLaporan(nomor: NomorLaporan, db: FreshDb = freshPrisma): Promise<LaporanRow[]> {
+  const fields = LAPORAN_FIELDS[nomor]
+  const select = {
     id: true,
     periode: true,
     status: true,
     panitiaSafariDaerah: { select: { id: true, kodeIndeks: true, nama: true } },
-  },
-}
-
-export async function listLaporan(nomor: NomorLaporan, db: FreshDb = freshPrisma) {
-  switch (nomor) {
-    case 1: return db.laporanSafariI.findMany(pilihanBaris)
-    case 2: return db.laporanSafariII.findMany(pilihanBaris)
-    case 3: return db.laporanSafariIII.findMany(pilihanBaris)
-    case 4: return db.laporanSafariIV.findMany(pilihanBaris)
-    case 5: return db.laporanSafariV.findMany(pilihanBaris)
+    ...Object.fromEntries(fields.map((f) => [f.name, true])),
   }
+
+  const LAPORAN_MODELS = {
+    1: db.laporanSafariI,
+    2: db.laporanSafariII,
+    3: db.laporanSafariIII,
+    4: db.laporanSafariIV,
+    5: db.laporanSafariV,
+  }
+
+  const rows = await (LAPORAN_MODELS[nomor] as unknown as {
+    findMany: (args: { select: typeof select; orderBy: { updatedAt: 'desc' }[]; take: number }) => Promise<Record<string, unknown>[]>
+  }).findMany({
+    select,
+    orderBy: [{ updatedAt: 'desc' }],
+    take: 100,
+  })
+
+  return rows.map((row) => ({
+    id: row.id as string,
+    periode: row.periode as string,
+    status: row.status as LaporanRow['status'],
+    panitiaSafariDaerah: row.panitiaSafariDaerah as LaporanRow['panitiaSafariDaerah'],
+    nilai: pilihNilai(row, fields),
+  }))
 }
 
 export async function findLaporan(
@@ -39,12 +73,15 @@ export async function findLaporan(
   panitiaSafariDaerahId?: string,
   db: FreshDb = freshPrisma,
 ): Promise<LaporanDetail | null> {
+  const fields = LAPORAN_FIELDS[nomor]
   const select = {
     id: true,
     periode: true,
     status: true,
+    updatedAt: true,
     panitiaSafariDaerah: { select: { id: true, kodeIndeks: true, nama: true } },
-  } as const
+    ...Object.fromEntries(fields.map((f) => [f.name, true])),
+  }
 
   const LAPORAN_MODELS = {
     1: db.laporanSafariI,
@@ -60,7 +97,7 @@ export async function findLaporan(
       select: typeof select
       orderBy: { updatedAt: 'desc' }[]
       take: number
-    }) => Promise<LaporanDetail[]>
+    }) => Promise<Array<Record<string, unknown> & { panitiaSafariDaerah: LaporanDetail['panitiaSafariDaerah'] }>>
   }).findMany({
     // Kunci unik laporan adalah (panitia, periode); periode saja ambigu antar-panitia.
     where: { periode, ...(panitiaSafariDaerahId ? { panitiaSafariDaerahId } : {}) },
@@ -69,7 +106,16 @@ export async function findLaporan(
     take: 1,
   })
 
-  return result[0] ?? null
+  const row = result[0]
+  if (!row) return null
+  return {
+    id: row.id as string,
+    periode: row.periode as string,
+    status: row.status as LaporanDetail['status'],
+    panitiaSafariDaerah: row.panitiaSafariDaerah,
+    updatedAt: row.updatedAt as Date,
+    nilai: pilihNilai(row, fields),
+  }
 }
 
 export async function saveLaporan1(input: LaporanInput<1>, createdById: string, db: FreshDb = freshPrisma) {
