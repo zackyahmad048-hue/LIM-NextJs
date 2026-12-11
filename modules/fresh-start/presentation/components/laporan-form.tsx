@@ -14,12 +14,14 @@ type LaporanFormProps = {
   panitia: PanitiaPilihan[]
   nomor: number
   periode?: string
+  initialValues?: Record<string, string | number | null>
+  initialPanitiaId?: string
 }
 
-export function LaporanForm({ action, fields, panitia, nomor, periode }: LaporanFormProps) {
+export function LaporanForm({ action, fields, panitia, nomor, periode, initialValues, initialPanitiaId }: LaporanFormProps) {
   const [state, setState] = useState<LaporanFormState>({ ok: false, message: '' })
   const [pending, setPending] = useState(false)
-  const [panitiaId, setPanitiaId] = useState('')
+  const [panitiaId, setPanitiaId] = useState(initialPanitiaId ?? '')
   const [periodeValue, setPeriodeValue] = useState(periode ?? '')
 
   const handleSubmit = async (formData: FormData) => {
@@ -85,13 +87,14 @@ export function LaporanForm({ action, fields, panitia, nomor, periode }: Laporan
                 name={field.name}
                 type="number"
                 min={0}
-                defaultValue={0}
+                defaultValue={initialValues?.[field.name] ?? 0}
                 className="w-full rounded-md border bg-transparent px-3 py-2 text-sm"
               />
             ) : (
               <textarea
                 id={field.name}
                 name={field.name}
+                defaultValue={initialValues?.[field.name] ?? ''}
                 rows={2}
                 className="w-full rounded-md border bg-transparent px-3 py-2 text-sm"
               />

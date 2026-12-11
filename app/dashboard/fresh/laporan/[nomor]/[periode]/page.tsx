@@ -20,10 +20,12 @@ import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-ac
 
 type Props = {
   params: Promise<{ nomor: string; periode: string }>
+  searchParams: Promise<{ panitia?: string }>
 }
 
-export default async function LaporanDetailPage({ params }: Props) {
+export default async function LaporanDetailPage({ params, searchParams }: Props) {
   const { nomor: raw, periode } = await params
+  const { panitia: panitiaParam } = await searchParams
   const angka = Number(raw)
   if (!NOMOR_LAPORAN.includes(angka as NomorLaporan)) notFound()
   const nomor = angka as NomorLaporan
@@ -44,8 +46,9 @@ export default async function LaporanDetailPage({ params }: Props) {
       const panitiaSendiriId = akun?.panitiaSafariDaerahId ?? undefined
       const [semua, lap] = await Promise.all([
         listPanitiaSafari(db),
-        // Non-pengelola hanya melihat laporan panitianya; pengelola ambil yang terakhir diubah.
-        findLaporan(nomor, periode, panitiaSendiriId, db),
+        // Non-pengelola hanya melihat laporan panitianya. Pengelola mengikuti
+        // ?panitia= dari tautan Review (tanpa itu ambil yang terakhir diubah).
+        findLaporan(nomor, periode, panitiaSendiriId ?? panitiaParam, db),
       ])
       return { semuaPanitia: semua, laporan: lap, panitiaSendiriId }
     },
@@ -67,7 +70,7 @@ export default async function LaporanDetailPage({ params }: Props) {
     <div className="space-y-6">
       <PageHeader
         title={LAPORAN_JUDUL[nomor]}
-        description={`Periode: ${periodeAda} • Status: ${status}`}
+        description={`Periode: ${periodeAda} • Status: ${status}${laporan ? ` • Terakhir diubah: ${laporan.updatedAt.toLocaleString('id-ID')}` : ''}`}
         actions={
           <Link href="/dashboard/fresh/laporan" className="text-sm underline">
             Daftar Laporan
@@ -85,6 +88,8 @@ export default async function LaporanDetailPage({ params }: Props) {
           panitia={panitia}
           nomor={nomor}
           periode={periodeAda}
+          initialValues={laporan?.nilai}
+          initialPanitiaId={laporan?.panitiaSafariDaerah.id}
         />
 
         {/* Aksi untuk role pengelola */}

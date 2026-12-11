@@ -121,6 +121,9 @@ export interface LaporanDetail {
   periode: string
   status: 'DRAFT' | 'DIKIRIM' | 'DITERIMA' | 'DITOLAK'
   panitiaSafariDaerah: { id: string; kodeIndeks: string; nama: string }
+  updatedAt: Date
+  // Nilai semua butir laporan (nama field -> nilai tersimpan) untuk review/pengisian ulang.
+  nilai: Record<string, string | number | null>
 }
 
 export type LaporanInput<N extends NomorLaporan> = z.infer<(typeof laporanSchemas)[N]>

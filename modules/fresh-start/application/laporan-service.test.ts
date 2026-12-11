@@ -1,6 +1,6 @@
 // modules/fresh-start/application/laporan-service.test.ts
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { saveLaporan1, saveLaporan2, findLaporan } from "./laporan-service";
+import { saveLaporan1, saveLaporan2, findLaporan, listLaporan } from "./laporan-service";
 import { freshPrisma } from "@/modules/fresh-start/infrastructure/fresh-prisma";
 import type { LaporanInput } from "@/modules/fresh-start/domain/laporan.schema";
 
@@ -81,6 +81,54 @@ describe("laporan-service", () => {
     };
     expect(args.create.createdById).toBe("user-2");
     expect(args.update.createdById).toBeUndefined();
+  });
+
+  it("listLaporan mengambil nilai semua butir untuk tabel review", async () => {
+    // Arrange
+    mockI.findMany.mockResolvedValue([
+      {
+        id: "lap-1",
+        periode: "1448H",
+        status: "DIKIRIM",
+        panitiaSafariDaerah: { id: "panitia-a", kodeIndeks: "PW.I", nama: "Jawa Timur" },
+        jumlahDelegasiWajib: 12,
+        teknisPemberangkatan: "Kereta pagi",
+      },
+    ]);
+
+    // Act
+    const rows = await listLaporan(1);
+
+    // Assert
+    expect(rows[0].nilai.jumlahDelegasiWajib).toBe(12);
+    expect(rows[0].nilai.teknisPemberangkatan).toBe("Kereta pagi");
+    expect(rows[0].nilai.lokasiSafariDakwah).toBeNull();
+    const args = mockI.findMany.mock.calls[0][0] as { select: Record<string, unknown> };
+    expect(args.select.jumlahDelegasiWajib).toBe(true);
+  });
+
+  it("findLaporan memetakan nilai butir ke detail review", async () => {
+    // Arrange
+    const updatedAt = new Date("2026-12-10T10:00:00Z");
+    mockI.findMany.mockResolvedValue([
+      {
+        id: "lap-9",
+        periode: "1448H",
+        status: "DRAFT",
+        updatedAt,
+        panitiaSafariDaerah: { id: "panitia-b", kodeIndeks: "PC.I.1", nama: "Cabang A" },
+        jumlahDelegasiQodlo: 2,
+        titikMukim: "Balai desa",
+      },
+    ]);
+
+    // Act
+    const detail = await findLaporan(1, "1448H", "panitia-b");
+
+    // Assert
+    expect(detail?.nilai.jumlahDelegasiQodlo).toBe(2);
+    expect(detail?.nilai.titikMukim).toBe("Balai desa");
+    expect(detail?.updatedAt).toEqual(updatedAt);
   });
 
   it("findLaporan memfilter panitia bila diberikan (kunci komposit unik)", async () => {

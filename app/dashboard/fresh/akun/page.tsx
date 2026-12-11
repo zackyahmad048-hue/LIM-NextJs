@@ -22,7 +22,7 @@ export default async function FreshAkunPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Pemetaan Akun (Dev)" description="Owner memetakan email user ke Panitia Safari Daerah." />
+      <PageHeader title="Pemetaan Akun" description="Owner memetakan email user ke Panitia Safari Daerah." />
       <Link href="/dashboard/fresh/laporan" className="text-sm underline">Kembali ke laporan</Link>
 
       <section className="max-w-3xl space-y-3 rounded-lg border p-4">
