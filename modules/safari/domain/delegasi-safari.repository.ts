@@ -1,5 +1,37 @@
 // modules/safari/domain/delegasi-safari.repository.ts
-import type { DelegasiSafari, JurnalHarianSafari } from '@/generated/client'
+
+export interface DelegasiSafariRecord {
+  id: string
+  titikMukimId: string
+  titikDakwahId: string
+  userId: string
+  unitId: string | null
+  namaLengkap: string
+  noHp: string
+  asalPondok: string | null
+  status: 'AKTIF' | 'GUGUR' | 'SELESAI' | 'IZIN'
+  alasanGugur: string | null
+  kategoriDelegasi: 'WAJIB' | 'NORMAL' | 'QODLO'
+  sertifikasiAlQuran: boolean
+  createdAt: Date
+  updatedAt: Date
+}
+
+export interface JurnalHarianSafariRecord {
+  id: string
+  delegasiId: string
+  tanggal: Date
+  kegiatan: string
+  jenisKegiatan: 'KULTUM' | 'MUASAROH' | 'IMAM_TARAWIH' | 'TPQ_MADIN' | 'NGAJI_KUPING' | 'KUPPUR_HAI' | 'ZIARAH' | 'BAKTIF_SOSIAL' | 'KEGIATAN_LAINNYA'
+  lokasi: 'TITIK_MUKIM' | 'TITIK_DAKWAH'
+  jumlahJamaah: number | null
+  catatan: string | null
+  dikirimKePusat: boolean
+  tanggalDikirim: Date | null
+  dikirimOlehId: string | null
+  createdAt: Date
+  updatedAt: Date
+}
 
 export interface CreateDelegasiData {
   titikMukimId: string
@@ -23,8 +55,8 @@ export interface CreateJurnalData {
 }
 
 export interface DelegasiRepository {
-  createDelegasi(data: CreateDelegasiData): Promise<DelegasiSafari>
-  findDelegasiById(id: string): Promise<DelegasiSafari | null>
-  findDelegasiByUser(userId: string): Promise<DelegasiSafari | null>
-  createJurnal(data: CreateJurnalData): Promise<JurnalHarianSafari>
+  createDelegasi(data: CreateDelegasiData): Promise<DelegasiSafariRecord>
+  findDelegasiById(id: string): Promise<DelegasiSafariRecord | null>
+  findDelegasiByUser(userId: string): Promise<DelegasiSafariRecord | null>
+  createJurnal(data: CreateJurnalData): Promise<JurnalHarianSafariRecord>
 }

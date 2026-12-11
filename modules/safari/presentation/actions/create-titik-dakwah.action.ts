@@ -7,11 +7,11 @@ import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createTitikDakwahSchema } from '@/modules/safari/domain/titik-dakwah.schema'
 import { createTitikDakwahRecord } from '@/modules/safari/application/safari-operations'
 import type { ActionResult } from '@/types/api'
-import type { TitikDakwah } from '@/generated/client'
+import type { TitikDakwahRecord } from '@/modules/safari/domain/titik-dakwah.repository'
 import type { LIMSession } from '@/types/auth'
 import { ApiError } from '@/lib/api/errors'
 
-export async function createTitikDakwahAction(formData: FormData): Promise<ActionResult<TitikDakwah>> {
+export async function createTitikDakwahAction(formData: FormData): Promise<ActionResult<TitikDakwahRecord>> {
   const parsed = createTitikDakwahSchema.safeParse(Object.fromEntries(formData))
   if (!parsed.success) return { success: false, errors: parsed.error.flatten().fieldErrors }
 

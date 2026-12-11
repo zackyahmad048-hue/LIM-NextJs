@@ -7,11 +7,11 @@ import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createMediatorSchema } from '@/modules/safari/domain/mediator.schema'
 import { createMediatorRecord } from '@/modules/safari/application/safari-operations'
 import type { ActionResult } from '@/types/api'
-import type { Mediator } from '@/generated/client'
+import type { MediatorRecord } from '@/modules/safari/domain/mediator.repository'
 import type { LIMSession } from '@/types/auth'
 import { ApiError } from '@/lib/api/errors'
 
-export async function createMediatorAction(formData: FormData): Promise<ActionResult<Mediator>> {
+export async function createMediatorAction(formData: FormData): Promise<ActionResult<MediatorRecord>> {
   const parsed = createMediatorSchema.safeParse(Object.fromEntries(formData))
   if (!parsed.success) return { success: false, errors: parsed.error.flatten().fieldErrors }
 

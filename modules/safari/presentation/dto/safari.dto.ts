@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import { StatusDelegasiSafari, TipeDakwah } from '@/generated/client'
 
 // ============================================
 // TITIK MUKIM DTO
@@ -65,7 +64,7 @@ export const titikDakwahDtoSchema = z.object({
   kecamatan: z.string(),
   desa: z.string(),
   dusun: z.string().nullable(),
-  tipeDakwah: z.nativeEnum(TipeDakwah),
+  tipeDakwah: z.enum(['MASJID', 'MUSHOLA', 'LANGGAR', 'LAINNYA']),
   picNama: z.string().nullable(),
   picNoHp: z.string().nullable(),
   titikMukimId: z.string().nullable(),
@@ -119,7 +118,7 @@ export const delegasiDtoSchema = z.object({
   namaLengkap: z.string(),
   noHp: z.string(),
   asalPondok: z.string().nullable(),
-  status: z.nativeEnum(StatusDelegasiSafari),
+  status: z.enum(['AKTIF', 'GUGUR', 'SELESAI', 'IZIN']),
   alasanGugur: z.string().nullable(),
   kategoriDelegasi: z.enum(['WAJIB', 'NORMAL', 'QODLO']),
   sertifikasiAlQuran: z.boolean(),
@@ -136,7 +135,7 @@ export function toDelegasiDto(d: {
   namaLengkap: string
   noHp: string
   asalPondok: string | null
-  status: StatusDelegasiSafari
+  status: 'AKTIF' | 'GUGUR' | 'SELESAI' | 'IZIN'
   alasanGugur: string | null
   kategoriDelegasi: 'WAJIB' | 'NORMAL' | 'QODLO'
   sertifikasiAlQuran: boolean
@@ -548,6 +547,3 @@ export const updateLaporan5StatusRequestSchema = z.object({
   id: z.string().trim().min(1),
   status: z.enum(['DRAFT', 'DIKIRIM', 'DITERIMA', 'DITOLAK']),
 })
-
-// avoid unused import lint in some setups
-void (0 as unknown as TipeDakwah)

@@ -7,11 +7,11 @@ import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createTitikMukimSchema } from '@/modules/safari/domain/titik-mukim.schema'
 import { createTitikMukimRecord } from '@/modules/safari/application/safari-operations'
 import type { ActionResult } from '@/types/api'
-import type { TitikMukim } from '@/generated/client'
+import type { TitikMukimRecord } from '@/modules/safari/domain/titik-mukim.repository'
 import type { LIMSession } from '@/types/auth'
 import { ApiError } from '@/lib/api/errors'
 
-export async function createTitikMukimAction(formData: FormData): Promise<ActionResult<TitikMukim>> {
+export async function createTitikMukimAction(formData: FormData): Promise<ActionResult<TitikMukimRecord>> {
   const parsed = createTitikMukimSchema.safeParse(Object.fromEntries(formData))
   if (!parsed.success) return { success: false, errors: parsed.error.flatten().fieldErrors }
 

@@ -7,11 +7,11 @@ import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createDelegasiSchema } from '@/modules/safari/domain/delegasi-safari.schema'
 import { createDelegasiRecord } from '@/modules/safari/application/safari-operations'
 import type { ActionResult } from '@/types/api'
-import type { DelegasiSafari } from '@/generated/client'
+import type { DelegasiSafariRecord } from '@/modules/safari/domain/delegasi-safari.repository'
 import type { LIMSession } from '@/types/auth'
 import { ApiError } from '@/lib/api/errors'
 
-export async function createDelegasiAction(formData: FormData): Promise<ActionResult<DelegasiSafari>> {
+export async function createDelegasiAction(formData: FormData): Promise<ActionResult<DelegasiSafariRecord>> {
   const parsed = createDelegasiSchema.safeParse(Object.fromEntries(formData))
   if (!parsed.success) return { success: false, errors: parsed.error.flatten().fieldErrors }
 

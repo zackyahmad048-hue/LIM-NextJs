@@ -7,11 +7,11 @@ import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { createJurnalSchema } from '@/modules/safari/domain/delegasi-safari.schema'
 import { createJurnalRecord } from '@/modules/safari/application/safari-operations'
 import type { ActionResult } from '@/types/api'
-import type { JurnalHarianSafari } from '@/generated/client'
+import type { JurnalHarianSafariRecord } from '@/modules/safari/domain/delegasi-safari.repository'
 import type { LIMSession } from '@/types/auth'
 import { ApiError } from '@/lib/api/errors'
 
-export async function createJurnalAction(formData: FormData): Promise<ActionResult<JurnalHarianSafari>> {
+export async function createJurnalAction(formData: FormData): Promise<ActionResult<JurnalHarianSafariRecord>> {
   const raw = Object.fromEntries(formData)
   const parsed = createJurnalSchema.safeParse({
     ...raw,
