@@ -5,6 +5,7 @@ import type { AuthzSubject } from '@/modules/authorization/domain/permissions'
 import { getSafariActionsForRole } from '@/modules/authorization/domain/matrix'
 import { validasiTanggalRamadanCepat } from '@/modules/safari/domain/ramadan-validation'
 import { getTenantContext } from '@/lib/tenant-context'
+import { gabungWilayahScope, type WilayahScope, type WilayahScopeKind } from '@/modules/safari/infrastructure/wilayah-scope'
 
 export type SafariActor = AuthzSubject & { ipAddress?: string; name?: string }
 
@@ -18,13 +19,15 @@ function unitIdOf(actor: SafariActor) {
   return actor.organisasiId ?? getTenantContext()?.unitId ?? undefined
 }
 
-// Helper: apply wilayah scope for PW/PC/PANITIA roles
-// Scope by unit's TitikMukim/TitikDakwah provinsi/kabupaten
-async function applyWilayahScope(actor: SafariActor, where: Prisma.TitikMukimWhereInput | Prisma.TitikDakwahWhereInput | Prisma.DelegasiSafariWhereInput | Prisma.JurnalHarianSafariWhereInput | Prisma.LaporanSidakWhereInput | Prisma.MediatorWhereInput | Prisma.BasecampWhereInput) {
-  const unitId = unitIdOf(actor)
-  if (!['PW', 'PC', 'PANITIA_SAFARI_DAERAH'].includes(actor.role) || !unitId) return
+// Scope wilayah untuk PW/PC/PANITIA: provinsi/kabupaten dari titik unit-nya.
+// Digabung sebagai AND (tidak menimpa filter pemanggil); fail-closed bila
+// unit tidak punya titik sama sekali.
+const ROLE_WILAYAH = new Set(['PW', 'PC', 'PANITIA_SAFARI_DAERAH'])
 
-  // Find all TitikMukim/TitikDakwah belonging to this unit to get provinsi/kabupaten
+async function wilayahScopeOf(actor: SafariActor): Promise<WilayahScope | null> {
+  const unitId = unitIdOf(actor)
+  if (!ROLE_WILAYAH.has(actor.role) || !unitId) return null
+
   const [mukimWilayah, dakwahWilayah] = await Promise.all([
     prisma.titikMukim.findMany({
       where: { unitId },
@@ -38,15 +41,15 @@ async function applyWilayahScope(actor: SafariActor, where: Prisma.TitikMukimWhe
     }),
   ])
 
-  const provinsiList = [...new Set([...mukimWilayah.map(w => w.provinsi), ...dakwahWilayah.map(w => w.provinsi)])]
-  const kabupatenList = [...new Set([...mukimWilayah.map(w => w.kabupaten), ...dakwahWilayah.map(w => w.kabupaten)])]
+  return {
+    provinsiList: [...new Set([...mukimWilayah.map(w => w.provinsi), ...dakwahWilayah.map(w => w.provinsi)])],
+    kabupatenList: [...new Set([...mukimWilayah.map(w => w.kabupaten), ...dakwahWilayah.map(w => w.kabupaten)])],
+  }
+}
 
-  if (provinsiList.length > 0) {
-    (where as Record<string, unknown>).provinsi = { in: provinsiList }
-  }
-  if (kabupatenList.length > 0) {
-    (where as Record<string, unknown>).kabupaten = { in: kabupatenList }
-  }
+async function withWilayahScope<T extends object>(actor: SafariActor, where: T, kind: WilayahScopeKind): Promise<T> {
+  const scope = await wilayahScopeOf(actor)
+  return scope ? gabungWilayahScope(where, scope, kind) : where
 }
 
 // ============================================
@@ -58,10 +61,10 @@ export async function listTitikMukim(input: { page: number; limit: number; provi
   if (input.provinsi) where.provinsi = { contains: input.provinsi, mode: 'insensitive' }
   if (input.kabupaten) where.kabupaten = { contains: input.kabupaten, mode: 'insensitive' }
   if (input.unitId) where.unitId = input.unitId
-  await applyWilayahScope(actor, where)
+  const scopedWhere = await withWilayahScope(actor, where, 'direct')
   const [items, total] = await Promise.all([
-    prisma.titikMukim.findMany({ where, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
-    prisma.titikMukim.count({ where }),
+    prisma.titikMukim.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
+    prisma.titikMukim.count({ where: scopedWhere }),
   ])
   return { items, total }
 }
@@ -105,10 +108,10 @@ export async function listTitikDakwah(input: { page: number; limit: number; prov
   if (input.kabupaten) where.kabupaten = { contains: input.kabupaten, mode: 'insensitive' }
   if (input.unitId) where.unitId = input.unitId
   if (input.titikMukimId) where.titikMukimId = input.titikMukimId
-  await applyWilayahScope(actor, where)
+  const scopedWhere = await withWilayahScope(actor, where, 'direct')
   const [items, total] = await Promise.all([
-    prisma.titikDakwah.findMany({ where, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
-    prisma.titikDakwah.count({ where }),
+    prisma.titikDakwah.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
+    prisma.titikDakwah.count({ where: scopedWhere }),
   ])
   return { items, total }
 }
@@ -154,11 +157,11 @@ export async function listDelegasi(input: { page: number; limit: number; titikMu
   if (actor.role === 'DELEGASI_SAFARI_DAERAH') where.userId = actor.userId
 
   // Scope filtering for PW/PC/PANITIA_SAFARI_DAERAH by wilayah
-  await applyWilayahScope(actor, where)
+  const scopedWhere = await withWilayahScope(actor, where, 'delegasi')
 
   const [items, total] = await Promise.all([
-    prisma.delegasiSafari.findMany({ where, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
-    prisma.delegasiSafari.count({ where }),
+    prisma.delegasiSafari.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
+    prisma.delegasiSafari.count({ where: scopedWhere }),
   ])
   return { items, total }
 }
@@ -212,11 +215,11 @@ export async function listJurnal(input: { page: number; limit: number; delegasiI
   }
 
   // Scope filtering for PW/PC/PANITIA_SAFARI_DAERAH by wilayah
-  await applyWilayahScope(actor, where)
+  const scopedWhere = await withWilayahScope(actor, where, 'delegasiRelasi')
 
   const [items, total] = await Promise.all([
-    prisma.jurnalHarianSafari.findMany({ where, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { tanggal: 'desc' } }),
-    prisma.jurnalHarianSafari.count({ where }),
+    prisma.jurnalHarianSafari.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { tanggal: 'desc' } }),
+    prisma.jurnalHarianSafari.count({ where: scopedWhere }),
   ])
   return { items, total }
 }
@@ -307,24 +310,10 @@ export async function bulkApproveJurnalByDelegasi(input: {
   if (!delegasi) throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
 
   // Scope check for PW/PC
-  if (['PW', 'PC'].includes(actor.role) && actor.organisasiId) {
-    const [mukimWilayah, dakwahWilayah] = await Promise.all([
-      prisma.titikMukim.findMany({
-        where: { unitId: actor.organisasiId },
-        select: { provinsi: true, kabupaten: true },
-        distinct: ['provinsi', 'kabupaten'],
-      }),
-      prisma.titikDakwah.findMany({
-        where: { unitId: actor.organisasiId },
-        select: { provinsi: true, kabupaten: true },
-        distinct: ['provinsi', 'kabupaten'],
-      }),
-    ])
-    const provinsiList = [...new Set([...mukimWilayah.map(w => w.provinsi), ...dakwahWilayah.map(w => w.provinsi)])]
-    const kabupatenList = [...new Set([...mukimWilayah.map(w => w.kabupaten), ...dakwahWilayah.map(w => w.kabupaten)])]
-
+  const scope = await wilayahScopeOf(actor)
+  if (scope && ['PW', 'PC'].includes(actor.role)) {
     const mukim = await prisma.titikMukim.findUnique({ where: { id: delegasi.titikMukimId } })
-    if (!mukim || !provinsiList.includes(mukim.provinsi) || !kabupatenList.includes(mukim.kabupaten)) {
+    if (!mukim || !scope.provinsiList.includes(mukim.provinsi) || !scope.kabupatenList.includes(mukim.kabupaten)) {
       throw new ApiError('FORBIDDEN', 'Delegasi di luar wilayah Anda', 403)
     }
   }
@@ -376,11 +365,11 @@ export async function listLaporanSidak(input: { page: number; limit: number; del
   }
 
   // Scope filtering for PW/PC/PANITIA_SAFARI_DAERAH by wilayah
-  await applyWilayahScope(actor, where)
+  const scopedWhere = await withWilayahScope(actor, where, 'delegasiRelasi')
 
   const [items, total] = await Promise.all([
-    prisma.laporanSidak.findMany({ where, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
-    prisma.laporanSidak.count({ where }),
+    prisma.laporanSidak.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
+    prisma.laporanSidak.count({ where: scopedWhere }),
   ])
   return { items, total }
 }
@@ -479,10 +468,10 @@ export async function listMediator(input: { page: number; limit: number; provins
   const where: Prisma.MediatorWhereInput = {}
   if (input.provinsi) where.provinsi = { contains: input.provinsi, mode: 'insensitive' }
   if (input.kabupaten) where.kabupaten = { contains: input.kabupaten, mode: 'insensitive' }
-  await applyWilayahScope(actor, where)
+  const scopedWhere = await withWilayahScope(actor, where, 'direct')
   const [items, total] = await Promise.all([
-    prisma.mediator.findMany({ where, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
-    prisma.mediator.count({ where }),
+    prisma.mediator.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
+    prisma.mediator.count({ where: scopedWhere }),
   ])
   return { items, total }
 }
@@ -530,10 +519,10 @@ export async function listBasecamp(input: { page: number; limit: number; provins
   const where: Prisma.BasecampWhereInput = {}
   if (input.provinsi) where.provinsi = { contains: input.provinsi, mode: 'insensitive' }
   if (input.kabupaten) where.kabupaten = { contains: input.kabupaten, mode: 'insensitive' }
-  await applyWilayahScope(actor, where)
+  const scopedWhere = await withWilayahScope(actor, where, 'direct')
   const [items, total] = await Promise.all([
-    prisma.basecamp.findMany({ where, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
-    prisma.basecamp.count({ where }),
+    prisma.basecamp.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
+    prisma.basecamp.count({ where: scopedWhere }),
   ])
   return { items, total }
 }
