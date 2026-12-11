@@ -15,6 +15,7 @@ import { bisaIsiPanitiaManaPun } from '@/modules/fresh-start/application/panitia
 import { saveLaporanAction } from '@/modules/fresh-start/presentation/actions/save-laporan.action'
 import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 import { LaporanForm } from '@/modules/fresh-start/presentation/components/laporan-form'
+import { LaporanTable } from '@/modules/fresh-start/presentation/components/laporan-table'
 
 export default async function FreshLaporanFormPage({ params }: { params: Promise<{ nomor: string }> }) {
   const { nomor: raw } = await params
@@ -74,43 +75,7 @@ export default async function FreshLaporanFormPage({ params }: { params: Promise
         {rows.length === 0 ? (
           <EmptyState title="Belum ada laporan" />
         ) : (
-          <div className="overflow-x-auto rounded-lg border">
-            <table className="w-full text-sm">
-              <thead className="bg-muted/50 text-left">
-                <tr>
-                  <th className="p-3 whitespace-nowrap">Panitia</th>
-                  <th className="p-3 whitespace-nowrap">Periode</th>
-                  <th className="p-3 whitespace-nowrap">Status</th>
-                  {LAPORAN_FIELDS[nomor].map((field) => (
-                    <th key={field.name} className="p-3 min-w-44">{field.label}</th>
-                  ))}
-                  <th className="p-3 whitespace-nowrap">Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.id} className="border-t">
-                    <td className="p-3 whitespace-nowrap">{row.panitiaSafariDaerah.kodeIndeks} — {row.panitiaSafariDaerah.nama}</td>
-                    <td className="p-3 whitespace-nowrap">{row.periode}</td>
-                    <td className="p-3 whitespace-nowrap">{row.status}</td>
-                    {LAPORAN_FIELDS[nomor].map((field) => (
-                      <td key={field.name} className="p-3 max-w-xs break-words">
-                        {row.nilai[field.name] ?? '—'}
-                      </td>
-                    ))}
-                    <td className="p-3 whitespace-nowrap">
-                      <Link
-                        href={`/dashboard/fresh/laporan/${nomor}/${encodeURIComponent(row.periode)}?panitia=${row.panitiaSafariDaerah.id}`}
-                        className="underline"
-                      >
-                        Review
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <LaporanTable rows={rows} fields={LAPORAN_FIELDS[nomor]} nomor={nomor} />
         )}
       </section>
     </div>
