@@ -2,10 +2,11 @@
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import { cn } from '@/lib/utils'
 import { buttonVariants } from '@/components/ui/button'
 import { PrayerTimeBar } from '@/components/widgets/prayer-time-bar'
-import { Stagger, StaggerItem } from '@/components/motion/stagger'
-import { AnimatedText } from '@/components/motion/animated-text'
+import { UnitLogoMarquee } from '@/components/widgets/unit-logo-marquee'
+import { SectionReveal, SectionRevealItem } from '@/components/motion/section-reveal'
 import { listPublishedArticles } from '@/modules/cms/presentation/queries/list-articles.query'
 
 // Layanan yang bisa dipakai tanpa akun — setiap rute di bawah ini adalah halaman publik yang nyata.
@@ -13,7 +14,7 @@ import { listPublishedArticles } from '@/modules/cms/presentation/queries/list-a
 const publicServices = [
   {
     href: '/verifikasi',
-    title: 'Verifikasi surat',
+    title: 'Verifikasi Surat',
     description: 'Masukkan kode pada QR di lembar surat untuk melihat nomor, perihal, pengirim, dan status surat.',
   },
   {
@@ -32,23 +33,23 @@ async function LatestArticles() {
   const articles = await listPublishedArticles(3)
 
   if (articles.length === 0) {
-    return <p className="text-sm text-muted-foreground">Belum ada artikel yang dipublikasikan.</p>
+    return <p className="text-base text-muted-foreground">Belum ada artikel yang dipublikasikan.</p>
   }
 
   return (
-    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {articles.map((article) => {
         const tanggal = new Date(article.publishedAt ?? article.createdAt)
         return (
-          <li key={article.id} className="flex flex-col h-full">
-            <article className="flex flex-col h-full border border-border rounded-2xl bg-card p-5 transition-shadow hover:shadow-sm">
-              <time dateTime={tanggal.toISOString()} className="text-sm text-muted-foreground">
+          <li key={article.id} className="flex h-full flex-col">
+            <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_40px_-24px_oklch(0.553_0.195_38.402/0.45)] motion-reduce:hover:translate-y-0">
+              <time dateTime={tanggal.toISOString()} className="text-xs font-medium tracking-wide text-primary-text uppercase">
                 {tanggal.toLocaleDateString('id-ID', { dateStyle: 'long' })}
               </time>
-              <h3 className="mt-2 text-lg leading-snug font-semibold text-balance flex-1">
+              <h3 className="mt-3 flex-1 text-lg leading-snug font-semibold text-balance">
                 <Link
                   href={`/artikel/${article.slug}`}
-                  className="underline-offset-4 outline-none hover:underline focus-visible:underline"
+                  className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring/50 group-hover:text-primary-text"
                 >
                   {article.title}
                 </Link>
@@ -66,10 +67,10 @@ async function LatestArticles() {
 
 function LatestArticlesSkeleton() {
   return (
-    <div aria-hidden className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div aria-hidden className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {Array.from({ length: 3 }).map((_, i) => (
-        <div key={i} className="space-y-3">
-          <div className="h-4 w-24 animate-pulse rounded bg-muted" />
+        <div key={i} className="space-y-3 rounded-2xl border border-border p-6">
+          <div className="h-3 w-24 animate-pulse rounded bg-muted" />
           <div className="h-5 w-11/12 animate-pulse rounded bg-muted" />
           <div className="h-4 w-full animate-pulse rounded bg-muted" />
         </div>
@@ -81,104 +82,124 @@ function LatestArticlesSkeleton() {
 export default function HomePage() {
   return (
     <>
-      {/* Hero: jadwal shalat adalah isi utama, bukan hiasan di samping slogan */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_100%_0%,oklch(0.553_0.195_38.402/0.08),transparent_55%)] dark:bg-[radial-gradient(ellipse_80%_60%_at_100%_0%,oklch(0.705_0.213_47.604/0.12),transparent_55%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_0%_100%,oklch(0.553_0.195_38.402/0.04),transparent_50%)] dark:bg-[radial-gradient(ellipse_60%_50%_at_0%_100%,oklch(0.705_0.213_47.604/0.06),transparent_50%)]" />
-
-        <Stagger className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:px-8 lg:py-24 xl:py-28">
+      {/* Hero — latar oranye lembut dari dua sudut, jadwal shalat sebagai isi utama di kanan */}
+      <div className="relative -mt-24 overflow-hidden border-b border-border sm:-mt-28">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_100%_0%,oklch(0.705_0.213_47.604/0.42),transparent_62%),radial-gradient(ellipse_55%_60%_at_0%_100%,oklch(0.705_0.213_47.604/0.38),transparent_60%)] dark:bg-[radial-gradient(ellipse_70%_75%_at_100%_0%,oklch(0.705_0.213_47.604/0.18),transparent_62%),radial-gradient(ellipse_55%_60%_at_0%_100%,oklch(0.705_0.213_47.604/0.14),transparent_60%)]"
+        />
+        <SectionReveal
+          trigger="load"
+          aria-labelledby="hero-title"
+          className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pt-36 pb-20 sm:px-6 sm:pt-44 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16 lg:px-8 lg:pt-52 lg:pb-32"
+        >
           <div className="min-w-0">
-            <StaggerItem>
-              <h1 className="max-w-xl text-left text-[clamp(2.5rem,7vw,3.75rem)] leading-[1.08] font-semibold tracking-tight text-balance text-primary">
-                <AnimatedText
-                  text="Portal resmi Lembaga Ittihadul Muballighin"
-                  direction="bottom"
-                  delay={500}
-                  stepDuration={0.6}
-                />
+            <SectionRevealItem>
+              <h1
+                id="hero-title"
+                className="text-[clamp(2.5rem,6.5vw,4.5rem)] leading-[1.05] font-semibold tracking-tight text-balance"
+              >
+                <span className="block text-foreground/75">Portal Resmi</span>
+                <span className="block text-primary-text">Lembaga Ittihadul Muballighin</span>
               </h1>
-            </StaggerItem>
-            <StaggerItem>
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
+            </SectionRevealItem>
+            <SectionRevealItem>
+              <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 Jadwal shalat harian, pemeriksaan surat resmi lewat kode QR, dan kabar terbaru dari pengurus LIM
                 Pondok Pesantren Lirboyo.
               </p>
-            </StaggerItem>
-            <StaggerItem>
-              <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-                <Link href="/falak" className={buttonVariants({ size: 'lg' })}>
-                  Lihat jadwal lengkap
+            </SectionRevealItem>
+            <SectionRevealItem>
+              <div className="mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
+                <Link href="/falak" className={cn(buttonVariants({ size: 'lg' }), 'h-11 rounded-full px-8')}>
+                  Lihat Jadwal Shalat
                 </Link>
-                <Link href="/verifikasi" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
-                  Periksa surat
+                <Link
+                  href="/verifikasi"
+                  className={cn(
+                    buttonVariants({ variant: 'ghost', size: 'lg' }),
+                    'h-11 rounded-full bg-primary/15 px-7 text-primary-text hover:bg-primary/25 hover:text-primary-text',
+                  )}
+                >
+                  Periksa Surat
                 </Link>
               </div>
-            </StaggerItem>
-            <StaggerItem>
-              <p className="mt-8 text-sm text-muted-foreground">
-                Pengurus LIM?{' '}
-                <Link href="/login" className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-primary">
-                  Masuk ke dashboard
-                </Link>
-              </p>
-            </StaggerItem>
+            </SectionRevealItem>
           </div>
-          <StaggerItem className="flex w-full justify-center lg:justify-end">
-            <div className="w-full max-w-sm lg:max-w-md">
-              <PrayerTimeBar />
+          <SectionRevealItem className="flex w-full justify-center lg:justify-end">
+            <div className="w-full max-w-sm">
+              <PrayerTimeBar varian="hero" />
             </div>
-          </StaggerItem>
-        </Stagger>
-      </section>
+          </SectionRevealItem>
+        </SectionReveal>
+      </div>
 
       {/* Layanan publik */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-balance sm:text-3xl lg:text-4xl">
+      <SectionReveal
+        aria-labelledby="akses-cepat-title"
+        className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      >
+        <SectionRevealItem className="mx-auto max-w-2xl text-center">
+          <h2
+            id="akses-cepat-title"
+            className="text-3xl font-semibold tracking-tight text-balance text-primary-text sm:text-4xl lg:text-5xl"
+          >
             Akses cepat tanpa akun
           </h2>
           <p className="mt-4 text-base text-muted-foreground sm:text-lg">Tidak perlu akun untuk layanan berikut.</p>
-        </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+        </SectionRevealItem>
+        <ul className="mt-14 grid gap-5 md:grid-cols-3 lg:mt-20">
           {publicServices.map((service) => (
-            <li key={service.href}>
+            <SectionRevealItem as="li" key={service.href}>
               <Link
                 href={service.href}
-                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 outline-none transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 focus-visible:ring-2 focus-visible:ring-ring/40 sm:p-7"
+                className="group flex h-full flex-col rounded-2xl border border-border bg-card px-6 pt-6 pb-7 outline-none transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_44px_-26px_oklch(0.553_0.195_38.402/0.55)] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-lg font-semibold text-foreground">{service.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {service.description}
-                    </p>
-                  </div>
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none">
-                    <ArrowUpRight aria-hidden className="size-5" />
+                <div className="flex items-center justify-between gap-4 border-b border-border pb-4 transition-colors duration-300 group-hover:border-primary/25">
+                  <h3 className="text-lg font-semibold text-foreground transition-colors duration-300 group-hover:text-primary-text">
+                    {service.title}
+                  </h3>
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all duration-300 group-hover:rotate-45 group-hover:bg-primary/15 group-hover:text-primary-text motion-reduce:group-hover:rotate-0">
+                    <ArrowUpRight aria-hidden className="size-4" />
                   </span>
                 </div>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
               </Link>
-            </li>
+            </SectionRevealItem>
           ))}
         </ul>
-      </section>
+      </SectionReveal>
+
+      {/* Unit & program LIM — pita logo berjalan */}
+      <SectionReveal aria-label="Unit dan program LIM">
+        <SectionRevealItem>
+          <UnitLogoMarquee />
+        </SectionRevealItem>
+      </SectionReveal>
 
       {/* Artikel terbaru — data nyata dari CMS */}
-      <section className="bg-muted/30 dark:bg-muted/10">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">Artikel terbaru</h2>
-            <Link href="/artikel" className="text-sm font-medium underline underline-offset-4 hover:text-primary">
-              Semua artikel
-            </Link>
-          </div>
-          <div className="mt-10 sm:mt-12">
-            <Suspense fallback={<LatestArticlesSkeleton />}>
-              <LatestArticles />
-            </Suspense>
-          </div>
-        </div>
-      </section>
+      <SectionReveal
+        aria-labelledby="artikel-title"
+        className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-32"
+      >
+        <SectionRevealItem className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="artikel-title" className="text-3xl font-semibold tracking-tight text-primary-text sm:text-4xl lg:text-5xl">
+            Artikel terbaru
+          </h2>
+          <Link
+            href="/artikel"
+            className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-primary-text"
+          >
+            Semua artikel
+            <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </Link>
+        </SectionRevealItem>
+        <SectionRevealItem className="mt-6 sm:mt-8">
+          <Suspense fallback={<LatestArticlesSkeleton />}>
+            <LatestArticles />
+          </Suspense>
+        </SectionRevealItem>
+      </SectionReveal>
     </>
   )
 }
