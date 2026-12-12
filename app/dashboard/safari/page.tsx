@@ -1,6 +1,6 @@
 // app/dashboard/safari/page.tsx
-import Link from "next/link";
 import { getSession, withModuleGuard } from "@/lib/auth";
+import { DelegasiSafariTable } from "@/modules/fresh-start/presentation/components/delegasi-safari-table";
 import { getSafariDashboardAction } from "@/modules/safari/presentation/actions/get-safari-dashboard.action";
 import { getRingkasanSafari, listDelegasi } from "@/modules/fresh-start/application/jurnal-service";
 import { runWithFreshActor } from "@/modules/fresh-start/infrastructure/fresh-actor";
@@ -45,10 +45,10 @@ export default async function SafariDashboardPage() {
 
   const cards = fresh
     ? [
-        { label: "Jumlah Delegasi", hint: "Delegasi terdaftar", value: fresh.ringkasan.delegasi },
-        { label: "Jumlah Titik Dakwah", hint: "Titik dakwah unik dari delegasi", value: fresh.ringkasan.titikDakwah },
-        { label: "Jumlah Kepanitiaan", hint: "Panitia safari daerah terindeks", value: fresh.ringkasan.kepanitiaan },
-        { label: "Jumlah Jurnal yang Telah Masuk", hint: "Formulir jurnal terkirim", value: fresh.ringkasan.jurnalMasuk },
+        { label: "Jumlah Delegasi", value: fresh.ringkasan.delegasi },
+        { label: "Jumlah Titik Dakwah", value: fresh.ringkasan.titikDakwah },
+        { label: "Jumlah Kepanitiaan", value: fresh.ringkasan.kepanitiaan },
+        { label: "Jumlah Jurnal yang Telah Masuk", value: fresh.ringkasan.jurnalMasuk },
       ]
     : [];
 
@@ -61,7 +61,6 @@ export default async function SafariDashboardPage() {
               <div key={card.label} className="rounded-lg border p-4">
                 <p className="text-sm text-muted-foreground">{card.label}</p>
                 <p className="mt-1 text-2xl font-bold">{card.value}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{card.hint}</p>
               </div>
             ))}
           </div>
@@ -73,51 +72,24 @@ export default async function SafariDashboardPage() {
                 Belum ada delegasi terdaftar. Delegasi dibuat oleh panitia/delegasi melalui formulir Profil Delegasi.
               </p>
             ) : (
-              <div className="overflow-x-auto rounded-lg border">
-                <table className="w-full text-sm">
-                  <thead className="bg-muted/50 text-left">
-                    <tr className="border-b">
-                      <th className="p-3 whitespace-nowrap">Delegasi</th>
-                      <th className="p-3 whitespace-nowrap">Safari Daerah</th>
-                      <th className="p-3 whitespace-nowrap">Asal Daerah</th>
-                      <th className="p-3 whitespace-nowrap">Pondok</th>
-                      <th className="p-3 whitespace-nowrap">Kamar</th>
-                      <th className="p-3 whitespace-nowrap">Titik Mukim</th>
-                      <th className="p-3 whitespace-nowrap">Titik Dakwah</th>
-                      <th className="p-3 whitespace-nowrap">Mediator</th>
-                      <th className="p-3 whitespace-nowrap">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {fresh.delegasiList.map((d) => (
-                      <tr key={d.id} className="border-t">
-                        <td className="p-3 whitespace-nowrap font-medium">{d.namaDelegasi}</td>
-                        <td className="p-3 whitespace-nowrap">
-                          {d.panitiaSafariDaerah.kodeIndeks} · {d.panitiaSafariDaerah.nama}
-                        </td>
-                        <td className="p-3 whitespace-nowrap">{d.asalDaerah || "-"}</td>
-                        <td className="p-3 whitespace-nowrap">
-                          {d.jenisPondok === "INDUK"
-                            ? `Induk${d.himpunanPelajar ? ` · ${d.himpunanPelajar}` : ""}`
-                            : d.jenisPondok === "UNIT"
-                              ? `Unit · ${d.unitPondok ?? "-"}`
-                              : "-"}
-                        </td>
-                        <td className="p-3 whitespace-nowrap">{d.kamar || "-"}</td>
-                        <td className="p-3">{d.titikMukim}</td>
-                        <td className="p-3">{d.titikDakwah}</td>
-                        <td className="p-3 whitespace-nowrap">{d.namaMediator}</td>
-                        <td className="p-3 whitespace-nowrap">
-                          <span className="inline-flex gap-3">
-                            <Link href="/dashboard/fresh/jurnal" className="underline">Jurnal</Link>
-                            <Link href="/dashboard/fresh/laporan" className="underline">Laporan</Link>
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <DelegasiSafariTable
+                items={fresh.delegasiList.map((d) => ({
+                  id: d.id,
+                  delegasi: d.namaDelegasi,
+                  safariDaerah: `${d.panitiaSafariDaerah.kodeIndeks} · ${d.panitiaSafariDaerah.nama}`,
+                  asal: d.asalDaerah || "-",
+                  pondok:
+                    d.jenisPondok === "INDUK"
+                      ? `Induk${d.himpunanPelajar ? ` · ${d.himpunanPelajar}` : ""}`
+                      : d.jenisPondok === "UNIT"
+                        ? `Unit · ${d.unitPondok ?? "-"}`
+                        : "-",
+                  kamar: d.kamar || "-",
+                  titikMukim: d.titikMukim,
+                  titikDakwah: d.titikDakwah,
+                  mediator: d.namaMediator,
+                }))}
+              />
             )}
           </section>
         </>

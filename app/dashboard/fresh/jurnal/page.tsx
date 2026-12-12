@@ -97,7 +97,7 @@ export default async function JurnalPage({ searchParams }: { searchParams: Promi
               muasyaroh: item.muasyarohDilaksanakan ? '✓' : '-',
               imam: [item.imamSubuh, item.imamDzuhur, item.imamAshar, item.imamMaghrib, item.imamIsya]
                 .map((v) => (v ? '✓' : '-'))
-                .join(' '),
+                .join(''),
               tarawih: item.imamTarawihDilaksanakan ? '✓' : '-',
               tpq: item.mengajarTpqDilaksanakan ? `✓ (${item.jumlahSantriTpq ?? 0} santri)` : '-',
               ngajiKuping: item.ngajiKupingDilaksanakan ? '✓' : '-',
