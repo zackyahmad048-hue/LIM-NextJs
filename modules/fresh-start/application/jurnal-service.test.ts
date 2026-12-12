@@ -1,6 +1,6 @@
 // modules/fresh-start/application/jurnal-service.test.ts
 import { describe, it, expect, vi } from "vitest";
-import { getRingkasanSafari } from "./jurnal-service";
+import { getRingkasanSafari, listKepanitiaanRingkasan } from "./jurnal-service";
 import type { FreshDb } from "@/modules/fresh-start/infrastructure/fresh-actor";
 
 describe("getRingkasanSafari", () => {
@@ -20,5 +20,41 @@ describe("getRingkasanSafari", () => {
 
     // Assert
     expect(result).toEqual({ delegasi: 4, titikDakwah: 2, kepanitiaan: 130, jurnalMasuk: 7 });
+  });
+
+  it("mengagregasi delegasi, jurnal, dan laporan per kepanitiaan", async () => {
+    // Arrange
+    const grup = (rows: Array<{ panitiaSafariDaerahId: string; _count: { _all: number } }>) => vi.fn(async () => rows);
+    const db = {
+      panitiaSafariDaerah: {
+        findMany: vi.fn(async () => [
+          { id: "p1", kodeIndeks: "PW.I", nama: "Jawa Timur" },
+          { id: "p2", kodeIndeks: "PW.II", nama: "Jawa Tengah" },
+        ]),
+      },
+      delegasiSafariRamadan: {
+        findMany: vi.fn(async () => [
+          { id: "d1", panitiaSafariDaerahId: "p1" },
+          { id: "d2", panitiaSafariDaerahId: "p1" },
+        ]),
+      },
+      jurnalHarianSafariRamadan: {
+        findMany: vi.fn(async () => [{ delegasiId: "d1" }, { delegasiId: "d1" }, { delegasiId: "asing" }]),
+      },
+      laporanSafariI: { groupBy: grup([{ panitiaSafariDaerahId: "p1", _count: { _all: 2 } }]) },
+      laporanSafariII: { groupBy: grup([]) },
+      laporanSafariIII: { groupBy: grup([{ panitiaSafariDaerahId: "p2", _count: { _all: 1 } }]) },
+      laporanSafariIV: { groupBy: grup([]) },
+      laporanSafariV: { groupBy: grup([]) },
+    } as unknown as FreshDb;
+
+    // Act
+    const result = await listKepanitiaanRingkasan(db);
+
+    // Assert
+    expect(result).toEqual([
+      { id: "p1", kodeIndeks: "PW.I", nama: "Jawa Timur", jumlahDelegasi: 2, jurnalMasuk: 2, laporanMasuk: 2, belumMengisiLaporan: false },
+      { id: "p2", kodeIndeks: "PW.II", nama: "Jawa Tengah", jumlahDelegasi: 0, jurnalMasuk: 0, laporanMasuk: 1, belumMengisiLaporan: false },
+    ]);
   });
 });

@@ -1,0 +1,209 @@
+'use client'
+
+import { useState } from 'react'
+import Link from 'next/link'
+import type { ColumnDef } from '@tanstack/react-table'
+import { DataTable } from '@/components/data/data-table'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import type { KepanitiaanRingkasan } from '@/modules/fresh-start/application/jurnal-service'
+
+export type DelegasiDashboardItem = {
+  id: string
+  nama: string
+  safariDaerah: string
+  asal: string
+  pondok: string
+  kamar: string
+  titikMukim: string
+  titikDakwah: string
+  mediator: string
+  jurnalHariIni: boolean
+  tanggalDaftar: string
+}
+
+type SafariDashboardFreshProps = {
+  ringkasan: { delegasi: number; titikDakwah: number; kepanitiaan: number; jurnalMasuk: number }
+  delegasi: DelegasiDashboardItem[]
+  kepanitiaan: KepanitiaanRingkasan[]
+}
+
+type Tab = 'delegasi' | 'kepanitiaan'
+type SortField = 'nama' | 'kepanitiaan' | 'tanggal' | 'warna'
+type SortDir = 'asc' | 'desc'
+
+const kolomDelegasi: ColumnDef<DelegasiDashboardItem, unknown>[] = [
+  { accessorKey: 'nama', header: 'Delegasi' },
+  { accessorKey: 'safariDaerah', header: 'Safari Daerah' },
+  { accessorKey: 'asal', header: 'Asal Daerah' },
+  { accessorKey: 'pondok', header: 'Pondok' },
+  { accessorKey: 'kamar', header: 'Kamar' },
+  { accessorKey: 'titikMukim', header: 'Titik Mukim' },
+  { accessorKey: 'titikDakwah', header: 'Titik Dakwah' },
+  { accessorKey: 'mediator', header: 'Mediator' },
+  {
+    id: 'statusJurnal',
+    header: 'Status Jurnal',
+    accessorFn: (row) => (row.jurnalHariIni ? 'Sudah mengisi' : 'Belum mengisi'),
+    cell: ({ row }) => (
+      <Badge variant={row.original.jurnalHariIni ? 'default' : 'destructive'} className="font-semibold whitespace-nowrap">
+        {row.original.jurnalHariIni ? 'Sudah mengisi hari ini' : 'Belum mengisi hari ini'}
+      </Badge>
+    ),
+  },
+  {
+    id: 'aksi',
+    header: 'Aksi',
+    enableSorting: false,
+    enableHiding: false,
+    cell: () => (
+      <Link href="/dashboard/fresh/jurnal" className="whitespace-nowrap underline">
+        Tampilkan Jurnal
+      </Link>
+    ),
+  },
+]
+
+const kolomKepanitiaan: ColumnDef<KepanitiaanRingkasan, unknown>[] = [
+  {
+    id: 'kepanitiaan',
+    header: 'Kepanitiaan',
+    accessorFn: (row) => `${row.kodeIndeks} · ${row.nama}`,
+    cell: ({ row }) => (
+      <span className="block max-w-64 truncate font-medium" title={`${row.original.kodeIndeks} · ${row.original.nama}`}>
+        {row.original.kodeIndeks} · {row.original.nama}
+      </span>
+    ),
+  },
+  { accessorKey: 'jumlahDelegasi', header: 'Jumlah Delegasi' },
+  { accessorKey: 'jurnalMasuk', header: 'Jurnal Masuk' },
+  { accessorKey: 'laporanMasuk', header: 'Laporan Masuk' },
+  {
+    id: 'statusLaporan',
+    header: 'Status Laporan',
+    accessorFn: (row) => (row.belumMengisiLaporan ? 'Belum mengisi' : 'Sudah ada laporan'),
+    cell: ({ row }) => (
+      <Badge variant={row.original.belumMengisiLaporan ? 'destructive' : 'default'} className="font-semibold whitespace-nowrap">
+        {row.original.belumMengisiLaporan ? 'Belum mengisi laporan' : 'Sudah ada laporan'}
+      </Badge>
+    ),
+  },
+  {
+    id: 'aksi',
+    header: 'Aksi',
+    enableSorting: false,
+    enableHiding: false,
+    cell: () => (
+      <Link href="/dashboard/fresh/laporan" className="whitespace-nowrap underline">
+        Tampilkan Laporan
+      </Link>
+    ),
+  },
+]
+
+// Dashboard Owner/Admin Safari: satu permukaan kaca bersih di atas latar
+// dashboard global (alasan kaca: membedakan panel kerja dari foto latar,
+// dibatasi pada panel ini saja). Konten lama per-role tidak dirender ulang
+// di sini agar kartu ringkasan tidak terduplikasi.
+export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: SafariDashboardFreshProps) {
+  const [tab, setTab] = useState<Tab>('delegasi')
+  const [sortField, setSortField] = useState<SortField>('nama')
+  const [sortDir, setSortDir] = useState<SortDir>('asc')
+
+  const cards = [
+    { label: 'Jumlah Delegasi', value: ringkasan.delegasi },
+    { label: 'Jumlah Titik Dakwah', value: ringkasan.titikDakwah },
+    { label: 'Jumlah Kepanitiaan', value: ringkasan.kepanitiaan },
+    { label: 'Jumlah Jurnal yang Telah Masuk', value: ringkasan.jurnalMasuk },
+  ]
+
+  const arah = sortDir === 'asc' ? 1 : -1
+  const urutkanDelegasi = [...delegasi].sort((a, b) => {
+    if (sortField === 'warna') {
+      const beda = Number(a.jurnalHariIni) - Number(b.jurnalHariIni)
+      return beda !== 0 ? beda * arah : a.nama.localeCompare(b.nama, 'id') * arah
+    }
+    if (sortField === 'kepanitiaan') return a.safariDaerah.localeCompare(b.safariDaerah, 'id') * arah
+    if (sortField === 'tanggal') return a.tanggalDaftar.localeCompare(b.tanggalDaftar) * arah
+    return a.nama.localeCompare(b.nama, 'id') * arah
+  })
+  const urutkanKepanitiaan = [...kepanitiaan].sort((a, b) => {
+    if (sortField === 'warna') {
+      const beda = Number(b.belumMengisiLaporan) - Number(a.belumMengisiLaporan)
+      return beda !== 0 ? beda * arah : a.nama.localeCompare(b.nama, 'id') * arah
+    }
+    if (sortField === 'nama') return a.nama.localeCompare(b.nama, 'id') * arah
+    return a.kodeIndeks.localeCompare(b.kodeIndeks, 'id') * arah
+  })
+
+  return (
+    <div className="space-y-6 rounded-2xl border bg-card/70 p-4 shadow-sm backdrop-blur-md sm:p-6">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight">Dashboard Safari Ramadan</h1>
+        <p className="text-sm text-muted-foreground">Ringkasan delegasi, kepanitiaan, dan jurnal masuk.</p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {cards.map((card) => (
+          <div key={card.label} className="rounded-xl border bg-background/70 p-4">
+            <p className="text-sm text-muted-foreground">{card.label}</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums">{card.value}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex gap-2" role="group" aria-label="Pilih tabel">
+          <Button type="button" variant={tab === 'delegasi' ? 'default' : 'outline'} aria-pressed={tab === 'delegasi'} onClick={() => setTab('delegasi')}>
+            Delegasi
+          </Button>
+          <Button type="button" variant={tab === 'kepanitiaan' ? 'default' : 'outline'} aria-pressed={tab === 'kepanitiaan'} onClick={() => setTab('kepanitiaan')}>
+            Kepanitiaan
+          </Button>
+        </div>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <label className="flex items-center gap-2 text-sm">
+            Urut berdasarkan
+            <select
+              value={sortField}
+              onChange={(e) => setSortField(e.target.value as SortField)}
+              className="rounded-md border bg-transparent px-3 py-2 text-sm"
+            >
+              <option value="nama">Nama</option>
+              <option value="kepanitiaan">Kepanitiaan</option>
+              <option value="tanggal" disabled={tab === 'kepanitiaan'}>Tanggal</option>
+              <option value="warna">Warna (belum mengisi)</option>
+            </select>
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            Arah
+            <select
+              value={sortDir}
+              onChange={(e) => setSortDir(e.target.value as SortDir)}
+              className="rounded-md border bg-transparent px-3 py-2 text-sm"
+            >
+              <option value="asc">Ascending</option>
+              <option value="desc">Descending</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      {tab === 'delegasi' ? (
+        <DataTable
+          columns={kolomDelegasi}
+          data={urutkanDelegasi}
+          searchPlaceholder="Cari delegasi, daerah, atau titik..."
+          initialPageSize={10}
+        />
+      ) : (
+        <DataTable
+          columns={kolomKepanitiaan}
+          data={urutkanKepanitiaan}
+          searchPlaceholder="Cari kepanitiaan..."
+          initialPageSize={10}
+        />
+      )}
+    </div>
+  )
+}
