@@ -56,6 +56,7 @@ export type PilihanDelegasi = {
   kecamatan: string | null
   kabupatenKota: string | null
   namaMediator: string
+  createdAt: Date
 }
 
 export async function listDelegasi(db: FreshDb = freshPrisma) {
@@ -64,7 +65,7 @@ export async function listDelegasi(db: FreshDb = freshPrisma) {
       id: true, namaDelegasi: true, panitiaSafariDaerahId: true, asalDaerah: true,
       jenisPondok: true, himpunanPelajar: true, unitPondok: true, kamar: true,
       titikDakwah: true, titikMukim: true, dusun: true, rtRw: true, desa: true,
-      kecamatan: true, kabupatenKota: true, namaMediator: true,
+      kecamatan: true, kabupatenKota: true, namaMediator: true, createdAt: true,
       panitiaSafariDaerah: { select: { kodeIndeks: true, nama: true } },
     } as const,
     orderBy: { namaDelegasi: 'asc' as const },
@@ -216,6 +217,83 @@ export async function getRingkasanSafari(db: FreshDb = freshPrisma) {
     kepanitiaan,
     jurnalMasuk,
   }
+}
+
+export interface KepanitiaanRingkasan {
+  id: string
+  kodeIndeks: string
+  nama: string
+  jumlahDelegasi: number
+  jurnalMasuk: number
+  laporanMasuk: number
+  belumMengisiLaporan: boolean
+}
+
+function jumlahDariGroupBy(row: { _count: unknown }): number {
+  const c = row._count as number | { _all?: number }
+  return typeof c === 'number' ? c : (c?._all ?? 0)
+}
+
+// Agregat per kepanitiaan untuk tabel dashboard Owner: delegasi, jurnal, laporan.
+export async function listKepanitiaanRingkasan(db: FreshDb = freshPrisma): Promise<KepanitiaanRingkasan[]> {
+  const [panitiaList, delegasiRows, jurnalRows, lap1, lap2, lap3, lap4, lap5] = await Promise.all([
+    db.panitiaSafariDaerah.findMany({
+      select: { id: true, kodeIndeks: true, nama: true },
+      orderBy: { kodeIndeks: 'asc' },
+    }),
+    db.delegasiSafariRamadan.findMany({ select: { id: true, panitiaSafariDaerahId: true } }),
+    db.jurnalHarianSafariRamadan.findMany({ select: { delegasiId: true } }),
+    db.laporanSafariI.groupBy({ by: ['panitiaSafariDaerahId'], _count: { _all: true } }),
+    db.laporanSafariII.groupBy({ by: ['panitiaSafariDaerahId'], _count: { _all: true } }),
+    db.laporanSafariIII.groupBy({ by: ['panitiaSafariDaerahId'], _count: { _all: true } }),
+    db.laporanSafariIV.groupBy({ by: ['panitiaSafariDaerahId'], _count: { _all: true } }),
+    db.laporanSafariV.groupBy({ by: ['panitiaSafariDaerahId'], _count: { _all: true } }),
+  ])
+
+  const delegasiPerPanitia = new Map<string, number>()
+  const panitiaDariDelegasi = new Map<string, string>()
+  for (const d of delegasiRows) {
+    delegasiPerPanitia.set(d.panitiaSafariDaerahId, (delegasiPerPanitia.get(d.panitiaSafariDaerahId) ?? 0) + 1)
+    panitiaDariDelegasi.set(d.id, d.panitiaSafariDaerahId)
+  }
+
+  const jurnalPerPanitia = new Map<string, number>()
+  for (const j of jurnalRows) {
+    const pid = panitiaDariDelegasi.get(j.delegasiId)
+    if (pid) jurnalPerPanitia.set(pid, (jurnalPerPanitia.get(pid) ?? 0) + 1)
+  }
+
+  const laporanPerPanitia = new Map<string, number>()
+  for (const grup of [lap1, lap2, lap3, lap4, lap5]) {
+    for (const g of grup) {
+      laporanPerPanitia.set(g.panitiaSafariDaerahId, (laporanPerPanitia.get(g.panitiaSafariDaerahId) ?? 0) + jumlahDariGroupBy(g))
+    }
+  }
+
+  return panitiaList.map((p) => {
+    const laporanMasuk = laporanPerPanitia.get(p.id) ?? 0
+    return {
+      id: p.id,
+      kodeIndeks: p.kodeIndeks,
+      nama: p.nama,
+      jumlahDelegasi: delegasiPerPanitia.get(p.id) ?? 0,
+      jurnalMasuk: jurnalPerPanitia.get(p.id) ?? 0,
+      laporanMasuk,
+      belumMengisiLaporan: laporanMasuk === 0,
+    }
+  })
+}
+
+// ID delegasi yang sudah mengisi jurnal pada tanggal tertentu (untuk warna status).
+export async function listDelegasiYangSudahJurnal(tanggal: Date, db: FreshDb = freshPrisma): Promise<string[]> {
+  const awal = new Date(tanggal); awal.setHours(0, 0, 0, 0)
+  const akhir = new Date(tanggal); akhir.setHours(23, 59, 59, 999)
+  const rows = await db.jurnalHarianSafariRamadan.findMany({
+    where: { tanggal: { gte: awal, lte: akhir } },
+    select: { delegasiId: true },
+    distinct: ['delegasiId'],
+  })
+  return rows.map((r) => r.delegasiId)
 }
 
 export async function createDelegasi(input: DelegasiBaruInput, db: FreshDb = freshPrisma) {

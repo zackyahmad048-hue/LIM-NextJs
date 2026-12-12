@@ -22,7 +22,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { authClient } from '@/lib/auth-client'
 
-// Latar: Unsplash photo-1519681393784-d120267933ba, sudah diblur di CDN (blur=80) → 31 KB, tanpa filter runtime.
+// Latar bersih (solid muted); kartu mempertahankan kaca lembut sebagai satu-satunya aksen.
 
 export default function LoginPage() {
   const router = useRouter()
@@ -85,33 +85,7 @@ export default function LoginPage() {
 
   return (
     <div className="relative flex min-h-svh w-full items-center justify-center overflow-hidden px-4 py-10 sm:px-6">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 overflow-hidden bg-[oklch(0.18_0.02_275)]"
-      >
-        <Image
-          src="/login-bg.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[50%_40%]"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(to bottom, oklch(0.147 0.004 49.3 / 0.55), oklch(0.147 0.004 49.3 / 0.35))',
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 70% 50% at 50% 100%, oklch(0.553 0.195 38.402 / 0.12), transparent 70%)',
-          }}
-        />
-      </div>
+      <div aria-hidden="true" className="absolute inset-0 bg-muted" />
 
       <motion.div
         initial={{ opacity: 0 }}
@@ -122,7 +96,7 @@ export default function LoginPage() {
         <Link
           href="/"
           aria-label="Kembali ke beranda"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <ArrowLeft aria-hidden="true" className="h-5 w-5" />
         </Link>
@@ -134,7 +108,7 @@ export default function LoginPage() {
         animate="show"
         className="relative z-10 w-full max-w-[420px]"
       >
-        <Card className="rounded-3xl border border-white/60 bg-card/50 shadow-[inset_0_1px_0_oklch(1_0_0/0.5),0_24px_70px_-24px_oklch(0.147_0.004_49.3/0.45)] ring-0 backdrop-blur-[30px] backdrop-saturate-150 supports-[backdrop-filter]:bg-card/42 dark:border-white/12 dark:bg-card/38 dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.12),0_24px_70px_-24px_oklch(0_0_0/0.6)]">
+        <Card className="rounded-2xl border bg-card/70 shadow-lg backdrop-blur-xl dark:border-white/10">
           <CardHeader className="space-y-4 text-center">
             <motion.div variants={item} className="flex justify-center">
               <Image
@@ -178,7 +152,7 @@ export default function LoginPage() {
                     disabled={isLoading}
                     autoComplete="email"
                     inputMode="email"
-                    className="h-11 rounded-full border border-white/40 bg-white/20 pl-10 pr-4 backdrop-blur-[6px] shadow-[inset_0_1px_0_oklch(1_0_0/0.3)] transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-foreground/70 focus-visible:bg-white/30 dark:border-white/10 dark:bg-white/5 dark:focus-visible:bg-white/10"
+                    className="h-11 rounded-xl border-border bg-background/70 pl-10 pr-4 transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-muted-foreground focus-visible:bg-background"
                   />
                 </div>
               </motion.div>
@@ -201,7 +175,7 @@ export default function LoginPage() {
                     required
                     disabled={isLoading}
                     autoComplete="current-password"
-                    className="h-11 rounded-full border border-white/40 bg-white/20 pl-10 pr-12 backdrop-blur-[6px] shadow-[inset_0_1px_0_oklch(1_0_0/0.3)] transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-foreground/70 focus-visible:bg-white/30 dark:border-white/10 dark:bg-white/5 dark:focus-visible:bg-white/10"
+                    className="h-11 rounded-xl border-border bg-background/70 pl-10 pr-12 transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-muted-foreground focus-visible:bg-background"
                   />
                   <Button
                     type="button"
@@ -210,7 +184,7 @@ export default function LoginPage() {
                     aria-pressed={showPassword}
                     onClick={() => setShowPassword((v) => !v)}
                     disabled={isLoading}
-                    className="absolute inset-y-0 right-0 h-full w-11 rounded-full px-0 text-muted-foreground"
+                    className="absolute inset-y-0 right-0 h-full w-11 rounded-r-xl px-0 text-muted-foreground"
                   >
                     {showPassword ? (
                       <EyeOff aria-hidden="true" className="h-4 w-4" />
@@ -249,7 +223,7 @@ export default function LoginPage() {
                   type="submit"
                   size="lg"
                   disabled={isLoading}
-                  className="h-11 w-full rounded-full text-sm font-semibold shadow-[inset_0_1px_0_oklch(1_0_0/0.22),0_8px_20px_-8px_oklch(0.553_0.195_38.402/0.55)]"
+                  className="h-11 w-full rounded-xl text-sm font-semibold"
                 >
                   {isLoading ? (
                     <>
@@ -265,11 +239,11 @@ export default function LoginPage() {
           </CardContent>
         </Card>
 
-        <motion.p variants={item} className="mt-6 text-center text-sm text-white/70">
+        <motion.p variants={item} className="mt-6 text-center text-sm text-muted-foreground">
           Belum punya akun?{' '}
           <Link
             href="/register"
-            className="rounded-sm font-medium text-white transition-colors hover:text-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+            className="rounded-sm font-medium text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Daftar di sini
           </Link>
