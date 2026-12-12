@@ -171,3 +171,17 @@
 }
 
 
+
+/* Pita logo unit LIM di beranda: dua track identik bergeser -50% tanpa putus */
+@theme {
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}

@@ -28,7 +28,7 @@ import { keHijri } from '@/modules/falak/application/kalender-tanggal'
 import { keMenit } from '@/modules/falak/domain/digital-falak'
 import { waktuShalatBerikutnya, type KunciShalat } from '@/modules/falak/domain/posisi-matahari'
 
-type Varian = 'lengkap' | 'ringkas'
+type Varian = 'lengkap' | 'ringkas' | 'hero'
 
 interface BarisWaktu {
   nama: string
@@ -189,12 +189,27 @@ const PILIHAN_MODE: ReadonlyArray<{ nilai: ModeWaktu; label: string; judul: stri
   { nilai: 'istiwa', label: 'WIS', judul: "Waktu Istiwa' (WIS)" },
 ]
 
-function ModeMini({ value, onChange }: { value: ModeWaktu; onChange: (m: ModeWaktu) => void }) {
+function ModeMini({
+  value,
+  onChange,
+  tone = 'default',
+}: {
+  value: ModeWaktu
+  onChange: (m: ModeWaktu) => void
+  /** `onPrimary` dipakai di atas latar oranye kartu hero. */
+  tone?: 'default' | 'onPrimary'
+}) {
+  const diAtasPrimary = tone === 'onPrimary'
   return (
     <div
       role="group"
       aria-label="Mode waktu"
-      className="inline-flex shrink-0 rounded-lg border border-border bg-background p-0.5"
+      className={cn(
+        'inline-flex shrink-0 p-0.5',
+        diAtasPrimary
+          ? 'rounded-full bg-primary-foreground/20 ring-1 ring-primary-foreground/30'
+          : 'rounded-lg border border-border bg-background',
+      )}
     >
       {PILIHAN_MODE.map((p) => {
         const aktif = value === p.nilai
@@ -210,12 +225,16 @@ function ModeMini({ value, onChange }: { value: ModeWaktu; onChange: (m: ModeWak
             whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
             className={cn(
-              'relative h-7 rounded-md px-2 text-xs font-semibold tracking-wide outline-none transition-colors sm:px-2.5',
+              'relative h-7 px-2 text-xs font-semibold tracking-wide outline-none transition-colors sm:px-2.5',
               'before:absolute before:-inset-y-1.5 before:inset-x-0 before:content-[""]',
               'focus-visible:ring-2 focus-visible:ring-ring/50',
-              aktif
-                ? 'bg-foreground text-background'
-                : 'text-muted-foreground hover:text-foreground',
+              diAtasPrimary
+                ? aktif
+                  ? 'rounded-full bg-primary-foreground text-primary'
+                  : 'rounded-full text-primary-foreground/80 hover:text-primary-foreground'
+                : aktif
+                  ? 'rounded-md bg-foreground text-background'
+                  : 'rounded-md text-muted-foreground hover:text-foreground',
             )}
           >
             {p.label}
@@ -283,6 +302,164 @@ export function JadwalShalatWidget({
       : null
 
   const bukanDefault = d.lokasi.name !== LOKASI_DEFAULT.name
+
+  if (varian === 'hero') {
+    // "12:00:15" → jam:menit besar, detik kecil (seperti desain kartu hero beranda).
+    const jamMenit = jamTampil ? jamTampil.slice(0, 5) : '--:--'
+    const detik = jamTampil ? jamTampil.slice(5) : ':--'
+    const [hari, ...sisaTanggal] = tanggalTampil.split(', ')
+
+    return (
+      <section
+        aria-label="Jadwal shalat hari ini"
+        className={cn(
+          'w-full overflow-hidden rounded-[2rem] border border-primary/15 bg-card text-card-foreground',
+          'shadow-[0_30px_60px_-30px_oklch(0.553_0.195_38.402/0.45)]',
+          className,
+        )}
+      >
+        {/* Kepala oranye: lokasi, mode, jam berjalan */}
+        <div className="relative bg-linear-to-br from-chart-2 to-chart-3 px-5 pt-5 pb-6 text-center text-primary-foreground sm:px-6">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex shrink-0 items-center gap-0.5">
+              {bukanDefault && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="size-8 rounded-full text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground"
+                  onClick={d.resetLokasi}
+                  aria-label="Reset ke Markaz Lirboyo"
+                  title="Reset ke Markaz Lirboyo"
+                >
+                  <RotateCcw className="size-4" aria-hidden />
+                </Button>
+              )}
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-8 rounded-full text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground"
+                onClick={d.deteksi}
+                disabled={d.mendeteksi}
+                aria-label="Gunakan lokasi saya"
+                title="Gunakan lokasi saya"
+              >
+                {d.mendeteksi ? (
+                  <Loader2 className="size-4 animate-spin" aria-hidden />
+                ) : (
+                  <LocateFixed className="size-4" aria-hidden />
+                )}
+              </Button>
+            </div>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-sm font-bold tracking-wide uppercase">Jadwal shalat</h2>
+              <p className="mt-0.5 truncate text-xs text-primary-foreground/80" title={d.lokasi.name}>
+                {d.lokasi.name}
+              </p>
+            </div>
+            <ModeMini value={d.mode} onChange={d.setMode} tone="onPrimary" />
+          </div>
+
+          <p className="mt-3 flex items-baseline justify-center font-semibold tabular-nums" suppressHydrationWarning>
+            <span className="text-6xl leading-none tracking-tight sm:text-7xl">{jamMenit}</span>
+            <span className="ml-1 text-xl text-primary-foreground/85 sm:text-2xl">{detik}</span>
+          </p>
+
+          <p className="mt-3 text-sm text-primary-foreground/90" aria-live="polite">
+            {berikutnya && sisaDetik !== null ? (
+              <>
+                <span className="font-semibold">{NAMA_SHALAT[berikutnya]}</span>{' '}
+                {berikutnyaHariIni ? '' : 'besok '}dalam{' '}
+                <span className="tabular-nums">{formatSisa(sisaDetik)}</span>
+              </>
+            ) : (
+              'Memuat waktu…'
+            )}
+          </p>
+          {(tanggalTampil || hijriTampil) && (
+            <p className="mt-2 text-xs leading-relaxed text-primary-foreground/85 tabular-nums" suppressHydrationWarning>
+              {hari && <span className="font-semibold text-primary-foreground">{hari}</span>}
+              {sisaTanggal.length > 0 && <>, {sisaTanggal.join(', ')}</>}
+              {hijriTampil && (
+                <>
+                  <br />
+                  {hijriTampil}
+                </>
+              )}
+            </p>
+          )}
+        </div>
+
+        {/* Daftar waktu */}
+        <div className="px-3 pt-4 pb-5 sm:px-4">
+          {d.memuat && (
+            <div className="space-y-1" aria-hidden>
+              {Array.from({ length: 7 }).map((_, i) => (
+                <div key={i} className="flex items-center justify-between px-4 py-2.5">
+                  <div className="h-4 w-16 animate-pulse rounded bg-muted" />
+                  <div className="h-4 w-12 animate-pulse rounded bg-muted" />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {d.galat && !d.memuat && (
+            <div className="rounded-2xl border border-destructive/20 bg-destructive/5 p-4">
+              <div className="flex items-start gap-3">
+                <AlertCircle className="size-5 shrink-0 text-destructive" aria-hidden />
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-destructive">Gagal memuat jadwal</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{d.galat}</p>
+                  <Button variant="outline" size="sm" className="mt-3" onClick={d.muatUlang}>
+                    <RefreshCw className="mr-2 size-3" aria-hidden />
+                    Coba lagi
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {!d.memuat && !d.galat && (
+            <>
+              {d.basi && (
+                <p className="mb-2 rounded-xl bg-warning/15 px-3 py-2 text-xs text-warning-foreground">
+                  Server jadwal sedang tidak tersedia — menampilkan data terakhir yang tersimpan.
+                </p>
+              )}
+              <ul className="space-y-0.5">
+                {baris.map((item) => {
+                  const giliran = item.kunci !== undefined && item.kunci === berikutnya
+                  return (
+                    <li
+                      key={item.nama}
+                      aria-current={giliran ? 'time' : undefined}
+                      className={cn(
+                        'flex items-center justify-between rounded-lg px-4 py-2 text-sm transition-colors',
+                        giliran
+                          ? 'bg-primary font-semibold text-primary-foreground shadow-sm'
+                          : 'border-b border-primary/15 text-foreground last:border-b-0',
+                      )}
+                    >
+                      <span className={cn(!giliran && item.kunci === undefined && 'text-muted-foreground')}>
+                        {item.nama}
+                      </span>
+                      <span className="tabular-nums">{item.jam}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+              <p className="mt-3 px-4 text-[11px] text-muted-foreground">
+                {d.mode === 'istiwa'
+                  ? "Waktu Istiwa' (WIS) · hisab Digital Falak"
+                  : 'Waktu Standar (WIB) · hisab Digital Falak'}
+              </p>
+            </>
+          )}
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section

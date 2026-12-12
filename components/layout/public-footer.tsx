@@ -1,6 +1,37 @@
 // src/components/layout/public-footer.tsx
 import Link from 'next/link'
 import Image from 'next/image'
+import { FacebookIcon, ThreadsIcon, TiktokIcon, XIcon, YoutubeIcon } from '@/components/layout/social-icons'
+
+// TODO: ganti "#" dengan URL profil resmi LIM di setiap platform.
+const socialLinks = [
+  { name: 'YouTube', href: '#', Icon: YoutubeIcon },
+  { name: 'Facebook', href: '#', Icon: FacebookIcon },
+  { name: 'X', href: '#', Icon: XIcon },
+  { name: 'TikTok', href: '#', Icon: TiktokIcon },
+  { name: 'Threads', href: '#', Icon: ThreadsIcon },
+] as const
+
+function SocialLinks() {
+  return (
+    <ul className="mt-5 flex items-center gap-2">
+      {socialLinks.map(({ name, href, Icon }) => (
+        <li key={name}>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={name}
+            title={name}
+            className="flex size-9 items-center justify-center rounded-full bg-background text-muted-foreground ring-1 ring-border transition-colors hover:bg-primary hover:text-primary-foreground hover:ring-primary"
+          >
+            <Icon className="size-4" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 // 'use cache' agar new Date() legal saat prerender; tahun ikut naik saat cache ter-revalidate
 async function Copyright() {
@@ -95,6 +126,9 @@ export function PublicFooter() {
                 </a>
               </li>
             </ul>
+
+            <h3 className="mt-6 text-sm font-semibold text-foreground">Ikuti kami di</h3>
+            <SocialLinks />
           </div>
         </div>
 
