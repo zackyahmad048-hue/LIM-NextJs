@@ -54,6 +54,9 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --color-invert-foreground: var(--invert-foreground);
+  --color-invert: var(--invert);
+  --color-destructive-foreground: var(--destructive-foreground);
 }
 
 :root {
@@ -96,6 +99,9 @@
   --sidebar-accent-foreground: oklch(0.214 0.009 43.1);
   --sidebar-border: oklch(0.922 0.005 34.3);
   --sidebar-ring: oklch(0.714 0.014 41.2);
+  --destructive-foreground: var(--color-red-800);
+  --invert: var(--color-zinc-900);
+  --invert-foreground: var(--color-zinc-50);
 }
 
 .dark {
@@ -137,6 +143,9 @@
   --sidebar-accent-foreground: oklch(0.986 0.002 67.8);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.547 0.021 43.1);
+  --destructive-foreground: var(--color-red-600);
+  --invert: var(--color-zinc-700);
+  --invert-foreground: var(--color-zinc-50);
 }
 
 @layer base {
@@ -169,8 +178,6 @@
   --foreground: oklch(0.986 0.002 67.8);
   --muted-foreground: oklch(0.714 0.014 41.2);
 }
-
-
 
 /* Pita logo unit LIM di beranda: dua track identik bergeser -50% tanpa putus */
 @theme {

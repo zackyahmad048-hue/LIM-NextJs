@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "coverage/**",
     "generated/**",
     "prisma/generated/**",
+    // Kode vendoring upstream ReUI (ADR-016): dipertahankan apa adanya,
+    // termasuk memo internalnya; perubahan lokal ditinjau di file pemakai.
+    "components/reui/**",
     "next-env.d.ts",
   ]),
   {

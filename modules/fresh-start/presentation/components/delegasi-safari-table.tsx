@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import type { ColumnDef } from '@tanstack/react-table'
-import { DataTable } from '@/components/data/data-table'
+import { DataTable, type GridFeatures } from '@/components/data/data-table'
 
 export type DelegasiSafariItem = {
   id: string
@@ -16,7 +16,7 @@ export type DelegasiSafariItem = {
   mediator: string
 }
 
-const columns: ColumnDef<DelegasiSafariItem, unknown>[] = [
+const columns: ColumnDef<GridFeatures, DelegasiSafariItem>[] = [
   { accessorKey: 'delegasi', header: 'Delegasi' },
   { accessorKey: 'safariDaerah', header: 'Safari Daerah' },
   { accessorKey: 'asal', header: 'Asal Daerah' },

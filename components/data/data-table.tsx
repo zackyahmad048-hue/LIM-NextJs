@@ -2,16 +2,24 @@
 
 import { useState } from 'react'
 import {
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  filterFn_includesString,
+  globalFilteringFeature,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  useTable,
   type ColumnDef,
   type ColumnFiltersState,
+  type ColumnVisibilityState,
+  type RowData,
   type SortingState,
-  type VisibilityState,
 } from '@tanstack/react-table'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -31,8 +39,24 @@ export type DataTableFilter = {
   options: { value: string; label: string }[]
 }
 
-type DataTableProps<TData> = {
-  columns: ColumnDef<TData, unknown>[]
+// Bundle fitur TanStack v9 untuk DataTable generik (ADR-016).
+// Pembungkus tabel (Laporan/Roster/Delegasi) memakai ColumnDef<GridFeatures, TData>.
+export const gridFeatures = tableFeatures({
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns,
+  columnFilteringFeature,
+  globalFilteringFeature,
+  filteredRowModel: createFilteredRowModel(),
+  filterFns: { includesString: filterFn_includesString },
+  rowPaginationFeature,
+  paginatedRowModel: createPaginatedRowModel(),
+  columnVisibilityFeature,
+})
+export type GridFeatures = typeof gridFeatures
+
+type DataTableProps<TData extends RowData> = {
+  columns: ColumnDef<GridFeatures, TData>[]
   data: TData[]
   searchPlaceholder?: string
   filters?: DataTableFilter[]
@@ -42,7 +66,7 @@ type DataTableProps<TData> = {
 // Tabel data client-side (TanStack): pencarian global, sort per kolom,
 // filter kolom opsional, visibilitas kolom, dan pagination.
 // Data datang dari Server Component sebagai props serializable.
-export function DataTable<TData>({
+export function DataTable<TData extends RowData>({
   columns,
   data,
   searchPlaceholder = 'Cari...',
@@ -52,23 +76,25 @@ export function DataTable<TData>({
   const [sorting, setSorting] = useState<SortingState>([])
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [globalFilter, setGlobalFilter] = useState('')
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+  const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>({})
   const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: initialPageSize })
 
-  // eslint-disable-next-line react-hooks/incompatible-library -- instance tabel TanStack memang tidak dimemoize
-  const table = useReactTable({
+  // v9 tidak punya filterFn default per kolom: pasang includesString bila kolom tidak menentukan sendiri.
+  const columnsWithFilter = columns.map((column) => ({
+    ...column,
+    filterFn: column.filterFn ?? filterFn_includesString,
+  })) as typeof columns
+
+  const table = useTable({
+    features: gridFeatures,
     data,
-    columns,
+    columns: columnsWithFilter,
     state: { sorting, columnFilters, globalFilter, columnVisibility, pagination },
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     onGlobalFilterChange: setGlobalFilter,
     onColumnVisibilityChange: setColumnVisibility,
     onPaginationChange: setPagination,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
   })
 
   return (
@@ -185,7 +211,7 @@ export function DataTable<TData>({
 
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
         <p className="text-muted-foreground">
-          Halaman {table.getState().pagination.pageIndex + 1} dari {table.getPageCount() || 1} · {table.getFilteredRowModel().rows.length} baris
+          Halaman {pagination.pageIndex + 1} dari {table.getPageCount() || 1} · {table.getFilteredRowModel().rows.length} baris
         </p>
         <div className="flex items-center gap-2">
           <select

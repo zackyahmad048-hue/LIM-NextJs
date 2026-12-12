@@ -1,7 +1,7 @@
 'use client'
 
 import type { ColumnDef } from '@tanstack/react-table'
-import { DataTable } from '@/components/data/data-table'
+import { DataTable, type GridFeatures } from '@/components/data/data-table'
 
 export type RosterItem = {
   id: string
@@ -19,7 +19,7 @@ export type RosterItem = {
   kendala: string
 }
 
-const columns: ColumnDef<RosterItem, unknown>[] = [
+const columns: ColumnDef<GridFeatures, RosterItem>[] = [
   { accessorKey: 'delegasiNama', header: 'Delegasi' },
   { accessorKey: 'kultum', header: 'Kultum' },
   { accessorKey: 'muasyaroh', header: 'Muasyaroh' },
