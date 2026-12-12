@@ -1,6 +1,6 @@
 // app/dashboard/safari/page.tsx
-import Link from "next/link";
 import { getSession, withModuleGuard } from "@/lib/auth";
+import { DelegasiSafariTable } from "@/modules/fresh-start/presentation/components/delegasi-safari-table";
 import { getSafariDashboardAction } from "@/modules/safari/presentation/actions/get-safari-dashboard.action";
 import { getRingkasanSafari, listDelegasi } from "@/modules/fresh-start/application/jurnal-service";
 import { runWithFreshActor } from "@/modules/fresh-start/infrastructure/fresh-actor";
@@ -72,51 +72,24 @@ export default async function SafariDashboardPage() {
                 Belum ada delegasi terdaftar. Delegasi dibuat oleh panitia/delegasi melalui formulir Profil Delegasi.
               </p>
             ) : (
-              <div className="overflow-x-auto rounded-lg border">
-                <table className="w-full text-sm">
-                  <thead className="bg-muted/50 text-left">
-                    <tr className="border-b">
-                      <th className="p-3 whitespace-nowrap">Delegasi</th>
-                      <th className="p-3 whitespace-nowrap">Safari Daerah</th>
-                      <th className="p-3 whitespace-nowrap">Asal Daerah</th>
-                      <th className="p-3 whitespace-nowrap">Pondok</th>
-                      <th className="p-3 whitespace-nowrap">Kamar</th>
-                      <th className="p-3 whitespace-nowrap">Titik Mukim</th>
-                      <th className="p-3 whitespace-nowrap">Titik Dakwah</th>
-                      <th className="p-3 whitespace-nowrap">Mediator</th>
-                      <th className="p-3 whitespace-nowrap">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {fresh.delegasiList.map((d) => (
-                      <tr key={d.id} className="border-t">
-                        <td className="p-3 whitespace-nowrap font-medium">{d.namaDelegasi}</td>
-                        <td className="p-3 whitespace-nowrap">
-                          {d.panitiaSafariDaerah.kodeIndeks} — {d.panitiaSafariDaerah.nama}
-                        </td>
-                        <td className="p-3 whitespace-nowrap">{d.asalDaerah || "—"}</td>
-                        <td className="p-3 whitespace-nowrap">
-                          {d.jenisPondok === "INDUK"
-                            ? `Induk${d.himpunanPelajar ? ` — ${d.himpunanPelajar}` : ""}`
-                            : d.jenisPondok === "UNIT"
-                              ? `Unit — ${d.unitPondok ?? "—"}`
-                              : "—"}
-                        </td>
-                        <td className="p-3 whitespace-nowrap">{d.kamar || "—"}</td>
-                        <td className="p-3">{d.titikMukim}</td>
-                        <td className="p-3">{d.titikDakwah}</td>
-                        <td className="p-3 whitespace-nowrap">{d.namaMediator}</td>
-                        <td className="p-3 whitespace-nowrap">
-                          <span className="inline-flex gap-3">
-                            <Link href="/dashboard/fresh/jurnal" className="underline">Jurnal</Link>
-                            <Link href="/dashboard/fresh/laporan" className="underline">Laporan</Link>
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <DelegasiSafariTable
+                items={fresh.delegasiList.map((d) => ({
+                  id: d.id,
+                  delegasi: d.namaDelegasi,
+                  safariDaerah: `${d.panitiaSafariDaerah.kodeIndeks} · ${d.panitiaSafariDaerah.nama}`,
+                  asal: d.asalDaerah || "-",
+                  pondok:
+                    d.jenisPondok === "INDUK"
+                      ? `Induk${d.himpunanPelajar ? ` · ${d.himpunanPelajar}` : ""}`
+                      : d.jenisPondok === "UNIT"
+                        ? `Unit · ${d.unitPondok ?? "-"}`
+                        : "-",
+                  kamar: d.kamar || "-",
+                  titikMukim: d.titikMukim,
+                  titikDakwah: d.titikDakwah,
+                  mediator: d.namaMediator,
+                }))}
+              />
             )}
           </section>
         </>
