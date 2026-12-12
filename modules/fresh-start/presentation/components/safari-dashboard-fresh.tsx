@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import type { ColumnDef } from '@tanstack/react-table'
-import { DataTable } from '@/components/data/data-table'
+import { DataTable, type GridFeatures } from '@/components/data/data-table'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { KepanitiaanRingkasan } from '@/modules/fresh-start/application/jurnal-service'
@@ -32,7 +32,7 @@ type Tab = 'delegasi' | 'kepanitiaan'
 type SortField = 'nama' | 'kepanitiaan' | 'tanggal' | 'warna'
 type SortDir = 'asc' | 'desc'
 
-const kolomDelegasi: ColumnDef<DelegasiDashboardItem, unknown>[] = [
+const kolomDelegasi: ColumnDef<GridFeatures, DelegasiDashboardItem>[] = [
   { accessorKey: 'nama', header: 'Delegasi' },
   { accessorKey: 'safariDaerah', header: 'Safari Daerah' },
   { accessorKey: 'asal', header: 'Asal Daerah' },
@@ -64,7 +64,7 @@ const kolomDelegasi: ColumnDef<DelegasiDashboardItem, unknown>[] = [
   },
 ]
 
-const kolomKepanitiaan: ColumnDef<KepanitiaanRingkasan, unknown>[] = [
+const kolomKepanitiaan: ColumnDef<GridFeatures, KepanitiaanRingkasan>[] = [
   {
     id: 'kepanitiaan',
     header: 'Kepanitiaan',

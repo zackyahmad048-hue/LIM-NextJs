@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import type { ColumnDef } from '@tanstack/react-table'
-import { DataTable } from '@/components/data/data-table'
+import { DataTable, type GridFeatures } from '@/components/data/data-table'
 import { Badge } from '@/components/ui/badge'
 import type { LaporanRow } from '@/modules/fresh-start/application/laporan-service'
 import type { FieldDef } from '@/modules/fresh-start/domain/laporan.schema'
@@ -31,7 +31,7 @@ const formatNilai = (v: string | number | null | undefined) =>
   typeof v === 'number' ? new Intl.NumberFormat('id-ID').format(v) : (v ?? '-')
 
 export function LaporanTable({ rows, fields, nomor }: LaporanTableProps) {
-  const columns: ColumnDef<LaporanRow, unknown>[] = [
+  const columns: ColumnDef<GridFeatures, LaporanRow>[] = [
     {
       id: 'panitia',
       header: 'Panitia',
@@ -57,7 +57,7 @@ export function LaporanTable({ rows, fields, nomor }: LaporanTableProps) {
       ),
     },
     ...fields.map(
-      (field): ColumnDef<LaporanRow, unknown> => ({
+      (field): ColumnDef<GridFeatures, LaporanRow> => ({
         id: field.name,
         header: field.label,
         accessorFn: (row) => row.nilai[field.name] ?? '',
