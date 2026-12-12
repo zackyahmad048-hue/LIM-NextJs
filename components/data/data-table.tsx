@@ -73,12 +73,12 @@ export function DataTable<TData>({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Input
           value={globalFilter}
           onChange={(e) => setGlobalFilter(e.target.value)}
           placeholder={searchPlaceholder}
-          className="max-w-sm"
+          className="w-full sm:max-w-sm"
         />
         {filters?.map((filter) => (
           <select
@@ -97,7 +97,7 @@ export function DataTable<TData>({
           </select>
         ))}
         <DropdownMenu>
-          <DropdownMenuTrigger className={buttonVariants({ variant: 'outline' })}>
+          <DropdownMenuTrigger className={`${buttonVariants({ variant: 'outline' })} sm:ml-auto`}>
             Kolom
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -116,7 +116,7 @@ export function DataTable<TData>({
         </DropdownMenu>
       </div>
 
-      <div className="rounded-lg border">
+      <div className="relative rounded-lg border">
         <Table>
           <TableHeader className="bg-muted/50">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -171,7 +171,7 @@ export function DataTable<TData>({
               table.getRowModel().rows.map((row) => (
                 <TableRow key={row.id}>
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className="tabular-nums">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
@@ -180,6 +180,7 @@ export function DataTable<TData>({
             )}
           </TableBody>
         </Table>
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-background to-transparent" />
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm">

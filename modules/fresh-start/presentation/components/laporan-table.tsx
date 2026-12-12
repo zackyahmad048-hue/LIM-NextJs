@@ -13,17 +13,37 @@ type LaporanTableProps = {
   nomor: number
 }
 
+const STATUS_LABEL: Record<LaporanRow['status'], string> = {
+  DRAFT: 'Draft',
+  DIKIRIM: 'Dikirim',
+  DITERIMA: 'Diterima',
+  DITOLAK: 'Ditolak',
+}
+
+const STATUS_VARIANT: Record<LaporanRow['status'], 'secondary' | 'default' | 'outline' | 'destructive'> = {
+  DRAFT: 'secondary',
+  DIKIRIM: 'default',
+  DITERIMA: 'outline',
+  DITOLAK: 'destructive',
+}
+
+const formatNilai = (v: string | number | null | undefined) =>
+  typeof v === 'number' ? new Intl.NumberFormat('id-ID').format(v) : (v ?? '-')
+
 export function LaporanTable({ rows, fields, nomor }: LaporanTableProps) {
   const columns: ColumnDef<LaporanRow, unknown>[] = [
     {
       id: 'panitia',
       header: 'Panitia',
       accessorFn: (row) => `${row.panitiaSafariDaerah.kodeIndeks} · ${row.panitiaSafariDaerah.nama}`,
-      cell: ({ row }) => (
-        <span className="whitespace-nowrap">
-          {row.original.panitiaSafariDaerah.kodeIndeks} · {row.original.panitiaSafariDaerah.nama}
-        </span>
-      ),
+      cell: ({ row }) => {
+        const label = `${row.original.panitiaSafariDaerah.kodeIndeks} · ${row.original.panitiaSafariDaerah.nama}`
+        return (
+          <span className="block max-w-56 truncate" title={label}>
+            {label}
+          </span>
+        )
+      },
     },
     { id: 'periode', header: 'Periode', accessorKey: 'periode' },
     {
@@ -31,18 +51,8 @@ export function LaporanTable({ rows, fields, nomor }: LaporanTableProps) {
       header: 'Status',
       accessorKey: 'status',
       cell: ({ row }) => (
-        <Badge
-          variant={
-            row.original.status === 'DITERIMA'
-              ? 'default'
-              : row.original.status === 'DITOLAK'
-                ? 'destructive'
-                : row.original.status === 'DIKIRIM'
-                  ? 'outline'
-                  : 'secondary'
-          }
-        >
-          {row.original.status}
+        <Badge variant={STATUS_VARIANT[row.original.status]} className="font-semibold whitespace-nowrap">
+          {STATUS_LABEL[row.original.status]}
         </Badge>
       ),
     },
@@ -51,7 +61,9 @@ export function LaporanTable({ rows, fields, nomor }: LaporanTableProps) {
         id: field.name,
         header: field.label,
         accessorFn: (row) => row.nilai[field.name] ?? '',
-        cell: ({ row }) => <span className="block max-w-xs break-words">{row.original.nilai[field.name] ?? '-'}</span>,
+        cell: ({ row }) => (
+          <span className="block max-w-xs break-words">{formatNilai(row.original.nilai[field.name])}</span>
+        ),
       }),
     ),
     {
