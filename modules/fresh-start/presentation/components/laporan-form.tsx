@@ -65,7 +65,7 @@ export function LaporanForm({ action, fields, panitia, nomor, periode, initialVa
           <select id="panitiaSafariDaerahId" name="panitiaSafariDaerahId" required value={panitiaId} onChange={(e) => setPanitiaId(e.target.value)} className="w-full rounded-md border bg-transparent px-3 py-2 text-sm">
             <option value="">Pilih panitia</option>
             {panitia.map((item) => (
-              <option key={item.id} value={item.id}>{item.kodeIndeks} — {item.nama}</option>
+              <option key={item.id} value={item.id}>{item.kodeIndeks} · {item.nama}</option>
             ))}
           </select>
           <FieldError errors={state.errors} name="panitiaSafariDaerahId" />

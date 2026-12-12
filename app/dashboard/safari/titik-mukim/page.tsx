@@ -12,7 +12,7 @@ export default async function SafariTitikMukimPage() {
   const rows = await withRequiredSessionTenant(() => listTitikMukim())
   return (
     <div className="space-y-6">
-      <PageHeader title="Safari Ramadan — Titik Mukim" description="Tempat tinggal delegasi (rumah mediator, gedung TPQ, dll)" />
+      <PageHeader title="Safari Ramadan: Titik Mukim" description="Tempat tinggal delegasi (rumah mediator, gedung TPQ, dll)" />
       <section className="max-w-2xl space-y-3">
         <h2 className="font-medium">Tambah Titik Mukim</h2>
         <ActionForm action={createTitikMukimAction} submitLabel="Simpan Titik Mukim">
@@ -41,8 +41,8 @@ export default async function SafariTitikMukimPage() {
                   <tr key={t.id} className="border-t">
                     <td className="p-3">{t.nama}</td>
                     <td className="p-3">{t.kabupaten}, {t.provinsi}</td>
-                    <td className="p-3">{t.dusun ?? '—'}</td>
-                    <td className="p-3">{t.picNama ?? '—'}</td>
+                    <td className="p-3">{t.dusun ?? '-'}</td>
+                    <td className="p-3">{t.picNama ?? '-'}</td>
                   </tr>
                 ))}
               </tbody>

@@ -109,7 +109,7 @@ export function DataTable<TData>({
                 checked={column.getIsVisible()}
                 onCheckedChange={(value) => column.toggleVisibility(Boolean(value))}
               >
-                {column.id}
+                {typeof column.columnDef.header === 'string' ? column.columnDef.header : column.id}
               </DropdownMenuCheckboxItem>
             ))}
           </DropdownMenuContent>
@@ -150,8 +150,21 @@ export function DataTable<TData>({
           <TableBody>
             {table.getRowModel().rows.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={columns.length} className="h-24 text-center">
-                  Tidak ada data yang cocok.
+                <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
+                  <div className="flex flex-col items-center gap-3">
+                    <p>Tidak ada baris yang cocok dengan pencarian atau filter saat ini.</p>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setGlobalFilter('')
+                        setColumnFilters([])
+                      }}
+                    >
+                      Hapus pencarian &amp; filter
+                    </Button>
+                  </div>
                 </TableCell>
               </TableRow>
             ) : (
