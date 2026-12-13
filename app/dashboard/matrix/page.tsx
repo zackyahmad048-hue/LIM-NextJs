@@ -1,8 +1,8 @@
-import { Fragment } from 'react'
 import { redirect } from 'next/navigation'
-import { Check, Minus } from 'lucide-react'
 import { PageHeader } from '@/components/layout/page-header'
 import { Card } from '@/components/ui/card'
+import { Switch } from '@/components/ui/switch'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { getSession } from '@/lib/auth'
 import { formatRoleLabel } from '@/components/layout/nav-config'
 import {
@@ -22,11 +22,12 @@ import {
 import type { ModuleMatrix, PermissionAction, Scope } from '@/modules/authorization/domain/permissions'
 import type { Role } from '@/generated/client'
 
-// Halaman Matrix Hak Akses: matriks izin yang berlaku dalam satu tabel lebar
-// (sumber daya x role) mengikuti pola DataGrid ReUI untuk grid lebar — kolom
-// sumber daya sticky saat digulir horizontal. Datanya dibaca dari
-// modules/authorization/domain/matrix.ts (sumber kebenaran); perubahan
-// matriks dilakukan lewat kode dan dirilis melalui PR, bukan dari halaman ini.
+// Halaman Matrix Hak Akses mengikuti pola referensi ReUI solution-users-3
+// (Roles and permissions matrix): strip ringkasan izin per role, tab per
+// kelompok domain dengan hitungan sumber daya, dan tabel matrix berswitch.
+// Switch bersifat tampil-saja (disabled) karena matriks adalah kode
+// (modules/authorization/domain/matrix.ts) yang diubah lewat PR, bukan data
+// yang dapat diedit dari halaman ini.
 const LABEL_AKSI: Record<PermissionAction, string> = {
   read: 'Baca',
   create: 'Buat',
@@ -63,19 +64,27 @@ function barisDariFungsi(sumber: string, aksiUntukRole: (role: Role) => Permissi
   return { sumber, roles, scope: 'global', actions: roles[0] ? aksiUntukRole(roles[0]) : [] }
 }
 
-const BAGIAN: { judul: string; baris: BarisMatrix[] }[] = [
-  { judul: 'Persuratan', baris: barisDariMatrix(letterMatrix) },
-  { judul: 'Wajib Khidmah', baris: barisDariMatrix(wajibKhidmahMatrix) },
-  { judul: 'Safari Ramadan', baris: barisDariMatrix(safariMatrix) },
-  { judul: 'Pesantren Ramadan', baris: barisDariMatrix(pesantrenMatrix) },
-  { judul: 'Falak', baris: barisDariMatrix(falakMatrix) },
-  { judul: 'CMS', baris: barisDariMatrix(cmsMatrix) },
-  { judul: 'Dakwah Digital', baris: barisDariMatrix(dakwahMatrix) },
-  { judul: 'Daerah Binaan', baris: barisDariMatrix(daerahBinaanMatrix) },
-  { judul: 'Kepengurusan', baris: [barisDariFungsi('kepengurusan:manage', getKepengurusanActionsForRole)] },
-  { judul: 'Pengguna', baris: [barisDariFungsi('pengguna:manage', getPenggunaActionsForRole)] },
-  { judul: 'Publik', baris: barisDariMatrix(publicMatrix) },
+const BAGIAN: { slug: string; judul: string; baris: BarisMatrix[] }[] = [
+  { slug: 'persuratan', judul: 'Persuratan', baris: barisDariMatrix(letterMatrix) },
+  { slug: 'wajib-khidmah', judul: 'Wajib Khidmah', baris: barisDariMatrix(wajibKhidmahMatrix) },
+  { slug: 'safari', judul: 'Safari Ramadan', baris: barisDariMatrix(safariMatrix) },
+  { slug: 'pesantren', judul: 'Pesantren Ramadan', baris: barisDariMatrix(pesantrenMatrix) },
+  { slug: 'falak', judul: 'Falak', baris: barisDariMatrix(falakMatrix) },
+  { slug: 'cms', judul: 'CMS', baris: barisDariMatrix(cmsMatrix) },
+  { slug: 'dakwah', judul: 'Dakwah Digital', baris: barisDariMatrix(dakwahMatrix) },
+  { slug: 'daerah-binaan', judul: 'Daerah Binaan', baris: barisDariMatrix(daerahBinaanMatrix) },
+  { slug: 'kepengurusan', judul: 'Kepengurusan', baris: [barisDariFungsi('kepengurusan:manage', getKepengurusanActionsForRole)] },
+  { slug: 'pengguna', judul: 'Pengguna', baris: [barisDariFungsi('pengguna:manage', getPenggunaActionsForRole)] },
+  { slug: 'publik', judul: 'Publik', baris: barisDariMatrix(publicMatrix) },
 ]
+
+const SEMUA_BARIS = BAGIAN.flatMap((bagian) => bagian.baris)
+const TOTAL_SEL = SEMUA_BARIS.length * SEMUA_ROLE.length
+const izinPerRole = SEMUA_ROLE.map((role) => ({
+  role,
+  dimiliki: SEMUA_BARIS.filter((baris) => baris.roles.includes(role)).length,
+}))
+const TOTAL_IZIN_AKTIF = izinPerRole.reduce((total, r) => total + r.dimiliki, 0)
 
 // Cakupan per sel; khusus letters:wilayah yang memang diselesaikan per role.
 function cakupanSel(baris: BarisMatrix, role: Role): Scope {
@@ -98,56 +107,93 @@ export default async function MatrixPage() {
         description="Keadaan matriks izin yang berlaku untuk seluruh dashboard. Perubahan matriks dilakukan lewat kode (modules/authorization/domain/matrix.ts) dan dirilis melalui PR."
       />
 
-      <Card className="overflow-x-auto p-0">
-        <table className="w-full text-sm">
-          <thead className="bg-muted/50 text-left">
-            <tr>
-              <th className="sticky left-0 z-20 min-w-44 bg-muted p-3">Sumber daya</th>
-              {SEMUA_ROLE.map((role) => (
-                <th key={role} className="min-w-28 p-3 text-center whitespace-nowrap">
-                  {formatRoleLabel(role)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {BAGIAN.map((bagian) => (
-              <Fragment key={bagian.judul}>
-                <tr className="border-t bg-muted/50">
-                  <td colSpan={SEMUA_ROLE.length + 1} className="p-3 font-medium">
-                    {bagian.judul}
-                  </td>
-                </tr>
-                {bagian.baris.map((baris) => (
-                  <tr key={baris.sumber} className="border-t">
-                    <td className="sticky left-0 z-10 min-w-44 bg-card p-3 font-medium">{baris.sumber}</td>
-                    {SEMUA_ROLE.map((role) => {
-                      const boleh = baris.roles.includes(role)
-                      return (
-                        <td key={role} className="min-w-28 p-3 text-center">
-                          {boleh ? (
-                            <span className="inline-flex flex-col items-center gap-0.5">
-                              <Check className="size-4 text-success" aria-hidden="true" />
-                              <span className="text-[11px] text-muted-foreground">{cakupanSel(baris, role)}</span>
-                              <span className="sr-only">Boleh: {baris.actions.map((aksi) => LABEL_AKSI[aksi]).join(', ')}</span>
-                            </span>
-                          ) : (
-                            <Minus className="inline size-4 text-muted-foreground/50" aria-hidden="true" />
-                          )}
-                        </td>
-                      )
-                    })}
+      <Card className="flex flex-col gap-4 p-4">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <p className="font-medium">Izin aktif</p>
+          <p className="text-sm text-muted-foreground">
+            {TOTAL_IZIN_AKTIF} dari {TOTAL_SEL} sel · {SEMUA_ROLE.length} role · {SEMUA_BARIS.length} sumber daya
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-x-6 gap-y-3">
+          {izinPerRole.map(({ role, dimiliki }) => (
+            <div key={role} className="w-36 space-y-1">
+              <div className="flex items-baseline justify-between gap-2 text-xs">
+                <span className="font-medium">{formatRoleLabel(role)}</span>
+                <span className="text-muted-foreground tabular-nums">{dimiliki}/{SEMUA_BARIS.length}</span>
+              </div>
+              <div className="h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+                <div
+                  className="h-full rounded-full bg-primary"
+                  style={{ width: `${SEMUA_BARIS.length > 0 ? (dimiliki / SEMUA_BARIS.length) * 100 : 0}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      <Card className="p-4">
+        <Tabs defaultValue={BAGIAN[0].slug}>
+        <TabsList className="h-auto flex-wrap justify-start group-data-horizontal/tabs:h-auto">
+          {BAGIAN.map((bagian) => (
+            <TabsTrigger key={bagian.slug} value={bagian.slug}>
+              {bagian.judul}
+              <span className="ml-1.5 rounded-full bg-background px-1.5 text-[11px] tabular-nums">{bagian.baris.length}</span>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+
+        {BAGIAN.map((bagian) => (
+          <TabsContent key={bagian.slug} value={bagian.slug} className="mt-4">
+            <Card className="overflow-x-auto p-0">
+              <table className="w-full text-sm">
+                <thead className="bg-muted/50 text-left">
+                  <tr>
+                    <th className="sticky left-0 z-20 min-w-52 bg-muted p-3">Sumber daya</th>
+                    {SEMUA_ROLE.map((role) => (
+                      <th key={role} className="min-w-28 p-3 text-center whitespace-nowrap">
+                        {formatRoleLabel(role)}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </Fragment>
-            ))}
-          </tbody>
-        </table>
+                </thead>
+                <tbody>
+                  {bagian.baris.map((baris) => (
+                    <tr key={baris.sumber} className="border-t">
+                      <td className="sticky left-0 z-10 min-w-52 bg-card p-3">
+                        <span className="font-medium">{baris.sumber}</span>
+                        <span className="mt-0.5 block text-xs text-muted-foreground">
+                          {baris.actions.map((aksi) => LABEL_AKSI[aksi]).join(' · ')}
+                        </span>
+                      </td>
+                      {SEMUA_ROLE.map((role) => {
+                        const boleh = baris.roles.includes(role)
+                        return (
+                          <td key={role} className="min-w-28 p-3 text-center">
+                            <span className="inline-flex flex-col items-center gap-1">
+                              <Switch
+                                checked={boleh}
+                                disabled
+                                aria-label={`${formatRoleLabel(role)} ${boleh ? 'boleh' : 'tidak boleh'} ${baris.sumber}`}
+                              />
+                              {boleh && <span className="text-[11px] text-muted-foreground">{cakupanSel(baris, role)}</span>}
+                            </span>
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Card>
+          </TabsContent>
+        ))}
+        </Tabs>
       </Card>
 
       <p className="text-sm text-muted-foreground">
-        Tanda centang menunjukkan role yang boleh mengakses sumber daya tersebut; tulisan kecil di bawahnya adalah cakupannya (global, pw, pc, lembaga, atau self). Aksi tiap sumber daya terbaca di
-        layar-pendengar dan tercatat pada matriks domainnya.
+        Switch menunjukkan role yang boleh mengakses sumber daya tersebut; tulisan kecil di bawah switch adalah cakupannya (global, pw, pc, lembaga, atau self). Switch nonaktif karena matriks dikelola
+        lewat kode.
       </p>
     </div>
   )
