@@ -182,31 +182,34 @@ export interface LaporanRingkasanItem {
   status: LaporanRow['status']
   panitiaSafariDaerahId: string
   updatedAt: string
+  nilai: Record<string, string | number | null>
 }
 
 // Semua laporan I–V (untuk dialog per kepanitiaan), terbaru dulu.
 export async function listSemuaLaporan(db: FreshDb = freshPrisma): Promise<LaporanRingkasanItem[]> {
-  const select = {
+  const selectUntuk = (n: NomorLaporan) => ({
     id: true, periode: true, status: true, panitiaSafariDaerahId: true, updatedAt: true,
-  } as const
+    ...Object.fromEntries(LAPORAN_FIELDS[n].map((f) => [f.name, true])),
+  })
   const orderBy = [{ updatedAt: 'desc' as const }]
 
   const [r1, r2, r3, r4, r5] = await Promise.all([
-    db.laporanSafariI.findMany({ select, orderBy }),
-    db.laporanSafariII.findMany({ select, orderBy }),
-    db.laporanSafariIII.findMany({ select, orderBy }),
-    db.laporanSafariIV.findMany({ select, orderBy }),
-    db.laporanSafariV.findMany({ select, orderBy }),
+    db.laporanSafariI.findMany({ select: selectUntuk(1), orderBy }),
+    db.laporanSafariII.findMany({ select: selectUntuk(2), orderBy }),
+    db.laporanSafariIII.findMany({ select: selectUntuk(3), orderBy }),
+    db.laporanSafariIV.findMany({ select: selectUntuk(4), orderBy }),
+    db.laporanSafariV.findMany({ select: selectUntuk(5), orderBy }),
   ])
 
-  const petakan = (rows: typeof r1, nomor: NomorLaporan): LaporanRingkasanItem[] =>
+  const petakan = (rows: Array<Record<string, unknown>>, nomor: NomorLaporan): LaporanRingkasanItem[] =>
     rows.map((r) => ({
-      id: r.id,
+      id: r.id as string,
       nomor,
-      periode: r.periode,
-      status: r.status,
-      panitiaSafariDaerahId: r.panitiaSafariDaerahId,
-      updatedAt: r.updatedAt.toISOString(),
+      periode: r.periode as string,
+      status: r.status as LaporanRingkasanItem['status'],
+      panitiaSafariDaerahId: r.panitiaSafariDaerahId as string,
+      updatedAt: (r.updatedAt as Date).toISOString(),
+      nilai: pilihNilai(r, LAPORAN_FIELDS[nomor]),
     }))
 
   return [
@@ -219,28 +222,30 @@ export async function listLaporanPerPanitia(
   panitiaSafariDaerahId: string,
   db: FreshDb = freshPrisma,
 ): Promise<LaporanRingkasanItem[]> {
-  const select = {
+  const selectUntuk = (nomor: NomorLaporan) => ({
     id: true, periode: true, status: true, panitiaSafariDaerahId: true, updatedAt: true,
-  } as const
+    ...Object.fromEntries(LAPORAN_FIELDS[nomor].map((f) => [f.name, true])),
+  })
   const orderBy = [{ updatedAt: 'desc' as const }]
   const where = { panitiaSafariDaerahId }
 
   const [r1, r2, r3, r4, r5] = await Promise.all([
-    db.laporanSafariI.findMany({ where, select, orderBy }),
-    db.laporanSafariII.findMany({ where, select, orderBy }),
-    db.laporanSafariIII.findMany({ where, select, orderBy }),
-    db.laporanSafariIV.findMany({ where, select, orderBy }),
-    db.laporanSafariV.findMany({ where, select, orderBy }),
+    db.laporanSafariI.findMany({ where, select: selectUntuk(1), orderBy }),
+    db.laporanSafariII.findMany({ where, select: selectUntuk(2), orderBy }),
+    db.laporanSafariIII.findMany({ where, select: selectUntuk(3), orderBy }),
+    db.laporanSafariIV.findMany({ where, select: selectUntuk(4), orderBy }),
+    db.laporanSafariV.findMany({ where, select: selectUntuk(5), orderBy }),
   ])
 
-  const petakan = (rows: typeof r1, nomor: NomorLaporan): LaporanRingkasanItem[] =>
+  const petakan = (rows: Array<Record<string, unknown>>, nomor: NomorLaporan): LaporanRingkasanItem[] =>
     rows.map((r) => ({
-      id: r.id,
+      id: r.id as string,
       nomor,
-      periode: r.periode,
-      status: r.status,
-      panitiaSafariDaerahId: r.panitiaSafariDaerahId,
-      updatedAt: r.updatedAt.toISOString(),
+      periode: r.periode as string,
+      status: r.status as LaporanRingkasanItem['status'],
+      panitiaSafariDaerahId: r.panitiaSafariDaerahId as string,
+      updatedAt: (r.updatedAt as Date).toISOString(),
+      nilai: pilihNilai(r, LAPORAN_FIELDS[nomor]),
     }))
 
   return [

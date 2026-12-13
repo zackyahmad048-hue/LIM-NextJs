@@ -1,20 +1,13 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
 import type { ColumnDef } from '@tanstack/react-table'
 import { ReuiDataTable, type DataGridFeatures } from '@/components/data/reui-data-table'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/components/reui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Input } from '@/components/ui/input'
+import { LAPORAN_FIELDS } from '@/modules/fresh-start/domain/laporan.schema'
 import type { KepanitiaanRingkasan, JurnalRingkasanItem } from '@/modules/fresh-start/application/jurnal-service'
 import { ambilJurnalDelegasiAction, ambilLaporanPanitiaAction } from '@/modules/fresh-start/presentation/actions/dialog-view.action'
 import type { LaporanRingkasanItem } from '@/modules/fresh-start/application/laporan-service'
@@ -52,11 +45,11 @@ const STATUS_LABEL: Record<LaporanRingkasanItem['status'], string> = {
   DITOLAK: 'Ditolak',
 }
 
-const STATUS_VARIANT: Record<LaporanRingkasanItem['status'], 'secondary' | 'default' | 'outline' | 'destructive'> = {
+const STATUS_VARIANT: Record<LaporanRingkasanItem['status'], 'secondary' | 'warning-light' | 'success-light' | 'destructive-light'> = {
   DRAFT: 'secondary',
-  DIKIRIM: 'default',
-  DITERIMA: 'outline',
-  DITOLAK: 'destructive',
+  DIKIRIM: 'warning-light',
+  DITERIMA: 'success-light',
+  DITOLAK: 'destructive-light',
 }
 
 // Dashboard Owner/Admin Safari: satu permukaan kaca bersih di atas latar
@@ -74,9 +67,12 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
   const [jurnalLoading, setJurnalLoading] = useState(false)
   const [laporanItems, setLaporanItems] = useState<LaporanRingkasanItem[]>([])
   const [laporanLoading, setLaporanLoading] = useState(false)
+  const [filterJurnal, setFilterJurnal] = useState('')
+  const [filterLaporan, setFilterLaporan] = useState('')
 
   const bukaJurnal = (item: DelegasiDashboardItem) => {
     setDelegasiTerpilih(item)
+    setFilterJurnal('')
     setJurnalItems([])
     setJurnalLoading(true)
     ambilJurnalDelegasiAction(item.id)
@@ -86,6 +82,7 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
 
   const bukaLaporan = (item: KepanitiaanRingkasan) => {
     setPanitiaTerpilih(item)
+    setFilterLaporan('')
     setLaporanItems([])
     setLaporanLoading(true)
     ambilLaporanPanitiaAction(item.id)
@@ -107,8 +104,8 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
       header: 'Status Jurnal',
       accessorFn: (row) => (row.jurnalHariIni ? 'Sudah mengisi' : 'Belum mengisi'),
       cell: ({ row }) => (
-        <Badge variant={row.original.jurnalHariIni ? 'default' : 'destructive'} className="font-semibold whitespace-nowrap">
-          {row.original.jurnalHariIni ? 'Sudah mengisi hari ini' : 'Belum mengisi hari ini'}
+        <Badge variant={row.original.jurnalHariIni ? 'success-light' : 'destructive-light'} className="font-semibold whitespace-nowrap">
+          {row.original.jurnalHariIni ? 'Sudah mengisi' : 'Belum mengisi'}
         </Badge>
       ),
     },
@@ -148,8 +145,8 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
       header: 'Status Laporan',
       accessorFn: (row) => (row.belumMengisiLaporan ? 'Belum mengisi' : 'Sudah ada laporan'),
       cell: ({ row }) => (
-        <Badge variant={row.original.belumMengisiLaporan ? 'destructive' : 'default'} className="font-semibold whitespace-nowrap">
-          {row.original.belumMengisiLaporan ? 'Belum mengisi laporan' : 'Sudah ada laporan'}
+        <Badge variant={row.original.belumMengisiLaporan ? 'destructive-light' : 'success-light'} className="font-semibold whitespace-nowrap">
+          {row.original.belumMengisiLaporan ? 'Belum mengisi' : 'Sudah ada laporan'}
         </Badge>
       ),
     },
@@ -199,6 +196,23 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
   const jurnalTerpilih = jurnalItems
   const laporanTerpilih = laporanItems
 
+  const jurnalTersaring = jurnalTerpilih.filter((j) => {
+    const q = filterJurnal.trim().toLowerCase()
+    if (!q) return true
+    const haystack = `${new Date(j.tanggal).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} ${j.ringkasan} ${j.rincian.map((r) => `${r.label} ${r.isi}`).join(' ')}`.toLowerCase()
+    return haystack.includes(q)
+  })
+
+  const laporanTersaring = laporanTerpilih.filter((l) => {
+    const q = filterLaporan.trim().toLowerCase()
+    if (!q) return true
+    const haystack = `laporan ${ROMAWI[l.nomor]} ${l.periode} ${STATUS_LABEL[l.status]} ${Object.values(l.nilai).join(' ')}`.toLowerCase()
+    return haystack.includes(q)
+  })
+
+  const formatNilai = (v: string | number | null | undefined) =>
+    typeof v === 'number' ? new Intl.NumberFormat('id-ID').format(v) : (v ?? '-')
+
   const kpiJurnal = {
     hariTerisi: jurnalTerpilih.length,
     terakhir: jurnalTerpilih[0]
@@ -224,7 +238,7 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((card) => (
-          <div key={card.label} className="rounded-xl border bg-background/70 p-4">
+          <div key={card.label} className="rounded-xl border bg-card p-4 shadow-sm">
             <p className="text-sm text-muted-foreground">{card.label}</p>
             <p className="mt-1 text-2xl font-bold tabular-nums">{card.value}</p>
           </div>
@@ -285,7 +299,7 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
       )}
 
       <Sheet open={delegasiTerpilih !== null} onOpenChange={(open) => { if (!open) setDelegasiTerpilih(null) }}>
-        <SheetContent side="right" className="w-full overflow-y-auto data-[side=right]:sm:max-w-2xl">
+        <SheetContent side="left" className="w-full overflow-y-auto data-[side=left]:w-screen data-[side=left]:sm:max-w-none">
           <SheetHeader>
             <SheetTitle>Jurnal: {delegasiTerpilih?.nama}</SheetTitle>
             <SheetDescription>
@@ -325,9 +339,30 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
             <p className="px-6 pb-6 text-sm text-muted-foreground">Memuat jurnal...</p>
           ) : jurnalTerpilih.length === 0 ? (
             <p className="px-6 pb-6 text-sm text-muted-foreground">Belum ada jurnal masuk untuk delegasi ini.</p>
+          ) : jurnalTersaring.length === 0 ? (
+            <>
+              <div className="px-6 pb-2">
+                <Input
+                  value={filterJurnal}
+                  onChange={(e) => setFilterJurnal(e.target.value)}
+                  placeholder="Saring tanggal atau kegiatan..."
+                  aria-label="Saring jurnal"
+                />
+              </div>
+              <p className="px-6 pb-6 text-sm text-muted-foreground">Tidak ada jurnal yang cocok dengan filter.</p>
+            </>
           ) : (
             <div className="space-y-2 px-6 pb-6">
-              {jurnalTerpilih.map((j, idx) => (
+              <div className="space-y-1">
+                <Input
+                  value={filterJurnal}
+                  onChange={(e) => setFilterJurnal(e.target.value)}
+                  placeholder="Saring tanggal atau kegiatan..."
+                  aria-label="Saring jurnal"
+                />
+                <p className="text-xs text-muted-foreground">{jurnalTersaring.length} dari {jurnalTerpilih.length} jurnal</p>
+              </div>
+              {jurnalTersaring.map((j, idx) => (
                 <details key={j.id} className="rounded-lg border p-3" open={idx === 0}>
                   <summary className="cursor-pointer">
                     <span className="text-sm font-medium">
@@ -350,15 +385,15 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
         </SheetContent>
       </Sheet>
 
-      <Dialog open={panitiaTerpilih !== null} onOpenChange={(open) => { if (!open) setPanitiaTerpilih(null) }}>
-        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>Laporan: {panitiaTerpilih?.kodeIndeks} · {panitiaTerpilih?.nama}</DialogTitle>
-            <DialogDescription>
+      <Sheet open={panitiaTerpilih !== null} onOpenChange={(open) => { if (!open) setPanitiaTerpilih(null) }}>
+        <SheetContent side="left" className="w-full overflow-y-auto data-[side=left]:w-screen data-[side=left]:sm:max-w-none">
+          <SheetHeader>
+            <SheetTitle>Laporan: {panitiaTerpilih?.kodeIndeks} · {panitiaTerpilih?.nama}</SheetTitle>
+            <SheetDescription>
               {panitiaTerpilih?.jumlahDelegasi} delegasi · {panitiaTerpilih?.jurnalMasuk} jurnal masuk
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-3">
+            </SheetDescription>
+          </SheetHeader>
+          <div className="space-y-3 px-6">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-xl border bg-background/70 p-3">
                 <p className="text-xs text-muted-foreground">Total Laporan</p>
@@ -388,53 +423,59 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
             </div>
           </div>
           {laporanLoading ? (
-            <p className="py-4 text-sm text-muted-foreground">Memuat laporan...</p>
+            <p className="px-6 pb-6 text-sm text-muted-foreground">Memuat laporan...</p>
           ) : laporanTerpilih.length === 0 ? (
-            <p className="py-4 text-sm text-muted-foreground">Belum ada laporan masuk untuk kepanitiaan ini.</p>
+            <p className="px-6 pb-6 text-sm text-muted-foreground">Belum ada laporan masuk untuk kepanitiaan ini.</p>
+          ) : laporanTersaring.length === 0 ? (
+            <>
+              <div className="px-6 pb-2">
+                <Input
+                  value={filterLaporan}
+                  onChange={(e) => setFilterLaporan(e.target.value)}
+                  placeholder="Saring periode, status, atau isi laporan..."
+                  aria-label="Saring laporan"
+                />
+              </div>
+              <p className="px-6 pb-6 text-sm text-muted-foreground">Tidak ada laporan yang cocok dengan filter.</p>
+            </>
           ) : (
-            <Tabs defaultValue={String(laporanTerpilih[0].nomor)}>
-              <TabsList>
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <TabsTrigger key={n} value={String(n)} disabled={!laporanTerpilih.some((l) => l.nomor === n)}>
-                    {ROMAWI[n]}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-              {[1, 2, 3, 4, 5].map((n) => (
-                <TabsContent key={n} value={String(n)}>
-                  {laporanTerpilih.filter((l) => l.nomor === n).length === 0 ? (
-                    <p className="py-3 text-sm text-muted-foreground">Belum ada Laporan {ROMAWI[n]} untuk kepanitiaan ini.</p>
-                  ) : (
-                    <ul className="divide-y">
-                      {laporanTerpilih.filter((l) => l.nomor === n).map((l) => (
-                        <li key={l.id} className="flex items-center justify-between gap-3 py-3">
-                          <div>
-                            <p className="text-sm font-medium">Laporan {ROMAWI[l.nomor]} · {l.periode}</p>
-                            <p className="text-xs text-muted-foreground">
-                              Terakhir diubah {new Date(l.updatedAt).toLocaleString('id-ID')}
-                            </p>
-                          </div>
-                          <span className="flex items-center gap-3">
-                            <Badge variant={STATUS_VARIANT[l.status]} className="font-semibold whitespace-nowrap">
-                              {STATUS_LABEL[l.status]}
-                            </Badge>
-                            <Link
-                              href={`/dashboard/fresh/laporan/${l.nomor}/${encodeURIComponent(l.periode)}?panitia=${l.panitiaSafariDaerahId}`}
-                              className="whitespace-nowrap underline"
-                            >
-                              Review
-                            </Link>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </TabsContent>
+            <div className="space-y-2 px-6 pb-6">
+              <div className="space-y-1">
+                <Input
+                  value={filterLaporan}
+                  onChange={(e) => setFilterLaporan(e.target.value)}
+                  placeholder="Saring periode, status, atau isi laporan..."
+                  aria-label="Saring laporan"
+                />
+                <p className="text-xs text-muted-foreground">{laporanTersaring.length} dari {laporanTerpilih.length} laporan</p>
+              </div>
+              {laporanTersaring.map((l, idx) => (
+                <details key={l.id} className="rounded-lg border p-3" open={idx === 0}>
+                  <summary className="flex cursor-pointer items-center justify-between gap-3">
+                    <span>
+                      <span className="text-sm font-medium">Laporan {ROMAWI[l.nomor]} · {l.periode}</span>
+                      <span className="mt-0.5 block text-xs text-muted-foreground">
+                        Terakhir diubah {new Date(l.updatedAt).toLocaleString('id-ID')}
+                      </span>
+                    </span>
+                    <Badge variant={STATUS_VARIANT[l.status]} className="font-semibold whitespace-nowrap">
+                      {STATUS_LABEL[l.status]}
+                    </Badge>
+                  </summary>
+                  <dl className="mt-3 space-y-1.5 border-t pt-3">
+                    {LAPORAN_FIELDS[l.nomor].map((field) => (
+                      <div key={field.name} className="flex gap-2 text-sm">
+                        <dt className="w-48 shrink-0 text-muted-foreground">{field.label}</dt>
+                        <dd className="min-w-0 break-words">{formatNilai(l.nilai[field.name])}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </details>
               ))}
-            </Tabs>
+            </div>
           )}
-        </DialogContent>
-      </Dialog>
+        </SheetContent>
+      </Sheet>
     </div>
   )
 }
