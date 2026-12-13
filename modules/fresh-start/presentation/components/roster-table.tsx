@@ -1,7 +1,7 @@
 'use client'
 
 import type { ColumnDef } from '@tanstack/react-table'
-import { DataTable, type GridFeatures } from '@/components/data/data-table'
+import { ReuiDataTable, type DataGridFeatures } from '@/components/data/reui-data-table'
 
 export type RosterItem = {
   id: string
@@ -19,7 +19,7 @@ export type RosterItem = {
   kendala: string
 }
 
-const columns: ColumnDef<GridFeatures, RosterItem>[] = [
+const columns: ColumnDef<DataGridFeatures, RosterItem>[] = [
   { accessorKey: 'delegasiNama', header: 'Delegasi' },
   { accessorKey: 'kultum', header: 'Kultum' },
   { accessorKey: 'muasyaroh', header: 'Muasyaroh' },
@@ -35,5 +35,5 @@ const columns: ColumnDef<GridFeatures, RosterItem>[] = [
 ]
 
 export function RosterTable({ items }: { items: RosterItem[] }) {
-  return <DataTable columns={columns} data={items} searchPlaceholder="Cari delegasi atau kegiatan..." initialPageSize={10} />
+  return <ReuiDataTable columns={columns} data={items} searchPlaceholder="Cari delegasi atau kegiatan..." initialPageSize={10} />
 }
