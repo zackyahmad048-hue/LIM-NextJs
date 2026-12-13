@@ -270,7 +270,7 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan, jurnalP
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-xl border bg-background/70 p-3">
                 <p className="text-xs text-muted-foreground">Hari Terisi</p>
                 <p className="mt-1 text-xl font-bold tabular-nums">{kpiJurnal.hariTerisi}</p>
@@ -282,6 +282,10 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan, jurnalP
               <div className="rounded-xl border bg-background/70 p-3">
                 <p className="text-xs text-muted-foreground">Hari Berkendala</p>
                 <p className="mt-1 text-xl font-bold tabular-nums">{kpiJurnal.kendala}</p>
+              </div>
+              <div className="rounded-xl border bg-background/70 p-3">
+                <p className="text-xs text-muted-foreground">Status Hari Ini</p>
+                <p className="mt-1 text-xl font-bold">{delegasiTerpilih?.jurnalHariIni ? 'Sudah' : 'Belum'}</p>
               </div>
             </div>
             <div>
