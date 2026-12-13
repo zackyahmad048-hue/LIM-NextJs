@@ -261,6 +261,7 @@ model LaporanSafariI {
   @@index([createdById])
   @@index([unitId])
   @@index([deletedAt, createdAt])
+  @@index([updatedAt])
 }
 
 // Laporan II — kegiatan delegasi, konsumsi, kondisi ekonomi, pimpinan, data, tokoh.
@@ -290,6 +291,7 @@ model LaporanSafariII {
   @@index([createdById])
   @@index([unitId])
   @@index([deletedAt, createdAt])
+  @@index([updatedAt])
 }
 
 // Laporan III — keagamaan, pemantauan, partisipasi, kegiatan, muasyarah.
@@ -318,6 +320,7 @@ model LaporanSafariIII {
   @@index([createdById])
   @@index([unitId])
   @@index([deletedAt, createdAt])
+  @@index([updatedAt])
 }
 
 // Laporan IV — sidak, tanggapan, daya serap, program panitia, muasyarah.
@@ -346,6 +349,7 @@ model LaporanSafariIV {
   @@index([createdById])
   @@index([unitId])
   @@index([deletedAt, createdAt])
+  @@index([updatedAt])
 }
 
 // Laporan V — penutupan, validasi data, masukan, tindak lanjut.
@@ -373,4 +377,5 @@ model LaporanSafariV {
   @@index([createdById])
   @@index([unitId])
   @@index([deletedAt, createdAt])
+  @@index([updatedAt])
 }

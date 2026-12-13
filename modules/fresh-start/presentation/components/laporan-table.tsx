@@ -2,21 +2,21 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import {
-  filterFn_arrHas,
   useTable,
   type ColumnDef,
-  type ColumnFiltersState,
   type ColumnVisibilityState,
-  type SortingState,
   type PaginationState,
+  type SortingState,
+  type Updater,
 } from '@tanstack/react-table'
 import { DataGrid, DataGridContainer, dataGridFeatures, type DataGridFeatures } from '@/components/reui/data-grid/data-grid'
 import { DataGridTable } from '@/components/reui/data-grid/data-grid-table'
 import { DataGridPagination } from '@/components/reui/data-grid/data-grid-pagination'
 import { DataGridScrollArea } from '@/components/reui/data-grid/data-grid-scroll-area'
 import { DataGridColumnVisibility } from '@/components/reui/data-grid/data-grid-column-visibility'
-import { DataGridColumnFilter } from '@/components/reui/data-grid/data-grid-column-filter'
+import { DataGridColumnHeader } from '@/components/reui/data-grid/data-grid-column-header'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -28,6 +28,13 @@ type LaporanTableProps = {
   rows: LaporanRow[]
   fields: FieldDef[]
   nomor: number
+  total: number
+  halaman: number
+  ukuran: number
+  cari: string
+  status: string
+  urut: string
+  arah: 'asc' | 'desc'
 }
 
 const STATUS_LABEL: Record<LaporanRow['status'], string> = {
@@ -47,19 +54,46 @@ const STATUS_VARIANT: Record<LaporanRow['status'], 'secondary' | 'default' | 'ou
 const formatNilai = (v: string | number | null | undefined) =>
   typeof v === 'number' ? new Intl.NumberFormat('id-ID').format(v) : (v ?? '-')
 
-// Pilot ReUI DataGrid (ADR-016): toolbar search + filter faceted status +
-// visibilitas kolom dari ReUI, pagination Bahasa Indonesia.
-export function LaporanTable({ rows, fields, nomor }: LaporanTableProps) {
-  const [sorting, setSorting] = useState<SortingState>([])
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
-  const [globalFilter, setGlobalFilter] = useState('')
+// Mode server (manual): pencarian/filter/sort/pagination terjadi di DB
+// lewat parameter URL; tabel hanya me-render halaman yang diminta server.
+export function LaporanTable({ rows, fields, nomor, total, halaman, ukuran, cari, status, urut, arah }: LaporanTableProps) {
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
   const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>({})
-  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 20 })
+  const [kataKunci, setKataKunci] = useState(cari)
+
+  const pushParams = (updates: Record<string, string | undefined>) => {
+    const params = new URLSearchParams(searchParams.toString())
+    for (const [key, value] of Object.entries(updates)) {
+      if (value === undefined || value === '') params.delete(key)
+      else params.set(key, value)
+    }
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false })
+  }
+
+  const sorting: SortingState = [{ id: urut, desc: arah === 'desc' }]
+  const pagination: PaginationState = { pageIndex: halaman - 1, pageSize: ukuran }
+
+  const handleSorting = (updater: Updater<SortingState>) => {
+    const next = typeof updater === 'function' ? updater(sorting) : updater
+    const first = next[0]
+    pushParams({
+      urut: first ? first.id : 'updatedAt',
+      arah: first ? (first.desc ? 'desc' : 'asc') : 'desc',
+      halaman: undefined,
+    })
+  }
+
+  const handlePagination = (updater: Updater<PaginationState>) => {
+    const next = typeof updater === 'function' ? updater(pagination) : updater
+    pushParams({ halaman: String(next.pageIndex + 1), ukuran: String(next.pageSize) })
+  }
 
   const columns: ColumnDef<DataGridFeatures, LaporanRow>[] = [
     {
       id: 'panitia',
-      header: 'Panitia',
+      header: ({ column }) => <DataGridColumnHeader title="Panitia" column={column} />,
       accessorFn: (row) => `${row.panitiaSafariDaerah.kodeIndeks} · ${row.panitiaSafariDaerah.nama}`,
       cell: ({ row }) => {
         const label = `${row.original.panitiaSafariDaerah.kodeIndeks} · ${row.original.panitiaSafariDaerah.nama}`
@@ -70,12 +104,15 @@ export function LaporanTable({ rows, fields, nomor }: LaporanTableProps) {
         )
       },
     },
-    { id: 'periode', header: 'Periode', accessorKey: 'periode' },
+    {
+      id: 'periode',
+      header: ({ column }) => <DataGridColumnHeader title="Periode" column={column} />,
+      accessorKey: 'periode',
+    },
     {
       id: 'status',
-      header: 'Status',
+      header: ({ column }) => <DataGridColumnHeader title="Status" column={column} />,
       accessorKey: 'status',
-      filterFn: filterFn_arrHas,
       cell: ({ row }) => (
         <Badge variant={STATUS_VARIANT[row.original.status]} className="font-semibold whitespace-nowrap">
           {STATUS_LABEL[row.original.status]}
@@ -85,7 +122,7 @@ export function LaporanTable({ rows, fields, nomor }: LaporanTableProps) {
     ...fields.map(
       (field): ColumnDef<DataGridFeatures, LaporanRow> => ({
         id: field.name,
-        header: field.label,
+        header: ({ column }) => <DataGridColumnHeader title={field.label} column={column} />,
         accessorFn: (row) => row.nilai[field.name] ?? '',
         cell: ({ row }) => (
           <span className="block max-w-xs break-words">{formatNilai(row.original.nilai[field.name])}</span>
@@ -112,47 +149,48 @@ export function LaporanTable({ rows, fields, nomor }: LaporanTableProps) {
     features: dataGridFeatures,
     columns,
     data: rows,
-    state: { sorting, columnFilters, globalFilter, columnVisibility, pagination },
-    onSortingChange: setSorting,
-    onColumnFiltersChange: setColumnFilters,
-    onGlobalFilterChange: setGlobalFilter,
+    manualPagination: true,
+    manualSorting: true,
+    manualFiltering: true,
+    pageCount: Math.max(1, Math.ceil(total / ukuran)),
+    state: { sorting, columnVisibility, pagination },
+    onSortingChange: handleSorting,
+    onPaginationChange: handlePagination,
     onColumnVisibilityChange: setColumnVisibility,
-    onPaginationChange: setPagination,
     getRowId: (row: LaporanRow) => row.id,
   })
 
-  const kolomStatus = table.getColumn('status')
+  const submitCari = (e: React.FormEvent) => {
+    e.preventDefault()
+    pushParams({ cari: kataKunci.trim() || undefined, halaman: undefined })
+  }
 
   return (
-    <DataGrid
-      table={table}
-      recordCount={rows.length}
-      tableLayout={{ columnsResizable: true, columnsVisibility: true }}
-    >
+    <DataGrid table={table} recordCount={total} tableLayout={{ columnsResizable: true, columnsVisibility: true }}>
       <div className="space-y-3">
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <Input
-            value={globalFilter}
-            onChange={(e) => setGlobalFilter(e.target.value)}
-            placeholder="Cari panitia, periode, atau isi laporan..."
-            className="w-full sm:max-w-sm"
-          />
-          {kolomStatus && (
-            <DataGridColumnFilter
-              column={kolomStatus}
-              title="Status"
-              options={[
-                { label: 'Draft', value: 'DRAFT' },
-                { label: 'Dikirim', value: 'DIKIRIM' },
-                { label: 'Diterima', value: 'DITERIMA' },
-                { label: 'Ditolak', value: 'DITOLAK' },
-              ]}
+          <form onSubmit={submitCari} className="flex w-full gap-2 sm:max-w-sm">
+            <Input
+              value={kataKunci}
+              onChange={(e) => setKataKunci(e.target.value)}
+              placeholder="Cari panitia, periode, atau isi laporan..."
+              className="w-full"
             />
-          )}
-          <DataGridColumnVisibility
-            table={table}
-            trigger={<Button variant="outline">Kolom</Button>}
-          />
+            <Button type="submit" variant="outline">Cari</Button>
+          </form>
+          <select
+            aria-label="Filter status"
+            className="rounded-md border bg-transparent px-3 py-2 text-sm"
+            value={status}
+            onChange={(e) => pushParams({ status: e.target.value || undefined, halaman: undefined })}
+          >
+            <option value="">Status: Semua</option>
+            <option value="DRAFT">Draft</option>
+            <option value="DIKIRIM">Dikirim</option>
+            <option value="DITERIMA">Diterima</option>
+            <option value="DITOLAK">Ditolak</option>
+          </select>
+          <DataGridColumnVisibility table={table} trigger={<Button variant="outline">Kolom</Button>} />
         </div>
 
         <Card className="overflow-hidden p-0">

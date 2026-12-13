@@ -305,8 +305,14 @@ export interface JurnalRingkasanItem {
 
 // Semua jurnal (terbaru dulu) diringkas satu baris per entri untuk dialog.
 // tanggal dikembalikan sebagai string ISO agar serializable ke client.
-export async function listSemuaJurnal(db: FreshDb = freshPrisma): Promise<JurnalRingkasanItem[]> {
+async function queryJurnalRingkasan(
+  db: FreshDb,
+  delegasiId?: string,
+  take?: number,
+): Promise<JurnalRingkasanItem[]> {
   const rows = await db.jurnalHarianSafariRamadan.findMany({
+    ...(delegasiId ? { where: { delegasiId } } : {}),
+    ...(take ? { take } : {}),
     select: {
       id: true, delegasiId: true, tanggal: true,
       kultumDilaksanakan: true, muasyarohDilaksanakan: true,
@@ -343,6 +349,19 @@ export async function listSemuaJurnal(db: FreshDb = freshPrisma): Promise<Jurnal
       ringkasan: parts.length > 0 ? parts.join(' · ') : 'Belum ada kegiatan tercatat',
     }
   })
+}
+
+export async function listSemuaJurnal(db: FreshDb = freshPrisma): Promise<JurnalRingkasanItem[]> {
+  return queryJurnalRingkasan(db)
+}
+
+// Jurnal satu delegasi untuk dialog (default 30 entri terbaru).
+export async function listJurnalDelegasi(
+  delegasiId: string,
+  db: FreshDb = freshPrisma,
+  take = 30,
+): Promise<JurnalRingkasanItem[]> {
+  return queryJurnalRingkasan(db, delegasiId, take)
 }
 
 export async function createDelegasi(input: DelegasiBaruInput, db: FreshDb = freshPrisma) {
