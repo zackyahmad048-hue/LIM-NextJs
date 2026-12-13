@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import {
@@ -18,6 +18,7 @@ import { DataGridScrollArea } from '@/components/reui/data-grid/data-grid-scroll
 import { DataGridColumnVisibility } from '@/components/reui/data-grid/data-grid-column-visibility'
 import { DataGridColumnHeader } from '@/components/reui/data-grid/data-grid-column-header'
 import { Button } from '@/components/ui/button'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/reui/badge'
@@ -62,6 +63,7 @@ export function LaporanTable({ rows, fields, nomor, total, halaman, ukuran, cari
   const searchParams = useSearchParams()
   const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>({})
   const [kataKunci, setKataKunci] = useState(cari)
+  const timerCari = useRef<number | undefined>(undefined)
 
   const pushParams = (updates: Record<string, string | undefined>) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -153,7 +155,7 @@ export function LaporanTable({ rows, fields, nomor, total, halaman, ukuran, cari
       cell: ({ row }) => (
         <Link
           href={`/dashboard/fresh/laporan/${nomor}/${encodeURIComponent(row.original.periode)}?panitia=${row.original.panitiaSafariDaerah.id}`}
-          className="whitespace-nowrap underline"
+          className="inline-flex min-h-9 items-center rounded-full px-2 whitespace-nowrap underline underline-offset-4 transition-transform duration-150 hover:bg-secondary active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:outline-none motion-reduce:transition-none"
         >
           Review
         </Link>
@@ -176,41 +178,55 @@ export function LaporanTable({ rows, fields, nomor, total, halaman, ukuran, cari
     getRowId: (row: LaporanRow) => row.id,
   })
 
-  const submitCari = (e: React.FormEvent) => {
-    e.preventDefault()
-    pushParams({ cari: kataKunci.trim() || undefined, halaman: undefined })
-  }
+  useEffect(() => () => window.clearTimeout(timerCari.current), [])
 
   return (
     <DataGrid table={table} recordCount={total} tableLayout={{ columnsResizable: true, columnsVisibility: true }}>
       <div className="space-y-3">
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <form onSubmit={submitCari} className="flex w-full gap-2 sm:max-w-sm">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex w-full gap-2 sm:max-w-sm">
             <Input
               value={kataKunci}
-              onChange={(e) => setKataKunci(e.target.value)}
+              onChange={(e) => {
+                const nilai = e.target.value
+                setKataKunci(nilai)
+                window.clearTimeout(timerCari.current)
+                timerCari.current = window.setTimeout(() => {
+                  pushParams({ cari: nilai.trim() || undefined, halaman: undefined })
+                }, 300)
+              }}
               placeholder="Cari panitia, periode, atau isi laporan..."
               className="w-full"
             />
-            <Button type="submit" variant="outline">Cari</Button>
-          </form>
-          <select
-            aria-label="Filter status"
-            className="rounded-md border bg-transparent px-3 py-2 text-sm"
-            value={status}
-            onChange={(e) => pushParams({ status: e.target.value || undefined, halaman: undefined })}
-          >
-            <option value="">Status: Semua</option>
-            <option value="DRAFT">Draft</option>
-            <option value="DIKIRIM">Dikirim</option>
-            <option value="DITERIMA">Diterima</option>
-            <option value="DITOLAK">Ditolak</option>
-          </select>
+            <Button
+              type="button"
+              variant="outline"
+              className="transition-transform duration-150 active:scale-[0.97] motion-reduce:transition-none"
+              onClick={() => {
+                window.clearTimeout(timerCari.current)
+                pushParams({ cari: kataKunci.trim() || undefined, halaman: undefined })
+              }}
+            >
+              Cari
+            </Button>
+          </div>
+          <Select value={status || '__all'} onValueChange={(v) => pushParams({ status: v && v !== '__all' ? v : undefined, halaman: undefined })} items={[{ value: '__all', label: 'Status: Semua' }, { value: 'DRAFT', label: 'Draft' }, { value: 'DIKIRIM', label: 'Dikirim' }, { value: 'DITERIMA', label: 'Diterima' }, { value: 'DITOLAK', label: 'Ditolak' }]}>
+            <SelectTrigger aria-label="Filter status" className="w-full sm:w-44">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="__all">Status: Semua</SelectItem>
+              <SelectItem value="DRAFT">Draft</SelectItem>
+              <SelectItem value="DIKIRIM">Dikirim</SelectItem>
+              <SelectItem value="DITERIMA">Diterima</SelectItem>
+              <SelectItem value="DITOLAK">Ditolak</SelectItem>
+            </SelectContent>
+          </Select>
           <DataGridColumnVisibility table={table} trigger={<Button variant="outline">Kolom</Button>} />
         </div>
 
         <Card className="overflow-hidden p-0">
-          <DataGridContainer>
+          <DataGridContainer className="[&_[data-slot=scroll-area-content]]:pb-3">
             <DataGridScrollArea>
               <DataGridTable />
             </DataGridScrollArea>

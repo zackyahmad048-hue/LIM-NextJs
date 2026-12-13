@@ -7,6 +7,9 @@ import { Badge } from '@/components/reui/badge'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Input } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { ChevronDownIcon, XIcon } from 'lucide-react'
+import { cn } from '@/lib/utils'
 import { LAPORAN_FIELDS } from '@/modules/fresh-start/domain/laporan.schema'
 import type { KepanitiaanRingkasan, JurnalRingkasanItem } from '@/modules/fresh-start/application/jurnal-service'
 import { ambilJurnalDelegasiAction, ambilLaporanPanitiaAction } from '@/modules/fresh-start/presentation/actions/dialog-view.action'
@@ -69,6 +72,8 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
   const [laporanLoading, setLaporanLoading] = useState(false)
   const [filterJurnal, setFilterJurnal] = useState('')
   const [filterLaporan, setFilterLaporan] = useState('')
+  const [jurnalTerbuka, setJurnalTerbuka] = useState<Set<string>>(new Set())
+  const [laporanTerbuka, setLaporanTerbuka] = useState<Set<string>>(new Set())
 
   const bukaJurnal = (item: DelegasiDashboardItem) => {
     setDelegasiTerpilih(item)
@@ -76,7 +81,11 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
     setJurnalItems([])
     setJurnalLoading(true)
     ambilJurnalDelegasiAction(item.id)
-      .then((r) => { if (r.ok) setJurnalItems(r.items) })
+      .then((r) => {
+        if (!r.ok) return
+        setJurnalItems(r.items)
+        setJurnalTerbuka(new Set(r.items[0] ? [r.items[0].id] : []))
+      })
       .finally(() => setJurnalLoading(false))
   }
 
@@ -86,22 +95,44 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
     setLaporanItems([])
     setLaporanLoading(true)
     ambilLaporanPanitiaAction(item.id)
-      .then((r) => { if (r.ok) setLaporanItems(r.items) })
+      .then((r) => {
+        if (!r.ok) return
+        setLaporanItems(r.items)
+        setLaporanTerbuka(new Set(r.items[0] ? [r.items[0].id] : []))
+      })
       .finally(() => setLaporanLoading(false))
   }
 
+  const putarJurnal = (id: string) =>
+    setJurnalTerbuka((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+
+  const putarLaporan = (id: string) =>
+    setLaporanTerbuka((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+
   const kolomDelegasi: ColumnDef<DataGridFeatures, DelegasiDashboardItem>[] = [
-    { accessorKey: 'nama', header: 'Delegasi' },
-    { accessorKey: 'safariDaerah', header: 'Safari Daerah' },
-    { accessorKey: 'asal', header: 'Asal Daerah' },
-    { accessorKey: 'pondok', header: 'Pondok' },
-    { accessorKey: 'kamar', header: 'Kamar' },
-    { accessorKey: 'titikMukim', header: 'Titik Mukim' },
-    { accessorKey: 'titikDakwah', header: 'Titik Dakwah' },
-    { accessorKey: 'mediator', header: 'Mediator' },
+    { accessorKey: 'nama', header: 'Delegasi', size: 170, minSize: 130 },
+    { accessorKey: 'safariDaerah', header: 'Safari Daerah', size: 200, minSize: 150 },
+    { accessorKey: 'asal', header: 'Asal Daerah', size: 140, minSize: 110 },
+    { accessorKey: 'pondok', header: 'Pondok', size: 150, minSize: 110 },
+    { accessorKey: 'kamar', header: 'Kamar', size: 90, minSize: 70 },
+    { accessorKey: 'titikMukim', header: 'Titik Mukim', size: 170, minSize: 120 },
+    { accessorKey: 'titikDakwah', header: 'Titik Dakwah', size: 190, minSize: 140 },
+    { accessorKey: 'mediator', header: 'Mediator', size: 150, minSize: 110 },
     {
       id: 'statusJurnal',
       header: 'Status Jurnal',
+      size: 160,
+      minSize: 140,
       accessorFn: (row) => (row.jurnalHariIni ? 'Sudah mengisi' : 'Belum mengisi'),
       cell: ({ row }) => (
         <Badge variant={row.original.jurnalHariIni ? 'success-light' : 'destructive-light'} className="font-semibold whitespace-nowrap">
@@ -112,16 +143,20 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
     {
       id: 'aksi',
       header: 'Aksi',
+      size: 150,
+      minSize: 140,
       enableSorting: false,
       enableHiding: false,
       cell: ({ row }) => (
-        <button
+        <Button
           type="button"
-          className="cursor-pointer whitespace-nowrap underline"
+          variant="link"
+          size="sm"
+          className="whitespace-nowrap transition-transform duration-150 active:scale-[0.97] motion-reduce:transition-none"
           onClick={() => bukaJurnal(row.original)}
         >
           Tampilkan Jurnal
-        </button>
+        </Button>
       ),
     },
   ]
@@ -130,6 +165,8 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
     {
       id: 'kepanitiaan',
       header: 'Kepanitiaan',
+      size: 220,
+      minSize: 160,
       accessorFn: (row) => `${row.kodeIndeks} · ${row.nama}`,
       cell: ({ row }) => (
         <span className="block max-w-64 truncate font-medium" title={`${row.original.kodeIndeks} · ${row.original.nama}`}>
@@ -137,12 +174,14 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
         </span>
       ),
     },
-    { accessorKey: 'jumlahDelegasi', header: 'Jumlah Delegasi' },
-    { accessorKey: 'jurnalMasuk', header: 'Jurnal Masuk' },
-    { accessorKey: 'laporanMasuk', header: 'Laporan Masuk' },
+    { accessorKey: 'jumlahDelegasi', header: 'Jumlah Delegasi', size: 130, minSize: 110 },
+    { accessorKey: 'jurnalMasuk', header: 'Jurnal Masuk', size: 120, minSize: 100 },
+    { accessorKey: 'laporanMasuk', header: 'Laporan Masuk', size: 130, minSize: 110 },
     {
       id: 'statusLaporan',
       header: 'Status Laporan',
+      size: 160,
+      minSize: 140,
       accessorFn: (row) => (row.belumMengisiLaporan ? 'Belum mengisi' : 'Sudah ada laporan'),
       cell: ({ row }) => (
         <Badge variant={row.original.belumMengisiLaporan ? 'destructive-light' : 'success-light'} className="font-semibold whitespace-nowrap">
@@ -153,16 +192,20 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
     {
       id: 'aksi',
       header: 'Aksi',
+      size: 160,
+      minSize: 140,
       enableSorting: false,
       enableHiding: false,
       cell: ({ row }) => (
-        <button
+        <Button
           type="button"
-          className="cursor-pointer whitespace-nowrap underline"
+          variant="link"
+          size="sm"
+          className="whitespace-nowrap transition-transform duration-150 active:scale-[0.97] motion-reduce:transition-none"
           onClick={() => bukaLaporan(row.original)}
         >
           Tampilkan Laporan
-        </button>
+        </Button>
       ),
     },
   ]
@@ -171,7 +214,7 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
     { label: 'Jumlah Delegasi', value: ringkasan.delegasi },
     { label: 'Jumlah Titik Dakwah', value: ringkasan.titikDakwah },
     { label: 'Jumlah Kepanitiaan', value: ringkasan.kepanitiaan },
-    { label: 'Jumlah Jurnal yang Telah Masuk', value: ringkasan.jurnalMasuk },
+    { label: 'Jurnal Masuk', value: ringkasan.jurnalMasuk },
   ]
 
   const arah = sortDir === 'asc' ? 1 : -1
@@ -230,7 +273,7 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
   }
 
   return (
-    <div className="space-y-6 rounded-2xl border bg-card/70 p-4 shadow-sm backdrop-blur-md sm:p-6">
+    <div className="space-y-6 rounded-2xl border bg-card/70 p-4 shadow-sm backdrop-blur-md">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Dashboard Safari Ramadan</h1>
         <p className="text-sm text-muted-foreground">Ringkasan delegasi, kepanitiaan, dan jurnal masuk.</p>
@@ -245,40 +288,42 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
         ))}
       </div>
 
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex gap-2" role="group" aria-label="Pilih tabel">
-          <Button type="button" variant={tab === 'delegasi' ? 'default' : 'outline'} aria-pressed={tab === 'delegasi'} onClick={() => setTab('delegasi')}>
+          <Button type="button" variant={tab === 'delegasi' ? 'default' : 'outline'} aria-pressed={tab === 'delegasi'} className="transition-transform duration-150 active:scale-[0.97] motion-reduce:transition-none" onClick={() => setTab('delegasi')}>
             Delegasi
           </Button>
-          <Button type="button" variant={tab === 'kepanitiaan' ? 'default' : 'outline'} aria-pressed={tab === 'kepanitiaan'} onClick={() => setTab('kepanitiaan')}>
+          <Button type="button" variant={tab === 'kepanitiaan' ? 'default' : 'outline'} aria-pressed={tab === 'kepanitiaan'} className="transition-transform duration-150 active:scale-[0.97] motion-reduce:transition-none" onClick={() => setTab('kepanitiaan')}>
             Kepanitiaan
           </Button>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <label className="flex items-center gap-2 text-sm">
-            Urut berdasarkan
-            <select
-              value={sortField}
-              onChange={(e) => setSortField(e.target.value as SortField)}
-              className="rounded-md border bg-transparent px-3 py-2 text-sm"
-            >
-              <option value="nama">Nama</option>
-              <option value="kepanitiaan">Kepanitiaan</option>
-              <option value="tanggal" disabled={tab === 'kepanitiaan'}>Tanggal</option>
-              <option value="warna">Warna (belum mengisi)</option>
-            </select>
-          </label>
-          <label className="flex items-center gap-2 text-sm">
-            Arah
-            <select
-              value={sortDir}
-              onChange={(e) => setSortDir(e.target.value as SortDir)}
-              className="rounded-md border bg-transparent px-3 py-2 text-sm"
-            >
-              <option value="asc">Ascending</option>
-              <option value="desc">Descending</option>
-            </select>
-          </label>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center">
+            <span className="text-sm">Urut berdasarkan</span>
+            <Select value={sortField} onValueChange={(v) => setSortField(v as SortField)} items={[{ value: 'nama', label: 'Nama' }, { value: 'kepanitiaan', label: 'Kepanitiaan' }, { value: 'tanggal', label: 'Tanggal' }, { value: 'warna', label: 'Warna (belum mengisi)' }]}>
+              <SelectTrigger aria-label="Urut berdasarkan" className="w-full sm:w-48">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="nama">Nama</SelectItem>
+                <SelectItem value="kepanitiaan">Kepanitiaan</SelectItem>
+                <SelectItem value="tanggal" disabled={tab === 'kepanitiaan'}>Tanggal</SelectItem>
+                <SelectItem value="warna">Warna (belum mengisi)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center">
+            <span className="text-sm">Arah</span>
+            <Select value={sortDir} onValueChange={(v) => setSortDir(v as SortDir)} items={[{ value: 'asc', label: 'Naik' }, { value: 'desc', label: 'Turun' }]}>
+              <SelectTrigger aria-label="Arah" className="w-full sm:w-36">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="asc">Naik</SelectItem>
+                <SelectItem value="desc">Turun</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
       </div>
 
@@ -299,7 +344,8 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
       )}
 
       <Sheet open={delegasiTerpilih !== null} onOpenChange={(open) => { if (!open) setDelegasiTerpilih(null) }}>
-        <SheetContent side="left" className="w-full overflow-y-auto data-[side=left]:w-screen data-[side=left]:sm:max-w-none">
+        <SheetContent side="left" className="w-full overflow-y-auto ease-[cubic-bezier(0.32,0.72,0,1)] duration-[250ms] data-ending-style:duration-[180ms] motion-reduce:transition-[opacity] motion-reduce:duration-150 data-[side=left]:w-screen data-[side=left]:sm:max-w-none data-[side=left]:data-starting-style:translate-x-[-100%] data-[side=left]:data-ending-style:translate-x-[-100%]">
+          <div className="mx-auto w-full max-w-4xl">
           <SheetHeader>
             <SheetTitle>Jurnal: {delegasiTerpilih?.nama}</SheetTitle>
             <SheetDescription>
@@ -307,31 +353,37 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
             </SheetDescription>
           </SheetHeader>
           <div className="space-y-3 px-6 pb-6">
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <div className="rounded-xl border bg-background/70 p-3">
-                <p className="text-xs text-muted-foreground">Hari Terisi</p>
-                <p className="mt-1 text-xl font-bold tabular-nums">{kpiJurnal.hariTerisi}</p>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="rounded-xl border bg-card p-4 shadow-sm">
+                <p className="text-sm text-muted-foreground">Hari Terisi</p>
+                <p className="mt-1 text-2xl font-bold tabular-nums">
+                  {jurnalLoading ? <span className="block h-8 w-10 animate-pulse rounded bg-muted" aria-hidden="true" /> : kpiJurnal.hariTerisi}
+                </p>
               </div>
-              <div className="rounded-xl border bg-background/70 p-3">
-                <p className="text-xs text-muted-foreground">Terakhir Diisi</p>
-                <p className="mt-1 text-xl font-bold tabular-nums">{kpiJurnal.terakhir}</p>
+              <div className="rounded-xl border bg-card p-4 shadow-sm">
+                <p className="text-sm text-muted-foreground">Terakhir Diisi</p>
+                <p className="mt-1 text-2xl font-bold tabular-nums">
+                  {jurnalLoading ? <span className="block h-8 w-24 animate-pulse rounded bg-muted" aria-hidden="true" /> : kpiJurnal.terakhir}
+                </p>
               </div>
-              <div className="rounded-xl border bg-background/70 p-3">
-                <p className="text-xs text-muted-foreground">Hari Berkendala</p>
-                <p className="mt-1 text-xl font-bold tabular-nums">{kpiJurnal.kendala}</p>
+              <div className="rounded-xl border bg-card p-4 shadow-sm">
+                <p className="text-sm text-muted-foreground">Hari Berkendala</p>
+                <p className="mt-1 text-2xl font-bold tabular-nums">
+                  {jurnalLoading ? <span className="block h-8 w-10 animate-pulse rounded bg-muted" aria-hidden="true" /> : kpiJurnal.kendala}
+                </p>
               </div>
-              <div className="rounded-xl border bg-background/70 p-3">
-                <p className="text-xs text-muted-foreground">Status Hari Ini</p>
-                <p className="mt-1 text-xl font-bold">{delegasiTerpilih?.jurnalHariIni ? 'Sudah' : 'Belum'}</p>
+              <div className="rounded-xl border bg-card p-4 shadow-sm">
+                <p className="text-sm text-muted-foreground">Status Hari Ini</p>
+                <p className="mt-1 text-2xl font-bold tabular-nums">{delegasiTerpilih?.jurnalHariIni ? 'Sudah' : 'Belum'}</p>
               </div>
             </div>
             <div>
               <div className="flex justify-between text-xs text-muted-foreground">
                 <span>Kemajuan dari target 23 hari</span>
-                <span>{kpiJurnal.persen}%</span>
+                <span>{jurnalLoading ? '…' : `${kpiJurnal.persen}%`}</span>
               </div>
-              <div className="mt-1 h-2 rounded-full bg-muted">
-                <div className="h-full rounded-full bg-primary" style={{ width: `${kpiJurnal.persen}%` }} />
+              <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
+                <div className="h-full w-full origin-left rounded-full bg-primary transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none" style={{ transform: `scaleX(${kpiJurnal.persen / 100})` }} />
               </div>
             </div>
           </div>
@@ -342,83 +394,134 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
           ) : jurnalTersaring.length === 0 ? (
             <>
               <div className="px-6 pb-2">
-                <Input
-                  value={filterJurnal}
-                  onChange={(e) => setFilterJurnal(e.target.value)}
-                  placeholder="Saring tanggal atau kegiatan..."
-                  aria-label="Saring jurnal"
-                />
+                <div className="relative">
+                  <Input
+                    value={filterJurnal}
+                    onChange={(e) => setFilterJurnal(e.target.value)}
+                    placeholder="Saring tanggal atau kegiatan..."
+                    aria-label="Saring jurnal"
+                    className="pr-9"
+                  />
+                  {filterJurnal && (
+                    <button
+                      type="button"
+                      aria-label="Bersihkan filter jurnal"
+                      onClick={() => setFilterJurnal('')}
+                      className="absolute top-1/2 right-2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-transform duration-150 hover:bg-secondary active:scale-[0.9] motion-reduce:transition-none"
+                    >
+                      <XIcon className="size-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
               </div>
               <p className="px-6 pb-6 text-sm text-muted-foreground">Tidak ada jurnal yang cocok dengan filter.</p>
             </>
           ) : (
             <div className="space-y-2 px-6 pb-6">
-              <div className="space-y-1">
-                <Input
-                  value={filterJurnal}
-                  onChange={(e) => setFilterJurnal(e.target.value)}
-                  placeholder="Saring tanggal atau kegiatan..."
-                  aria-label="Saring jurnal"
-                />
+              <div className="sticky top-0 z-10 -mx-6 space-y-1 bg-popover px-6 py-3">
+                <div className="relative">
+                  <Input
+                    value={filterJurnal}
+                    onChange={(e) => setFilterJurnal(e.target.value)}
+                    placeholder="Saring tanggal atau kegiatan..."
+                    aria-label="Saring jurnal"
+                    className="pr-9"
+                  />
+                  {filterJurnal && (
+                    <button
+                      type="button"
+                      aria-label="Bersihkan filter jurnal"
+                      onClick={() => setFilterJurnal('')}
+                      className="absolute top-1/2 right-2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-transform duration-150 hover:bg-secondary active:scale-[0.9] motion-reduce:transition-none"
+                    >
+                      <XIcon className="size-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
                 <p className="text-xs text-muted-foreground">{jurnalTersaring.length} dari {jurnalTerpilih.length} jurnal</p>
               </div>
-              {jurnalTersaring.map((j, idx) => (
-                <details key={j.id} className="rounded-lg border p-3" open={idx === 0}>
-                  <summary className="cursor-pointer">
-                    <span className="text-sm font-medium">
-                      {new Date(j.tanggal).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+              {jurnalTersaring.map((j) => (
+                <div key={j.id} className="rounded-lg border p-3">
+                  <button
+                    type="button"
+                    aria-expanded={jurnalTerbuka.has(j.id)}
+                    onClick={() => putarJurnal(j.id)}
+                    className="flex w-full cursor-pointer items-start justify-between gap-3 rounded-md text-left focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:outline-none"
+                  >
+                    <span>
+                      <span className="text-sm font-medium">
+                        {new Date(j.tanggal).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+                      </span>
+                      <span className="mt-0.5 block text-sm text-muted-foreground">{j.ringkasan}</span>
                     </span>
-                    <span className="mt-0.5 block text-sm text-muted-foreground">{j.ringkasan}</span>
-                  </summary>
-                  <dl className="mt-3 space-y-1.5 border-t pt-3">
-                    {j.rincian.map((r) => (
-                      <div key={r.label} className="flex gap-2 text-sm">
-                        <dt className="w-36 shrink-0 text-muted-foreground">{r.label}</dt>
-                        <dd className="min-w-0">{r.isi}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </details>
+                    <ChevronDownIcon
+                      aria-hidden="true"
+                      className={cn('mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none', jurnalTerbuka.has(j.id) && 'rotate-180')}
+                    />
+                  </button>
+                  <div className={cn('grid transition-[grid-template-rows] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none', jurnalTerbuka.has(j.id) ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
+                    <div className="overflow-hidden">
+                      <dl className="mt-3 space-y-1.5 border-t pt-3">
+                        {j.rincian.map((r) => (
+                          <div key={r.label} className="flex flex-col gap-0.5 text-sm sm:flex-row sm:gap-2">
+                            <dt className="text-muted-foreground sm:w-36 sm:shrink-0">{r.label}</dt>
+                            <dd className="min-w-0 break-words">{r.isi}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  </div>
+                </div>
               ))}
             </div>
           )}
+          </div>
         </SheetContent>
       </Sheet>
 
       <Sheet open={panitiaTerpilih !== null} onOpenChange={(open) => { if (!open) setPanitiaTerpilih(null) }}>
-        <SheetContent side="left" className="w-full overflow-y-auto data-[side=left]:w-screen data-[side=left]:sm:max-w-none">
+        <SheetContent side="left" className="w-full overflow-y-auto ease-[cubic-bezier(0.32,0.72,0,1)] duration-[250ms] data-ending-style:duration-[180ms] motion-reduce:transition-[opacity] motion-reduce:duration-150 data-[side=left]:w-screen data-[side=left]:sm:max-w-none data-[side=left]:data-starting-style:translate-x-[-100%] data-[side=left]:data-ending-style:translate-x-[-100%]">
+          <div className="mx-auto w-full max-w-4xl">
           <SheetHeader>
             <SheetTitle>Laporan: {panitiaTerpilih?.kodeIndeks} · {panitiaTerpilih?.nama}</SheetTitle>
             <SheetDescription>
               {panitiaTerpilih?.jumlahDelegasi} delegasi · {panitiaTerpilih?.jurnalMasuk} jurnal masuk
             </SheetDescription>
           </SheetHeader>
-          <div className="space-y-3 px-6">
+          <div className="space-y-3 px-6 pb-6">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-xl border bg-background/70 p-3">
-                <p className="text-xs text-muted-foreground">Total Laporan</p>
-                <p className="mt-1 text-xl font-bold tabular-nums">{kpiLaporan.total}</p>
+              <div className="rounded-xl border bg-card p-4 shadow-sm">
+                <p className="text-sm text-muted-foreground">Total Laporan</p>
+                <p className="mt-1 text-2xl font-bold tabular-nums">
+                  {laporanLoading ? <span className="block h-8 w-10 animate-pulse rounded bg-muted" aria-hidden="true" /> : kpiLaporan.total}
+                </p>
               </div>
-              <div className="rounded-xl border bg-background/70 p-3">
-                <p className="text-xs text-muted-foreground">Diterima</p>
-                <p className="mt-1 text-xl font-bold tabular-nums">{kpiLaporan.diterima}</p>
+              <div className="rounded-xl border bg-card p-4 shadow-sm">
+                <p className="text-sm text-muted-foreground">Diterima</p>
+                <p className="mt-1 text-2xl font-bold tabular-nums">
+                  {laporanLoading ? <span className="block h-8 w-10 animate-pulse rounded bg-muted" aria-hidden="true" /> : kpiLaporan.diterima}
+                </p>
               </div>
-              <div className="rounded-xl border bg-background/70 p-3">
-                <p className="text-xs text-muted-foreground">Dikirim</p>
-                <p className="mt-1 text-xl font-bold tabular-nums">{kpiLaporan.dikirim}</p>
+              <div className="rounded-xl border bg-card p-4 shadow-sm">
+                <p className="text-sm text-muted-foreground">Dikirim</p>
+                <p className="mt-1 text-2xl font-bold tabular-nums">
+                  {laporanLoading ? <span className="block h-8 w-10 animate-pulse rounded bg-muted" aria-hidden="true" /> : kpiLaporan.dikirim}
+                </p>
               </div>
-              <div className="rounded-xl border bg-background/70 p-3">
-                <p className="text-xs text-muted-foreground">Draft</p>
-                <p className="mt-1 text-xl font-bold tabular-nums">{kpiLaporan.draft}</p>
+              <div className="rounded-xl border bg-card p-4 shadow-sm">
+                <p className="text-sm text-muted-foreground">Draft</p>
+                <p className="mt-1 text-2xl font-bold tabular-nums">
+                  {laporanLoading ? <span className="block h-8 w-10 animate-pulse rounded bg-muted" aria-hidden="true" /> : kpiLaporan.draft}
+                </p>
               </div>
             </div>
             <div>
               <div className="flex justify-between text-xs text-muted-foreground">
                 <span>Kelengkapan Laporan I-V</span>
-                <span>{kpiLaporan.persen}%</span>
+                <span>{laporanLoading ? '…' : `${kpiLaporan.persen}%`}</span>
               </div>
-              <div className="mt-1 h-2 rounded-full bg-muted">
-                <div className="h-full rounded-full bg-primary" style={{ width: `${kpiLaporan.persen}%` }} />
+              <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
+                <div className="h-full w-full origin-left rounded-full bg-primary transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none" style={{ transform: `scaleX(${kpiLaporan.persen / 100})` }} />
               </div>
             </div>
           </div>
@@ -429,51 +532,93 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
           ) : laporanTersaring.length === 0 ? (
             <>
               <div className="px-6 pb-2">
-                <Input
-                  value={filterLaporan}
-                  onChange={(e) => setFilterLaporan(e.target.value)}
-                  placeholder="Saring periode, status, atau isi laporan..."
-                  aria-label="Saring laporan"
-                />
+                <div className="relative">
+                  <Input
+                    value={filterLaporan}
+                    onChange={(e) => setFilterLaporan(e.target.value)}
+                    placeholder="Saring periode, status, atau isi laporan..."
+                    aria-label="Saring laporan"
+                    className="pr-9"
+                  />
+                  {filterLaporan && (
+                    <button
+                      type="button"
+                      aria-label="Bersihkan filter laporan"
+                      onClick={() => setFilterLaporan('')}
+                      className="absolute top-1/2 right-2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-transform duration-150 hover:bg-secondary active:scale-[0.9] motion-reduce:transition-none"
+                    >
+                      <XIcon className="size-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
               </div>
               <p className="px-6 pb-6 text-sm text-muted-foreground">Tidak ada laporan yang cocok dengan filter.</p>
             </>
           ) : (
             <div className="space-y-2 px-6 pb-6">
-              <div className="space-y-1">
-                <Input
-                  value={filterLaporan}
-                  onChange={(e) => setFilterLaporan(e.target.value)}
-                  placeholder="Saring periode, status, atau isi laporan..."
-                  aria-label="Saring laporan"
-                />
+              <div className="sticky top-0 z-10 -mx-6 space-y-1 bg-popover px-6 py-3">
+                <div className="relative">
+                  <Input
+                    value={filterLaporan}
+                    onChange={(e) => setFilterLaporan(e.target.value)}
+                    placeholder="Saring periode, status, atau isi laporan..."
+                    aria-label="Saring laporan"
+                    className="pr-9"
+                  />
+                  {filterLaporan && (
+                    <button
+                      type="button"
+                      aria-label="Bersihkan filter laporan"
+                      onClick={() => setFilterLaporan('')}
+                      className="absolute top-1/2 right-2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-transform duration-150 hover:bg-secondary active:scale-[0.9] motion-reduce:transition-none"
+                    >
+                      <XIcon className="size-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
                 <p className="text-xs text-muted-foreground">{laporanTersaring.length} dari {laporanTerpilih.length} laporan</p>
               </div>
-              {laporanTersaring.map((l, idx) => (
-                <details key={l.id} className="rounded-lg border p-3" open={idx === 0}>
-                  <summary className="flex cursor-pointer items-center justify-between gap-3">
+              {laporanTersaring.map((l) => (
+                <div key={l.id} className="rounded-lg border p-3">
+                  <button
+                    type="button"
+                    aria-expanded={laporanTerbuka.has(l.id)}
+                    onClick={() => putarLaporan(l.id)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-md text-left focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:outline-none"
+                  >
                     <span>
                       <span className="text-sm font-medium">Laporan {ROMAWI[l.nomor]} · {l.periode}</span>
                       <span className="mt-0.5 block text-xs text-muted-foreground">
                         Terakhir diubah {new Date(l.updatedAt).toLocaleString('id-ID')}
                       </span>
                     </span>
-                    <Badge variant={STATUS_VARIANT[l.status]} className="font-semibold whitespace-nowrap">
-                      {STATUS_LABEL[l.status]}
-                    </Badge>
-                  </summary>
-                  <dl className="mt-3 space-y-1.5 border-t pt-3">
-                    {LAPORAN_FIELDS[l.nomor].map((field) => (
-                      <div key={field.name} className="flex gap-2 text-sm">
-                        <dt className="w-48 shrink-0 text-muted-foreground">{field.label}</dt>
-                        <dd className="min-w-0 break-words">{formatNilai(l.nilai[field.name])}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </details>
+                    <span className="flex shrink-0 items-center gap-2">
+                      <Badge variant={STATUS_VARIANT[l.status]} className="font-semibold whitespace-nowrap">
+                        {STATUS_LABEL[l.status]}
+                      </Badge>
+                      <ChevronDownIcon
+                        aria-hidden="true"
+                        className={cn('size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none', laporanTerbuka.has(l.id) && 'rotate-180')}
+                      />
+                    </span>
+                  </button>
+                  <div className={cn('grid transition-[grid-template-rows] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none', laporanTerbuka.has(l.id) ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
+                    <div className="overflow-hidden">
+                      <dl className="mt-3 space-y-1.5 border-t pt-3">
+                        {LAPORAN_FIELDS[l.nomor].map((field) => (
+                          <div key={field.name} className="flex flex-col gap-0.5 text-sm sm:flex-row sm:gap-2">
+                            <dt className="text-muted-foreground sm:w-48 sm:shrink-0">{field.label}</dt>
+                            <dd className="min-w-0 break-words">{formatNilai(l.nilai[field.name])}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  </div>
+                </div>
               ))}
             </div>
           )}
+          </div>
         </SheetContent>
       </Sheet>
     </div>
