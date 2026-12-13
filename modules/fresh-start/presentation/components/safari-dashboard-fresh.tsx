@@ -176,6 +176,22 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan, jurnalP
   const jurnalTerpilih = delegasiTerpilih ? (jurnalPerDelegasi[delegasiTerpilih.id] ?? []) : []
   const laporanTerpilih = panitiaTerpilih ? (laporanPerPanitia[panitiaTerpilih.id] ?? []) : []
 
+  const kpiJurnal = {
+    hariTerisi: jurnalTerpilih.length,
+    terakhir: jurnalTerpilih[0]
+      ? new Date(jurnalTerpilih[0].tanggal).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+      : '-',
+    kendala: jurnalTerpilih.filter((j) => j.ringkasan.includes('Kendala:')).length,
+    persen: Math.min(100, Math.round((jurnalTerpilih.length / 23) * 100)),
+  }
+  const kpiLaporan = {
+    total: laporanTerpilih.length,
+    diterima: laporanTerpilih.filter((l) => l.status === 'DITERIMA').length,
+    dikirim: laporanTerpilih.filter((l) => l.status === 'DIKIRIM').length,
+    draft: laporanTerpilih.filter((l) => l.status === 'DRAFT').length,
+    persen: Math.round((new Set(laporanTerpilih.map((l) => l.nomor)).size / 5) * 100),
+  }
+
   return (
     <div className="space-y-6 rounded-2xl border bg-card/70 p-4 shadow-sm backdrop-blur-md sm:p-6">
       <div>
@@ -253,6 +269,31 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan, jurnalP
               {delegasiTerpilih?.safariDaerah} · {delegasiTerpilih?.pondok} · Kamar {delegasiTerpilih?.kamar}
             </DialogDescription>
           </DialogHeader>
+          <div className="space-y-3">
+            <div className="grid grid-cols-3 gap-3">
+              <div className="rounded-xl border bg-background/70 p-3">
+                <p className="text-xs text-muted-foreground">Hari Terisi</p>
+                <p className="mt-1 text-xl font-bold tabular-nums">{kpiJurnal.hariTerisi}</p>
+              </div>
+              <div className="rounded-xl border bg-background/70 p-3">
+                <p className="text-xs text-muted-foreground">Terakhir Diisi</p>
+                <p className="mt-1 text-xl font-bold tabular-nums">{kpiJurnal.terakhir}</p>
+              </div>
+              <div className="rounded-xl border bg-background/70 p-3">
+                <p className="text-xs text-muted-foreground">Hari Berkendala</p>
+                <p className="mt-1 text-xl font-bold tabular-nums">{kpiJurnal.kendala}</p>
+              </div>
+            </div>
+            <div>
+              <div className="flex justify-between text-xs text-muted-foreground">
+                <span>Kemajuan dari target 23 hari</span>
+                <span>{kpiJurnal.persen}%</span>
+              </div>
+              <div className="mt-1 h-2 rounded-full bg-muted">
+                <div className="h-full rounded-full bg-primary" style={{ width: `${kpiJurnal.persen}%` }} />
+              </div>
+            </div>
+          </div>
           {jurnalTerpilih.length === 0 ? (
             <p className="py-4 text-sm text-muted-foreground">Belum ada jurnal masuk untuk delegasi ini.</p>
           ) : (
@@ -278,6 +319,35 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan, jurnalP
               {panitiaTerpilih?.jumlahDelegasi} delegasi · {panitiaTerpilih?.jurnalMasuk} jurnal masuk
             </DialogDescription>
           </DialogHeader>
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="rounded-xl border bg-background/70 p-3">
+                <p className="text-xs text-muted-foreground">Total Laporan</p>
+                <p className="mt-1 text-xl font-bold tabular-nums">{kpiLaporan.total}</p>
+              </div>
+              <div className="rounded-xl border bg-background/70 p-3">
+                <p className="text-xs text-muted-foreground">Diterima</p>
+                <p className="mt-1 text-xl font-bold tabular-nums">{kpiLaporan.diterima}</p>
+              </div>
+              <div className="rounded-xl border bg-background/70 p-3">
+                <p className="text-xs text-muted-foreground">Dikirim</p>
+                <p className="mt-1 text-xl font-bold tabular-nums">{kpiLaporan.dikirim}</p>
+              </div>
+              <div className="rounded-xl border bg-background/70 p-3">
+                <p className="text-xs text-muted-foreground">Draft</p>
+                <p className="mt-1 text-xl font-bold tabular-nums">{kpiLaporan.draft}</p>
+              </div>
+            </div>
+            <div>
+              <div className="flex justify-between text-xs text-muted-foreground">
+                <span>Kelengkapan Laporan I-V</span>
+                <span>{kpiLaporan.persen}%</span>
+              </div>
+              <div className="mt-1 h-2 rounded-full bg-muted">
+                <div className="h-full rounded-full bg-primary" style={{ width: `${kpiLaporan.persen}%` }} />
+              </div>
+            </div>
+          </div>
           {laporanTerpilih.length === 0 ? (
             <p className="py-4 text-sm text-muted-foreground">Belum ada laporan masuk untuk kepanitiaan ini.</p>
           ) : (
