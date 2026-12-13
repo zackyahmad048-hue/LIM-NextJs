@@ -6,9 +6,7 @@ import {
   listDelegasi,
   listKepanitiaanRingkasan,
   listDelegasiYangSudahJurnal,
-  listSemuaJurnal,
 } from "@/modules/fresh-start/application/jurnal-service";
-import { listSemuaLaporan } from "@/modules/fresh-start/application/laporan-service";
 import { runWithFreshActor } from "@/modules/fresh-start/infrastructure/fresh-actor";
 import { SafariDashboardFresh } from "@/modules/fresh-start/presentation/components/safari-dashboard-fresh";
 import { SafariDashboardClient } from "./safari-dashboard-client";
@@ -46,28 +44,16 @@ export default async function SafariDashboardPage() {
     const fresh = await runWithFreshActor(
       { email: session.user.email, role: session.user.role },
       async (db) => {
-        const [ringkasan, delegasiList, kepanitiaanList, sudahJurnalHariIni, semuaJurnal, semuaLaporan] = await Promise.all([
+        const [ringkasan, delegasiList, kepanitiaanList, sudahJurnalHariIni] = await Promise.all([
           getRingkasanSafari(db),
           listDelegasi(db),
           listKepanitiaanRingkasan(db),
           listDelegasiYangSudahJurnal(new Date(), db),
-          listSemuaJurnal(db),
-          listSemuaLaporan(db),
         ]);
         const setJurnalHariIni = new Set(sudahJurnalHariIni);
-        const jurnalPerDelegasi: Record<string, typeof semuaJurnal> = {};
-        for (const j of semuaJurnal) {
-          (jurnalPerDelegasi[j.delegasiId] ??= []).push(j);
-        }
-        const laporanPerPanitia: Record<string, typeof semuaLaporan> = {};
-        for (const l of semuaLaporan) {
-          (laporanPerPanitia[l.panitiaSafariDaerahId] ??= []).push(l);
-        }
         return {
           ringkasan,
           kepanitiaan: kepanitiaanList,
-          jurnalPerDelegasi,
-          laporanPerPanitia,
           delegasi: delegasiList.map((d) => ({
             id: d.id,
             nama: d.namaDelegasi,
@@ -96,8 +82,6 @@ export default async function SafariDashboardPage() {
           ringkasan={fresh.ringkasan}
           delegasi={fresh.delegasi}
           kepanitiaan={fresh.kepanitiaan}
-          jurnalPerDelegasi={fresh.jurnalPerDelegasi}
-          laporanPerPanitia={fresh.laporanPerPanitia}
         />
       );
     }

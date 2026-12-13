@@ -14,6 +14,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import type { KepanitiaanRingkasan, JurnalRingkasanItem } from '@/modules/fresh-start/application/jurnal-service'
+import { ambilJurnalDelegasiAction, ambilLaporanPanitiaAction } from '@/modules/fresh-start/presentation/actions/dialog-view.action'
 import type { LaporanRingkasanItem } from '@/modules/fresh-start/application/laporan-service'
 
 export type DelegasiDashboardItem = {
@@ -34,8 +35,6 @@ type SafariDashboardFreshProps = {
   ringkasan: { delegasi: number; titikDakwah: number; kepanitiaan: number; jurnalMasuk: number }
   delegasi: DelegasiDashboardItem[]
   kepanitiaan: KepanitiaanRingkasan[]
-  jurnalPerDelegasi: Record<string, JurnalRingkasanItem[]>
-  laporanPerPanitia: Record<string, LaporanRingkasanItem[]>
 }
 
 type Tab = 'delegasi' | 'kepanitiaan'
@@ -63,12 +62,34 @@ const STATUS_VARIANT: Record<LaporanRingkasanItem['status'], 'secondary' | 'defa
 // dibatasi pada panel ini saja). Konten lama per-role tidak dirender ulang
 // di sini agar kartu ringkasan tidak terduplikasi. Aksi baris membuka
 // dialog jurnal delegasi / laporan kepanitiaan (bukan berpindah halaman).
-export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan, jurnalPerDelegasi, laporanPerPanitia }: SafariDashboardFreshProps) {
+export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: SafariDashboardFreshProps) {
   const [tab, setTab] = useState<Tab>('delegasi')
   const [sortField, setSortField] = useState<SortField>('nama')
   const [sortDir, setSortDir] = useState<SortDir>('asc')
   const [delegasiTerpilih, setDelegasiTerpilih] = useState<DelegasiDashboardItem | null>(null)
   const [panitiaTerpilih, setPanitiaTerpilih] = useState<KepanitiaanRingkasan | null>(null)
+  const [jurnalItems, setJurnalItems] = useState<JurnalRingkasanItem[]>([])
+  const [jurnalLoading, setJurnalLoading] = useState(false)
+  const [laporanItems, setLaporanItems] = useState<LaporanRingkasanItem[]>([])
+  const [laporanLoading, setLaporanLoading] = useState(false)
+
+  const bukaJurnal = (item: DelegasiDashboardItem) => {
+    setDelegasiTerpilih(item)
+    setJurnalItems([])
+    setJurnalLoading(true)
+    ambilJurnalDelegasiAction(item.id)
+      .then((r) => { if (r.ok) setJurnalItems(r.items) })
+      .finally(() => setJurnalLoading(false))
+  }
+
+  const bukaLaporan = (item: KepanitiaanRingkasan) => {
+    setPanitiaTerpilih(item)
+    setLaporanItems([])
+    setLaporanLoading(true)
+    ambilLaporanPanitiaAction(item.id)
+      .then((r) => { if (r.ok) setLaporanItems(r.items) })
+      .finally(() => setLaporanLoading(false))
+  }
 
   const kolomDelegasi: ColumnDef<DataGridFeatures, DelegasiDashboardItem>[] = [
     { accessorKey: 'nama', header: 'Delegasi' },
@@ -98,7 +119,7 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan, jurnalP
         <button
           type="button"
           className="cursor-pointer whitespace-nowrap underline"
-          onClick={() => setDelegasiTerpilih(row.original)}
+          onClick={() => bukaJurnal(row.original)}
         >
           Tampilkan Jurnal
         </button>
@@ -139,7 +160,7 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan, jurnalP
         <button
           type="button"
           className="cursor-pointer whitespace-nowrap underline"
-          onClick={() => setPanitiaTerpilih(row.original)}
+          onClick={() => bukaLaporan(row.original)}
         >
           Tampilkan Laporan
         </button>
@@ -173,8 +194,8 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan, jurnalP
     return a.kodeIndeks.localeCompare(b.kodeIndeks, 'id') * arah
   })
 
-  const jurnalTerpilih = delegasiTerpilih ? (jurnalPerDelegasi[delegasiTerpilih.id] ?? []) : []
-  const laporanTerpilih = panitiaTerpilih ? (laporanPerPanitia[panitiaTerpilih.id] ?? []) : []
+  const jurnalTerpilih = jurnalItems
+  const laporanTerpilih = laporanItems
 
   const kpiJurnal = {
     hariTerisi: jurnalTerpilih.length,
@@ -298,7 +319,9 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan, jurnalP
               </div>
             </div>
           </div>
-          {jurnalTerpilih.length === 0 ? (
+          {jurnalLoading ? (
+            <p className="py-4 text-sm text-muted-foreground">Memuat jurnal...</p>
+          ) : jurnalTerpilih.length === 0 ? (
             <p className="py-4 text-sm text-muted-foreground">Belum ada jurnal masuk untuk delegasi ini.</p>
           ) : (
             <ul className="divide-y">
@@ -352,7 +375,9 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan, jurnalP
               </div>
             </div>
           </div>
-          {laporanTerpilih.length === 0 ? (
+          {laporanLoading ? (
+            <p className="py-4 text-sm text-muted-foreground">Memuat laporan...</p>
+          ) : laporanTerpilih.length === 0 ? (
             <p className="py-4 text-sm text-muted-foreground">Belum ada laporan masuk untuk kepanitiaan ini.</p>
           ) : (
             <ul className="divide-y">

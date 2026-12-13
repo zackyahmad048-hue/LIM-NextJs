@@ -1,11 +1,11 @@
 // modules/fresh-start/application/laporan-service.test.ts
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { saveLaporan1, saveLaporan2, findLaporan, listLaporan, listSemuaLaporan } from "./laporan-service";
+import { saveLaporan1, saveLaporan2, findLaporan, listLaporan, listSemuaLaporan, listLaporanBerpaginasi, listLaporanPerPanitia } from "./laporan-service";
 import { freshPrisma } from "@/modules/fresh-start/infrastructure/fresh-prisma";
 import type { LaporanInput } from "@/modules/fresh-start/domain/laporan.schema";
 
 vi.mock("@/modules/fresh-start/infrastructure/fresh-prisma", () => {
-  const model = () => ({ upsert: vi.fn(), findMany: vi.fn() });
+  const model = () => ({ upsert: vi.fn(), findMany: vi.fn(), count: vi.fn(async () => 1) });
   return {
     freshPrisma: {
       laporanSafariI: model(),
@@ -17,7 +17,7 @@ vi.mock("@/modules/fresh-start/infrastructure/fresh-prisma", () => {
   };
 });
 
-type ModelMock = { upsert: ReturnType<typeof vi.fn>; findMany: ReturnType<typeof vi.fn> };
+type ModelMock = { upsert: ReturnType<typeof vi.fn>; findMany: ReturnType<typeof vi.fn>; count: ReturnType<typeof vi.fn> };
 const mockStore = freshPrisma as unknown as { laporanSafariI: ModelMock; laporanSafariII: ModelMock };
 const mockI = mockStore.laporanSafariI;
 const mockII = mockStore.laporanSafariII;
@@ -105,6 +105,45 @@ describe("laporan-service", () => {
     expect(rows[0].nilai.lokasiSafariDakwah).toBeNull();
     const args = mockI.findMany.mock.calls[0][0] as { select: Record<string, unknown> };
     expect(args.select.jumlahDelegasiWajib).toBe(true);
+  });
+
+  it("listLaporanBerpaginasi meneruskan cari/status/urut ke where+orderBy+skip/take", async () => {
+    // Arrange
+    mockI.findMany.mockResolvedValue([
+      { id: "x1", periode: "1448H", status: "DRAFT", panitiaSafariDaerah: { id: "p1", kodeIndeks: "PW.I", nama: "Jawa Timur" }, jumlahDelegasiWajib: 3 },
+    ]);
+    mockI.count.mockResolvedValue(41);
+
+    // Act
+    const result = await listLaporanBerpaginasi(1, { halaman: 3, ukuran: 20, cari: "jawa", status: "DRAFT", urut: "periode", arah: "asc" });
+
+    // Assert
+    expect(result.total).toBe(41);
+    expect(result.halaman).toBe(3);
+    const args = mockI.findMany.mock.calls[0][0] as { where: Record<string, unknown>; orderBy: unknown; skip: number; take: number };
+    expect(args.skip).toBe(40);
+    expect(args.take).toBe(20);
+    expect(args.orderBy).toEqual([{ periode: "asc" }]);
+    expect(args.where.status).toBe("DRAFT");
+    expect(Array.isArray(args.where.OR)).toBe(true);
+  });
+
+  it("listLaporanPerPanitia memfilter per panitia di query", async () => {
+    // Arrange
+    const store = freshPrisma as unknown as Record<string, { findMany: ReturnType<typeof vi.fn> }>;
+    for (const key of ["laporanSafariI", "laporanSafariII", "laporanSafariIII", "laporanSafariIV", "laporanSafariV"]) {
+      store[key].findMany.mockResolvedValue([
+        { id: key, periode: "1448H", status: "DRAFT", panitiaSafariDaerahId: "p1", updatedAt: new Date("2026-12-10T00:00:00.000Z") },
+      ]);
+    }
+
+    // Act
+    const result = await listLaporanPerPanitia("p1");
+
+    // Assert
+    expect(result.map((r) => r.nomor)).toEqual([1, 2, 3, 4, 5]);
+    const args = store.laporanSafariIII.findMany.mock.calls[0][0] as { where: Record<string, unknown> };
+    expect(args.where).toEqual({ panitiaSafariDaerahId: "p1" });
   });
 
   it("findLaporan memetakan nilai butir ke detail review", async () => {

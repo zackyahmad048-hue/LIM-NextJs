@@ -1,6 +1,6 @@
 // modules/fresh-start/application/jurnal-service.test.ts
 import { describe, it, expect, vi } from "vitest";
-import { getRingkasanSafari, listKepanitiaanRingkasan, listSemuaJurnal } from "./jurnal-service";
+import { getRingkasanSafari, listKepanitiaanRingkasan, listSemuaJurnal, listJurnalDelegasi } from "./jurnal-service";
 import type { FreshDb } from "@/modules/fresh-start/infrastructure/fresh-actor";
 
 describe("getRingkasanSafari", () => {
@@ -82,5 +82,19 @@ describe("getRingkasanSafari", () => {
     // Assert
     expect(result[0].ringkasan).toBe("Kultum · Imam Shubuh, Maghrib · TPQ · Positif: Gotong royong · Kendala: Hujan");
     expect(result[0].tanggal).toBe("2026-12-10T00:00:00.000Z");
+  });
+
+  it("listJurnalDelegasi memfilter delegasi itu saja dengan batas 30", async () => {
+    // Arrange
+    const findMany = vi.fn(async (..._args: unknown[]) => []);
+    const db = { jurnalHarianSafariRamadan: { findMany } } as unknown as FreshDb;
+
+    // Act
+    await listJurnalDelegasi("d9", db);
+
+    // Assert
+    const args = findMany.mock.calls[0][0] as unknown as { where: Record<string, unknown>; take?: number };
+    expect(args.where).toEqual({ delegasiId: "d9" });
+    expect(args.take).toBe(30);
   });
 });

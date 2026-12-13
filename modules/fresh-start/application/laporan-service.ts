@@ -32,8 +32,63 @@ function pilihNilai(
   )
 }
 
+// Kompatibilitas: 100 baris terbaru (pemakai lama). Halaman daftar kini memakai berpaginasi.
 export async function listLaporan(nomor: NomorLaporan, db: FreshDb = freshPrisma): Promise<LaporanRow[]> {
+  return (await listLaporanBerpaginasi(nomor, { halaman: 1, ukuran: 100 }, db)).rows
+}
+
+export interface PaginasiLaporanParams {
+  halaman?: number
+  ukuran?: number
+  cari?: string
+  status?: string
+  urut?: string
+  arah?: 'asc' | 'desc'
+}
+
+const STATUS_VALID = new Set(['DRAFT', 'DIKIRIM', 'DITERIMA', 'DITOLAK'])
+
+// Pagination/filter/sort dilakukan DB: cari menjangkau periode, panitia,
+// dan semua butir teks (angka dicocokkan persis). Menggantikan take:100 diam-diam.
+export async function listLaporanBerpaginasi(
+  nomor: NomorLaporan,
+  params: PaginasiLaporanParams = {},
+  db: FreshDb = freshPrisma,
+): Promise<{ rows: LaporanRow[]; total: number; halaman: number; ukuran: number }> {
   const fields = LAPORAN_FIELDS[nomor]
+  const ukuran = Math.min(100, Math.max(1, Math.floor(params.ukuran ?? 20) || 20))
+  const halaman = Math.max(1, Math.floor(params.halaman ?? 1) || 1)
+  const arah = params.arah === 'asc' ? 'asc' : 'desc'
+
+  const kolomUrutValid = new Set(['periode', 'status', 'updatedAt', 'panitia', ...fields.map((f) => f.name)])
+  const urut = params.urut && kolomUrutValid.has(params.urut) ? params.urut : 'updatedAt'
+  const orderBy = urut === 'panitia' ? [{ panitiaSafariDaerah: { nama: arah } }] : [{ [urut]: arah }]
+
+  const where: Record<string, unknown> = {}
+  if (params.status && STATUS_VALID.has(params.status)) where.status = params.status
+  const cari = params.cari?.trim()
+  if (cari) {
+    const ors: Record<string, unknown>[] = [
+      { periode: { contains: cari, mode: 'insensitive' } },
+      {
+        panitiaSafariDaerah: {
+          OR: [
+            { nama: { contains: cari, mode: 'insensitive' } },
+            { kodeIndeks: { contains: cari, mode: 'insensitive' } },
+          ],
+        },
+      },
+    ]
+    for (const f of fields) {
+      if (f.kind === 'number') {
+        if (/^\d+$/.test(cari)) ors.push({ [f.name]: Number(cari) })
+      } else {
+        ors.push({ [f.name]: { contains: cari, mode: 'insensitive' } })
+      }
+    }
+    where.OR = ors
+  }
+
   const select = {
     id: true,
     periode: true,
@@ -42,29 +97,31 @@ export async function listLaporan(nomor: NomorLaporan, db: FreshDb = freshPrisma
     ...Object.fromEntries(fields.map((f) => [f.name, true])),
   }
 
-  const LAPORAN_MODELS = {
+  const model = {
     1: db.laporanSafariI,
     2: db.laporanSafariII,
     3: db.laporanSafariIII,
     4: db.laporanSafariIV,
     5: db.laporanSafariV,
+  }[nomor] as unknown as {
+    findMany: (args: { where: Record<string, unknown>; select: typeof select; orderBy: Record<string, unknown>[]; skip: number; take: number }) => Promise<Array<Record<string, unknown>>>
+    count: (args: { where: Record<string, unknown> }) => Promise<number>
   }
 
-  const rows = await (LAPORAN_MODELS[nomor] as unknown as {
-    findMany: (args: { select: typeof select; orderBy: { updatedAt: 'desc' }[]; take: number }) => Promise<Record<string, unknown>[]>
-  }).findMany({
-    select,
-    orderBy: [{ updatedAt: 'desc' }],
-    take: 100,
-  })
+  const [rowsRaw, total] = await Promise.all([
+    model.findMany({ where, select, orderBy, skip: (halaman - 1) * ukuran, take: ukuran }),
+    model.count({ where }),
+  ])
 
-  return rows.map((row) => ({
+  const rows: LaporanRow[] = rowsRaw.map((row) => ({
     id: row.id as string,
     periode: row.periode as string,
     status: row.status as LaporanRow['status'],
     panitiaSafariDaerah: row.panitiaSafariDaerah as LaporanRow['panitiaSafariDaerah'],
     nilai: pilihNilai(row, fields),
   }))
+
+  return { rows, total, halaman, ukuran }
 }
 
 export async function findLaporan(
@@ -140,6 +197,40 @@ export async function listSemuaLaporan(db: FreshDb = freshPrisma): Promise<Lapor
     db.laporanSafariIII.findMany({ select, orderBy }),
     db.laporanSafariIV.findMany({ select, orderBy }),
     db.laporanSafariV.findMany({ select, orderBy }),
+  ])
+
+  const petakan = (rows: typeof r1, nomor: NomorLaporan): LaporanRingkasanItem[] =>
+    rows.map((r) => ({
+      id: r.id,
+      nomor,
+      periode: r.periode,
+      status: r.status,
+      panitiaSafariDaerahId: r.panitiaSafariDaerahId,
+      updatedAt: r.updatedAt.toISOString(),
+    }))
+
+  return [
+    ...petakan(r1, 1), ...petakan(r2, 2), ...petakan(r3, 3), ...petakan(r4, 4), ...petakan(r5, 5),
+  ].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+}
+
+// Laporan milik satu kepanitiaan untuk dialog (terbaru dulu).
+export async function listLaporanPerPanitia(
+  panitiaSafariDaerahId: string,
+  db: FreshDb = freshPrisma,
+): Promise<LaporanRingkasanItem[]> {
+  const select = {
+    id: true, periode: true, status: true, panitiaSafariDaerahId: true, updatedAt: true,
+  } as const
+  const orderBy = [{ updatedAt: 'desc' as const }]
+  const where = { panitiaSafariDaerahId }
+
+  const [r1, r2, r3, r4, r5] = await Promise.all([
+    db.laporanSafariI.findMany({ where, select, orderBy }),
+    db.laporanSafariII.findMany({ where, select, orderBy }),
+    db.laporanSafariIII.findMany({ where, select, orderBy }),
+    db.laporanSafariIV.findMany({ where, select, orderBy }),
+    db.laporanSafariV.findMany({ where, select, orderBy }),
   ])
 
   const petakan = (rows: typeof r1, nomor: NomorLaporan): LaporanRingkasanItem[] =>
