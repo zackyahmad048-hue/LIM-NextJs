@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { simpanAkun, findAkunByUserId } from "./akun-service";
+import { simpanAkun, findAkunByUserId, resolveDelegasiIdByUserId } from "./akun-service";
 import { freshPrisma } from "@/modules/fresh-start/infrastructure/fresh-prisma";
 import type { SimpanAkunInput } from "@/modules/fresh-start/domain/akun.schema";
 import type { FreshDb } from "@/modules/fresh-start/infrastructure/fresh-actor";
@@ -88,5 +88,29 @@ describe("akun-service", () => {
     // Assert
     expect(store.akun.findUnique).toHaveBeenCalledWith(expect.objectContaining({ where: { userId: "user-1" } }));
     expect(result?.userId).toBe("user-1");
+  });
+
+  it("resolveDelegasiIdByUserId mengembalikan profil untuk akun delegasi", async () => {
+    // Arrange
+    store.akun.findUnique.mockResolvedValue({ jenisAkun: "DELEGASI_SAFARI_RAMADAN", delegasiSafariRamadanId: "d1" });
+
+    // Act & Assert
+    await expect(resolveDelegasiIdByUserId("user-1", db)).resolves.toBe("d1");
+  });
+
+  it("resolveDelegasiIdByUserId mengembalikan null untuk akun non-delegasi", async () => {
+    // Arrange
+    store.akun.findUnique.mockResolvedValue({ jenisAkun: "PANITIA_SAFARI_DAERAH", delegasiSafariRamadanId: null });
+
+    // Act & Assert
+    await expect(resolveDelegasiIdByUserId("user-1", db)).resolves.toBeNull();
+  });
+
+  it("resolveDelegasiIdByUserId mengembalikan null bila akun tidak ada", async () => {
+    // Arrange
+    store.akun.findUnique.mockResolvedValue(null);
+
+    // Act & Assert
+    await expect(resolveDelegasiIdByUserId("user-404", db)).resolves.toBeNull();
   });
 });

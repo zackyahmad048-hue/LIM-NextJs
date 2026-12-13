@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { getSession, authorizePage } from '@/lib/auth'
 import { jurnalSchema, jurnalDariFormData, profilDelegasiSchema } from '@/modules/fresh-start/domain/jurnal.schema'
 import { upsertJurnal, createDelegasi, findDelegasiById } from '@/modules/fresh-start/application/jurnal-service'
+import { resolveDelegasiIdByUserId } from '@/modules/fresh-start/application/akun-service'
 import { panitiaYangBolehDiisi } from '@/modules/fresh-start/application/panitia-akses'
 import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 import type { LaporanFormState } from '@/modules/fresh-start/presentation/laporan-form.types'
@@ -32,9 +33,19 @@ export async function upsertJurnalAction(
   }
 
   try {
-    return await runWithFreshActor({ email: session.user.email, role: session.user.role }, async (db) => {
+    return await runWithFreshActor({ email: session.user.email, role: session.user.role, userId: session.user.id }, async (db) => {
       const delegasi = await findDelegasiById(input.delegasiId, db)
       if (!delegasi) return { ok: false, message: 'Delegasi tidak ditemukan.' }
+
+      if (session.user.role === 'DELEGASI_SAFARI_DAERAH') {
+        const delegasiSendiriId = await resolveDelegasiIdByUserId(session.user.id, db)
+        if (!delegasiSendiriId) {
+          return { ok: false, message: 'Akun delegasi Anda belum terhubung ke profil delegasi. Hubungi pengelola.' }
+        }
+        if (delegasiSendiriId !== input.delegasiId) {
+          return { ok: false, message: 'Anda hanya boleh mengisi jurnal untuk diri sendiri.' }
+        }
+      }
 
       const boleh = await panitiaYangBolehDiisi(
         session.user.role,
@@ -72,7 +83,7 @@ export async function tambahDelegasiAction(
   }
 
   try {
-    return await runWithFreshActor({ email: session.user.email, role: session.user.role }, async (db) => {
+    return await runWithFreshActor({ email: session.user.email, role: session.user.role, userId: session.user.id }, async (db) => {
       const boleh = await panitiaYangBolehDiisi(
         session.user.role,
         session.user.email,
