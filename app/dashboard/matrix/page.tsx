@@ -138,9 +138,7 @@ export default async function MatrixPage() {
         <input type="hidden" name="modul" value={modul} />
         <div className="space-y-1">
           <h3 className="font-medium">Setelan {judul}</h3>
-          <p className="text-sm text-muted-foreground">
-            Perubahan langsung berlaku setelah disimpan. Hilangkan centang Aktif untuk mencabut semua izin modul ini bagi role tersebut; tombol kembalikan memakai matrix.ts.
-          </p>
+          <p className="text-sm text-muted-foreground">Perubahan langsung berlaku setelah disimpan.</p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -207,7 +205,6 @@ export default async function MatrixPage() {
         <form action={simpanFlowAction} className="mt-3 space-y-3">
           <input type="hidden" name="modul" value={modul} />
           <input type="hidden" name="tahap" value={tahap} />
-          <p className="text-sm text-muted-foreground">Hanya berlaku pada tahap ini. Tanpa setelan flow, matrix biasa yang berlaku.</p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="text-left">
@@ -265,13 +262,10 @@ export default async function MatrixPage() {
     <div className="space-y-6">
       <PageHeader
         title="Matrix Hak Akses"
-        description="Keadaan matriks izin yang berlaku untuk seluruh dashboard. Perubahan matriks dilakukan lewat kode (modules/authorization/domain/matrix.ts) dan dirilis melalui PR."
+        description={`Keadaan izin yang berlaku · ${SEMUA_ROLE.length} role · ${SEMUA_BARIS.length} sumber daya · ${TOTAL_IZIN_AKTIF} dari ${TOTAL_SEL} sel aktif.`}
       />
 
-      <div className="space-y-1 border-y py-3 text-foreground">
-        <p className="font-medium">
-          Izin aktif <span className="font-normal text-muted-foreground">{TOTAL_IZIN_AKTIF} dari {TOTAL_SEL} sel · {SEMUA_ROLE.length} role · {SEMUA_BARIS.length} sumber daya</span>
-        </p>
+      <div className="border-y py-3 text-foreground">
         <p className="text-sm text-muted-foreground">
           {izinPerRole.map(({ role, dimiliki }) => `${formatRoleLabel(role)} ${dimiliki}/${SEMUA_BARIS.length}`).join(' · ')}
         </p>
@@ -342,7 +336,6 @@ export default async function MatrixPage() {
       <section className="space-y-4 border-t pt-6 text-foreground">
         <div className="space-y-1">
           <h2 className="text-lg font-medium">Setelan flow</h2>
-          <p className="text-sm text-muted-foreground">Izin khusus pada tahap tertentu, dikelola Owner seperti matrix.</p>
         </div>
         {FLOW_KATALOG.map((entry) => (
           <FormSetelanFlow key={`${entry.modul}|${entry.tahap}`} modul={entry.modul} tahap={entry.tahap} label={entry.label} />
@@ -350,7 +343,7 @@ export default async function MatrixPage() {
       </section>
 
       <p className="text-sm text-muted-foreground">
-        Menu samping mengikuti kode; penegakan izin mengikuti setelan di halaman ini. Switch pada rincian sumber daya hanya tampilan — setelan yang berlaku diubah lewat form setelan di atasnya.
+        Menu samping mengikuti kode; penegakan izin mengikuti setelan di halaman ini.
       </p>
     </div>
   )
