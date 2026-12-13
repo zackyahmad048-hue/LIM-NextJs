@@ -32,6 +32,12 @@ export async function findAkunByUserId(userId: string, db: FreshDb = freshPrisma
   })
 }
 
+// Resolusi aktor delegasi: profil milik akun login ini, hanya untuk Akun Delegasi.
+export async function resolveDelegasiIdByUserId(userId: string, db: FreshDb = freshPrisma): Promise<string | null> {
+  const akun = await findAkunByUserId(userId, db)
+  return akun?.jenisAkun === 'DELEGASI_SAFARI_RAMADAN' ? akun.delegasiSafariRamadanId : null
+}
+
 export async function simpanAkun(input: SimpanAkunInput, db: FreshDb = freshPrisma) {
   if (input.delegasiSafariRamadanId) {
     const delegasi = await db.delegasiSafariRamadan.findUnique({
