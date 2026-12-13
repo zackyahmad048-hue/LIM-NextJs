@@ -130,6 +130,23 @@ describe('getNavGroups', () => {
       expect(cmsItem?.children).toBeUndefined()
     })
 
+    it('should show Matrix Hak Akses and Akun Safari to OWNER', () => {
+      const groups = getNavGroups('OWNER')
+      const managementGroup = groups.find((g) => g.label === 'Management')
+
+      const labels = managementGroup!.items.map((i) => i.label)
+      expect(labels).toContain('Matrix Hak Akses')
+      expect(labels).toContain('Akun Safari')
+    })
+
+    it('should hide Matrix Hak Akses and Akun Safari from roles without pengguna access', () => {
+      const groups = getNavGroups('GURU_BANTU')
+      const managementGroup = groups.find((g) => g.label === 'Management')
+
+      const tampil = managementGroup?.items.some((i) => i.label === 'Matrix Hak Akses' || i.label === 'Akun Safari') ?? false
+      expect(tampil).toBe(false)
+    })
+
     it('should have Falak as direct item under Management (keluar dari CMS)', () => {
       const groups = getNavGroups('OWNER')
       const managementGroup = groups.find((g) => g.label === 'Management')

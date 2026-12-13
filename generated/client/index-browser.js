@@ -552,6 +552,30 @@ exports.Prisma.AuditLogScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.MatrixPengaturanScalarFieldEnum = {
+  id: 'id',
+  modul: 'modul',
+  role: 'role',
+  aksi: 'aksi',
+  cakupan: 'cakupan',
+  aktif: 'aktif',
+  diubahOlehId: 'diubahOlehId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.FlowPengaturanScalarFieldEnum = {
+  id: 'id',
+  modul: 'modul',
+  tahap: 'tahap',
+  role: 'role',
+  aksi: 'aksi',
+  aktif: 'aktif',
+  diubahOlehId: 'diubahOlehId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.TitikMukimScalarFieldEnum = {
   id: 'id',
   unitId: 'unitId',
@@ -967,6 +991,10 @@ exports.Prisma.NullableJsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
 
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
 exports.Prisma.QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -1317,6 +1345,8 @@ exports.Prisma.ModelName = {
   JadwalShalat: 'JadwalShalat',
   PenetapanAwalBulan: 'PenetapanAwalBulan',
   AuditLog: 'AuditLog',
+  MatrixPengaturan: 'MatrixPengaturan',
+  FlowPengaturan: 'FlowPengaturan',
   TitikMukim: 'TitikMukim',
   TitikDakwah: 'TitikDakwah',
   DelegasiSafari: 'DelegasiSafari',

@@ -6,6 +6,7 @@ import {
   isModuleAllowed,
 } from '../domain/matrix'
 import { createAuditLog } from '@/modules/audit/application/audit-operations'
+import { muatFlow, muatMatrixEfektif, type MatrixEfektif } from './matrix-pengaturan'
 
 export function checkLetterPermission(
   ctx: AuthzContext,
@@ -19,17 +20,28 @@ export function checkModulePermission(
   module: string,
   action: PermissionAction
 ): AuthzDecision {
+  return keputusanDenganEfektif(ctx, module, action, null)
+}
+
+// Keputusan dengan override setelan Owner bila ada; tanpa override perilakunya
+// persis matrix.ts di kode. Baris override nonaktif berarti cabut total.
+export function keputusanDenganEfektif(
+  ctx: AuthzContext,
+  module: string,
+  action: PermissionAction,
+  efektif: MatrixEfektif | null
+): AuthzDecision {
   const { subject } = ctx
-  if (!isModuleAllowed(subject.role, module)) {
+  if (!efektif && !isModuleAllowed(subject.role, module)) {
     return { allowed: false, reason: 'role_not_allowed' }
   }
 
-  const allowedActions = getModuleActionsForRole(subject.role, module)
+  const allowedActions = efektif ? (efektif.aktif ? efektif.aksi : []) : getModuleActionsForRole(subject.role, module)
   if (!allowedActions.includes(action)) {
     return { allowed: false, reason: 'action_not_allowed' }
   }
 
-  const scope = getModuleScopeForRole(subject.role, module)
+  const scope = efektif ? efektif.cakupan : getModuleScopeForRole(subject.role, module)
   if (!scope) return { allowed: false, reason: 'scope_undefined' }
 
   if (scope === 'global') {
@@ -70,6 +82,24 @@ export function requireAllowed(decision: AuthzDecision): void {
   }
 }
 
+// Keputusan sadar-setelan: muat override matrix (dan flow bila tahap diberikan)
+// dari database, lalu putuskan. Tanpa baris setelan, fallback penuh ke kode.
+export async function buatKeputusanEfektif(
+  ctx: AuthzContext,
+  module: string,
+  action: PermissionAction,
+  tahap?: string
+): Promise<AuthzDecision> {
+  const efektifMap = await muatMatrixEfektif(ctx.subject.role)
+  const decision = keputusanDenganEfektif(ctx, module, action, efektifMap.get(module) ?? null)
+  if (!tahap) return decision
+  const flow = await muatFlow(module, tahap, ctx.subject.role)
+  if (flow.diatur && (!flow.aktif || !flow.aksi.includes(action))) {
+    return { allowed: false, reason: 'flow_not_allowed', scope: decision.scope }
+  }
+  return decision
+}
+
 /**
  * Tegakkan izin; catat `ACCESS_DENIED` ke AuditLog saat ditolak, lalu lempar FORBIDDEN.
  * Penulisan audit sengkap tidak boleh menghalalkan pembatalan aksi: jika gagal,
@@ -79,9 +109,9 @@ export async function requireModulePermission(
   ctx: AuthzContext,
   module: string,
   action: PermissionAction,
-  meta?: { ipAddress?: string; requestId?: string }
+  meta?: { ipAddress?: string; requestId?: string; status?: string }
 ): Promise<AuthzDecision> {
-  const decision = checkModulePermission(ctx, module, action)
+  const decision = await buatKeputusanEfektif(ctx, module, action, meta?.status)
   if (decision.allowed) return decision
 
   try {

@@ -23,6 +23,7 @@ export type NavIconKey =
   | 'jabatan'
   | 'penugasan'
   | 'pengguna'
+  | 'matrix'
 
 interface NavItemDefinition {
   href?: string
@@ -154,6 +155,8 @@ const navDefinition: NavGroupDefinition[] = [
   {
     label: 'Management',
     items: [
+      { href: '/dashboard/matrix', label: 'Matrix Hak Akses', icon: 'matrix', match: '/dashboard/matrix', module: 'pengguna' },
+      { href: '/dashboard/fresh/akun', label: 'Akun Safari', icon: 'pengguna', match: '/dashboard/fresh/akun', module: 'pengguna' },
       { href: '/dashboard/cms/artikel', label: 'CMS', icon: 'cms', match: '/dashboard/cms', module: 'cms' },
       { href: '/dashboard/falak/konfigurasi', label: 'Falak', icon: 'falak', match: '/dashboard/falak', module: 'falak' },
       { href: '/dashboard/unit', label: 'Unit Organisasi', icon: 'unit', match: '/dashboard/unit', module: 'kepengurusan' },

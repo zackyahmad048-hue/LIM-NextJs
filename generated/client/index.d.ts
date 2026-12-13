@@ -159,6 +159,16 @@ export type PenetapanAwalBulan = $Result.DefaultSelection<Prisma.$PenetapanAwalB
  */
 export type AuditLog = $Result.DefaultSelection<Prisma.$AuditLogPayload>
 /**
+ * Model MatrixPengaturan
+ * 
+ */
+export type MatrixPengaturan = $Result.DefaultSelection<Prisma.$MatrixPengaturanPayload>
+/**
+ * Model FlowPengaturan
+ * 
+ */
+export type FlowPengaturan = $Result.DefaultSelection<Prisma.$FlowPengaturanPayload>
+/**
  * Model TitikMukim
  * 
  */
@@ -1325,6 +1335,26 @@ export class PrismaClient<
   get auditLog(): Prisma.AuditLogDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.matrixPengaturan`: Exposes CRUD operations for the **MatrixPengaturan** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MatrixPengaturans
+    * const matrixPengaturans = await prisma.matrixPengaturan.findMany()
+    * ```
+    */
+  get matrixPengaturan(): Prisma.MatrixPengaturanDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.flowPengaturan`: Exposes CRUD operations for the **FlowPengaturan** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FlowPengaturans
+    * const flowPengaturans = await prisma.flowPengaturan.findMany()
+    * ```
+    */
+  get flowPengaturan(): Prisma.FlowPengaturanDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.titikMukim`: Exposes CRUD operations for the **TitikMukim** model.
     * Example usage:
     * ```ts
@@ -2083,6 +2113,8 @@ export namespace Prisma {
     JadwalShalat: 'JadwalShalat',
     PenetapanAwalBulan: 'PenetapanAwalBulan',
     AuditLog: 'AuditLog',
+    MatrixPengaturan: 'MatrixPengaturan',
+    FlowPengaturan: 'FlowPengaturan',
     TitikMukim: 'TitikMukim',
     TitikDakwah: 'TitikDakwah',
     DelegasiSafari: 'DelegasiSafari',
@@ -2130,7 +2162,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "periodeKhidmat" | "unitOrganisasi" | "bidang" | "jabatan" | "penugasanStruktural" | "organizationalAccount" | "guruBantuProfile" | "riwayatAkademik" | "lembaga" | "penugasan" | "laporanMingguan" | "absensiHarian" | "detailKitab" | "evaluasiKasus" | "evaluasiInduk" | "permohonanGuruBantu" | "letterPeriod" | "letterNumberCounter" | "letter" | "letterLog" | "articleCategory" | "article" | "falakConfig" | "jadwalShalat" | "penetapanAwalBulan" | "auditLog" | "titikMukim" | "titikDakwah" | "delegasiSafari" | "jurnalHarianSafari" | "approvalJurnal" | "laporanSidak" | "laporan5" | "mediator" | "delegasiMediator" | "basecamp" | "delegasiBasecamp" | "sekolahMitra" | "bankMateri" | "pilihanMateriSekolah" | "penugasanPesantren" | "laporanHarianPengajar" | "laporanHarianKoordinator" | "umpanBalikPusat" | "umpanBalikPeserta" | "kontenDakwah" | "pendaftaranEvent" | "daerahBinaan" | "laporanBulananBinaan" | "tahunAjaran" | "riwayatPermohonan" | "riwayatGuruBantu" | "verification" | "apikey" | "twoFactor"
+      modelProps: "user" | "session" | "account" | "periodeKhidmat" | "unitOrganisasi" | "bidang" | "jabatan" | "penugasanStruktural" | "organizationalAccount" | "guruBantuProfile" | "riwayatAkademik" | "lembaga" | "penugasan" | "laporanMingguan" | "absensiHarian" | "detailKitab" | "evaluasiKasus" | "evaluasiInduk" | "permohonanGuruBantu" | "letterPeriod" | "letterNumberCounter" | "letter" | "letterLog" | "articleCategory" | "article" | "falakConfig" | "jadwalShalat" | "penetapanAwalBulan" | "auditLog" | "matrixPengaturan" | "flowPengaturan" | "titikMukim" | "titikDakwah" | "delegasiSafari" | "jurnalHarianSafari" | "approvalJurnal" | "laporanSidak" | "laporan5" | "mediator" | "delegasiMediator" | "basecamp" | "delegasiBasecamp" | "sekolahMitra" | "bankMateri" | "pilihanMateriSekolah" | "penugasanPesantren" | "laporanHarianPengajar" | "laporanHarianKoordinator" | "umpanBalikPusat" | "umpanBalikPeserta" | "kontenDakwah" | "pendaftaranEvent" | "daerahBinaan" | "laporanBulananBinaan" | "tahunAjaran" | "riwayatPermohonan" | "riwayatGuruBantu" | "verification" | "apikey" | "twoFactor"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4277,6 +4309,154 @@ export namespace Prisma {
           count: {
             args: Prisma.AuditLogCountArgs<ExtArgs>
             result: $Utils.Optional<AuditLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      MatrixPengaturan: {
+        payload: Prisma.$MatrixPengaturanPayload<ExtArgs>
+        fields: Prisma.MatrixPengaturanFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MatrixPengaturanFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatrixPengaturanPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MatrixPengaturanFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatrixPengaturanPayload>
+          }
+          findFirst: {
+            args: Prisma.MatrixPengaturanFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatrixPengaturanPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MatrixPengaturanFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatrixPengaturanPayload>
+          }
+          findMany: {
+            args: Prisma.MatrixPengaturanFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatrixPengaturanPayload>[]
+          }
+          create: {
+            args: Prisma.MatrixPengaturanCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatrixPengaturanPayload>
+          }
+          createMany: {
+            args: Prisma.MatrixPengaturanCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MatrixPengaturanCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatrixPengaturanPayload>[]
+          }
+          delete: {
+            args: Prisma.MatrixPengaturanDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatrixPengaturanPayload>
+          }
+          update: {
+            args: Prisma.MatrixPengaturanUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatrixPengaturanPayload>
+          }
+          deleteMany: {
+            args: Prisma.MatrixPengaturanDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MatrixPengaturanUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MatrixPengaturanUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatrixPengaturanPayload>[]
+          }
+          upsert: {
+            args: Prisma.MatrixPengaturanUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MatrixPengaturanPayload>
+          }
+          aggregate: {
+            args: Prisma.MatrixPengaturanAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMatrixPengaturan>
+          }
+          groupBy: {
+            args: Prisma.MatrixPengaturanGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MatrixPengaturanGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MatrixPengaturanCountArgs<ExtArgs>
+            result: $Utils.Optional<MatrixPengaturanCountAggregateOutputType> | number
+          }
+        }
+      }
+      FlowPengaturan: {
+        payload: Prisma.$FlowPengaturanPayload<ExtArgs>
+        fields: Prisma.FlowPengaturanFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FlowPengaturanFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FlowPengaturanPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FlowPengaturanFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FlowPengaturanPayload>
+          }
+          findFirst: {
+            args: Prisma.FlowPengaturanFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FlowPengaturanPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FlowPengaturanFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FlowPengaturanPayload>
+          }
+          findMany: {
+            args: Prisma.FlowPengaturanFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FlowPengaturanPayload>[]
+          }
+          create: {
+            args: Prisma.FlowPengaturanCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FlowPengaturanPayload>
+          }
+          createMany: {
+            args: Prisma.FlowPengaturanCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FlowPengaturanCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FlowPengaturanPayload>[]
+          }
+          delete: {
+            args: Prisma.FlowPengaturanDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FlowPengaturanPayload>
+          }
+          update: {
+            args: Prisma.FlowPengaturanUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FlowPengaturanPayload>
+          }
+          deleteMany: {
+            args: Prisma.FlowPengaturanDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FlowPengaturanUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FlowPengaturanUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FlowPengaturanPayload>[]
+          }
+          upsert: {
+            args: Prisma.FlowPengaturanUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FlowPengaturanPayload>
+          }
+          aggregate: {
+            args: Prisma.FlowPengaturanAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFlowPengaturan>
+          }
+          groupBy: {
+            args: Prisma.FlowPengaturanGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FlowPengaturanGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FlowPengaturanCountArgs<ExtArgs>
+            result: $Utils.Optional<FlowPengaturanCountAggregateOutputType> | number
           }
         }
       }
@@ -6551,6 +6731,8 @@ export namespace Prisma {
     jadwalShalat?: JadwalShalatOmit
     penetapanAwalBulan?: PenetapanAwalBulanOmit
     auditLog?: AuditLogOmit
+    matrixPengaturan?: MatrixPengaturanOmit
+    flowPengaturan?: FlowPengaturanOmit
     titikMukim?: TitikMukimOmit
     titikDakwah?: TitikDakwahOmit
     delegasiSafari?: DelegasiSafariOmit
@@ -44929,6 +45111,2092 @@ export namespace Prisma {
 
 
   /**
+   * Model MatrixPengaturan
+   */
+
+  export type AggregateMatrixPengaturan = {
+    _count: MatrixPengaturanCountAggregateOutputType | null
+    _min: MatrixPengaturanMinAggregateOutputType | null
+    _max: MatrixPengaturanMaxAggregateOutputType | null
+  }
+
+  export type MatrixPengaturanMinAggregateOutputType = {
+    id: string | null
+    modul: string | null
+    role: string | null
+    cakupan: string | null
+    aktif: boolean | null
+    diubahOlehId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MatrixPengaturanMaxAggregateOutputType = {
+    id: string | null
+    modul: string | null
+    role: string | null
+    cakupan: string | null
+    aktif: boolean | null
+    diubahOlehId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MatrixPengaturanCountAggregateOutputType = {
+    id: number
+    modul: number
+    role: number
+    aksi: number
+    cakupan: number
+    aktif: number
+    diubahOlehId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MatrixPengaturanMinAggregateInputType = {
+    id?: true
+    modul?: true
+    role?: true
+    cakupan?: true
+    aktif?: true
+    diubahOlehId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MatrixPengaturanMaxAggregateInputType = {
+    id?: true
+    modul?: true
+    role?: true
+    cakupan?: true
+    aktif?: true
+    diubahOlehId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MatrixPengaturanCountAggregateInputType = {
+    id?: true
+    modul?: true
+    role?: true
+    aksi?: true
+    cakupan?: true
+    aktif?: true
+    diubahOlehId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MatrixPengaturanAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MatrixPengaturan to aggregate.
+     */
+    where?: MatrixPengaturanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatrixPengaturans to fetch.
+     */
+    orderBy?: MatrixPengaturanOrderByWithRelationInput | MatrixPengaturanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MatrixPengaturanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatrixPengaturans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatrixPengaturans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MatrixPengaturans
+    **/
+    _count?: true | MatrixPengaturanCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MatrixPengaturanMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MatrixPengaturanMaxAggregateInputType
+  }
+
+  export type GetMatrixPengaturanAggregateType<T extends MatrixPengaturanAggregateArgs> = {
+        [P in keyof T & keyof AggregateMatrixPengaturan]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMatrixPengaturan[P]>
+      : GetScalarType<T[P], AggregateMatrixPengaturan[P]>
+  }
+
+
+
+
+  export type MatrixPengaturanGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MatrixPengaturanWhereInput
+    orderBy?: MatrixPengaturanOrderByWithAggregationInput | MatrixPengaturanOrderByWithAggregationInput[]
+    by: MatrixPengaturanScalarFieldEnum[] | MatrixPengaturanScalarFieldEnum
+    having?: MatrixPengaturanScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MatrixPengaturanCountAggregateInputType | true
+    _min?: MatrixPengaturanMinAggregateInputType
+    _max?: MatrixPengaturanMaxAggregateInputType
+  }
+
+  export type MatrixPengaturanGroupByOutputType = {
+    id: string
+    modul: string
+    role: string
+    aksi: JsonValue
+    cakupan: string
+    aktif: boolean
+    diubahOlehId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: MatrixPengaturanCountAggregateOutputType | null
+    _min: MatrixPengaturanMinAggregateOutputType | null
+    _max: MatrixPengaturanMaxAggregateOutputType | null
+  }
+
+  type GetMatrixPengaturanGroupByPayload<T extends MatrixPengaturanGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MatrixPengaturanGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MatrixPengaturanGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MatrixPengaturanGroupByOutputType[P]>
+            : GetScalarType<T[P], MatrixPengaturanGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MatrixPengaturanSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    modul?: boolean
+    role?: boolean
+    aksi?: boolean
+    cakupan?: boolean
+    aktif?: boolean
+    diubahOlehId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["matrixPengaturan"]>
+
+  export type MatrixPengaturanSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    modul?: boolean
+    role?: boolean
+    aksi?: boolean
+    cakupan?: boolean
+    aktif?: boolean
+    diubahOlehId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["matrixPengaturan"]>
+
+  export type MatrixPengaturanSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    modul?: boolean
+    role?: boolean
+    aksi?: boolean
+    cakupan?: boolean
+    aktif?: boolean
+    diubahOlehId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["matrixPengaturan"]>
+
+  export type MatrixPengaturanSelectScalar = {
+    id?: boolean
+    modul?: boolean
+    role?: boolean
+    aksi?: boolean
+    cakupan?: boolean
+    aktif?: boolean
+    diubahOlehId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MatrixPengaturanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "modul" | "role" | "aksi" | "cakupan" | "aktif" | "diubahOlehId" | "createdAt" | "updatedAt", ExtArgs["result"]["matrixPengaturan"]>
+
+  export type $MatrixPengaturanPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MatrixPengaturan"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      modul: string
+      role: string
+      aksi: Prisma.JsonValue
+      cakupan: string
+      aktif: boolean
+      diubahOlehId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["matrixPengaturan"]>
+    composites: {}
+  }
+
+  type MatrixPengaturanGetPayload<S extends boolean | null | undefined | MatrixPengaturanDefaultArgs> = $Result.GetResult<Prisma.$MatrixPengaturanPayload, S>
+
+  type MatrixPengaturanCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MatrixPengaturanFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MatrixPengaturanCountAggregateInputType | true
+    }
+
+  export interface MatrixPengaturanDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MatrixPengaturan'], meta: { name: 'MatrixPengaturan' } }
+    /**
+     * Find zero or one MatrixPengaturan that matches the filter.
+     * @param {MatrixPengaturanFindUniqueArgs} args - Arguments to find a MatrixPengaturan
+     * @example
+     * // Get one MatrixPengaturan
+     * const matrixPengaturan = await prisma.matrixPengaturan.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MatrixPengaturanFindUniqueArgs>(args: SelectSubset<T, MatrixPengaturanFindUniqueArgs<ExtArgs>>): Prisma__MatrixPengaturanClient<$Result.GetResult<Prisma.$MatrixPengaturanPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MatrixPengaturan that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MatrixPengaturanFindUniqueOrThrowArgs} args - Arguments to find a MatrixPengaturan
+     * @example
+     * // Get one MatrixPengaturan
+     * const matrixPengaturan = await prisma.matrixPengaturan.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MatrixPengaturanFindUniqueOrThrowArgs>(args: SelectSubset<T, MatrixPengaturanFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MatrixPengaturanClient<$Result.GetResult<Prisma.$MatrixPengaturanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MatrixPengaturan that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatrixPengaturanFindFirstArgs} args - Arguments to find a MatrixPengaturan
+     * @example
+     * // Get one MatrixPengaturan
+     * const matrixPengaturan = await prisma.matrixPengaturan.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MatrixPengaturanFindFirstArgs>(args?: SelectSubset<T, MatrixPengaturanFindFirstArgs<ExtArgs>>): Prisma__MatrixPengaturanClient<$Result.GetResult<Prisma.$MatrixPengaturanPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MatrixPengaturan that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatrixPengaturanFindFirstOrThrowArgs} args - Arguments to find a MatrixPengaturan
+     * @example
+     * // Get one MatrixPengaturan
+     * const matrixPengaturan = await prisma.matrixPengaturan.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MatrixPengaturanFindFirstOrThrowArgs>(args?: SelectSubset<T, MatrixPengaturanFindFirstOrThrowArgs<ExtArgs>>): Prisma__MatrixPengaturanClient<$Result.GetResult<Prisma.$MatrixPengaturanPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MatrixPengaturans that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatrixPengaturanFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MatrixPengaturans
+     * const matrixPengaturans = await prisma.matrixPengaturan.findMany()
+     * 
+     * // Get first 10 MatrixPengaturans
+     * const matrixPengaturans = await prisma.matrixPengaturan.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const matrixPengaturanWithIdOnly = await prisma.matrixPengaturan.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MatrixPengaturanFindManyArgs>(args?: SelectSubset<T, MatrixPengaturanFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatrixPengaturanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MatrixPengaturan.
+     * @param {MatrixPengaturanCreateArgs} args - Arguments to create a MatrixPengaturan.
+     * @example
+     * // Create one MatrixPengaturan
+     * const MatrixPengaturan = await prisma.matrixPengaturan.create({
+     *   data: {
+     *     // ... data to create a MatrixPengaturan
+     *   }
+     * })
+     * 
+     */
+    create<T extends MatrixPengaturanCreateArgs>(args: SelectSubset<T, MatrixPengaturanCreateArgs<ExtArgs>>): Prisma__MatrixPengaturanClient<$Result.GetResult<Prisma.$MatrixPengaturanPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MatrixPengaturans.
+     * @param {MatrixPengaturanCreateManyArgs} args - Arguments to create many MatrixPengaturans.
+     * @example
+     * // Create many MatrixPengaturans
+     * const matrixPengaturan = await prisma.matrixPengaturan.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MatrixPengaturanCreateManyArgs>(args?: SelectSubset<T, MatrixPengaturanCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MatrixPengaturans and returns the data saved in the database.
+     * @param {MatrixPengaturanCreateManyAndReturnArgs} args - Arguments to create many MatrixPengaturans.
+     * @example
+     * // Create many MatrixPengaturans
+     * const matrixPengaturan = await prisma.matrixPengaturan.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MatrixPengaturans and only return the `id`
+     * const matrixPengaturanWithIdOnly = await prisma.matrixPengaturan.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MatrixPengaturanCreateManyAndReturnArgs>(args?: SelectSubset<T, MatrixPengaturanCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatrixPengaturanPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MatrixPengaturan.
+     * @param {MatrixPengaturanDeleteArgs} args - Arguments to delete one MatrixPengaturan.
+     * @example
+     * // Delete one MatrixPengaturan
+     * const MatrixPengaturan = await prisma.matrixPengaturan.delete({
+     *   where: {
+     *     // ... filter to delete one MatrixPengaturan
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MatrixPengaturanDeleteArgs>(args: SelectSubset<T, MatrixPengaturanDeleteArgs<ExtArgs>>): Prisma__MatrixPengaturanClient<$Result.GetResult<Prisma.$MatrixPengaturanPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MatrixPengaturan.
+     * @param {MatrixPengaturanUpdateArgs} args - Arguments to update one MatrixPengaturan.
+     * @example
+     * // Update one MatrixPengaturan
+     * const matrixPengaturan = await prisma.matrixPengaturan.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MatrixPengaturanUpdateArgs>(args: SelectSubset<T, MatrixPengaturanUpdateArgs<ExtArgs>>): Prisma__MatrixPengaturanClient<$Result.GetResult<Prisma.$MatrixPengaturanPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MatrixPengaturans.
+     * @param {MatrixPengaturanDeleteManyArgs} args - Arguments to filter MatrixPengaturans to delete.
+     * @example
+     * // Delete a few MatrixPengaturans
+     * const { count } = await prisma.matrixPengaturan.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MatrixPengaturanDeleteManyArgs>(args?: SelectSubset<T, MatrixPengaturanDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MatrixPengaturans.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatrixPengaturanUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MatrixPengaturans
+     * const matrixPengaturan = await prisma.matrixPengaturan.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MatrixPengaturanUpdateManyArgs>(args: SelectSubset<T, MatrixPengaturanUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MatrixPengaturans and returns the data updated in the database.
+     * @param {MatrixPengaturanUpdateManyAndReturnArgs} args - Arguments to update many MatrixPengaturans.
+     * @example
+     * // Update many MatrixPengaturans
+     * const matrixPengaturan = await prisma.matrixPengaturan.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MatrixPengaturans and only return the `id`
+     * const matrixPengaturanWithIdOnly = await prisma.matrixPengaturan.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MatrixPengaturanUpdateManyAndReturnArgs>(args: SelectSubset<T, MatrixPengaturanUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MatrixPengaturanPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MatrixPengaturan.
+     * @param {MatrixPengaturanUpsertArgs} args - Arguments to update or create a MatrixPengaturan.
+     * @example
+     * // Update or create a MatrixPengaturan
+     * const matrixPengaturan = await prisma.matrixPengaturan.upsert({
+     *   create: {
+     *     // ... data to create a MatrixPengaturan
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MatrixPengaturan we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MatrixPengaturanUpsertArgs>(args: SelectSubset<T, MatrixPengaturanUpsertArgs<ExtArgs>>): Prisma__MatrixPengaturanClient<$Result.GetResult<Prisma.$MatrixPengaturanPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MatrixPengaturans.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatrixPengaturanCountArgs} args - Arguments to filter MatrixPengaturans to count.
+     * @example
+     * // Count the number of MatrixPengaturans
+     * const count = await prisma.matrixPengaturan.count({
+     *   where: {
+     *     // ... the filter for the MatrixPengaturans we want to count
+     *   }
+     * })
+    **/
+    count<T extends MatrixPengaturanCountArgs>(
+      args?: Subset<T, MatrixPengaturanCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MatrixPengaturanCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MatrixPengaturan.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatrixPengaturanAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MatrixPengaturanAggregateArgs>(args: Subset<T, MatrixPengaturanAggregateArgs>): Prisma.PrismaPromise<GetMatrixPengaturanAggregateType<T>>
+
+    /**
+     * Group by MatrixPengaturan.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MatrixPengaturanGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MatrixPengaturanGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MatrixPengaturanGroupByArgs['orderBy'] }
+        : { orderBy?: MatrixPengaturanGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MatrixPengaturanGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMatrixPengaturanGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MatrixPengaturan model
+   */
+  readonly fields: MatrixPengaturanFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MatrixPengaturan.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MatrixPengaturanClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MatrixPengaturan model
+   */
+  interface MatrixPengaturanFieldRefs {
+    readonly id: FieldRef<"MatrixPengaturan", 'String'>
+    readonly modul: FieldRef<"MatrixPengaturan", 'String'>
+    readonly role: FieldRef<"MatrixPengaturan", 'String'>
+    readonly aksi: FieldRef<"MatrixPengaturan", 'Json'>
+    readonly cakupan: FieldRef<"MatrixPengaturan", 'String'>
+    readonly aktif: FieldRef<"MatrixPengaturan", 'Boolean'>
+    readonly diubahOlehId: FieldRef<"MatrixPengaturan", 'String'>
+    readonly createdAt: FieldRef<"MatrixPengaturan", 'DateTime'>
+    readonly updatedAt: FieldRef<"MatrixPengaturan", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MatrixPengaturan findUnique
+   */
+  export type MatrixPengaturanFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatrixPengaturan
+     */
+    select?: MatrixPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatrixPengaturan
+     */
+    omit?: MatrixPengaturanOmit<ExtArgs> | null
+    /**
+     * Filter, which MatrixPengaturan to fetch.
+     */
+    where: MatrixPengaturanWhereUniqueInput
+  }
+
+  /**
+   * MatrixPengaturan findUniqueOrThrow
+   */
+  export type MatrixPengaturanFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatrixPengaturan
+     */
+    select?: MatrixPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatrixPengaturan
+     */
+    omit?: MatrixPengaturanOmit<ExtArgs> | null
+    /**
+     * Filter, which MatrixPengaturan to fetch.
+     */
+    where: MatrixPengaturanWhereUniqueInput
+  }
+
+  /**
+   * MatrixPengaturan findFirst
+   */
+  export type MatrixPengaturanFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatrixPengaturan
+     */
+    select?: MatrixPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatrixPengaturan
+     */
+    omit?: MatrixPengaturanOmit<ExtArgs> | null
+    /**
+     * Filter, which MatrixPengaturan to fetch.
+     */
+    where?: MatrixPengaturanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatrixPengaturans to fetch.
+     */
+    orderBy?: MatrixPengaturanOrderByWithRelationInput | MatrixPengaturanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MatrixPengaturans.
+     */
+    cursor?: MatrixPengaturanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatrixPengaturans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatrixPengaturans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MatrixPengaturans.
+     */
+    distinct?: MatrixPengaturanScalarFieldEnum | MatrixPengaturanScalarFieldEnum[]
+  }
+
+  /**
+   * MatrixPengaturan findFirstOrThrow
+   */
+  export type MatrixPengaturanFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatrixPengaturan
+     */
+    select?: MatrixPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatrixPengaturan
+     */
+    omit?: MatrixPengaturanOmit<ExtArgs> | null
+    /**
+     * Filter, which MatrixPengaturan to fetch.
+     */
+    where?: MatrixPengaturanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatrixPengaturans to fetch.
+     */
+    orderBy?: MatrixPengaturanOrderByWithRelationInput | MatrixPengaturanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MatrixPengaturans.
+     */
+    cursor?: MatrixPengaturanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatrixPengaturans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatrixPengaturans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MatrixPengaturans.
+     */
+    distinct?: MatrixPengaturanScalarFieldEnum | MatrixPengaturanScalarFieldEnum[]
+  }
+
+  /**
+   * MatrixPengaturan findMany
+   */
+  export type MatrixPengaturanFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatrixPengaturan
+     */
+    select?: MatrixPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatrixPengaturan
+     */
+    omit?: MatrixPengaturanOmit<ExtArgs> | null
+    /**
+     * Filter, which MatrixPengaturans to fetch.
+     */
+    where?: MatrixPengaturanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MatrixPengaturans to fetch.
+     */
+    orderBy?: MatrixPengaturanOrderByWithRelationInput | MatrixPengaturanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MatrixPengaturans.
+     */
+    cursor?: MatrixPengaturanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MatrixPengaturans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MatrixPengaturans.
+     */
+    skip?: number
+    distinct?: MatrixPengaturanScalarFieldEnum | MatrixPengaturanScalarFieldEnum[]
+  }
+
+  /**
+   * MatrixPengaturan create
+   */
+  export type MatrixPengaturanCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatrixPengaturan
+     */
+    select?: MatrixPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatrixPengaturan
+     */
+    omit?: MatrixPengaturanOmit<ExtArgs> | null
+    /**
+     * The data needed to create a MatrixPengaturan.
+     */
+    data: XOR<MatrixPengaturanCreateInput, MatrixPengaturanUncheckedCreateInput>
+  }
+
+  /**
+   * MatrixPengaturan createMany
+   */
+  export type MatrixPengaturanCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MatrixPengaturans.
+     */
+    data: MatrixPengaturanCreateManyInput | MatrixPengaturanCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MatrixPengaturan createManyAndReturn
+   */
+  export type MatrixPengaturanCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatrixPengaturan
+     */
+    select?: MatrixPengaturanSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatrixPengaturan
+     */
+    omit?: MatrixPengaturanOmit<ExtArgs> | null
+    /**
+     * The data used to create many MatrixPengaturans.
+     */
+    data: MatrixPengaturanCreateManyInput | MatrixPengaturanCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MatrixPengaturan update
+   */
+  export type MatrixPengaturanUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatrixPengaturan
+     */
+    select?: MatrixPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatrixPengaturan
+     */
+    omit?: MatrixPengaturanOmit<ExtArgs> | null
+    /**
+     * The data needed to update a MatrixPengaturan.
+     */
+    data: XOR<MatrixPengaturanUpdateInput, MatrixPengaturanUncheckedUpdateInput>
+    /**
+     * Choose, which MatrixPengaturan to update.
+     */
+    where: MatrixPengaturanWhereUniqueInput
+  }
+
+  /**
+   * MatrixPengaturan updateMany
+   */
+  export type MatrixPengaturanUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MatrixPengaturans.
+     */
+    data: XOR<MatrixPengaturanUpdateManyMutationInput, MatrixPengaturanUncheckedUpdateManyInput>
+    /**
+     * Filter which MatrixPengaturans to update
+     */
+    where?: MatrixPengaturanWhereInput
+    /**
+     * Limit how many MatrixPengaturans to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MatrixPengaturan updateManyAndReturn
+   */
+  export type MatrixPengaturanUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatrixPengaturan
+     */
+    select?: MatrixPengaturanSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatrixPengaturan
+     */
+    omit?: MatrixPengaturanOmit<ExtArgs> | null
+    /**
+     * The data used to update MatrixPengaturans.
+     */
+    data: XOR<MatrixPengaturanUpdateManyMutationInput, MatrixPengaturanUncheckedUpdateManyInput>
+    /**
+     * Filter which MatrixPengaturans to update
+     */
+    where?: MatrixPengaturanWhereInput
+    /**
+     * Limit how many MatrixPengaturans to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MatrixPengaturan upsert
+   */
+  export type MatrixPengaturanUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatrixPengaturan
+     */
+    select?: MatrixPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatrixPengaturan
+     */
+    omit?: MatrixPengaturanOmit<ExtArgs> | null
+    /**
+     * The filter to search for the MatrixPengaturan to update in case it exists.
+     */
+    where: MatrixPengaturanWhereUniqueInput
+    /**
+     * In case the MatrixPengaturan found by the `where` argument doesn't exist, create a new MatrixPengaturan with this data.
+     */
+    create: XOR<MatrixPengaturanCreateInput, MatrixPengaturanUncheckedCreateInput>
+    /**
+     * In case the MatrixPengaturan was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MatrixPengaturanUpdateInput, MatrixPengaturanUncheckedUpdateInput>
+  }
+
+  /**
+   * MatrixPengaturan delete
+   */
+  export type MatrixPengaturanDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatrixPengaturan
+     */
+    select?: MatrixPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatrixPengaturan
+     */
+    omit?: MatrixPengaturanOmit<ExtArgs> | null
+    /**
+     * Filter which MatrixPengaturan to delete.
+     */
+    where: MatrixPengaturanWhereUniqueInput
+  }
+
+  /**
+   * MatrixPengaturan deleteMany
+   */
+  export type MatrixPengaturanDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MatrixPengaturans to delete
+     */
+    where?: MatrixPengaturanWhereInput
+    /**
+     * Limit how many MatrixPengaturans to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MatrixPengaturan without action
+   */
+  export type MatrixPengaturanDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MatrixPengaturan
+     */
+    select?: MatrixPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MatrixPengaturan
+     */
+    omit?: MatrixPengaturanOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model FlowPengaturan
+   */
+
+  export type AggregateFlowPengaturan = {
+    _count: FlowPengaturanCountAggregateOutputType | null
+    _min: FlowPengaturanMinAggregateOutputType | null
+    _max: FlowPengaturanMaxAggregateOutputType | null
+  }
+
+  export type FlowPengaturanMinAggregateOutputType = {
+    id: string | null
+    modul: string | null
+    tahap: string | null
+    role: string | null
+    aktif: boolean | null
+    diubahOlehId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type FlowPengaturanMaxAggregateOutputType = {
+    id: string | null
+    modul: string | null
+    tahap: string | null
+    role: string | null
+    aktif: boolean | null
+    diubahOlehId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type FlowPengaturanCountAggregateOutputType = {
+    id: number
+    modul: number
+    tahap: number
+    role: number
+    aksi: number
+    aktif: number
+    diubahOlehId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type FlowPengaturanMinAggregateInputType = {
+    id?: true
+    modul?: true
+    tahap?: true
+    role?: true
+    aktif?: true
+    diubahOlehId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type FlowPengaturanMaxAggregateInputType = {
+    id?: true
+    modul?: true
+    tahap?: true
+    role?: true
+    aktif?: true
+    diubahOlehId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type FlowPengaturanCountAggregateInputType = {
+    id?: true
+    modul?: true
+    tahap?: true
+    role?: true
+    aksi?: true
+    aktif?: true
+    diubahOlehId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type FlowPengaturanAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FlowPengaturan to aggregate.
+     */
+    where?: FlowPengaturanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FlowPengaturans to fetch.
+     */
+    orderBy?: FlowPengaturanOrderByWithRelationInput | FlowPengaturanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FlowPengaturanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FlowPengaturans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FlowPengaturans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned FlowPengaturans
+    **/
+    _count?: true | FlowPengaturanCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FlowPengaturanMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FlowPengaturanMaxAggregateInputType
+  }
+
+  export type GetFlowPengaturanAggregateType<T extends FlowPengaturanAggregateArgs> = {
+        [P in keyof T & keyof AggregateFlowPengaturan]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFlowPengaturan[P]>
+      : GetScalarType<T[P], AggregateFlowPengaturan[P]>
+  }
+
+
+
+
+  export type FlowPengaturanGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FlowPengaturanWhereInput
+    orderBy?: FlowPengaturanOrderByWithAggregationInput | FlowPengaturanOrderByWithAggregationInput[]
+    by: FlowPengaturanScalarFieldEnum[] | FlowPengaturanScalarFieldEnum
+    having?: FlowPengaturanScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FlowPengaturanCountAggregateInputType | true
+    _min?: FlowPengaturanMinAggregateInputType
+    _max?: FlowPengaturanMaxAggregateInputType
+  }
+
+  export type FlowPengaturanGroupByOutputType = {
+    id: string
+    modul: string
+    tahap: string
+    role: string
+    aksi: JsonValue
+    aktif: boolean
+    diubahOlehId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: FlowPengaturanCountAggregateOutputType | null
+    _min: FlowPengaturanMinAggregateOutputType | null
+    _max: FlowPengaturanMaxAggregateOutputType | null
+  }
+
+  type GetFlowPengaturanGroupByPayload<T extends FlowPengaturanGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FlowPengaturanGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FlowPengaturanGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FlowPengaturanGroupByOutputType[P]>
+            : GetScalarType<T[P], FlowPengaturanGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FlowPengaturanSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    modul?: boolean
+    tahap?: boolean
+    role?: boolean
+    aksi?: boolean
+    aktif?: boolean
+    diubahOlehId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["flowPengaturan"]>
+
+  export type FlowPengaturanSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    modul?: boolean
+    tahap?: boolean
+    role?: boolean
+    aksi?: boolean
+    aktif?: boolean
+    diubahOlehId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["flowPengaturan"]>
+
+  export type FlowPengaturanSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    modul?: boolean
+    tahap?: boolean
+    role?: boolean
+    aksi?: boolean
+    aktif?: boolean
+    diubahOlehId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["flowPengaturan"]>
+
+  export type FlowPengaturanSelectScalar = {
+    id?: boolean
+    modul?: boolean
+    tahap?: boolean
+    role?: boolean
+    aksi?: boolean
+    aktif?: boolean
+    diubahOlehId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type FlowPengaturanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "modul" | "tahap" | "role" | "aksi" | "aktif" | "diubahOlehId" | "createdAt" | "updatedAt", ExtArgs["result"]["flowPengaturan"]>
+
+  export type $FlowPengaturanPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "FlowPengaturan"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      modul: string
+      tahap: string
+      role: string
+      aksi: Prisma.JsonValue
+      aktif: boolean
+      diubahOlehId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["flowPengaturan"]>
+    composites: {}
+  }
+
+  type FlowPengaturanGetPayload<S extends boolean | null | undefined | FlowPengaturanDefaultArgs> = $Result.GetResult<Prisma.$FlowPengaturanPayload, S>
+
+  type FlowPengaturanCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FlowPengaturanFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FlowPengaturanCountAggregateInputType | true
+    }
+
+  export interface FlowPengaturanDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FlowPengaturan'], meta: { name: 'FlowPengaturan' } }
+    /**
+     * Find zero or one FlowPengaturan that matches the filter.
+     * @param {FlowPengaturanFindUniqueArgs} args - Arguments to find a FlowPengaturan
+     * @example
+     * // Get one FlowPengaturan
+     * const flowPengaturan = await prisma.flowPengaturan.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FlowPengaturanFindUniqueArgs>(args: SelectSubset<T, FlowPengaturanFindUniqueArgs<ExtArgs>>): Prisma__FlowPengaturanClient<$Result.GetResult<Prisma.$FlowPengaturanPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one FlowPengaturan that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FlowPengaturanFindUniqueOrThrowArgs} args - Arguments to find a FlowPengaturan
+     * @example
+     * // Get one FlowPengaturan
+     * const flowPengaturan = await prisma.flowPengaturan.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FlowPengaturanFindUniqueOrThrowArgs>(args: SelectSubset<T, FlowPengaturanFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FlowPengaturanClient<$Result.GetResult<Prisma.$FlowPengaturanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FlowPengaturan that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FlowPengaturanFindFirstArgs} args - Arguments to find a FlowPengaturan
+     * @example
+     * // Get one FlowPengaturan
+     * const flowPengaturan = await prisma.flowPengaturan.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FlowPengaturanFindFirstArgs>(args?: SelectSubset<T, FlowPengaturanFindFirstArgs<ExtArgs>>): Prisma__FlowPengaturanClient<$Result.GetResult<Prisma.$FlowPengaturanPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FlowPengaturan that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FlowPengaturanFindFirstOrThrowArgs} args - Arguments to find a FlowPengaturan
+     * @example
+     * // Get one FlowPengaturan
+     * const flowPengaturan = await prisma.flowPengaturan.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FlowPengaturanFindFirstOrThrowArgs>(args?: SelectSubset<T, FlowPengaturanFindFirstOrThrowArgs<ExtArgs>>): Prisma__FlowPengaturanClient<$Result.GetResult<Prisma.$FlowPengaturanPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more FlowPengaturans that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FlowPengaturanFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FlowPengaturans
+     * const flowPengaturans = await prisma.flowPengaturan.findMany()
+     * 
+     * // Get first 10 FlowPengaturans
+     * const flowPengaturans = await prisma.flowPengaturan.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const flowPengaturanWithIdOnly = await prisma.flowPengaturan.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FlowPengaturanFindManyArgs>(args?: SelectSubset<T, FlowPengaturanFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FlowPengaturanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a FlowPengaturan.
+     * @param {FlowPengaturanCreateArgs} args - Arguments to create a FlowPengaturan.
+     * @example
+     * // Create one FlowPengaturan
+     * const FlowPengaturan = await prisma.flowPengaturan.create({
+     *   data: {
+     *     // ... data to create a FlowPengaturan
+     *   }
+     * })
+     * 
+     */
+    create<T extends FlowPengaturanCreateArgs>(args: SelectSubset<T, FlowPengaturanCreateArgs<ExtArgs>>): Prisma__FlowPengaturanClient<$Result.GetResult<Prisma.$FlowPengaturanPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many FlowPengaturans.
+     * @param {FlowPengaturanCreateManyArgs} args - Arguments to create many FlowPengaturans.
+     * @example
+     * // Create many FlowPengaturans
+     * const flowPengaturan = await prisma.flowPengaturan.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FlowPengaturanCreateManyArgs>(args?: SelectSubset<T, FlowPengaturanCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many FlowPengaturans and returns the data saved in the database.
+     * @param {FlowPengaturanCreateManyAndReturnArgs} args - Arguments to create many FlowPengaturans.
+     * @example
+     * // Create many FlowPengaturans
+     * const flowPengaturan = await prisma.flowPengaturan.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many FlowPengaturans and only return the `id`
+     * const flowPengaturanWithIdOnly = await prisma.flowPengaturan.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FlowPengaturanCreateManyAndReturnArgs>(args?: SelectSubset<T, FlowPengaturanCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FlowPengaturanPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a FlowPengaturan.
+     * @param {FlowPengaturanDeleteArgs} args - Arguments to delete one FlowPengaturan.
+     * @example
+     * // Delete one FlowPengaturan
+     * const FlowPengaturan = await prisma.flowPengaturan.delete({
+     *   where: {
+     *     // ... filter to delete one FlowPengaturan
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FlowPengaturanDeleteArgs>(args: SelectSubset<T, FlowPengaturanDeleteArgs<ExtArgs>>): Prisma__FlowPengaturanClient<$Result.GetResult<Prisma.$FlowPengaturanPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one FlowPengaturan.
+     * @param {FlowPengaturanUpdateArgs} args - Arguments to update one FlowPengaturan.
+     * @example
+     * // Update one FlowPengaturan
+     * const flowPengaturan = await prisma.flowPengaturan.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FlowPengaturanUpdateArgs>(args: SelectSubset<T, FlowPengaturanUpdateArgs<ExtArgs>>): Prisma__FlowPengaturanClient<$Result.GetResult<Prisma.$FlowPengaturanPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more FlowPengaturans.
+     * @param {FlowPengaturanDeleteManyArgs} args - Arguments to filter FlowPengaturans to delete.
+     * @example
+     * // Delete a few FlowPengaturans
+     * const { count } = await prisma.flowPengaturan.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FlowPengaturanDeleteManyArgs>(args?: SelectSubset<T, FlowPengaturanDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FlowPengaturans.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FlowPengaturanUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FlowPengaturans
+     * const flowPengaturan = await prisma.flowPengaturan.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FlowPengaturanUpdateManyArgs>(args: SelectSubset<T, FlowPengaturanUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FlowPengaturans and returns the data updated in the database.
+     * @param {FlowPengaturanUpdateManyAndReturnArgs} args - Arguments to update many FlowPengaturans.
+     * @example
+     * // Update many FlowPengaturans
+     * const flowPengaturan = await prisma.flowPengaturan.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more FlowPengaturans and only return the `id`
+     * const flowPengaturanWithIdOnly = await prisma.flowPengaturan.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FlowPengaturanUpdateManyAndReturnArgs>(args: SelectSubset<T, FlowPengaturanUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FlowPengaturanPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one FlowPengaturan.
+     * @param {FlowPengaturanUpsertArgs} args - Arguments to update or create a FlowPengaturan.
+     * @example
+     * // Update or create a FlowPengaturan
+     * const flowPengaturan = await prisma.flowPengaturan.upsert({
+     *   create: {
+     *     // ... data to create a FlowPengaturan
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FlowPengaturan we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FlowPengaturanUpsertArgs>(args: SelectSubset<T, FlowPengaturanUpsertArgs<ExtArgs>>): Prisma__FlowPengaturanClient<$Result.GetResult<Prisma.$FlowPengaturanPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of FlowPengaturans.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FlowPengaturanCountArgs} args - Arguments to filter FlowPengaturans to count.
+     * @example
+     * // Count the number of FlowPengaturans
+     * const count = await prisma.flowPengaturan.count({
+     *   where: {
+     *     // ... the filter for the FlowPengaturans we want to count
+     *   }
+     * })
+    **/
+    count<T extends FlowPengaturanCountArgs>(
+      args?: Subset<T, FlowPengaturanCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FlowPengaturanCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FlowPengaturan.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FlowPengaturanAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FlowPengaturanAggregateArgs>(args: Subset<T, FlowPengaturanAggregateArgs>): Prisma.PrismaPromise<GetFlowPengaturanAggregateType<T>>
+
+    /**
+     * Group by FlowPengaturan.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FlowPengaturanGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FlowPengaturanGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FlowPengaturanGroupByArgs['orderBy'] }
+        : { orderBy?: FlowPengaturanGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FlowPengaturanGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFlowPengaturanGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the FlowPengaturan model
+   */
+  readonly fields: FlowPengaturanFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for FlowPengaturan.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FlowPengaturanClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the FlowPengaturan model
+   */
+  interface FlowPengaturanFieldRefs {
+    readonly id: FieldRef<"FlowPengaturan", 'String'>
+    readonly modul: FieldRef<"FlowPengaturan", 'String'>
+    readonly tahap: FieldRef<"FlowPengaturan", 'String'>
+    readonly role: FieldRef<"FlowPengaturan", 'String'>
+    readonly aksi: FieldRef<"FlowPengaturan", 'Json'>
+    readonly aktif: FieldRef<"FlowPengaturan", 'Boolean'>
+    readonly diubahOlehId: FieldRef<"FlowPengaturan", 'String'>
+    readonly createdAt: FieldRef<"FlowPengaturan", 'DateTime'>
+    readonly updatedAt: FieldRef<"FlowPengaturan", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * FlowPengaturan findUnique
+   */
+  export type FlowPengaturanFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FlowPengaturan
+     */
+    select?: FlowPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FlowPengaturan
+     */
+    omit?: FlowPengaturanOmit<ExtArgs> | null
+    /**
+     * Filter, which FlowPengaturan to fetch.
+     */
+    where: FlowPengaturanWhereUniqueInput
+  }
+
+  /**
+   * FlowPengaturan findUniqueOrThrow
+   */
+  export type FlowPengaturanFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FlowPengaturan
+     */
+    select?: FlowPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FlowPengaturan
+     */
+    omit?: FlowPengaturanOmit<ExtArgs> | null
+    /**
+     * Filter, which FlowPengaturan to fetch.
+     */
+    where: FlowPengaturanWhereUniqueInput
+  }
+
+  /**
+   * FlowPengaturan findFirst
+   */
+  export type FlowPengaturanFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FlowPengaturan
+     */
+    select?: FlowPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FlowPengaturan
+     */
+    omit?: FlowPengaturanOmit<ExtArgs> | null
+    /**
+     * Filter, which FlowPengaturan to fetch.
+     */
+    where?: FlowPengaturanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FlowPengaturans to fetch.
+     */
+    orderBy?: FlowPengaturanOrderByWithRelationInput | FlowPengaturanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FlowPengaturans.
+     */
+    cursor?: FlowPengaturanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FlowPengaturans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FlowPengaturans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FlowPengaturans.
+     */
+    distinct?: FlowPengaturanScalarFieldEnum | FlowPengaturanScalarFieldEnum[]
+  }
+
+  /**
+   * FlowPengaturan findFirstOrThrow
+   */
+  export type FlowPengaturanFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FlowPengaturan
+     */
+    select?: FlowPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FlowPengaturan
+     */
+    omit?: FlowPengaturanOmit<ExtArgs> | null
+    /**
+     * Filter, which FlowPengaturan to fetch.
+     */
+    where?: FlowPengaturanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FlowPengaturans to fetch.
+     */
+    orderBy?: FlowPengaturanOrderByWithRelationInput | FlowPengaturanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FlowPengaturans.
+     */
+    cursor?: FlowPengaturanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FlowPengaturans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FlowPengaturans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FlowPengaturans.
+     */
+    distinct?: FlowPengaturanScalarFieldEnum | FlowPengaturanScalarFieldEnum[]
+  }
+
+  /**
+   * FlowPengaturan findMany
+   */
+  export type FlowPengaturanFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FlowPengaturan
+     */
+    select?: FlowPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FlowPengaturan
+     */
+    omit?: FlowPengaturanOmit<ExtArgs> | null
+    /**
+     * Filter, which FlowPengaturans to fetch.
+     */
+    where?: FlowPengaturanWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FlowPengaturans to fetch.
+     */
+    orderBy?: FlowPengaturanOrderByWithRelationInput | FlowPengaturanOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing FlowPengaturans.
+     */
+    cursor?: FlowPengaturanWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FlowPengaturans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FlowPengaturans.
+     */
+    skip?: number
+    distinct?: FlowPengaturanScalarFieldEnum | FlowPengaturanScalarFieldEnum[]
+  }
+
+  /**
+   * FlowPengaturan create
+   */
+  export type FlowPengaturanCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FlowPengaturan
+     */
+    select?: FlowPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FlowPengaturan
+     */
+    omit?: FlowPengaturanOmit<ExtArgs> | null
+    /**
+     * The data needed to create a FlowPengaturan.
+     */
+    data: XOR<FlowPengaturanCreateInput, FlowPengaturanUncheckedCreateInput>
+  }
+
+  /**
+   * FlowPengaturan createMany
+   */
+  export type FlowPengaturanCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many FlowPengaturans.
+     */
+    data: FlowPengaturanCreateManyInput | FlowPengaturanCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FlowPengaturan createManyAndReturn
+   */
+  export type FlowPengaturanCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FlowPengaturan
+     */
+    select?: FlowPengaturanSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FlowPengaturan
+     */
+    omit?: FlowPengaturanOmit<ExtArgs> | null
+    /**
+     * The data used to create many FlowPengaturans.
+     */
+    data: FlowPengaturanCreateManyInput | FlowPengaturanCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FlowPengaturan update
+   */
+  export type FlowPengaturanUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FlowPengaturan
+     */
+    select?: FlowPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FlowPengaturan
+     */
+    omit?: FlowPengaturanOmit<ExtArgs> | null
+    /**
+     * The data needed to update a FlowPengaturan.
+     */
+    data: XOR<FlowPengaturanUpdateInput, FlowPengaturanUncheckedUpdateInput>
+    /**
+     * Choose, which FlowPengaturan to update.
+     */
+    where: FlowPengaturanWhereUniqueInput
+  }
+
+  /**
+   * FlowPengaturan updateMany
+   */
+  export type FlowPengaturanUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update FlowPengaturans.
+     */
+    data: XOR<FlowPengaturanUpdateManyMutationInput, FlowPengaturanUncheckedUpdateManyInput>
+    /**
+     * Filter which FlowPengaturans to update
+     */
+    where?: FlowPengaturanWhereInput
+    /**
+     * Limit how many FlowPengaturans to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * FlowPengaturan updateManyAndReturn
+   */
+  export type FlowPengaturanUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FlowPengaturan
+     */
+    select?: FlowPengaturanSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FlowPengaturan
+     */
+    omit?: FlowPengaturanOmit<ExtArgs> | null
+    /**
+     * The data used to update FlowPengaturans.
+     */
+    data: XOR<FlowPengaturanUpdateManyMutationInput, FlowPengaturanUncheckedUpdateManyInput>
+    /**
+     * Filter which FlowPengaturans to update
+     */
+    where?: FlowPengaturanWhereInput
+    /**
+     * Limit how many FlowPengaturans to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * FlowPengaturan upsert
+   */
+  export type FlowPengaturanUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FlowPengaturan
+     */
+    select?: FlowPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FlowPengaturan
+     */
+    omit?: FlowPengaturanOmit<ExtArgs> | null
+    /**
+     * The filter to search for the FlowPengaturan to update in case it exists.
+     */
+    where: FlowPengaturanWhereUniqueInput
+    /**
+     * In case the FlowPengaturan found by the `where` argument doesn't exist, create a new FlowPengaturan with this data.
+     */
+    create: XOR<FlowPengaturanCreateInput, FlowPengaturanUncheckedCreateInput>
+    /**
+     * In case the FlowPengaturan was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FlowPengaturanUpdateInput, FlowPengaturanUncheckedUpdateInput>
+  }
+
+  /**
+   * FlowPengaturan delete
+   */
+  export type FlowPengaturanDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FlowPengaturan
+     */
+    select?: FlowPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FlowPengaturan
+     */
+    omit?: FlowPengaturanOmit<ExtArgs> | null
+    /**
+     * Filter which FlowPengaturan to delete.
+     */
+    where: FlowPengaturanWhereUniqueInput
+  }
+
+  /**
+   * FlowPengaturan deleteMany
+   */
+  export type FlowPengaturanDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FlowPengaturans to delete
+     */
+    where?: FlowPengaturanWhereInput
+    /**
+     * Limit how many FlowPengaturans to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * FlowPengaturan without action
+   */
+  export type FlowPengaturanDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FlowPengaturan
+     */
+    select?: FlowPengaturanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FlowPengaturan
+     */
+    omit?: FlowPengaturanOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model TitikMukim
    */
 
@@ -79851,6 +82119,36 @@ export namespace Prisma {
   export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
 
 
+  export const MatrixPengaturanScalarFieldEnum: {
+    id: 'id',
+    modul: 'modul',
+    role: 'role',
+    aksi: 'aksi',
+    cakupan: 'cakupan',
+    aktif: 'aktif',
+    diubahOlehId: 'diubahOlehId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MatrixPengaturanScalarFieldEnum = (typeof MatrixPengaturanScalarFieldEnum)[keyof typeof MatrixPengaturanScalarFieldEnum]
+
+
+  export const FlowPengaturanScalarFieldEnum: {
+    id: 'id',
+    modul: 'modul',
+    tahap: 'tahap',
+    role: 'role',
+    aksi: 'aksi',
+    aktif: 'aktif',
+    diubahOlehId: 'diubahOlehId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type FlowPengaturanScalarFieldEnum = (typeof FlowPengaturanScalarFieldEnum)[keyof typeof FlowPengaturanScalarFieldEnum]
+
+
   export const TitikMukimScalarFieldEnum: {
     id: 'id',
     unitId: 'unitId',
@@ -80357,6 +82655,13 @@ export namespace Prisma {
   };
 
   export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const QueryMode: {
@@ -84000,6 +86305,152 @@ export namespace Prisma {
     ipAddress?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
     requestId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"AuditLog"> | Date | string
+  }
+
+  export type MatrixPengaturanWhereInput = {
+    AND?: MatrixPengaturanWhereInput | MatrixPengaturanWhereInput[]
+    OR?: MatrixPengaturanWhereInput[]
+    NOT?: MatrixPengaturanWhereInput | MatrixPengaturanWhereInput[]
+    id?: StringFilter<"MatrixPengaturan"> | string
+    modul?: StringFilter<"MatrixPengaturan"> | string
+    role?: StringFilter<"MatrixPengaturan"> | string
+    aksi?: JsonFilter<"MatrixPengaturan">
+    cakupan?: StringFilter<"MatrixPengaturan"> | string
+    aktif?: BoolFilter<"MatrixPengaturan"> | boolean
+    diubahOlehId?: StringNullableFilter<"MatrixPengaturan"> | string | null
+    createdAt?: DateTimeFilter<"MatrixPengaturan"> | Date | string
+    updatedAt?: DateTimeFilter<"MatrixPengaturan"> | Date | string
+  }
+
+  export type MatrixPengaturanOrderByWithRelationInput = {
+    id?: SortOrder
+    modul?: SortOrder
+    role?: SortOrder
+    aksi?: SortOrder
+    cakupan?: SortOrder
+    aktif?: SortOrder
+    diubahOlehId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MatrixPengaturanWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    modul_role?: MatrixPengaturanModulRoleCompoundUniqueInput
+    AND?: MatrixPengaturanWhereInput | MatrixPengaturanWhereInput[]
+    OR?: MatrixPengaturanWhereInput[]
+    NOT?: MatrixPengaturanWhereInput | MatrixPengaturanWhereInput[]
+    modul?: StringFilter<"MatrixPengaturan"> | string
+    role?: StringFilter<"MatrixPengaturan"> | string
+    aksi?: JsonFilter<"MatrixPengaturan">
+    cakupan?: StringFilter<"MatrixPengaturan"> | string
+    aktif?: BoolFilter<"MatrixPengaturan"> | boolean
+    diubahOlehId?: StringNullableFilter<"MatrixPengaturan"> | string | null
+    createdAt?: DateTimeFilter<"MatrixPengaturan"> | Date | string
+    updatedAt?: DateTimeFilter<"MatrixPengaturan"> | Date | string
+  }, "id" | "modul_role">
+
+  export type MatrixPengaturanOrderByWithAggregationInput = {
+    id?: SortOrder
+    modul?: SortOrder
+    role?: SortOrder
+    aksi?: SortOrder
+    cakupan?: SortOrder
+    aktif?: SortOrder
+    diubahOlehId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MatrixPengaturanCountOrderByAggregateInput
+    _max?: MatrixPengaturanMaxOrderByAggregateInput
+    _min?: MatrixPengaturanMinOrderByAggregateInput
+  }
+
+  export type MatrixPengaturanScalarWhereWithAggregatesInput = {
+    AND?: MatrixPengaturanScalarWhereWithAggregatesInput | MatrixPengaturanScalarWhereWithAggregatesInput[]
+    OR?: MatrixPengaturanScalarWhereWithAggregatesInput[]
+    NOT?: MatrixPengaturanScalarWhereWithAggregatesInput | MatrixPengaturanScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MatrixPengaturan"> | string
+    modul?: StringWithAggregatesFilter<"MatrixPengaturan"> | string
+    role?: StringWithAggregatesFilter<"MatrixPengaturan"> | string
+    aksi?: JsonWithAggregatesFilter<"MatrixPengaturan">
+    cakupan?: StringWithAggregatesFilter<"MatrixPengaturan"> | string
+    aktif?: BoolWithAggregatesFilter<"MatrixPengaturan"> | boolean
+    diubahOlehId?: StringNullableWithAggregatesFilter<"MatrixPengaturan"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"MatrixPengaturan"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MatrixPengaturan"> | Date | string
+  }
+
+  export type FlowPengaturanWhereInput = {
+    AND?: FlowPengaturanWhereInput | FlowPengaturanWhereInput[]
+    OR?: FlowPengaturanWhereInput[]
+    NOT?: FlowPengaturanWhereInput | FlowPengaturanWhereInput[]
+    id?: StringFilter<"FlowPengaturan"> | string
+    modul?: StringFilter<"FlowPengaturan"> | string
+    tahap?: StringFilter<"FlowPengaturan"> | string
+    role?: StringFilter<"FlowPengaturan"> | string
+    aksi?: JsonFilter<"FlowPengaturan">
+    aktif?: BoolFilter<"FlowPengaturan"> | boolean
+    diubahOlehId?: StringNullableFilter<"FlowPengaturan"> | string | null
+    createdAt?: DateTimeFilter<"FlowPengaturan"> | Date | string
+    updatedAt?: DateTimeFilter<"FlowPengaturan"> | Date | string
+  }
+
+  export type FlowPengaturanOrderByWithRelationInput = {
+    id?: SortOrder
+    modul?: SortOrder
+    tahap?: SortOrder
+    role?: SortOrder
+    aksi?: SortOrder
+    aktif?: SortOrder
+    diubahOlehId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FlowPengaturanWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    modul_tahap_role?: FlowPengaturanModulTahapRoleCompoundUniqueInput
+    AND?: FlowPengaturanWhereInput | FlowPengaturanWhereInput[]
+    OR?: FlowPengaturanWhereInput[]
+    NOT?: FlowPengaturanWhereInput | FlowPengaturanWhereInput[]
+    modul?: StringFilter<"FlowPengaturan"> | string
+    tahap?: StringFilter<"FlowPengaturan"> | string
+    role?: StringFilter<"FlowPengaturan"> | string
+    aksi?: JsonFilter<"FlowPengaturan">
+    aktif?: BoolFilter<"FlowPengaturan"> | boolean
+    diubahOlehId?: StringNullableFilter<"FlowPengaturan"> | string | null
+    createdAt?: DateTimeFilter<"FlowPengaturan"> | Date | string
+    updatedAt?: DateTimeFilter<"FlowPengaturan"> | Date | string
+  }, "id" | "modul_tahap_role">
+
+  export type FlowPengaturanOrderByWithAggregationInput = {
+    id?: SortOrder
+    modul?: SortOrder
+    tahap?: SortOrder
+    role?: SortOrder
+    aksi?: SortOrder
+    aktif?: SortOrder
+    diubahOlehId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: FlowPengaturanCountOrderByAggregateInput
+    _max?: FlowPengaturanMaxOrderByAggregateInput
+    _min?: FlowPengaturanMinOrderByAggregateInput
+  }
+
+  export type FlowPengaturanScalarWhereWithAggregatesInput = {
+    AND?: FlowPengaturanScalarWhereWithAggregatesInput | FlowPengaturanScalarWhereWithAggregatesInput[]
+    OR?: FlowPengaturanScalarWhereWithAggregatesInput[]
+    NOT?: FlowPengaturanScalarWhereWithAggregatesInput | FlowPengaturanScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"FlowPengaturan"> | string
+    modul?: StringWithAggregatesFilter<"FlowPengaturan"> | string
+    tahap?: StringWithAggregatesFilter<"FlowPengaturan"> | string
+    role?: StringWithAggregatesFilter<"FlowPengaturan"> | string
+    aksi?: JsonWithAggregatesFilter<"FlowPengaturan">
+    aktif?: BoolWithAggregatesFilter<"FlowPengaturan"> | boolean
+    diubahOlehId?: StringNullableWithAggregatesFilter<"FlowPengaturan"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"FlowPengaturan"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"FlowPengaturan"> | Date | string
   }
 
   export type TitikMukimWhereInput = {
@@ -89907,6 +92358,174 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type MatrixPengaturanCreateInput = {
+    id?: string
+    modul: string
+    role: string
+    aksi: JsonNullValueInput | InputJsonValue
+    cakupan: string
+    aktif?: boolean
+    diubahOlehId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatrixPengaturanUncheckedCreateInput = {
+    id?: string
+    modul: string
+    role: string
+    aksi: JsonNullValueInput | InputJsonValue
+    cakupan: string
+    aktif?: boolean
+    diubahOlehId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatrixPengaturanUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    modul?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    aksi?: JsonNullValueInput | InputJsonValue
+    cakupan?: StringFieldUpdateOperationsInput | string
+    aktif?: BoolFieldUpdateOperationsInput | boolean
+    diubahOlehId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatrixPengaturanUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    modul?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    aksi?: JsonNullValueInput | InputJsonValue
+    cakupan?: StringFieldUpdateOperationsInput | string
+    aktif?: BoolFieldUpdateOperationsInput | boolean
+    diubahOlehId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatrixPengaturanCreateManyInput = {
+    id?: string
+    modul: string
+    role: string
+    aksi: JsonNullValueInput | InputJsonValue
+    cakupan: string
+    aktif?: boolean
+    diubahOlehId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MatrixPengaturanUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    modul?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    aksi?: JsonNullValueInput | InputJsonValue
+    cakupan?: StringFieldUpdateOperationsInput | string
+    aktif?: BoolFieldUpdateOperationsInput | boolean
+    diubahOlehId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MatrixPengaturanUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    modul?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    aksi?: JsonNullValueInput | InputJsonValue
+    cakupan?: StringFieldUpdateOperationsInput | string
+    aktif?: BoolFieldUpdateOperationsInput | boolean
+    diubahOlehId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FlowPengaturanCreateInput = {
+    id?: string
+    modul: string
+    tahap: string
+    role: string
+    aksi: JsonNullValueInput | InputJsonValue
+    aktif?: boolean
+    diubahOlehId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FlowPengaturanUncheckedCreateInput = {
+    id?: string
+    modul: string
+    tahap: string
+    role: string
+    aksi: JsonNullValueInput | InputJsonValue
+    aktif?: boolean
+    diubahOlehId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FlowPengaturanUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    modul?: StringFieldUpdateOperationsInput | string
+    tahap?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    aksi?: JsonNullValueInput | InputJsonValue
+    aktif?: BoolFieldUpdateOperationsInput | boolean
+    diubahOlehId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FlowPengaturanUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    modul?: StringFieldUpdateOperationsInput | string
+    tahap?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    aksi?: JsonNullValueInput | InputJsonValue
+    aktif?: BoolFieldUpdateOperationsInput | boolean
+    diubahOlehId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FlowPengaturanCreateManyInput = {
+    id?: string
+    modul: string
+    tahap: string
+    role: string
+    aksi: JsonNullValueInput | InputJsonValue
+    aktif?: boolean
+    diubahOlehId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FlowPengaturanUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    modul?: StringFieldUpdateOperationsInput | string
+    tahap?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    aksi?: JsonNullValueInput | InputJsonValue
+    aktif?: BoolFieldUpdateOperationsInput | boolean
+    diubahOlehId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FlowPengaturanUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    modul?: StringFieldUpdateOperationsInput | string
+    tahap?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    aksi?: JsonNullValueInput | InputJsonValue
+    aktif?: BoolFieldUpdateOperationsInput | boolean
+    diubahOlehId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type TitikMukimCreateInput = {
     id?: string
     nama: string
@@ -95386,6 +98005,134 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedJsonNullableFilter<$PrismaModel>
     _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type MatrixPengaturanModulRoleCompoundUniqueInput = {
+    modul: string
+    role: string
+  }
+
+  export type MatrixPengaturanCountOrderByAggregateInput = {
+    id?: SortOrder
+    modul?: SortOrder
+    role?: SortOrder
+    aksi?: SortOrder
+    cakupan?: SortOrder
+    aktif?: SortOrder
+    diubahOlehId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MatrixPengaturanMaxOrderByAggregateInput = {
+    id?: SortOrder
+    modul?: SortOrder
+    role?: SortOrder
+    cakupan?: SortOrder
+    aktif?: SortOrder
+    diubahOlehId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MatrixPengaturanMinOrderByAggregateInput = {
+    id?: SortOrder
+    modul?: SortOrder
+    role?: SortOrder
+    cakupan?: SortOrder
+    aktif?: SortOrder
+    diubahOlehId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type FlowPengaturanModulTahapRoleCompoundUniqueInput = {
+    modul: string
+    tahap: string
+    role: string
+  }
+
+  export type FlowPengaturanCountOrderByAggregateInput = {
+    id?: SortOrder
+    modul?: SortOrder
+    tahap?: SortOrder
+    role?: SortOrder
+    aksi?: SortOrder
+    aktif?: SortOrder
+    diubahOlehId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FlowPengaturanMaxOrderByAggregateInput = {
+    id?: SortOrder
+    modul?: SortOrder
+    tahap?: SortOrder
+    role?: SortOrder
+    aktif?: SortOrder
+    diubahOlehId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FlowPengaturanMinOrderByAggregateInput = {
+    id?: SortOrder
+    modul?: SortOrder
+    tahap?: SortOrder
+    role?: SortOrder
+    aktif?: SortOrder
+    diubahOlehId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type TitikMukimCountOrderByAggregateInput = {
@@ -103971,6 +106718,29 @@ export namespace Prisma {
     | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
 
   export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
     equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
     path?: string[]
     mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>

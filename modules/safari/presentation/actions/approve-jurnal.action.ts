@@ -22,7 +22,7 @@ export async function approveJurnalAction(formData: FormData): Promise<ActionRes
   const session = (await getSession()) as LIMSession | null
   if (!session) return { success: false, error: 'Unauthorized', code: 'UNAUTHORIZED' }
 
-  const decision = await authorizePage(session, 'safari', 'approve')
+  const decision = await authorizePage(session, 'safari', 'approve', 'jurnal-approval')
   if (!decision.allowed) {
     return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul safari.', code: 'FORBIDDEN' }
   }
