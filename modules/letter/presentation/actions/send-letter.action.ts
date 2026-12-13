@@ -25,7 +25,7 @@ export async function sendLetterAction(formData: FormData): Promise<ActionResult
   if (!session) {
     return { success: false, error: 'Unauthorized: Silakan login terlebih dahulu', code: 'UNAUTHORIZED' }
   }
-  const decision = await authorizePage(session, 'persuratan', 'send')
+  const decision = await authorizePage(session, 'persuratan', 'send', 'surat-siap-kirim')
   if (!decision.allowed) {
     return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul persuratan.', code: 'FORBIDDEN' }
   }

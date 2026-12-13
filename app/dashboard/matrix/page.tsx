@@ -3,6 +3,9 @@ import { PageHeader } from '@/components/layout/page-header'
 import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { getSession } from '@/lib/auth'
+import { muatSemuaPengaturan } from '@/modules/authorization/application/matrix-pengaturan'
+import { simpanFlowAction, simpanMatrixAction } from '@/modules/authorization/presentation/actions/matrix-pengaturan.action'
+import { FLOW_KATALOG } from '@/modules/authorization/domain/pengaturan.schema'
 import { formatRoleLabel } from '@/components/layout/nav-config'
 import {
   cmsMatrix,
@@ -11,6 +14,7 @@ import {
   falakMatrix,
   getKepengurusanActionsForRole,
   getLetterScopeForRole,
+  getModuleActionsForRole,
   getModuleScopeForRole,
   getPenggunaActionsForRole,
   letterMatrix,
@@ -37,6 +41,16 @@ const LABEL_AKSI: Record<PermissionAction, string> = {
   approve: 'Setujui',
   send: 'Kirim',
 }
+
+const AKSI_URUTAN: PermissionAction[] = ['read', 'create', 'update', 'delete', 'review', 'approve', 'send']
+
+const CAKUPAN_PILIHAN: { value: Scope; label: string }[] = [
+  { value: 'global', label: 'Global' },
+  { value: 'pw', label: 'PW' },
+  { value: 'pc', label: 'PC' },
+  { value: 'lembaga', label: 'Lembaga' },
+  { value: 'self', label: 'Sendiri' },
+]
 
 const SEMUA_ROLE: Role[] = [
   'OWNER', 'ADMIN_SEKRETARIAT', 'TIM_WAJIB_KHIDMAH', 'CONTENT_MANAGER',
@@ -65,18 +79,18 @@ function barisDariFungsi(sumber: string, modul: string, aksiUntukRole: (role: Ro
   return { sumber, modul, roles, scope: 'global', actions: roles[0] ? aksiUntukRole(roles[0]) : [] }
 }
 
-const BAGIAN: { slug: string; judul: string; baris: BarisMatrix[] }[] = [
-  { slug: 'persuratan', judul: 'Persuratan', baris: barisDariMatrix(letterMatrix, 'persuratan') },
-  { slug: 'wajib-khidmah', judul: 'Wajib Khidmah', baris: barisDariMatrix(wajibKhidmahMatrix, 'wajib-khidmah') },
-  { slug: 'safari', judul: 'Safari Ramadan', baris: barisDariMatrix(safariMatrix, 'safari') },
-  { slug: 'pesantren', judul: 'Pesantren Ramadan', baris: barisDariMatrix(pesantrenMatrix, 'pesantren-ramadan') },
-  { slug: 'falak', judul: 'Falak', baris: barisDariMatrix(falakMatrix, 'falak') },
-  { slug: 'cms', judul: 'CMS', baris: barisDariMatrix(cmsMatrix, 'cms') },
-  { slug: 'dakwah', judul: 'Dakwah Digital', baris: barisDariMatrix(dakwahMatrix, 'dakwah-digital') },
-  { slug: 'daerah-binaan', judul: 'Daerah Binaan', baris: barisDariMatrix(daerahBinaanMatrix, 'daerah-binaan') },
-  { slug: 'kepengurusan', judul: 'Kepengurusan', baris: [barisDariFungsi('kepengurusan:manage', 'kepengurusan', getKepengurusanActionsForRole)] },
-  { slug: 'pengguna', judul: 'Pengguna', baris: [barisDariFungsi('pengguna:manage', 'pengguna', getPenggunaActionsForRole)] },
-  { slug: 'publik', judul: 'Publik', baris: barisDariMatrix(publicMatrix, 'publik') },
+const BAGIAN: { slug: string; judul: string; modul: string | null; baris: BarisMatrix[] }[] = [
+  { slug: 'persuratan', judul: 'Persuratan', modul: 'persuratan', baris: barisDariMatrix(letterMatrix, 'persuratan') },
+  { slug: 'wajib-khidmah', judul: 'Wajib Khidmah', modul: 'wajib-khidmah', baris: barisDariMatrix(wajibKhidmahMatrix, 'wajib-khidmah') },
+  { slug: 'safari', judul: 'Safari Ramadan', modul: 'safari', baris: barisDariMatrix(safariMatrix, 'safari') },
+  { slug: 'pesantren', judul: 'Pesantren Ramadan', modul: 'pesantren-ramadan', baris: barisDariMatrix(pesantrenMatrix, 'pesantren-ramadan') },
+  { slug: 'falak', judul: 'Falak', modul: 'falak', baris: barisDariMatrix(falakMatrix, 'falak') },
+  { slug: 'cms', judul: 'CMS', modul: 'cms', baris: barisDariMatrix(cmsMatrix, 'cms') },
+  { slug: 'dakwah', judul: 'Dakwah Digital', modul: 'dakwah-digital', baris: barisDariMatrix(dakwahMatrix, 'dakwah-digital') },
+  { slug: 'daerah-binaan', judul: 'Daerah Binaan', modul: 'daerah-binaan', baris: barisDariMatrix(daerahBinaanMatrix, 'daerah-binaan') },
+  { slug: 'kepengurusan', judul: 'Kepengurusan', modul: 'kepengurusan', baris: [barisDariFungsi('kepengurusan:manage', 'kepengurusan', getKepengurusanActionsForRole)] },
+  { slug: 'pengguna', judul: 'Pengguna', modul: 'pengguna', baris: [barisDariFungsi('pengguna:manage', 'pengguna', getPenggunaActionsForRole)] },
+  { slug: 'publik', judul: 'Publik', modul: null, baris: barisDariMatrix(publicMatrix, 'publik') },
 ]
 
 const SEMUA_BARIS = BAGIAN.flatMap((bagian) => bagian.baris)
@@ -104,6 +118,129 @@ export const instant = false
 export default async function MatrixPage() {
   const session = await getSession()
   if (!session || session.user.role !== 'OWNER') redirect('/dashboard')
+
+  const { matrix: semuaMatrix, flow: semuaFlow } = await muatSemuaPengaturan()
+  const overrideMatrix = new Map(semuaMatrix.map((row) => [`${row.modul}|${row.role}`, row]))
+  const overrideFlow = new Map(semuaFlow.map((row) => [`${row.modul}|${row.tahap}|${row.role}`, row]))
+
+  const sebagaiAksi = (value: unknown): PermissionAction[] =>
+    Array.isArray(value) ? value.filter((v): v is PermissionAction => typeof v === 'string') : []
+
+  function efektifMatrix(modul: string, role: Role) {
+    const row = overrideMatrix.get(`${modul}|${role}`)
+    if (row) {
+      return { aksi: row.aktif ? sebagaiAksi(row.aksi) : [], cakupan: row.cakupan, aktif: row.aktif }
+    }
+    return { aksi: getModuleActionsForRole(role, modul), cakupan: getModuleScopeForRole(role, modul) ?? 'global', aktif: true }
+  }
+
+  function FormSetelanModul({ modul, judul }: { modul: string; judul: string }) {
+    return (
+      <form action={simpanMatrixAction} className="mt-4 space-y-3 border-t pt-4 text-foreground">
+        <input type="hidden" name="modul" value={modul} />
+        <div className="space-y-1">
+          <h3 className="font-medium">Setelan {judul}</h3>
+          <p className="text-sm text-muted-foreground">
+            Perubahan langsung berlaku setelah disimpan. Hilangkan centang Aktif untuk mencabut semua izin modul ini bagi role tersebut; tombol kembalikan memakai matrix.ts.
+          </p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="text-left">
+              <tr><th className="p-2">Role</th><th className="p-2">Aksi</th><th className="p-2">Cakupan</th><th className="p-2">Aktif</th></tr>
+            </thead>
+            <tbody>
+              {SEMUA_ROLE.map((role) => {
+                const ef = efektifMatrix(modul, role)
+                return (
+                  <tr key={role} className="border-t border-border">
+                    <td className="p-2 font-medium whitespace-nowrap">{formatRoleLabel(role)}</td>
+                    <td className="p-2">
+                      {AKSI_URUTAN.map((aksi) => (
+                        <label key={aksi} className="mr-3 inline-flex items-center gap-1">
+                          <input type="checkbox" name={`aksi:${role}`} value={aksi} defaultChecked={ef.aksi.includes(aksi)} className="size-4 accent-primary" />
+                          {LABEL_AKSI[aksi]}
+                        </label>
+                      ))}
+                    </td>
+                    <td className="p-2">
+                      <select name={`cakupan:${role}`} defaultValue={ef.cakupan} className="rounded-md border bg-transparent px-2 py-1.5 text-sm">
+                        {CAKUPAN_PILIHAN.map((pilihan) => (
+                          <option key={pilihan.value} value={pilihan.value}>{pilihan.label}</option>
+                        ))}
+                      </select>
+                    </td>
+                    <td className="p-2">
+                      <input type="checkbox" name={`aktif:${role}`} defaultChecked={ef.aktif} className="size-4 accent-primary" aria-label={`Setelan aktif untuk ${formatRoleLabel(role)}`} />
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button type="submit" name="intent" value="simpan" className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform duration-150 hover:bg-primary/90 active:scale-[0.97]">
+            Simpan setelan
+          </button>
+          <button type="submit" name="intent" value="reset" className="rounded-full border px-4 py-2 text-sm transition-transform duration-150 active:scale-[0.97]">
+            Kembalikan ke kode
+          </button>
+        </div>
+      </form>
+    )
+  }
+
+  function FormSetelanFlow({ modul, tahap, label }: { modul: string; tahap: string; label: string }) {
+    return (
+      <form action={simpanFlowAction} className="space-y-3 border-t pt-4 text-foreground">
+        <input type="hidden" name="modul" value={modul} />
+        <input type="hidden" name="tahap" value={tahap} />
+        <div className="space-y-1">
+          <h3 className="font-medium">{label}</h3>
+          <p className="text-sm text-muted-foreground">Hanya berlaku pada tahap ini. Tanpa setelan flow, matrix biasa yang berlaku.</p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="text-left">
+              <tr><th className="p-2">Role</th><th className="p-2">Aksi</th><th className="p-2">Aktif</th></tr>
+            </thead>
+            <tbody>
+              {SEMUA_ROLE.map((role) => {
+                const row = overrideFlow.get(`${modul}|${tahap}|${role}`)
+                const aksiEf = row ? (row.aktif ? sebagaiAksi(row.aksi) : []) : getModuleActionsForRole(role, modul)
+                const aktifEf = row ? row.aktif : true
+                return (
+                  <tr key={role} className="border-t border-border">
+                    <td className="p-2 font-medium whitespace-nowrap">{formatRoleLabel(role)}</td>
+                    <td className="p-2">
+                      {AKSI_URUTAN.map((aksi) => (
+                        <label key={aksi} className="mr-3 inline-flex items-center gap-1">
+                          <input type="checkbox" name={`aksi:${role}`} value={aksi} defaultChecked={aksiEf.includes(aksi)} className="size-4 accent-primary" />
+                          {LABEL_AKSI[aksi]}
+                        </label>
+                      ))}
+                    </td>
+                    <td className="p-2">
+                      <input type="checkbox" name={`aktif:${role}`} defaultChecked={aktifEf} className="size-4 accent-primary" aria-label={`Flow aktif untuk ${formatRoleLabel(role)}`} />
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button type="submit" name="intent" value="simpan" className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform duration-150 hover:bg-primary/90 active:scale-[0.97]">
+            Simpan setelan flow
+          </button>
+          <button type="submit" name="intent" value="reset" className="rounded-full border px-4 py-2 text-sm transition-transform duration-150 active:scale-[0.97]">
+            Kembalikan ke kode
+          </button>
+        </div>
+      </form>
+    )
+  }
 
   return (
     <div className="space-y-6">
@@ -190,9 +327,20 @@ export default async function MatrixPage() {
                 </tbody>
               </table>
             </div>
+            {bagian.modul && <FormSetelanModul modul={bagian.modul} judul={bagian.judul} />}
           </TabsContent>
         ))}
       </Tabs>
+
+      <section className="space-y-4 border-t pt-6">
+        <div className="space-y-1">
+          <h2 className="text-lg font-medium">Setelan flow</h2>
+          <p className="text-sm text-muted-foreground">Izin khusus pada tahap tertentu, dikelola Owner seperti matrix.</p>
+        </div>
+        {FLOW_KATALOG.map((entry) => (
+          <FormSetelanFlow key={`${entry.modul}|${entry.tahap}`} modul={entry.modul} tahap={entry.tahap} label={entry.label} />
+        ))}
+      </section>
 
       <p className="text-sm text-muted-foreground">
         Switch menunjukkan role yang boleh mengakses sumber daya tersebut; tulisan kecil di bawah switch adalah cakupannya (global, pw, pc, lembaga, atau self). Switch nonaktif karena matriks dikelola

@@ -975,6 +975,43 @@ model AuditLog {
 }
 
 // ============================================
+// SETELAN MATRIX & FLOW (dikelola Owner dari halaman Matrix)
+// Baris yang tidak ada = mengikuti matrix.ts di kode (fallback).
+// Role/modul disimpan sebagai teks tervalidasi schema domain agar
+// penambahan role/modul di kode tidak membutuhkan migrasi enum.
+// ============================================
+
+model MatrixPengaturan {
+  id           String   @id @default(cuid())
+  modul        String
+  role         String
+  aksi         Json
+  cakupan      String
+  aktif        Boolean  @default(true)
+  diubahOlehId String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([modul, role])
+  @@index([modul])
+}
+
+model FlowPengaturan {
+  id           String   @id @default(cuid())
+  modul        String
+  tahap        String
+  role         String
+  aksi         Json
+  aktif        Boolean  @default(true)
+  diubahOlehId String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([modul, tahap, role])
+  @@index([modul, tahap])
+}
+
+// ============================================
 // 7. MODELS: SAFARI & PESANTREN RAMADAN
 // ============================================
 

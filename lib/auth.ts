@@ -3,7 +3,7 @@ import { betterAuth } from 'better-auth'
 import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { apiKey } from '@better-auth/api-key'
 import { prisma } from '@/lib/prisma'
-import { checkModulePermission, requireModulePermission } from '@/modules/authorization/application/guard'
+import { buatKeputusanEfektif, requireModulePermission } from '@/modules/authorization/application/guard'
 import { loadAuthzSubject } from '@/lib/auth-subject'
 import { runWithTenantContext, tenantContextFromSubject } from '@/lib/tenant-context'
 import type { AuthzDecision, PermissionAction } from '@/modules/authorization/domain/permissions'
@@ -143,14 +143,15 @@ export async function getAuthzContext(session: LIMSession): Promise<{ subject: A
 export async function authorizePage(
   session: LIMSession,
   module: string,
-  action: PermissionAction
+  action: PermissionAction,
+  tahap?: string
 ): Promise<AuthzDecision> {
   const ctx = await getAuthzContext(session)
   try {
-    return await requireModulePermission(ctx, module, action) // diizinkan → decision; ditolak → lempar FORBIDDEN setelah audit
+    return await requireModulePermission(ctx, module, action, { status: tahap }) // diizinkan → decision; ditolak → lempar FORBIDDEN setelah audit
   } catch (error) {
     const err = error as Error & { code?: string }
-    if (err.code === 'FORBIDDEN') return checkModulePermission(ctx, module, action) // decision dengan reason/scope, audit sudah dicatat
+    if (err.code === 'FORBIDDEN') return buatKeputusanEfektif(ctx, module, action, tahap) // decision sadar-setelan; audit sudah dicatat
     throw error
   }
 }

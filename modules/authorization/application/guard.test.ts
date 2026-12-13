@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkModulePermission, checkLetterPermission } from './guard'
+import { checkModulePermission, checkLetterPermission, keputusanDenganEfektif } from './guard'
 import { getModuleActionsForRole } from '../domain/matrix'
 import type { AuthzContext } from '../domain/permissions'
 
@@ -93,5 +93,39 @@ describe('checkLetterPermission (kompatibel lama)', () => {
   it('PC tidak boleh send', () => {
     const d = checkLetterPermission({ subject: base({ role: 'PC', organisasiId: 'org-a' }) }, 'send')
     expect(d.allowed).toBe(false)
+  })
+})
+
+describe('keputusanDenganEfektif (setelan Owner)', () => {
+  it('override memberi aksi yang semula ditolak kode', () => {
+    const d = keputusanDenganEfektif(
+      { subject: base({ role: 'PW', organisasiId: 'org-a' }), resourceOrgId: 'org-a' },
+      'safari',
+      'delete',
+      { aksi: ['delete'], cakupan: 'pw', aktif: true }
+    )
+    expect(d.allowed).toBe(true)
+    expect(d.scope).toBe('pw')
+  })
+
+  it('override nonaktif mencabut semua aksi termasuk untuk OWNER', () => {
+    const d = keputusanDenganEfektif({ subject: base({ role: 'OWNER' }) }, 'safari', 'read', {
+      aksi: ['read'],
+      cakupan: 'global',
+      aktif: false,
+    })
+    expect(d.allowed).toBe(false)
+    expect(d.reason).toBe('action_not_allowed')
+  })
+
+  it('override scope pc tetap menolak lintas organisasi', () => {
+    const d = keputusanDenganEfektif(
+      { subject: base({ role: 'PW', organisasiId: 'org-a' }), resourceOrgId: 'org-b' },
+      'safari',
+      'read',
+      { aksi: ['read'], cakupan: 'pc', aktif: true }
+    )
+    expect(d.allowed).toBe(false)
+    expect(d.reason).toBe('cross_org_access')
   })
 })

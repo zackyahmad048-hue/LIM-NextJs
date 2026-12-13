@@ -7,6 +7,7 @@ import type { NomorLaporan } from '@/modules/fresh-start/domain/laporan.schema'
 import type { LaporanFormState } from '@/modules/fresh-start/presentation/laporan-form.types'
 import { catatAudit } from '@/modules/fresh-start/application/audit-service'
 import { bisaIsiPanitiaManaPun } from '@/modules/fresh-start/application/panitia-akses'
+import { muatFlow } from '@/modules/authorization/application/matrix-pengaturan'
 
 type LaporanRecord = {
   id: string
@@ -34,6 +35,11 @@ export async function prosesLaporanAction(
   const boleh = await bisaIsiPanitiaManaPun(session.user.role)
   if (!boleh) {
     return { ok: false, message: 'Hanya role pengelola yang bisa memproses laporan.' }
+  }
+
+  const flow = await muatFlow('safari', 'laporan-dikirim', session.user.role)
+  if (flow.diatur && (!flow.aktif || !flow.aksi.includes('approve'))) {
+    return { ok: false, message: 'Anda tidak memiliki izin memproses laporan pada tahap ini.' }
   }
 
   return runWithFreshActor({ email: session.user.email, role: session.user.role }, async (db) => {
