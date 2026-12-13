@@ -23,3 +23,11 @@ _Avoid_: laporan mingguan, buku jurnal
 **Laporan Safari**:
 Satu dari lima laporan berkala Panitia Safari Daerah selama Ramadan (I–V), berisi butir-butir yang diisi per kolom.
 _Avoid_: laporan mingguan, LPJ
+
+**Akun Delegasi**:
+Identitas Delegasi Safari Ramadan pada Safari Ramadan fresh-start, tertaut ke profil delegasinya dan Panitia Safari Daerah tempat ia bertugas.
+_Avoid_: akun peserta, Akun Safari (generik)
+
+**Akun Panitia**:
+Identitas kepengurusan Panitia Safari Daerah pada Safari Ramadan fresh-start, tertaut ke satu Panitia Safari Daerah tempat ia bertugas.
+_Avoid_: Akun PC/PW, Akun Safari (generik)
