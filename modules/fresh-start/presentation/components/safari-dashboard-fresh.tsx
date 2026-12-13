@@ -6,7 +6,15 @@ import type { ColumnDef } from '@tanstack/react-table'
 import { ReuiDataTable, type DataGridFeatures } from '@/components/data/reui-data-table'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import type { KepanitiaanRingkasan } from '@/modules/fresh-start/application/jurnal-service'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import type { KepanitiaanRingkasan, JurnalRingkasanItem } from '@/modules/fresh-start/application/jurnal-service'
+import type { LaporanRingkasanItem } from '@/modules/fresh-start/application/laporan-service'
 
 export type DelegasiDashboardItem = {
   id: string
@@ -26,89 +34,118 @@ type SafariDashboardFreshProps = {
   ringkasan: { delegasi: number; titikDakwah: number; kepanitiaan: number; jurnalMasuk: number }
   delegasi: DelegasiDashboardItem[]
   kepanitiaan: KepanitiaanRingkasan[]
+  jurnalPerDelegasi: Record<string, JurnalRingkasanItem[]>
+  laporanPerPanitia: Record<string, LaporanRingkasanItem[]>
 }
 
 type Tab = 'delegasi' | 'kepanitiaan'
 type SortField = 'nama' | 'kepanitiaan' | 'tanggal' | 'warna'
 type SortDir = 'asc' | 'desc'
 
-const kolomDelegasi: ColumnDef<DataGridFeatures, DelegasiDashboardItem>[] = [
-  { accessorKey: 'nama', header: 'Delegasi' },
-  { accessorKey: 'safariDaerah', header: 'Safari Daerah' },
-  { accessorKey: 'asal', header: 'Asal Daerah' },
-  { accessorKey: 'pondok', header: 'Pondok' },
-  { accessorKey: 'kamar', header: 'Kamar' },
-  { accessorKey: 'titikMukim', header: 'Titik Mukim' },
-  { accessorKey: 'titikDakwah', header: 'Titik Dakwah' },
-  { accessorKey: 'mediator', header: 'Mediator' },
-  {
-    id: 'statusJurnal',
-    header: 'Status Jurnal',
-    accessorFn: (row) => (row.jurnalHariIni ? 'Sudah mengisi' : 'Belum mengisi'),
-    cell: ({ row }) => (
-      <Badge variant={row.original.jurnalHariIni ? 'default' : 'destructive'} className="font-semibold whitespace-nowrap">
-        {row.original.jurnalHariIni ? 'Sudah mengisi hari ini' : 'Belum mengisi hari ini'}
-      </Badge>
-    ),
-  },
-  {
-    id: 'aksi',
-    header: 'Aksi',
-    enableSorting: false,
-    enableHiding: false,
-    cell: () => (
-      <Link href="/dashboard/fresh/jurnal" className="whitespace-nowrap underline">
-        Tampilkan Jurnal
-      </Link>
-    ),
-  },
-]
+const ROMAWI: Record<number, string> = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V' }
 
-const kolomKepanitiaan: ColumnDef<DataGridFeatures, KepanitiaanRingkasan>[] = [
-  {
-    id: 'kepanitiaan',
-    header: 'Kepanitiaan',
-    accessorFn: (row) => `${row.kodeIndeks} · ${row.nama}`,
-    cell: ({ row }) => (
-      <span className="block max-w-64 truncate font-medium" title={`${row.original.kodeIndeks} · ${row.original.nama}`}>
-        {row.original.kodeIndeks} · {row.original.nama}
-      </span>
-    ),
-  },
-  { accessorKey: 'jumlahDelegasi', header: 'Jumlah Delegasi' },
-  { accessorKey: 'jurnalMasuk', header: 'Jurnal Masuk' },
-  { accessorKey: 'laporanMasuk', header: 'Laporan Masuk' },
-  {
-    id: 'statusLaporan',
-    header: 'Status Laporan',
-    accessorFn: (row) => (row.belumMengisiLaporan ? 'Belum mengisi' : 'Sudah ada laporan'),
-    cell: ({ row }) => (
-      <Badge variant={row.original.belumMengisiLaporan ? 'destructive' : 'default'} className="font-semibold whitespace-nowrap">
-        {row.original.belumMengisiLaporan ? 'Belum mengisi laporan' : 'Sudah ada laporan'}
-      </Badge>
-    ),
-  },
-  {
-    id: 'aksi',
-    header: 'Aksi',
-    enableSorting: false,
-    enableHiding: false,
-    cell: () => (
-      <Link href="/dashboard/fresh/laporan" className="whitespace-nowrap underline">
-        Tampilkan Laporan
-      </Link>
-    ),
-  },
-]
+const STATUS_LABEL: Record<LaporanRingkasanItem['status'], string> = {
+  DRAFT: 'Draft',
+  DIKIRIM: 'Dikirim',
+  DITERIMA: 'Diterima',
+  DITOLAK: 'Ditolak',
+}
+
+const STATUS_VARIANT: Record<LaporanRingkasanItem['status'], 'secondary' | 'default' | 'outline' | 'destructive'> = {
+  DRAFT: 'secondary',
+  DIKIRIM: 'default',
+  DITERIMA: 'outline',
+  DITOLAK: 'destructive',
+}
 
 // Dashboard Owner/Admin Safari: satu permukaan kaca bersih di atas latar
 // dashboard global (alasan kaca: membedakan panel kerja dari foto latar,
 // dibatasi pada panel ini saja). Konten lama per-role tidak dirender ulang
-// di sini agar kartu ringkasan tidak terduplikasi.
-export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: SafariDashboardFreshProps) {
+// di sini agar kartu ringkasan tidak terduplikasi. Aksi baris membuka
+// dialog jurnal delegasi / laporan kepanitiaan (bukan berpindah halaman).
+export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan, jurnalPerDelegasi, laporanPerPanitia }: SafariDashboardFreshProps) {
   const [tab, setTab] = useState<Tab>('delegasi')
   const [sortField, setSortField] = useState<SortField>('nama')
   const [sortDir, setSortDir] = useState<SortDir>('asc')
+  const [delegasiTerpilih, setDelegasiTerpilih] = useState<DelegasiDashboardItem | null>(null)
+  const [panitiaTerpilih, setPanitiaTerpilih] = useState<KepanitiaanRingkasan | null>(null)
+
+  const kolomDelegasi: ColumnDef<DataGridFeatures, DelegasiDashboardItem>[] = [
+    { accessorKey: 'nama', header: 'Delegasi' },
+    { accessorKey: 'safariDaerah', header: 'Safari Daerah' },
+    { accessorKey: 'asal', header: 'Asal Daerah' },
+    { accessorKey: 'pondok', header: 'Pondok' },
+    { accessorKey: 'kamar', header: 'Kamar' },
+    { accessorKey: 'titikMukim', header: 'Titik Mukim' },
+    { accessorKey: 'titikDakwah', header: 'Titik Dakwah' },
+    { accessorKey: 'mediator', header: 'Mediator' },
+    {
+      id: 'statusJurnal',
+      header: 'Status Jurnal',
+      accessorFn: (row) => (row.jurnalHariIni ? 'Sudah mengisi' : 'Belum mengisi'),
+      cell: ({ row }) => (
+        <Badge variant={row.original.jurnalHariIni ? 'default' : 'destructive'} className="font-semibold whitespace-nowrap">
+          {row.original.jurnalHariIni ? 'Sudah mengisi hari ini' : 'Belum mengisi hari ini'}
+        </Badge>
+      ),
+    },
+    {
+      id: 'aksi',
+      header: 'Aksi',
+      enableSorting: false,
+      enableHiding: false,
+      cell: ({ row }) => (
+        <button
+          type="button"
+          className="cursor-pointer whitespace-nowrap underline"
+          onClick={() => setDelegasiTerpilih(row.original)}
+        >
+          Tampilkan Jurnal
+        </button>
+      ),
+    },
+  ]
+
+  const kolomKepanitiaan: ColumnDef<DataGridFeatures, KepanitiaanRingkasan>[] = [
+    {
+      id: 'kepanitiaan',
+      header: 'Kepanitiaan',
+      accessorFn: (row) => `${row.kodeIndeks} · ${row.nama}`,
+      cell: ({ row }) => (
+        <span className="block max-w-64 truncate font-medium" title={`${row.original.kodeIndeks} · ${row.original.nama}`}>
+          {row.original.kodeIndeks} · {row.original.nama}
+        </span>
+      ),
+    },
+    { accessorKey: 'jumlahDelegasi', header: 'Jumlah Delegasi' },
+    { accessorKey: 'jurnalMasuk', header: 'Jurnal Masuk' },
+    { accessorKey: 'laporanMasuk', header: 'Laporan Masuk' },
+    {
+      id: 'statusLaporan',
+      header: 'Status Laporan',
+      accessorFn: (row) => (row.belumMengisiLaporan ? 'Belum mengisi' : 'Sudah ada laporan'),
+      cell: ({ row }) => (
+        <Badge variant={row.original.belumMengisiLaporan ? 'destructive' : 'default'} className="font-semibold whitespace-nowrap">
+          {row.original.belumMengisiLaporan ? 'Belum mengisi laporan' : 'Sudah ada laporan'}
+        </Badge>
+      ),
+    },
+    {
+      id: 'aksi',
+      header: 'Aksi',
+      enableSorting: false,
+      enableHiding: false,
+      cell: ({ row }) => (
+        <button
+          type="button"
+          className="cursor-pointer whitespace-nowrap underline"
+          onClick={() => setPanitiaTerpilih(row.original)}
+        >
+          Tampilkan Laporan
+        </button>
+      ),
+    },
+  ]
 
   const cards = [
     { label: 'Jumlah Delegasi', value: ringkasan.delegasi },
@@ -135,6 +172,9 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
     if (sortField === 'nama') return a.nama.localeCompare(b.nama, 'id') * arah
     return a.kodeIndeks.localeCompare(b.kodeIndeks, 'id') * arah
   })
+
+  const jurnalTerpilih = delegasiTerpilih ? (jurnalPerDelegasi[delegasiTerpilih.id] ?? []) : []
+  const laporanTerpilih = panitiaTerpilih ? (laporanPerPanitia[panitiaTerpilih.id] ?? []) : []
 
   return (
     <div className="space-y-6 rounded-2xl border bg-card/70 p-4 shadow-sm backdrop-blur-md sm:p-6">
@@ -204,6 +244,69 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
           initialPageSize={10}
         />
       )}
+
+      <Dialog open={delegasiTerpilih !== null} onOpenChange={(open) => { if (!open) setDelegasiTerpilih(null) }}>
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Jurnal: {delegasiTerpilih?.nama}</DialogTitle>
+            <DialogDescription>
+              {delegasiTerpilih?.safariDaerah} · {delegasiTerpilih?.pondok} · Kamar {delegasiTerpilih?.kamar}
+            </DialogDescription>
+          </DialogHeader>
+          {jurnalTerpilih.length === 0 ? (
+            <p className="py-4 text-sm text-muted-foreground">Belum ada jurnal masuk untuk delegasi ini.</p>
+          ) : (
+            <ul className="divide-y">
+              {jurnalTerpilih.map((j) => (
+                <li key={j.id} className="py-3">
+                  <p className="text-sm font-medium">
+                    {new Date(j.tanggal).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+                  </p>
+                  <p className="mt-0.5 text-sm text-muted-foreground">{j.ringkasan}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={panitiaTerpilih !== null} onOpenChange={(open) => { if (!open) setPanitiaTerpilih(null) }}>
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Laporan: {panitiaTerpilih?.kodeIndeks} · {panitiaTerpilih?.nama}</DialogTitle>
+            <DialogDescription>
+              {panitiaTerpilih?.jumlahDelegasi} delegasi · {panitiaTerpilih?.jurnalMasuk} jurnal masuk
+            </DialogDescription>
+          </DialogHeader>
+          {laporanTerpilih.length === 0 ? (
+            <p className="py-4 text-sm text-muted-foreground">Belum ada laporan masuk untuk kepanitiaan ini.</p>
+          ) : (
+            <ul className="divide-y">
+              {laporanTerpilih.map((l) => (
+                <li key={l.id} className="flex items-center justify-between gap-3 py-3">
+                  <div>
+                    <p className="text-sm font-medium">Laporan {ROMAWI[l.nomor]} · {l.periode}</p>
+                    <p className="text-xs text-muted-foreground">
+                      Terakhir diubah {new Date(l.updatedAt).toLocaleString('id-ID')}
+                    </p>
+                  </div>
+                  <span className="flex items-center gap-3">
+                    <Badge variant={STATUS_VARIANT[l.status]} className="font-semibold whitespace-nowrap">
+                      {STATUS_LABEL[l.status]}
+                    </Badge>
+                    <Link
+                      href={`/dashboard/fresh/laporan/${l.nomor}/${encodeURIComponent(l.periode)}?panitia=${l.panitiaSafariDaerahId}`}
+                      className="whitespace-nowrap underline"
+                    >
+                      Review
+                    </Link>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
