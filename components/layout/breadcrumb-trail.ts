@@ -8,6 +8,7 @@ const segmentLabels: Record<string, string> = {
   letters: 'Persuratan',
   new: 'Buat Baru',
   pengguna: 'Pengguna',
+  matrix: 'Matrix Hak Akses',
   'wajib-khidmah': 'Wajib Khidmah',
   penugasan: 'Penugasan',
   laporan: 'Laporan',

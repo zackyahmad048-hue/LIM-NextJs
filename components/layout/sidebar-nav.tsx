@@ -10,6 +10,7 @@ import {
   FileText,
   GraduationCap,
   LayoutDashboard,
+  LayoutGrid,
   Map,
   MapPinned,
   Megaphone,
@@ -48,6 +49,7 @@ const icons: Record<NavIconKey, LucideIcon> = {
   jabatan: Briefcase,
   penugasan: ClipboardList,
   pengguna: Users,
+  matrix: LayoutGrid,
 };
 
 interface SidebarNavProps {
