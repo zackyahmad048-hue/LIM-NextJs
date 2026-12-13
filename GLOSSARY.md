@@ -31,3 +31,17 @@ _Avoid_: akun peserta, Akun Safari (generik)
 **Akun Panitia**:
 Identitas kepengurusan Panitia Safari Daerah pada Safari Ramadan fresh-start, tertaut ke satu Panitia Safari Daerah tempat ia bertugas.
 _Avoid_: Akun PC/PW, Akun Safari (generik)
+
+## Dashboard
+
+**Chassis Atlas**:
+Kerangka visual dashboard yang mengacu pada template Atlas Admin dari ReUI — shell, metric tiles, panel, dan pola grid — dibuat ulang dengan komponen proyek sendiri.
+_Avoid_: template Atlas, fondasi Atlas
+
+**KPI Menyimpang**:
+KPI program pada Konsol Pusat yang bernilai nol dan ditandai sebagai perhatian pertama Owner.
+_Avoid_: KPI kosong, KPI minus
+
+**Perlu Tindakan**:
+Antrian pekerjaan lintas modul yang membutuhkan tindak lanjut, ditampilkan sebagai satu-satunya daftar tindakan pada Konsol Pusat.
+_Avoid_: antrian KPI, daftar tugas generik

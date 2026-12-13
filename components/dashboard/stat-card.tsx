@@ -39,7 +39,7 @@ export function StatCard({
         reduceMotion ? { duration: 0.01 } : { duration: 0.4, ease, delay: 0.05 }
       }
       className={cn(
-        "rounded-2xl border border-white/45 bg-card/45 p-5 shadow-[inset_0_1px_0_oklch(1_0_0/0.35),0_8px_24px_-16px_oklch(0.147_0.004_49.3/0.2)] backdrop-blur-[12px] dark:border-white/10 dark:bg-card/35",
+        "rounded-2xl border border-border bg-card p-5 shadow-sm",
         className,
       )}
       data-slot="card"

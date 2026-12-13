@@ -13,6 +13,9 @@ import type { ModuleKpiResult } from "@/modules/shared/domain/kpi.types";
 import type { TaskRow } from "@/modules/shared/domain/task-queue.types";
 import type { OwnerDashboardExtras } from "@/modules/shared/application/get-owner-dashboard-extras";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/reui/badge";
+import { taskStatusVariant } from "./task-queue-panel";
+import type { StatusBadgeVariant } from "@/components/data/status-badge";
 
 interface OwnerDashboardOverviewProps {
   name: string;
@@ -30,6 +33,25 @@ const taskModuleLabels: Record<TaskRow["module"], string> = {
   "wajib-khidmah": "Wajib Khidmah",
   "dakwah-digital": "Dakwah Digital",
   safari: "Safari Ramadan",
+};
+
+// KPI menyimpang (ADR-017): hanya nilai 0, tanpa target/musim baru.
+export function kpiMenyimpangVariant(value: number): "warning-light" | "primary-light" {
+  return value === 0 ? "warning-light" : "primary-light";
+}
+
+// Stagger entrance: 50ms/item, delay dibatasi 250ms agar animasi 250ms selalu <= 500ms total.
+export function staggerDelayMs(index: number): number {
+  return Math.min(Math.max(index, 0) * 50, 250);
+}
+
+const reuiStatusVariant: Record<StatusBadgeVariant, "info-light" | "success-light" | "warning-light" | "destructive-light" | "secondary"> = {
+  info: "info-light",
+  success: "success-light",
+  warning: "warning-light",
+  danger: "destructive-light",
+  neutral: "secondary",
+  muted: "secondary",
 };
 
 function initialsOf(value: string) {
@@ -110,12 +132,12 @@ export function OwnerDashboardOverview({
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">
-            <span className="size-1.5 rounded-full bg-primary" />
+          <Badge variant="primary-light" size="sm" className="mb-2 uppercase tracking-[0.14em]">
+            <span className="size-1.5 rounded-full bg-current" />
             Konsol Pusat
-          </div>
+          </Badge>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">Dashboard</h1>
           <p className="mt-1 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
             <CalendarDays className="size-3.5" />
@@ -127,10 +149,10 @@ export function OwnerDashboardOverview({
         <div className="flex items-center gap-3 self-start sm:self-auto">
           <div className="text-right">
             <p className="text-sm font-medium text-foreground">{name}</p>
-            <p className="text-xs text-muted-foreground">{email}</p>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-primary/90">
+            <p className="truncate text-xs text-muted-foreground">{email}</p>
+            <Badge variant="primary-outline" size="sm" className="mt-1 uppercase tracking-[0.12em]">
               Owner
-            </p>
+            </Badge>
           </div>
           <span
             aria-hidden="true"
@@ -142,9 +164,14 @@ export function OwnerDashboardOverview({
       </header>
 
       <section aria-label="Ringkasan program" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {programs.map((program) => (
-          <Link key={program.kicker} href={program.href} className="group block rounded-4xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <Card className="h-full min-h-52.5 gap-0 transition duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/30 group-hover:shadow-lg">
+        {programs.map((program, index) => (
+          <Link
+            key={program.kicker}
+            href={program.href}
+            style={{ animationDelay: `${staggerDelayMs(index)}ms` }}
+            className="animate-owner-enter group block rounded-4xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Card className="h-full gap-0 shadow-sm transition-[border-color,box-shadow] duration-200 group-hover:border-primary/40 group-hover:shadow-md">
               <CardHeader className="gap-1.5">
                 <div className="flex items-center gap-2">
                   <span className={cn("size-1.5 rounded-full", program.dot)} />
@@ -158,15 +185,18 @@ export function OwnerDashboardOverview({
                   <p className="text-[11px] text-muted-foreground/80">{program.meta}</p>
                 ) : null}
               </CardHeader>
-              <CardContent className="mt-auto flex items-end justify-between gap-4 pt-4">
-                <span className="grid size-16 shrink-0 place-items-center rounded-full border-2 border-primary/25 bg-primary/5 xl:size-20">
-                  <span className="text-2xl font-semibold tracking-tight tabular-nums text-foreground xl:text-3xl">
-                    {program.value.toLocaleString("id-ID")}
-                  </span>
+              <CardContent className="mt-auto flex items-end justify-between gap-3 pt-4">
+                <span className="text-4xl font-semibold tracking-tight tabular-nums text-foreground">
+                  {program.value.toLocaleString("id-ID")}
                 </span>
-                <span className="mb-1 hidden items-center gap-1 text-xs font-medium text-primary opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100 xl:inline-flex">
+                <span className="mb-1 hidden items-center gap-1 text-xs font-medium text-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 xl:inline-flex">
                   Buka <ArrowUpRight className="size-3.5" />
                 </span>
+              </CardContent>
+              <CardContent className="pt-2">
+                <Badge variant={kpiMenyimpangVariant(program.value)} size="sm">
+                  {program.value === 0 ? "Belum ada data" : "Terisi"}
+                </Badge>
               </CardContent>
             </Card>
           </Link>
@@ -174,7 +204,10 @@ export function OwnerDashboardOverview({
       </section>
 
       <section className="grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <Card className="min-h-115">
+        <Card
+          style={{ animationDelay: `${staggerDelayMs(4)}ms` }}
+          className="animate-owner-enter min-h-115 shadow-sm"
+        >
           <CardHeader className="flex-row items-start justify-between gap-4">
             <div>
               <CardTitle className="flex items-center gap-2">
@@ -210,9 +243,9 @@ export function OwnerDashboardOverview({
               </svg>
 
               {totalLegend === 0 ? (
-                <span className="absolute right-4 top-4 rounded-full border bg-card/90 px-3 py-1 text-[10px] font-medium text-muted-foreground backdrop-blur">
+                <Badge variant="warning-light" size="sm" className="absolute right-4 top-4">
                   Belum ada data wilayah
-                </span>
+                </Badge>
               ) : null}
 
               <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-x-5 gap-y-2 border-t bg-card/95 px-4 py-3 text-xs backdrop-blur">
@@ -230,7 +263,7 @@ export function OwnerDashboardOverview({
           </CardContent>
         </Card>
 
-        <Card>
+        <Card style={{ animationDelay: `${staggerDelayMs(5)}ms` }} className="animate-owner-enter shadow-sm">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <ClipboardList className="size-5 text-primary" />
@@ -259,11 +292,14 @@ export function OwnerDashboardOverview({
                         <span className="block truncate text-sm font-medium leading-5 group-hover:text-primary">
                           {task.summary}
                         </span>
-                        <span className="mt-0.5 block text-xs text-muted-foreground">
-                          {taskModuleLabels[task.module]} · {task.status}
+                        <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                          {taskModuleLabels[task.module]}
+                          <Badge variant={reuiStatusVariant[taskStatusVariant(task.status)]} size="sm">
+                            {task.status}
+                          </Badge>
                         </span>
                       </span>
-                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground opacity-0 transition group-hover:opacity-100" />
+                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
                     </Link>
                   ) : (
                     <span className="h-px flex-1 bg-border/70" />
