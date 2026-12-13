@@ -105,7 +105,7 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
       accessorFn: (row) => (row.jurnalHariIni ? 'Sudah mengisi' : 'Belum mengisi'),
       cell: ({ row }) => (
         <Badge variant={row.original.jurnalHariIni ? 'success-light' : 'destructive-light'} className="font-semibold whitespace-nowrap">
-          {row.original.jurnalHariIni ? 'Sudah mengisi hari ini' : 'Belum mengisi hari ini'}
+          {row.original.jurnalHariIni ? 'Sudah mengisi' : 'Belum mengisi'}
         </Badge>
       ),
     },
@@ -146,7 +146,7 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
       accessorFn: (row) => (row.belumMengisiLaporan ? 'Belum mengisi' : 'Sudah ada laporan'),
       cell: ({ row }) => (
         <Badge variant={row.original.belumMengisiLaporan ? 'destructive-light' : 'success-light'} className="font-semibold whitespace-nowrap">
-          {row.original.belumMengisiLaporan ? 'Belum mengisi laporan' : 'Sudah ada laporan'}
+          {row.original.belumMengisiLaporan ? 'Belum mengisi' : 'Sudah ada laporan'}
         </Badge>
       ),
     },
