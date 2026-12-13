@@ -1,6 +1,5 @@
 import { redirect } from 'next/navigation'
 import { PageHeader } from '@/components/layout/page-header'
-import { Card } from '@/components/ui/card'
 import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { getSession } from '@/lib/auth'
@@ -113,7 +112,7 @@ export default async function MatrixPage() {
         description="Keadaan matriks izin yang berlaku untuk seluruh dashboard. Perubahan matriks dilakukan lewat kode (modules/authorization/domain/matrix.ts) dan dirilis melalui PR."
       />
 
-      <Card className="flex flex-col gap-4 p-4">
+      <div className="flex flex-col gap-4 border-y py-4 text-foreground">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <p className="font-medium">Izin aktif</p>
           <p className="text-sm text-muted-foreground">
@@ -136,22 +135,21 @@ export default async function MatrixPage() {
             </div>
           ))}
         </div>
-      </Card>
+      </div>
 
-      <Card className="p-4">
-        <Tabs defaultValue={BAGIAN[0].slug}>
-        <TabsList className="h-auto flex-wrap justify-start group-data-horizontal/tabs:h-auto">
+      <Tabs defaultValue={BAGIAN[0].slug}>
+        <TabsList variant="line" className="h-auto flex-wrap justify-start group-data-horizontal/tabs:h-auto">
           {BAGIAN.map((bagian) => (
             <TabsTrigger key={bagian.slug} value={bagian.slug}>
               {bagian.judul}
-              <span className="ml-1.5 rounded-full bg-background px-1.5 text-[11px] tabular-nums">{bagian.baris.length}</span>
+              <span className="ml-1.5 rounded-full bg-muted px-1.5 text-[11px] tabular-nums">{bagian.baris.length}</span>
             </TabsTrigger>
           ))}
         </TabsList>
 
         {BAGIAN.map((bagian) => (
           <TabsContent key={bagian.slug} value={bagian.slug} className="mt-4">
-            <Card className="overflow-x-auto p-0">
+            <div className="overflow-x-auto rounded-lg border">
               <table className="w-full text-sm">
                 <thead className="bg-muted/50 text-left">
                   <tr>
@@ -168,7 +166,7 @@ export default async function MatrixPage() {
                     <tr key={baris.sumber} className="border-t">
                       <td className="sticky left-0 z-10 min-w-52 bg-card p-3">
                         <span className="font-medium">{baris.sumber}</span>
-                        <span className="mt-0.5 block text-xs text-muted-foreground">
+                        <span className="mt-0.5 block text-xs text-zinc-500 dark:text-zinc-400">
                           {baris.actions.map((aksi) => LABEL_AKSI[aksi]).join(' · ')}
                         </span>
                       </td>
@@ -191,11 +189,10 @@ export default async function MatrixPage() {
                   ))}
                 </tbody>
               </table>
-            </Card>
+            </div>
           </TabsContent>
         ))}
-        </Tabs>
-      </Card>
+      </Tabs>
 
       <p className="text-sm text-muted-foreground">
         Switch menunjukkan role yang boleh mengakses sumber daya tersebut; tulisan kecil di bawah switch adalah cakupannya (global, pw, pc, lembaga, atau self). Switch nonaktif karena matriks dikelola
