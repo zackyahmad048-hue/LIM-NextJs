@@ -29,7 +29,10 @@ export default async function FreshAkunPage() {
   return (
     <div className="space-y-6">
       <PageHeader title="Pemetaan Akun" description="Owner memetakan email user ke Panitia Safari Daerah." />
-      <Link href="/dashboard/fresh/laporan" className="text-sm underline">Kembali ke laporan</Link>
+      <div className="flex gap-4">
+        <Link href="/dashboard/fresh/laporan" className="text-sm underline">Kembali ke laporan</Link>
+        <Link href="/dashboard/fresh/akun/baru" className="text-sm underline">Buat akun baru</Link>
+      </div>
 
       <section className="max-w-3xl space-y-3 rounded-lg border p-4">
         <h2 className="font-medium">Tambah / ubah akun</h2>
