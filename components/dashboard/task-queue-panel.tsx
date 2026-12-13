@@ -78,7 +78,7 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
 
       <div
         id="kotak-tugas-panel"
-        className="rounded-lg border bg-card/50 backdrop-blur-sm"
+        className="rounded-lg border bg-card"
       >
         {isEmpty ? (
           <div className="flex flex-col items-start gap-3 p-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
