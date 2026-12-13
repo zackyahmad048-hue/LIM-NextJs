@@ -141,7 +141,8 @@ export default async function MatrixPage() {
         <div className="space-y-1">
           <h3 className="font-medium">Setelan {judul}</h3>
           <p className="text-sm text-muted-foreground">
-            Perubahan langsung berlaku setelah disimpan. Hilangkan centang Aktif untuk mencabut semua izin modul ini bagi role tersebut; tombol kembalikan memakai matrix.ts.
+            Perubahan langsung berlaku setelah disimpan. Hilangkan centang Aktif untuk mencabut semua izin modul ini bagi role tersebut; tombol kembalikan memakai matrix.ts. Menu samping mengikuti
+            kode; penegakan izin mengikuti setelan ini.
           </p>
         </div>
         <div className="overflow-x-auto">
@@ -164,7 +165,7 @@ export default async function MatrixPage() {
                       ))}
                     </td>
                     <td className="p-2">
-                      <select name={`cakupan:${role}`} defaultValue={ef.cakupan} className="rounded-md border bg-transparent px-2 py-1.5 text-sm">
+                      <select name={`cakupan:${role}`} defaultValue={ef.cakupan} aria-label={`Cakupan untuk ${formatRoleLabel(role)}`} className="rounded-md border bg-transparent px-2 py-1.5 text-sm">
                         {CAKUPAN_PILIHAN.map((pilihan) => (
                           <option key={pilihan.value} value={pilihan.value}>{pilihan.label}</option>
                         ))}

@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { getSession } from '@/lib/auth'
 import { createAuditLog } from '@/modules/audit/application/audit-operations'
+import { getModuleActionsForRole, getModuleScopeForRole } from '../../domain/matrix'
 import {
   AKSI_DIKENAL,
   FLOW_KATALOG,
@@ -14,9 +15,11 @@ import {
 import {
   hapusFlowPengaturan,
   hapusMatrixPengaturan,
+  muatSemuaPengaturan,
   simpanFlowPengaturan,
   simpanMatrixPengaturan,
 } from '../../application/matrix-pengaturan'
+import type { PermissionAction } from '../../domain/permissions'
 import type { LIMSession } from '@/types/auth'
 
 // Setelan matrix/flow hanya boleh diubah Owner; halaman ini sendiri juga khusus Owner.
@@ -41,6 +44,14 @@ function aksiTerpilih(formData: FormData, role: string) {
   return AKSI_DIKENAL.filter((aksi) => terpilih.includes(aksi))
 }
 
+function sebagaiAksi(value: unknown): PermissionAction[] {
+  return Array.isArray(value) ? value.filter((v): v is PermissionAction => typeof v === 'string') : []
+}
+
+function aksiSama(a: PermissionAction[], b: PermissionAction[]): boolean {
+  return [...a].sort().join(',') === [...b].sort().join(',')
+}
+
 export async function simpanMatrixAction(formData: FormData): Promise<void> {
   const session = await sesiOwner()
   const modulDikenal = MODUL_DIKENAL.find((m) => m === String(formData.get('modul') ?? ''))
@@ -53,16 +64,22 @@ export async function simpanMatrixAction(formData: FormData): Promise<void> {
     return
   }
 
-  // Validasi semua role dulu; tidak ada tulisan sebelum semua lolos.
-  // Role aktif tanpa aksi terpilih berarti tidak ada override untuknya (kembali ke kode).
+  // Validasi dan bandingkan dulu; hanya role yang berubah dari keadaan efektif
+  // yang ditulis, supaya perubahan kode mendatang tidak tertutup snapshot basi.
+  const { matrix: barisAda } = await muatSemuaPengaturan()
+  const adaMap = new Map(barisAda.filter((r) => r.modul === modulDikenal).map((r) => [r.role, r]))
+
   const rencana: { hapusRole?: string; input?: (typeof simpanMatrixSchema)['_output'] }[] = []
   for (const role of ROLE_DIKENAL) {
     const aktif = formData.get(`aktif:${role}`) === 'on'
     const aksi = aksiTerpilih(formData, role)
+    const rowAda = adaMap.get(role)
+
     if (aktif && aksi.length === 0) {
-      rencana.push({ hapusRole: role })
+      if (rowAda) rencana.push({ hapusRole: role })
       continue
     }
+
     const parsed = simpanMatrixSchema.safeParse({
       modul: modulDikenal,
       role,
@@ -74,7 +91,15 @@ export async function simpanMatrixAction(formData: FormData): Promise<void> {
     if (!parsed.success) {
       throw new Error(`Setelan ${role} tidak valid: ${parsed.error.issues[0]?.message ?? 'isi tidak valid'}`)
     }
-    rencana.push({ input: parsed.data })
+
+    const aksiSaatIni = rowAda ? (rowAda.aktif ? sebagaiAksi(rowAda.aksi) : []) : getModuleActionsForRole(role, modulDikenal)
+    const cakupanSaatIni = rowAda ? rowAda.cakupan : (getModuleScopeForRole(role, modulDikenal) ?? 'global')
+    const aktifSaatIni = rowAda ? rowAda.aktif : true
+    const sama =
+      parsed.data.aktif === aktifSaatIni &&
+      parsed.data.cakupan === cakupanSaatIni &&
+      (!parsed.data.aktif || aksiSama(parsed.data.aksi, aksiSaatIni))
+    if (!sama) rencana.push({ input: parsed.data })
   }
 
   for (const item of rencana) {
@@ -85,7 +110,9 @@ export async function simpanMatrixAction(formData: FormData): Promise<void> {
     }
   }
 
-  await catat(session.user.id, 'MATRIX_DIPERBARUI', modulDikenal, { modul: modulDikenal, reset: false })
+  if (rencana.length > 0) {
+    await catat(session.user.id, 'MATRIX_DIPERBARUI', modulDikenal, { modul: modulDikenal, reset: false, jumlahPerubahan: rencana.length })
+  }
   revalidatePath('/dashboard/matrix')
 }
 
@@ -103,14 +130,22 @@ export async function simpanFlowAction(formData: FormData): Promise<void> {
     return
   }
 
+  const { flow: barisAda } = await muatSemuaPengaturan()
+  const adaMap = new Map(
+    barisAda.filter((r) => r.modul === katalog.modul && r.tahap === katalog.tahap).map((r) => [r.role, r])
+  )
+
   const rencana: { hapusRole?: string; input?: (typeof simpanFlowSchema)['_output'] }[] = []
   for (const role of ROLE_DIKENAL) {
     const aktif = formData.get(`aktif:${role}`) === 'on'
     const aksi = aksiTerpilih(formData, role)
+    const rowAda = adaMap.get(role)
+
     if (aktif && aksi.length === 0) {
-      rencana.push({ hapusRole: role })
+      if (rowAda) rencana.push({ hapusRole: role })
       continue
     }
+
     const parsed = simpanFlowSchema.safeParse({
       modul: katalog.modul,
       tahap: katalog.tahap,
@@ -121,7 +156,11 @@ export async function simpanFlowAction(formData: FormData): Promise<void> {
     if (!parsed.success) {
       throw new Error(`Setelan flow ${role} tidak valid: ${parsed.error.issues[0]?.message ?? 'isi tidak valid'}`)
     }
-    rencana.push({ input: parsed.data })
+
+    const aksiSaatIni = rowAda ? (rowAda.aktif ? sebagaiAksi(rowAda.aksi) : []) : getModuleActionsForRole(role, katalog.modul)
+    const aktifSaatIni = rowAda ? rowAda.aktif : true
+    const sama = parsed.data.aktif === aktifSaatIni && (!parsed.data.aktif || aksiSama(parsed.data.aksi, aksiSaatIni))
+    if (!sama) rencana.push({ input: parsed.data })
   }
 
   for (const item of rencana) {
@@ -132,6 +171,8 @@ export async function simpanFlowAction(formData: FormData): Promise<void> {
     }
   }
 
-  await catat(session.user.id, 'FLOW_DIPERUBAH', katalog.modul, { modul: katalog.modul, tahap: katalog.tahap, reset: false })
+  if (rencana.length > 0) {
+    await catat(session.user.id, 'FLOW_DIPERUBAH', katalog.modul, { modul: katalog.modul, tahap: katalog.tahap, reset: false, jumlahPerubahan: rencana.length })
+  }
   revalidatePath('/dashboard/matrix')
 }
