@@ -12,6 +12,7 @@ import {
   falakMatrix,
   getKepengurusanActionsForRole,
   getLetterScopeForRole,
+  getModuleScopeForRole,
   getPenggunaActionsForRole,
   letterMatrix,
   pesantrenMatrix,
@@ -48,34 +49,35 @@ const SEMUA_ROLE: Role[] = [
 
 type BarisMatrix = {
   sumber: string
+  modul: string
   roles: Role[]
   scope: Scope
   actions: PermissionAction[]
 }
 
-function barisDariMatrix(matrix: ModuleMatrix): BarisMatrix[] {
-  return Object.entries(matrix).map(([sumber, izin]) => ({ sumber, roles: izin.roles, scope: izin.scope, actions: izin.actions }))
+function barisDariMatrix(matrix: ModuleMatrix, modul: string): BarisMatrix[] {
+  return Object.entries(matrix).map(([sumber, izin]) => ({ sumber, modul, roles: izin.roles, scope: izin.scope, actions: izin.actions }))
 }
 
 // Kepengurusan dan Pengguna tidak punya konstanta ModuleMatrix; barisnya
 // diturunkan dari fungsi aksi per role yang menjadi sumber kebenarannya.
-function barisDariFungsi(sumber: string, aksiUntukRole: (role: Role) => PermissionAction[]): BarisMatrix {
+function barisDariFungsi(sumber: string, modul: string, aksiUntukRole: (role: Role) => PermissionAction[]): BarisMatrix {
   const roles = SEMUA_ROLE.filter((role) => aksiUntukRole(role).length > 0)
-  return { sumber, roles, scope: 'global', actions: roles[0] ? aksiUntukRole(roles[0]) : [] }
+  return { sumber, modul, roles, scope: 'global', actions: roles[0] ? aksiUntukRole(roles[0]) : [] }
 }
 
 const BAGIAN: { slug: string; judul: string; baris: BarisMatrix[] }[] = [
-  { slug: 'persuratan', judul: 'Persuratan', baris: barisDariMatrix(letterMatrix) },
-  { slug: 'wajib-khidmah', judul: 'Wajib Khidmah', baris: barisDariMatrix(wajibKhidmahMatrix) },
-  { slug: 'safari', judul: 'Safari Ramadan', baris: barisDariMatrix(safariMatrix) },
-  { slug: 'pesantren', judul: 'Pesantren Ramadan', baris: barisDariMatrix(pesantrenMatrix) },
-  { slug: 'falak', judul: 'Falak', baris: barisDariMatrix(falakMatrix) },
-  { slug: 'cms', judul: 'CMS', baris: barisDariMatrix(cmsMatrix) },
-  { slug: 'dakwah', judul: 'Dakwah Digital', baris: barisDariMatrix(dakwahMatrix) },
-  { slug: 'daerah-binaan', judul: 'Daerah Binaan', baris: barisDariMatrix(daerahBinaanMatrix) },
-  { slug: 'kepengurusan', judul: 'Kepengurusan', baris: [barisDariFungsi('kepengurusan:manage', getKepengurusanActionsForRole)] },
-  { slug: 'pengguna', judul: 'Pengguna', baris: [barisDariFungsi('pengguna:manage', getPenggunaActionsForRole)] },
-  { slug: 'publik', judul: 'Publik', baris: barisDariMatrix(publicMatrix) },
+  { slug: 'persuratan', judul: 'Persuratan', baris: barisDariMatrix(letterMatrix, 'persuratan') },
+  { slug: 'wajib-khidmah', judul: 'Wajib Khidmah', baris: barisDariMatrix(wajibKhidmahMatrix, 'wajib-khidmah') },
+  { slug: 'safari', judul: 'Safari Ramadan', baris: barisDariMatrix(safariMatrix, 'safari') },
+  { slug: 'pesantren', judul: 'Pesantren Ramadan', baris: barisDariMatrix(pesantrenMatrix, 'pesantren-ramadan') },
+  { slug: 'falak', judul: 'Falak', baris: barisDariMatrix(falakMatrix, 'falak') },
+  { slug: 'cms', judul: 'CMS', baris: barisDariMatrix(cmsMatrix, 'cms') },
+  { slug: 'dakwah', judul: 'Dakwah Digital', baris: barisDariMatrix(dakwahMatrix, 'dakwah-digital') },
+  { slug: 'daerah-binaan', judul: 'Daerah Binaan', baris: barisDariMatrix(daerahBinaanMatrix, 'daerah-binaan') },
+  { slug: 'kepengurusan', judul: 'Kepengurusan', baris: [barisDariFungsi('kepengurusan:manage', 'kepengurusan', getKepengurusanActionsForRole)] },
+  { slug: 'pengguna', judul: 'Pengguna', baris: [barisDariFungsi('pengguna:manage', 'pengguna', getPenggunaActionsForRole)] },
+  { slug: 'publik', judul: 'Publik', baris: barisDariMatrix(publicMatrix, 'publik') },
 ]
 
 const SEMUA_BARIS = BAGIAN.flatMap((bagian) => bagian.baris)
@@ -87,8 +89,12 @@ const izinPerRole = SEMUA_ROLE.map((role) => ({
 const TOTAL_IZIN_AKTIF = izinPerRole.reduce((total, r) => total + r.dimiliki, 0)
 
 // Cakupan per sel; khusus letters:wilayah yang memang diselesaikan per role.
+// Baris wilayah lain dan Kepengurusan juga diselesaikan per role (PC = pc, bukan pw/global statis).
 function cakupanSel(baris: BarisMatrix, role: Role): Scope {
   if (baris.sumber === 'letters:wilayah') return getLetterScopeForRole(role) ?? baris.scope
+  if (baris.scope === 'pw' || baris.sumber.startsWith('kepengurusan:')) {
+    return getModuleScopeForRole(role, baris.modul) ?? baris.scope
+  }
   return baris.scope
 }
 
