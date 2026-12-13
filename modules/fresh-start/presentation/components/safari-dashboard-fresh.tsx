@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import type { ColumnDef } from '@tanstack/react-table'
-import { DataTable, type GridFeatures } from '@/components/data/data-table'
+import { ReuiDataTable, type DataGridFeatures } from '@/components/data/reui-data-table'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { KepanitiaanRingkasan } from '@/modules/fresh-start/application/jurnal-service'
@@ -32,7 +32,7 @@ type Tab = 'delegasi' | 'kepanitiaan'
 type SortField = 'nama' | 'kepanitiaan' | 'tanggal' | 'warna'
 type SortDir = 'asc' | 'desc'
 
-const kolomDelegasi: ColumnDef<GridFeatures, DelegasiDashboardItem>[] = [
+const kolomDelegasi: ColumnDef<DataGridFeatures, DelegasiDashboardItem>[] = [
   { accessorKey: 'nama', header: 'Delegasi' },
   { accessorKey: 'safariDaerah', header: 'Safari Daerah' },
   { accessorKey: 'asal', header: 'Asal Daerah' },
@@ -64,7 +64,7 @@ const kolomDelegasi: ColumnDef<GridFeatures, DelegasiDashboardItem>[] = [
   },
 ]
 
-const kolomKepanitiaan: ColumnDef<GridFeatures, KepanitiaanRingkasan>[] = [
+const kolomKepanitiaan: ColumnDef<DataGridFeatures, KepanitiaanRingkasan>[] = [
   {
     id: 'kepanitiaan',
     header: 'Kepanitiaan',
@@ -190,14 +190,14 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
       </div>
 
       {tab === 'delegasi' ? (
-        <DataTable
+        <ReuiDataTable
           columns={kolomDelegasi}
           data={urutkanDelegasi}
           searchPlaceholder="Cari delegasi, daerah, atau titik..."
           initialPageSize={10}
         />
       ) : (
-        <DataTable
+        <ReuiDataTable
           columns={kolomKepanitiaan}
           data={urutkanKepanitiaan}
           searchPlaceholder="Cari kepanitiaan..."

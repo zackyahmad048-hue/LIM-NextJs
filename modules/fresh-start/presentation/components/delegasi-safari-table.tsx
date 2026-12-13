@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import type { ColumnDef } from '@tanstack/react-table'
-import { DataTable, type GridFeatures } from '@/components/data/data-table'
+import { ReuiDataTable, type DataGridFeatures } from '@/components/data/reui-data-table'
 
 export type DelegasiSafariItem = {
   id: string
@@ -16,7 +16,7 @@ export type DelegasiSafariItem = {
   mediator: string
 }
 
-const columns: ColumnDef<GridFeatures, DelegasiSafariItem>[] = [
+const columns: ColumnDef<DataGridFeatures, DelegasiSafariItem>[] = [
   { accessorKey: 'delegasi', header: 'Delegasi' },
   { accessorKey: 'safariDaerah', header: 'Safari Daerah' },
   { accessorKey: 'asal', header: 'Asal Daerah' },
@@ -40,5 +40,5 @@ const columns: ColumnDef<GridFeatures, DelegasiSafariItem>[] = [
 ]
 
 export function DelegasiSafariTable({ items }: { items: DelegasiSafariItem[] }) {
-  return <DataTable columns={columns} data={items} searchPlaceholder="Cari delegasi, daerah, atau titik..." />
+  return <ReuiDataTable columns={columns} data={items} searchPlaceholder="Cari delegasi, daerah, atau titik..." />
 }
