@@ -1,6 +1,6 @@
 // modules/fresh-start/application/jurnal-service.test.ts
 import { describe, it, expect, vi } from "vitest";
-import { getRingkasanSafari, listKepanitiaanRingkasan } from "./jurnal-service";
+import { getRingkasanSafari, listKepanitiaanRingkasan, listSemuaJurnal } from "./jurnal-service";
 import type { FreshDb } from "@/modules/fresh-start/infrastructure/fresh-actor";
 
 describe("getRingkasanSafari", () => {
@@ -56,5 +56,31 @@ describe("getRingkasanSafari", () => {
       { id: "p1", kodeIndeks: "PW.I", nama: "Jawa Timur", jumlahDelegasi: 2, jurnalMasuk: 2, laporanMasuk: 2, belumMengisiLaporan: false },
       { id: "p2", kodeIndeks: "PW.II", nama: "Jawa Tengah", jumlahDelegasi: 0, jurnalMasuk: 0, laporanMasuk: 1, belumMengisiLaporan: false },
     ]);
+  });
+
+  it("listSemuaJurnal meringkas kegiatan dan kendala per entri", async () => {
+    // Arrange
+    const db = {
+      jurnalHarianSafariRamadan: {
+        findMany: vi.fn(async () => [
+          {
+            id: "j1", delegasiId: "d1", tanggal: new Date("2026-12-10T00:00:00.000Z"),
+            kultumDilaksanakan: true, muasyarohDilaksanakan: false,
+            imamSubuh: true, imamDzuhur: false, imamAshar: false, imamMaghrib: true, imamIsya: false,
+            imamTarawihDilaksanakan: false, mengajarTpqDilaksanakan: true,
+            ngajiKupingDilaksanakan: false, kuliahSubuhDilaksanakan: false,
+            ziarahMakamDilaksanakan: false, baktiSosialDilaksanakan: false,
+            kegiatanPositifLain: "Gotong royong", adaKendala: true, kendalaCatatan: "Hujan",
+          },
+        ]),
+      },
+    } as unknown as FreshDb;
+
+    // Act
+    const result = await listSemuaJurnal(db);
+
+    // Assert
+    expect(result[0].ringkasan).toBe("Kultum · Imam Shubuh, Maghrib · TPQ · Positif: Gotong royong · Kendala: Hujan");
+    expect(result[0].tanggal).toBe("2026-12-10T00:00:00.000Z");
   });
 });

@@ -296,6 +296,55 @@ export async function listDelegasiYangSudahJurnal(tanggal: Date, db: FreshDb = f
   return rows.map((r) => r.delegasiId)
 }
 
+export interface JurnalRingkasanItem {
+  id: string
+  delegasiId: string
+  tanggal: string
+  ringkasan: string
+}
+
+// Semua jurnal (terbaru dulu) diringkas satu baris per entri untuk dialog.
+// tanggal dikembalikan sebagai string ISO agar serializable ke client.
+export async function listSemuaJurnal(db: FreshDb = freshPrisma): Promise<JurnalRingkasanItem[]> {
+  const rows = await db.jurnalHarianSafariRamadan.findMany({
+    select: {
+      id: true, delegasiId: true, tanggal: true,
+      kultumDilaksanakan: true, muasyarohDilaksanakan: true,
+      imamSubuh: true, imamDzuhur: true, imamAshar: true, imamMaghrib: true, imamIsya: true,
+      imamTarawihDilaksanakan: true, mengajarTpqDilaksanakan: true,
+      ngajiKupingDilaksanakan: true, kuliahSubuhDilaksanakan: true,
+      ziarahMakamDilaksanakan: true, baktiSosialDilaksanakan: true,
+      kegiatanPositifLain: true, adaKendala: true, kendalaCatatan: true,
+    },
+    orderBy: { tanggal: 'desc' },
+  })
+
+  return rows.map((r) => {
+    const imam = [
+      ['Shubuh', r.imamSubuh], ['Dzuhur', r.imamDzuhur], ['Ashar', r.imamAshar],
+      ['Maghrib', r.imamMaghrib], ['Isya', r.imamIsya],
+    ].filter(([, v]) => v).map(([label]) => label)
+    const parts: string[] = []
+    if (r.kultumDilaksanakan) parts.push('Kultum')
+    if (r.muasyarohDilaksanakan) parts.push('Muasyaroh')
+    if (imam.length > 0) parts.push(`Imam ${imam.join(', ')}`)
+    if (r.imamTarawihDilaksanakan) parts.push('Tarawih')
+    if (r.mengajarTpqDilaksanakan) parts.push('TPQ')
+    if (r.ngajiKupingDilaksanakan) parts.push('Ngaji Kuping')
+    if (r.kuliahSubuhDilaksanakan) parts.push('Kuliah Shubuh')
+    if (r.ziarahMakamDilaksanakan) parts.push('Ziarah')
+    if (r.baktiSosialDilaksanakan) parts.push('Bakti Sosial')
+    if (r.kegiatanPositifLain) parts.push(`Positif: ${r.kegiatanPositifLain}`)
+    if (r.adaKendala) parts.push(`Kendala: ${r.kendalaCatatan ?? '-'}`)
+    return {
+      id: r.id,
+      delegasiId: r.delegasiId,
+      tanggal: r.tanggal.toISOString(),
+      ringkasan: parts.length > 0 ? parts.join(' · ') : 'Belum ada kegiatan tercatat',
+    }
+  })
+}
+
 export async function createDelegasi(input: DelegasiBaruInput, db: FreshDb = freshPrisma) {
   return db.delegasiSafariRamadan.create({ data: input })
 }

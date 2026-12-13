@@ -1,6 +1,6 @@
 // modules/fresh-start/application/laporan-service.test.ts
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { saveLaporan1, saveLaporan2, findLaporan, listLaporan } from "./laporan-service";
+import { saveLaporan1, saveLaporan2, findLaporan, listLaporan, listSemuaLaporan } from "./laporan-service";
 import { freshPrisma } from "@/modules/fresh-start/infrastructure/fresh-prisma";
 import type { LaporanInput } from "@/modules/fresh-start/domain/laporan.schema";
 
@@ -129,6 +129,26 @@ describe("laporan-service", () => {
     expect(detail?.nilai.jumlahDelegasiQodlo).toBe(2);
     expect(detail?.nilai.titikMukim).toBe("Balai desa");
     expect(detail?.updatedAt).toEqual(updatedAt);
+  });
+
+  it("listSemuaLaporan memetakan nomor model dan mengurutkan terbaru dulu", async () => {
+    // Arrange
+    const store = freshPrisma as unknown as Record<string, { findMany: ReturnType<typeof vi.fn> }>;
+    const baris = (id: string, updatedAt: string) => ({
+      id, periode: "1448H", status: "DIKIRIM", panitiaSafariDaerahId: "p1", updatedAt: new Date(updatedAt),
+    });
+    store.laporanSafariI.findMany.mockResolvedValue([baris("a", "2026-12-09T00:00:00.000Z")]);
+    store.laporanSafariII.findMany.mockResolvedValue([baris("b", "2026-12-11T00:00:00.000Z")]);
+    store.laporanSafariIII.findMany.mockResolvedValue([]);
+    store.laporanSafariIV.findMany.mockResolvedValue([]);
+    store.laporanSafariV.findMany.mockResolvedValue([]);
+
+    // Act
+    const result = await listSemuaLaporan();
+
+    // Assert
+    expect(result.map((r) => `${r.nomor}:${r.id}`)).toEqual(["2:b", "1:a"]);
+    expect(result[0].updatedAt).toBe("2026-12-11T00:00:00.000Z");
   });
 
   it("findLaporan memfilter panitia bila diberikan (kunci komposit unik)", async () => {
