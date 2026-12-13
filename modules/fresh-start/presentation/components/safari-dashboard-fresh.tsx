@@ -13,6 +13,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { KepanitiaanRingkasan, JurnalRingkasanItem } from '@/modules/fresh-start/application/jurnal-service'
 import { ambilJurnalDelegasiAction, ambilLaporanPanitiaAction } from '@/modules/fresh-start/presentation/actions/dialog-view.action'
 import type { LaporanRingkasanItem } from '@/modules/fresh-start/application/laporan-service'
@@ -282,16 +284,16 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
         />
       )}
 
-      <Dialog open={delegasiTerpilih !== null} onOpenChange={(open) => { if (!open) setDelegasiTerpilih(null) }}>
-        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>Jurnal: {delegasiTerpilih?.nama}</DialogTitle>
-            <DialogDescription>
+      <Sheet open={delegasiTerpilih !== null} onOpenChange={(open) => { if (!open) setDelegasiTerpilih(null) }}>
+        <SheetContent side="right" className="w-full overflow-y-auto data-[side=right]:sm:max-w-2xl">
+          <SheetHeader>
+            <SheetTitle>Jurnal: {delegasiTerpilih?.nama}</SheetTitle>
+            <SheetDescription>
               {delegasiTerpilih?.safariDaerah} · {delegasiTerpilih?.pondok} · Kamar {delegasiTerpilih?.kamar}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            </SheetDescription>
+          </SheetHeader>
+          <div className="space-y-3 px-6 pb-6">
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               <div className="rounded-xl border bg-background/70 p-3">
                 <p className="text-xs text-muted-foreground">Hari Terisi</p>
                 <p className="mt-1 text-xl font-bold tabular-nums">{kpiJurnal.hariTerisi}</p>
@@ -320,23 +322,33 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
             </div>
           </div>
           {jurnalLoading ? (
-            <p className="py-4 text-sm text-muted-foreground">Memuat jurnal...</p>
+            <p className="px-6 pb-6 text-sm text-muted-foreground">Memuat jurnal...</p>
           ) : jurnalTerpilih.length === 0 ? (
-            <p className="py-4 text-sm text-muted-foreground">Belum ada jurnal masuk untuk delegasi ini.</p>
+            <p className="px-6 pb-6 text-sm text-muted-foreground">Belum ada jurnal masuk untuk delegasi ini.</p>
           ) : (
-            <ul className="divide-y">
-              {jurnalTerpilih.map((j) => (
-                <li key={j.id} className="py-3">
-                  <p className="text-sm font-medium">
-                    {new Date(j.tanggal).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-                  </p>
-                  <p className="mt-0.5 text-sm text-muted-foreground">{j.ringkasan}</p>
-                </li>
+            <div className="space-y-2 px-6 pb-6">
+              {jurnalTerpilih.map((j, idx) => (
+                <details key={j.id} className="rounded-lg border p-3" open={idx === 0}>
+                  <summary className="cursor-pointer">
+                    <span className="text-sm font-medium">
+                      {new Date(j.tanggal).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+                    </span>
+                    <span className="mt-0.5 block text-sm text-muted-foreground">{j.ringkasan}</span>
+                  </summary>
+                  <dl className="mt-3 space-y-1.5 border-t pt-3">
+                    {j.rincian.map((r) => (
+                      <div key={r.label} className="flex gap-2 text-sm">
+                        <dt className="w-36 shrink-0 text-muted-foreground">{r.label}</dt>
+                        <dd className="min-w-0">{r.isi}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </details>
               ))}
-            </ul>
+            </div>
           )}
-        </DialogContent>
-      </Dialog>
+        </SheetContent>
+      </Sheet>
 
       <Dialog open={panitiaTerpilih !== null} onOpenChange={(open) => { if (!open) setPanitiaTerpilih(null) }}>
         <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
@@ -380,29 +392,46 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
           ) : laporanTerpilih.length === 0 ? (
             <p className="py-4 text-sm text-muted-foreground">Belum ada laporan masuk untuk kepanitiaan ini.</p>
           ) : (
-            <ul className="divide-y">
-              {laporanTerpilih.map((l) => (
-                <li key={l.id} className="flex items-center justify-between gap-3 py-3">
-                  <div>
-                    <p className="text-sm font-medium">Laporan {ROMAWI[l.nomor]} · {l.periode}</p>
-                    <p className="text-xs text-muted-foreground">
-                      Terakhir diubah {new Date(l.updatedAt).toLocaleString('id-ID')}
-                    </p>
-                  </div>
-                  <span className="flex items-center gap-3">
-                    <Badge variant={STATUS_VARIANT[l.status]} className="font-semibold whitespace-nowrap">
-                      {STATUS_LABEL[l.status]}
-                    </Badge>
-                    <Link
-                      href={`/dashboard/fresh/laporan/${l.nomor}/${encodeURIComponent(l.periode)}?panitia=${l.panitiaSafariDaerahId}`}
-                      className="whitespace-nowrap underline"
-                    >
-                      Review
-                    </Link>
-                  </span>
-                </li>
+            <Tabs defaultValue={String(laporanTerpilih[0].nomor)}>
+              <TabsList>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <TabsTrigger key={n} value={String(n)} disabled={!laporanTerpilih.some((l) => l.nomor === n)}>
+                    {ROMAWI[n]}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <TabsContent key={n} value={String(n)}>
+                  {laporanTerpilih.filter((l) => l.nomor === n).length === 0 ? (
+                    <p className="py-3 text-sm text-muted-foreground">Belum ada Laporan {ROMAWI[n]} untuk kepanitiaan ini.</p>
+                  ) : (
+                    <ul className="divide-y">
+                      {laporanTerpilih.filter((l) => l.nomor === n).map((l) => (
+                        <li key={l.id} className="flex items-center justify-between gap-3 py-3">
+                          <div>
+                            <p className="text-sm font-medium">Laporan {ROMAWI[l.nomor]} · {l.periode}</p>
+                            <p className="text-xs text-muted-foreground">
+                              Terakhir diubah {new Date(l.updatedAt).toLocaleString('id-ID')}
+                            </p>
+                          </div>
+                          <span className="flex items-center gap-3">
+                            <Badge variant={STATUS_VARIANT[l.status]} className="font-semibold whitespace-nowrap">
+                              {STATUS_LABEL[l.status]}
+                            </Badge>
+                            <Link
+                              href={`/dashboard/fresh/laporan/${l.nomor}/${encodeURIComponent(l.periode)}?panitia=${l.panitiaSafariDaerahId}`}
+                              className="whitespace-nowrap underline"
+                            >
+                              Review
+                            </Link>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </TabsContent>
               ))}
-            </ul>
+            </Tabs>
           )}
         </DialogContent>
       </Dialog>

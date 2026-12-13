@@ -65,9 +65,9 @@ describe("getRingkasanSafari", () => {
         findMany: vi.fn(async () => [
           {
             id: "j1", delegasiId: "d1", tanggal: new Date("2026-12-10T00:00:00.000Z"),
-            kultumDilaksanakan: true, muasyarohDilaksanakan: false,
+            kultumDilaksanakan: true, kultumIsi: "Tausiyah", kultumJumlahJamaah: 12, muasyarohDilaksanakan: false, muasyarohCatatan: null,
             imamSubuh: true, imamDzuhur: false, imamAshar: false, imamMaghrib: true, imamIsya: false,
-            imamTarawihDilaksanakan: false, mengajarTpqDilaksanakan: true,
+            imamTarawihDilaksanakan: false, mengajarTpqDilaksanakan: true, pelajaranTpq: "Aqidah", jumlahSantriTpq: 5,
             ngajiKupingDilaksanakan: false, kuliahSubuhDilaksanakan: false,
             ziarahMakamDilaksanakan: false, baktiSosialDilaksanakan: false,
             kegiatanPositifLain: "Gotong royong", adaKendala: true, kendalaCatatan: "Hujan",
@@ -81,12 +81,14 @@ describe("getRingkasanSafari", () => {
 
     // Assert
     expect(result[0].ringkasan).toBe("Kultum · Imam Shubuh, Maghrib · TPQ · Positif: Gotong royong · Kendala: Hujan");
+    expect(result[0].rincian).toContainEqual({ label: "Kultum", isi: "Tausiyah · 12 jamaah" });
+    expect(result[0].rincian).toContainEqual({ label: "Mengajar TPQ", isi: "Aqidah · 5 santri" });
     expect(result[0].tanggal).toBe("2026-12-10T00:00:00.000Z");
   });
 
   it("listJurnalDelegasi memfilter delegasi itu saja dengan batas 30", async () => {
     // Arrange
-    const findMany = vi.fn(async (..._args: unknown[]) => []);
+    const findMany = vi.fn(async (...args: unknown[]) => { void args; return [] });
     const db = { jurnalHarianSafariRamadan: { findMany } } as unknown as FreshDb;
 
     // Act

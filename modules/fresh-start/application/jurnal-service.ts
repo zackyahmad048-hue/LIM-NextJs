@@ -301,6 +301,7 @@ export interface JurnalRingkasanItem {
   delegasiId: string
   tanggal: string
   ringkasan: string
+  rincian: Array<{ label: string; isi: string }>
 }
 
 // Semua jurnal (terbaru dulu) diringkas satu baris per entri untuk dialog.
@@ -315,12 +316,12 @@ async function queryJurnalRingkasan(
     ...(take ? { take } : {}),
     select: {
       id: true, delegasiId: true, tanggal: true,
-      kultumDilaksanakan: true, muasyarohDilaksanakan: true,
+      kultumDilaksanakan: true, kultumIsi: true, kultumJumlahJamaah: true, muasyarohDilaksanakan: true, muasyarohCatatan: true,
       imamSubuh: true, imamDzuhur: true, imamAshar: true, imamMaghrib: true, imamIsya: true,
-      imamTarawihDilaksanakan: true, mengajarTpqDilaksanakan: true,
-      ngajiKupingDilaksanakan: true, kuliahSubuhDilaksanakan: true,
-      ziarahMakamDilaksanakan: true, baktiSosialDilaksanakan: true,
-      kegiatanPositifLain: true, adaKendala: true, kendalaCatatan: true,
+      imamTarawihDilaksanakan: true, mengajarTpqDilaksanakan: true, pelajaranTpq: true, jumlahSantriTpq: true,
+      ngajiKupingDilaksanakan: true, ngajiKupingMateri: true, kuliahSubuhDilaksanakan: true, kulsubIsi: true,
+      ziarahMakamDilaksanakan: true, ziarahCatatan: true, baktiSosialDilaksanakan: true, baktiSosialCatatan: true,
+      kegiatanPositifLain: true, adaKendala: true, kendalaCatatan: true, catatanUmum: true,
     },
     orderBy: { tanggal: 'desc' },
   })
@@ -342,11 +343,33 @@ async function queryJurnalRingkasan(
     if (r.baktiSosialDilaksanakan) parts.push('Bakti Sosial')
     if (r.kegiatanPositifLain) parts.push(`Positif: ${r.kegiatanPositifLain}`)
     if (r.adaKendala) parts.push(`Kendala: ${r.kendalaCatatan ?? '-'}`)
+
+    const rincian: JurnalRingkasanItem['rincian'] = []
+    if (r.kultumDilaksanakan) {
+      const isi = [r.kultumIsi, r.kultumJumlahJamaah ? `${r.kultumJumlahJamaah} jamaah` : null].filter(Boolean).join(' · ')
+      rincian.push({ label: 'Kultum', isi: isi || '-' })
+    }
+    if (r.muasyarohDilaksanakan) rincian.push({ label: 'Muasyaroh', isi: r.muasyarohCatatan || '-' })
+    if (imam.length > 0) rincian.push({ label: 'Imam', isi: imam.join(', ') })
+    if (r.imamTarawihDilaksanakan) rincian.push({ label: 'Imam Tarawih', isi: 'Dilaksanakan' })
+    if (r.mengajarTpqDilaksanakan) {
+      const isi = [r.pelajaranTpq, r.jumlahSantriTpq ? `${r.jumlahSantriTpq} santri` : null].filter(Boolean).join(' · ')
+      rincian.push({ label: 'Mengajar TPQ', isi: isi || '-' })
+    }
+    if (r.ngajiKupingDilaksanakan) rincian.push({ label: 'Ngaji Kuping', isi: r.ngajiKupingMateri || '-' })
+    if (r.kuliahSubuhDilaksanakan) rincian.push({ label: 'Kuliah Shubuh', isi: r.kulsubIsi || '-' })
+    if (r.ziarahMakamDilaksanakan) rincian.push({ label: 'Ziarah Makam', isi: r.ziarahCatatan || '-' })
+    if (r.baktiSosialDilaksanakan) rincian.push({ label: 'Bakti Sosial', isi: r.baktiSosialCatatan || '-' })
+    if (r.kegiatanPositifLain) rincian.push({ label: 'Kegiatan Positif Lain', isi: r.kegiatanPositifLain })
+    if (r.adaKendala) rincian.push({ label: 'Kendala', isi: r.kendalaCatatan || '-' })
+    if (r.catatanUmum) rincian.push({ label: 'Catatan', isi: r.catatanUmum })
+
     return {
       id: r.id,
       delegasiId: r.delegasiId,
       tanggal: r.tanggal.toISOString(),
       ringkasan: parts.length > 0 ? parts.join(' · ') : 'Belum ada kegiatan tercatat',
+      rincian,
     }
   })
 }
