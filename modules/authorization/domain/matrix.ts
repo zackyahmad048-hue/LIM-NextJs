@@ -104,7 +104,7 @@ export function xLimAuthForWk(action: PermissionAction): XLimAuth {
 // --- Safari ---
 export const safariMatrix: ModuleMatrix = {
   'safari:manage': {
-    roles: ['OWNER', 'ADMIN_BIDANG_SAFARI'],
+    roles: ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI'],
     scope: 'global',
     actions: ['read', 'create', 'update', 'delete', 'approve'],
   },
@@ -116,7 +116,7 @@ export const safariMatrix: ModuleMatrix = {
   'safari:panitia': {
     roles: ['PANITIA_SAFARI_DAERAH'],
     scope: 'pc',
-    actions: ['read', 'approve'],
+    actions: ['read', 'create', 'update', 'approve'],
   },
   'safari:delegasi': {
     roles: ['DELEGASI_SAFARI_DAERAH'],
@@ -126,15 +126,15 @@ export const safariMatrix: ModuleMatrix = {
 }
 
 export function getSafariActionsForRole(role: Role): PermissionAction[] {
-  if (role === 'OWNER' || role === 'ADMIN_BIDANG_SAFARI') return ['read', 'create', 'update', 'delete', 'approve']
+  if (role === 'OWNER' || role === 'ADMIN_SEKRETARIAT' || role === 'ADMIN_BIDANG_SAFARI') return ['read', 'create', 'update', 'delete', 'approve']
   if (role === 'PW' || role === 'PC') return ['read', 'create', 'update', 'approve']
-  if (role === 'PANITIA_SAFARI_DAERAH') return ['read', 'approve']
+  if (role === 'PANITIA_SAFARI_DAERAH') return ['read', 'create', 'update', 'approve']
   if (role === 'DELEGASI_SAFARI_DAERAH') return ['read', 'create', 'update']
   return []
 }
 
 export function xLimAuthForSafari(action: PermissionAction): XLimAuth {
-  const manage: Role[] = ['OWNER', 'ADMIN_BIDANG_SAFARI']
+  const manage: Role[] = ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI']
   const wilayah: Role[] = ['PW', 'PC']
   const panitia: Role[] = ['PANITIA_SAFARI_DAERAH']
   const delegasi: Role[] = ['DELEGASI_SAFARI_DAERAH']
@@ -142,7 +142,7 @@ export function xLimAuthForSafari(action: PermissionAction): XLimAuth {
     return { roles: [...manage, ...wilayah, ...panitia, ...delegasi], scope: 'global', permissions: ['safari:read'] }
   }
   if (action === 'create' || action === 'update') {
-    return { roles: [...manage, ...wilayah, ...delegasi], scope: 'global', permissions: ['safari:write'] }
+    return { roles: [...manage, ...wilayah, ...panitia, ...delegasi], scope: 'global', permissions: ['safari:write'] }
   }
   if (action === 'approve') {
     return { roles: [...manage, ...wilayah, ...panitia], scope: 'global', permissions: ['safari:write'] }

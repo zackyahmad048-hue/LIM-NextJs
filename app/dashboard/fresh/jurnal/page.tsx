@@ -1,6 +1,6 @@
 import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
-import { getSession } from '@/lib/auth'
+import { getSession, withModuleGuard } from '@/lib/auth'
 import { listJurnalHarian, listDelegasi, type PilihanJurnal } from '@/modules/fresh-start/application/jurnal-service'
 import { listPanitiaSafari } from '@/modules/fresh-start/application/laporan-service'
 import { findAkunByEmail } from '@/modules/fresh-start/application/akun-service'
@@ -12,6 +12,11 @@ import { RosterTable } from '@/modules/fresh-start/presentation/components/roste
 import { runWithFreshActor } from '@/modules/fresh-start/infrastructure/fresh-actor'
 
 export default async function JurnalPage({ searchParams }: { searchParams: Promise<{ tanggal: string }> }) {
+  const allowed = await withModuleGuard('safari', 'read', async () => true)
+  if (allowed === null) {
+    return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
+  }
+
   const session = await getSession()
   if (!session) return <EmptyState title="Tidak ada akses" description="Anda harus masuk terlebih dahulu." />
 

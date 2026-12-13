@@ -5565,6 +5565,7 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
@@ -5716,9 +5717,11 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
+            "PANITIA_SAFARI_DAERAH",
             "DELEGASI_SAFARI_DAERAH"
           ],
           "scope": "global",
@@ -5817,6 +5820,7 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
@@ -5918,9 +5922,11 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
+            "PANITIA_SAFARI_DAERAH",
             "DELEGASI_SAFARI_DAERAH"
           ],
           "scope": "global",
@@ -6039,6 +6045,7 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
@@ -6190,9 +6197,11 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
+            "PANITIA_SAFARI_DAERAH",
             "DELEGASI_SAFARI_DAERAH"
           ],
           "scope": "global",
@@ -6291,6 +6300,7 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
@@ -6392,9 +6402,11 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
+            "PANITIA_SAFARI_DAERAH",
             "DELEGASI_SAFARI_DAERAH"
           ],
           "scope": "global",
@@ -6513,6 +6525,7 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
@@ -6664,9 +6677,11 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
+            "PANITIA_SAFARI_DAERAH",
             "DELEGASI_SAFARI_DAERAH"
           ],
           "scope": "global",
@@ -6775,6 +6790,7 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
@@ -6878,6 +6894,7 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
@@ -7030,9 +7047,11 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
+            "PANITIA_SAFARI_DAERAH",
             "DELEGASI_SAFARI_DAERAH"
           ],
           "scope": "global",
@@ -7142,6 +7161,7 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
@@ -7268,6 +7288,7 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
@@ -7419,9 +7440,11 @@
         "x-lim-auth": {
           "roles": [
             "OWNER",
+            "ADMIN_SEKRETARIAT",
             "ADMIN_BIDANG_SAFARI",
             "PW",
             "PC",
+            "PANITIA_SAFARI_DAERAH",
             "DELEGASI_SAFARI_DAERAH"
           ],
           "scope": "global",

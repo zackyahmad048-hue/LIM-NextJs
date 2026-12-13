@@ -1,7 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { getSession } from '@/lib/auth'
+import { getSession, authorizePage } from '@/lib/auth'
 import { jurnalSchema, jurnalDariFormData, profilDelegasiSchema } from '@/modules/fresh-start/domain/jurnal.schema'
 import { upsertJurnal, createDelegasi, findDelegasiById } from '@/modules/fresh-start/application/jurnal-service'
 import { panitiaYangBolehDiisi } from '@/modules/fresh-start/application/panitia-akses'
@@ -16,6 +16,9 @@ export async function upsertJurnalAction(
 ): Promise<LaporanFormState> {
   const session = await getSession()
   if (!session) return { ok: false, message: 'Anda harus masuk terlebih dahulu.' }
+
+  const decision = await authorizePage(session, 'safari', 'create')
+  if (!decision.allowed) return { ok: false, message: 'Anda tidak memiliki izin untuk mengisi jurnal safari.' }
 
   const input = jurnalDariFormData(Object.fromEntries(formData))
 
@@ -59,6 +62,9 @@ export async function tambahDelegasiAction(
 ): Promise<LaporanFormState> {
   const session = await getSession()
   if (!session) return { ok: false, message: 'Anda harus masuk terlebih dahulu.' }
+
+  const decision = await authorizePage(session, 'safari', 'create')
+  if (!decision.allowed) return { ok: false, message: 'Anda tidak memiliki izin untuk membuat delegasi.' }
 
   const validasi = profilDelegasiSchema.safeParse(Object.fromEntries(formData))
   if (!validasi.success) {

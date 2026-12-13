@@ -645,6 +645,7 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
@@ -740,9 +741,11 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
+          - PANITIA_SAFARI_DAERAH
           - DELEGASI_SAFARI_DAERAH
         scope: global
         permissions:
@@ -800,6 +803,7 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
@@ -861,9 +865,11 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
+          - PANITIA_SAFARI_DAERAH
           - DELEGASI_SAFARI_DAERAH
         scope: global
         permissions:
@@ -933,6 +939,7 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
@@ -1028,9 +1035,11 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
+          - PANITIA_SAFARI_DAERAH
           - DELEGASI_SAFARI_DAERAH
         scope: global
         permissions:
@@ -1088,6 +1097,7 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
@@ -1149,9 +1159,11 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
+          - PANITIA_SAFARI_DAERAH
           - DELEGASI_SAFARI_DAERAH
         scope: global
         permissions:
@@ -1221,6 +1233,7 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
@@ -1316,9 +1329,11 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
+          - PANITIA_SAFARI_DAERAH
           - DELEGASI_SAFARI_DAERAH
         scope: global
         permissions:
@@ -1382,6 +1397,7 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
@@ -1444,6 +1460,7 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
@@ -1541,9 +1558,11 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
+          - PANITIA_SAFARI_DAERAH
           - DELEGASI_SAFARI_DAERAH
         scope: global
         permissions:
@@ -1608,6 +1627,7 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
@@ -1684,6 +1704,7 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
@@ -1779,9 +1800,11 @@ paths:
       x-lim-auth:
         roles:
           - OWNER
+          - ADMIN_SEKRETARIAT
           - ADMIN_BIDANG_SAFARI
           - PW
           - PC
+          - PANITIA_SAFARI_DAERAH
           - DELEGASI_SAFARI_DAERAH
         scope: global
         permissions:
