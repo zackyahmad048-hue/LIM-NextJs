@@ -118,6 +118,45 @@ export async function findLaporan(
   }
 }
 
+export interface LaporanRingkasanItem {
+  id: string
+  nomor: NomorLaporan
+  periode: string
+  status: LaporanRow['status']
+  panitiaSafariDaerahId: string
+  updatedAt: string
+}
+
+// Semua laporan I–V (untuk dialog per kepanitiaan), terbaru dulu.
+export async function listSemuaLaporan(db: FreshDb = freshPrisma): Promise<LaporanRingkasanItem[]> {
+  const select = {
+    id: true, periode: true, status: true, panitiaSafariDaerahId: true, updatedAt: true,
+  } as const
+  const orderBy = [{ updatedAt: 'desc' as const }]
+
+  const [r1, r2, r3, r4, r5] = await Promise.all([
+    db.laporanSafariI.findMany({ select, orderBy }),
+    db.laporanSafariII.findMany({ select, orderBy }),
+    db.laporanSafariIII.findMany({ select, orderBy }),
+    db.laporanSafariIV.findMany({ select, orderBy }),
+    db.laporanSafariV.findMany({ select, orderBy }),
+  ])
+
+  const petakan = (rows: typeof r1, nomor: NomorLaporan): LaporanRingkasanItem[] =>
+    rows.map((r) => ({
+      id: r.id,
+      nomor,
+      periode: r.periode,
+      status: r.status,
+      panitiaSafariDaerahId: r.panitiaSafariDaerahId,
+      updatedAt: r.updatedAt.toISOString(),
+    }))
+
+  return [
+    ...petakan(r1, 1), ...petakan(r2, 2), ...petakan(r3, 3), ...petakan(r4, 4), ...petakan(r5, 5),
+  ].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+}
+
 export async function saveLaporan1(input: LaporanInput<1>, createdById: string, db: FreshDb = freshPrisma) {
   const where = {
     panitiaSafariDaerahId_periode: {
