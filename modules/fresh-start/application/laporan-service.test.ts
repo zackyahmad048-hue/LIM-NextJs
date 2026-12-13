@@ -133,7 +133,7 @@ describe("laporan-service", () => {
     const store = freshPrisma as unknown as Record<string, { findMany: ReturnType<typeof vi.fn> }>;
     for (const key of ["laporanSafariI", "laporanSafariII", "laporanSafariIII", "laporanSafariIV", "laporanSafariV"]) {
       store[key].findMany.mockResolvedValue([
-        { id: key, periode: "1448H", status: "DRAFT", panitiaSafariDaerahId: "p1", updatedAt: new Date("2026-12-10T00:00:00.000Z") },
+        { id: key, periode: "1448H", status: "DRAFT", panitiaSafariDaerahId: "p1", updatedAt: new Date("2026-12-10T00:00:00.000Z"), jumlahDelegasiWajib: 2 },
       ]);
     }
 
@@ -142,6 +142,7 @@ describe("laporan-service", () => {
 
     // Assert
     expect(result.map((r) => r.nomor)).toEqual([1, 2, 3, 4, 5]);
+    expect(result[0].nilai.jumlahDelegasiWajib).toBe(2);
     const args = store.laporanSafariIII.findMany.mock.calls[0][0] as { where: Record<string, unknown> };
     expect(args.where).toEqual({ panitiaSafariDaerahId: "p1" });
   });
@@ -175,6 +176,7 @@ describe("laporan-service", () => {
     const store = freshPrisma as unknown as Record<string, { findMany: ReturnType<typeof vi.fn> }>;
     const baris = (id: string, updatedAt: string) => ({
       id, periode: "1448H", status: "DIKIRIM", panitiaSafariDaerahId: "p1", updatedAt: new Date(updatedAt),
+      jumlahDelegasiWajib: 2,
     });
     store.laporanSafariI.findMany.mockResolvedValue([baris("a", "2026-12-09T00:00:00.000Z")]);
     store.laporanSafariII.findMany.mockResolvedValue([baris("b", "2026-12-11T00:00:00.000Z")]);
