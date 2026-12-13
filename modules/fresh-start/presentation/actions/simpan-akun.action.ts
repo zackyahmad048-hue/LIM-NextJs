@@ -31,7 +31,9 @@ export async function simpanAkunAction(
         entityId: akun.id,
         metadata: {
           jenisAkun: validasi.data.jenisAkun,
+          userId: validasi.data.userId,
           panitiaSafariDaerahId: validasi.data.panitiaSafariDaerahId,
+          delegasiSafariRamadanId: validasi.data.delegasiSafariRamadanId,
         },
       }, db)
     })

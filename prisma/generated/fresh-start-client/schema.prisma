@@ -26,6 +26,7 @@ enum JenisAkun {
   ADMIN_SEKRETARIAT
   ADMIN_SAFARI_RAMADAN
   PANITIA_SAFARI_DAERAH
+  DELEGASI_SAFARI_RAMADAN
 }
 
 enum JenisPondok {
@@ -140,21 +141,26 @@ model DelegasiSafariRamadan {
   updatedAt             DateTime     @updatedAt
 
   panitiaSafariDaerah PanitiaSafariDaerah @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
+  akun                Akun?
 
   @@index([panitiaSafariDaerahId])
 }
 
-// Akun untuk panitia/admin/owner. Dipetakan ke email sesi login dan ke Panitia (Addendum 4).
+// Akun untuk panitia/admin/owner/delegasi. Email adalah kunci resolusi sesi; userId menautkan
+// ke User platform utama (format seed, lintas basis data tanpa FK) dan delegasi ke profilnya (Addendum 4).
 model Akun {
-  id                    String    @id @default(cuid())
-  nama                  String
-  email                 String    @unique
-  jenisAkun             JenisAkun
-  panitiaSafariDaerahId String?
-  createdAt             DateTime  @default(now())
-  updatedAt             DateTime  @updatedAt
+  id                      String    @id @default(cuid())
+  nama                    String
+  email                   String    @unique
+  userId                  String?   @unique
+  jenisAkun               JenisAkun
+  panitiaSafariDaerahId   String?
+  delegasiSafariRamadanId String?   @unique
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
 
-  panitiaSafariDaerah PanitiaSafariDaerah? @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
+  panitiaSafariDaerah   PanitiaSafariDaerah?   @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
+  delegasiSafariRamadan DelegasiSafariRamadan? @relation(fields: [delegasiSafariRamadanId], references: [id], onDelete: Restrict)
 
   @@index([panitiaSafariDaerahId])
 }

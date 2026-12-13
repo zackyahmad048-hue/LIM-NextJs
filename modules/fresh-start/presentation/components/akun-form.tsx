@@ -6,13 +6,16 @@ import { FieldError } from '@/components/forms/action-form'
 import type { LaporanFormState } from '@/modules/fresh-start/presentation/laporan-form.types'
 
 type PanitiaPilihan = { id: string; kodeIndeks: string; nama: string }
+type DelegasiPilihan = { id: string; namaDelegasi: string; kodeIndeks: string }
 
 export function AkunForm({
   action,
   panitia,
+  delegasi,
 }: {
   action: (state: LaporanFormState, formData: FormData) => Promise<LaporanFormState>
   panitia: PanitiaPilihan[]
+  delegasi: DelegasiPilihan[]
 }) {
   const [state, formAction, pending] = useActionState(action, { ok: false })
 
@@ -37,12 +40,18 @@ export function AkunForm({
           <FieldError errors={state.errors} name="email" />
         </div>
         <div className="space-y-1">
+          <label htmlFor="userId" className="text-sm font-medium">User ID user utama (wajib untuk akun delegasi)</label>
+          <input id="userId" name="userId" className="w-full rounded-md border bg-transparent px-3 py-2 text-sm" />
+          <FieldError errors={state.errors} name="userId" />
+        </div>
+        <div className="space-y-1">
           <label htmlFor="jenisAkun" className="text-sm font-medium">Jenis akun</label>
           <select id="jenisAkun" name="jenisAkun" className="w-full rounded-md border bg-transparent px-3 py-2 text-sm">
             <option value="PANITIA_SAFARI_DAERAH">Panitia Safari Daerah</option>
             <option value="ADMIN_SAFARI_RAMADAN">Admin Safari Ramadan</option>
             <option value="ADMIN_SEKRETARIAT">Admin Sekretariat</option>
             <option value="OWNER">Owner</option>
+            <option value="DELEGASI_SAFARI_RAMADAN">Akun Delegasi</option>
           </select>
           <FieldError errors={state.errors} name="jenisAkun" />
         </div>
@@ -55,6 +64,16 @@ export function AkunForm({
             ))}
           </select>
           <FieldError errors={state.errors} name="panitiaSafariDaerahId" />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="delegasiSafariRamadanId" className="text-sm font-medium">Profil delegasi (khusus akun delegasi)</label>
+          <select id="delegasiSafariRamadanId" name="delegasiSafariRamadanId" className="w-full rounded-md border bg-transparent px-3 py-2 text-sm">
+            <option value="">— tidak ada —</option>
+            {delegasi.map((item) => (
+              <option key={item.id} value={item.id}>{item.namaDelegasi} — {item.kodeIndeks}</option>
+            ))}
+          </select>
+          <FieldError errors={state.errors} name="delegasiSafariRamadanId" />
         </div>
       </div>
       <Button type="submit" disabled={pending}>{pending ? 'Menyimpan…' : 'Simpan Akun'}</Button>

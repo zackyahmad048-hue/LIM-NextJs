@@ -6,7 +6,7 @@ import type { SimpanAkunInput } from '@/modules/fresh-start/domain/akun.schema'
 export async function findAkunByEmail(email: string, db: FreshDb = freshPrisma) {
   return db.akun.findUnique({
     where: { email: email.trim().toLowerCase() },
-    select: { id: true, nama: true, email: true, jenisAkun: true, panitiaSafariDaerahId: true },
+    select: { id: true, nama: true, email: true, userId: true, jenisAkun: true, panitiaSafariDaerahId: true, delegasiSafariRamadanId: true },
   })
 }
 
@@ -17,16 +17,41 @@ export async function listAkun(db: FreshDb = freshPrisma) {
       id: true,
       nama: true,
       email: true,
+      userId: true,
       jenisAkun: true,
       panitiaSafariDaerah: { select: { kodeIndeks: true, nama: true } },
+      delegasiSafariRamadan: { select: { namaDelegasi: true } },
     },
   })
 }
 
+export async function findAkunByUserId(userId: string, db: FreshDb = freshPrisma) {
+  return db.akun.findUnique({
+    where: { userId: userId.trim() },
+    select: { id: true, nama: true, email: true, userId: true, jenisAkun: true, panitiaSafariDaerahId: true, delegasiSafariRamadanId: true },
+  })
+}
+
 export async function simpanAkun(input: SimpanAkunInput, db: FreshDb = freshPrisma) {
+  if (input.delegasiSafariRamadanId) {
+    const delegasi = await db.delegasiSafariRamadan.findUnique({
+      where: { id: input.delegasiSafariRamadanId },
+      select: { panitiaSafariDaerahId: true },
+    })
+    if (!delegasi) throw new Error('Profil delegasi tidak ditemukan.')
+    if (delegasi.panitiaSafariDaerahId !== input.panitiaSafariDaerahId) {
+      throw new Error('Panitia akun delegasi harus sama dengan panitia profil delegasi.')
+    }
+  }
   return db.akun.upsert({
     where: { email: input.email },
     create: input,
-    update: { nama: input.nama, jenisAkun: input.jenisAkun, panitiaSafariDaerahId: input.panitiaSafariDaerahId },
+    update: {
+      nama: input.nama,
+      userId: input.userId,
+      jenisAkun: input.jenisAkun,
+      panitiaSafariDaerahId: input.panitiaSafariDaerahId,
+      delegasiSafariRamadanId: input.delegasiSafariRamadanId,
+    },
   })
 }

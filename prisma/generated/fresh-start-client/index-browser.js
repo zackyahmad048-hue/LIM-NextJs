@@ -188,8 +188,10 @@ exports.Prisma.AkunScalarFieldEnum = {
   id: 'id',
   nama: 'nama',
   email: 'email',
+  userId: 'userId',
   jenisAkun: 'jenisAkun',
   panitiaSafariDaerahId: 'panitiaSafariDaerahId',
+  delegasiSafariRamadanId: 'delegasiSafariRamadanId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -381,7 +383,8 @@ exports.JenisAkun = exports.$Enums.JenisAkun = {
   OWNER: 'OWNER',
   ADMIN_SEKRETARIAT: 'ADMIN_SEKRETARIAT',
   ADMIN_SAFARI_RAMADAN: 'ADMIN_SAFARI_RAMADAN',
-  PANITIA_SAFARI_DAERAH: 'PANITIA_SAFARI_DAERAH'
+  PANITIA_SAFARI_DAERAH: 'PANITIA_SAFARI_DAERAH',
+  DELEGASI_SAFARI_RAMADAN: 'DELEGASI_SAFARI_RAMADAN'
 };
 
 exports.StatusLaporanSafari = exports.$Enums.StatusLaporanSafari = {

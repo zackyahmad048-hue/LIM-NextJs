@@ -92,7 +92,8 @@ export const JenisAkun: {
   OWNER: 'OWNER',
   ADMIN_SEKRETARIAT: 'ADMIN_SEKRETARIAT',
   ADMIN_SAFARI_RAMADAN: 'ADMIN_SAFARI_RAMADAN',
-  PANITIA_SAFARI_DAERAH: 'PANITIA_SAFARI_DAERAH'
+  PANITIA_SAFARI_DAERAH: 'PANITIA_SAFARI_DAERAH',
+  DELEGASI_SAFARI_RAMADAN: 'DELEGASI_SAFARI_RAMADAN'
 };
 
 export type JenisAkun = (typeof JenisAkun)[keyof typeof JenisAkun]
@@ -6134,6 +6135,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
+    akun?: boolean | DelegasiSafariRamadan$akunArgs<ExtArgs>
   }, ExtArgs["result"]["delegasiSafariRamadan"]>
 
   export type DelegasiSafariRamadanSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -6204,6 +6206,7 @@ export namespace Prisma {
   export type DelegasiSafariRamadanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "namaDelegasi" | "panitiaSafariDaerahId" | "titikDakwah" | "titikMukim" | "namaMediator" | "asalDaerah" | "jenisPondok" | "himpunanPelajar" | "unitPondok" | "kamar" | "dusun" | "rtRw" | "desa" | "kecamatan" | "kabupatenKota" | "createdAt" | "updatedAt", ExtArgs["result"]["delegasiSafariRamadan"]>
   export type DelegasiSafariRamadanInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
+    akun?: boolean | DelegasiSafariRamadan$akunArgs<ExtArgs>
   }
   export type DelegasiSafariRamadanIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     panitiaSafariDaerah?: boolean | PanitiaSafariDaerahDefaultArgs<ExtArgs>
@@ -6216,6 +6219,7 @@ export namespace Prisma {
     name: "DelegasiSafariRamadan"
     objects: {
       panitiaSafariDaerah: Prisma.$PanitiaSafariDaerahPayload<ExtArgs>
+      akun: Prisma.$AkunPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6631,6 +6635,7 @@ export namespace Prisma {
   export interface Prisma__DelegasiSafariRamadanClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     panitiaSafariDaerah<T extends PanitiaSafariDaerahDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerahDefaultArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    akun<T extends DelegasiSafariRamadan$akunArgs<ExtArgs> = {}>(args?: Subset<T, DelegasiSafariRamadan$akunArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7074,6 +7079,25 @@ export namespace Prisma {
   }
 
   /**
+   * DelegasiSafariRamadan.akun
+   */
+  export type DelegasiSafariRamadan$akunArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Akun
+     */
+    select?: AkunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Akun
+     */
+    omit?: AkunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AkunInclude<ExtArgs> | null
+    where?: AkunWhereInput
+  }
+
+  /**
    * DelegasiSafariRamadan without action
    */
   export type DelegasiSafariRamadanDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7106,8 +7130,10 @@ export namespace Prisma {
     id: string | null
     nama: string | null
     email: string | null
+    userId: string | null
     jenisAkun: $Enums.JenisAkun | null
     panitiaSafariDaerahId: string | null
+    delegasiSafariRamadanId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7116,8 +7142,10 @@ export namespace Prisma {
     id: string | null
     nama: string | null
     email: string | null
+    userId: string | null
     jenisAkun: $Enums.JenisAkun | null
     panitiaSafariDaerahId: string | null
+    delegasiSafariRamadanId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7126,8 +7154,10 @@ export namespace Prisma {
     id: number
     nama: number
     email: number
+    userId: number
     jenisAkun: number
     panitiaSafariDaerahId: number
+    delegasiSafariRamadanId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -7138,8 +7168,10 @@ export namespace Prisma {
     id?: true
     nama?: true
     email?: true
+    userId?: true
     jenisAkun?: true
     panitiaSafariDaerahId?: true
+    delegasiSafariRamadanId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7148,8 +7180,10 @@ export namespace Prisma {
     id?: true
     nama?: true
     email?: true
+    userId?: true
     jenisAkun?: true
     panitiaSafariDaerahId?: true
+    delegasiSafariRamadanId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7158,8 +7192,10 @@ export namespace Prisma {
     id?: true
     nama?: true
     email?: true
+    userId?: true
     jenisAkun?: true
     panitiaSafariDaerahId?: true
+    delegasiSafariRamadanId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -7241,8 +7277,10 @@ export namespace Prisma {
     id: string
     nama: string
     email: string
+    userId: string | null
     jenisAkun: $Enums.JenisAkun
     panitiaSafariDaerahId: string | null
+    delegasiSafariRamadanId: string | null
     createdAt: Date
     updatedAt: Date
     _count: AkunCountAggregateOutputType | null
@@ -7268,67 +7306,84 @@ export namespace Prisma {
     id?: boolean
     nama?: boolean
     email?: boolean
+    userId?: boolean
     jenisAkun?: boolean
     panitiaSafariDaerahId?: boolean
+    delegasiSafariRamadanId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | Akun$panitiaSafariDaerahArgs<ExtArgs>
+    delegasiSafariRamadan?: boolean | Akun$delegasiSafariRamadanArgs<ExtArgs>
   }, ExtArgs["result"]["akun"]>
 
   export type AkunSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     nama?: boolean
     email?: boolean
+    userId?: boolean
     jenisAkun?: boolean
     panitiaSafariDaerahId?: boolean
+    delegasiSafariRamadanId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | Akun$panitiaSafariDaerahArgs<ExtArgs>
+    delegasiSafariRamadan?: boolean | Akun$delegasiSafariRamadanArgs<ExtArgs>
   }, ExtArgs["result"]["akun"]>
 
   export type AkunSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     nama?: boolean
     email?: boolean
+    userId?: boolean
     jenisAkun?: boolean
     panitiaSafariDaerahId?: boolean
+    delegasiSafariRamadanId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     panitiaSafariDaerah?: boolean | Akun$panitiaSafariDaerahArgs<ExtArgs>
+    delegasiSafariRamadan?: boolean | Akun$delegasiSafariRamadanArgs<ExtArgs>
   }, ExtArgs["result"]["akun"]>
 
   export type AkunSelectScalar = {
     id?: boolean
     nama?: boolean
     email?: boolean
+    userId?: boolean
     jenisAkun?: boolean
     panitiaSafariDaerahId?: boolean
+    delegasiSafariRamadanId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AkunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nama" | "email" | "jenisAkun" | "panitiaSafariDaerahId" | "createdAt" | "updatedAt", ExtArgs["result"]["akun"]>
+  export type AkunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nama" | "email" | "userId" | "jenisAkun" | "panitiaSafariDaerahId" | "delegasiSafariRamadanId" | "createdAt" | "updatedAt", ExtArgs["result"]["akun"]>
   export type AkunInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     panitiaSafariDaerah?: boolean | Akun$panitiaSafariDaerahArgs<ExtArgs>
+    delegasiSafariRamadan?: boolean | Akun$delegasiSafariRamadanArgs<ExtArgs>
   }
   export type AkunIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     panitiaSafariDaerah?: boolean | Akun$panitiaSafariDaerahArgs<ExtArgs>
+    delegasiSafariRamadan?: boolean | Akun$delegasiSafariRamadanArgs<ExtArgs>
   }
   export type AkunIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     panitiaSafariDaerah?: boolean | Akun$panitiaSafariDaerahArgs<ExtArgs>
+    delegasiSafariRamadan?: boolean | Akun$delegasiSafariRamadanArgs<ExtArgs>
   }
 
   export type $AkunPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Akun"
     objects: {
       panitiaSafariDaerah: Prisma.$PanitiaSafariDaerahPayload<ExtArgs> | null
+      delegasiSafariRamadan: Prisma.$DelegasiSafariRamadanPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       nama: string
       email: string
+      userId: string | null
       jenisAkun: $Enums.JenisAkun
       panitiaSafariDaerahId: string | null
+      delegasiSafariRamadanId: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["akun"]>
@@ -7726,6 +7781,7 @@ export namespace Prisma {
   export interface Prisma__AkunClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     panitiaSafariDaerah<T extends Akun$panitiaSafariDaerahArgs<ExtArgs> = {}>(args?: Subset<T, Akun$panitiaSafariDaerahArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    delegasiSafariRamadan<T extends Akun$delegasiSafariRamadanArgs<ExtArgs> = {}>(args?: Subset<T, Akun$delegasiSafariRamadanArgs<ExtArgs>>): Prisma__DelegasiSafariRamadanClient<$Result.GetResult<Prisma.$DelegasiSafariRamadanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7758,8 +7814,10 @@ export namespace Prisma {
     readonly id: FieldRef<"Akun", 'String'>
     readonly nama: FieldRef<"Akun", 'String'>
     readonly email: FieldRef<"Akun", 'String'>
+    readonly userId: FieldRef<"Akun", 'String'>
     readonly jenisAkun: FieldRef<"Akun", 'JenisAkun'>
     readonly panitiaSafariDaerahId: FieldRef<"Akun", 'String'>
+    readonly delegasiSafariRamadanId: FieldRef<"Akun", 'String'>
     readonly createdAt: FieldRef<"Akun", 'DateTime'>
     readonly updatedAt: FieldRef<"Akun", 'DateTime'>
   }
@@ -8174,6 +8232,25 @@ export namespace Prisma {
      */
     include?: PanitiaSafariDaerahInclude<ExtArgs> | null
     where?: PanitiaSafariDaerahWhereInput
+  }
+
+  /**
+   * Akun.delegasiSafariRamadan
+   */
+  export type Akun$delegasiSafariRamadanArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DelegasiSafariRamadan
+     */
+    select?: DelegasiSafariRamadanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DelegasiSafariRamadan
+     */
+    omit?: DelegasiSafariRamadanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DelegasiSafariRamadanInclude<ExtArgs> | null
+    where?: DelegasiSafariRamadanWhereInput
   }
 
   /**
@@ -16740,8 +16817,10 @@ export namespace Prisma {
     id: 'id',
     nama: 'nama',
     email: 'email',
+    userId: 'userId',
     jenisAkun: 'jenisAkun',
     panitiaSafariDaerahId: 'panitiaSafariDaerahId',
+    delegasiSafariRamadanId: 'delegasiSafariRamadanId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -17418,6 +17497,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"DelegasiSafariRamadan"> | Date | string
     updatedAt?: DateTimeFilter<"DelegasiSafariRamadan"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
+    akun?: XOR<AkunNullableScalarRelationFilter, AkunWhereInput> | null
   }
 
   export type DelegasiSafariRamadanOrderByWithRelationInput = {
@@ -17440,6 +17520,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     panitiaSafariDaerah?: PanitiaSafariDaerahOrderByWithRelationInput
+    akun?: AkunOrderByWithRelationInput
   }
 
   export type DelegasiSafariRamadanWhereUniqueInput = Prisma.AtLeast<{
@@ -17465,6 +17546,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"DelegasiSafariRamadan"> | Date | string
     updatedAt?: DateTimeFilter<"DelegasiSafariRamadan"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahScalarRelationFilter, PanitiaSafariDaerahWhereInput>
+    akun?: XOR<AkunNullableScalarRelationFilter, AkunWhereInput> | null
   }, "id">
 
   export type DelegasiSafariRamadanOrderByWithAggregationInput = {
@@ -17522,27 +17604,35 @@ export namespace Prisma {
     id?: StringFilter<"Akun"> | string
     nama?: StringFilter<"Akun"> | string
     email?: StringFilter<"Akun"> | string
+    userId?: StringNullableFilter<"Akun"> | string | null
     jenisAkun?: EnumJenisAkunFilter<"Akun"> | $Enums.JenisAkun
     panitiaSafariDaerahId?: StringNullableFilter<"Akun"> | string | null
+    delegasiSafariRamadanId?: StringNullableFilter<"Akun"> | string | null
     createdAt?: DateTimeFilter<"Akun"> | Date | string
     updatedAt?: DateTimeFilter<"Akun"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahNullableScalarRelationFilter, PanitiaSafariDaerahWhereInput> | null
+    delegasiSafariRamadan?: XOR<DelegasiSafariRamadanNullableScalarRelationFilter, DelegasiSafariRamadanWhereInput> | null
   }
 
   export type AkunOrderByWithRelationInput = {
     id?: SortOrder
     nama?: SortOrder
     email?: SortOrder
+    userId?: SortOrderInput | SortOrder
     jenisAkun?: SortOrder
     panitiaSafariDaerahId?: SortOrderInput | SortOrder
+    delegasiSafariRamadanId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     panitiaSafariDaerah?: PanitiaSafariDaerahOrderByWithRelationInput
+    delegasiSafariRamadan?: DelegasiSafariRamadanOrderByWithRelationInput
   }
 
   export type AkunWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     email?: string
+    userId?: string
+    delegasiSafariRamadanId?: string
     AND?: AkunWhereInput | AkunWhereInput[]
     OR?: AkunWhereInput[]
     NOT?: AkunWhereInput | AkunWhereInput[]
@@ -17552,14 +17642,17 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Akun"> | Date | string
     updatedAt?: DateTimeFilter<"Akun"> | Date | string
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahNullableScalarRelationFilter, PanitiaSafariDaerahWhereInput> | null
-  }, "id" | "email">
+    delegasiSafariRamadan?: XOR<DelegasiSafariRamadanNullableScalarRelationFilter, DelegasiSafariRamadanWhereInput> | null
+  }, "id" | "email" | "userId" | "delegasiSafariRamadanId">
 
   export type AkunOrderByWithAggregationInput = {
     id?: SortOrder
     nama?: SortOrder
     email?: SortOrder
+    userId?: SortOrderInput | SortOrder
     jenisAkun?: SortOrder
     panitiaSafariDaerahId?: SortOrderInput | SortOrder
+    delegasiSafariRamadanId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AkunCountOrderByAggregateInput
@@ -17574,8 +17667,10 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Akun"> | string
     nama?: StringWithAggregatesFilter<"Akun"> | string
     email?: StringWithAggregatesFilter<"Akun"> | string
+    userId?: StringNullableWithAggregatesFilter<"Akun"> | string | null
     jenisAkun?: EnumJenisAkunWithAggregatesFilter<"Akun"> | $Enums.JenisAkun
     panitiaSafariDaerahId?: StringNullableWithAggregatesFilter<"Akun"> | string | null
+    delegasiSafariRamadanId?: StringNullableWithAggregatesFilter<"Akun"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Akun"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Akun"> | Date | string
   }
@@ -18739,6 +18834,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     panitiaSafariDaerah: PanitiaSafariDaerahCreateNestedOneWithoutDelegasiInput
+    akun?: AkunCreateNestedOneWithoutDelegasiSafariRamadanInput
   }
 
   export type DelegasiSafariRamadanUncheckedCreateInput = {
@@ -18760,6 +18856,7 @@ export namespace Prisma {
     kabupatenKota?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    akun?: AkunUncheckedCreateNestedOneWithoutDelegasiSafariRamadanInput
   }
 
   export type DelegasiSafariRamadanUpdateInput = {
@@ -18781,6 +18878,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneRequiredWithoutDelegasiNestedInput
+    akun?: AkunUpdateOneWithoutDelegasiSafariRamadanNestedInput
   }
 
   export type DelegasiSafariRamadanUncheckedUpdateInput = {
@@ -18802,6 +18900,7 @@ export namespace Prisma {
     kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUncheckedUpdateOneWithoutDelegasiSafariRamadanNestedInput
   }
 
   export type DelegasiSafariRamadanCreateManyInput = {
@@ -18870,18 +18969,22 @@ export namespace Prisma {
     id?: string
     nama: string
     email: string
+    userId?: string | null
     jenisAkun: $Enums.JenisAkun
     createdAt?: Date | string
     updatedAt?: Date | string
     panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedOneWithoutAkunInput
+    delegasiSafariRamadan?: DelegasiSafariRamadanCreateNestedOneWithoutAkunInput
   }
 
   export type AkunUncheckedCreateInput = {
     id?: string
     nama: string
     email: string
+    userId?: string | null
     jenisAkun: $Enums.JenisAkun
     panitiaSafariDaerahId?: string | null
+    delegasiSafariRamadanId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -18890,18 +18993,22 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     nama?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     jenisAkun?: EnumJenisAkunFieldUpdateOperationsInput | $Enums.JenisAkun
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneWithoutAkunNestedInput
+    delegasiSafariRamadan?: DelegasiSafariRamadanUpdateOneWithoutAkunNestedInput
   }
 
   export type AkunUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     nama?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     jenisAkun?: EnumJenisAkunFieldUpdateOperationsInput | $Enums.JenisAkun
     panitiaSafariDaerahId?: NullableStringFieldUpdateOperationsInput | string | null
+    delegasiSafariRamadanId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -18910,8 +19017,10 @@ export namespace Prisma {
     id?: string
     nama: string
     email: string
+    userId?: string | null
     jenisAkun: $Enums.JenisAkun
     panitiaSafariDaerahId?: string | null
+    delegasiSafariRamadanId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -18920,6 +19029,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     nama?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     jenisAkun?: EnumJenisAkunFieldUpdateOperationsInput | $Enums.JenisAkun
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -18929,8 +19039,10 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     nama?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     jenisAkun?: EnumJenisAkunFieldUpdateOperationsInput | $Enums.JenisAkun
     panitiaSafariDaerahId?: NullableStringFieldUpdateOperationsInput | string | null
+    delegasiSafariRamadanId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -20344,6 +20456,11 @@ export namespace Prisma {
     not?: NestedEnumJenisPondokNullableFilter<$PrismaModel> | $Enums.JenisPondok | null
   }
 
+  export type AkunNullableScalarRelationFilter = {
+    is?: AkunWhereInput | null
+    isNot?: AkunWhereInput | null
+  }
+
   export type DelegasiSafariRamadanCountOrderByAggregateInput = {
     id?: SortOrder
     namaDelegasi?: SortOrder
@@ -20424,12 +20541,19 @@ export namespace Prisma {
     not?: NestedEnumJenisAkunFilter<$PrismaModel> | $Enums.JenisAkun
   }
 
+  export type DelegasiSafariRamadanNullableScalarRelationFilter = {
+    is?: DelegasiSafariRamadanWhereInput | null
+    isNot?: DelegasiSafariRamadanWhereInput | null
+  }
+
   export type AkunCountOrderByAggregateInput = {
     id?: SortOrder
     nama?: SortOrder
     email?: SortOrder
+    userId?: SortOrder
     jenisAkun?: SortOrder
     panitiaSafariDaerahId?: SortOrder
+    delegasiSafariRamadanId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -20438,8 +20562,10 @@ export namespace Prisma {
     id?: SortOrder
     nama?: SortOrder
     email?: SortOrder
+    userId?: SortOrder
     jenisAkun?: SortOrder
     panitiaSafariDaerahId?: SortOrder
+    delegasiSafariRamadanId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -20448,8 +20574,10 @@ export namespace Prisma {
     id?: SortOrder
     nama?: SortOrder
     email?: SortOrder
+    userId?: SortOrder
     jenisAkun?: SortOrder
     panitiaSafariDaerahId?: SortOrder
+    delegasiSafariRamadanId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -21558,6 +21686,18 @@ export namespace Prisma {
     connect?: PanitiaSafariDaerahWhereUniqueInput
   }
 
+  export type AkunCreateNestedOneWithoutDelegasiSafariRamadanInput = {
+    create?: XOR<AkunCreateWithoutDelegasiSafariRamadanInput, AkunUncheckedCreateWithoutDelegasiSafariRamadanInput>
+    connectOrCreate?: AkunCreateOrConnectWithoutDelegasiSafariRamadanInput
+    connect?: AkunWhereUniqueInput
+  }
+
+  export type AkunUncheckedCreateNestedOneWithoutDelegasiSafariRamadanInput = {
+    create?: XOR<AkunCreateWithoutDelegasiSafariRamadanInput, AkunUncheckedCreateWithoutDelegasiSafariRamadanInput>
+    connectOrCreate?: AkunCreateOrConnectWithoutDelegasiSafariRamadanInput
+    connect?: AkunWhereUniqueInput
+  }
+
   export type NullableEnumJenisPondokFieldUpdateOperationsInput = {
     set?: $Enums.JenisPondok | null
   }
@@ -21570,10 +21710,36 @@ export namespace Prisma {
     update?: XOR<XOR<PanitiaSafariDaerahUpdateToOneWithWhereWithoutDelegasiInput, PanitiaSafariDaerahUpdateWithoutDelegasiInput>, PanitiaSafariDaerahUncheckedUpdateWithoutDelegasiInput>
   }
 
+  export type AkunUpdateOneWithoutDelegasiSafariRamadanNestedInput = {
+    create?: XOR<AkunCreateWithoutDelegasiSafariRamadanInput, AkunUncheckedCreateWithoutDelegasiSafariRamadanInput>
+    connectOrCreate?: AkunCreateOrConnectWithoutDelegasiSafariRamadanInput
+    upsert?: AkunUpsertWithoutDelegasiSafariRamadanInput
+    disconnect?: AkunWhereInput | boolean
+    delete?: AkunWhereInput | boolean
+    connect?: AkunWhereUniqueInput
+    update?: XOR<XOR<AkunUpdateToOneWithWhereWithoutDelegasiSafariRamadanInput, AkunUpdateWithoutDelegasiSafariRamadanInput>, AkunUncheckedUpdateWithoutDelegasiSafariRamadanInput>
+  }
+
+  export type AkunUncheckedUpdateOneWithoutDelegasiSafariRamadanNestedInput = {
+    create?: XOR<AkunCreateWithoutDelegasiSafariRamadanInput, AkunUncheckedCreateWithoutDelegasiSafariRamadanInput>
+    connectOrCreate?: AkunCreateOrConnectWithoutDelegasiSafariRamadanInput
+    upsert?: AkunUpsertWithoutDelegasiSafariRamadanInput
+    disconnect?: AkunWhereInput | boolean
+    delete?: AkunWhereInput | boolean
+    connect?: AkunWhereUniqueInput
+    update?: XOR<XOR<AkunUpdateToOneWithWhereWithoutDelegasiSafariRamadanInput, AkunUpdateWithoutDelegasiSafariRamadanInput>, AkunUncheckedUpdateWithoutDelegasiSafariRamadanInput>
+  }
+
   export type PanitiaSafariDaerahCreateNestedOneWithoutAkunInput = {
     create?: XOR<PanitiaSafariDaerahCreateWithoutAkunInput, PanitiaSafariDaerahUncheckedCreateWithoutAkunInput>
     connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutAkunInput
     connect?: PanitiaSafariDaerahWhereUniqueInput
+  }
+
+  export type DelegasiSafariRamadanCreateNestedOneWithoutAkunInput = {
+    create?: XOR<DelegasiSafariRamadanCreateWithoutAkunInput, DelegasiSafariRamadanUncheckedCreateWithoutAkunInput>
+    connectOrCreate?: DelegasiSafariRamadanCreateOrConnectWithoutAkunInput
+    connect?: DelegasiSafariRamadanWhereUniqueInput
   }
 
   export type EnumJenisAkunFieldUpdateOperationsInput = {
@@ -21588,6 +21754,16 @@ export namespace Prisma {
     delete?: PanitiaSafariDaerahWhereInput | boolean
     connect?: PanitiaSafariDaerahWhereUniqueInput
     update?: XOR<XOR<PanitiaSafariDaerahUpdateToOneWithWhereWithoutAkunInput, PanitiaSafariDaerahUpdateWithoutAkunInput>, PanitiaSafariDaerahUncheckedUpdateWithoutAkunInput>
+  }
+
+  export type DelegasiSafariRamadanUpdateOneWithoutAkunNestedInput = {
+    create?: XOR<DelegasiSafariRamadanCreateWithoutAkunInput, DelegasiSafariRamadanUncheckedCreateWithoutAkunInput>
+    connectOrCreate?: DelegasiSafariRamadanCreateOrConnectWithoutAkunInput
+    upsert?: DelegasiSafariRamadanUpsertWithoutAkunInput
+    disconnect?: DelegasiSafariRamadanWhereInput | boolean
+    delete?: DelegasiSafariRamadanWhereInput | boolean
+    connect?: DelegasiSafariRamadanWhereUniqueInput
+    update?: XOR<XOR<DelegasiSafariRamadanUpdateToOneWithWhereWithoutAkunInput, DelegasiSafariRamadanUpdateWithoutAkunInput>, DelegasiSafariRamadanUncheckedUpdateWithoutAkunInput>
   }
 
   export type NullableIntFieldUpdateOperationsInput = {
@@ -22237,6 +22413,7 @@ export namespace Prisma {
     kabupatenKota?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    akun?: AkunCreateNestedOneWithoutDelegasiSafariRamadanInput
   }
 
   export type DelegasiSafariRamadanUncheckedCreateWithoutPanitiaSafariDaerahInput = {
@@ -22257,6 +22434,7 @@ export namespace Prisma {
     kabupatenKota?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    akun?: AkunUncheckedCreateNestedOneWithoutDelegasiSafariRamadanInput
   }
 
   export type DelegasiSafariRamadanCreateOrConnectWithoutPanitiaSafariDaerahInput = {
@@ -22499,16 +22677,20 @@ export namespace Prisma {
     id?: string
     nama: string
     email: string
+    userId?: string | null
     jenisAkun: $Enums.JenisAkun
     createdAt?: Date | string
     updatedAt?: Date | string
+    delegasiSafariRamadan?: DelegasiSafariRamadanCreateNestedOneWithoutAkunInput
   }
 
   export type AkunUncheckedCreateWithoutPanitiaSafariDaerahInput = {
     id?: string
     nama: string
     email: string
+    userId?: string | null
     jenisAkun: $Enums.JenisAkun
+    delegasiSafariRamadanId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -22895,8 +23077,10 @@ export namespace Prisma {
     id?: StringFilter<"Akun"> | string
     nama?: StringFilter<"Akun"> | string
     email?: StringFilter<"Akun"> | string
+    userId?: StringNullableFilter<"Akun"> | string | null
     jenisAkun?: EnumJenisAkunFilter<"Akun"> | $Enums.JenisAkun
     panitiaSafariDaerahId?: StringNullableFilter<"Akun"> | string | null
+    delegasiSafariRamadanId?: StringNullableFilter<"Akun"> | string | null
     createdAt?: DateTimeFilter<"Akun"> | Date | string
     updatedAt?: DateTimeFilter<"Akun"> | Date | string
   }
@@ -23072,6 +23256,33 @@ export namespace Prisma {
     create: XOR<PanitiaSafariDaerahCreateWithoutDelegasiInput, PanitiaSafariDaerahUncheckedCreateWithoutDelegasiInput>
   }
 
+  export type AkunCreateWithoutDelegasiSafariRamadanInput = {
+    id?: string
+    nama: string
+    email: string
+    userId?: string | null
+    jenisAkun: $Enums.JenisAkun
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedOneWithoutAkunInput
+  }
+
+  export type AkunUncheckedCreateWithoutDelegasiSafariRamadanInput = {
+    id?: string
+    nama: string
+    email: string
+    userId?: string | null
+    jenisAkun: $Enums.JenisAkun
+    panitiaSafariDaerahId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AkunCreateOrConnectWithoutDelegasiSafariRamadanInput = {
+    where: AkunWhereUniqueInput
+    create: XOR<AkunCreateWithoutDelegasiSafariRamadanInput, AkunUncheckedCreateWithoutDelegasiSafariRamadanInput>
+  }
+
   export type PanitiaSafariDaerahUpsertWithoutDelegasiInput = {
     update: XOR<PanitiaSafariDaerahUpdateWithoutDelegasiInput, PanitiaSafariDaerahUncheckedUpdateWithoutDelegasiInput>
     create: XOR<PanitiaSafariDaerahCreateWithoutDelegasiInput, PanitiaSafariDaerahUncheckedCreateWithoutDelegasiInput>
@@ -23121,6 +23332,39 @@ export namespace Prisma {
     basecamp?: BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
   }
 
+  export type AkunUpsertWithoutDelegasiSafariRamadanInput = {
+    update: XOR<AkunUpdateWithoutDelegasiSafariRamadanInput, AkunUncheckedUpdateWithoutDelegasiSafariRamadanInput>
+    create: XOR<AkunCreateWithoutDelegasiSafariRamadanInput, AkunUncheckedCreateWithoutDelegasiSafariRamadanInput>
+    where?: AkunWhereInput
+  }
+
+  export type AkunUpdateToOneWithWhereWithoutDelegasiSafariRamadanInput = {
+    where?: AkunWhereInput
+    data: XOR<AkunUpdateWithoutDelegasiSafariRamadanInput, AkunUncheckedUpdateWithoutDelegasiSafariRamadanInput>
+  }
+
+  export type AkunUpdateWithoutDelegasiSafariRamadanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    jenisAkun?: EnumJenisAkunFieldUpdateOperationsInput | $Enums.JenisAkun
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneWithoutAkunNestedInput
+  }
+
+  export type AkunUncheckedUpdateWithoutDelegasiSafariRamadanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    jenisAkun?: EnumJenisAkunFieldUpdateOperationsInput | $Enums.JenisAkun
+    panitiaSafariDaerahId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PanitiaSafariDaerahCreateWithoutAkunInput = {
     id?: string
     nama: string
@@ -23162,6 +23406,53 @@ export namespace Prisma {
   export type PanitiaSafariDaerahCreateOrConnectWithoutAkunInput = {
     where: PanitiaSafariDaerahWhereUniqueInput
     create: XOR<PanitiaSafariDaerahCreateWithoutAkunInput, PanitiaSafariDaerahUncheckedCreateWithoutAkunInput>
+  }
+
+  export type DelegasiSafariRamadanCreateWithoutAkunInput = {
+    id?: string
+    namaDelegasi: string
+    titikDakwah: string
+    titikMukim: string
+    namaMediator: string
+    asalDaerah?: string | null
+    jenisPondok?: $Enums.JenisPondok | null
+    himpunanPelajar?: string | null
+    unitPondok?: string | null
+    kamar?: string | null
+    dusun?: string | null
+    rtRw?: string | null
+    desa?: string | null
+    kecamatan?: string | null
+    kabupatenKota?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    panitiaSafariDaerah: PanitiaSafariDaerahCreateNestedOneWithoutDelegasiInput
+  }
+
+  export type DelegasiSafariRamadanUncheckedCreateWithoutAkunInput = {
+    id?: string
+    namaDelegasi: string
+    panitiaSafariDaerahId: string
+    titikDakwah: string
+    titikMukim: string
+    namaMediator: string
+    asalDaerah?: string | null
+    jenisPondok?: $Enums.JenisPondok | null
+    himpunanPelajar?: string | null
+    unitPondok?: string | null
+    kamar?: string | null
+    dusun?: string | null
+    rtRw?: string | null
+    desa?: string | null
+    kecamatan?: string | null
+    kabupatenKota?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DelegasiSafariRamadanCreateOrConnectWithoutAkunInput = {
+    where: DelegasiSafariRamadanWhereUniqueInput
+    create: XOR<DelegasiSafariRamadanCreateWithoutAkunInput, DelegasiSafariRamadanUncheckedCreateWithoutAkunInput>
   }
 
   export type PanitiaSafariDaerahUpsertWithoutAkunInput = {
@@ -23211,6 +23502,59 @@ export namespace Prisma {
     laporanIV?: LaporanSafariIVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     laporanV?: LaporanSafariVUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
     basecamp?: BasecampUncheckedUpdateManyWithoutPanitiaSafariDaerahNestedInput
+  }
+
+  export type DelegasiSafariRamadanUpsertWithoutAkunInput = {
+    update: XOR<DelegasiSafariRamadanUpdateWithoutAkunInput, DelegasiSafariRamadanUncheckedUpdateWithoutAkunInput>
+    create: XOR<DelegasiSafariRamadanCreateWithoutAkunInput, DelegasiSafariRamadanUncheckedCreateWithoutAkunInput>
+    where?: DelegasiSafariRamadanWhereInput
+  }
+
+  export type DelegasiSafariRamadanUpdateToOneWithWhereWithoutAkunInput = {
+    where?: DelegasiSafariRamadanWhereInput
+    data: XOR<DelegasiSafariRamadanUpdateWithoutAkunInput, DelegasiSafariRamadanUncheckedUpdateWithoutAkunInput>
+  }
+
+  export type DelegasiSafariRamadanUpdateWithoutAkunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    namaDelegasi?: StringFieldUpdateOperationsInput | string
+    titikDakwah?: StringFieldUpdateOperationsInput | string
+    titikMukim?: StringFieldUpdateOperationsInput | string
+    namaMediator?: StringFieldUpdateOperationsInput | string
+    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
+    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
+    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
+    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
+    kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
+    desa?: NullableStringFieldUpdateOperationsInput | string | null
+    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
+    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneRequiredWithoutDelegasiNestedInput
+  }
+
+  export type DelegasiSafariRamadanUncheckedUpdateWithoutAkunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    namaDelegasi?: StringFieldUpdateOperationsInput | string
+    panitiaSafariDaerahId?: StringFieldUpdateOperationsInput | string
+    titikDakwah?: StringFieldUpdateOperationsInput | string
+    titikMukim?: StringFieldUpdateOperationsInput | string
+    namaMediator?: StringFieldUpdateOperationsInput | string
+    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
+    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
+    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
+    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
+    kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    dusun?: NullableStringFieldUpdateOperationsInput | string | null
+    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
+    desa?: NullableStringFieldUpdateOperationsInput | string | null
+    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
+    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PanitiaSafariDaerahCreateWithoutLaporanIInput = {
@@ -23849,7 +24193,9 @@ export namespace Prisma {
     id?: string
     nama: string
     email: string
+    userId?: string | null
     jenisAkun: $Enums.JenisAkun
+    delegasiSafariRamadanId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -23936,6 +24282,7 @@ export namespace Prisma {
     kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneWithoutDelegasiSafariRamadanNestedInput
   }
 
   export type DelegasiSafariRamadanUncheckedUpdateWithoutPanitiaSafariDaerahInput = {
@@ -23956,6 +24303,7 @@ export namespace Prisma {
     kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUncheckedUpdateOneWithoutDelegasiSafariRamadanNestedInput
   }
 
   export type DelegasiSafariRamadanUncheckedUpdateManyWithoutPanitiaSafariDaerahInput = {
@@ -24246,16 +24594,20 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     nama?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     jenisAkun?: EnumJenisAkunFieldUpdateOperationsInput | $Enums.JenisAkun
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    delegasiSafariRamadan?: DelegasiSafariRamadanUpdateOneWithoutAkunNestedInput
   }
 
   export type AkunUncheckedUpdateWithoutPanitiaSafariDaerahInput = {
     id?: StringFieldUpdateOperationsInput | string
     nama?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     jenisAkun?: EnumJenisAkunFieldUpdateOperationsInput | $Enums.JenisAkun
+    delegasiSafariRamadanId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24264,7 +24616,9 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     nama?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     jenisAkun?: EnumJenisAkunFieldUpdateOperationsInput | $Enums.JenisAkun
+    delegasiSafariRamadanId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
