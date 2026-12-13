@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import type { ColumnDef } from '@tanstack/react-table'
 import { ReuiDataTable, type DataGridFeatures } from '@/components/data/reui-data-table'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/components/reui/badge'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Input } from '@/components/ui/input'
@@ -45,11 +45,11 @@ const STATUS_LABEL: Record<LaporanRingkasanItem['status'], string> = {
   DITOLAK: 'Ditolak',
 }
 
-const STATUS_VARIANT: Record<LaporanRingkasanItem['status'], 'secondary' | 'default' | 'outline' | 'destructive'> = {
+const STATUS_VARIANT: Record<LaporanRingkasanItem['status'], 'secondary' | 'warning-light' | 'success-light' | 'destructive-light'> = {
   DRAFT: 'secondary',
-  DIKIRIM: 'default',
-  DITERIMA: 'outline',
-  DITOLAK: 'destructive',
+  DIKIRIM: 'warning-light',
+  DITERIMA: 'success-light',
+  DITOLAK: 'destructive-light',
 }
 
 // Dashboard Owner/Admin Safari: satu permukaan kaca bersih di atas latar
@@ -104,7 +104,7 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
       header: 'Status Jurnal',
       accessorFn: (row) => (row.jurnalHariIni ? 'Sudah mengisi' : 'Belum mengisi'),
       cell: ({ row }) => (
-        <Badge variant={row.original.jurnalHariIni ? 'default' : 'destructive'} className="font-semibold whitespace-nowrap">
+        <Badge variant={row.original.jurnalHariIni ? 'success-light' : 'destructive-light'} className="font-semibold whitespace-nowrap">
           {row.original.jurnalHariIni ? 'Sudah mengisi hari ini' : 'Belum mengisi hari ini'}
         </Badge>
       ),
@@ -145,7 +145,7 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
       header: 'Status Laporan',
       accessorFn: (row) => (row.belumMengisiLaporan ? 'Belum mengisi' : 'Sudah ada laporan'),
       cell: ({ row }) => (
-        <Badge variant={row.original.belumMengisiLaporan ? 'destructive' : 'default'} className="font-semibold whitespace-nowrap">
+        <Badge variant={row.original.belumMengisiLaporan ? 'destructive-light' : 'success-light'} className="font-semibold whitespace-nowrap">
           {row.original.belumMengisiLaporan ? 'Belum mengisi laporan' : 'Sudah ada laporan'}
         </Badge>
       ),
@@ -238,7 +238,7 @@ export function SafariDashboardFresh({ ringkasan, delegasi, kepanitiaan }: Safar
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((card) => (
-          <div key={card.label} className="rounded-xl border bg-background/70 p-4">
+          <div key={card.label} className="rounded-xl border bg-card p-4 shadow-sm">
             <p className="text-sm text-muted-foreground">{card.label}</p>
             <p className="mt-1 text-2xl font-bold tabular-nums">{card.value}</p>
           </div>

@@ -20,7 +20,7 @@ import { DataGridColumnHeader } from '@/components/reui/data-grid/data-grid-colu
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/components/reui/badge'
 import type { LaporanRow } from '@/modules/fresh-start/application/laporan-service'
 import type { FieldDef } from '@/modules/fresh-start/domain/laporan.schema'
 
@@ -44,11 +44,11 @@ const STATUS_LABEL: Record<LaporanRow['status'], string> = {
   DITOLAK: 'Ditolak',
 }
 
-const STATUS_VARIANT: Record<LaporanRow['status'], 'secondary' | 'default' | 'outline' | 'destructive'> = {
+const STATUS_VARIANT: Record<LaporanRow['status'], 'secondary' | 'warning-light' | 'success-light' | 'destructive-light'> = {
   DRAFT: 'secondary',
-  DIKIRIM: 'default',
-  DITERIMA: 'outline',
-  DITOLAK: 'destructive',
+  DIKIRIM: 'warning-light',
+  DITERIMA: 'success-light',
+  DITOLAK: 'destructive-light',
 }
 
 const formatNilai = (v: string | number | null | undefined) =>
@@ -93,6 +93,8 @@ export function LaporanTable({ rows, fields, nomor, total, halaman, ukuran, cari
   const columns: ColumnDef<DataGridFeatures, LaporanRow>[] = [
     {
       id: 'panitia',
+      size: 220,
+      minSize: 160,
       header: ({ column }) => <DataGridColumnHeader title="Panitia" column={column} />,
       accessorFn: (row) => `${row.panitiaSafariDaerah.kodeIndeks} · ${row.panitiaSafariDaerah.nama}`,
       cell: ({ row }) => {
@@ -106,11 +108,15 @@ export function LaporanTable({ rows, fields, nomor, total, halaman, ukuran, cari
     },
     {
       id: 'periode',
+      size: 90,
+      minSize: 70,
       header: ({ column }) => <DataGridColumnHeader title="Periode" column={column} />,
       accessorKey: 'periode',
     },
     {
       id: 'status',
+      size: 130,
+      minSize: 110,
       header: ({ column }) => <DataGridColumnHeader title="Status" column={column} />,
       accessorKey: 'status',
       cell: ({ row }) => (
@@ -122,7 +128,15 @@ export function LaporanTable({ rows, fields, nomor, total, halaman, ukuran, cari
     ...fields.map(
       (field): ColumnDef<DataGridFeatures, LaporanRow> => ({
         id: field.name,
-        header: ({ column }) => <DataGridColumnHeader title={field.label} column={column} />,
+        size: 180,
+        minSize: 120,
+        header: ({ column }) => (
+          <DataGridColumnHeader
+            title={field.label}
+            column={column}
+            className="h-auto max-w-full min-h-6 min-w-0 shrink justify-start whitespace-normal break-words text-left"
+          />
+        ),
         accessorFn: (row) => row.nilai[field.name] ?? '',
         cell: ({ row }) => (
           <span className="block max-w-xs break-words">{formatNilai(row.original.nilai[field.name])}</span>
@@ -131,6 +145,8 @@ export function LaporanTable({ rows, fields, nomor, total, halaman, ukuran, cari
     ),
     {
       id: 'aksi',
+      size: 90,
+      minSize: 80,
       header: 'Aksi',
       enableSorting: false,
       enableHiding: false,
