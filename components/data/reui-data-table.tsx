@@ -55,7 +55,7 @@ export function ReuiDataTable<TData extends RowData>({
   return (
     <DataGrid table={table} recordCount={data.length} tableLayout={{ columnsResizable: true, columnsVisibility: true }}>
       <div className="space-y-3">
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="flex flex-wrap items-center gap-3">
           <Input
             value={globalFilter}
             onChange={(e) => setGlobalFilter(e.target.value)}
@@ -66,7 +66,7 @@ export function ReuiDataTable<TData extends RowData>({
         </div>
 
         <Card className="overflow-hidden p-0">
-          <DataGridContainer>
+          <DataGridContainer className="[&_[data-slot=scroll-area-content]]:pb-3">
             <DataGridScrollArea>
               <DataGridTable />
             </DataGridScrollArea>

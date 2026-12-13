@@ -4,8 +4,8 @@ export type StatusBadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'd
 
 const variantClass: Record<StatusBadgeVariant, string> = {
   neutral: 'bg-secondary text-secondary-foreground',
-  info: 'bg-info text-info-foreground',
-  success: 'bg-success text-success-foreground',
+  info: 'bg-info text-white',
+  success: 'bg-success text-white',
   warning: 'bg-warning text-warning-foreground',
   danger: 'bg-destructive text-white',
   muted: 'bg-muted text-muted-foreground',
