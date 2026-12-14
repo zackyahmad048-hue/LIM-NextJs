@@ -176,6 +176,7 @@ exports.Prisma.UnitOrganisasiScalarFieldEnum = {
   id: 'id',
   namaUnit: 'namaUnit',
   levelCode: 'levelCode',
+  tingkat: 'tingkat',
   wilayah: 'wilayah',
   deskripsi: 'deskripsi',
   parentId: 'parentId',
@@ -1044,6 +1045,12 @@ exports.Role = exports.$Enums.Role = {
 exports.AccountType = exports.$Enums.AccountType = {
   PERSONAL: 'PERSONAL',
   ORGANIZATIONAL: 'ORGANIZATIONAL'
+};
+
+exports.TingkatUnitOrganisasi = exports.$Enums.TingkatUnitOrganisasi = {
+  PP: 'PP',
+  PW: 'PW',
+  PC: 'PC'
 };
 
 exports.KategoriLembaga = exports.$Enums.KategoriLembaga = {

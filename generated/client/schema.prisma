@@ -153,6 +153,12 @@ model Account {
 // 3. MODELS: BASIS DATA KEPENGURUSAN
 // ============================================
 
+enum TingkatUnitOrganisasi {
+  PP
+  PW
+  PC
+}
+
 model PeriodeKhidmat {
   id           String   @id @default(cuid())
   namaPeriode  String
@@ -169,14 +175,16 @@ model PeriodeKhidmat {
 }
 
 model UnitOrganisasi {
-  id        String   @id @default(cuid())
+  id        String                 @id @default(cuid())
   namaUnit  String
-  levelCode String   @unique
+  levelCode String                 @unique
+  // ADR-018 PR-1: nullable sementara; di-backfill PR-2 lalu dikunci NOT NULL.
+  tingkat   TingkatUnitOrganisasi?
   wilayah   String?
-  deskripsi String?  @db.Text
+  deskripsi String?                @db.Text
   parentId  String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @default(now()) @updatedAt
+  createdAt DateTime               @default(now())
+  updatedAt DateTime               @default(now()) @updatedAt
 
   parent                UnitOrganisasi?        @relation("UnitOrganisasiHierarchy", fields: [parentId], references: [id])
   children              UnitOrganisasi[]       @relation("UnitOrganisasiHierarchy")
@@ -197,9 +205,11 @@ model UnitOrganisasi {
   kontenDakwah          KontenDakwah[]
   daerahBinaan          DaerahBinaan[]
   laporan5              Laporan5[]             @relation("Laporan5Unit")
+  panitiaSafariDaerah   PanitiaSafariDaerah[]
 
   @@index([levelCode])
   @@index([parentId])
+  @@index([tingkat])
 }
 
 model Bidang {
@@ -1363,7 +1373,7 @@ model PanitiaSafariDaerah {
   nama        String
   tingkat     TingkatKepengurusan
   parentId    String?
-  // shortcut: unitId tanpa FK; relasi ke StrukturOrganisasi/Bidang diputuskan di PR berikutnya (ADR-018 koreksi), RLS tetap pakai kolom ini.
+  // ADR-018 PR-1: FK ke kepengurusan induk (nullable sementara sampai backfill PR-2 dikunci NOT NULL).
   unitId      String?
   createdById String?
   createdAt   DateTime            @default(now())
@@ -1372,6 +1382,7 @@ model PanitiaSafariDaerah {
 
   parent    PanitiaSafariDaerah?  @relation("PanitiaSafariDaerahHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
   children  PanitiaSafariDaerah[] @relation("PanitiaSafariDaerahHierarchy")
+  unit      UnitOrganisasi?       @relation(fields: [unitId], references: [id], onDelete: Restrict)
   createdBy User?                 @relation("PanitiaSafariDaerahCreator", fields: [createdById], references: [id])
 
   @@index([parentId])

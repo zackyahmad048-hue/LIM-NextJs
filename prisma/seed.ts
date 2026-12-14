@@ -60,10 +60,11 @@ async function main() {
   // 3. Pastikan Unit Organisasi (PP) ada
   await prisma.unitOrganisasi.upsert({
     where: { levelCode: 'PP' },
-    update: {},
+    update: { tingkat: 'PP' },
     create: {
       namaUnit: 'Pengurus Pusat LIM',
       levelCode: 'PP',
+      tingkat: 'PP',
       wilayah: 'Pusat',
     },
   })
