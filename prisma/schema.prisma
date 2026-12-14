@@ -102,6 +102,7 @@ model User {
   riwayatDibuat               RiwayatPermohonan[]
   absensiHarian               AbsensiHarian[]
   laporan5Dibuat              Laporan5[]             @relation("Laporan5Creator")
+  panitiaSafariDaerahDibuat   PanitiaSafariDaerah[]  @relation("PanitiaSafariDaerahCreator")
 
   @@index([email])
   @@index([role])
@@ -1358,22 +1359,25 @@ enum TingkatKepengurusan {
 }
 
 model PanitiaSafariDaerah {
-  id         String              @id @default(cuid())
-  kodeIndeks String              @unique
-  nama       String
-  tingkat    TingkatKepengurusan
-  parentId   String?
+  id          String              @id @default(cuid())
+  kodeIndeks  String              @unique
+  nama        String
+  tingkat     TingkatKepengurusan
+  parentId    String?
   // shortcut: unitId tanpa FK; relasi ke StrukturOrganisasi/Bidang diputuskan di PR berikutnya (ADR-018 koreksi), RLS tetap pakai kolom ini.
-  unitId     String?
-  createdAt  DateTime            @default(now())
-  updatedAt  DateTime            @updatedAt
-  deletedAt  DateTime?
+  unitId      String?
+  createdById String?
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  deletedAt   DateTime?
 
-  parent   PanitiaSafariDaerah?  @relation("PanitiaSafariDaerahHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
-  children PanitiaSafariDaerah[] @relation("PanitiaSafariDaerahHierarchy")
+  parent    PanitiaSafariDaerah?  @relation("PanitiaSafariDaerahHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children  PanitiaSafariDaerah[] @relation("PanitiaSafariDaerahHierarchy")
+  createdBy User?                 @relation("PanitiaSafariDaerahCreator", fields: [createdById], references: [id])
 
   @@index([parentId])
   @@index([unitId])
+  @@index([createdById])
   @@index([tingkat])
   @@index([updatedAt])
   @@index([deletedAt])
