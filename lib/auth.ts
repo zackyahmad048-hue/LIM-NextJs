@@ -1,4 +1,5 @@
 // src/lib/auth.ts
+import { cache } from 'react'
 import { betterAuth } from 'better-auth'
 import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { apiKey } from '@better-auth/api-key'
@@ -97,7 +98,7 @@ export const auth = betterAuth({
 })
 
 // Helper function untuk mendapatkan session
-export async function getSession(): Promise<LIMSession | null> {
+export const getSession = cache(async (): Promise<LIMSession | null> => {
   const { headers } = await import('next/headers')
   const headersList = await headers()
 
@@ -106,7 +107,7 @@ export async function getSession(): Promise<LIMSession | null> {
   })
 
   return session as LIMSession | null
-}
+})
 
 export async function getCurrentUser() {
   const session = await getSession()

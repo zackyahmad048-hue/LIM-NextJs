@@ -1,4 +1,3 @@
-// modules/shared/domain/kpi.rules.test.ts
 import { describe, it, expect } from "vitest";
 import {
   calculatePersuratanKpi,
@@ -12,7 +11,7 @@ import {
 } from "./kpi.rules";
 
 describe("calculatePersuratanKpi", () => {
-  it("returns all-zero items for empty letters", () => {
+  it("returns all-zero items for empty groups", () => {
     const result = calculatePersuratanKpi([]);
 
     expect(result.module).toBe("persuratan");
@@ -24,9 +23,8 @@ describe("calculatePersuratanKpi", () => {
 
   it("counts total, sent and pending letters", () => {
     const result = calculatePersuratanKpi([
-      { id: "l1", status: "SENT" },
-      { id: "l2", status: "SENT" },
-      { id: "l3", status: "DIKETIK" },
+      { status: "SENT", count: 2 },
+      { status: "DIKETIK", count: 1 },
     ]);
 
     expect(result.items).toEqual([
@@ -37,9 +35,7 @@ describe("calculatePersuratanKpi", () => {
   });
 
   it("ignores letters with invalid status", () => {
-    const result = calculatePersuratanKpi([
-      { id: "l1", status: "UNKNOWN_STATUS" },
-    ]);
+    const result = calculatePersuratanKpi([{ status: "UNKNOWN_STATUS", count: 5 }]);
 
     expect(result.items[0].value).toBe(0);
     expect(result.items[1].value).toBe(0);
@@ -48,92 +44,42 @@ describe("calculatePersuratanKpi", () => {
 });
 
 describe("calculateWajibKhidmahKpi", () => {
-  const laporan = (
-    overrides: Partial<{
-      periodeMinggu: number;
-      periodeTahun: number;
-      statusHonor: string;
-      tanggalLapor: Date;
-    }> = {},
-  ) => ({
-    id: "laporan-1",
-    periodeMinggu: 1,
-    periodeTahun: 2026,
-    tanggalLapor: new Date("2026-07-06T00:00:00.000Z"),
-    statusHonor: "BELUM",
-    ...overrides,
-  });
-
   it("returns all-zero items for empty input", () => {
     const result = calculateWajibKhidmahKpi({
-      laporanMingguan: [],
-      evaluasiKasus: [],
+      laporanMinggu: 0,
+      honorBelum: 0,
+      evaluasiMenungguPusat: 0,
     });
 
     expect(result.module).toBe("wajibKhidmah");
     expect(result.items.every((item) => item.value === 0)).toBe(true);
   });
 
-  it("counts only evaluasi with statusMediasi MENUNGGU_PUSAT", () => {
+  it("memetakan angka yang sudah difilter (periode/tanggal/honor) dari source", () => {
     const result = calculateWajibKhidmahKpi({
-      laporanMingguan: [],
-      evaluasiKasus: [
-        { id: "e1", statusMediasi: "MENUNGGU_PUSAT" },
-        { id: "e2", statusMediasi: "MEDIASI_CABANG" },
-        { id: "e3", statusMediasi: "SELESAI" },
-      ],
+      laporanMinggu: 2,
+      honorBelum: 1,
+      evaluasiMenungguPusat: 3,
     });
 
-    expect(result.items[1]).toEqual({
-      id: "evaluasi",
-      label: "Evaluasi Menunggu Pusat",
-      value: 1,
-    });
-  });
-
-  it("filters laporan by periode (bulan/tahun berbeda diabaikan)", () => {
-    const result = calculateWajibKhidmahKpi(
-      {
-        laporanMingguan: [laporan({ periodeMinggu: 2, periodeTahun: 2026 })],
-        evaluasiKasus: [],
-      },
-      { minggu: 1, tahun: 2026 },
-    );
-
-    expect(result.items[0].value).toBe(0);
-  });
-
-  it("ignores laporan with future tanggalLapor", () => {
-    const result = calculateWajibKhidmahKpi({
-      laporanMingguan: [
-        laporan({ tanggalLapor: new Date("2999-01-01T00:00:00.000Z") }),
-      ],
-      evaluasiKasus: [],
-    });
-
-    expect(result.items[0].value).toBe(0);
+    expect(result.items).toEqual([
+      { id: "laporan", label: "Laporan Minggu", value: 2 },
+      { id: "evaluasi", label: "Evaluasi Menunggu Pusat", value: 3 },
+      { id: "honor", label: "Honor Tidak Sesuai", value: 1 },
+    ]);
   });
 });
 
 describe("calculateSafariKpi", () => {
   it("returns all-zero items for empty input", () => {
-    const result = calculateSafariKpi({
-      delegasiSafari: [],
-      approvalJurnal: [],
-    });
+    const result = calculateSafariKpi({ delegasi: 0, jurnalPending: 0 });
 
     expect(result.module).toBe("safari");
     expect(result.items.every((item) => item.value === 0)).toBe(true);
   });
 
   it("counts delegasi and pending jurnal approvals", () => {
-    const result = calculateSafariKpi({
-      delegasiSafari: [
-        { id: "d1", status: "AKTIF" },
-        { id: "d2", status: "AKTIF" },
-      ],
-      approvalJurnal: [{ id: "a1", delegasiId: "d1", isApproved: false }],
-    });
+    const result = calculateSafariKpi({ delegasi: 2, jurnalPending: 1 });
 
     expect(result.items[0].value).toBe(2);
     expect(result.items[1].value).toBe(1);
@@ -143,9 +89,9 @@ describe("calculateSafariKpi", () => {
 describe("calculatePesantrenRamadanKpi", () => {
   it("returns all-zero items for empty input", () => {
     const result = calculatePesantrenRamadanKpi({
-      sekolahMitra: [],
-      penugasanPesantren: [],
-      laporanHarianPengajar: [],
+      sekolah: 0,
+      penugasanBerjalan: 0,
+      laporanHarian: 0,
     });
 
     expect(result.module).toBe("pesantrenRamadan");
@@ -155,10 +101,7 @@ describe("calculatePesantrenRamadanKpi", () => {
 
 describe("calculateFalakKpi", () => {
   it("returns all-zero items for empty input", () => {
-    const result = calculateFalakKpi({
-      jadwalShalat: [],
-      penetapanAwalBulan: [],
-    });
+    const result = calculateFalakKpi({ jadwal: 0, penetapan: 0 });
 
     expect(result.module).toBe("falak");
     expect(result.items.every((item) => item.value === 0)).toBe(true);
@@ -167,20 +110,14 @@ describe("calculateFalakKpi", () => {
 
 describe("calculateCmsKpi", () => {
   it("returns all-zero items for empty input", () => {
-    const result = calculateCmsKpi({ artikel: [] });
+    const result = calculateCmsKpi({ draft: 0, published: 0 });
 
     expect(result.module).toBe("cms");
     expect(result.items.every((item) => item.value === 0)).toBe(true);
   });
 
-  it("counts draft and published articles, ignoring unknown status", () => {
-    const result = calculateCmsKpi({
-      artikel: [
-        { id: "a1", status: "DRAFT" },
-        { id: "a2", status: "PUBLISHED" },
-        { id: "a3", status: "UNKNOWN_STATUS" },
-      ],
-    });
+  it("counts draft and published articles", () => {
+    const result = calculateCmsKpi({ draft: 1, published: 1 });
 
     expect(result.items[0].value).toBe(1);
     expect(result.items[1].value).toBe(1);
@@ -189,19 +126,14 @@ describe("calculateCmsKpi", () => {
 
 describe("calculateDakwahDigitalKpi", () => {
   it("returns all-zero items for empty input", () => {
-    const result = calculateDakwahDigitalKpi({ konten: [] });
+    const result = calculateDakwahDigitalKpi({ pendingReview: 0, published: 0 });
 
     expect(result.module).toBe("dakwahDigital");
     expect(result.items.every((item) => item.value === 0)).toBe(true);
   });
 
   it("counts pending review and published content", () => {
-    const result = calculateDakwahDigitalKpi({
-      konten: [
-        { id: "k1", status: "PENDING_REVIEW" },
-        { id: "k2", status: "PUBLISHED" },
-      ],
-    });
+    const result = calculateDakwahDigitalKpi({ pendingReview: 1, published: 1 });
 
     expect(result.items[0].value).toBe(1);
     expect(result.items[1].value).toBe(1);
@@ -211,8 +143,9 @@ describe("calculateDakwahDigitalKpi", () => {
 describe("calculateDaerahBinaanKpi", () => {
   it("returns all-zero items for empty input", () => {
     const result = calculateDaerahBinaanKpi({
-      daerahBinaan: [],
-      laporanBulanan: [],
+      total: 0,
+      lulusGradsiasi: 0,
+      laporanBulanan: 0,
     });
 
     expect(result.module).toBe("daerahBinaan");
@@ -221,11 +154,9 @@ describe("calculateDaerahBinaanKpi", () => {
 
   it("counts wilayah binaan, lulus gradiasi, and laporan bulanan", () => {
     const result = calculateDaerahBinaanKpi({
-      daerahBinaan: [
-        { id: "b1", status: "AKTIF" },
-        { id: "b2", status: "LULUS_GRADUASI" },
-      ],
-      laporanBulanan: [{ id: "lb1" }, { id: "lb2" }],
+      total: 2,
+      lulusGradsiasi: 1,
+      laporanBulanan: 2,
     });
 
     expect(result.items[0].value).toBe(2);
@@ -236,12 +167,12 @@ describe("calculateDaerahBinaanKpi", () => {
 
 describe("large dataset", () => {
   it("handles 1000+ items without losing counts", () => {
-    const letters = Array.from({ length: 1200 }, (_, index) => ({
-      id: `l-${index}`,
-      status: index % 3 === 0 ? ("SENT" as const) : ("DIKETIK" as const),
-    }));
+    const byStatus = [
+      { status: "SENT" as const, count: 400 },
+      { status: "DIKETIK" as const, count: 800 },
+    ];
 
-    const result = calculatePersuratanKpi(letters);
+    const result = calculatePersuratanKpi(byStatus);
 
     expect(result.items[0].value).toBe(1200);
     expect(result.items[1].value).toBe(400);
@@ -251,10 +182,9 @@ describe("large dataset", () => {
 
 describe("concurrent calls", () => {
   it("returns consistent results for repeated invocations", () => {
-    const letters = [{ id: "l1", status: "SENT" }];
-
-    const first = calculatePersuratanKpi(letters);
-    const second = calculatePersuratanKpi(letters);
+    const byStatus = [{ status: "SENT", count: 1 }];
+    const first = calculatePersuratanKpi(byStatus);
+    const second = calculatePersuratanKpi(byStatus);
 
     expect(second).toEqual(first);
   });

@@ -17,28 +17,21 @@ describe('getDashboardKpiData', () => {
   afterEach(() => vi.clearAllMocks())
 
   it('memfilter KPI Wajib Khidmah ke periode minggu berjalan (WIB, Senin–Minggu)', async () => {
-    mockSource.mockResolvedValue([
-      [], // letters
-      [
-        { id: 'l1', periodeMinggu: 11, periodeTahun: 2026, tanggalLapor: new Date('2026-03-10T00:00:00.000Z'), statusHonor: 'BELUM' },
-        { id: 'l2', periodeMinggu: 10, periodeTahun: 2026, tanggalLapor: new Date('2026-03-03T00:00:00.000Z'), statusHonor: 'BELUM' },
-      ], // laporanMingguan
-      [], // evaluasiKasus
-      [], // delegasiSafari
-      [], // approvalJurnal
-      [], // sekolahMitra
-      [], // penugasanPesantren
-      [], // laporanHarianPengajar
-      [], // jadwalShalat
-      [], // penetapanAwalBulan
-      [], // artikel
-      [], // kontenDakwah
-      [], // daerahBinaan
-      [], // laporanBulanan
-    ])
+    mockSource.mockResolvedValue({
+      persuratan: { byStatus: [] },
+      wajibKhidmah: { laporanMinggu: 1, honorBelum: 1, evaluasiMenungguPusat: 0 },
+      safari: { delegasi: 0, jurnalPending: 0 },
+      pesantrenRamadan: { sekolah: 0, penugasanBerjalan: 0, laporanHarian: 0 },
+      falak: { jadwal: 0, penetapan: 0 },
+      cms: { draft: 0, published: 0 },
+      dakwahDigital: { pendingReview: 0, published: 0 },
+      daerahBinaan: { total: 0, lulusGradsiasi: 0, laporanBulanan: 0 },
+    })
 
     const result = await getDashboardKpiData()
 
+    // Periode ISO minggu berjalan (mock: minggu 11/2026) diteruskan ke source.
+    expect(mockSource).toHaveBeenCalledWith({ minggu: 11, tahun: 2026 }, expect.any(Date))
     const laporan = result.wajibKhidmah.items.find((i) => i.id === 'laporan')
     const honor = result.wajibKhidmah.items.find((i) => i.id === 'honor')
     expect(laporan?.value).toBe(1)

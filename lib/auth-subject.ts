@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import { prisma } from '@/lib/prisma'
 import type { Role } from '@/generated/client'
 import type { AuthzSubject, TenantScope } from '@/modules/authorization/domain/permissions'
@@ -19,11 +20,11 @@ export function resolveTenantScope(role: Role): TenantScope {
   return 'SELF'
 }
 
-export async function loadAuthzSubject(user: {
+export const loadAuthzSubject = cache(async (user: {
   id: string
   role?: string | null
   accountType?: string | null
-}): Promise<AuthzSubject> {
+}): Promise<AuthzSubject> => {
   const role = (user.role as Role | undefined) ?? 'GURU_BANTU'
   const accountType = user.accountType ?? null
 
@@ -55,4 +56,4 @@ export async function loadAuthzSubject(user: {
     lembagaId,
     scope: resolveTenantScope(role),
   }
-}
+})
