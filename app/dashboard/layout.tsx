@@ -1,13 +1,12 @@
 // app/dashboard/layout.tsx
 import type { ReactNode } from 'react'
 import { redirect } from 'next/navigation'
-import { getSession, runWithSessionTenant } from '@/lib/auth'
+import { getSession } from '@/lib/auth'
 import { Sidebar } from '@/components/layout/sidebar'
 import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { MotionProvider } from '@/components/motion/motion-provider'
-import { getUserScopeQuery } from '@/modules/authentication/presentation/queries/get-user-scope.query'
 import { getDashboardBadgeCountsAction } from '@/modules/shared/presentation/actions/get-dashboard-badge-counts.action'
-import type { Role, AccountType } from '@/generated/client'
+import type { Role } from '@/generated/client'
 import type { BadgeCounts } from '@/components/layout/nav-config'
 
 // Halaman dashboard menarik data server di render; izinkan blocking saat prerender.
@@ -22,13 +21,6 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   const role = session.user.role as Role
 
   // Semua role menggunakan sidebar yang sama; OWNER tidak lagi memakai header horizontal.
-  await runWithSessionTenant(session, () =>
-    getUserScopeQuery({
-      id: session.user.id,
-      role,
-      accountType: session.user.accountType as AccountType | undefined,
-    }),
-  )
 
   // Fetch badge counts from server action
   const badgeResult = await getDashboardBadgeCountsAction()
