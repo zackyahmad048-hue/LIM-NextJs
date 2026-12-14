@@ -31,6 +31,14 @@ export default async function UnitPage() {
             <FormField label="Kode Level" name="levelCode">
               <input name="levelCode" required maxLength={50} className="w-full rounded-md border bg-transparent px-3 py-2" />
             </FormField>
+            <FormField label="Tingkat" name="tingkat">
+              <select name="tingkat" required defaultValue="" className="w-full rounded-md border bg-transparent px-3 py-2">
+                <option value="" disabled>Pilih tingkat</option>
+                <option value="PP">PP — Pusat</option>
+                <option value="PW">PW — Wilayah</option>
+                <option value="PC">PC — Cabang</option>
+              </select>
+            </FormField>
             <FormField label="Wilayah" name="wilayah">
               <input name="wilayah" maxLength={100} className="w-full rounded-md border bg-transparent px-3 py-2" />
             </FormField>
@@ -54,7 +62,7 @@ export default async function UnitPage() {
               <div key={u.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
                 <div className="min-w-0">
                   <p className="font-medium">{u.namaUnit}</p>
-                  <p className="text-xs text-muted-foreground">kode: {u.levelCode} · {u.wilayah ?? '—'}</p>
+                  <p className="text-xs text-muted-foreground">kode: {u.levelCode} · tingkat: {u.tingkat ?? '—'} · {u.wilayah ?? '—'}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <form action={async (fd) => { await updateUnitAction(fd) }} className="inline">

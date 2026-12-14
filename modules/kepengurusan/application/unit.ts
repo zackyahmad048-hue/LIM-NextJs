@@ -6,7 +6,7 @@ export async function createUnit(repo: UnitRepository, input: CreateUnitInput) {
   return repo.create({
     namaUnit: input.namaUnit,
     levelCode: input.levelCode,
-    tingkat: input.tingkat ?? null,
+    tingkat: input.tingkat,
     wilayah: input.wilayah ?? null,
     deskripsi: input.deskripsi ?? null,
     parentId: input.parentId ?? null,
