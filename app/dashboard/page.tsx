@@ -1,13 +1,9 @@
 // app/dashboard/page.tsx
 import { DashboardContent } from "@/components/dashboard/dashboard-content";
 import { OwnerDashboardOverview } from "@/components/dashboard/owner-dashboard-overview";
-import { getSession, runWithSessionTenant } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
 import { canAccessModule } from "@/modules/authentication/domain/permissions";
-import { getDashboardKPIAction } from "@/modules/shared/presentation/actions/get-dashboard-kpi.action";
-import { getTaskQueueAction } from "@/modules/shared/presentation/actions/get-task-queue.action";
-import { getLetterFlowData } from "@/modules/shared/application/get-letter-flow";
-import { getOwnerDashboardExtras } from "@/modules/shared/application/get-owner-dashboard-extras";
-import { getPrayerScheduleData } from "@/modules/shared/application/get-prayer-schedule";
+import { getDashboardData } from "@/modules/shared/application/get-dashboard-data";
 import { keHijri } from "@/modules/falak/application/kalender-tanggal";
 import { toJakartaCalendarDate } from "@/modules/shared/domain/jakarta-date";
 import type { Role } from "@/generated/client";
@@ -111,27 +107,8 @@ export default async function DashboardPage() {
     href,
   }));
 
-  // Fetch data inside tenant context for unitId scoping
-  // Note: taskQueue and badgeCounts actions already handle tenant context internally
-  // but we call them here for clarity; the application services (letterFlow, prayerSchedule)
-  // also need tenant context for proper unitId filtering
-  const [
-    kpiResult,
-    taskQueueResult,
-    letterFlowResult,
-    prayerScheduleResult,
-    ownerExtras,
-  ] = await runWithSessionTenant(session, async () => {
-    return Promise.all([
-      getDashboardKPIAction(),
-      getTaskQueueAction(),
-      getLetterFlowData(),
-      getPrayerScheduleData(),
-      role === "OWNER" ? getOwnerDashboardExtras() : Promise.resolve(null),
-    ]);
-  });
-
-  const kpiData = kpiResult.success ? kpiResult.data : undefined;
+  const dashboard = await getDashboardData(session);
+  const kpiData = dashboard.kpi ?? undefined;
   const kpis = kpiData
     ? visibleCards.flatMap((card): DashboardKpiResult[keyof DashboardKpiResult][] => {
         const key = kpiKeyByModule[card.module];
@@ -145,11 +122,9 @@ export default async function DashboardPage() {
     minute: "2-digit",
     timeZone: "Asia/Jakarta",
   }).format(new Date());
-  const taskQueue = taskQueueResult.success && taskQueueResult.data
-    ? taskQueueResult.data.rows
-    : undefined;
+  const taskQueue = dashboard.taskQueue;
 
-  if (role === "OWNER" && ownerExtras) {
+  if (role === "OWNER" && dashboard.ownerExtras) {
     return (
       <OwnerDashboardOverview
         name={session.user.name ?? session.user.email ?? "Owner"}
@@ -159,7 +134,7 @@ export default async function DashboardPage() {
         refreshedAt={refreshedAt}
         kpis={kpis}
         taskQueue={taskQueue}
-        extras={ownerExtras}
+        extras={dashboard.ownerExtras}
       />
     );
   }
@@ -170,13 +145,13 @@ export default async function DashboardPage() {
       role={role}
       modules={visibleModules}
       kpis={kpis}
-      kpiError={kpiResult.success ? null : kpiResult.error}
+      kpiError={dashboard.kpiError}
       gregorian={gregorian}
       hijriLabel={hijriLabel}
       refreshedAt={refreshedAt}
       taskQueue={taskQueue}
-      letterFlow={letterFlowResult}
-      prayerSchedule={prayerScheduleResult}
+      letterFlow={dashboard.letterFlow}
+      prayerSchedule={dashboard.prayerSchedule}
     />
   );
 }
