@@ -739,6 +739,7 @@ exports.Prisma.PanitiaSafariDaerahScalarFieldEnum = {
   tingkat: 'tingkat',
   parentId: 'parentId',
   unitId: 'unitId',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'

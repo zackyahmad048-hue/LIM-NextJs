@@ -6984,6 +6984,7 @@ export namespace Prisma {
     riwayatDibuat: number
     absensiHarian: number
     laporan5Dibuat: number
+    panitiaSafariDaerahDibuat: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7024,6 +7025,7 @@ export namespace Prisma {
     riwayatDibuat?: boolean | UserCountOutputTypeCountRiwayatDibuatArgs
     absensiHarian?: boolean | UserCountOutputTypeCountAbsensiHarianArgs
     laporan5Dibuat?: boolean | UserCountOutputTypeCountLaporan5DibuatArgs
+    panitiaSafariDaerahDibuat?: boolean | UserCountOutputTypeCountPanitiaSafariDaerahDibuatArgs
   }
 
   // Custom InputTypes
@@ -7294,6 +7296,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountLaporan5DibuatArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: Laporan5WhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountPanitiaSafariDaerahDibuatArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PanitiaSafariDaerahWhereInput
   }
 
 
@@ -8701,6 +8710,7 @@ export namespace Prisma {
     riwayatDibuat?: boolean | User$riwayatDibuatArgs<ExtArgs>
     absensiHarian?: boolean | User$absensiHarianArgs<ExtArgs>
     laporan5Dibuat?: boolean | User$laporan5DibuatArgs<ExtArgs>
+    panitiaSafariDaerahDibuat?: boolean | User$panitiaSafariDaerahDibuatArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -8788,6 +8798,7 @@ export namespace Prisma {
     riwayatDibuat?: boolean | User$riwayatDibuatArgs<ExtArgs>
     absensiHarian?: boolean | User$absensiHarianArgs<ExtArgs>
     laporan5Dibuat?: boolean | User$laporan5DibuatArgs<ExtArgs>
+    panitiaSafariDaerahDibuat?: boolean | User$panitiaSafariDaerahDibuatArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -8836,6 +8847,7 @@ export namespace Prisma {
       riwayatDibuat: Prisma.$RiwayatPermohonanPayload<ExtArgs>[]
       absensiHarian: Prisma.$AbsensiHarianPayload<ExtArgs>[]
       laporan5Dibuat: Prisma.$Laporan5Payload<ExtArgs>[]
+      panitiaSafariDaerahDibuat: Prisma.$PanitiaSafariDaerahPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9283,6 +9295,7 @@ export namespace Prisma {
     riwayatDibuat<T extends User$riwayatDibuatArgs<ExtArgs> = {}>(args?: Subset<T, User$riwayatDibuatArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RiwayatPermohonanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     absensiHarian<T extends User$absensiHarianArgs<ExtArgs> = {}>(args?: Subset<T, User$absensiHarianArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AbsensiHarianPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     laporan5Dibuat<T extends User$laporan5DibuatArgs<ExtArgs> = {}>(args?: Subset<T, User$laporan5DibuatArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$Laporan5Payload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    panitiaSafariDaerahDibuat<T extends User$panitiaSafariDaerahDibuatArgs<ExtArgs> = {}>(args?: Subset<T, User$panitiaSafariDaerahDibuatArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10653,6 +10666,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: Laporan5ScalarFieldEnum | Laporan5ScalarFieldEnum[]
+  }
+
+  /**
+   * User.panitiaSafariDaerahDibuat
+   */
+  export type User$panitiaSafariDaerahDibuatArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+    where?: PanitiaSafariDaerahWhereInput
+    orderBy?: PanitiaSafariDaerahOrderByWithRelationInput | PanitiaSafariDaerahOrderByWithRelationInput[]
+    cursor?: PanitiaSafariDaerahWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PanitiaSafariDaerahScalarFieldEnum | PanitiaSafariDaerahScalarFieldEnum[]
   }
 
   /**
@@ -60447,6 +60484,7 @@ export namespace Prisma {
     tingkat: $Enums.TingkatKepengurusan | null
     parentId: string | null
     unitId: string | null
+    createdById: string | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -60459,6 +60497,7 @@ export namespace Prisma {
     tingkat: $Enums.TingkatKepengurusan | null
     parentId: string | null
     unitId: string | null
+    createdById: string | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -60471,6 +60510,7 @@ export namespace Prisma {
     tingkat: number
     parentId: number
     unitId: number
+    createdById: number
     createdAt: number
     updatedAt: number
     deletedAt: number
@@ -60485,6 +60525,7 @@ export namespace Prisma {
     tingkat?: true
     parentId?: true
     unitId?: true
+    createdById?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -60497,6 +60538,7 @@ export namespace Prisma {
     tingkat?: true
     parentId?: true
     unitId?: true
+    createdById?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -60509,6 +60551,7 @@ export namespace Prisma {
     tingkat?: true
     parentId?: true
     unitId?: true
+    createdById?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -60594,6 +60637,7 @@ export namespace Prisma {
     tingkat: $Enums.TingkatKepengurusan
     parentId: string | null
     unitId: string | null
+    createdById: string | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -60623,11 +60667,13 @@ export namespace Prisma {
     tingkat?: boolean
     parentId?: boolean
     unitId?: boolean
+    createdById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
     children?: boolean | PanitiaSafariDaerah$childrenArgs<ExtArgs>
+    createdBy?: boolean | PanitiaSafariDaerah$createdByArgs<ExtArgs>
     _count?: boolean | PanitiaSafariDaerahCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["panitiaSafariDaerah"]>
 
@@ -60638,10 +60684,12 @@ export namespace Prisma {
     tingkat?: boolean
     parentId?: boolean
     unitId?: boolean
+    createdById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+    createdBy?: boolean | PanitiaSafariDaerah$createdByArgs<ExtArgs>
   }, ExtArgs["result"]["panitiaSafariDaerah"]>
 
   export type PanitiaSafariDaerahSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -60651,10 +60699,12 @@ export namespace Prisma {
     tingkat?: boolean
     parentId?: boolean
     unitId?: boolean
+    createdById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+    createdBy?: boolean | PanitiaSafariDaerah$createdByArgs<ExtArgs>
   }, ExtArgs["result"]["panitiaSafariDaerah"]>
 
   export type PanitiaSafariDaerahSelectScalar = {
@@ -60664,22 +60714,26 @@ export namespace Prisma {
     tingkat?: boolean
     parentId?: boolean
     unitId?: boolean
+    createdById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
   }
 
-  export type PanitiaSafariDaerahOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "kodeIndeks" | "nama" | "tingkat" | "parentId" | "unitId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["panitiaSafariDaerah"]>
+  export type PanitiaSafariDaerahOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "kodeIndeks" | "nama" | "tingkat" | "parentId" | "unitId" | "createdById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["panitiaSafariDaerah"]>
   export type PanitiaSafariDaerahInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
     children?: boolean | PanitiaSafariDaerah$childrenArgs<ExtArgs>
+    createdBy?: boolean | PanitiaSafariDaerah$createdByArgs<ExtArgs>
     _count?: boolean | PanitiaSafariDaerahCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PanitiaSafariDaerahIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+    createdBy?: boolean | PanitiaSafariDaerah$createdByArgs<ExtArgs>
   }
   export type PanitiaSafariDaerahIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+    createdBy?: boolean | PanitiaSafariDaerah$createdByArgs<ExtArgs>
   }
 
   export type $PanitiaSafariDaerahPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -60687,6 +60741,7 @@ export namespace Prisma {
     objects: {
       parent: Prisma.$PanitiaSafariDaerahPayload<ExtArgs> | null
       children: Prisma.$PanitiaSafariDaerahPayload<ExtArgs>[]
+      createdBy: Prisma.$UserPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -60695,6 +60750,7 @@ export namespace Prisma {
       tingkat: $Enums.TingkatKepengurusan
       parentId: string | null
       unitId: string | null
+      createdById: string | null
       createdAt: Date
       updatedAt: Date
       deletedAt: Date | null
@@ -61094,6 +61150,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     parent<T extends PanitiaSafariDaerah$parentArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerah$parentArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     children<T extends PanitiaSafariDaerah$childrenArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerah$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    createdBy<T extends PanitiaSafariDaerah$createdByArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerah$createdByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -61129,6 +61186,7 @@ export namespace Prisma {
     readonly tingkat: FieldRef<"PanitiaSafariDaerah", 'TingkatKepengurusan'>
     readonly parentId: FieldRef<"PanitiaSafariDaerah", 'String'>
     readonly unitId: FieldRef<"PanitiaSafariDaerah", 'String'>
+    readonly createdById: FieldRef<"PanitiaSafariDaerah", 'String'>
     readonly createdAt: FieldRef<"PanitiaSafariDaerah", 'DateTime'>
     readonly updatedAt: FieldRef<"PanitiaSafariDaerah", 'DateTime'>
     readonly deletedAt: FieldRef<"PanitiaSafariDaerah", 'DateTime'>
@@ -61568,6 +61626,25 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PanitiaSafariDaerahScalarFieldEnum | PanitiaSafariDaerahScalarFieldEnum[]
+  }
+
+  /**
+   * PanitiaSafariDaerah.createdBy
+   */
+  export type PanitiaSafariDaerah$createdByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
   }
 
   /**
@@ -83640,6 +83717,7 @@ export namespace Prisma {
     tingkat: 'tingkat',
     parentId: 'parentId',
     unitId: 'unitId',
+    createdById: 'createdById',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     deletedAt: 'deletedAt'
@@ -84727,6 +84805,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanListRelationFilter
     absensiHarian?: AbsensiHarianListRelationFilter
     laporan5Dibuat?: Laporan5ListRelationFilter
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -84781,6 +84860,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanOrderByRelationAggregateInput
     absensiHarian?: AbsensiHarianOrderByRelationAggregateInput
     laporan5Dibuat?: Laporan5OrderByRelationAggregateInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -84838,6 +84918,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanListRelationFilter
     absensiHarian?: AbsensiHarianListRelationFilter
     laporan5Dibuat?: Laporan5ListRelationFilter
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -88797,11 +88878,13 @@ export namespace Prisma {
     tingkat?: EnumTingkatKepengurusanFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
     parentId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
     unitId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    createdById?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
     createdAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
     updatedAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
     deletedAt?: DateTimeNullableFilter<"PanitiaSafariDaerah"> | Date | string | null
     parent?: XOR<PanitiaSafariDaerahNullableScalarRelationFilter, PanitiaSafariDaerahWhereInput> | null
     children?: PanitiaSafariDaerahListRelationFilter
+    createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
   }
 
   export type PanitiaSafariDaerahOrderByWithRelationInput = {
@@ -88811,11 +88894,13 @@ export namespace Prisma {
     tingkat?: SortOrder
     parentId?: SortOrderInput | SortOrder
     unitId?: SortOrderInput | SortOrder
+    createdById?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
     parent?: PanitiaSafariDaerahOrderByWithRelationInput
     children?: PanitiaSafariDaerahOrderByRelationAggregateInput
+    createdBy?: UserOrderByWithRelationInput
   }
 
   export type PanitiaSafariDaerahWhereUniqueInput = Prisma.AtLeast<{
@@ -88828,11 +88913,13 @@ export namespace Prisma {
     tingkat?: EnumTingkatKepengurusanFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
     parentId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
     unitId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    createdById?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
     createdAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
     updatedAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
     deletedAt?: DateTimeNullableFilter<"PanitiaSafariDaerah"> | Date | string | null
     parent?: XOR<PanitiaSafariDaerahNullableScalarRelationFilter, PanitiaSafariDaerahWhereInput> | null
     children?: PanitiaSafariDaerahListRelationFilter
+    createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
   }, "id" | "kodeIndeks">
 
   export type PanitiaSafariDaerahOrderByWithAggregationInput = {
@@ -88842,6 +88929,7 @@ export namespace Prisma {
     tingkat?: SortOrder
     parentId?: SortOrderInput | SortOrder
     unitId?: SortOrderInput | SortOrder
+    createdById?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
@@ -88860,6 +88948,7 @@ export namespace Prisma {
     tingkat?: EnumTingkatKepengurusanWithAggregatesFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
     parentId?: StringNullableWithAggregatesFilter<"PanitiaSafariDaerah"> | string | null
     unitId?: StringNullableWithAggregatesFilter<"PanitiaSafariDaerah"> | string | null
+    createdById?: StringNullableWithAggregatesFilter<"PanitiaSafariDaerah"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"PanitiaSafariDaerah"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"PanitiaSafariDaerah"> | Date | string
     deletedAt?: DateTimeNullableWithAggregatesFilter<"PanitiaSafariDaerah"> | Date | string | null
@@ -90525,6 +90614,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -90579,6 +90669,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUpdateInput = {
@@ -90633,6 +90724,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -90687,6 +90779,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -95053,6 +95146,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
     children?: PanitiaSafariDaerahCreateNestedManyWithoutParentInput
+    createdBy?: UserCreateNestedOneWithoutPanitiaSafariDaerahDibuatInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateInput = {
@@ -95062,6 +95156,7 @@ export namespace Prisma {
     tingkat: $Enums.TingkatKepengurusan
     parentId?: string | null
     unitId?: string | null
+    createdById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -95079,6 +95174,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
     children?: PanitiaSafariDaerahUpdateManyWithoutParentNestedInput
+    createdBy?: UserUpdateOneWithoutPanitiaSafariDaerahDibuatNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateInput = {
@@ -95088,6 +95184,7 @@ export namespace Prisma {
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -95101,6 +95198,7 @@ export namespace Prisma {
     tingkat: $Enums.TingkatKepengurusan
     parentId?: string | null
     unitId?: string | null
+    createdById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -95124,6 +95222,7 @@ export namespace Prisma {
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -97131,6 +97230,12 @@ export namespace Prisma {
     none?: Laporan5WhereInput
   }
 
+  export type PanitiaSafariDaerahListRelationFilter = {
+    every?: PanitiaSafariDaerahWhereInput
+    some?: PanitiaSafariDaerahWhereInput
+    none?: PanitiaSafariDaerahWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -97233,6 +97338,10 @@ export namespace Prisma {
   }
 
   export type Laporan5OrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PanitiaSafariDaerahOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -100381,16 +100490,6 @@ export namespace Prisma {
     isNot?: PanitiaSafariDaerahWhereInput | null
   }
 
-  export type PanitiaSafariDaerahListRelationFilter = {
-    every?: PanitiaSafariDaerahWhereInput
-    some?: PanitiaSafariDaerahWhereInput
-    none?: PanitiaSafariDaerahWhereInput
-  }
-
-  export type PanitiaSafariDaerahOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
   export type PanitiaSafariDaerahCountOrderByAggregateInput = {
     id?: SortOrder
     kodeIndeks?: SortOrder
@@ -100398,6 +100497,7 @@ export namespace Prisma {
     tingkat?: SortOrder
     parentId?: SortOrder
     unitId?: SortOrder
+    createdById?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -100410,6 +100510,7 @@ export namespace Prisma {
     tingkat?: SortOrder
     parentId?: SortOrder
     unitId?: SortOrder
+    createdById?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -100422,6 +100523,7 @@ export namespace Prisma {
     tingkat?: SortOrder
     parentId?: SortOrder
     unitId?: SortOrder
+    createdById?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -101823,6 +101925,13 @@ export namespace Prisma {
     connect?: Laporan5WhereUniqueInput | Laporan5WhereUniqueInput[]
   }
 
+  export type PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutCreatedByInput, PanitiaSafariDaerahUncheckedCreateWithoutCreatedByInput> | PanitiaSafariDaerahCreateWithoutCreatedByInput[] | PanitiaSafariDaerahUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutCreatedByInput | PanitiaSafariDaerahCreateOrConnectWithoutCreatedByInput[]
+    createMany?: PanitiaSafariDaerahCreateManyCreatedByInputEnvelope
+    connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+  }
+
   export type SessionUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -102098,6 +102207,13 @@ export namespace Prisma {
     connectOrCreate?: Laporan5CreateOrConnectWithoutCreatedByInput | Laporan5CreateOrConnectWithoutCreatedByInput[]
     createMany?: Laporan5CreateManyCreatedByInputEnvelope
     connect?: Laporan5WhereUniqueInput | Laporan5WhereUniqueInput[]
+  }
+
+  export type PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutCreatedByInput, PanitiaSafariDaerahUncheckedCreateWithoutCreatedByInput> | PanitiaSafariDaerahCreateWithoutCreatedByInput[] | PanitiaSafariDaerahUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutCreatedByInput | PanitiaSafariDaerahCreateOrConnectWithoutCreatedByInput[]
+    createMany?: PanitiaSafariDaerahCreateManyCreatedByInputEnvelope
+    connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -102676,6 +102792,20 @@ export namespace Prisma {
     deleteMany?: Laporan5ScalarWhereInput | Laporan5ScalarWhereInput[]
   }
 
+  export type PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutCreatedByInput, PanitiaSafariDaerahUncheckedCreateWithoutCreatedByInput> | PanitiaSafariDaerahCreateWithoutCreatedByInput[] | PanitiaSafariDaerahUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutCreatedByInput | PanitiaSafariDaerahCreateOrConnectWithoutCreatedByInput[]
+    upsert?: PanitiaSafariDaerahUpsertWithWhereUniqueWithoutCreatedByInput | PanitiaSafariDaerahUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: PanitiaSafariDaerahCreateManyCreatedByInputEnvelope
+    set?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    disconnect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    delete?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    update?: PanitiaSafariDaerahUpdateWithWhereUniqueWithoutCreatedByInput | PanitiaSafariDaerahUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: PanitiaSafariDaerahUpdateManyWithWhereWithoutCreatedByInput | PanitiaSafariDaerahUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
+  }
+
   export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -103222,6 +103352,20 @@ export namespace Prisma {
     update?: Laporan5UpdateWithWhereUniqueWithoutCreatedByInput | Laporan5UpdateWithWhereUniqueWithoutCreatedByInput[]
     updateMany?: Laporan5UpdateManyWithWhereWithoutCreatedByInput | Laporan5UpdateManyWithWhereWithoutCreatedByInput[]
     deleteMany?: Laporan5ScalarWhereInput | Laporan5ScalarWhereInput[]
+  }
+
+  export type PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutCreatedByInput, PanitiaSafariDaerahUncheckedCreateWithoutCreatedByInput> | PanitiaSafariDaerahCreateWithoutCreatedByInput[] | PanitiaSafariDaerahUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutCreatedByInput | PanitiaSafariDaerahCreateOrConnectWithoutCreatedByInput[]
+    upsert?: PanitiaSafariDaerahUpsertWithWhereUniqueWithoutCreatedByInput | PanitiaSafariDaerahUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: PanitiaSafariDaerahCreateManyCreatedByInputEnvelope
+    set?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    disconnect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    delete?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    update?: PanitiaSafariDaerahUpdateWithWhereUniqueWithoutCreatedByInput | PanitiaSafariDaerahUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: PanitiaSafariDaerahUpdateManyWithWhereWithoutCreatedByInput | PanitiaSafariDaerahUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -106700,6 +106844,12 @@ export namespace Prisma {
     connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
   }
 
+  export type UserCreateNestedOneWithoutPanitiaSafariDaerahDibuatInput = {
+    create?: XOR<UserCreateWithoutPanitiaSafariDaerahDibuatInput, UserUncheckedCreateWithoutPanitiaSafariDaerahDibuatInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPanitiaSafariDaerahDibuatInput
+    connect?: UserWhereUniqueInput
+  }
+
   export type PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput = {
     create?: XOR<PanitiaSafariDaerahCreateWithoutParentInput, PanitiaSafariDaerahUncheckedCreateWithoutParentInput> | PanitiaSafariDaerahCreateWithoutParentInput[] | PanitiaSafariDaerahUncheckedCreateWithoutParentInput[]
     connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutParentInput | PanitiaSafariDaerahCreateOrConnectWithoutParentInput[]
@@ -106733,6 +106883,16 @@ export namespace Prisma {
     update?: PanitiaSafariDaerahUpdateWithWhereUniqueWithoutParentInput | PanitiaSafariDaerahUpdateWithWhereUniqueWithoutParentInput[]
     updateMany?: PanitiaSafariDaerahUpdateManyWithWhereWithoutParentInput | PanitiaSafariDaerahUpdateManyWithWhereWithoutParentInput[]
     deleteMany?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
+  }
+
+  export type UserUpdateOneWithoutPanitiaSafariDaerahDibuatNestedInput = {
+    create?: XOR<UserCreateWithoutPanitiaSafariDaerahDibuatInput, UserUncheckedCreateWithoutPanitiaSafariDaerahDibuatInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPanitiaSafariDaerahDibuatInput
+    upsert?: UserUpsertWithoutPanitiaSafariDaerahDibuatInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPanitiaSafariDaerahDibuatInput, UserUpdateWithoutPanitiaSafariDaerahDibuatInput>, UserUncheckedUpdateWithoutPanitiaSafariDaerahDibuatInput>
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput = {
@@ -110564,6 +110724,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PanitiaSafariDaerahCreateWithoutCreatedByInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    unitId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
+    children?: PanitiaSafariDaerahCreateNestedManyWithoutParentInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedCreateWithoutCreatedByInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    parentId?: string | null
+    unitId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
+  }
+
+  export type PanitiaSafariDaerahCreateOrConnectWithoutCreatedByInput = {
+    where: PanitiaSafariDaerahWhereUniqueInput
+    create: XOR<PanitiaSafariDaerahCreateWithoutCreatedByInput, PanitiaSafariDaerahUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type PanitiaSafariDaerahCreateManyCreatedByInputEnvelope = {
+    data: PanitiaSafariDaerahCreateManyCreatedByInput | PanitiaSafariDaerahCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
   export type SessionUpsertWithWhereUniqueWithoutUserInput = {
     where: SessionWhereUniqueInput
     update: XOR<SessionUpdateWithoutUserInput, SessionUncheckedUpdateWithoutUserInput>
@@ -111783,6 +111979,38 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Laporan5"> | Date | string
   }
 
+  export type PanitiaSafariDaerahUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: PanitiaSafariDaerahWhereUniqueInput
+    update: XOR<PanitiaSafariDaerahUpdateWithoutCreatedByInput, PanitiaSafariDaerahUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<PanitiaSafariDaerahCreateWithoutCreatedByInput, PanitiaSafariDaerahUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type PanitiaSafariDaerahUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: PanitiaSafariDaerahWhereUniqueInput
+    data: XOR<PanitiaSafariDaerahUpdateWithoutCreatedByInput, PanitiaSafariDaerahUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type PanitiaSafariDaerahUpdateManyWithWhereWithoutCreatedByInput = {
+    where: PanitiaSafariDaerahScalarWhereInput
+    data: XOR<PanitiaSafariDaerahUpdateManyMutationInput, PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByInput>
+  }
+
+  export type PanitiaSafariDaerahScalarWhereInput = {
+    AND?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
+    OR?: PanitiaSafariDaerahScalarWhereInput[]
+    NOT?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
+    id?: StringFilter<"PanitiaSafariDaerah"> | string
+    kodeIndeks?: StringFilter<"PanitiaSafariDaerah"> | string
+    nama?: StringFilter<"PanitiaSafariDaerah"> | string
+    tingkat?: EnumTingkatKepengurusanFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
+    parentId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    unitId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    createdById?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    createdAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
+    updatedAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"PanitiaSafariDaerah"> | Date | string | null
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id?: string
     name?: string | null
@@ -111834,6 +112062,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -111887,6 +112116,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -111956,6 +112186,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -112009,6 +112240,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
@@ -112062,6 +112294,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -112115,6 +112348,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -112184,6 +112418,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -112237,6 +112472,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type PenugasanStrukturalCreateWithoutPeriodeInput = {
@@ -114068,6 +114304,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPenugasanStrukturalInput = {
@@ -114121,6 +114358,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPenugasanStrukturalInput = {
@@ -114242,6 +114480,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPenugasanStrukturalInput = {
@@ -114295,6 +114534,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type JabatanUpsertWithoutPenugasanStrukturalInput = {
@@ -114412,6 +114652,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutOrganizationalAccountInput = {
@@ -114465,6 +114706,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutOrganizationalAccountInput = {
@@ -114595,6 +114837,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrganizationalAccountInput = {
@@ -114648,6 +114891,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UnitOrganisasiUpsertWithoutOrganizationalAccountInput = {
@@ -114768,6 +115012,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutGuruBantuProfileInput = {
@@ -114821,6 +115066,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutGuruBantuProfileInput = {
@@ -115004,6 +115250,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutGuruBantuProfileInput = {
@@ -115057,6 +115304,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type RiwayatAkademikUpsertWithWhereUniqueWithoutGuruBantuInput = {
@@ -115449,6 +115697,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLembagaCreatedInput = {
@@ -115502,6 +115751,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLembagaCreatedInput = {
@@ -115560,6 +115810,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLembagaUpdatedInput = {
@@ -115613,6 +115864,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLembagaUpdatedInput = {
@@ -115671,6 +115923,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLembagaOwnedInput = {
@@ -115724,6 +115977,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLembagaOwnedInput = {
@@ -116177,6 +116431,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLembagaCreatedInput = {
@@ -116230,6 +116485,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutLembagaUpdatedInput = {
@@ -116294,6 +116550,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLembagaUpdatedInput = {
@@ -116347,6 +116604,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutLembagaOwnedInput = {
@@ -116411,6 +116669,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLembagaOwnedInput = {
@@ -116464,6 +116723,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type PenugasanUpsertWithWhereUniqueWithoutLembagaInput = {
@@ -116738,6 +116998,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPenugasanDitanggungInput = {
@@ -116791,6 +117052,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPenugasanDitanggungInput = {
@@ -116849,6 +117111,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPenugasanPengawasInput = {
@@ -116902,6 +117165,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPenugasanPengawasInput = {
@@ -116960,6 +117224,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPenugasanDibuatInput = {
@@ -117013,6 +117278,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPenugasanDibuatInput = {
@@ -117071,6 +117337,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPenugasanDiperbaruiInput = {
@@ -117124,6 +117391,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPenugasanDiperbaruiInput = {
@@ -117547,6 +117815,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPenugasanDitanggungInput = {
@@ -117600,6 +117869,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutPenugasanPengawasInput = {
@@ -117664,6 +117934,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPenugasanPengawasInput = {
@@ -117717,6 +117988,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutPenugasanDibuatInput = {
@@ -117781,6 +118053,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPenugasanDibuatInput = {
@@ -117834,6 +118107,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutPenugasanDiperbaruiInput = {
@@ -117898,6 +118172,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPenugasanDiperbaruiInput = {
@@ -117951,6 +118226,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type LaporanMingguanUpsertWithWhereUniqueWithoutPenugasanInput = {
@@ -118209,6 +118485,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLaporanDibuatInput = {
@@ -118262,6 +118539,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLaporanDibuatInput = {
@@ -118320,6 +118598,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLaporanMingguanDibuatInput = {
@@ -118373,6 +118652,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLaporanMingguanDibuatInput = {
@@ -118431,6 +118711,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLaporanMingguanDiperbaruiInput = {
@@ -118484,6 +118765,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLaporanMingguanDiperbaruiInput = {
@@ -118701,6 +118983,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLaporanDibuatInput = {
@@ -118754,6 +119037,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutLaporanMingguanDibuatInput = {
@@ -118818,6 +119102,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLaporanMingguanDibuatInput = {
@@ -118871,6 +119156,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutLaporanMingguanDiperbaruiInput = {
@@ -118935,6 +119221,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLaporanMingguanDiperbaruiInput = {
@@ -118988,6 +119275,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type DetailKitabUpsertWithWhereUniqueWithoutLaporanInput = {
@@ -119119,6 +119407,7 @@ export namespace Prisma {
     lettersUpdated?: LetterCreateNestedManyWithoutUpdatedByInput
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutAbsensiHarianInput = {
@@ -119172,6 +119461,7 @@ export namespace Prisma {
     lettersUpdated?: LetterUncheckedCreateNestedManyWithoutUpdatedByInput
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutAbsensiHarianInput = {
@@ -119298,6 +119588,7 @@ export namespace Prisma {
     lettersUpdated?: LetterUpdateManyWithoutUpdatedByNestedInput
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAbsensiHarianInput = {
@@ -119351,6 +119642,7 @@ export namespace Prisma {
     lettersUpdated?: LetterUncheckedUpdateManyWithoutUpdatedByNestedInput
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type LaporanMingguanCreateWithoutDetailKitabInput = {
@@ -119628,6 +119920,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutKasusDitanganiInput = {
@@ -119681,6 +119974,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutKasusDitanganiInput = {
@@ -119874,6 +120168,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutKasusDitanganiInput = {
@@ -119927,6 +120222,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UnitOrganisasiCreateWithoutEvaluasiIndukInput = {
@@ -120155,6 +120451,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutEvaluasiDibuatInput = {
@@ -120208,6 +120505,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutEvaluasiDibuatInput = {
@@ -120266,6 +120564,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutKasusDiinisiasiInput = {
@@ -120319,6 +120618,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutKasusDiinisiasiInput = {
@@ -120581,6 +120881,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutEvaluasiDibuatInput = {
@@ -120634,6 +120935,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutKasusDiinisiasiInput = {
@@ -120698,6 +121000,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutKasusDiinisiasiInput = {
@@ -120751,6 +121054,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UnitOrganisasiCreateWithoutPermohonanGuruBantuInput = {
@@ -120928,6 +121232,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPermohonanDibuatInput = {
@@ -120981,6 +121286,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPermohonanDibuatInput = {
@@ -121263,6 +121569,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPermohonanDibuatInput = {
@@ -121316,6 +121623,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type TahunAjaranUpsertWithoutPermohonanInput = {
@@ -121681,6 +121989,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLettersCreatedInput = {
@@ -121734,6 +122043,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLettersCreatedInput = {
@@ -121792,6 +122102,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLettersReviewedInput = {
@@ -121845,6 +122156,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLettersReviewedInput = {
@@ -121903,6 +122215,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLettersApprovedInput = {
@@ -121956,6 +122269,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLettersApprovedInput = {
@@ -122014,6 +122328,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLettersUpdatedInput = {
@@ -122067,6 +122382,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLettersUpdatedInput = {
@@ -122254,6 +122570,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLettersCreatedInput = {
@@ -122307,6 +122624,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutLettersReviewedInput = {
@@ -122371,6 +122689,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLettersReviewedInput = {
@@ -122424,6 +122743,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutLettersApprovedInput = {
@@ -122488,6 +122808,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLettersApprovedInput = {
@@ -122541,6 +122862,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutLettersUpdatedInput = {
@@ -122605,6 +122927,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLettersUpdatedInput = {
@@ -122658,6 +122981,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UnitOrganisasiUpsertWithoutLettersInput = {
@@ -122882,6 +123206,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLetterLogsInput = {
@@ -122935,6 +123260,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLetterLogsInput = {
@@ -123063,6 +123389,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLetterLogsInput = {
@@ -123116,6 +123443,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ArticleCreateWithoutCategoryInput = {
@@ -123223,6 +123551,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutArticlesWrittenInput = {
@@ -123276,6 +123605,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutArticlesWrittenInput = {
@@ -123368,6 +123698,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutArticlesWrittenInput = {
@@ -123421,6 +123752,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type ArticleCategoryUpsertWithoutArticlesInput = {
@@ -123678,6 +124010,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -123731,6 +124064,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -123800,6 +124134,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -123853,6 +124188,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UnitOrganisasiCreateWithoutTitikMukimInput = {
@@ -124591,6 +124927,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutDelegasiSafariInput = {
@@ -124644,6 +124981,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutDelegasiSafariInput = {
@@ -125034,6 +125372,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutDelegasiSafariInput = {
@@ -125087,6 +125426,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type JurnalHarianSafariUpsertWithWhereUniqueWithoutDelegasiInput = {
@@ -125307,6 +125647,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutJurnalHarianDikirimInput = {
@@ -125360,6 +125701,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutJurnalHarianDikirimInput = {
@@ -125482,6 +125824,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutJurnalHarianDikirimInput = {
@@ -125535,6 +125878,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type DelegasiSafariCreateWithoutApprovalJurnalInput = {
@@ -125735,6 +126079,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLaporanSidakInput = {
@@ -125788,6 +126133,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLaporanSidakInput = {
@@ -125910,6 +126256,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLaporanSidakInput = {
@@ -125963,6 +126310,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UnitOrganisasiCreateWithoutLaporan5Input = {
@@ -126077,6 +126425,7 @@ export namespace Prisma {
     lettersUpdated?: LetterCreateNestedManyWithoutUpdatedByInput
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLaporan5DibuatInput = {
@@ -126130,6 +126479,7 @@ export namespace Prisma {
     lettersUpdated?: LetterUncheckedCreateNestedManyWithoutUpdatedByInput
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLaporan5DibuatInput = {
@@ -126266,6 +126616,7 @@ export namespace Prisma {
     lettersUpdated?: LetterUpdateManyWithoutUpdatedByNestedInput
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLaporan5DibuatInput = {
@@ -126319,6 +126670,7 @@ export namespace Prisma {
     lettersUpdated?: LetterUncheckedUpdateManyWithoutUpdatedByNestedInput
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type DelegasiMediatorCreateWithoutMediatorInput = {
@@ -126773,6 +127125,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
+    createdBy?: UserCreateNestedOneWithoutPanitiaSafariDaerahDibuatInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateWithoutChildrenInput = {
@@ -126782,6 +127135,7 @@ export namespace Prisma {
     tingkat: $Enums.TingkatKepengurusan
     parentId?: string | null
     unitId?: string | null
+    createdById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -126802,6 +127156,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     children?: PanitiaSafariDaerahCreateNestedManyWithoutParentInput
+    createdBy?: UserCreateNestedOneWithoutPanitiaSafariDaerahDibuatInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateWithoutParentInput = {
@@ -126810,6 +127165,7 @@ export namespace Prisma {
     nama: string
     tingkat: $Enums.TingkatKepengurusan
     unitId?: string | null
+    createdById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -126824,6 +127180,119 @@ export namespace Prisma {
   export type PanitiaSafariDaerahCreateManyParentInputEnvelope = {
     data: PanitiaSafariDaerahCreateManyParentInput | PanitiaSafariDaerahCreateManyParentInput[]
     skipDuplicates?: boolean
+  }
+
+  export type UserCreateWithoutPanitiaSafariDaerahDibuatInput = {
+    id?: string
+    name?: string | null
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.Role
+    accountType?: $Enums.AccountType
+    twoFactorEnabled?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    twoFactors?: TwoFactorCreateNestedManyWithoutUserInput
+    guruBantuProfile?: GuruBantuProfileCreateNestedOneWithoutUserInput
+    organizationalAccount?: OrganizationalAccountCreateNestedOneWithoutUserInput
+    penugasanStruktural?: PenugasanStrukturalCreateNestedManyWithoutUserInput
+    laporanDibuat?: LaporanMingguanCreateNestedManyWithoutPelaporInput
+    kasusDitangani?: EvaluasiKasusCreateNestedManyWithoutMediatorInput
+    evaluasiDibuat?: EvaluasiIndukCreateNestedManyWithoutEvaluatorInput
+    kasusDiinisiasi?: EvaluasiIndukCreateNestedManyWithoutInitiatorInput
+    permohonanDibuat?: PermohonanGuruBantuCreateNestedManyWithoutDiajukanOlehInput
+    lettersCreated?: LetterCreateNestedManyWithoutCreatedByInput
+    lettersReviewed?: LetterCreateNestedManyWithoutReviewedByInput
+    lettersApproved?: LetterCreateNestedManyWithoutApprovedByInput
+    letterLogs?: LetterLogCreateNestedManyWithoutUserInput
+    articlesWritten?: ArticleCreateNestedManyWithoutAuthorInput
+    delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUserInput
+    laporanSidak?: LaporanSidakCreateNestedManyWithoutPenilaiInput
+    jurnalHarianDikirim?: JurnalHarianSafariCreateNestedManyWithoutPengirimInput
+    penugasanSebagaiPengajar?: PenugasanPesantrenCreateNestedManyWithoutPengajarInput
+    penugasanSebagaiKoordinator?: PenugasanPesantrenCreateNestedManyWithoutKoordinatorInput
+    penilaianPusat?: UmpanBalikPusatCreateNestedManyWithoutPenilaiInput
+    kontenDiunggah?: KontenDakwahCreateNestedManyWithoutPengunggahInput
+    kontenDisetujui?: KontenDakwahCreateNestedManyWithoutPenyetujuInput
+    laporanBinaan?: LaporanBulananBinaanCreateNestedManyWithoutPelaporInput
+    auditLogs?: AuditLogCreateNestedManyWithoutUserInput
+    lembagaOwned?: LembagaCreateNestedOneWithoutUserInput
+    lembagaCreated?: LembagaCreateNestedManyWithoutCreatedByInput
+    lembagaUpdated?: LembagaCreateNestedManyWithoutUpdatedByInput
+    daerahBinaanPic?: DaerahBinaanCreateNestedManyWithoutPicLokalInput
+    penugasanDitanggung?: PenugasanCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanCreateNestedManyWithoutMandatPengawasInput
+    penugasanDibuat?: PenugasanCreateNestedManyWithoutCreatedByInput
+    penugasanDiperbarui?: PenugasanCreateNestedManyWithoutUpdatedByInput
+    laporanMingguanDibuat?: LaporanMingguanCreateNestedManyWithoutCreatedByInput
+    laporanMingguanDiperbarui?: LaporanMingguanCreateNestedManyWithoutUpdatedByInput
+    lettersUpdated?: LetterCreateNestedManyWithoutUpdatedByInput
+    riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
+    absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
+    laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutPanitiaSafariDaerahDibuatInput = {
+    id?: string
+    name?: string | null
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: $Enums.Role
+    accountType?: $Enums.AccountType
+    twoFactorEnabled?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    twoFactors?: TwoFactorUncheckedCreateNestedManyWithoutUserInput
+    guruBantuProfile?: GuruBantuProfileUncheckedCreateNestedOneWithoutUserInput
+    organizationalAccount?: OrganizationalAccountUncheckedCreateNestedOneWithoutUserInput
+    penugasanStruktural?: PenugasanStrukturalUncheckedCreateNestedManyWithoutUserInput
+    laporanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutPelaporInput
+    kasusDitangani?: EvaluasiKasusUncheckedCreateNestedManyWithoutMediatorInput
+    evaluasiDibuat?: EvaluasiIndukUncheckedCreateNestedManyWithoutEvaluatorInput
+    kasusDiinisiasi?: EvaluasiIndukUncheckedCreateNestedManyWithoutInitiatorInput
+    permohonanDibuat?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutDiajukanOlehInput
+    lettersCreated?: LetterUncheckedCreateNestedManyWithoutCreatedByInput
+    lettersReviewed?: LetterUncheckedCreateNestedManyWithoutReviewedByInput
+    lettersApproved?: LetterUncheckedCreateNestedManyWithoutApprovedByInput
+    letterLogs?: LetterLogUncheckedCreateNestedManyWithoutUserInput
+    articlesWritten?: ArticleUncheckedCreateNestedManyWithoutAuthorInput
+    delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUserInput
+    laporanSidak?: LaporanSidakUncheckedCreateNestedManyWithoutPenilaiInput
+    jurnalHarianDikirim?: JurnalHarianSafariUncheckedCreateNestedManyWithoutPengirimInput
+    penugasanSebagaiPengajar?: PenugasanPesantrenUncheckedCreateNestedManyWithoutPengajarInput
+    penugasanSebagaiKoordinator?: PenugasanPesantrenUncheckedCreateNestedManyWithoutKoordinatorInput
+    penilaianPusat?: UmpanBalikPusatUncheckedCreateNestedManyWithoutPenilaiInput
+    kontenDiunggah?: KontenDakwahUncheckedCreateNestedManyWithoutPengunggahInput
+    kontenDisetujui?: KontenDakwahUncheckedCreateNestedManyWithoutPenyetujuInput
+    laporanBinaan?: LaporanBulananBinaanUncheckedCreateNestedManyWithoutPelaporInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
+    lembagaOwned?: LembagaUncheckedCreateNestedOneWithoutUserInput
+    lembagaCreated?: LembagaUncheckedCreateNestedManyWithoutCreatedByInput
+    lembagaUpdated?: LembagaUncheckedCreateNestedManyWithoutUpdatedByInput
+    daerahBinaanPic?: DaerahBinaanUncheckedCreateNestedManyWithoutPicLokalInput
+    penugasanDitanggung?: PenugasanUncheckedCreateNestedManyWithoutDosenPenanggungInput
+    penugasanPengawas?: PenugasanUncheckedCreateNestedManyWithoutMandatPengawasInput
+    penugasanDibuat?: PenugasanUncheckedCreateNestedManyWithoutCreatedByInput
+    penugasanDiperbarui?: PenugasanUncheckedCreateNestedManyWithoutUpdatedByInput
+    laporanMingguanDibuat?: LaporanMingguanUncheckedCreateNestedManyWithoutCreatedByInput
+    laporanMingguanDiperbarui?: LaporanMingguanUncheckedCreateNestedManyWithoutUpdatedByInput
+    lettersUpdated?: LetterUncheckedCreateNestedManyWithoutUpdatedByInput
+    riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
+    absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
+    laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutPanitiaSafariDaerahDibuatInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutPanitiaSafariDaerahDibuatInput, UserUncheckedCreateWithoutPanitiaSafariDaerahDibuatInput>
   }
 
   export type PanitiaSafariDaerahUpsertWithoutChildrenInput = {
@@ -126847,6 +127316,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
+    createdBy?: UserUpdateOneWithoutPanitiaSafariDaerahDibuatNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateWithoutChildrenInput = {
@@ -126856,6 +127326,7 @@ export namespace Prisma {
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -126877,19 +127348,123 @@ export namespace Prisma {
     data: XOR<PanitiaSafariDaerahUpdateManyMutationInput, PanitiaSafariDaerahUncheckedUpdateManyWithoutParentInput>
   }
 
-  export type PanitiaSafariDaerahScalarWhereInput = {
-    AND?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
-    OR?: PanitiaSafariDaerahScalarWhereInput[]
-    NOT?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
-    id?: StringFilter<"PanitiaSafariDaerah"> | string
-    kodeIndeks?: StringFilter<"PanitiaSafariDaerah"> | string
-    nama?: StringFilter<"PanitiaSafariDaerah"> | string
-    tingkat?: EnumTingkatKepengurusanFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
-    parentId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
-    unitId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
-    createdAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
-    updatedAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
-    deletedAt?: DateTimeNullableFilter<"PanitiaSafariDaerah"> | Date | string | null
+  export type UserUpsertWithoutPanitiaSafariDaerahDibuatInput = {
+    update: XOR<UserUpdateWithoutPanitiaSafariDaerahDibuatInput, UserUncheckedUpdateWithoutPanitiaSafariDaerahDibuatInput>
+    create: XOR<UserCreateWithoutPanitiaSafariDaerahDibuatInput, UserUncheckedCreateWithoutPanitiaSafariDaerahDibuatInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutPanitiaSafariDaerahDibuatInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutPanitiaSafariDaerahDibuatInput, UserUncheckedUpdateWithoutPanitiaSafariDaerahDibuatInput>
+  }
+
+  export type UserUpdateWithoutPanitiaSafariDaerahDibuatInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    accountType?: EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    twoFactors?: TwoFactorUpdateManyWithoutUserNestedInput
+    guruBantuProfile?: GuruBantuProfileUpdateOneWithoutUserNestedInput
+    organizationalAccount?: OrganizationalAccountUpdateOneWithoutUserNestedInput
+    penugasanStruktural?: PenugasanStrukturalUpdateManyWithoutUserNestedInput
+    laporanDibuat?: LaporanMingguanUpdateManyWithoutPelaporNestedInput
+    kasusDitangani?: EvaluasiKasusUpdateManyWithoutMediatorNestedInput
+    evaluasiDibuat?: EvaluasiIndukUpdateManyWithoutEvaluatorNestedInput
+    kasusDiinisiasi?: EvaluasiIndukUpdateManyWithoutInitiatorNestedInput
+    permohonanDibuat?: PermohonanGuruBantuUpdateManyWithoutDiajukanOlehNestedInput
+    lettersCreated?: LetterUpdateManyWithoutCreatedByNestedInput
+    lettersReviewed?: LetterUpdateManyWithoutReviewedByNestedInput
+    lettersApproved?: LetterUpdateManyWithoutApprovedByNestedInput
+    letterLogs?: LetterLogUpdateManyWithoutUserNestedInput
+    articlesWritten?: ArticleUpdateManyWithoutAuthorNestedInput
+    delegasiSafari?: DelegasiSafariUpdateManyWithoutUserNestedInput
+    laporanSidak?: LaporanSidakUpdateManyWithoutPenilaiNestedInput
+    jurnalHarianDikirim?: JurnalHarianSafariUpdateManyWithoutPengirimNestedInput
+    penugasanSebagaiPengajar?: PenugasanPesantrenUpdateManyWithoutPengajarNestedInput
+    penugasanSebagaiKoordinator?: PenugasanPesantrenUpdateManyWithoutKoordinatorNestedInput
+    penilaianPusat?: UmpanBalikPusatUpdateManyWithoutPenilaiNestedInput
+    kontenDiunggah?: KontenDakwahUpdateManyWithoutPengunggahNestedInput
+    kontenDisetujui?: KontenDakwahUpdateManyWithoutPenyetujuNestedInput
+    laporanBinaan?: LaporanBulananBinaanUpdateManyWithoutPelaporNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
+    lembagaOwned?: LembagaUpdateOneWithoutUserNestedInput
+    lembagaCreated?: LembagaUpdateManyWithoutCreatedByNestedInput
+    lembagaUpdated?: LembagaUpdateManyWithoutUpdatedByNestedInput
+    daerahBinaanPic?: DaerahBinaanUpdateManyWithoutPicLokalNestedInput
+    penugasanDitanggung?: PenugasanUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUpdateManyWithoutMandatPengawasNestedInput
+    penugasanDibuat?: PenugasanUpdateManyWithoutCreatedByNestedInput
+    penugasanDiperbarui?: PenugasanUpdateManyWithoutUpdatedByNestedInput
+    laporanMingguanDibuat?: LaporanMingguanUpdateManyWithoutCreatedByNestedInput
+    laporanMingguanDiperbarui?: LaporanMingguanUpdateManyWithoutUpdatedByNestedInput
+    lettersUpdated?: LetterUpdateManyWithoutUpdatedByNestedInput
+    riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
+    absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
+    laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutPanitiaSafariDaerahDibuatInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    accountType?: EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    twoFactors?: TwoFactorUncheckedUpdateManyWithoutUserNestedInput
+    guruBantuProfile?: GuruBantuProfileUncheckedUpdateOneWithoutUserNestedInput
+    organizationalAccount?: OrganizationalAccountUncheckedUpdateOneWithoutUserNestedInput
+    penugasanStruktural?: PenugasanStrukturalUncheckedUpdateManyWithoutUserNestedInput
+    laporanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutPelaporNestedInput
+    kasusDitangani?: EvaluasiKasusUncheckedUpdateManyWithoutMediatorNestedInput
+    evaluasiDibuat?: EvaluasiIndukUncheckedUpdateManyWithoutEvaluatorNestedInput
+    kasusDiinisiasi?: EvaluasiIndukUncheckedUpdateManyWithoutInitiatorNestedInput
+    permohonanDibuat?: PermohonanGuruBantuUncheckedUpdateManyWithoutDiajukanOlehNestedInput
+    lettersCreated?: LetterUncheckedUpdateManyWithoutCreatedByNestedInput
+    lettersReviewed?: LetterUncheckedUpdateManyWithoutReviewedByNestedInput
+    lettersApproved?: LetterUncheckedUpdateManyWithoutApprovedByNestedInput
+    letterLogs?: LetterLogUncheckedUpdateManyWithoutUserNestedInput
+    articlesWritten?: ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+    delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUserNestedInput
+    laporanSidak?: LaporanSidakUncheckedUpdateManyWithoutPenilaiNestedInput
+    jurnalHarianDikirim?: JurnalHarianSafariUncheckedUpdateManyWithoutPengirimNestedInput
+    penugasanSebagaiPengajar?: PenugasanPesantrenUncheckedUpdateManyWithoutPengajarNestedInput
+    penugasanSebagaiKoordinator?: PenugasanPesantrenUncheckedUpdateManyWithoutKoordinatorNestedInput
+    penilaianPusat?: UmpanBalikPusatUncheckedUpdateManyWithoutPenilaiNestedInput
+    kontenDiunggah?: KontenDakwahUncheckedUpdateManyWithoutPengunggahNestedInput
+    kontenDisetujui?: KontenDakwahUncheckedUpdateManyWithoutPenyetujuNestedInput
+    laporanBinaan?: LaporanBulananBinaanUncheckedUpdateManyWithoutPelaporNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
+    lembagaOwned?: LembagaUncheckedUpdateOneWithoutUserNestedInput
+    lembagaCreated?: LembagaUncheckedUpdateManyWithoutCreatedByNestedInput
+    lembagaUpdated?: LembagaUncheckedUpdateManyWithoutUpdatedByNestedInput
+    daerahBinaanPic?: DaerahBinaanUncheckedUpdateManyWithoutPicLokalNestedInput
+    penugasanDitanggung?: PenugasanUncheckedUpdateManyWithoutDosenPenanggungNestedInput
+    penugasanPengawas?: PenugasanUncheckedUpdateManyWithoutMandatPengawasNestedInput
+    penugasanDibuat?: PenugasanUncheckedUpdateManyWithoutCreatedByNestedInput
+    penugasanDiperbarui?: PenugasanUncheckedUpdateManyWithoutUpdatedByNestedInput
+    laporanMingguanDibuat?: LaporanMingguanUncheckedUpdateManyWithoutCreatedByNestedInput
+    laporanMingguanDiperbarui?: LaporanMingguanUncheckedUpdateManyWithoutUpdatedByNestedInput
+    lettersUpdated?: LetterUncheckedUpdateManyWithoutUpdatedByNestedInput
+    riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
+    absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
+    laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UnitOrganisasiCreateWithoutSekolahMitraInput = {
@@ -127521,6 +128096,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPenugasanSebagaiPengajarInput = {
@@ -127574,6 +128150,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPenugasanSebagaiPengajarInput = {
@@ -127632,6 +128209,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPenugasanSebagaiKoordinatorInput = {
@@ -127685,6 +128263,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPenugasanSebagaiKoordinatorInput = {
@@ -127994,6 +128573,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPenugasanSebagaiPengajarInput = {
@@ -128047,6 +128627,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutPenugasanSebagaiKoordinatorInput = {
@@ -128111,6 +128692,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPenugasanSebagaiKoordinatorInput = {
@@ -128164,6 +128746,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type LaporanHarianPengajarUpsertWithWhereUniqueWithoutPenugasanInput = {
@@ -128566,6 +129149,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutPenilaianPusatInput = {
@@ -128619,6 +129203,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutPenilaianPusatInput = {
@@ -128731,6 +129316,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPenilaianPusatInput = {
@@ -128784,6 +129370,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type PenugasanPesantrenCreateWithoutUmpanBalikPesertaInput = {
@@ -128978,6 +129565,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutKontenDiunggahInput = {
@@ -129031,6 +129619,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutKontenDiunggahInput = {
@@ -129089,6 +129678,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutKontenDisetujuiInput = {
@@ -129142,6 +129732,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutKontenDisetujuiInput = {
@@ -129310,6 +129901,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutKontenDiunggahInput = {
@@ -129363,6 +129955,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUpsertWithoutKontenDisetujuiInput = {
@@ -129427,6 +130020,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutKontenDisetujuiInput = {
@@ -129480,6 +130074,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type PendaftaranEventUpsertWithWhereUniqueWithoutKontenInput = {
@@ -129741,6 +130336,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutDaerahBinaanPicInput = {
@@ -129794,6 +130390,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutDaerahBinaanPicInput = {
@@ -129970,6 +130567,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutDaerahBinaanPicInput = {
@@ -130023,6 +130621,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type LaporanBulananBinaanUpsertWithWhereUniqueWithoutDaerahBinaanInput = {
@@ -130127,6 +130726,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutLaporanBinaanInput = {
@@ -130180,6 +130780,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutLaporanBinaanInput = {
@@ -130290,6 +130891,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLaporanBinaanInput = {
@@ -130343,6 +130945,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type RiwayatPermohonanCreateWithoutTahunAjaranInput = {
@@ -130763,6 +131366,7 @@ export namespace Prisma {
     lettersUpdated?: LetterCreateNestedManyWithoutUpdatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutRiwayatDibuatInput = {
@@ -130816,6 +131420,7 @@ export namespace Prisma {
     lettersUpdated?: LetterUncheckedCreateNestedManyWithoutUpdatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutRiwayatDibuatInput = {
@@ -131124,6 +131729,7 @@ export namespace Prisma {
     lettersUpdated?: LetterUpdateManyWithoutUpdatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRiwayatDibuatInput = {
@@ -131177,6 +131783,7 @@ export namespace Prisma {
     lettersUpdated?: LetterUncheckedUpdateManyWithoutUpdatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type RiwayatGuruBantuUpsertWithWhereUniqueWithoutRiwayatInput = {
@@ -131506,6 +132113,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5CreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserUncheckedCreateWithoutTwoFactorsInput = {
@@ -131559,6 +132167,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedCreateNestedManyWithoutCreatedByInput
     absensiHarian?: AbsensiHarianUncheckedCreateNestedManyWithoutUserInput
     laporan5Dibuat?: Laporan5UncheckedCreateNestedManyWithoutCreatedByInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutCreatedByInput
   }
 
   export type UserCreateOrConnectWithoutTwoFactorsInput = {
@@ -131628,6 +132237,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUpdateManyWithoutCreatedByNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTwoFactorsInput = {
@@ -131681,6 +132291,7 @@ export namespace Prisma {
     riwayatDibuat?: RiwayatPermohonanUncheckedUpdateManyWithoutCreatedByNestedInput
     absensiHarian?: AbsensiHarianUncheckedUpdateManyWithoutUserNestedInput
     laporan5Dibuat?: Laporan5UncheckedUpdateManyWithoutCreatedByNestedInput
+    panitiaSafariDaerahDibuat?: PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
   export type SessionCreateManyUserInput = {
@@ -132316,6 +132927,18 @@ export namespace Prisma {
     status?: $Enums.StatusLaporan5
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type PanitiaSafariDaerahCreateManyCreatedByInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    parentId?: string | null
+    unitId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type SessionUpdateWithoutUserInput = {
@@ -134331,6 +134954,44 @@ export namespace Prisma {
     status?: EnumStatusLaporan5FieldUpdateOperationsInput | $Enums.StatusLaporan5
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PanitiaSafariDaerahUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
+    children?: PanitiaSafariDaerahUpdateManyWithoutParentNestedInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type PenugasanStrukturalCreateManyPeriodeInput = {
@@ -137559,6 +138220,7 @@ export namespace Prisma {
     nama: string
     tingkat: $Enums.TingkatKepengurusan
     unitId?: string | null
+    createdById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -137574,6 +138236,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     children?: PanitiaSafariDaerahUpdateManyWithoutParentNestedInput
+    createdBy?: UserUpdateOneWithoutPanitiaSafariDaerahDibuatNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateWithoutParentInput = {
@@ -137582,6 +138245,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -137594,6 +138258,7 @@ export namespace Prisma {
     nama?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
