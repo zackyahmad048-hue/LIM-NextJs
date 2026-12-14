@@ -732,6 +732,18 @@ exports.Prisma.DelegasiBasecampScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.PanitiaSafariDaerahScalarFieldEnum = {
+  id: 'id',
+  kodeIndeks: 'kodeIndeks',
+  nama: 'nama',
+  tingkat: 'tingkat',
+  parentId: 'parentId',
+  unitId: 'unitId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+};
+
 exports.Prisma.SekolahMitraScalarFieldEnum = {
   id: 'id',
   unitId: 'unitId',
@@ -1252,6 +1264,13 @@ exports.StatusBasecamp = exports.$Enums.StatusBasecamp = {
   DISELESAI: 'DISELESAI'
 };
 
+exports.TingkatKepengurusan = exports.$Enums.TingkatKepengurusan = {
+  PP: 'PP',
+  BIDANG_PP: 'BIDANG_PP',
+  PW: 'PW',
+  PC: 'PC'
+};
+
 exports.JenjangSekolah = exports.$Enums.JenjangSekolah = {
   SD: 'SD',
   SMP: 'SMP',
@@ -1358,6 +1377,7 @@ exports.Prisma.ModelName = {
   DelegasiMediator: 'DelegasiMediator',
   Basecamp: 'Basecamp',
   DelegasiBasecamp: 'DelegasiBasecamp',
+  PanitiaSafariDaerah: 'PanitiaSafariDaerah',
   SekolahMitra: 'SekolahMitra',
   BankMateri: 'BankMateri',
   PilihanMateriSekolah: 'PilihanMateriSekolah',

@@ -1349,6 +1349,35 @@ model DelegasiBasecamp {
   @@unique([delegasiId, basecampId, tanggalMasuk])
 }
 
+
+enum TingkatKepengurusan {
+  PP
+  BIDANG_PP
+  PW
+  PC
+}
+
+model PanitiaSafariDaerah {
+  id         String              @id @default(cuid())
+  kodeIndeks String              @unique
+  nama       String
+  tingkat    TingkatKepengurusan
+  parentId   String?
+  // shortcut: unitId tanpa FK; relasi ke StrukturOrganisasi/Bidang diputuskan di PR berikutnya (ADR-018 koreksi), RLS tetap pakai kolom ini.
+  unitId     String?
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+  deletedAt  DateTime?
+
+  parent   PanitiaSafariDaerah?  @relation("PanitiaSafariDaerahHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children PanitiaSafariDaerah[] @relation("PanitiaSafariDaerahHierarchy")
+
+  @@index([parentId])
+  @@index([unitId])
+  @@index([tingkat])
+  @@index([updatedAt])
+  @@index([deletedAt])
+}
 model SekolahMitra {
   id          String         @id @default(cuid())
   unitId      String?

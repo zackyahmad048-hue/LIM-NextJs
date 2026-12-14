@@ -3,6 +3,7 @@ import { Role, AccountType } from '@/generated/client'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { runWithTenantContext } from '@/lib/tenant-context'
+import { seedPanitiaSafari } from './seed-panitia-safari'
 
 async function main() {
   return runWithTenantContext({ scope: 'PUSAT', unitId: null, userId: null }, async () => {
@@ -119,6 +120,9 @@ async function main() {
     
     throw error
   }
+
+  const panitiaCount = await seedPanitiaSafari()
+  console.log(`✅ Seed PanitiaSafariDaerah: ${panitiaCount} kode indeks`)
 
   console.log('\n🎉 Seed completed successfully!')
   console.log('\n📋 Test Credentials:')

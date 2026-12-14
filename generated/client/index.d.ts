@@ -224,6 +224,11 @@ export type Basecamp = $Result.DefaultSelection<Prisma.$BasecampPayload>
  */
 export type DelegasiBasecamp = $Result.DefaultSelection<Prisma.$DelegasiBasecampPayload>
 /**
+ * Model PanitiaSafariDaerah
+ * 
+ */
+export type PanitiaSafariDaerah = $Result.DefaultSelection<Prisma.$PanitiaSafariDaerahPayload>
+/**
  * Model SekolahMitra
  * 
  */
@@ -698,6 +703,16 @@ export const StatusLaporan5: {
 export type StatusLaporan5 = (typeof StatusLaporan5)[keyof typeof StatusLaporan5]
 
 
+export const TingkatKepengurusan: {
+  PP: 'PP',
+  BIDANG_PP: 'BIDANG_PP',
+  PW: 'PW',
+  PC: 'PC'
+};
+
+export type TingkatKepengurusan = (typeof TingkatKepengurusan)[keyof typeof TingkatKepengurusan]
+
+
 export const JenisKonten: {
   WEBINAR: 'WEBINAR',
   PODCAST: 'PODCAST',
@@ -901,6 +916,10 @@ export const TipeDakwah: typeof $Enums.TipeDakwah
 export type StatusLaporan5 = $Enums.StatusLaporan5
 
 export const StatusLaporan5: typeof $Enums.StatusLaporan5
+
+export type TingkatKepengurusan = $Enums.TingkatKepengurusan
+
+export const TingkatKepengurusan: typeof $Enums.TingkatKepengurusan
 
 export type JenisKonten = $Enums.JenisKonten
 
@@ -1463,6 +1482,16 @@ export class PrismaClient<
     * ```
     */
   get delegasiBasecamp(): Prisma.DelegasiBasecampDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.panitiaSafariDaerah`: Exposes CRUD operations for the **PanitiaSafariDaerah** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PanitiaSafariDaerahs
+    * const panitiaSafariDaerahs = await prisma.panitiaSafariDaerah.findMany()
+    * ```
+    */
+  get panitiaSafariDaerah(): Prisma.PanitiaSafariDaerahDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.sekolahMitra`: Exposes CRUD operations for the **SekolahMitra** model.
@@ -2126,6 +2155,7 @@ export namespace Prisma {
     DelegasiMediator: 'DelegasiMediator',
     Basecamp: 'Basecamp',
     DelegasiBasecamp: 'DelegasiBasecamp',
+    PanitiaSafariDaerah: 'PanitiaSafariDaerah',
     SekolahMitra: 'SekolahMitra',
     BankMateri: 'BankMateri',
     PilihanMateriSekolah: 'PilihanMateriSekolah',
@@ -2162,7 +2192,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "periodeKhidmat" | "unitOrganisasi" | "bidang" | "jabatan" | "penugasanStruktural" | "organizationalAccount" | "guruBantuProfile" | "riwayatAkademik" | "lembaga" | "penugasan" | "laporanMingguan" | "absensiHarian" | "detailKitab" | "evaluasiKasus" | "evaluasiInduk" | "permohonanGuruBantu" | "letterPeriod" | "letterNumberCounter" | "letter" | "letterLog" | "articleCategory" | "article" | "falakConfig" | "jadwalShalat" | "penetapanAwalBulan" | "auditLog" | "matrixPengaturan" | "flowPengaturan" | "titikMukim" | "titikDakwah" | "delegasiSafari" | "jurnalHarianSafari" | "approvalJurnal" | "laporanSidak" | "laporan5" | "mediator" | "delegasiMediator" | "basecamp" | "delegasiBasecamp" | "sekolahMitra" | "bankMateri" | "pilihanMateriSekolah" | "penugasanPesantren" | "laporanHarianPengajar" | "laporanHarianKoordinator" | "umpanBalikPusat" | "umpanBalikPeserta" | "kontenDakwah" | "pendaftaranEvent" | "daerahBinaan" | "laporanBulananBinaan" | "tahunAjaran" | "riwayatPermohonan" | "riwayatGuruBantu" | "verification" | "apikey" | "twoFactor"
+      modelProps: "user" | "session" | "account" | "periodeKhidmat" | "unitOrganisasi" | "bidang" | "jabatan" | "penugasanStruktural" | "organizationalAccount" | "guruBantuProfile" | "riwayatAkademik" | "lembaga" | "penugasan" | "laporanMingguan" | "absensiHarian" | "detailKitab" | "evaluasiKasus" | "evaluasiInduk" | "permohonanGuruBantu" | "letterPeriod" | "letterNumberCounter" | "letter" | "letterLog" | "articleCategory" | "article" | "falakConfig" | "jadwalShalat" | "penetapanAwalBulan" | "auditLog" | "matrixPengaturan" | "flowPengaturan" | "titikMukim" | "titikDakwah" | "delegasiSafari" | "jurnalHarianSafari" | "approvalJurnal" | "laporanSidak" | "laporan5" | "mediator" | "delegasiMediator" | "basecamp" | "delegasiBasecamp" | "panitiaSafariDaerah" | "sekolahMitra" | "bankMateri" | "pilihanMateriSekolah" | "penugasanPesantren" | "laporanHarianPengajar" | "laporanHarianKoordinator" | "umpanBalikPusat" | "umpanBalikPeserta" | "kontenDakwah" | "pendaftaranEvent" | "daerahBinaan" | "laporanBulananBinaan" | "tahunAjaran" | "riwayatPermohonan" | "riwayatGuruBantu" | "verification" | "apikey" | "twoFactor"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5274,6 +5304,80 @@ export namespace Prisma {
           }
         }
       }
+      PanitiaSafariDaerah: {
+        payload: Prisma.$PanitiaSafariDaerahPayload<ExtArgs>
+        fields: Prisma.PanitiaSafariDaerahFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PanitiaSafariDaerahFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PanitiaSafariDaerahPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PanitiaSafariDaerahFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PanitiaSafariDaerahPayload>
+          }
+          findFirst: {
+            args: Prisma.PanitiaSafariDaerahFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PanitiaSafariDaerahPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PanitiaSafariDaerahFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PanitiaSafariDaerahPayload>
+          }
+          findMany: {
+            args: Prisma.PanitiaSafariDaerahFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PanitiaSafariDaerahPayload>[]
+          }
+          create: {
+            args: Prisma.PanitiaSafariDaerahCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PanitiaSafariDaerahPayload>
+          }
+          createMany: {
+            args: Prisma.PanitiaSafariDaerahCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PanitiaSafariDaerahCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PanitiaSafariDaerahPayload>[]
+          }
+          delete: {
+            args: Prisma.PanitiaSafariDaerahDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PanitiaSafariDaerahPayload>
+          }
+          update: {
+            args: Prisma.PanitiaSafariDaerahUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PanitiaSafariDaerahPayload>
+          }
+          deleteMany: {
+            args: Prisma.PanitiaSafariDaerahDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PanitiaSafariDaerahUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PanitiaSafariDaerahUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PanitiaSafariDaerahPayload>[]
+          }
+          upsert: {
+            args: Prisma.PanitiaSafariDaerahUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PanitiaSafariDaerahPayload>
+          }
+          aggregate: {
+            args: Prisma.PanitiaSafariDaerahAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePanitiaSafariDaerah>
+          }
+          groupBy: {
+            args: Prisma.PanitiaSafariDaerahGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PanitiaSafariDaerahGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PanitiaSafariDaerahCountArgs<ExtArgs>
+            result: $Utils.Optional<PanitiaSafariDaerahCountAggregateOutputType> | number
+          }
+        }
+      }
       SekolahMitra: {
         payload: Prisma.$SekolahMitraPayload<ExtArgs>
         fields: Prisma.SekolahMitraFieldRefs
@@ -6744,6 +6848,7 @@ export namespace Prisma {
     delegasiMediator?: DelegasiMediatorOmit
     basecamp?: BasecampOmit
     delegasiBasecamp?: DelegasiBasecampOmit
+    panitiaSafariDaerah?: PanitiaSafariDaerahOmit
     sekolahMitra?: SekolahMitraOmit
     bankMateri?: BankMateriOmit
     pilihanMateriSekolah?: PilihanMateriSekolahOmit
@@ -8035,6 +8140,37 @@ export namespace Prisma {
    */
   export type BasecampCountOutputTypeCountDelegasiArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DelegasiBasecampWhereInput
+  }
+
+
+  /**
+   * Count Type PanitiaSafariDaerahCountOutputType
+   */
+
+  export type PanitiaSafariDaerahCountOutputType = {
+    children: number
+  }
+
+  export type PanitiaSafariDaerahCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    children?: boolean | PanitiaSafariDaerahCountOutputTypeCountChildrenArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PanitiaSafariDaerahCountOutputType without action
+   */
+  export type PanitiaSafariDaerahCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerahCountOutputType
+     */
+    select?: PanitiaSafariDaerahCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PanitiaSafariDaerahCountOutputType without action
+   */
+  export type PanitiaSafariDaerahCountOutputTypeCountChildrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PanitiaSafariDaerahWhereInput
   }
 
 
@@ -60295,6 +60431,1165 @@ export namespace Prisma {
 
 
   /**
+   * Model PanitiaSafariDaerah
+   */
+
+  export type AggregatePanitiaSafariDaerah = {
+    _count: PanitiaSafariDaerahCountAggregateOutputType | null
+    _min: PanitiaSafariDaerahMinAggregateOutputType | null
+    _max: PanitiaSafariDaerahMaxAggregateOutputType | null
+  }
+
+  export type PanitiaSafariDaerahMinAggregateOutputType = {
+    id: string | null
+    kodeIndeks: string | null
+    nama: string | null
+    tingkat: $Enums.TingkatKepengurusan | null
+    parentId: string | null
+    unitId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type PanitiaSafariDaerahMaxAggregateOutputType = {
+    id: string | null
+    kodeIndeks: string | null
+    nama: string | null
+    tingkat: $Enums.TingkatKepengurusan | null
+    parentId: string | null
+    unitId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type PanitiaSafariDaerahCountAggregateOutputType = {
+    id: number
+    kodeIndeks: number
+    nama: number
+    tingkat: number
+    parentId: number
+    unitId: number
+    createdAt: number
+    updatedAt: number
+    deletedAt: number
+    _all: number
+  }
+
+
+  export type PanitiaSafariDaerahMinAggregateInputType = {
+    id?: true
+    kodeIndeks?: true
+    nama?: true
+    tingkat?: true
+    parentId?: true
+    unitId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type PanitiaSafariDaerahMaxAggregateInputType = {
+    id?: true
+    kodeIndeks?: true
+    nama?: true
+    tingkat?: true
+    parentId?: true
+    unitId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type PanitiaSafariDaerahCountAggregateInputType = {
+    id?: true
+    kodeIndeks?: true
+    nama?: true
+    tingkat?: true
+    parentId?: true
+    unitId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+    _all?: true
+  }
+
+  export type PanitiaSafariDaerahAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PanitiaSafariDaerah to aggregate.
+     */
+    where?: PanitiaSafariDaerahWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PanitiaSafariDaerahs to fetch.
+     */
+    orderBy?: PanitiaSafariDaerahOrderByWithRelationInput | PanitiaSafariDaerahOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PanitiaSafariDaerahWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PanitiaSafariDaerahs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PanitiaSafariDaerahs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PanitiaSafariDaerahs
+    **/
+    _count?: true | PanitiaSafariDaerahCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PanitiaSafariDaerahMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PanitiaSafariDaerahMaxAggregateInputType
+  }
+
+  export type GetPanitiaSafariDaerahAggregateType<T extends PanitiaSafariDaerahAggregateArgs> = {
+        [P in keyof T & keyof AggregatePanitiaSafariDaerah]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePanitiaSafariDaerah[P]>
+      : GetScalarType<T[P], AggregatePanitiaSafariDaerah[P]>
+  }
+
+
+
+
+  export type PanitiaSafariDaerahGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PanitiaSafariDaerahWhereInput
+    orderBy?: PanitiaSafariDaerahOrderByWithAggregationInput | PanitiaSafariDaerahOrderByWithAggregationInput[]
+    by: PanitiaSafariDaerahScalarFieldEnum[] | PanitiaSafariDaerahScalarFieldEnum
+    having?: PanitiaSafariDaerahScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PanitiaSafariDaerahCountAggregateInputType | true
+    _min?: PanitiaSafariDaerahMinAggregateInputType
+    _max?: PanitiaSafariDaerahMaxAggregateInputType
+  }
+
+  export type PanitiaSafariDaerahGroupByOutputType = {
+    id: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    parentId: string | null
+    unitId: string | null
+    createdAt: Date
+    updatedAt: Date
+    deletedAt: Date | null
+    _count: PanitiaSafariDaerahCountAggregateOutputType | null
+    _min: PanitiaSafariDaerahMinAggregateOutputType | null
+    _max: PanitiaSafariDaerahMaxAggregateOutputType | null
+  }
+
+  type GetPanitiaSafariDaerahGroupByPayload<T extends PanitiaSafariDaerahGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PanitiaSafariDaerahGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PanitiaSafariDaerahGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PanitiaSafariDaerahGroupByOutputType[P]>
+            : GetScalarType<T[P], PanitiaSafariDaerahGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PanitiaSafariDaerahSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    kodeIndeks?: boolean
+    nama?: boolean
+    tingkat?: boolean
+    parentId?: boolean
+    unitId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+    children?: boolean | PanitiaSafariDaerah$childrenArgs<ExtArgs>
+    _count?: boolean | PanitiaSafariDaerahCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["panitiaSafariDaerah"]>
+
+  export type PanitiaSafariDaerahSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    kodeIndeks?: boolean
+    nama?: boolean
+    tingkat?: boolean
+    parentId?: boolean
+    unitId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["panitiaSafariDaerah"]>
+
+  export type PanitiaSafariDaerahSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    kodeIndeks?: boolean
+    nama?: boolean
+    tingkat?: boolean
+    parentId?: boolean
+    unitId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["panitiaSafariDaerah"]>
+
+  export type PanitiaSafariDaerahSelectScalar = {
+    id?: boolean
+    kodeIndeks?: boolean
+    nama?: boolean
+    tingkat?: boolean
+    parentId?: boolean
+    unitId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+  }
+
+  export type PanitiaSafariDaerahOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "kodeIndeks" | "nama" | "tingkat" | "parentId" | "unitId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["panitiaSafariDaerah"]>
+  export type PanitiaSafariDaerahInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+    children?: boolean | PanitiaSafariDaerah$childrenArgs<ExtArgs>
+    _count?: boolean | PanitiaSafariDaerahCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PanitiaSafariDaerahIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+  }
+  export type PanitiaSafariDaerahIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+  }
+
+  export type $PanitiaSafariDaerahPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PanitiaSafariDaerah"
+    objects: {
+      parent: Prisma.$PanitiaSafariDaerahPayload<ExtArgs> | null
+      children: Prisma.$PanitiaSafariDaerahPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      kodeIndeks: string
+      nama: string
+      tingkat: $Enums.TingkatKepengurusan
+      parentId: string | null
+      unitId: string | null
+      createdAt: Date
+      updatedAt: Date
+      deletedAt: Date | null
+    }, ExtArgs["result"]["panitiaSafariDaerah"]>
+    composites: {}
+  }
+
+  type PanitiaSafariDaerahGetPayload<S extends boolean | null | undefined | PanitiaSafariDaerahDefaultArgs> = $Result.GetResult<Prisma.$PanitiaSafariDaerahPayload, S>
+
+  type PanitiaSafariDaerahCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PanitiaSafariDaerahFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PanitiaSafariDaerahCountAggregateInputType | true
+    }
+
+  export interface PanitiaSafariDaerahDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PanitiaSafariDaerah'], meta: { name: 'PanitiaSafariDaerah' } }
+    /**
+     * Find zero or one PanitiaSafariDaerah that matches the filter.
+     * @param {PanitiaSafariDaerahFindUniqueArgs} args - Arguments to find a PanitiaSafariDaerah
+     * @example
+     * // Get one PanitiaSafariDaerah
+     * const panitiaSafariDaerah = await prisma.panitiaSafariDaerah.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PanitiaSafariDaerahFindUniqueArgs>(args: SelectSubset<T, PanitiaSafariDaerahFindUniqueArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PanitiaSafariDaerah that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PanitiaSafariDaerahFindUniqueOrThrowArgs} args - Arguments to find a PanitiaSafariDaerah
+     * @example
+     * // Get one PanitiaSafariDaerah
+     * const panitiaSafariDaerah = await prisma.panitiaSafariDaerah.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PanitiaSafariDaerahFindUniqueOrThrowArgs>(args: SelectSubset<T, PanitiaSafariDaerahFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PanitiaSafariDaerah that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PanitiaSafariDaerahFindFirstArgs} args - Arguments to find a PanitiaSafariDaerah
+     * @example
+     * // Get one PanitiaSafariDaerah
+     * const panitiaSafariDaerah = await prisma.panitiaSafariDaerah.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PanitiaSafariDaerahFindFirstArgs>(args?: SelectSubset<T, PanitiaSafariDaerahFindFirstArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PanitiaSafariDaerah that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PanitiaSafariDaerahFindFirstOrThrowArgs} args - Arguments to find a PanitiaSafariDaerah
+     * @example
+     * // Get one PanitiaSafariDaerah
+     * const panitiaSafariDaerah = await prisma.panitiaSafariDaerah.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PanitiaSafariDaerahFindFirstOrThrowArgs>(args?: SelectSubset<T, PanitiaSafariDaerahFindFirstOrThrowArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PanitiaSafariDaerahs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PanitiaSafariDaerahFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PanitiaSafariDaerahs
+     * const panitiaSafariDaerahs = await prisma.panitiaSafariDaerah.findMany()
+     * 
+     * // Get first 10 PanitiaSafariDaerahs
+     * const panitiaSafariDaerahs = await prisma.panitiaSafariDaerah.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const panitiaSafariDaerahWithIdOnly = await prisma.panitiaSafariDaerah.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PanitiaSafariDaerahFindManyArgs>(args?: SelectSubset<T, PanitiaSafariDaerahFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PanitiaSafariDaerah.
+     * @param {PanitiaSafariDaerahCreateArgs} args - Arguments to create a PanitiaSafariDaerah.
+     * @example
+     * // Create one PanitiaSafariDaerah
+     * const PanitiaSafariDaerah = await prisma.panitiaSafariDaerah.create({
+     *   data: {
+     *     // ... data to create a PanitiaSafariDaerah
+     *   }
+     * })
+     * 
+     */
+    create<T extends PanitiaSafariDaerahCreateArgs>(args: SelectSubset<T, PanitiaSafariDaerahCreateArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PanitiaSafariDaerahs.
+     * @param {PanitiaSafariDaerahCreateManyArgs} args - Arguments to create many PanitiaSafariDaerahs.
+     * @example
+     * // Create many PanitiaSafariDaerahs
+     * const panitiaSafariDaerah = await prisma.panitiaSafariDaerah.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PanitiaSafariDaerahCreateManyArgs>(args?: SelectSubset<T, PanitiaSafariDaerahCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PanitiaSafariDaerahs and returns the data saved in the database.
+     * @param {PanitiaSafariDaerahCreateManyAndReturnArgs} args - Arguments to create many PanitiaSafariDaerahs.
+     * @example
+     * // Create many PanitiaSafariDaerahs
+     * const panitiaSafariDaerah = await prisma.panitiaSafariDaerah.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PanitiaSafariDaerahs and only return the `id`
+     * const panitiaSafariDaerahWithIdOnly = await prisma.panitiaSafariDaerah.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PanitiaSafariDaerahCreateManyAndReturnArgs>(args?: SelectSubset<T, PanitiaSafariDaerahCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PanitiaSafariDaerah.
+     * @param {PanitiaSafariDaerahDeleteArgs} args - Arguments to delete one PanitiaSafariDaerah.
+     * @example
+     * // Delete one PanitiaSafariDaerah
+     * const PanitiaSafariDaerah = await prisma.panitiaSafariDaerah.delete({
+     *   where: {
+     *     // ... filter to delete one PanitiaSafariDaerah
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PanitiaSafariDaerahDeleteArgs>(args: SelectSubset<T, PanitiaSafariDaerahDeleteArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PanitiaSafariDaerah.
+     * @param {PanitiaSafariDaerahUpdateArgs} args - Arguments to update one PanitiaSafariDaerah.
+     * @example
+     * // Update one PanitiaSafariDaerah
+     * const panitiaSafariDaerah = await prisma.panitiaSafariDaerah.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PanitiaSafariDaerahUpdateArgs>(args: SelectSubset<T, PanitiaSafariDaerahUpdateArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PanitiaSafariDaerahs.
+     * @param {PanitiaSafariDaerahDeleteManyArgs} args - Arguments to filter PanitiaSafariDaerahs to delete.
+     * @example
+     * // Delete a few PanitiaSafariDaerahs
+     * const { count } = await prisma.panitiaSafariDaerah.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PanitiaSafariDaerahDeleteManyArgs>(args?: SelectSubset<T, PanitiaSafariDaerahDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PanitiaSafariDaerahs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PanitiaSafariDaerahUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PanitiaSafariDaerahs
+     * const panitiaSafariDaerah = await prisma.panitiaSafariDaerah.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PanitiaSafariDaerahUpdateManyArgs>(args: SelectSubset<T, PanitiaSafariDaerahUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PanitiaSafariDaerahs and returns the data updated in the database.
+     * @param {PanitiaSafariDaerahUpdateManyAndReturnArgs} args - Arguments to update many PanitiaSafariDaerahs.
+     * @example
+     * // Update many PanitiaSafariDaerahs
+     * const panitiaSafariDaerah = await prisma.panitiaSafariDaerah.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PanitiaSafariDaerahs and only return the `id`
+     * const panitiaSafariDaerahWithIdOnly = await prisma.panitiaSafariDaerah.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PanitiaSafariDaerahUpdateManyAndReturnArgs>(args: SelectSubset<T, PanitiaSafariDaerahUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PanitiaSafariDaerah.
+     * @param {PanitiaSafariDaerahUpsertArgs} args - Arguments to update or create a PanitiaSafariDaerah.
+     * @example
+     * // Update or create a PanitiaSafariDaerah
+     * const panitiaSafariDaerah = await prisma.panitiaSafariDaerah.upsert({
+     *   create: {
+     *     // ... data to create a PanitiaSafariDaerah
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PanitiaSafariDaerah we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PanitiaSafariDaerahUpsertArgs>(args: SelectSubset<T, PanitiaSafariDaerahUpsertArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PanitiaSafariDaerahs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PanitiaSafariDaerahCountArgs} args - Arguments to filter PanitiaSafariDaerahs to count.
+     * @example
+     * // Count the number of PanitiaSafariDaerahs
+     * const count = await prisma.panitiaSafariDaerah.count({
+     *   where: {
+     *     // ... the filter for the PanitiaSafariDaerahs we want to count
+     *   }
+     * })
+    **/
+    count<T extends PanitiaSafariDaerahCountArgs>(
+      args?: Subset<T, PanitiaSafariDaerahCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PanitiaSafariDaerahCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PanitiaSafariDaerah.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PanitiaSafariDaerahAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PanitiaSafariDaerahAggregateArgs>(args: Subset<T, PanitiaSafariDaerahAggregateArgs>): Prisma.PrismaPromise<GetPanitiaSafariDaerahAggregateType<T>>
+
+    /**
+     * Group by PanitiaSafariDaerah.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PanitiaSafariDaerahGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PanitiaSafariDaerahGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PanitiaSafariDaerahGroupByArgs['orderBy'] }
+        : { orderBy?: PanitiaSafariDaerahGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PanitiaSafariDaerahGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPanitiaSafariDaerahGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PanitiaSafariDaerah model
+   */
+  readonly fields: PanitiaSafariDaerahFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PanitiaSafariDaerah.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PanitiaSafariDaerahClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    parent<T extends PanitiaSafariDaerah$parentArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerah$parentArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    children<T extends PanitiaSafariDaerah$childrenArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerah$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PanitiaSafariDaerah model
+   */
+  interface PanitiaSafariDaerahFieldRefs {
+    readonly id: FieldRef<"PanitiaSafariDaerah", 'String'>
+    readonly kodeIndeks: FieldRef<"PanitiaSafariDaerah", 'String'>
+    readonly nama: FieldRef<"PanitiaSafariDaerah", 'String'>
+    readonly tingkat: FieldRef<"PanitiaSafariDaerah", 'TingkatKepengurusan'>
+    readonly parentId: FieldRef<"PanitiaSafariDaerah", 'String'>
+    readonly unitId: FieldRef<"PanitiaSafariDaerah", 'String'>
+    readonly createdAt: FieldRef<"PanitiaSafariDaerah", 'DateTime'>
+    readonly updatedAt: FieldRef<"PanitiaSafariDaerah", 'DateTime'>
+    readonly deletedAt: FieldRef<"PanitiaSafariDaerah", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PanitiaSafariDaerah findUnique
+   */
+  export type PanitiaSafariDaerahFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+    /**
+     * Filter, which PanitiaSafariDaerah to fetch.
+     */
+    where: PanitiaSafariDaerahWhereUniqueInput
+  }
+
+  /**
+   * PanitiaSafariDaerah findUniqueOrThrow
+   */
+  export type PanitiaSafariDaerahFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+    /**
+     * Filter, which PanitiaSafariDaerah to fetch.
+     */
+    where: PanitiaSafariDaerahWhereUniqueInput
+  }
+
+  /**
+   * PanitiaSafariDaerah findFirst
+   */
+  export type PanitiaSafariDaerahFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+    /**
+     * Filter, which PanitiaSafariDaerah to fetch.
+     */
+    where?: PanitiaSafariDaerahWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PanitiaSafariDaerahs to fetch.
+     */
+    orderBy?: PanitiaSafariDaerahOrderByWithRelationInput | PanitiaSafariDaerahOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PanitiaSafariDaerahs.
+     */
+    cursor?: PanitiaSafariDaerahWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PanitiaSafariDaerahs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PanitiaSafariDaerahs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PanitiaSafariDaerahs.
+     */
+    distinct?: PanitiaSafariDaerahScalarFieldEnum | PanitiaSafariDaerahScalarFieldEnum[]
+  }
+
+  /**
+   * PanitiaSafariDaerah findFirstOrThrow
+   */
+  export type PanitiaSafariDaerahFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+    /**
+     * Filter, which PanitiaSafariDaerah to fetch.
+     */
+    where?: PanitiaSafariDaerahWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PanitiaSafariDaerahs to fetch.
+     */
+    orderBy?: PanitiaSafariDaerahOrderByWithRelationInput | PanitiaSafariDaerahOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PanitiaSafariDaerahs.
+     */
+    cursor?: PanitiaSafariDaerahWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PanitiaSafariDaerahs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PanitiaSafariDaerahs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PanitiaSafariDaerahs.
+     */
+    distinct?: PanitiaSafariDaerahScalarFieldEnum | PanitiaSafariDaerahScalarFieldEnum[]
+  }
+
+  /**
+   * PanitiaSafariDaerah findMany
+   */
+  export type PanitiaSafariDaerahFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+    /**
+     * Filter, which PanitiaSafariDaerahs to fetch.
+     */
+    where?: PanitiaSafariDaerahWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PanitiaSafariDaerahs to fetch.
+     */
+    orderBy?: PanitiaSafariDaerahOrderByWithRelationInput | PanitiaSafariDaerahOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PanitiaSafariDaerahs.
+     */
+    cursor?: PanitiaSafariDaerahWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PanitiaSafariDaerahs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PanitiaSafariDaerahs.
+     */
+    skip?: number
+    distinct?: PanitiaSafariDaerahScalarFieldEnum | PanitiaSafariDaerahScalarFieldEnum[]
+  }
+
+  /**
+   * PanitiaSafariDaerah create
+   */
+  export type PanitiaSafariDaerahCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PanitiaSafariDaerah.
+     */
+    data: XOR<PanitiaSafariDaerahCreateInput, PanitiaSafariDaerahUncheckedCreateInput>
+  }
+
+  /**
+   * PanitiaSafariDaerah createMany
+   */
+  export type PanitiaSafariDaerahCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PanitiaSafariDaerahs.
+     */
+    data: PanitiaSafariDaerahCreateManyInput | PanitiaSafariDaerahCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PanitiaSafariDaerah createManyAndReturn
+   */
+  export type PanitiaSafariDaerahCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * The data used to create many PanitiaSafariDaerahs.
+     */
+    data: PanitiaSafariDaerahCreateManyInput | PanitiaSafariDaerahCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PanitiaSafariDaerah update
+   */
+  export type PanitiaSafariDaerahUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PanitiaSafariDaerah.
+     */
+    data: XOR<PanitiaSafariDaerahUpdateInput, PanitiaSafariDaerahUncheckedUpdateInput>
+    /**
+     * Choose, which PanitiaSafariDaerah to update.
+     */
+    where: PanitiaSafariDaerahWhereUniqueInput
+  }
+
+  /**
+   * PanitiaSafariDaerah updateMany
+   */
+  export type PanitiaSafariDaerahUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PanitiaSafariDaerahs.
+     */
+    data: XOR<PanitiaSafariDaerahUpdateManyMutationInput, PanitiaSafariDaerahUncheckedUpdateManyInput>
+    /**
+     * Filter which PanitiaSafariDaerahs to update
+     */
+    where?: PanitiaSafariDaerahWhereInput
+    /**
+     * Limit how many PanitiaSafariDaerahs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PanitiaSafariDaerah updateManyAndReturn
+   */
+  export type PanitiaSafariDaerahUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * The data used to update PanitiaSafariDaerahs.
+     */
+    data: XOR<PanitiaSafariDaerahUpdateManyMutationInput, PanitiaSafariDaerahUncheckedUpdateManyInput>
+    /**
+     * Filter which PanitiaSafariDaerahs to update
+     */
+    where?: PanitiaSafariDaerahWhereInput
+    /**
+     * Limit how many PanitiaSafariDaerahs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PanitiaSafariDaerah upsert
+   */
+  export type PanitiaSafariDaerahUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PanitiaSafariDaerah to update in case it exists.
+     */
+    where: PanitiaSafariDaerahWhereUniqueInput
+    /**
+     * In case the PanitiaSafariDaerah found by the `where` argument doesn't exist, create a new PanitiaSafariDaerah with this data.
+     */
+    create: XOR<PanitiaSafariDaerahCreateInput, PanitiaSafariDaerahUncheckedCreateInput>
+    /**
+     * In case the PanitiaSafariDaerah was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PanitiaSafariDaerahUpdateInput, PanitiaSafariDaerahUncheckedUpdateInput>
+  }
+
+  /**
+   * PanitiaSafariDaerah delete
+   */
+  export type PanitiaSafariDaerahDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+    /**
+     * Filter which PanitiaSafariDaerah to delete.
+     */
+    where: PanitiaSafariDaerahWhereUniqueInput
+  }
+
+  /**
+   * PanitiaSafariDaerah deleteMany
+   */
+  export type PanitiaSafariDaerahDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PanitiaSafariDaerahs to delete
+     */
+    where?: PanitiaSafariDaerahWhereInput
+    /**
+     * Limit how many PanitiaSafariDaerahs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PanitiaSafariDaerah.parent
+   */
+  export type PanitiaSafariDaerah$parentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+    where?: PanitiaSafariDaerahWhereInput
+  }
+
+  /**
+   * PanitiaSafariDaerah.children
+   */
+  export type PanitiaSafariDaerah$childrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+    where?: PanitiaSafariDaerahWhereInput
+    orderBy?: PanitiaSafariDaerahOrderByWithRelationInput | PanitiaSafariDaerahOrderByWithRelationInput[]
+    cursor?: PanitiaSafariDaerahWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PanitiaSafariDaerahScalarFieldEnum | PanitiaSafariDaerahScalarFieldEnum[]
+  }
+
+  /**
+   * PanitiaSafariDaerah without action
+   */
+  export type PanitiaSafariDaerahDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model SekolahMitra
    */
 
@@ -82338,6 +83633,21 @@ export namespace Prisma {
   export type DelegasiBasecampScalarFieldEnum = (typeof DelegasiBasecampScalarFieldEnum)[keyof typeof DelegasiBasecampScalarFieldEnum]
 
 
+  export const PanitiaSafariDaerahScalarFieldEnum: {
+    id: 'id',
+    kodeIndeks: 'kodeIndeks',
+    nama: 'nama',
+    tingkat: 'tingkat',
+    parentId: 'parentId',
+    unitId: 'unitId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+  };
+
+  export type PanitiaSafariDaerahScalarFieldEnum = (typeof PanitiaSafariDaerahScalarFieldEnum)[keyof typeof PanitiaSafariDaerahScalarFieldEnum]
+
+
   export const SekolahMitraScalarFieldEnum: {
     id: 'id',
     unitId: 'unitId',
@@ -83216,6 +84526,20 @@ export namespace Prisma {
    * Reference to a field of type 'StatusBasecamp[]'
    */
   export type ListEnumStatusBasecampFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusBasecamp[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TingkatKepengurusan'
+   */
+  export type EnumTingkatKepengurusanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TingkatKepengurusan'>
+    
+
+
+  /**
+   * Reference to a field of type 'TingkatKepengurusan[]'
+   */
+  export type ListEnumTingkatKepengurusanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TingkatKepengurusan[]'>
     
 
 
@@ -87461,6 +88785,84 @@ export namespace Prisma {
     tanggalKeluar?: DateTimeNullableWithAggregatesFilter<"DelegasiBasecamp"> | Date | string | null
     keterangan?: StringNullableWithAggregatesFilter<"DelegasiBasecamp"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"DelegasiBasecamp"> | Date | string
+  }
+
+  export type PanitiaSafariDaerahWhereInput = {
+    AND?: PanitiaSafariDaerahWhereInput | PanitiaSafariDaerahWhereInput[]
+    OR?: PanitiaSafariDaerahWhereInput[]
+    NOT?: PanitiaSafariDaerahWhereInput | PanitiaSafariDaerahWhereInput[]
+    id?: StringFilter<"PanitiaSafariDaerah"> | string
+    kodeIndeks?: StringFilter<"PanitiaSafariDaerah"> | string
+    nama?: StringFilter<"PanitiaSafariDaerah"> | string
+    tingkat?: EnumTingkatKepengurusanFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
+    parentId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    unitId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    createdAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
+    updatedAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"PanitiaSafariDaerah"> | Date | string | null
+    parent?: XOR<PanitiaSafariDaerahNullableScalarRelationFilter, PanitiaSafariDaerahWhereInput> | null
+    children?: PanitiaSafariDaerahListRelationFilter
+  }
+
+  export type PanitiaSafariDaerahOrderByWithRelationInput = {
+    id?: SortOrder
+    kodeIndeks?: SortOrder
+    nama?: SortOrder
+    tingkat?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    unitId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    parent?: PanitiaSafariDaerahOrderByWithRelationInput
+    children?: PanitiaSafariDaerahOrderByRelationAggregateInput
+  }
+
+  export type PanitiaSafariDaerahWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    kodeIndeks?: string
+    AND?: PanitiaSafariDaerahWhereInput | PanitiaSafariDaerahWhereInput[]
+    OR?: PanitiaSafariDaerahWhereInput[]
+    NOT?: PanitiaSafariDaerahWhereInput | PanitiaSafariDaerahWhereInput[]
+    nama?: StringFilter<"PanitiaSafariDaerah"> | string
+    tingkat?: EnumTingkatKepengurusanFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
+    parentId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    unitId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    createdAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
+    updatedAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"PanitiaSafariDaerah"> | Date | string | null
+    parent?: XOR<PanitiaSafariDaerahNullableScalarRelationFilter, PanitiaSafariDaerahWhereInput> | null
+    children?: PanitiaSafariDaerahListRelationFilter
+  }, "id" | "kodeIndeks">
+
+  export type PanitiaSafariDaerahOrderByWithAggregationInput = {
+    id?: SortOrder
+    kodeIndeks?: SortOrder
+    nama?: SortOrder
+    tingkat?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    unitId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    _count?: PanitiaSafariDaerahCountOrderByAggregateInput
+    _max?: PanitiaSafariDaerahMaxOrderByAggregateInput
+    _min?: PanitiaSafariDaerahMinOrderByAggregateInput
+  }
+
+  export type PanitiaSafariDaerahScalarWhereWithAggregatesInput = {
+    AND?: PanitiaSafariDaerahScalarWhereWithAggregatesInput | PanitiaSafariDaerahScalarWhereWithAggregatesInput[]
+    OR?: PanitiaSafariDaerahScalarWhereWithAggregatesInput[]
+    NOT?: PanitiaSafariDaerahScalarWhereWithAggregatesInput | PanitiaSafariDaerahScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PanitiaSafariDaerah"> | string
+    kodeIndeks?: StringWithAggregatesFilter<"PanitiaSafariDaerah"> | string
+    nama?: StringWithAggregatesFilter<"PanitiaSafariDaerah"> | string
+    tingkat?: EnumTingkatKepengurusanWithAggregatesFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
+    parentId?: StringNullableWithAggregatesFilter<"PanitiaSafariDaerah"> | string | null
+    unitId?: StringNullableWithAggregatesFilter<"PanitiaSafariDaerah"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PanitiaSafariDaerah"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PanitiaSafariDaerah"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"PanitiaSafariDaerah"> | Date | string | null
   }
 
   export type SekolahMitraWhereInput = {
@@ -93640,6 +95042,93 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PanitiaSafariDaerahCreateInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    unitId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
+    children?: PanitiaSafariDaerahCreateNestedManyWithoutParentInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedCreateInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    parentId?: string | null
+    unitId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
+  }
+
+  export type PanitiaSafariDaerahUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
+    children?: PanitiaSafariDaerahUpdateManyWithoutParentNestedInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
+  }
+
+  export type PanitiaSafariDaerahCreateManyInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    parentId?: string | null
+    unitId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type PanitiaSafariDaerahUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PanitiaSafariDaerahUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type SekolahMitraCreateInput = {
     id?: string
     namaSekolah: string
@@ -98878,6 +100367,74 @@ export namespace Prisma {
     tanggalKeluar?: SortOrder
     keterangan?: SortOrder
     createdAt?: SortOrder
+  }
+
+  export type EnumTingkatKepengurusanFilter<$PrismaModel = never> = {
+    equals?: $Enums.TingkatKepengurusan | EnumTingkatKepengurusanFieldRefInput<$PrismaModel>
+    in?: $Enums.TingkatKepengurusan[] | ListEnumTingkatKepengurusanFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TingkatKepengurusan[] | ListEnumTingkatKepengurusanFieldRefInput<$PrismaModel>
+    not?: NestedEnumTingkatKepengurusanFilter<$PrismaModel> | $Enums.TingkatKepengurusan
+  }
+
+  export type PanitiaSafariDaerahNullableScalarRelationFilter = {
+    is?: PanitiaSafariDaerahWhereInput | null
+    isNot?: PanitiaSafariDaerahWhereInput | null
+  }
+
+  export type PanitiaSafariDaerahListRelationFilter = {
+    every?: PanitiaSafariDaerahWhereInput
+    some?: PanitiaSafariDaerahWhereInput
+    none?: PanitiaSafariDaerahWhereInput
+  }
+
+  export type PanitiaSafariDaerahOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PanitiaSafariDaerahCountOrderByAggregateInput = {
+    id?: SortOrder
+    kodeIndeks?: SortOrder
+    nama?: SortOrder
+    tingkat?: SortOrder
+    parentId?: SortOrder
+    unitId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type PanitiaSafariDaerahMaxOrderByAggregateInput = {
+    id?: SortOrder
+    kodeIndeks?: SortOrder
+    nama?: SortOrder
+    tingkat?: SortOrder
+    parentId?: SortOrder
+    unitId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type PanitiaSafariDaerahMinOrderByAggregateInput = {
+    id?: SortOrder
+    kodeIndeks?: SortOrder
+    nama?: SortOrder
+    tingkat?: SortOrder
+    parentId?: SortOrder
+    unitId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type EnumTingkatKepengurusanWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TingkatKepengurusan | EnumTingkatKepengurusanFieldRefInput<$PrismaModel>
+    in?: $Enums.TingkatKepengurusan[] | ListEnumTingkatKepengurusanFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TingkatKepengurusan[] | ListEnumTingkatKepengurusanFieldRefInput<$PrismaModel>
+    not?: NestedEnumTingkatKepengurusanWithAggregatesFilter<$PrismaModel> | $Enums.TingkatKepengurusan
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTingkatKepengurusanFilter<$PrismaModel>
+    _max?: NestedEnumTingkatKepengurusanFilter<$PrismaModel>
   }
 
   export type EnumJenjangSekolahFilter<$PrismaModel = never> = {
@@ -105130,6 +106687,68 @@ export namespace Prisma {
     update?: XOR<XOR<BasecampUpdateToOneWithWhereWithoutDelegasiInput, BasecampUpdateWithoutDelegasiInput>, BasecampUncheckedUpdateWithoutDelegasiInput>
   }
 
+  export type PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutChildrenInput, PanitiaSafariDaerahUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutChildrenInput
+    connect?: PanitiaSafariDaerahWhereUniqueInput
+  }
+
+  export type PanitiaSafariDaerahCreateNestedManyWithoutParentInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutParentInput, PanitiaSafariDaerahUncheckedCreateWithoutParentInput> | PanitiaSafariDaerahCreateWithoutParentInput[] | PanitiaSafariDaerahUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutParentInput | PanitiaSafariDaerahCreateOrConnectWithoutParentInput[]
+    createMany?: PanitiaSafariDaerahCreateManyParentInputEnvelope
+    connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+  }
+
+  export type PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutParentInput, PanitiaSafariDaerahUncheckedCreateWithoutParentInput> | PanitiaSafariDaerahCreateWithoutParentInput[] | PanitiaSafariDaerahUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutParentInput | PanitiaSafariDaerahCreateOrConnectWithoutParentInput[]
+    createMany?: PanitiaSafariDaerahCreateManyParentInputEnvelope
+    connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+  }
+
+  export type EnumTingkatKepengurusanFieldUpdateOperationsInput = {
+    set?: $Enums.TingkatKepengurusan
+  }
+
+  export type PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutChildrenInput, PanitiaSafariDaerahUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutChildrenInput
+    upsert?: PanitiaSafariDaerahUpsertWithoutChildrenInput
+    disconnect?: PanitiaSafariDaerahWhereInput | boolean
+    delete?: PanitiaSafariDaerahWhereInput | boolean
+    connect?: PanitiaSafariDaerahWhereUniqueInput
+    update?: XOR<XOR<PanitiaSafariDaerahUpdateToOneWithWhereWithoutChildrenInput, PanitiaSafariDaerahUpdateWithoutChildrenInput>, PanitiaSafariDaerahUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type PanitiaSafariDaerahUpdateManyWithoutParentNestedInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutParentInput, PanitiaSafariDaerahUncheckedCreateWithoutParentInput> | PanitiaSafariDaerahCreateWithoutParentInput[] | PanitiaSafariDaerahUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutParentInput | PanitiaSafariDaerahCreateOrConnectWithoutParentInput[]
+    upsert?: PanitiaSafariDaerahUpsertWithWhereUniqueWithoutParentInput | PanitiaSafariDaerahUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: PanitiaSafariDaerahCreateManyParentInputEnvelope
+    set?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    disconnect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    delete?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    update?: PanitiaSafariDaerahUpdateWithWhereUniqueWithoutParentInput | PanitiaSafariDaerahUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: PanitiaSafariDaerahUpdateManyWithWhereWithoutParentInput | PanitiaSafariDaerahUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
+  }
+
+  export type PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutParentInput, PanitiaSafariDaerahUncheckedCreateWithoutParentInput> | PanitiaSafariDaerahCreateWithoutParentInput[] | PanitiaSafariDaerahUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutParentInput | PanitiaSafariDaerahCreateOrConnectWithoutParentInput[]
+    upsert?: PanitiaSafariDaerahUpsertWithWhereUniqueWithoutParentInput | PanitiaSafariDaerahUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: PanitiaSafariDaerahCreateManyParentInputEnvelope
+    set?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    disconnect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    delete?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    update?: PanitiaSafariDaerahUpdateWithWhereUniqueWithoutParentInput | PanitiaSafariDaerahUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: PanitiaSafariDaerahUpdateManyWithWhereWithoutParentInput | PanitiaSafariDaerahUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
+  }
+
   export type UnitOrganisasiCreateNestedOneWithoutSekolahMitraInput = {
     create?: XOR<UnitOrganisasiCreateWithoutSekolahMitraInput, UnitOrganisasiUncheckedCreateWithoutSekolahMitraInput>
     connectOrCreate?: UnitOrganisasiCreateOrConnectWithoutSekolahMitraInput
@@ -106908,6 +108527,23 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumStatusBasecampFilter<$PrismaModel>
     _max?: NestedEnumStatusBasecampFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTingkatKepengurusanFilter<$PrismaModel = never> = {
+    equals?: $Enums.TingkatKepengurusan | EnumTingkatKepengurusanFieldRefInput<$PrismaModel>
+    in?: $Enums.TingkatKepengurusan[] | ListEnumTingkatKepengurusanFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TingkatKepengurusan[] | ListEnumTingkatKepengurusanFieldRefInput<$PrismaModel>
+    not?: NestedEnumTingkatKepengurusanFilter<$PrismaModel> | $Enums.TingkatKepengurusan
+  }
+
+  export type NestedEnumTingkatKepengurusanWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TingkatKepengurusan | EnumTingkatKepengurusanFieldRefInput<$PrismaModel>
+    in?: $Enums.TingkatKepengurusan[] | ListEnumTingkatKepengurusanFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TingkatKepengurusan[] | ListEnumTingkatKepengurusanFieldRefInput<$PrismaModel>
+    not?: NestedEnumTingkatKepengurusanWithAggregatesFilter<$PrismaModel> | $Enums.TingkatKepengurusan
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTingkatKepengurusanFilter<$PrismaModel>
+    _max?: NestedEnumTingkatKepengurusanFilter<$PrismaModel>
   }
 
   export type NestedEnumJenjangSekolahFilter<$PrismaModel = never> = {
@@ -125127,6 +126763,135 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PanitiaSafariDaerahCreateWithoutChildrenInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    unitId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedCreateWithoutChildrenInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    parentId?: string | null
+    unitId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type PanitiaSafariDaerahCreateOrConnectWithoutChildrenInput = {
+    where: PanitiaSafariDaerahWhereUniqueInput
+    create: XOR<PanitiaSafariDaerahCreateWithoutChildrenInput, PanitiaSafariDaerahUncheckedCreateWithoutChildrenInput>
+  }
+
+  export type PanitiaSafariDaerahCreateWithoutParentInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    unitId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    children?: PanitiaSafariDaerahCreateNestedManyWithoutParentInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedCreateWithoutParentInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    unitId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
+  }
+
+  export type PanitiaSafariDaerahCreateOrConnectWithoutParentInput = {
+    where: PanitiaSafariDaerahWhereUniqueInput
+    create: XOR<PanitiaSafariDaerahCreateWithoutParentInput, PanitiaSafariDaerahUncheckedCreateWithoutParentInput>
+  }
+
+  export type PanitiaSafariDaerahCreateManyParentInputEnvelope = {
+    data: PanitiaSafariDaerahCreateManyParentInput | PanitiaSafariDaerahCreateManyParentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PanitiaSafariDaerahUpsertWithoutChildrenInput = {
+    update: XOR<PanitiaSafariDaerahUpdateWithoutChildrenInput, PanitiaSafariDaerahUncheckedUpdateWithoutChildrenInput>
+    create: XOR<PanitiaSafariDaerahCreateWithoutChildrenInput, PanitiaSafariDaerahUncheckedCreateWithoutChildrenInput>
+    where?: PanitiaSafariDaerahWhereInput
+  }
+
+  export type PanitiaSafariDaerahUpdateToOneWithWhereWithoutChildrenInput = {
+    where?: PanitiaSafariDaerahWhereInput
+    data: XOR<PanitiaSafariDaerahUpdateWithoutChildrenInput, PanitiaSafariDaerahUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type PanitiaSafariDaerahUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PanitiaSafariDaerahUpsertWithWhereUniqueWithoutParentInput = {
+    where: PanitiaSafariDaerahWhereUniqueInput
+    update: XOR<PanitiaSafariDaerahUpdateWithoutParentInput, PanitiaSafariDaerahUncheckedUpdateWithoutParentInput>
+    create: XOR<PanitiaSafariDaerahCreateWithoutParentInput, PanitiaSafariDaerahUncheckedCreateWithoutParentInput>
+  }
+
+  export type PanitiaSafariDaerahUpdateWithWhereUniqueWithoutParentInput = {
+    where: PanitiaSafariDaerahWhereUniqueInput
+    data: XOR<PanitiaSafariDaerahUpdateWithoutParentInput, PanitiaSafariDaerahUncheckedUpdateWithoutParentInput>
+  }
+
+  export type PanitiaSafariDaerahUpdateManyWithWhereWithoutParentInput = {
+    where: PanitiaSafariDaerahScalarWhereInput
+    data: XOR<PanitiaSafariDaerahUpdateManyMutationInput, PanitiaSafariDaerahUncheckedUpdateManyWithoutParentInput>
+  }
+
+  export type PanitiaSafariDaerahScalarWhereInput = {
+    AND?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
+    OR?: PanitiaSafariDaerahScalarWhereInput[]
+    NOT?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
+    id?: StringFilter<"PanitiaSafariDaerah"> | string
+    kodeIndeks?: StringFilter<"PanitiaSafariDaerah"> | string
+    nama?: StringFilter<"PanitiaSafariDaerah"> | string
+    tingkat?: EnumTingkatKepengurusanFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
+    parentId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    unitId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    createdAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
+    updatedAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"PanitiaSafariDaerah"> | Date | string | null
+  }
+
   export type UnitOrganisasiCreateWithoutSekolahMitraInput = {
     id?: string
     namaUnit: string
@@ -135786,6 +137551,52 @@ export namespace Prisma {
     tanggalKeluar?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     keterangan?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PanitiaSafariDaerahCreateManyParentInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    unitId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type PanitiaSafariDaerahUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    children?: PanitiaSafariDaerahUpdateManyWithoutParentNestedInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedUpdateManyWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    unitId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type PilihanMateriSekolahCreateManySekolahInput = {
