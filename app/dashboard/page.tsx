@@ -150,8 +150,8 @@ export default async function DashboardPage() {
       hijriLabel={hijriLabel}
       refreshedAt={refreshedAt}
       taskQueue={taskQueue}
-      letterFlow={dashboard.letterFlow}
-      prayerSchedule={dashboard.prayerSchedule}
+      letterFlow={dashboard.letterFlow ?? undefined}
+      prayerSchedule={dashboard.prayerSchedule ?? undefined}
     />
   );
 }

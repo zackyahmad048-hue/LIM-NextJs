@@ -17,8 +17,8 @@ export interface DashboardData {
   kpi: DashboardKpiResult | null
   kpiError: string | null
   taskQueue: TaskQueueData['rows'] | undefined
-  letterFlow: LetterFlowResult
-  prayerSchedule: PrayerScheduleResult
+  letterFlow: LetterFlowResult | null
+  prayerSchedule: PrayerScheduleResult | null
   ownerExtras: OwnerDashboardExtras | null
 }
 
@@ -27,39 +27,38 @@ export async function getDashboardData(session: LIMSession): Promise<DashboardDa
   const actor = buildDashboardActor(session.user.id, role, session.user.accountType as AccountType | undefined)
 
   return runWithSessionTenant(session, async () => {
-    const [kpiResult, taskQueueResult, letterFlowResult, prayerScheduleResult, ownerExtras] =
-      await Promise.all([
-        getDashboardKpiData()
-          .then((data) => ({ success: true as const, data }))
-          .catch((error: unknown) => {
-            const message = error instanceof Error ? error.message : String(error)
-            console.error('[getDashboardData:kpi]', message)
-            return {
-              success: false as const,
-              error: 'Ringkasan dashboard sedang tidak tersedia. Silakan coba lagi.',
-            }
-          }),
-        getTaskQueueData(actor)
-          .then((data) => ({ success: true as const, data }))
-          .catch((error: unknown) => {
-            const message = error instanceof Error ? error.message : String(error)
-            console.error('[getDashboardData:taskQueue]', message)
-            return {
-              success: false as const,
-              error: 'Data Kotak Tugas sedang tidak tersedia. Silakan coba lagi.',
-            }
-          }),
-        getLetterFlowData(),
-        getPrayerScheduleData(),
-        role === 'OWNER' ? getOwnerDashboardExtras() : Promise.resolve(null),
-      ])
+    const [kpiResult, taskQueueResult, ownerExtras, letterFlow, prayerSchedule] = await Promise.all([
+      getDashboardKpiData()
+        .then((data) => ({ success: true as const, data }))
+        .catch((error: unknown) => {
+          const message = error instanceof Error ? error.message : String(error)
+          console.error('[getDashboardData:kpi]', message)
+          return {
+            success: false as const,
+            error: 'Ringkasan dashboard sedang tidak tersedia. Silakan coba lagi.',
+          }
+        }),
+      getTaskQueueData(actor)
+        .then((data) => ({ success: true as const, data }))
+        .catch((error: unknown) => {
+          const message = error instanceof Error ? error.message : String(error)
+          console.error('[getDashboardData:taskQueue]', message)
+          return {
+            success: false as const,
+            error: 'Data Kotak Tugas sedang tidak tersedia. Silakan coba lagi.',
+          }
+        }),
+      role === 'OWNER' ? getOwnerDashboardExtras() : Promise.resolve(null),
+      role === 'OWNER' ? Promise.resolve(null) : getLetterFlowData(),
+      role === 'OWNER' ? Promise.resolve(null) : getPrayerScheduleData(),
+    ])
 
     return {
       kpi: kpiResult.success ? kpiResult.data : null,
       kpiError: kpiResult.success ? null : kpiResult.error,
       taskQueue: taskQueueResult.success ? taskQueueResult.data.rows : undefined,
-      letterFlow: letterFlowResult,
-      prayerSchedule: prayerScheduleResult,
+      letterFlow,
+      prayerSchedule,
       ownerExtras,
     }
   })
