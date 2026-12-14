@@ -7,13 +7,20 @@ import type { LetterStatus } from '@/generated/client'
 import { LETTER_FLOW_STATUS } from '../domain/letter-flow.types'
 import { getTenantContext } from '@/lib/tenant-context'
 import { tenantUnitIdFilter } from '@/lib/tenant-query-helpers'
+import {
+  jakartaDateKey,
+  jakartaDateKeysBackward,
+  startOfJakartaDayUtc,
+  startOfNextJakartaDayUtc,
+} from '../domain/jakarta-date'
+
+const DAY_MS = 24 * 60 * 60 * 1000
 
 export async function getLetterFlowData(now: Date = new Date()) {
-  // Create today at start of day in UTC timezone for consistency with database storage
-  const todayStr = now.toISOString().split('T')[0]
-  const today = new Date(todayStr + 'T00:00:00.000Z')
-  const sevenDaysAgo = new Date(today)
-  sevenDaysAgo.setUTCDate(today.getUTCDate() - 6) // Include today + 6 previous days = 7 days total
+  // 7 hari kalender Asia/Jakarta termasuk hari ini.
+  const dayKeys = jakartaDateKeysBackward(now, 7)
+  const windowStart = new Date(startOfJakartaDayUtc(now).getTime() - 6 * DAY_MS)
+  const windowEndExclusive = startOfNextJakartaDayUtc(now)
 
   // Get tenant context for unitId scoping
   const tenantContext = getTenantContext()
@@ -26,8 +33,8 @@ export async function getLetterFlowData(now: Date = new Date()) {
     where: {
       deletedAt: null,
       createdAt: {
-        gte: sevenDaysAgo,
-        lte: today,
+        gte: windowStart,
+        lt: windowEndExclusive,
       },
       status: {
         in: statusArray,
@@ -45,10 +52,7 @@ export async function getLetterFlowData(now: Date = new Date()) {
 
   // Initialize 7 days with zero counts
   const daysMap = new Map<string, { diketik: number; review: number; approved: number; terkirim: number }>()
-  for (let i = 0; i < 7; i++) {
-    const date = new Date(today)
-    date.setUTCDate(today.getUTCDate() - i)
-    const dateKey = date.toISOString().split('T')[0]
+  for (const dateKey of dayKeys) {
     daysMap.set(dateKey, { diketik: 0, review: 0, approved: 0, terkirim: 0 })
   }
 
@@ -65,7 +69,7 @@ export async function getLetterFlowData(now: Date = new Date()) {
   }
 
   for (const letter of letters) {
-    const dateKey = letter.createdAt.toISOString().split('T')[0]
+    const dateKey = jakartaDateKey(letter.createdAt)
     const dayCounts = daysMap.get(dateKey)
     if (!dayCounts) continue
 

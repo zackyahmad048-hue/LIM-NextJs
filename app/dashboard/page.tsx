@@ -9,6 +9,7 @@ import { getLetterFlowData } from "@/modules/shared/application/get-letter-flow"
 import { getOwnerDashboardExtras } from "@/modules/shared/application/get-owner-dashboard-extras";
 import { getPrayerScheduleData } from "@/modules/shared/application/get-prayer-schedule";
 import { keHijri } from "@/modules/falak/application/kalender-tanggal";
+import { toJakartaCalendarDate } from "@/modules/shared/domain/jakarta-date";
 import type { Role } from "@/generated/client";
 import type { DashboardKpiResult } from "@/modules/shared/domain/kpi.types";
 
@@ -23,8 +24,10 @@ function getCurrentDateInfo() {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: "Asia/Jakarta",
   });
-  const hijri = keHijri(now);
+  // keHijri membaca komponen lokal (getFullYear/getMonth/getDate) — beri tanggal kalender WIB.
+  const hijri = keHijri(toJakartaCalendarDate(now));
   const hijriLabel = hijri ? `${hijri.namaBulan} ${hijri.tahun} H` : "";
   return { gregorian, hijriLabel };
 }
