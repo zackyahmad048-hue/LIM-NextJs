@@ -352,6 +352,15 @@ export const AccountType: {
 export type AccountType = (typeof AccountType)[keyof typeof AccountType]
 
 
+export const TingkatUnitOrganisasi: {
+  PP: 'PP',
+  PW: 'PW',
+  PC: 'PC'
+};
+
+export type TingkatUnitOrganisasi = (typeof TingkatUnitOrganisasi)[keyof typeof TingkatUnitOrganisasi]
+
+
 export const StatusPenugasan: {
   DIAJUKAN: 'DIAJUKAN',
   DIAKTIFKAN: 'DIAKTIFKAN',
@@ -780,6 +789,10 @@ export const Role: typeof $Enums.Role
 export type AccountType = $Enums.AccountType
 
 export const AccountType: typeof $Enums.AccountType
+
+export type TingkatUnitOrganisasi = $Enums.TingkatUnitOrganisasi
+
+export const TingkatUnitOrganisasi: typeof $Enums.TingkatUnitOrganisasi
 
 export type StatusPenugasan = $Enums.StatusPenugasan
 
@@ -7359,6 +7372,7 @@ export namespace Prisma {
     kontenDakwah: number
     daerahBinaan: number
     laporan5: number
+    panitiaSafariDaerah: number
   }
 
   export type UnitOrganisasiCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7379,6 +7393,7 @@ export namespace Prisma {
     kontenDakwah?: boolean | UnitOrganisasiCountOutputTypeCountKontenDakwahArgs
     daerahBinaan?: boolean | UnitOrganisasiCountOutputTypeCountDaerahBinaanArgs
     laporan5?: boolean | UnitOrganisasiCountOutputTypeCountLaporan5Args
+    panitiaSafariDaerah?: boolean | UnitOrganisasiCountOutputTypeCountPanitiaSafariDaerahArgs
   }
 
   // Custom InputTypes
@@ -7509,6 +7524,13 @@ export namespace Prisma {
    */
   export type UnitOrganisasiCountOutputTypeCountLaporan5Args<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: Laporan5WhereInput
+  }
+
+  /**
+   * UnitOrganisasiCountOutputType without action
+   */
+  export type UnitOrganisasiCountOutputTypeCountPanitiaSafariDaerahArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PanitiaSafariDaerahWhereInput
   }
 
 
@@ -14109,6 +14131,7 @@ export namespace Prisma {
     id: string | null
     namaUnit: string | null
     levelCode: string | null
+    tingkat: $Enums.TingkatUnitOrganisasi | null
     wilayah: string | null
     deskripsi: string | null
     parentId: string | null
@@ -14120,6 +14143,7 @@ export namespace Prisma {
     id: string | null
     namaUnit: string | null
     levelCode: string | null
+    tingkat: $Enums.TingkatUnitOrganisasi | null
     wilayah: string | null
     deskripsi: string | null
     parentId: string | null
@@ -14131,6 +14155,7 @@ export namespace Prisma {
     id: number
     namaUnit: number
     levelCode: number
+    tingkat: number
     wilayah: number
     deskripsi: number
     parentId: number
@@ -14144,6 +14169,7 @@ export namespace Prisma {
     id?: true
     namaUnit?: true
     levelCode?: true
+    tingkat?: true
     wilayah?: true
     deskripsi?: true
     parentId?: true
@@ -14155,6 +14181,7 @@ export namespace Prisma {
     id?: true
     namaUnit?: true
     levelCode?: true
+    tingkat?: true
     wilayah?: true
     deskripsi?: true
     parentId?: true
@@ -14166,6 +14193,7 @@ export namespace Prisma {
     id?: true
     namaUnit?: true
     levelCode?: true
+    tingkat?: true
     wilayah?: true
     deskripsi?: true
     parentId?: true
@@ -14250,6 +14278,7 @@ export namespace Prisma {
     id: string
     namaUnit: string
     levelCode: string
+    tingkat: $Enums.TingkatUnitOrganisasi | null
     wilayah: string | null
     deskripsi: string | null
     parentId: string | null
@@ -14278,6 +14307,7 @@ export namespace Prisma {
     id?: boolean
     namaUnit?: boolean
     levelCode?: boolean
+    tingkat?: boolean
     wilayah?: boolean
     deskripsi?: boolean
     parentId?: boolean
@@ -14302,6 +14332,7 @@ export namespace Prisma {
     kontenDakwah?: boolean | UnitOrganisasi$kontenDakwahArgs<ExtArgs>
     daerahBinaan?: boolean | UnitOrganisasi$daerahBinaanArgs<ExtArgs>
     laporan5?: boolean | UnitOrganisasi$laporan5Args<ExtArgs>
+    panitiaSafariDaerah?: boolean | UnitOrganisasi$panitiaSafariDaerahArgs<ExtArgs>
     _count?: boolean | UnitOrganisasiCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["unitOrganisasi"]>
 
@@ -14309,6 +14340,7 @@ export namespace Prisma {
     id?: boolean
     namaUnit?: boolean
     levelCode?: boolean
+    tingkat?: boolean
     wilayah?: boolean
     deskripsi?: boolean
     parentId?: boolean
@@ -14321,6 +14353,7 @@ export namespace Prisma {
     id?: boolean
     namaUnit?: boolean
     levelCode?: boolean
+    tingkat?: boolean
     wilayah?: boolean
     deskripsi?: boolean
     parentId?: boolean
@@ -14333,6 +14366,7 @@ export namespace Prisma {
     id?: boolean
     namaUnit?: boolean
     levelCode?: boolean
+    tingkat?: boolean
     wilayah?: boolean
     deskripsi?: boolean
     parentId?: boolean
@@ -14340,7 +14374,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type UnitOrganisasiOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "namaUnit" | "levelCode" | "wilayah" | "deskripsi" | "parentId" | "createdAt" | "updatedAt", ExtArgs["result"]["unitOrganisasi"]>
+  export type UnitOrganisasiOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "namaUnit" | "levelCode" | "tingkat" | "wilayah" | "deskripsi" | "parentId" | "createdAt" | "updatedAt", ExtArgs["result"]["unitOrganisasi"]>
   export type UnitOrganisasiInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     parent?: boolean | UnitOrganisasi$parentArgs<ExtArgs>
     children?: boolean | UnitOrganisasi$childrenArgs<ExtArgs>
@@ -14361,6 +14395,7 @@ export namespace Prisma {
     kontenDakwah?: boolean | UnitOrganisasi$kontenDakwahArgs<ExtArgs>
     daerahBinaan?: boolean | UnitOrganisasi$daerahBinaanArgs<ExtArgs>
     laporan5?: boolean | UnitOrganisasi$laporan5Args<ExtArgs>
+    panitiaSafariDaerah?: boolean | UnitOrganisasi$panitiaSafariDaerahArgs<ExtArgs>
     _count?: boolean | UnitOrganisasiCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UnitOrganisasiIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14392,11 +14427,13 @@ export namespace Prisma {
       kontenDakwah: Prisma.$KontenDakwahPayload<ExtArgs>[]
       daerahBinaan: Prisma.$DaerahBinaanPayload<ExtArgs>[]
       laporan5: Prisma.$Laporan5Payload<ExtArgs>[]
+      panitiaSafariDaerah: Prisma.$PanitiaSafariDaerahPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       namaUnit: string
       levelCode: string
+      tingkat: $Enums.TingkatUnitOrganisasi | null
       wilayah: string | null
       deskripsi: string | null
       parentId: string | null
@@ -14815,6 +14852,7 @@ export namespace Prisma {
     kontenDakwah<T extends UnitOrganisasi$kontenDakwahArgs<ExtArgs> = {}>(args?: Subset<T, UnitOrganisasi$kontenDakwahArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KontenDakwahPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     daerahBinaan<T extends UnitOrganisasi$daerahBinaanArgs<ExtArgs> = {}>(args?: Subset<T, UnitOrganisasi$daerahBinaanArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DaerahBinaanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     laporan5<T extends UnitOrganisasi$laporan5Args<ExtArgs> = {}>(args?: Subset<T, UnitOrganisasi$laporan5Args<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$Laporan5Payload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    panitiaSafariDaerah<T extends UnitOrganisasi$panitiaSafariDaerahArgs<ExtArgs> = {}>(args?: Subset<T, UnitOrganisasi$panitiaSafariDaerahArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14847,6 +14885,7 @@ export namespace Prisma {
     readonly id: FieldRef<"UnitOrganisasi", 'String'>
     readonly namaUnit: FieldRef<"UnitOrganisasi", 'String'>
     readonly levelCode: FieldRef<"UnitOrganisasi", 'String'>
+    readonly tingkat: FieldRef<"UnitOrganisasi", 'TingkatUnitOrganisasi'>
     readonly wilayah: FieldRef<"UnitOrganisasi", 'String'>
     readonly deskripsi: FieldRef<"UnitOrganisasi", 'String'>
     readonly parentId: FieldRef<"UnitOrganisasi", 'String'>
@@ -15691,6 +15730,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: Laporan5ScalarFieldEnum | Laporan5ScalarFieldEnum[]
+  }
+
+  /**
+   * UnitOrganisasi.panitiaSafariDaerah
+   */
+  export type UnitOrganisasi$panitiaSafariDaerahArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PanitiaSafariDaerah
+     */
+    select?: PanitiaSafariDaerahSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PanitiaSafariDaerah
+     */
+    omit?: PanitiaSafariDaerahOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PanitiaSafariDaerahInclude<ExtArgs> | null
+    where?: PanitiaSafariDaerahWhereInput
+    orderBy?: PanitiaSafariDaerahOrderByWithRelationInput | PanitiaSafariDaerahOrderByWithRelationInput[]
+    cursor?: PanitiaSafariDaerahWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PanitiaSafariDaerahScalarFieldEnum | PanitiaSafariDaerahScalarFieldEnum[]
   }
 
   /**
@@ -60628,6 +60691,7 @@ export namespace Prisma {
     deletedAt?: boolean
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
     children?: boolean | PanitiaSafariDaerah$childrenArgs<ExtArgs>
+    unit?: boolean | PanitiaSafariDaerah$unitArgs<ExtArgs>
     _count?: boolean | PanitiaSafariDaerahCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["panitiaSafariDaerah"]>
 
@@ -60642,6 +60706,7 @@ export namespace Prisma {
     updatedAt?: boolean
     deletedAt?: boolean
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+    unit?: boolean | PanitiaSafariDaerah$unitArgs<ExtArgs>
   }, ExtArgs["result"]["panitiaSafariDaerah"]>
 
   export type PanitiaSafariDaerahSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -60655,6 +60720,7 @@ export namespace Prisma {
     updatedAt?: boolean
     deletedAt?: boolean
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+    unit?: boolean | PanitiaSafariDaerah$unitArgs<ExtArgs>
   }, ExtArgs["result"]["panitiaSafariDaerah"]>
 
   export type PanitiaSafariDaerahSelectScalar = {
@@ -60673,13 +60739,16 @@ export namespace Prisma {
   export type PanitiaSafariDaerahInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
     children?: boolean | PanitiaSafariDaerah$childrenArgs<ExtArgs>
+    unit?: boolean | PanitiaSafariDaerah$unitArgs<ExtArgs>
     _count?: boolean | PanitiaSafariDaerahCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PanitiaSafariDaerahIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+    unit?: boolean | PanitiaSafariDaerah$unitArgs<ExtArgs>
   }
   export type PanitiaSafariDaerahIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     parent?: boolean | PanitiaSafariDaerah$parentArgs<ExtArgs>
+    unit?: boolean | PanitiaSafariDaerah$unitArgs<ExtArgs>
   }
 
   export type $PanitiaSafariDaerahPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -60687,6 +60756,7 @@ export namespace Prisma {
     objects: {
       parent: Prisma.$PanitiaSafariDaerahPayload<ExtArgs> | null
       children: Prisma.$PanitiaSafariDaerahPayload<ExtArgs>[]
+      unit: Prisma.$UnitOrganisasiPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -61094,6 +61164,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     parent<T extends PanitiaSafariDaerah$parentArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerah$parentArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     children<T extends PanitiaSafariDaerah$childrenArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerah$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    unit<T extends PanitiaSafariDaerah$unitArgs<ExtArgs> = {}>(args?: Subset<T, PanitiaSafariDaerah$unitArgs<ExtArgs>>): Prisma__UnitOrganisasiClient<$Result.GetResult<Prisma.$UnitOrganisasiPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -61568,6 +61639,25 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PanitiaSafariDaerahScalarFieldEnum | PanitiaSafariDaerahScalarFieldEnum[]
+  }
+
+  /**
+   * PanitiaSafariDaerah.unit
+   */
+  export type PanitiaSafariDaerah$unitArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UnitOrganisasi
+     */
+    select?: UnitOrganisasiSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnitOrganisasi
+     */
+    omit?: UnitOrganisasiOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UnitOrganisasiInclude<ExtArgs> | null
+    where?: UnitOrganisasiWhereInput
   }
 
   /**
@@ -82963,6 +83053,7 @@ export namespace Prisma {
     id: 'id',
     namaUnit: 'namaUnit',
     levelCode: 'levelCode',
+    tingkat: 'tingkat',
     wilayah: 'wilayah',
     deskripsi: 'deskripsi',
     parentId: 'parentId',
@@ -84082,6 +84173,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'TingkatUnitOrganisasi'
+   */
+  export type EnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TingkatUnitOrganisasi'>
+    
+
+
+  /**
+   * Reference to a field of type 'TingkatUnitOrganisasi[]'
+   */
+  export type ListEnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TingkatUnitOrganisasi[]'>
+    
+
+
+  /**
    * Reference to a field of type 'KategoriLembaga'
    */
   export type EnumKategoriLembagaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KategoriLembaga'>
@@ -85117,6 +85222,7 @@ export namespace Prisma {
     id?: StringFilter<"UnitOrganisasi"> | string
     namaUnit?: StringFilter<"UnitOrganisasi"> | string
     levelCode?: StringFilter<"UnitOrganisasi"> | string
+    tingkat?: EnumTingkatUnitOrganisasiNullableFilter<"UnitOrganisasi"> | $Enums.TingkatUnitOrganisasi | null
     wilayah?: StringNullableFilter<"UnitOrganisasi"> | string | null
     deskripsi?: StringNullableFilter<"UnitOrganisasi"> | string | null
     parentId?: StringNullableFilter<"UnitOrganisasi"> | string | null
@@ -85141,12 +85247,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahListRelationFilter
     daerahBinaan?: DaerahBinaanListRelationFilter
     laporan5?: Laporan5ListRelationFilter
+    panitiaSafariDaerah?: PanitiaSafariDaerahListRelationFilter
   }
 
   export type UnitOrganisasiOrderByWithRelationInput = {
     id?: SortOrder
     namaUnit?: SortOrder
     levelCode?: SortOrder
+    tingkat?: SortOrderInput | SortOrder
     wilayah?: SortOrderInput | SortOrder
     deskripsi?: SortOrderInput | SortOrder
     parentId?: SortOrderInput | SortOrder
@@ -85171,6 +85279,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahOrderByRelationAggregateInput
     daerahBinaan?: DaerahBinaanOrderByRelationAggregateInput
     laporan5?: Laporan5OrderByRelationAggregateInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahOrderByRelationAggregateInput
   }
 
   export type UnitOrganisasiWhereUniqueInput = Prisma.AtLeast<{
@@ -85180,6 +85289,7 @@ export namespace Prisma {
     OR?: UnitOrganisasiWhereInput[]
     NOT?: UnitOrganisasiWhereInput | UnitOrganisasiWhereInput[]
     namaUnit?: StringFilter<"UnitOrganisasi"> | string
+    tingkat?: EnumTingkatUnitOrganisasiNullableFilter<"UnitOrganisasi"> | $Enums.TingkatUnitOrganisasi | null
     wilayah?: StringNullableFilter<"UnitOrganisasi"> | string | null
     deskripsi?: StringNullableFilter<"UnitOrganisasi"> | string | null
     parentId?: StringNullableFilter<"UnitOrganisasi"> | string | null
@@ -85204,12 +85314,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahListRelationFilter
     daerahBinaan?: DaerahBinaanListRelationFilter
     laporan5?: Laporan5ListRelationFilter
+    panitiaSafariDaerah?: PanitiaSafariDaerahListRelationFilter
   }, "id" | "levelCode">
 
   export type UnitOrganisasiOrderByWithAggregationInput = {
     id?: SortOrder
     namaUnit?: SortOrder
     levelCode?: SortOrder
+    tingkat?: SortOrderInput | SortOrder
     wilayah?: SortOrderInput | SortOrder
     deskripsi?: SortOrderInput | SortOrder
     parentId?: SortOrderInput | SortOrder
@@ -85227,6 +85339,7 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"UnitOrganisasi"> | string
     namaUnit?: StringWithAggregatesFilter<"UnitOrganisasi"> | string
     levelCode?: StringWithAggregatesFilter<"UnitOrganisasi"> | string
+    tingkat?: EnumTingkatUnitOrganisasiNullableWithAggregatesFilter<"UnitOrganisasi"> | $Enums.TingkatUnitOrganisasi | null
     wilayah?: StringNullableWithAggregatesFilter<"UnitOrganisasi"> | string | null
     deskripsi?: StringNullableWithAggregatesFilter<"UnitOrganisasi"> | string | null
     parentId?: StringNullableWithAggregatesFilter<"UnitOrganisasi"> | string | null
@@ -88802,6 +88915,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"PanitiaSafariDaerah"> | Date | string | null
     parent?: XOR<PanitiaSafariDaerahNullableScalarRelationFilter, PanitiaSafariDaerahWhereInput> | null
     children?: PanitiaSafariDaerahListRelationFilter
+    unit?: XOR<UnitOrganisasiNullableScalarRelationFilter, UnitOrganisasiWhereInput> | null
   }
 
   export type PanitiaSafariDaerahOrderByWithRelationInput = {
@@ -88816,6 +88930,7 @@ export namespace Prisma {
     deletedAt?: SortOrderInput | SortOrder
     parent?: PanitiaSafariDaerahOrderByWithRelationInput
     children?: PanitiaSafariDaerahOrderByRelationAggregateInput
+    unit?: UnitOrganisasiOrderByWithRelationInput
   }
 
   export type PanitiaSafariDaerahWhereUniqueInput = Prisma.AtLeast<{
@@ -88833,6 +88948,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"PanitiaSafariDaerah"> | Date | string | null
     parent?: XOR<PanitiaSafariDaerahNullableScalarRelationFilter, PanitiaSafariDaerahWhereInput> | null
     children?: PanitiaSafariDaerahListRelationFilter
+    unit?: XOR<UnitOrganisasiNullableScalarRelationFilter, UnitOrganisasiWhereInput> | null
   }, "id" | "kodeIndeks">
 
   export type PanitiaSafariDaerahOrderByWithAggregationInput = {
@@ -91000,6 +91116,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -91023,12 +91140,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -91052,12 +91171,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -91081,12 +91202,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -91110,12 +91233,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiCreateManyInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -91127,6 +91252,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -91137,6 +91263,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -95047,12 +95174,12 @@ export namespace Prisma {
     kodeIndeks: string
     nama: string
     tingkat: $Enums.TingkatKepengurusan
-    unitId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
     children?: PanitiaSafariDaerahCreateNestedManyWithoutParentInput
+    unit?: UnitOrganisasiCreateNestedOneWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateInput = {
@@ -95073,12 +95200,12 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     nama?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
     children?: PanitiaSafariDaerahUpdateManyWithoutParentNestedInput
+    unit?: UnitOrganisasiUpdateOneWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateInput = {
@@ -95111,7 +95238,6 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     nama?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -97538,6 +97664,13 @@ export namespace Prisma {
     _max?: NestedIntFilter<$PrismaModel>
   }
 
+  export type EnumTingkatUnitOrganisasiNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.TingkatUnitOrganisasi | EnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> | null
+    in?: $Enums.TingkatUnitOrganisasi[] | ListEnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.TingkatUnitOrganisasi[] | ListEnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumTingkatUnitOrganisasiNullableFilter<$PrismaModel> | $Enums.TingkatUnitOrganisasi | null
+  }
+
   export type UnitOrganisasiNullableScalarRelationFilter = {
     is?: UnitOrganisasiWhereInput | null
     isNot?: UnitOrganisasiWhereInput | null
@@ -97573,6 +97706,12 @@ export namespace Prisma {
     none?: SekolahMitraWhereInput
   }
 
+  export type PanitiaSafariDaerahListRelationFilter = {
+    every?: PanitiaSafariDaerahWhereInput
+    some?: PanitiaSafariDaerahWhereInput
+    none?: PanitiaSafariDaerahWhereInput
+  }
+
   export type UnitOrganisasiOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -97593,10 +97732,15 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type PanitiaSafariDaerahOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UnitOrganisasiCountOrderByAggregateInput = {
     id?: SortOrder
     namaUnit?: SortOrder
     levelCode?: SortOrder
+    tingkat?: SortOrder
     wilayah?: SortOrder
     deskripsi?: SortOrder
     parentId?: SortOrder
@@ -97608,6 +97752,7 @@ export namespace Prisma {
     id?: SortOrder
     namaUnit?: SortOrder
     levelCode?: SortOrder
+    tingkat?: SortOrder
     wilayah?: SortOrder
     deskripsi?: SortOrder
     parentId?: SortOrder
@@ -97619,11 +97764,22 @@ export namespace Prisma {
     id?: SortOrder
     namaUnit?: SortOrder
     levelCode?: SortOrder
+    tingkat?: SortOrder
     wilayah?: SortOrder
     deskripsi?: SortOrder
     parentId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type EnumTingkatUnitOrganisasiNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TingkatUnitOrganisasi | EnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> | null
+    in?: $Enums.TingkatUnitOrganisasi[] | ListEnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.TingkatUnitOrganisasi[] | ListEnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumTingkatUnitOrganisasiNullableWithAggregatesFilter<$PrismaModel> | $Enums.TingkatUnitOrganisasi | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumTingkatUnitOrganisasiNullableFilter<$PrismaModel>
+    _max?: NestedEnumTingkatUnitOrganisasiNullableFilter<$PrismaModel>
   }
 
   export type BidangCountOrderByAggregateInput = {
@@ -100379,16 +100535,6 @@ export namespace Prisma {
   export type PanitiaSafariDaerahNullableScalarRelationFilter = {
     is?: PanitiaSafariDaerahWhereInput | null
     isNot?: PanitiaSafariDaerahWhereInput | null
-  }
-
-  export type PanitiaSafariDaerahListRelationFilter = {
-    every?: PanitiaSafariDaerahWhereInput
-    some?: PanitiaSafariDaerahWhereInput
-    none?: PanitiaSafariDaerahWhereInput
-  }
-
-  export type PanitiaSafariDaerahOrderByRelationAggregateInput = {
-    _count?: SortOrder
   }
 
   export type PanitiaSafariDaerahCountOrderByAggregateInput = {
@@ -103475,6 +103621,13 @@ export namespace Prisma {
     connect?: Laporan5WhereUniqueInput | Laporan5WhereUniqueInput[]
   }
 
+  export type PanitiaSafariDaerahCreateNestedManyWithoutUnitInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutUnitInput, PanitiaSafariDaerahUncheckedCreateWithoutUnitInput> | PanitiaSafariDaerahCreateWithoutUnitInput[] | PanitiaSafariDaerahUncheckedCreateWithoutUnitInput[]
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutUnitInput | PanitiaSafariDaerahCreateOrConnectWithoutUnitInput[]
+    createMany?: PanitiaSafariDaerahCreateManyUnitInputEnvelope
+    connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+  }
+
   export type UnitOrganisasiUncheckedCreateNestedManyWithoutParentInput = {
     create?: XOR<UnitOrganisasiCreateWithoutParentInput, UnitOrganisasiUncheckedCreateWithoutParentInput> | UnitOrganisasiCreateWithoutParentInput[] | UnitOrganisasiUncheckedCreateWithoutParentInput[]
     connectOrCreate?: UnitOrganisasiCreateOrConnectWithoutParentInput | UnitOrganisasiCreateOrConnectWithoutParentInput[]
@@ -103598,6 +103751,17 @@ export namespace Prisma {
     connectOrCreate?: Laporan5CreateOrConnectWithoutUnitInput | Laporan5CreateOrConnectWithoutUnitInput[]
     createMany?: Laporan5CreateManyUnitInputEnvelope
     connect?: Laporan5WhereUniqueInput | Laporan5WhereUniqueInput[]
+  }
+
+  export type PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutUnitInput, PanitiaSafariDaerahUncheckedCreateWithoutUnitInput> | PanitiaSafariDaerahCreateWithoutUnitInput[] | PanitiaSafariDaerahUncheckedCreateWithoutUnitInput[]
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutUnitInput | PanitiaSafariDaerahCreateOrConnectWithoutUnitInput[]
+    createMany?: PanitiaSafariDaerahCreateManyUnitInputEnvelope
+    connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+  }
+
+  export type NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput = {
+    set?: $Enums.TingkatUnitOrganisasi | null
   }
 
   export type UnitOrganisasiUpdateOneWithoutChildrenNestedInput = {
@@ -103858,6 +104022,20 @@ export namespace Prisma {
     deleteMany?: Laporan5ScalarWhereInput | Laporan5ScalarWhereInput[]
   }
 
+  export type PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutUnitInput, PanitiaSafariDaerahUncheckedCreateWithoutUnitInput> | PanitiaSafariDaerahCreateWithoutUnitInput[] | PanitiaSafariDaerahUncheckedCreateWithoutUnitInput[]
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutUnitInput | PanitiaSafariDaerahCreateOrConnectWithoutUnitInput[]
+    upsert?: PanitiaSafariDaerahUpsertWithWhereUniqueWithoutUnitInput | PanitiaSafariDaerahUpsertWithWhereUniqueWithoutUnitInput[]
+    createMany?: PanitiaSafariDaerahCreateManyUnitInputEnvelope
+    set?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    disconnect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    delete?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    update?: PanitiaSafariDaerahUpdateWithWhereUniqueWithoutUnitInput | PanitiaSafariDaerahUpdateWithWhereUniqueWithoutUnitInput[]
+    updateMany?: PanitiaSafariDaerahUpdateManyWithWhereWithoutUnitInput | PanitiaSafariDaerahUpdateManyWithWhereWithoutUnitInput[]
+    deleteMany?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
+  }
+
   export type UnitOrganisasiUncheckedUpdateManyWithoutParentNestedInput = {
     create?: XOR<UnitOrganisasiCreateWithoutParentInput, UnitOrganisasiUncheckedCreateWithoutParentInput> | UnitOrganisasiCreateWithoutParentInput[] | UnitOrganisasiUncheckedCreateWithoutParentInput[]
     connectOrCreate?: UnitOrganisasiCreateOrConnectWithoutParentInput | UnitOrganisasiCreateOrConnectWithoutParentInput[]
@@ -104104,6 +104282,20 @@ export namespace Prisma {
     update?: Laporan5UpdateWithWhereUniqueWithoutUnitInput | Laporan5UpdateWithWhereUniqueWithoutUnitInput[]
     updateMany?: Laporan5UpdateManyWithWhereWithoutUnitInput | Laporan5UpdateManyWithWhereWithoutUnitInput[]
     deleteMany?: Laporan5ScalarWhereInput | Laporan5ScalarWhereInput[]
+  }
+
+  export type PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput = {
+    create?: XOR<PanitiaSafariDaerahCreateWithoutUnitInput, PanitiaSafariDaerahUncheckedCreateWithoutUnitInput> | PanitiaSafariDaerahCreateWithoutUnitInput[] | PanitiaSafariDaerahUncheckedCreateWithoutUnitInput[]
+    connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutUnitInput | PanitiaSafariDaerahCreateOrConnectWithoutUnitInput[]
+    upsert?: PanitiaSafariDaerahUpsertWithWhereUniqueWithoutUnitInput | PanitiaSafariDaerahUpsertWithWhereUniqueWithoutUnitInput[]
+    createMany?: PanitiaSafariDaerahCreateManyUnitInputEnvelope
+    set?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    disconnect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    delete?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
+    update?: PanitiaSafariDaerahUpdateWithWhereUniqueWithoutUnitInput | PanitiaSafariDaerahUpdateWithWhereUniqueWithoutUnitInput[]
+    updateMany?: PanitiaSafariDaerahUpdateManyWithWhereWithoutUnitInput | PanitiaSafariDaerahUpdateManyWithWhereWithoutUnitInput[]
+    deleteMany?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
   }
 
   export type JabatanCreateNestedManyWithoutBidangInput = {
@@ -106700,6 +106892,12 @@ export namespace Prisma {
     connect?: PanitiaSafariDaerahWhereUniqueInput | PanitiaSafariDaerahWhereUniqueInput[]
   }
 
+  export type UnitOrganisasiCreateNestedOneWithoutPanitiaSafariDaerahInput = {
+    create?: XOR<UnitOrganisasiCreateWithoutPanitiaSafariDaerahInput, UnitOrganisasiUncheckedCreateWithoutPanitiaSafariDaerahInput>
+    connectOrCreate?: UnitOrganisasiCreateOrConnectWithoutPanitiaSafariDaerahInput
+    connect?: UnitOrganisasiWhereUniqueInput
+  }
+
   export type PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput = {
     create?: XOR<PanitiaSafariDaerahCreateWithoutParentInput, PanitiaSafariDaerahUncheckedCreateWithoutParentInput> | PanitiaSafariDaerahCreateWithoutParentInput[] | PanitiaSafariDaerahUncheckedCreateWithoutParentInput[]
     connectOrCreate?: PanitiaSafariDaerahCreateOrConnectWithoutParentInput | PanitiaSafariDaerahCreateOrConnectWithoutParentInput[]
@@ -106733,6 +106931,16 @@ export namespace Prisma {
     update?: PanitiaSafariDaerahUpdateWithWhereUniqueWithoutParentInput | PanitiaSafariDaerahUpdateWithWhereUniqueWithoutParentInput[]
     updateMany?: PanitiaSafariDaerahUpdateManyWithWhereWithoutParentInput | PanitiaSafariDaerahUpdateManyWithWhereWithoutParentInput[]
     deleteMany?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
+  }
+
+  export type UnitOrganisasiUpdateOneWithoutPanitiaSafariDaerahNestedInput = {
+    create?: XOR<UnitOrganisasiCreateWithoutPanitiaSafariDaerahInput, UnitOrganisasiUncheckedCreateWithoutPanitiaSafariDaerahInput>
+    connectOrCreate?: UnitOrganisasiCreateOrConnectWithoutPanitiaSafariDaerahInput
+    upsert?: UnitOrganisasiUpsertWithoutPanitiaSafariDaerahInput
+    disconnect?: UnitOrganisasiWhereInput | boolean
+    delete?: UnitOrganisasiWhereInput | boolean
+    connect?: UnitOrganisasiWhereUniqueInput
+    update?: XOR<XOR<UnitOrganisasiUpdateToOneWithWhereWithoutPanitiaSafariDaerahInput, UnitOrganisasiUpdateWithoutPanitiaSafariDaerahInput>, UnitOrganisasiUncheckedUpdateWithoutPanitiaSafariDaerahInput>
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput = {
@@ -107963,6 +108171,23 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedEnumTingkatUnitOrganisasiNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.TingkatUnitOrganisasi | EnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> | null
+    in?: $Enums.TingkatUnitOrganisasi[] | ListEnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.TingkatUnitOrganisasi[] | ListEnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumTingkatUnitOrganisasiNullableFilter<$PrismaModel> | $Enums.TingkatUnitOrganisasi | null
+  }
+
+  export type NestedEnumTingkatUnitOrganisasiNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TingkatUnitOrganisasi | EnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> | null
+    in?: $Enums.TingkatUnitOrganisasi[] | ListEnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.TingkatUnitOrganisasi[] | ListEnumTingkatUnitOrganisasiFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumTingkatUnitOrganisasiNullableWithAggregatesFilter<$PrismaModel> | $Enums.TingkatUnitOrganisasi | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumTingkatUnitOrganisasiNullableFilter<$PrismaModel>
+    _max?: NestedEnumTingkatUnitOrganisasiNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumKategoriLembagaFilter<$PrismaModel = never> = {
@@ -112355,6 +112580,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -112377,12 +112603,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutChildrenInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -112405,6 +112633,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutChildrenInput = {
@@ -112416,6 +112645,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -112438,12 +112668,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutParentInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -112466,6 +112698,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutParentInput = {
@@ -113295,6 +113528,40 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PanitiaSafariDaerahCreateWithoutUnitInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
+    children?: PanitiaSafariDaerahCreateNestedManyWithoutParentInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedCreateWithoutUnitInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    parentId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    children?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutParentInput
+  }
+
+  export type PanitiaSafariDaerahCreateOrConnectWithoutUnitInput = {
+    where: PanitiaSafariDaerahWhereUniqueInput
+    create: XOR<PanitiaSafariDaerahCreateWithoutUnitInput, PanitiaSafariDaerahUncheckedCreateWithoutUnitInput>
+  }
+
+  export type PanitiaSafariDaerahCreateManyUnitInputEnvelope = {
+    data: PanitiaSafariDaerahCreateManyUnitInput | PanitiaSafariDaerahCreateManyUnitInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UnitOrganisasiUpsertWithoutChildrenInput = {
     update: XOR<UnitOrganisasiUpdateWithoutChildrenInput, UnitOrganisasiUncheckedUpdateWithoutChildrenInput>
     create: XOR<UnitOrganisasiCreateWithoutChildrenInput, UnitOrganisasiUncheckedCreateWithoutChildrenInput>
@@ -113310,6 +113577,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -113332,12 +113600,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutChildrenInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -113360,6 +113630,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUpsertWithWhereUniqueWithoutParentInput = {
@@ -113385,6 +113656,7 @@ export namespace Prisma {
     id?: StringFilter<"UnitOrganisasi"> | string
     namaUnit?: StringFilter<"UnitOrganisasi"> | string
     levelCode?: StringFilter<"UnitOrganisasi"> | string
+    tingkat?: EnumTingkatUnitOrganisasiNullableFilter<"UnitOrganisasi"> | $Enums.TingkatUnitOrganisasi | null
     wilayah?: StringNullableFilter<"UnitOrganisasi"> | string | null
     deskripsi?: StringNullableFilter<"UnitOrganisasi"> | string | null
     parentId?: StringNullableFilter<"UnitOrganisasi"> | string | null
@@ -113743,6 +114015,37 @@ export namespace Prisma {
     data: XOR<Laporan5UpdateManyMutationInput, Laporan5UncheckedUpdateManyWithoutUnitInput>
   }
 
+  export type PanitiaSafariDaerahUpsertWithWhereUniqueWithoutUnitInput = {
+    where: PanitiaSafariDaerahWhereUniqueInput
+    update: XOR<PanitiaSafariDaerahUpdateWithoutUnitInput, PanitiaSafariDaerahUncheckedUpdateWithoutUnitInput>
+    create: XOR<PanitiaSafariDaerahCreateWithoutUnitInput, PanitiaSafariDaerahUncheckedCreateWithoutUnitInput>
+  }
+
+  export type PanitiaSafariDaerahUpdateWithWhereUniqueWithoutUnitInput = {
+    where: PanitiaSafariDaerahWhereUniqueInput
+    data: XOR<PanitiaSafariDaerahUpdateWithoutUnitInput, PanitiaSafariDaerahUncheckedUpdateWithoutUnitInput>
+  }
+
+  export type PanitiaSafariDaerahUpdateManyWithWhereWithoutUnitInput = {
+    where: PanitiaSafariDaerahScalarWhereInput
+    data: XOR<PanitiaSafariDaerahUpdateManyMutationInput, PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitInput>
+  }
+
+  export type PanitiaSafariDaerahScalarWhereInput = {
+    AND?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
+    OR?: PanitiaSafariDaerahScalarWhereInput[]
+    NOT?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
+    id?: StringFilter<"PanitiaSafariDaerah"> | string
+    kodeIndeks?: StringFilter<"PanitiaSafariDaerah"> | string
+    nama?: StringFilter<"PanitiaSafariDaerah"> | string
+    tingkat?: EnumTingkatKepengurusanFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
+    parentId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    unitId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
+    createdAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
+    updatedAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"PanitiaSafariDaerah"> | Date | string | null
+  }
+
   export type JabatanCreateWithoutBidangInput = {
     id?: string
     namaJabatan: string
@@ -113793,6 +114096,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -113815,12 +114119,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutJabatanInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -113843,6 +114149,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutJabatanInput = {
@@ -113920,6 +114227,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -113942,12 +114250,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutJabatanInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -113970,6 +114280,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type BidangUpsertWithoutJabatanInput = {
@@ -114476,6 +114787,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -114498,12 +114810,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutOrganizationalAccountInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -114526,6 +114840,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutOrganizationalAccountInput = {
@@ -114665,6 +114980,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -114687,12 +115003,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutOrganizationalAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -114715,6 +115033,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type UserCreateWithoutGuruBantuProfileInput = {
@@ -115341,6 +115660,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -115363,12 +115683,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutLembagaInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -115391,6 +115713,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutLembagaInput = {
@@ -116063,6 +116386,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -116085,12 +116409,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutLembagaInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -116113,6 +116439,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type UserUpsertWithoutLembagaCreatedInput = {
@@ -116534,6 +116861,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -116556,12 +116884,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutPenugasanInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -116584,6 +116914,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutPenugasanInput = {
@@ -117325,6 +117656,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -117347,12 +117679,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutPenugasanInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -117375,6 +117709,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type GuruBantuProfileUpsertWithoutPenugasanKeluarInput = {
@@ -118050,6 +118385,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -118072,12 +118408,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutLaporanMingguanInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -118100,6 +118438,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutLaporanMingguanInput = {
@@ -118530,6 +118869,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -118552,12 +118892,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutLaporanMingguanInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -118580,6 +118922,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type PenugasanUpsertWithoutLaporanMingguanInput = {
@@ -119469,6 +119812,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -119491,12 +119835,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutEvaluasiKasusInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -119519,6 +119865,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutEvaluasiKasusInput = {
@@ -119703,6 +120050,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -119725,12 +120073,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutEvaluasiKasusInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -119753,6 +120103,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type PenugasanUpsertWithoutEvaluasiKasusInput = {
@@ -119933,6 +120284,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -119955,12 +120307,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutEvaluasiIndukInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -119983,6 +120337,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutEvaluasiIndukInput = {
@@ -120341,6 +120696,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -120363,12 +120719,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutEvaluasiIndukInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -120391,6 +120749,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type PenugasanUpsertWithoutEvaluasiIndukInput = {
@@ -120757,6 +121116,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -120779,12 +121139,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutPermohonanGuruBantuInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -120807,6 +121169,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutPermohonanGuruBantuInput = {
@@ -121080,6 +121443,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -121102,12 +121466,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutPermohonanGuruBantuInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -121130,6 +121496,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type LembagaUpsertWithoutPermohonanInput = {
@@ -122078,6 +122445,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -122100,12 +122468,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutLettersInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -122128,6 +122498,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutLettersInput = {
@@ -122675,6 +123046,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -122697,12 +123069,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutLettersInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -122725,6 +123099,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type LetterPeriodUpsertWithoutLettersInput = {
@@ -123859,6 +124234,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -123881,12 +124257,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutTitikMukimInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -123909,6 +124287,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutTitikMukimInput = {
@@ -124029,6 +124408,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -124051,12 +124431,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutTitikMukimInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -124079,6 +124461,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type DelegasiSafariUpsertWithWhereUniqueWithoutTitikMukimInput = {
@@ -124117,6 +124500,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -124139,12 +124523,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutTitikDakwahInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -124167,6 +124553,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutTitikDakwahInput = {
@@ -124282,6 +124669,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -124304,12 +124692,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutTitikDakwahInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -124332,6 +124722,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type TitikMukimUpsertWithoutTitikDakwahInput = {
@@ -124401,6 +124792,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -124423,12 +124815,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutDelegasiSafariInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -124451,6 +124845,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutDelegasiSafariInput = {
@@ -124826,6 +125221,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -124848,12 +125244,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutDelegasiSafariInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -124876,6 +125274,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type TitikMukimUpsertWithoutDelegasiInput = {
@@ -125969,6 +126368,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -125991,12 +126391,14 @@ export namespace Prisma {
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutLaporan5Input = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -126019,6 +126421,7 @@ export namespace Prisma {
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutLaporan5Input = {
@@ -126152,6 +126555,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -126174,12 +126578,14 @@ export namespace Prisma {
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutLaporan5Input = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -126202,6 +126608,7 @@ export namespace Prisma {
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type UserUpsertWithoutLaporan5DibuatInput = {
@@ -126768,11 +127175,11 @@ export namespace Prisma {
     kodeIndeks: string
     nama: string
     tingkat: $Enums.TingkatKepengurusan
-    unitId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     parent?: PanitiaSafariDaerahCreateNestedOneWithoutChildrenInput
+    unit?: UnitOrganisasiCreateNestedOneWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateWithoutChildrenInput = {
@@ -126797,11 +127204,11 @@ export namespace Prisma {
     kodeIndeks: string
     nama: string
     tingkat: $Enums.TingkatKepengurusan
-    unitId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     children?: PanitiaSafariDaerahCreateNestedManyWithoutParentInput
+    unit?: UnitOrganisasiCreateNestedOneWithoutPanitiaSafariDaerahInput
   }
 
   export type PanitiaSafariDaerahUncheckedCreateWithoutParentInput = {
@@ -126826,6 +127233,71 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type UnitOrganisasiCreateWithoutPanitiaSafariDaerahInput = {
+    id?: string
+    namaUnit: string
+    levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
+    wilayah?: string | null
+    deskripsi?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    parent?: UnitOrganisasiCreateNestedOneWithoutChildrenInput
+    children?: UnitOrganisasiCreateNestedManyWithoutParentInput
+    jabatan?: JabatanCreateNestedManyWithoutUnitInput
+    organizationalAccount?: OrganizationalAccountCreateNestedOneWithoutUnitInput
+    lembaga?: LembagaCreateNestedManyWithoutUnitInput
+    letters?: LetterCreateNestedManyWithoutUnitInput
+    penugasan?: PenugasanCreateNestedManyWithoutUnitInput
+    laporanMingguan?: LaporanMingguanCreateNestedManyWithoutUnitInput
+    permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
+    evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
+    evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
+    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
+    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
+    delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
+    sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
+    penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
+    kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
+    daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
+    laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+  }
+
+  export type UnitOrganisasiUncheckedCreateWithoutPanitiaSafariDaerahInput = {
+    id?: string
+    namaUnit: string
+    levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
+    wilayah?: string | null
+    deskripsi?: string | null
+    parentId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: UnitOrganisasiUncheckedCreateNestedManyWithoutParentInput
+    jabatan?: JabatanUncheckedCreateNestedManyWithoutUnitInput
+    organizationalAccount?: OrganizationalAccountUncheckedCreateNestedOneWithoutUnitInput
+    lembaga?: LembagaUncheckedCreateNestedManyWithoutUnitInput
+    letters?: LetterUncheckedCreateNestedManyWithoutUnitInput
+    penugasan?: PenugasanUncheckedCreateNestedManyWithoutUnitInput
+    laporanMingguan?: LaporanMingguanUncheckedCreateNestedManyWithoutUnitInput
+    permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
+    evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
+    evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
+    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
+    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
+    delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
+    sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
+    penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
+    kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
+    daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
+    laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+  }
+
+  export type UnitOrganisasiCreateOrConnectWithoutPanitiaSafariDaerahInput = {
+    where: UnitOrganisasiWhereUniqueInput
+    create: XOR<UnitOrganisasiCreateWithoutPanitiaSafariDaerahInput, UnitOrganisasiUncheckedCreateWithoutPanitiaSafariDaerahInput>
+  }
+
   export type PanitiaSafariDaerahUpsertWithoutChildrenInput = {
     update: XOR<PanitiaSafariDaerahUpdateWithoutChildrenInput, PanitiaSafariDaerahUncheckedUpdateWithoutChildrenInput>
     create: XOR<PanitiaSafariDaerahCreateWithoutChildrenInput, PanitiaSafariDaerahUncheckedCreateWithoutChildrenInput>
@@ -126842,11 +127314,11 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     nama?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
+    unit?: UnitOrganisasiUpdateOneWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateWithoutChildrenInput = {
@@ -126877,25 +127349,82 @@ export namespace Prisma {
     data: XOR<PanitiaSafariDaerahUpdateManyMutationInput, PanitiaSafariDaerahUncheckedUpdateManyWithoutParentInput>
   }
 
-  export type PanitiaSafariDaerahScalarWhereInput = {
-    AND?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
-    OR?: PanitiaSafariDaerahScalarWhereInput[]
-    NOT?: PanitiaSafariDaerahScalarWhereInput | PanitiaSafariDaerahScalarWhereInput[]
-    id?: StringFilter<"PanitiaSafariDaerah"> | string
-    kodeIndeks?: StringFilter<"PanitiaSafariDaerah"> | string
-    nama?: StringFilter<"PanitiaSafariDaerah"> | string
-    tingkat?: EnumTingkatKepengurusanFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
-    parentId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
-    unitId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
-    createdAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
-    updatedAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
-    deletedAt?: DateTimeNullableFilter<"PanitiaSafariDaerah"> | Date | string | null
+  export type UnitOrganisasiUpsertWithoutPanitiaSafariDaerahInput = {
+    update: XOR<UnitOrganisasiUpdateWithoutPanitiaSafariDaerahInput, UnitOrganisasiUncheckedUpdateWithoutPanitiaSafariDaerahInput>
+    create: XOR<UnitOrganisasiCreateWithoutPanitiaSafariDaerahInput, UnitOrganisasiUncheckedCreateWithoutPanitiaSafariDaerahInput>
+    where?: UnitOrganisasiWhereInput
+  }
+
+  export type UnitOrganisasiUpdateToOneWithWhereWithoutPanitiaSafariDaerahInput = {
+    where?: UnitOrganisasiWhereInput
+    data: XOR<UnitOrganisasiUpdateWithoutPanitiaSafariDaerahInput, UnitOrganisasiUncheckedUpdateWithoutPanitiaSafariDaerahInput>
+  }
+
+  export type UnitOrganisasiUpdateWithoutPanitiaSafariDaerahInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    namaUnit?: StringFieldUpdateOperationsInput | string
+    levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
+    wilayah?: NullableStringFieldUpdateOperationsInput | string | null
+    deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: UnitOrganisasiUpdateOneWithoutChildrenNestedInput
+    children?: UnitOrganisasiUpdateManyWithoutParentNestedInput
+    jabatan?: JabatanUpdateManyWithoutUnitNestedInput
+    organizationalAccount?: OrganizationalAccountUpdateOneWithoutUnitNestedInput
+    lembaga?: LembagaUpdateManyWithoutUnitNestedInput
+    letters?: LetterUpdateManyWithoutUnitNestedInput
+    penugasan?: PenugasanUpdateManyWithoutUnitNestedInput
+    laporanMingguan?: LaporanMingguanUpdateManyWithoutUnitNestedInput
+    permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
+    evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
+    evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
+    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
+    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
+    delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
+    sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
+    penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
+    kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
+    daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
+    laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+  }
+
+  export type UnitOrganisasiUncheckedUpdateWithoutPanitiaSafariDaerahInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    namaUnit?: StringFieldUpdateOperationsInput | string
+    levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
+    wilayah?: NullableStringFieldUpdateOperationsInput | string | null
+    deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: UnitOrganisasiUncheckedUpdateManyWithoutParentNestedInput
+    jabatan?: JabatanUncheckedUpdateManyWithoutUnitNestedInput
+    organizationalAccount?: OrganizationalAccountUncheckedUpdateOneWithoutUnitNestedInput
+    lembaga?: LembagaUncheckedUpdateManyWithoutUnitNestedInput
+    letters?: LetterUncheckedUpdateManyWithoutUnitNestedInput
+    penugasan?: PenugasanUncheckedUpdateManyWithoutUnitNestedInput
+    laporanMingguan?: LaporanMingguanUncheckedUpdateManyWithoutUnitNestedInput
+    permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
+    evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
+    evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
+    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
+    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
+    delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
+    sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
+    penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
+    kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
+    daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
+    laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiCreateWithoutSekolahMitraInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -126918,12 +127447,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutSekolahMitraInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -126946,6 +127477,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutSekolahMitraInput = {
@@ -127034,6 +127566,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -127056,12 +127589,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutSekolahMitraInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -127084,6 +127619,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type PilihanMateriSekolahUpsertWithWhereUniqueWithoutSekolahInput = {
@@ -127380,6 +127916,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -127402,12 +127939,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutPenugasanPesantrenInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -127430,6 +127969,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutPenugasanPesantrenInput = {
@@ -127841,6 +128381,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -127863,12 +128404,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutPenugasanPesantrenInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -127891,6 +128434,7 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type SekolahMitraUpsertWithoutPenugasanInput = {
@@ -128870,6 +129414,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -128892,12 +129437,14 @@ export namespace Prisma {
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutKontenDakwahInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -128920,6 +129467,7 @@ export namespace Prisma {
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
     daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutKontenDakwahInput = {
@@ -129196,6 +129744,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -129218,12 +129767,14 @@ export namespace Prisma {
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutKontenDakwahInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -129246,6 +129797,7 @@ export namespace Prisma {
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type UserUpsertWithoutKontenDiunggahInput = {
@@ -129633,6 +130185,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -129655,12 +130208,14 @@ export namespace Prisma {
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5CreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiUncheckedCreateWithoutDaerahBinaanInput = {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     parentId?: string | null
@@ -129683,6 +130238,7 @@ export namespace Prisma {
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
     laporan5?: Laporan5UncheckedCreateNestedManyWithoutUnitInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
   }
 
   export type UnitOrganisasiCreateOrConnectWithoutDaerahBinaanInput = {
@@ -129856,6 +130412,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -129878,12 +130435,14 @@ export namespace Prisma {
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutDaerahBinaanInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -129906,6 +130465,7 @@ export namespace Prisma {
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type UserUpsertWithoutDaerahBinaanPicInput = {
@@ -134425,6 +134985,7 @@ export namespace Prisma {
     id?: string
     namaUnit: string
     levelCode: string
+    tingkat?: $Enums.TingkatUnitOrganisasi | null
     wilayah?: string | null
     deskripsi?: string | null
     createdAt?: Date | string
@@ -134720,10 +135281,22 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type PanitiaSafariDaerahCreateManyUnitInput = {
+    id?: string
+    kodeIndeks: string
+    nama: string
+    tingkat: $Enums.TingkatKepengurusan
+    parentId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
   export type UnitOrganisasiUpdateWithoutParentInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -134746,12 +135319,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateWithoutParentInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -134774,12 +135349,14 @@ export namespace Prisma {
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
     daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
     laporan5?: Laporan5UncheckedUpdateManyWithoutUnitNestedInput
+    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
   }
 
   export type UnitOrganisasiUncheckedUpdateManyWithoutParentInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaUnit?: StringFieldUpdateOperationsInput | string
     levelCode?: StringFieldUpdateOperationsInput | string
+    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
     wilayah?: NullableStringFieldUpdateOperationsInput | string | null
     deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -135711,6 +136288,41 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PanitiaSafariDaerahUpdateWithoutUnitInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parent?: PanitiaSafariDaerahUpdateOneWithoutChildrenNestedInput
+    children?: PanitiaSafariDaerahUpdateManyWithoutParentNestedInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedUpdateWithoutUnitInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    children?: PanitiaSafariDaerahUncheckedUpdateManyWithoutParentNestedInput
+  }
+
+  export type PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kodeIndeks?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type JabatanCreateManyBidangInput = {
@@ -137569,11 +138181,11 @@ export namespace Prisma {
     kodeIndeks?: StringFieldUpdateOperationsInput | string
     nama?: StringFieldUpdateOperationsInput | string
     tingkat?: EnumTingkatKepengurusanFieldUpdateOperationsInput | $Enums.TingkatKepengurusan
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     children?: PanitiaSafariDaerahUpdateManyWithoutParentNestedInput
+    unit?: UnitOrganisasiUpdateOneWithoutPanitiaSafariDaerahNestedInput
   }
 
   export type PanitiaSafariDaerahUncheckedUpdateWithoutParentInput = {
