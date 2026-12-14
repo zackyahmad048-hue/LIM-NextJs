@@ -9,6 +9,7 @@ CREATE TABLE "PanitiaSafariDaerah" (
     "tingkat" "TingkatKepengurusan" NOT NULL,
     "parentId" TEXT,
     "unitId" TEXT,
+    "createdById" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
     "deletedAt" TIMESTAMP(3),
@@ -26,6 +27,9 @@ CREATE INDEX "PanitiaSafariDaerah_parentId_idx" ON "PanitiaSafariDaerah"("parent
 CREATE INDEX "PanitiaSafariDaerah_unitId_idx" ON "PanitiaSafariDaerah"("unitId");
 
 -- CreateIndex
+CREATE INDEX "PanitiaSafariDaerah_createdById_idx" ON "PanitiaSafariDaerah"("createdById");
+
+-- CreateIndex
 CREATE INDEX "PanitiaSafariDaerah_tingkat_idx" ON "PanitiaSafariDaerah"("tingkat");
 
 -- CreateIndex
@@ -38,6 +42,9 @@ CREATE INDEX "PanitiaSafariDaerah_deletedAt_idx" ON "PanitiaSafariDaerah"("delet
 ALTER TABLE "PanitiaSafariDaerah" ADD CONSTRAINT "PanitiaSafariDaerah_parentId_fkey" FOREIGN KEY ("parentId") REFERENCES "PanitiaSafariDaerah"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- (no FK to UnitOrganisasi: ADR-018 koreksi — relasi ke StrukturOrganisasi/Bidang menyusul)
+
+-- AddForeignKey
+ALTER TABLE "PanitiaSafariDaerah" ADD CONSTRAINT "PanitiaSafariDaerah_createdById_fkey" FOREIGN KEY ("createdById") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- RLS: PanitiaSafariDaerah is a tenant-scoped reference (unitId-keyed), same pattern as TitikMukim/TitikDakwah/Laporan5.
 ALTER TABLE "PanitiaSafariDaerah" ENABLE ROW LEVEL SECURITY;

@@ -9,6 +9,7 @@ export interface PanitiaSafariDaerahRecord {
   tingkat: TingkatKepengurusan
   parentId: string | null
   unitId: string | null
+  createdById: string | null
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
