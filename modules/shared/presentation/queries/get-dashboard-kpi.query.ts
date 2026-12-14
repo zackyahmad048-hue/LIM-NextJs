@@ -10,6 +10,7 @@ import {
   calculateSafariKpi,
   calculateWajibKhidmahKpi,
 } from "@/modules/shared/domain/kpi.rules";
+import { getJakartaIsoWeek } from "@/modules/shared/domain/jakarta-date";
 import type { DashboardKpiResult } from "@/modules/shared/domain/kpi.types";
 
 // Semua query berjalan dalam tenant context (RLS) dari action pemanggil;
@@ -32,9 +33,15 @@ export async function getDashboardKpiData(): Promise<DashboardKpiResult> {
     laporanBulanan,
   ] = await getDashboardKpiSource();
 
+  // "Laporan Minggu" = periode minggu berjalan (Senin–Minggu, kalender WIB).
+  const periodeWajibKhidmah = getJakartaIsoWeek(new Date());
+
   return {
     persuratan: calculatePersuratanKpi(letters),
-    wajibKhidmah: calculateWajibKhidmahKpi({ laporanMingguan, evaluasiKasus }),
+    wajibKhidmah: calculateWajibKhidmahKpi(
+      { laporanMingguan, evaluasiKasus },
+      periodeWajibKhidmah,
+    ),
     safari: calculateSafariKpi({ delegasiSafari, approvalJurnal }),
     pesantrenRamadan: calculatePesantrenRamadanKpi({
       sekolahMitra,

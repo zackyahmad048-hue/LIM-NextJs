@@ -5,11 +5,12 @@
 
 import { prisma } from '@/lib/prisma'
 import type { PrayerScheduleResult } from '../domain/prayer-schedule.types'
+import { jakartaDateKey, utcMidnightForJakartaDateKey } from '../domain/jakarta-date'
 
-export async function getPrayerScheduleData(): Promise<PrayerScheduleResult> {
-  // Get today's date at midnight (for exact date matching)
-  const today = new Date()
-  const todayOnly = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+export async function getPrayerScheduleData(now: Date = new Date()): Promise<PrayerScheduleResult> {
+  // Tanggal "hari ini" harus mengikuti kalender Asia/Jakarta (WIB).
+  // JadwalShalat.tanggal disimpan sebagai timestamp date-only (UTC midnight dari tanggal kalender).
+  const today = utcMidnightForJakartaDateKey(jakartaDateKey(now))
 
   // Query active falak config (global - no unitId field)
   const config = await prisma.falakConfig.findFirst({
@@ -30,7 +31,7 @@ export async function getPrayerScheduleData(): Promise<PrayerScheduleResult> {
 
   // Query prayer schedule for today (global - no unitId field)
   const jadwal = await prisma.jadwalShalat.findFirst({
-    where: { tanggal: todayOnly },
+    where: { tanggal: today },
     select: {
       subuh: true,
       terbit: true,
