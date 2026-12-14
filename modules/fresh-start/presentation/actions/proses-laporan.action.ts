@@ -83,7 +83,7 @@ export async function prosesLaporanAction(
       await model.update({
         where: { id: record.id },
         data: {
-          status: action as 'DITERIMA' | 'DITOLAK',
+          status: action === 'TERIMA' ? 'DITERIMA' : 'DITOLAK',
           catatanPenerimaan: catatan,
         },
       })
