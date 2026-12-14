@@ -17,26 +17,22 @@ describe('getDashboardKpiData (karakterisasi)', () => {
   afterEach(() => vi.clearAllMocks())
 
   it('OWNER/PW: memetakan seluruh KPI dari sumber data (hasil tidak boleh berubah)', async () => {
-    mockSource.mockResolvedValue([
-      [{ id: 'l1', status: 'SENT' }, { id: 'l2', status: 'DIKETIK' }, { id: 'l3', status: 'REVIEW' }],
-      [
-        { id: 'lm1', periodeMinggu: 11, periodeTahun: 2026, tanggalLapor: new Date('2026-03-10T00:00:00.000Z'), statusHonor: 'BELUM' },
-        { id: 'lm2', periodeMinggu: 11, periodeTahun: 2026, tanggalLapor: new Date('2026-03-10T00:00:00.000Z'), statusHonor: 'SUDAH_SESUAI' },
-        { id: 'lm-old', periodeMinggu: 10, periodeTahun: 2026, tanggalLapor: new Date('2026-03-03T00:00:00.000Z'), statusHonor: 'BELUM' },
-      ],
-      [{ id: 'e1', statusMediasi: 'MENUNGGU_PUSAT' }, { id: 'e2', statusMediasi: 'SELESAI' }],
-      [{ id: 'd1', status: 'AKTIF' }],
-      [{ id: 'a1', delegasiId: 'd1', isApproved: false }, { id: 'a2', delegasiId: 'd1', isApproved: true }],
-      [{ id: 's1', unitId: 'u1' }],
-      [{ id: 'p1', status: 'BERJALAN' }, { id: 'p2', status: 'SELESAI' }],
-      [{ id: 'lh1', penugasanId: 'p1' }],
-      [{ id: 'j1', tanggal: new Date('2026-03-10T00:00:00.000Z') }],
-      [{ id: 'pa1', status: 'DRAFT' }],
-      [{ id: 'ar1', status: 'DRAFT' }, { id: 'ar2', status: 'PUBLISHED' }],
-      [{ id: 'k1', status: 'PENDING_REVIEW' }, { id: 'k2', status: 'PUBLISHED' }],
-      [{ id: 'db1', status: 'AKTIF' }, { id: 'db2', status: 'LULUS_GRADUASI' }],
-      [{ id: 'lb1' }, { id: 'lb2' }],
-    ])
+    mockSource.mockResolvedValue({
+      persuratan: {
+        byStatus: [
+          { status: 'SENT', count: 1 },
+          { status: 'DIKETIK', count: 1 },
+          { status: 'REVIEW', count: 1 },
+        ],
+      },
+      wajibKhidmah: { laporanMinggu: 2, honorBelum: 1, evaluasiMenungguPusat: 1 },
+      safari: { delegasi: 1, jurnalPending: 1 },
+      pesantrenRamadan: { sekolah: 1, penugasanBerjalan: 1, laporanHarian: 1 },
+      falak: { jadwal: 1, penetapan: 1 },
+      cms: { draft: 1, published: 1 },
+      dakwahDigital: { pendingReview: 1, published: 1 },
+      daerahBinaan: { total: 2, lulusGradsiasi: 1, laporanBulanan: 2 },
+    })
 
     const result = await getDashboardKpiData()
 
