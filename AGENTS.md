@@ -72,12 +72,13 @@ Next.js 16: route protection lives in root `proxy.ts`, not `middleware.ts`. `par
 - Letter numbering: only on transition to `SENT`, reset per `PeriodeKhidmat`, counters in a `Serializable` transaction.
 - Prisma Client output: `generated/client`. Import only from `@/generated/client`.
 - Production schema changes via `migrate deploy`; never `db push`/`--force-reset` on production.
+- **Preview deploys share the production database** (Vercel preview `DATABASE_URL` = production, Owner decision): pushing any branch triggers a preview build whose `migrate deploy` applies pending migrations to production. Show new migration SQL to the Owner and get approval **before pushing**; keep migrations additive-only until merged.
 
 ## Auth & authorization
 
-- Roles (`Role` enum): `OWNER`, `ADMIN_SEKRETARIAT`, `TIM_WAJIB_KHIDMAH`, `CONTENT_MANAGER`, `ADMIN_BIDANG_SAFARI`, `ADMIN_BIDANG_PESANTREN_RAMADAN`, `PW`, `PC`, `PANITIA_SAFARI_DAERAH`, `DELEGASI_SAFARI_DAERAH`, `PENGAJAR_PESANTREN_RAMADAN`, `GURU_BANTU`, `LEMBAGA_EKSTERNAL`, `PONDOK_INTERNAL`.
+- Roles (`Role` enum): `OWNER`, `ADMIN_SEKRETARIAT`, `TIM_WAJIB_KHIDMAH`, `CONTENT_MANAGER`, `ADMIN_BIDANG_SAFARI`, `ADMIN_BIDANG_PESANTREN_RAMADAN`, `PW`, `PC`, `PAC`, `PANITIA_SAFARI_DAERAH`, `DELEGASI_SAFARI_DAERAH`, `PENGAJAR_PESANTREN_RAMADAN`, `GURU_BANTU`, `LEMBAGA_EKSTERNAL`, `PONDOK_INTERNAL`.
 - `AccountType`: `PERSONAL` | `ORGANIZATIONAL`. Organizational mutations must record `namaPengisi` + `jabatanPengisi`.
-- Effective permission = `role` + active `PenugasanStruktural` + active `PeriodeKhidmat`.
+- Effective permission = `role` + the actor's unit from `OrganizationalAccount` (the unit source actually in use). `PenugasanStruktural`/`PeriodeKhidmat` exist in schema but are **not** an active authorization source in practice (Owner decision 2026-12-15, ADR-018 PR-4 addendum) — do not build authorization on them without Owner confirmation.
 - Row-Level Security is mandatory: scope every query by the caller's organization (PC Surabaya ≠ PC Malang).
 - `proxy.ts` protects routes; **Server Actions re-check authorization independently**. UI hiding is not security.
 - MFA required for `OWNER`, `ADMIN_SEKRETARIAT`, `ADMIN_BIDANG_*`.
@@ -117,6 +118,7 @@ Read before implementing:
 - `docs/backend/07.DEPLOYMENT.md` — CI/CD, rollback, backup
 - `docs/backend/08.DEVELOPMENT.md` — git workflow, review, standards
 - `docs/backend/09.ADR.md` — architecture decisions
+- Before creating `ADR-NNN`: check open PRs and remote branches for the same number (`gh pr list`, `git ls-remote --heads origin`) — parallel sessions have collided on the same ADR number before.
 - `docs/backend/AUTH_SETUP.md` — Better Auth config + seed data
 - `prisma/schema.prisma` — ground truth for models, fields, enums
 
