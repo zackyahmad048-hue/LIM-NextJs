@@ -1,0 +1,127 @@
+import { PageHeader } from '@/components/layout/page-header'
+import { EmptyState } from '@/components/data/states'
+import { withModuleGuard, getSession } from '@/lib/auth'
+import { loadAuthzSubject } from '@/lib/auth-subject'
+import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
+import {
+  listPanitiaSafariDaerah,
+  type PanitiaStatusFilter,
+} from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
+import type { Role } from '@/generated/client'
+
+export const instant = false
+
+const ROLE_TANPA_AKSES_PANITIA = new Set<Role>(['PANITIA_SAFARI_DAERAH', 'DELEGASI_SAFARI_DAERAH'])
+
+function parseStatus(value: string | undefined): PanitiaStatusFilter {
+  return value === 'aktif' || value === 'nonaktif' ? value : 'semua'
+}
+
+export default async function PanitiaSafariDaerahPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; tingkat?: string; status?: string }>
+}) {
+  const params = await searchParams
+  const session = await getSession()
+  const subject = session ? await loadAuthzSubject(session.user) : null
+  const manager = session ? isPanitiaManager(session.user.role) : false
+  const bolehLihat =
+    manager ||
+    (subject?.unitId != null && session != null && !ROLE_TANPA_AKSES_PANITIA.has(session.user.role))
+
+  if (!bolehLihat) {
+    return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke data Panitia Safari Daerah." />
+  }
+
+  const filter = {
+    q: params.q ?? '',
+    tingkat: params.tingkat ?? '',
+    status: parseStatus(params.status),
+  }
+  const rows = await withModuleGuard('safari', 'read', () =>
+    listPanitiaSafariDaerah(
+      { userId: session!.user.id, isPanitiaManager: manager },
+      { q: filter.q || undefined, tingkat: filter.tingkat || undefined, status: filter.status },
+    ),
+  )
+  if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
+
+  const inputClass = 'rounded-md border bg-transparent px-3 py-2 text-sm'
+
+  return (
+    <div className="space-y-6">
+      <PageHeader title="Panitia Safari Daerah" description="Satu panitia untuk setiap kepengurusan" />
+
+      <form method="get" className="flex flex-wrap items-end gap-3">
+        <label className="space-y-1 text-sm">
+          <span className="block">Cari</span>
+          <input name="q" type="search" defaultValue={filter.q} placeholder="Kode indeks atau nama" className={inputClass} />
+        </label>
+        <label className="space-y-1 text-sm">
+          <span className="block">Tingkat</span>
+          <select name="tingkat" defaultValue={filter.tingkat} className={inputClass}>
+            <option value="">Semua tingkat</option>
+            <option value="PP">PP</option>
+            <option value="PW">PW</option>
+            <option value="PC">PC</option>
+            <option value="BIDANG_PP">Bidang PP</option>
+          </select>
+        </label>
+        <label className="space-y-1 text-sm">
+          <span className="block">Status</span>
+          <select name="status" defaultValue={filter.status} className={inputClass}>
+            <option value="semua">Semua status</option>
+            <option value="aktif">Aktif</option>
+            <option value="nonaktif">Nonaktif</option>
+          </select>
+        </label>
+        <button type="submit" className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">
+          Terapkan
+        </button>
+      </form>
+
+      <section className="space-y-3">
+        <h2 className="font-medium">Daftar Panitia ({rows.length})</h2>
+        {rows.length === 0 ? (
+          <EmptyState title="Belum ada panitia" description="Belum ada panitia yang cocok dengan filter." />
+        ) : (
+          <div className="overflow-x-auto rounded-lg border">
+            <table className="w-full text-sm">
+              <thead className="bg-muted/50 text-left">
+                <tr>
+                  <th className="p-3">Kode Indeks</th>
+                  <th className="p-3">Nama</th>
+                  <th className="p-3">Unit</th>
+                  <th className="p-3">Tingkat</th>
+                  <th className="p-3">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.id} className="border-t">
+                    <td className="p-3 font-mono">{r.kodeIndeks}</td>
+                    <td className="p-3">{r.nama}</td>
+                    <td className="p-3">{r.unitName}</td>
+                    <td className="p-3">{r.tingkat}</td>
+                    <td className="p-3">
+                      <span
+                        className={
+                          r.status === 'aktif'
+                            ? 'rounded-full bg-success/15 px-2 py-0.5 text-xs font-medium text-success'
+                            : 'rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground'
+                        }
+                      >
+                        {r.status === 'aktif' ? 'Aktif' : 'Nonaktif'}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </div>
+  )
+}

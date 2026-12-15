@@ -40,6 +40,8 @@ export interface UpdatePanitiaData {
 
 export interface PanitiaSafariDaerahRepository {
   findMany(filter?: { tingkat?: TingkatKepengurusan; parentId?: string | null }): Promise<PanitiaSafariDaerahRecord[]>
+  /** Semua baris termasuk soft-delete (untuk daftar dengan filter status). */
+  findManyAll(filter?: { tingkat?: TingkatKepengurusan }): Promise<PanitiaSafariDaerahRecord[]>
   findById(id: string): Promise<PanitiaSafariDaerahRecord | null>
   findByKodeIndeks(kodeIndeks: string): Promise<PanitiaSafariDaerahRecord | null>
   findByUnitId(unitId: string): Promise<PanitiaSafariDaerahRecord | null>
