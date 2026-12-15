@@ -80,6 +80,7 @@ Next.js 16: route protection lives in root `proxy.ts`, not `middleware.ts`. `par
 - `AccountType`: `PERSONAL` | `ORGANIZATIONAL`. Organizational mutations must record `namaPengisi` + `jabatanPengisi`.
 - Effective permission = `role` + the actor's unit from `OrganizationalAccount` (the unit source actually in use). `PenugasanStruktural`/`PeriodeKhidmat` exist in schema but are **not** an active authorization source in practice (Owner decision 2026-12-15, ADR-018 PR-4 addendum) — do not build authorization on them without Owner confirmation.
 - Row-Level Security is mandatory: scope every query by the caller's organization (PC Surabaya ≠ PC Malang).
+- Semua baca/tulis dashboard yang menyentuh data ber-RLS wajib berjalan di dalam satu `withModuleGuard`/`runWithSessionTenant` (termasuk beberapa query paralel dalam `Promise.all`) — di luarnya RLS mengembalikan nol baris tanpa error.
 - `proxy.ts` protects routes; **Server Actions re-check authorization independently**. UI hiding is not security.
 - MFA required for `OWNER`, `ADMIN_SEKRETARIAT`, `ADMIN_BIDANG_*`.
 - Full matrix: `docs/backend/06.RBAC.md`.
