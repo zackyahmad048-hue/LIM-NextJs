@@ -2,6 +2,7 @@
 'use server'
 
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
+import { resolveTenantScope } from '@/lib/auth-subject'
 import { z } from 'zod'
 import { updateUnitSchema } from '@/modules/kepengurusan/domain/unit.schema'
 import { updateUnit, getUnitById } from '@/modules/kepengurusan/application/unit'
@@ -33,7 +34,7 @@ export async function updateUnitAction(formData: FormData): Promise<ActionResult
   return runWithSessionTenant(session, async () => {
     try {
       await getUnitById(repo, id)
-      await updateUnit(repo, id, input)
+      await updateUnit(repo, id, input, { isPusat: resolveTenantScope(session.user.role) === 'PUSAT' })
       return { success: true, data: { id } }
     } catch (error) {
       if (error instanceof ApiError) return { success: false, error: error.message, code: error.code }
