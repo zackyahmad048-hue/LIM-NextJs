@@ -35,6 +35,8 @@ interface NavItemDefinition {
   exact?: boolean
   /** Kunci modul pada canAccessModule. Tanpa module = tampil untuk semua role. */
   module?: string
+  /** Allowlist role eksplisit (diperiksa sebelum module). */
+  roles?: Role[]
   /** Badge key for displaying real counts. Count looked up from badgeCounts map. */
   badge?: string
   /** Optional nested children items. Resolved and filtered by permission. */
@@ -130,6 +132,16 @@ const navDefinition: NavGroupDefinition[] = [
         badge: 'safari',
       },
       {
+        // Tanpa `module`: daftar canAccessModule('safari') lebih sempit dari
+        // otorisasi halaman panitia (ADMIN_SEKRETARIAT pengelola di matriks
+        // authorization, tetapi tidak ada di daftar modul lama).
+        href: '/dashboard/safari/panitia',
+        label: 'Panitia Safari Daerah',
+        icon: 'safari',
+        match: '/dashboard/safari/panitia',
+        roles: ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PAC'],
+      },
+      {
         href: '/dashboard/pesantren/sekolah-mitra',
         label: 'Pesantren Ramadan',
         icon: 'pesantren',
@@ -201,6 +213,7 @@ function resolveItem(item: NavItemDefinition, role: Role, badgeCounts?: Dashboar
     // Semua anak tersembunyi, tetapi induknya diizinkan → tampil sebagai item mandiri.
   }
 
+  if (item.roles && !item.roles.includes(role)) return null
   if (item.module && !canAccessModule(role, item.module)) return null
   if (!item.href) return null
 
