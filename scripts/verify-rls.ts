@@ -10,6 +10,7 @@ const TENANT_TABLES = [
   'PermohonanGuruBantu', 'SekolahMitra',
   'TitikMukim', 'TitikDakwah', 'Laporan5', 'JurnalHarianSafari', 'ApprovalJurnal',
   'LaporanSidak', 'DelegasiMediator', 'DelegasiBasecamp', 'Mediator', 'Basecamp',
+  'LaporanSafariI', 'LaporanSafariII', 'LaporanSafariIII', 'LaporanSafariIV', 'LaporanSafariV', 'UserPanitia',
 ]
 
 const failures: string[] = []
@@ -54,6 +55,9 @@ const PC2U = 'rls_verify_pc2_user'       // pengurus PC2 (akun organisasi -> P3)
 const PANU = 'rls_verify_panitia_acct'   // akun panitia (tanpa akun organisasi)
 const PAN1 = 'rls_verify_panitia_1'      // unitId P2
 const PAN2 = 'rls_verify_panitia_2'      // unitId P3
+const LAP1 = 'rls_verify_laporan1'       // LaporanSafariI, unitId P2
+const LAP2 = 'rls_verify_laporan2'       // LaporanSafariI, unitId P3
+const UP1 = 'rls_verify_userpanitia'     // UserPanitia: PC1U -> PAN1
 const FIXTURE_PREFIX = 'rls_verify_'
 
 type Tx = Prisma.TransactionClient
@@ -74,6 +78,20 @@ async function visiblePanitia(tx: Tx, userId: string) {
   await setScope(tx, 'UNIT', null, userId)
   const rows = await tx.$queryRaw<{ id: string }[]>`
     SELECT id FROM "PanitiaSafariDaerah" WHERE id IN (${PAN1}, ${PAN2}) ORDER BY id`
+  return rows.map((r) => r.id)
+}
+
+async function visibleLaporan1(tx: Tx, userId: string) {
+  await setScope(tx, 'UNIT', null, userId)
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "LaporanSafariI" WHERE id IN (${LAP1}, ${LAP2}) ORDER BY id`
+  return rows.map((r) => r.id)
+}
+
+async function visibleUserPanitia(tx: Tx, userId: string) {
+  await setScope(tx, 'UNIT', null, userId)
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "UserPanitia" WHERE id = ${UP1}`
   return rows.map((r) => r.id)
 }
 
@@ -168,6 +186,11 @@ async function main() {
       await tx.$executeRaw`INSERT INTO "PanitiaSafariDaerah"(id, "kodeIndeks", nama, tingkat, "unitId", "updatedAt") VALUES
         (${PAN1}, 'RLS.TEST.1', 'Panitia PC1', 'PC', ${P2}, now()),
         (${PAN2}, 'RLS.TEST.2', 'Panitia PC2', 'PC', ${P3}, now())`
+      await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, "createdById", "unitId", "updatedAt") VALUES
+        (${LAP1}, ${PAN1}, '2026-ramadan', ${MGR}, ${P2}, now()),
+        (${LAP2}, ${PAN2}, '2026-ramadan', ${MGR}, ${P3}, now())`
+      await tx.$executeRaw`INSERT INTO "UserPanitia"(id, "userId", "panitiaSafariDaerahId", "updatedAt") VALUES
+        (${UP1}, ${PC1U}, ${PAN1}, now())`
 
       await setScope(tx, null)
       check('no context: Lembaga invisible', (await visibleLembaga(tx)).length, 0)
@@ -205,6 +228,14 @@ async function main() {
       check('PANITIA: PW ancestor sees descendants', await visiblePanitia(tx, PWU), [PAN1, PAN2])
       check('PANITIA: panitia account sees none', await visiblePanitia(tx, PANU), [])
       check('PANITIA: no user sees none', await visiblePanitia(tx, ''), [])
+      check('LAPORAN1: manager sees all', await visibleLaporan1(tx, MGR), [LAP1, LAP2])
+      check('LAPORAN1: PC1 sees own only', await visibleLaporan1(tx, PC1U), [LAP1])
+      check('LAPORAN1: PC2 sees own only', await visibleLaporan1(tx, PC2U), [LAP2])
+      check('LAPORAN1: PW ancestor sees descendants', await visibleLaporan1(tx, PWU), [LAP1, LAP2])
+      check('LAPORAN1: panitia account sees none', await visibleLaporan1(tx, PANU), [])
+      check('USERPANITIA: manager sees mapping', await visibleUserPanitia(tx, MGR), [UP1])
+      check('USERPANITIA: mapped user sees own', await visibleUserPanitia(tx, PC1U), [UP1])
+      check('USERPANITIA: other user sees none', await visibleUserPanitia(tx, PC2U), [])
 
       await setScope(tx, 'UNIT', null, PWU)
       const pwUpdated = await tx.$executeRaw`UPDATE "PanitiaSafariDaerah" SET nama = 'Hacked' WHERE id = ${PAN1}`
@@ -261,6 +292,34 @@ async function main() {
       await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_panitia_insert`
       check('PANITIA: PC1 cannot insert for PC2 unit', panitiaInsertDenied, 'denied')
 
+      await setScope(tx, 'UNIT', null, PC1U)
+      await tx.$executeRaw`SAVEPOINT sp_laporan_insert`
+      const laporanInsertDenied = await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, "createdById", "unitId", "updatedAt")
+        VALUES ('rls_verify_laporan_denied', ${PAN2}, '2026-ramadan', ${PC1U}, ${P3}, now())`
+        .then(
+          () => 'inserted',
+          (error: unknown) => {
+            if (!isRlsDenial(error)) throw error
+            return 'denied'
+          },
+        )
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_laporan_insert`
+      check('LAPORAN1: PC1 cannot insert for PC2 unit', laporanInsertDenied, 'denied')
+
+      await setScope(tx, 'UNIT', null, PC1U)
+      await tx.$executeRaw`SAVEPOINT sp_userpanitia_insert`
+      const userPanitiaInsertDenied = await tx.$executeRaw`INSERT INTO "UserPanitia"(id, "userId", "panitiaSafariDaerahId", "updatedAt")
+        VALUES ('rls_verify_userpanitia_denied', ${PC2U}, ${PAN2}, now())`
+        .then(
+          () => 'inserted',
+          (error: unknown) => {
+            if (!isRlsDenial(error)) throw error
+            return 'denied'
+          },
+        )
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_userpanitia_insert`
+      check('USERPANITIA: non-manager cannot insert mapping', userPanitiaInsertDenied, 'denied')
+
       throw ROLLBACK
     }, { timeout: 30_000 })
   } catch (error) {
@@ -279,7 +338,9 @@ async function main() {
            + (SELECT count(*) FROM "DelegasiSafari" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
            + (SELECT count(*) FROM "JurnalHarianSafari" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
            + (SELECT count(*) FROM "PanitiaSafariDaerah" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
-           + (SELECT count(*) FROM "OrganizationalAccount" WHERE id LIKE ${FIXTURE_PREFIX + '%'}) AS n`
+           + (SELECT count(*) FROM "OrganizationalAccount" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
+           + (SELECT count(*) FROM "LaporanSafariI" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
+           + (SELECT count(*) FROM "UserPanitia" WHERE id LIKE ${FIXTURE_PREFIX + '%'}) AS n`
   })
   check('fixtures rolled back', Number(leftovers[0].n), 0)
 
