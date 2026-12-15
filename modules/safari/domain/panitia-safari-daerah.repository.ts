@@ -14,8 +14,40 @@ export interface PanitiaSafariDaerahRecord {
   deletedAt: Date | null
 }
 
+export interface PanitiaUnitInfo {
+  id: string
+  tingkat: 'PP' | 'PW' | 'PC' | null
+}
+
+export interface PanitiaAuditDraft {
+  userId: string
+  action: string
+  metadata?: Record<string, unknown>
+  ipAddress?: string
+}
+
+export interface CreatePanitiaData {
+  nama: string
+  kodeIndeks: string
+  unitId: string
+  tingkat: TingkatKepengurusan
+}
+
+export interface UpdatePanitiaData {
+  nama?: string
+  kodeIndeks?: string
+}
+
 export interface PanitiaSafariDaerahRepository {
   findMany(filter?: { tingkat?: TingkatKepengurusan; parentId?: string | null }): Promise<PanitiaSafariDaerahRecord[]>
   findById(id: string): Promise<PanitiaSafariDaerahRecord | null>
   findByKodeIndeks(kodeIndeks: string): Promise<PanitiaSafariDaerahRecord | null>
+  findByUnitId(unitId: string): Promise<PanitiaSafariDaerahRecord | null>
+  findUnitById(unitId: string): Promise<PanitiaUnitInfo | null>
+  findActiveUnitIdsByUserId(userId: string): Promise<string[]>
+  create(data: CreatePanitiaData, audit: PanitiaAuditDraft): Promise<PanitiaSafariDaerahRecord>
+  update(id: string, data: UpdatePanitiaData, audit: PanitiaAuditDraft): Promise<PanitiaSafariDaerahRecord>
+  restore(id: string, audit: PanitiaAuditDraft): Promise<PanitiaSafariDaerahRecord>
+  deactivate(id: string, audit: PanitiaAuditDraft): Promise<PanitiaSafariDaerahRecord>
+  recordAudit(audit: PanitiaAuditDraft & { entityId: string }): Promise<void>
 }

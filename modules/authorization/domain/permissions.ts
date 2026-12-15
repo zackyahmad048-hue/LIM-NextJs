@@ -47,6 +47,23 @@ export type AuthzContext = {
   resourceLembagaId?: string | null
 }
 
+// ADR-018 PR-3 koreksi: pengelola panitia bersifat eksplisit per role,
+// BUKAN semua role berscope PUSAT (mis. CONTENT_MANAGER/TIM_WAJIB_KHIDMAH
+// berscope PUSAT untuk tenant, tetapi bukan pengelola panitia).
+export const PANITIA_MANAGER_ROLES: readonly Role[] = [
+  'OWNER',
+  'ADMIN_SEKRETARIAT',
+  'ADMIN_BIDANG_SAFARI',
+]
+
+export function isPanitiaManager(role: Role): boolean {
+  return PANITIA_MANAGER_ROLES.includes(role)
+}
+
+export function isOwner(role: Role): boolean {
+  return role === 'OWNER'
+}
+
 export type AuthzDecision = {
   allowed: boolean
   reason?: string
