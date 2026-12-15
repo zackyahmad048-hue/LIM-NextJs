@@ -12,9 +12,9 @@ import type {
   PanitiaSafariDaerahRepository,
 } from '@/modules/safari/domain/panitia-safari-daerah.repository'
 
-const PUSAT: PanitiaActor = { userId: 'pusat-1', isPusat: true }
-const PENGURUS_PC1: PanitiaActor = { userId: 'user-pc1', isPusat: false }
-const PENGURUS_LAIN: PanitiaActor = { userId: 'user-pc2', isPusat: false }
+const PUSAT: PanitiaActor = { userId: 'pusat-1', isPanitiaManager: true }
+const PENGURUS_PC1: PanitiaActor = { userId: 'user-pc1', isPanitiaManager: false }
+const PENGURUS_LAIN: PanitiaActor = { userId: 'user-pc2', isPanitiaManager: false }
 
 function panitia(partial: Partial<PanitiaSafariDaerahRecord> & { id: string; kodeIndeks: string; unitId: string }): PanitiaSafariDaerahRecord {
   return {
@@ -166,6 +166,35 @@ describe('createPanitiaSafariDaerah (ADR-018 PR-3)', () => {
     expect(store.size).toBe(1)
     expect(store.get('p1')?.deletedAt).toBeNull()
     expect(store.get('p1')?.nama).toBe('Panitia Baru')
+  })
+
+  it('jalur pulihkan: kode berbeda oleh non-pengelola ditolak FORBIDDEN dan dicatat', async () => {
+    const { repo, store, audits } = fakeRepo({
+      panitia: [panitia({ id: 'p1', kodeIndeks: 'PC.I.40', unitId: 'unit-pc1', nama: 'Lama', deletedAt: new Date() })],
+    })
+    await expect(
+      createPanitiaSafariDaerah(repo, PENGURUS_PC1, {
+        nama: 'Panitia Baru',
+        kodeIndeks: 'PC.I.99',
+        unitId: 'unit-pc1',
+      }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    expect(store.get('p1')?.deletedAt).not.toBeNull()
+    expect(audits).toContainEqual({ action: 'ACCESS_DENIED', entityId: 'p1' })
+  })
+
+  it('jalur pulihkan: kode berbeda oleh pengelola boleh', async () => {
+    const { repo, store } = fakeRepo({
+      panitia: [panitia({ id: 'p1', kodeIndeks: 'PC.I.40', unitId: 'unit-pc1', nama: 'Lama', deletedAt: new Date() })],
+    })
+    const result = await createPanitiaSafariDaerah(repo, PUSAT, {
+      nama: 'Panitia Baru',
+      kodeIndeks: 'PC.I.99',
+      unitId: 'unit-pc1',
+    })
+    expect(result.id).toBe('p1')
+    expect(store.get('p1')?.kodeIndeks).toBe('PC.I.99')
+    expect(store.get('p1')?.deletedAt).toBeNull()
   })
 
   it('unit tidak ditemukan ditolak NOT_FOUND (oleh PUSAT)', async () => {

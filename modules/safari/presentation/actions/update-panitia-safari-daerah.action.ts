@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { z } from 'zod'
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
-import { resolveTenantScope } from '@/lib/auth-subject'
+import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { updatePanitiaSafariDaerahSchema } from '@/modules/safari/domain/panitia-safari-daerah.schema'
 import { updatePanitiaSafariDaerah } from '@/modules/safari/application/panitia-safari-daerah'
 import { PrismaPanitiaSafariDaerahRepository } from '@/modules/safari/infrastructure/prisma-panitia-safari-daerah.repository'
@@ -50,7 +50,7 @@ export async function updatePanitiaSafariDaerahAction(
       const ipAddress = h.get('x-forwarded-for')?.split(',')[0]?.trim() || undefined
       const result = await updatePanitiaSafariDaerah(repo, {
         userId: session.user.id,
-        isPusat: resolveTenantScope(session.user.role) === 'PUSAT',
+        isPanitiaManager: isPanitiaManager(session.user.role),
         ipAddress,
       }, idResult.data, parsed.data)
       revalidatePath('/dashboard/safari', 'page')

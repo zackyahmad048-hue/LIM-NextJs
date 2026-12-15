@@ -8,7 +8,7 @@ import {
 } from '@/modules/kepengurusan/domain/unit-hierarchy.rules'
 import { ApiError } from '@/lib/api/errors'
 
-export type UnitActor = { isPusat: boolean }
+export type UnitActor = { isOwner: boolean }
 
 async function loadParentInfo(repo: UnitRepository, parentId: string | null | undefined) {
   if (!parentId) return { parentTingkat: undefined as TingkatUnit | null | undefined, ancestorIds: [] as string[] }
@@ -34,7 +34,16 @@ function assertHierarchy(unit: HierarchyUnitInput, parentTingkat: TingkatUnit | 
   if (message) throw new ApiError('VALIDATION_ERROR', message, 422)
 }
 
-export async function createUnit(repo: UnitRepository, input: CreateUnitInput) {
+export async function createUnit(
+  repo: UnitRepository,
+  input: CreateUnitInput,
+  actor: UnitActor = { isOwner: false },
+) {
+  // Pembuatan unit menetapkan levelCode, tingkat, dan parentId sekaligus —
+  // khusus OWNER (cek action hanya izin modul; di sini otorisasi eksplisit).
+  if (!actor.isOwner) {
+    throw new ApiError('FORBIDDEN', 'Hanya OWNER yang boleh membuat unit', 403)
+  }
   const parentId = input.parentId ?? null
   const { parentTingkat, ancestorIds } = await loadParentInfo(repo, parentId)
   assertHierarchy({ levelCode: input.levelCode, tingkat: input.tingkat, parentId }, parentTingkat, ancestorIds)
@@ -59,15 +68,16 @@ export async function getUnitById(repo: UnitRepository, id: string) {
   return unit
 }
 
-export async function updateUnit(repo: UnitRepository, id: string, input: UpdateUnitInput, actor: UnitActor = { isPusat: false }) {
+export async function updateUnit(repo: UnitRepository, id: string, input: UpdateUnitInput, actor: UnitActor = { isOwner: false }) {
   const existing = await repo.findById(id)
   if (!existing) throw new ApiError('NOT_FOUND', 'Unit tidak ditemukan', 404)
 
   const levelCodeChanged = input.levelCode !== undefined && input.levelCode !== existing.levelCode
   const effectiveParentId = input.parentId !== undefined ? input.parentId ?? null : existing.parentId ?? null
   const parentChanged = input.parentId !== undefined && effectiveParentId !== (existing.parentId ?? null)
-  if (!actor.isPusat && (levelCodeChanged || parentChanged)) {
-    throw new ApiError('FORBIDDEN', 'Hanya PUSAT yang boleh mengubah kode level atau induk unit', 403)
+  const tingkatChanged = input.tingkat !== undefined && input.tingkat !== existing.tingkat
+  if (!actor.isOwner && (levelCodeChanged || parentChanged || tingkatChanged)) {
+    throw new ApiError('FORBIDDEN', 'Hanya OWNER yang boleh mengubah kode level, tingkat, atau induk unit', 403)
   }
 
   const effectiveTingkat = (input.tingkat ?? existing.tingkat ?? null) as TingkatUnit | null
@@ -82,6 +92,27 @@ export async function updateUnit(repo: UnitRepository, id: string, input: Update
     parentTingkat,
     ancestorIds,
   )
+
+  // Perubahan struktur oleh OWNER tidak boleh membuat anak langsung tidak valid.
+  if (actor.isOwner && (tingkatChanged || parentChanged || levelCodeChanged)) {
+    const all = await repo.list()
+    for (const child of all.filter((u) => u.parentId === id)) {
+      if (!child.tingkat) {
+        throw new ApiError('VALIDATION_ERROR', `Tingkat anak unit ${child.levelCode} belum terisi`, 422)
+      }
+      const childMessage = validateUnitHierarchy(
+        { id: child.id, levelCode: child.levelCode, tingkat: child.tingkat, parentId: id },
+        effectiveTingkat,
+      )
+      if (childMessage) {
+        throw new ApiError(
+          'VALIDATION_ERROR',
+          `Perubahan membuat anak unit ${child.levelCode} tidak valid: ${childMessage}`,
+          422,
+        )
+      }
+    }
+  }
 
   return repo.update(id, input)
 }

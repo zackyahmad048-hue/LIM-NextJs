@@ -74,8 +74,8 @@ function row(partial: Partial<Row> & { id: string; levelCode: string; tingkat: R
 describe('createUnit hierarki (ADR-018 PR-3)', () => {
   it('PP tanpa induk dan PW berinduk PP lulus', async () => {
     const { repo, store } = fakeRepo()
-    const pp = await createUnit(repo, { namaUnit: 'PP', levelCode: 'PP', tingkat: 'PP' })
-    const pw = await createUnit(repo, { namaUnit: 'PW I', levelCode: 'PW.I', tingkat: 'PW', parentId: pp.id })
+    const pp = await createUnit(repo, { namaUnit: 'PP', levelCode: 'PP', tingkat: 'PP' }, { isOwner: true })
+    const pw = await createUnit(repo, { namaUnit: 'PW I', levelCode: 'PW.I', tingkat: 'PW', parentId: pp.id }, { isOwner: true })
 
     expect(store.get(pp.id)?.tingkat).toBe('PP')
     expect(store.get(pw.id)?.parentId).toBe(pp.id)
@@ -84,7 +84,7 @@ describe('createUnit hierarki (ADR-018 PR-3)', () => {
   it('PW tanpa induk ditolak', async () => {
     const { repo } = fakeRepo()
     await expect(
-      createUnit(repo, { namaUnit: 'PW I', levelCode: 'PW.I', tingkat: 'PW' }),
+      createUnit(repo, { namaUnit: 'PW I', levelCode: 'PW.I', tingkat: 'PW' }, { isOwner: true }),
     ).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
   })
 
@@ -93,20 +93,20 @@ describe('createUnit hierarki (ADR-018 PR-3)', () => {
       row({ id: 'pp', levelCode: 'PP', tingkat: 'PP' }),
       row({ id: 'pw1', levelCode: 'PW.I', tingkat: 'PW', parentId: 'pp' }),
     ])
-    const pc = await createUnit(repo, { namaUnit: 'PC Kediri', levelCode: 'PC.I.1', tingkat: 'PC', parentId: 'pw1' })
-    const ix = await createUnit(repo, { namaUnit: 'PC Lombok', levelCode: 'PC.IX.1', tingkat: 'PC' })
+    const pc = await createUnit(repo, { namaUnit: 'PC Kediri', levelCode: 'PC.I.1', tingkat: 'PC', parentId: 'pw1' }, { isOwner: true })
+    const ix = await createUnit(repo, { namaUnit: 'PC Lombok', levelCode: 'PC.IX.1', tingkat: 'PC' }, { isOwner: true })
 
     expect(store.get(pc.id)?.parentId).toBe('pw1')
     expect(store.get(ix.id)?.parentId).toBeNull()
     await expect(
-      createUnit(repo, { namaUnit: 'PC X', levelCode: 'PC.I.2', tingkat: 'PC' }),
+      createUnit(repo, { namaUnit: 'PC X', levelCode: 'PC.I.2', tingkat: 'PC' }, { isOwner: true }),
     ).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
   })
 
   it('induk tidak ditemukan ditolak NOT_FOUND', async () => {
     const { repo } = fakeRepo()
     await expect(
-      createUnit(repo, { namaUnit: 'PW I', levelCode: 'PW.I', tingkat: 'PW', parentId: 'tidak-ada' }),
+      createUnit(repo, { namaUnit: 'PW I', levelCode: 'PW.I', tingkat: 'PW', parentId: 'tidak-ada' }, { isOwner: true }),
     ).rejects.toMatchObject({ code: 'NOT_FOUND' })
   })
 })
@@ -121,7 +121,7 @@ describe('updateUnit hierarki + hak PUSAT (ADR-018 PR-3)', () => {
   it('non-PUSAT tidak boleh mengubah levelCode', async () => {
     const { repo, store } = fakeRepo(seedRows())
     await expect(
-      updateUnit(repo, 'pw1', { levelCode: 'PW.II' }, { isPusat: false }),
+      updateUnit(repo, 'pw1', { levelCode: 'PW.II' }, { isOwner: false }),
     ).rejects.toMatchObject({ code: 'FORBIDDEN' })
     expect(store.get('pw1')?.levelCode).toBe('PW.I')
   })
@@ -129,10 +129,10 @@ describe('updateUnit hierarki + hak PUSAT (ADR-018 PR-3)', () => {
   it('non-PUSAT tidak boleh mengubah parentId, tetapi perubahan lain boleh', async () => {
     const { repo } = fakeRepo(seedRows())
     await expect(
-      updateUnit(repo, 'pc1', { parentId: 'pp' }, { isPusat: false }),
+      updateUnit(repo, 'pc1', { parentId: 'pp' }, { isOwner: false }),
     ).rejects.toMatchObject({ code: 'FORBIDDEN' })
 
-    const updated = await updateUnit(repo, 'pc1', { namaUnit: 'PC Kediri Baru' }, { isPusat: false })
+    const updated = await updateUnit(repo, 'pc1', { namaUnit: 'PC Kediri Baru' }, { isOwner: false })
     expect(updated.namaUnit).toBe('PC Kediri Baru')
   })
 
@@ -141,21 +141,46 @@ describe('updateUnit hierarki + hak PUSAT (ADR-018 PR-3)', () => {
       ...seedRows(),
       row({ id: 'pw2', levelCode: 'PW.II', tingkat: 'PW', parentId: 'pp' }),
     ])
-    await updateUnit(repo, 'pc1', { parentId: 'pw2' }, { isPusat: true })
+    await updateUnit(repo, 'pc1', { parentId: 'pw2' }, { isOwner: true })
     expect(store.get('pc1')?.parentId).toBe('pw2')
   })
 
   it('update yang membentuk siklus ditolak', async () => {
     const { repo } = fakeRepo(seedRows())
     await expect(
-      updateUnit(repo, 'pp', { parentId: 'pw1' }, { isPusat: true }),
+      updateUnit(repo, 'pp', { parentId: 'pw1' }, { isOwner: true }),
     ).rejects.toMatchObject({ code: 'VALIDATION_ERROR', message: 'Hierarki unit membentuk siklus' })
+  })
+
+  it('pembuatan unit oleh non-OWNER ditolak', async () => {
+    const { repo, store } = fakeRepo(seedRows())
+    await expect(
+      createUnit(repo, { namaUnit: 'PW II', levelCode: 'PW.II', tingkat: 'PW', parentId: 'pp' }, { isOwner: false }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    expect(store.size).toBe(3)
+  })
+
+  it('perubahan tingkat oleh non-OWNER ditolak', async () => {
+    const { repo, store } = fakeRepo(seedRows())
+    await expect(
+      updateUnit(repo, 'pc1', { tingkat: 'PW' }, { isOwner: false }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    expect(store.get('pc1')?.tingkat).toBe('PC')
+  })
+
+  it('perubahan tingkat oleh OWNER yang membuat anak tidak valid ditolak', async () => {
+    const { repo, store } = fakeRepo(seedRows())
+    // pp (PP) punya anak pw1 (PW). Mengubah pp menjadi PC membuat pw1 tidak valid.
+    await expect(
+      updateUnit(repo, 'pp', { tingkat: 'PC' }, { isOwner: true }),
+    ).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
+    expect(store.get('pp')?.tingkat).toBe('PP')
   })
 
   it('update tingkat yang melanggar hierarki ditolak', async () => {
     const { repo } = fakeRepo(seedRows())
     await expect(
-      updateUnit(repo, 'pc1', { tingkat: 'PW' }, { isPusat: true }),
+      updateUnit(repo, 'pc1', { tingkat: 'PW' }, { isOwner: true }),
     ).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
   })
 })

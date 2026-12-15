@@ -1,7 +1,8 @@
 // modules/safari/application/panitia-safari-daerah.ts
 // ADR-018 PR-3: use case Panitia Safari Daerah.
 // "Menaungi" ditentukan dari PenugasanStruktural aktif pada PeriodeKhidmat
-// aktif (resolve di repository), bukan dari role saja. PUSAT selalu boleh.
+// aktif (resolve di repository), bukan dari role saja. Pengelola panitia
+// eksplisit (OWNER/ADMIN_SEKRETARIAT/ADMIN_BIDANG_SAFARI) selalu boleh.
 import type {
   PanitiaSafariDaerahRecord,
   PanitiaSafariDaerahRepository,
@@ -14,7 +15,9 @@ import { ApiError } from '@/lib/api/errors'
 
 export type PanitiaActor = {
   userId: string
-  isPusat: boolean
+  // Pengelola panitia eksplisit: OWNER / ADMIN_SEKRETARIAT / ADMIN_BIDANG_SAFARI
+  // (modules/authorization/domain/permissions isPanitiaManager), bukan scope PUSAT umum.
+  isPanitiaManager: boolean
   ipAddress?: string
 }
 
@@ -42,7 +45,7 @@ async function assertCanManageUnit(
   actor: PanitiaActor,
   unitId: string,
 ) {
-  if (actor.isPusat) return
+  if (actor.isPanitiaManager) return
   const activeUnitIds = await repo.findActiveUnitIdsByUserId(actor.userId)
   if (!activeUnitIds.includes(unitId)) {
     await recordDenied(repo, actor, unitId, { unitId, reason: 'bukan pengurus unit' })
@@ -82,6 +85,14 @@ export async function createPanitiaSafariDaerah(
   await assertKodeIndeksUnique(repo, input.kodeIndeks, existingByUnit?.id)
 
   if (existingByUnit?.deletedAt) {
+    // Kode indeks tidak boleh diubah saat pemulihan oleh non-pengelola.
+    if (input.kodeIndeks !== existingByUnit.kodeIndeks && !actor.isPanitiaManager) {
+      await recordDenied(repo, actor, existingByUnit.id, {
+        panitiaId: existingByUnit.id,
+        reason: 'ubah kode indeks oleh non-pengelola saat pemulihan',
+      })
+      throw new ApiError('FORBIDDEN', 'Kode indeks hanya boleh diubah oleh pengelola panitia', 403)
+    }
     const restored = await repo.restore(existingByUnit.id, {
       userId: actor.userId,
       action: 'PANITIA_SAFARI_DAERAH_RESTORED',
@@ -134,9 +145,9 @@ export async function updatePanitiaSafariDaerah(
   const data: { nama?: string; kodeIndeks?: string } = {}
   if (input.nama !== undefined) data.nama = input.nama
   if (input.kodeIndeks !== undefined && input.kodeIndeks !== existing.kodeIndeks) {
-    if (!actor.isPusat) {
-      await recordDenied(repo, actor, existing.id, { panitiaId: existing.id, reason: 'ubah kode indeks oleh non-PUSAT' })
-      throw new ApiError('FORBIDDEN', 'Kode indeks hanya boleh diubah oleh PUSAT', 403)
+    if (!actor.isPanitiaManager) {
+      await recordDenied(repo, actor, existing.id, { panitiaId: existing.id, reason: 'ubah kode indeks oleh non-pengelola' })
+      throw new ApiError('FORBIDDEN', 'Kode indeks hanya boleh diubah oleh pengelola panitia', 403)
     }
     await assertKodeIndeksUnique(repo, input.kodeIndeks, existing.id)
     data.kodeIndeks = input.kodeIndeks
