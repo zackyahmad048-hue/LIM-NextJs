@@ -44,25 +44,27 @@ export default async function PanitiaSafariDaerahPage({
     tingkat: params.tingkat ?? '',
     status: parseStatus(params.status),
   }
-  const rows = await withModuleGuard('safari', 'read', () =>
-    listPanitiaSafariDaerah(
-      { userId: session!.user.id, isPanitiaManager: manager },
-      { q: filter.q || undefined, tingkat: filter.tingkat || undefined, status: filter.status },
-    ),
-  )
-  if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
-
   const actorUnitId = subject?.unitId ?? null
   const canManage = manager || actorUnitId !== null
   const canManageRow = (unitId: string | null) => manager || (actorUnitId !== null && unitId === actorUnitId)
 
-  const allVisibleRows = canManage
-    ? await listPanitiaSafariDaerah(
-        { userId: session!.user.id, isPanitiaManager: manager },
-        { status: 'semua' },
-      )
-    : []
-  const allUnits = canManage ? await listUnits() : []
+  // Semua pengambilan data di dalam withModuleGuard agar tenant context
+  // (app.user_id untuk RLS) terpasang — di luar itu RLS menolak semua baris.
+  const data = await withModuleGuard('safari', 'read', async () => {
+    const actor = { userId: session!.user.id, isPanitiaManager: manager }
+    const [rows, allVisibleRows, allUnits] = await Promise.all([
+      listPanitiaSafariDaerah(actor, {
+        q: filter.q || undefined,
+        tingkat: filter.tingkat || undefined,
+        status: filter.status,
+      }),
+      canManage ? listPanitiaSafariDaerah(actor, { status: 'semua' }) : Promise.resolve([]),
+      canManage ? listUnits() : Promise.resolve([]),
+    ])
+    return { rows, allVisibleRows, allUnits }
+  })
+  if (data === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
+  const { rows, allVisibleRows, allUnits } = data
   const unitOptions = availableUnitOptions(
     allUnits.map((u) => ({ id: u.id, namaUnit: u.namaUnit, levelCode: u.levelCode })),
     allVisibleRows,

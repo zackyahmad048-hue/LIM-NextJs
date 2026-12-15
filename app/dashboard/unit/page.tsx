@@ -7,6 +7,7 @@ import { listUnit } from '@/modules/kepengurusan/application/unit'
 import { PrismaUnitRepository } from '@/modules/kepengurusan/infrastructure/prisma-unit.repository'
 import { UnitForm } from '@/modules/kepengurusan/presentation/components/unit-form'
 import { deleteUnitAction } from '@/modules/kepengurusan/presentation/actions/delete-unit.action'
+import { ConfirmActionForm } from '@/components/forms/confirm-action-form'
 import type { TingkatUnit } from '@/modules/kepengurusan/domain/unit-hierarchy.rules'
 
 export const instant = false
@@ -97,10 +98,13 @@ export default async function UnitPage({
                         Ubah
                       </Link>
                     )}
-                    <form action={async (fd) => { await deleteUnitAction(fd) }} className="inline" onSubmit={(e) => { if (!confirm('Hapus unit ini?')) e.preventDefault() }}>
-                      <input name="id" value={u.id} hidden />
-                      <button type="submit" className="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-destructive hover:bg-muted">Hapus</button>
-                    </form>
+                    <ConfirmActionForm
+                      action={deleteUnitAction}
+                      label="Hapus"
+                      confirmMessage="Hapus unit ini?"
+                      buttonClassName="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50"
+                      fields={{ id: u.id }}
+                    />
                   </div>
                 </div>
               )
