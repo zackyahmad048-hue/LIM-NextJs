@@ -10,9 +10,9 @@ test.describe('Safari Ramadan (main)', () => {
     const ownerEmail = process.env.E2E_OWNER_EMAIL ?? 'owner@lim.or.id'
     const ownerPassword = process.env.E2E_OWNER_PASSWORD ?? 'owner123'
     await page.goto('/login')
-    await page.getByLabel('Email').fill(ownerEmail)
-    await page.getByLabel('Password').fill(ownerPassword)
-    await page.getByRole('button', { name: 'Masuk' }).click()
+    await page.locator('input#email').fill(ownerEmail)
+    await page.locator('input#password').fill(ownerPassword)
+    await page.getByRole('button', { name: 'Masuk', exact: true }).click()
     await page.waitForURL(/\/dashboard/, { timeout: 30_000 }).catch(() => {})
     if (!page.url().includes('/dashboard')) test.skip(true, 'Login OWNER gagal (cek env E2E_OWNER_*)')
   })
