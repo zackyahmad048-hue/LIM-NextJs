@@ -127,7 +127,7 @@ describe('updateUnit hierarki + hak PUSAT (ADR-018 PR-3)', () => {
   })
 
   it('non-PUSAT tidak boleh mengubah parentId, tetapi perubahan lain boleh', async () => {
-    const { repo, store } = fakeRepo(seedRows())
+    const { repo } = fakeRepo(seedRows())
     await expect(
       updateUnit(repo, 'pc1', { parentId: 'pp' }, { isPusat: false }),
     ).rejects.toMatchObject({ code: 'FORBIDDEN' })
