@@ -77,7 +77,7 @@ jobs:
         run: bunx prisma@6 migrate deploy
       - name: Create runtime role lim_app (idempotent)
         run: |
-          bunx prisma@6 db execute --stdin <<'SQL'
+          bunx prisma@6 db execute --schema prisma/schema.prisma --stdin <<'SQL'
           DO $$
           BEGIN
             IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'lim_app') THEN
