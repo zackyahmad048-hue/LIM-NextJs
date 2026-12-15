@@ -11,6 +11,7 @@ import {
 } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
 import { listUnits } from '@/modules/kepengurusan/presentation/queries/list-unit.query'
 import { PanitiaForm } from '@/modules/safari/presentation/components/panitia-form'
+import { PanitiaStatusActions } from '@/modules/safari/presentation/components/panitia-status-actions'
 import type { Role } from '@/generated/client'
 
 export const instant = false
@@ -175,13 +176,18 @@ export default async function PanitiaSafariDaerahPage({
                       </span>
                     </td>
                     <td className="p-3">
-                      {!r.deletedAt && canManageRow(r.unitId) ? (
-                        <Link
-                          href={`/dashboard/safari/panitia?edit=${r.id}`}
-                          className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted"
-                        >
-                          Ubah
-                        </Link>
+                      {canManageRow(r.unitId) ? (
+                        <div className="flex flex-wrap items-center gap-2">
+                          {!r.deletedAt && (
+                            <Link
+                              href={`/dashboard/safari/panitia?edit=${r.id}`}
+                              className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted"
+                            >
+                              Ubah
+                            </Link>
+                          )}
+                          <PanitiaStatusActions panitiaId={r.id} status={r.status} />
+                        </div>
                       ) : (
                         <span className="text-xs text-muted-foreground">—</span>
                       )}
