@@ -48,5 +48,6 @@ export interface PanitiaSafariDaerahRepository {
   create(data: CreatePanitiaData, audit: PanitiaAuditDraft): Promise<PanitiaSafariDaerahRecord>
   update(id: string, data: UpdatePanitiaData, audit: PanitiaAuditDraft): Promise<PanitiaSafariDaerahRecord>
   restore(id: string, audit: PanitiaAuditDraft): Promise<PanitiaSafariDaerahRecord>
+  deactivate(id: string, audit: PanitiaAuditDraft): Promise<PanitiaSafariDaerahRecord>
   recordAudit(audit: PanitiaAuditDraft & { entityId: string }): Promise<void>
 }

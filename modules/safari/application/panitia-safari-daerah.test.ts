@@ -3,6 +3,7 @@ import {
   createPanitiaSafariDaerah,
   updatePanitiaSafariDaerah,
   restorePanitiaSafariDaerah,
+  deactivatePanitiaSafariDaerah,
   type PanitiaActor,
 } from './panitia-safari-daerah'
 import type {
@@ -65,6 +66,11 @@ function fakeRepo(opts: {
     },
     restore: async (id) => {
       const row = { ...store.get(id)!, deletedAt: null, updatedAt: new Date() }
+      store.set(id, row)
+      return row
+    },
+    deactivate: async (id) => {
+      const row = { ...store.get(id)!, deletedAt: new Date(), updatedAt: new Date() }
       store.set(id, row)
       return row
     },
@@ -215,6 +221,39 @@ describe('updatePanitiaSafariDaerah (ADR-018 PR-3)', () => {
     await expect(
       updatePanitiaSafariDaerah(repo, PENGURUS_PC1, 'p1', { nama: 'X' }),
     ).rejects.toMatchObject({ code: 'CONFLICT' })
+  })
+})
+
+describe('deactivatePanitiaSafariDaerah (non-aktifkan, ADR-018 PR-3)', () => {
+  it('pengurus unit boleh menonaktifkan panitianya (soft-delete, baris tetap ada)', async () => {
+    const { repo, store } = fakeRepo({
+      panitia: [panitia({ id: 'p1', kodeIndeks: 'PC.I.40', unitId: 'unit-pc1' })],
+    })
+    const result = await deactivatePanitiaSafariDaerah(repo, PENGURUS_PC1, 'p1')
+    expect(result.deletedAt).not.toBeNull()
+    expect(store.size).toBe(1)
+    expect(store.get('p1')?.kodeIndeks).toBe('PC.I.40')
+  })
+
+  it('pengurus unit lain ditolak dan dicatat ACCESS_DENIED', async () => {
+    const { repo, store, audits } = fakeRepo({
+      panitia: [panitia({ id: 'p1', kodeIndeks: 'PC.I.40', unitId: 'unit-pc1' })],
+    })
+    await expect(deactivatePanitiaSafariDaerah(repo, PENGURUS_LAIN, 'p1')).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    expect(store.get('p1')?.deletedAt).toBeNull()
+    expect(audits).toContainEqual({ action: 'ACCESS_DENIED', entityId: 'unit-pc1' })
+  })
+
+  it('panitia yang sudah nonaktif ditolak CONFLICT', async () => {
+    const { repo } = fakeRepo({
+      panitia: [panitia({ id: 'p1', kodeIndeks: 'PC.I.40', unitId: 'unit-pc1', deletedAt: new Date() })],
+    })
+    await expect(deactivatePanitiaSafariDaerah(repo, PENGURUS_PC1, 'p1')).rejects.toMatchObject({ code: 'CONFLICT' })
+  })
+
+  it('panitia tidak ditemukan ditolak NOT_FOUND', async () => {
+    const { repo } = fakeRepo()
+    await expect(deactivatePanitiaSafariDaerah(repo, PUSAT, 'tidak-ada')).rejects.toMatchObject({ code: 'NOT_FOUND' })
   })
 })
 

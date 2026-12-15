@@ -120,6 +120,23 @@ export class PrismaPanitiaSafariDaerahRepository implements PanitiaSafariDaerahR
     })
   }
 
+  async deactivate(id: string, audit: PanitiaAuditDraft) {
+    return prisma.$transaction(async (tx) => {
+      const deactivated = await tx.panitiaSafariDaerah.update({ where: { id }, data: { deletedAt: new Date() } })
+      await tx.auditLog.create({
+        data: {
+          userId: audit.userId,
+          action: audit.action,
+          entity: ENTITY,
+          entityId: deactivated.id,
+          metadata: audit.metadata,
+          ipAddress: audit.ipAddress,
+        },
+      })
+      return deactivated
+    })
+  }
+
   async recordAudit(audit: PanitiaAuditDraft & { entityId: string }) {
     await prisma.auditLog.create({
       data: {

@@ -152,6 +152,32 @@ export async function updatePanitiaSafariDaerah(
   })
 }
 
+// Non-aktifkan = soft-delete (deletedAt terisi), bukan hapus permanen;
+// baris tetap ada dan bisa dipulihkan.
+export async function deactivatePanitiaSafariDaerah(
+  repo: PanitiaSafariDaerahRepository,
+  actor: PanitiaActor,
+  id: string,
+): Promise<PanitiaSafariDaerahRecord> {
+  const existing = await repo.findById(id)
+  if (!existing) throw new ApiError('NOT_FOUND', 'Panitia Safari Daerah tidak ditemukan', 404)
+  if (existing.deletedAt) {
+    throw new ApiError('CONFLICT', 'Panitia sudah nonaktif', 409)
+  }
+  if (!existing.unitId) {
+    throw new ApiError('VALIDATION_ERROR', 'Panitia belum memiliki unit induk', 422)
+  }
+
+  await assertCanManageUnit(repo, actor, existing.unitId)
+
+  return repo.deactivate(id, {
+    userId: actor.userId,
+    action: 'PANITIA_SAFARI_DAERAH_DEACTIVATED',
+    metadata: { kodeIndeks: existing.kodeIndeks, unitId: existing.unitId },
+    ipAddress: actor.ipAddress,
+  })
+}
+
 export async function restorePanitiaSafariDaerah(
   repo: PanitiaSafariDaerahRepository,
   actor: PanitiaActor,
