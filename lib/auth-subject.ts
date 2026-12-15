@@ -1,20 +1,12 @@
 import { cache } from 'react'
 import { prisma } from '@/lib/prisma'
 import type { Role } from '@/generated/client'
-import type { AuthzSubject, TenantScope } from '@/modules/authorization/domain/permissions'
+import { isPusatRole, type AuthzSubject, type TenantScope } from '@/modules/authorization/domain/permissions'
 
-const PUSAT_ROLES = new Set<Role>([
-  'OWNER',
-  'ADMIN_SEKRETARIAT',
-  'TIM_WAJIB_KHIDMAH',
-  'CONTENT_MANAGER',
-  'ADMIN_BIDANG_SAFARI',
-  'ADMIN_BIDANG_PESANTREN_RAMADAN',
-])
 const UNIT_ROLES = new Set<Role>(['PW', 'PC', 'PONDOK_INTERNAL'])
 
 export function resolveTenantScope(role: Role): TenantScope {
-  if (PUSAT_ROLES.has(role)) return 'PUSAT'
+  if (isPusatRole(role)) return 'PUSAT'
   if (UNIT_ROLES.has(role)) return 'UNIT'
   if (role === 'LEMBAGA_EKSTERNAL') return 'LEMBAGA'
   return 'SELF'

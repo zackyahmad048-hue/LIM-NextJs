@@ -1,5 +1,5 @@
 import type { Role } from '@/generated/client'
-import type { ModuleMatrix, PermissionAction, Scope } from './permissions'
+import { isPusatRole, type ModuleMatrix, type PermissionAction, type Scope } from './permissions'
 
 const ALL_LETTER_ACTIONS: PermissionAction[] = ['read', 'create', 'update', 'delete', 'review', 'approve', 'send']
 
@@ -297,10 +297,6 @@ export function xLimAuthPublic(): XLimAuth {
 
 // === Guard generik per modul (sumber kebenaran untuk otorisasi route/action) ===
 
-const PUSAT_ROLES: Role[] = [
-  'OWNER', 'ADMIN_SEKRETARIAT', 'TIM_WAJIB_KHIDMAH', 'CONTENT_MANAGER',
-  'ADMIN_BIDANG_SAFARI', 'ADMIN_BIDANG_PESANTREN_RAMADAN',
-]
 const SELF_ROLES: Role[] = ['GURU_BANTU', 'DELEGASI_SAFARI_DAERAH', 'PENGAJAR_PESANTREN_RAMADAN', 'PANITIA_SAFARI_DAERAH']
 
 // Modul yang didukung guard + aksi yang dimiliki per role. Cocokkan ke canAccessModule di authentication/domain/permissions.
@@ -320,7 +316,7 @@ const MODULE_ACTIONS: Record<string, (role: Role) => PermissionAction[]> = {
 // Scope data per role (berdasarkan 06.RBAC.md: 🌍 global / 🏢 organisasi / 👤 sendiri).
 export function getModuleScopeForRole(role: Role, module: string): Scope | null {
   if (!isModuleAllowed(role, module)) return null
-  if (PUSAT_ROLES.includes(role)) return 'global'
+  if (isPusatRole(role)) return 'global'
   if (role === 'PW') return 'pw'
   if (role === 'PC') return 'pc'
   if (role === 'PAC') return 'pc' // PAC berada di bawah PC
