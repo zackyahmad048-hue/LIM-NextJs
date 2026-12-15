@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createUnit, updateUnit } from './unit'
+import { createUnit, deleteUnit, updateUnit } from './unit'
 import type { UnitRepository } from '@/modules/kepengurusan/domain/unit.repository'
 import type { UnitOrganisasi } from '@/generated/client'
 
@@ -182,5 +182,24 @@ describe('updateUnit hierarki + hak PUSAT (ADR-018 PR-3)', () => {
     await expect(
       updateUnit(repo, 'pc1', { tingkat: 'PW' }, { isOwner: true }),
     ).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
+  })
+})
+
+describe('deleteUnit hak OWNER (ADR-018)', () => {
+  it('non-OWNER ditolak dengan FORBIDDEN dan unit tidak terhapus', async () => {
+    const repoRow = row({ id: 'pp', levelCode: 'PP', tingkat: 'PP' })
+    const { repo, store } = fakeRepo([repoRow])
+    await expect(deleteUnit(repo, 'pp', { isOwner: false })).rejects.toMatchObject({
+      code: 'FORBIDDEN',
+      status: 403,
+    })
+    expect(store.has('pp')).toBe(true)
+  })
+
+  it('OWNER boleh menghapus unit', async () => {
+    const repoRow = row({ id: 'pp', levelCode: 'PP', tingkat: 'PP' })
+    const { repo, store } = fakeRepo([repoRow])
+    await deleteUnit(repo, 'pp', { isOwner: true })
+    expect(store.has('pp')).toBe(false)
   })
 })

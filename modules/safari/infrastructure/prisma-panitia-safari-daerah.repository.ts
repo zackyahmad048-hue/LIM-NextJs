@@ -24,6 +24,13 @@ export class PrismaPanitiaSafariDaerahRepository implements PanitiaSafariDaerahR
     })
   }
 
+  async findManyAll(filter?: { tingkat?: TingkatKepengurusan }) {
+    return prisma.panitiaSafariDaerah.findMany({
+      where: { ...(filter?.tingkat ? { tingkat: filter.tingkat } : {}) },
+      orderBy: [{ tingkat: 'asc' }, { kodeIndeks: 'asc' }],
+    })
+  }
+
   // Termasuk soft-delete: use case update/restore perlu membedakan tidak ada vs terhapus.
   async findById(id: string) {
     return prisma.panitiaSafariDaerah.findFirst({ where: { id } })

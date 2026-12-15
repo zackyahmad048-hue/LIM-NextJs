@@ -41,6 +41,7 @@ function fakeRepo(opts: {
 
   const repo: PanitiaSafariDaerahRepository = {
     findMany: async () => [...store.values()].filter((p) => !p.deletedAt),
+    findManyAll: async () => [...store.values()],
     findById: async (id) => store.get(id) ?? null,
     findByKodeIndeks: async (kode) => [...store.values()].find((p) => p.kodeIndeks === kode) ?? null,
     findByUnitId: async (unitId) => [...store.values()].find((p) => p.unitId === unitId) ?? null,
