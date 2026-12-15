@@ -1,5 +1,7 @@
 // Sumber kebenaran kode indeks hierarki kepengurusan (diberikan Owner).
-// Dipakai seed DB dev. Tidak mengimpor generated client agar bisa di-typecheck/diuji.
+// Dipakai seed kepengurusan (121 unit) + bidang PP (9) — ADR-018 PR-2.
+// Tidak mengimpor generated client agar bisa di-typecheck/diuji.
+
 
 export type Tingkat = 'PP' | 'BIDANG_PP' | 'PW' | 'PC'
 
