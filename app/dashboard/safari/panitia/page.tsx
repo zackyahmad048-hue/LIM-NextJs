@@ -3,10 +3,14 @@ import { EmptyState } from '@/components/data/states'
 import { withModuleGuard, getSession } from '@/lib/auth'
 import { loadAuthzSubject } from '@/lib/auth-subject'
 import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
+import Link from 'next/link'
 import {
+  availableUnitOptions,
   listPanitiaSafariDaerah,
   type PanitiaStatusFilter,
 } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
+import { listUnits } from '@/modules/kepengurusan/presentation/queries/list-unit.query'
+import { PanitiaForm } from '@/modules/safari/presentation/components/panitia-form'
 import type { Role } from '@/generated/client'
 
 export const instant = false
@@ -20,7 +24,7 @@ function parseStatus(value: string | undefined): PanitiaStatusFilter {
 export default async function PanitiaSafariDaerahPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; tingkat?: string; status?: string }>
+  searchParams: Promise<{ q?: string; tingkat?: string; status?: string; edit?: string }>
 }) {
   const params = await searchParams
   const session = await getSession()
@@ -47,11 +51,65 @@ export default async function PanitiaSafariDaerahPage({
   )
   if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
 
+  const actorUnitId = subject?.unitId ?? null
+  const canManage = manager || actorUnitId !== null
+  const canManageRow = (unitId: string | null) => manager || (actorUnitId !== null && unitId === actorUnitId)
+
+  const allVisibleRows = canManage
+    ? await listPanitiaSafariDaerah(
+        { userId: session!.user.id, isPanitiaManager: manager },
+        { status: 'semua' },
+      )
+    : []
+  const allUnits = canManage ? await listUnits() : []
+  const unitOptions = availableUnitOptions(
+    allUnits.map((u) => ({ id: u.id, namaUnit: u.namaUnit, levelCode: u.levelCode })),
+    allVisibleRows,
+    { isPanitiaManager: manager, actorUnitId },
+  )
+  const editing = params.edit
+    ? allVisibleRows.find((r) => r.id === params.edit && !r.deletedAt && canManageRow(r.unitId))
+    : undefined
+
   const inputClass = 'rounded-md border bg-transparent px-3 py-2 text-sm'
 
   return (
     <div className="space-y-6">
       <PageHeader title="Panitia Safari Daerah" description="Satu panitia untuk setiap kepengurusan" />
+
+      {canManage && editing && (
+        <section className="max-w-2xl space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="font-medium">Ubah Panitia: {editing.nama}</h2>
+            <Link href="/dashboard/safari/panitia" className="text-sm text-primary hover:underline">Batal</Link>
+          </div>
+          <PanitiaForm
+            unitOptions={[]}
+            kodeReadOnly={!manager}
+            initial={{
+              id: editing.id,
+              nama: editing.nama,
+              kodeIndeks: editing.kodeIndeks,
+              unitId: editing.unitId ?? '',
+              unitLabel: editing.unitName,
+            }}
+          />
+        </section>
+      )}
+
+      {canManage && !editing && (
+        <section className="max-w-2xl space-y-3">
+          <h2 className="font-medium">Buat Panitia</h2>
+          {unitOptions.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              Tidak ada unit yang bisa dibuatkan panitia baru. Unit yang sudah punya panitia aktif tidak bisa dipilih;
+              panitia nonaktif pada unit akan dipulihkan saat unit itu dipilih.
+            </p>
+          ) : (
+            <PanitiaForm unitOptions={unitOptions} kodeReadOnly={false} />
+          )}
+        </section>
+      )}
 
       <form method="get" className="flex flex-wrap items-end gap-3">
         <label className="space-y-1 text-sm">
@@ -95,6 +153,7 @@ export default async function PanitiaSafariDaerahPage({
                   <th className="p-3">Unit</th>
                   <th className="p-3">Tingkat</th>
                   <th className="p-3">Status</th>
+                  <th className="p-3">Aksi</th>
                 </tr>
               </thead>
               <tbody>
@@ -114,6 +173,18 @@ export default async function PanitiaSafariDaerahPage({
                       >
                         {r.status === 'aktif' ? 'Aktif' : 'Nonaktif'}
                       </span>
+                    </td>
+                    <td className="p-3">
+                      {!r.deletedAt && canManageRow(r.unitId) ? (
+                        <Link
+                          href={`/dashboard/safari/panitia?edit=${r.id}`}
+                          className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted"
+                        >
+                          Ubah
+                        </Link>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">—</span>
+                      )}
                     </td>
                   </tr>
                 ))}

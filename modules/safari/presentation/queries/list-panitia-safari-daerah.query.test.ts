@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
+  availableUnitOptions,
   filterPanitiaRows,
   visibleUnitIds,
   type PanitiaListRow,
@@ -29,6 +30,31 @@ describe('visibleUnitIds (ADR-018 PR-5)', () => {
 
   it('tanpa unit aktor tidak ada yang terlihat', () => {
     expect(visibleUnitIds(units, null).size).toBe(0)
+  })
+})
+
+describe('availableUnitOptions (ADR-018 PR-5)', () => {
+  const unitNodes = [
+    { id: 'pp', namaUnit: 'Pusat', levelCode: 'PP' },
+    { id: 'pc1', namaUnit: 'Kediri', levelCode: 'PC.I.1' },
+    { id: 'pc2', namaUnit: 'Nganjuk', levelCode: 'PC.I.2' },
+    { id: 'pc3', namaUnit: 'Blitar', levelCode: 'PC.I.3' },
+  ]
+  const occupied = [
+    row({ id: 'a', unitId: 'pc1' }),
+    row({ id: 'b', unitId: 'pc2', deletedAt: new Date() }),
+  ]
+
+  it('pengelola mendapat unit yang belum punya panitia aktif (termasuk yang soft-delete)', () => {
+    const opts = availableUnitOptions(unitNodes, occupied, { isPanitiaManager: true, actorUnitId: null })
+    expect(opts.map((o) => o.id)).toEqual(['pp', 'pc2', 'pc3'])
+  })
+
+  it('pengurus hanya mendapat unitnya sendiri dan hanya bila belum ada panitia aktif', () => {
+    const opts = availableUnitOptions(unitNodes, occupied, { isPanitiaManager: false, actorUnitId: 'pc3' })
+    expect(opts.map((o) => o.id)).toEqual(['pc3'])
+    const none = availableUnitOptions(unitNodes, occupied, { isPanitiaManager: false, actorUnitId: 'pc1' })
+    expect(none).toEqual([])
   })
 })
 

@@ -54,6 +54,32 @@ export function filterPanitiaRows(rows: PanitiaListRow[], filter: PanitiaListFil
   })
 }
 
+export interface PanitiaUnitOption {
+  id: string
+  namaUnit: string
+  levelCode: string
+}
+
+/**
+ * Pilihan unit untuk form buat panitia: unit yang belum punya panitia aktif
+ * (yang soft-delete boleh dipilih — pembuatan akan memulihkannya) dan yang
+ * boleh diatur aktor (pengelola: semua; pengurus: unitnya sendiri saja).
+ */
+export function availableUnitOptions(
+  units: PanitiaUnitOption[],
+  rows: PanitiaListRow[],
+  actor: { isPanitiaManager: boolean; actorUnitId: string | null },
+): PanitiaUnitOption[] {
+  const occupiedByActive = new Set(
+    rows.filter((r) => r.unitId !== null && !r.deletedAt).map((r) => r.unitId as string),
+  )
+  return units.filter(
+    (u) =>
+      !occupiedByActive.has(u.id) &&
+      (actor.isPanitiaManager || (actor.actorUnitId !== null && u.id === actor.actorUnitId)),
+  )
+}
+
 const repo = new PrismaPanitiaSafariDaerahRepository()
 
 export async function listPanitiaSafariDaerah(
