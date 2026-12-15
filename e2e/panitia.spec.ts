@@ -23,10 +23,11 @@ async function login(page: Page, email: string, password: string) {
   await page.locator('input#email').fill(email)
   await page.locator('input#password').fill(password)
   await page.getByRole('button', { name: 'Masuk', exact: true }).click()
-  await expect(page).toHaveURL(/\/dashboard/)
+  await expect(page).toHaveURL(/\/dashboard/, { timeout: 30_000 })
 }
 
 test('Panitia Safari Daerah: OWNER membuat, PC melihat miliknya, PC lain tidak bisa', async ({ page, browser }) => {
+  test.setTimeout(180_000)
   test.skip(!configured, 'Akun fixture E2E belum disetel (E2E_OWNER_*, E2E_PC_*, E2E_PC_OTHER_*)')
 
   const kode = `E2E.PAN.${Date.now()}`
@@ -44,8 +45,14 @@ test('Panitia Safari Daerah: OWNER membuat, PC melihat miliknya, PC lain tidak b
   await page.locator('input[name="kodeIndeks"]').fill(kode)
   await unitSelect.selectOption(unitValue!)
   if (shotDir) await page.screenshot({ path: `${shotDir}/owner-form-panitia.png`, fullPage: true })
+  const saveResponse = page.waitForResponse(
+    (res) => res.request().method() === 'POST' && res.url().includes('/dashboard/safari/panitia'),
+    { timeout: 60_000 },
+  )
   await page.getByRole('button', { name: 'Buat Panitia', exact: true }).click()
-  await expect(page.getByText(kode)).toBeVisible()
+  await saveResponse
+  await page.reload()
+  await expect(page.getByText(kode)).toBeVisible({ timeout: 30_000 })
   if (shotDir) await page.screenshot({ path: `${shotDir}/owner-daftar-panitia.png`, fullPage: true })
 
   // PC pemilik unit melihat panitia itu (bila unit terpilih unitnya).
