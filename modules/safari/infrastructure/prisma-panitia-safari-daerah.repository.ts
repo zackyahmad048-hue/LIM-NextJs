@@ -44,12 +44,14 @@ export class PrismaPanitiaSafariDaerahRepository implements PanitiaSafariDaerahR
     })
   }
 
-  async findActiveUnitIdsByUserId(userId: string) {
-    const rows = await prisma.penugasanStruktural.findMany({
-      where: { userId, isActive: true, periode: { isActive: true } },
-      select: { jabatan: { select: { unitId: true } } },
+  // Keputusan Owner 2026-12-15: unit aktor dari OrganizationalAccount
+  // (satu-satunya sumber yang ada), BUKAN PenugasanStruktural aktif.
+  async findUnitIdsByUserId(userId: string) {
+    const org = await prisma.organizationalAccount.findUnique({
+      where: { userId },
+      select: { unitId: true },
     })
-    return [...new Set(rows.map((r) => r.jabatan.unitId))]
+    return org ? [org.unitId] : []
   }
 
   async create(

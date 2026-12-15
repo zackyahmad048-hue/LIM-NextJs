@@ -17,7 +17,7 @@ const repo = new PrismaPanitiaSafariDaerahRepository()
 const idSchema = z.string().cuid({ message: 'ID panitia tidak valid' })
 
 // Non-aktifkan = soft-delete (deletedAt), izinnya 'update' seperti pulihkan;
-// pengecekan pengurus unit dilakukan use case dari PenugasanStruktural aktif.
+// pengecekan pengurus unit dilakukan use case dari akun organisasi pengguna.
 export async function deactivatePanitiaSafariDaerahAction(
   formData: FormData,
 ): Promise<ActionResult<PanitiaSafariDaerahRecord>> {
