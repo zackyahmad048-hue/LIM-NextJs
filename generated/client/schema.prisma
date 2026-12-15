@@ -102,7 +102,6 @@ model User {
   riwayatDibuat               RiwayatPermohonan[]
   absensiHarian               AbsensiHarian[]
   laporan5Dibuat              Laporan5[]             @relation("Laporan5Creator")
-  panitiaSafariDaerahDibuat   PanitiaSafariDaerah[]  @relation("PanitiaSafariDaerahCreator")
 
   @@index([email])
   @@index([role])
@@ -1368,26 +1367,23 @@ enum TingkatKepengurusan {
 }
 
 model PanitiaSafariDaerah {
-  id          String              @id @default(cuid())
-  kodeIndeks  String              @unique
-  nama        String
-  tingkat     TingkatKepengurusan
-  parentId    String?
+  id         String              @id @default(cuid())
+  kodeIndeks String              @unique
+  nama       String
+  tingkat    TingkatKepengurusan
+  parentId   String?
   // ADR-018 PR-1: FK ke kepengurusan induk (nullable sementara sampai backfill PR-2 dikunci NOT NULL).
-  unitId      String?
-  createdById String?
-  createdAt   DateTime            @default(now())
-  updatedAt   DateTime            @updatedAt
-  deletedAt   DateTime?
+  unitId     String?
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+  deletedAt  DateTime?
 
-  parent    PanitiaSafariDaerah?  @relation("PanitiaSafariDaerahHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
-  children  PanitiaSafariDaerah[] @relation("PanitiaSafariDaerahHierarchy")
-  unit      UnitOrganisasi?       @relation(fields: [unitId], references: [id], onDelete: Restrict)
-  createdBy User?                 @relation("PanitiaSafariDaerahCreator", fields: [createdById], references: [id])
+  parent   PanitiaSafariDaerah?  @relation("PanitiaSafariDaerahHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children PanitiaSafariDaerah[] @relation("PanitiaSafariDaerahHierarchy")
+  unit     UnitOrganisasi?       @relation(fields: [unitId], references: [id], onDelete: Restrict)
 
   @@index([parentId])
   @@index([unitId])
-  @@index([createdById])
   @@index([tingkat])
   @@index([updatedAt])
   @@index([deletedAt])
