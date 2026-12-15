@@ -42,3 +42,53 @@ jobs:
         run: bunx playwright install --with-deps chromium
       - name: Dashboard E2E smoke
         run: bunx playwright test e2e/ui.spec.ts e2e/wajib-khidmah.spec.ts e2e/safari.spec.ts
+
+  # RLS & migrasi: jalankan seluruh rantai migrasi di database kosong, lalu
+  # verifikasi policy sebagai role runtime non-bypass (lim_app). Tanpa ini,
+  # SQL migrasi yang rusak baru ketahuan saat deploy.
+  rls:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: testpw
+          POSTGRES_DB: lim_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:testpw@localhost:5432/lim_test
+      DIRECT_URL: postgresql://postgres:testpw@localhost:5432/lim_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Generate Prisma Client
+        run: bunx prisma@6 generate
+      - name: Apply all migrations to empty database
+        run: bunx prisma@6 migrate deploy
+      - name: Create runtime role lim_app (idempotent)
+        run: |
+          bunx prisma@6 db execute --stdin <<'SQL'
+          DO $$
+          BEGIN
+            IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'lim_app') THEN
+              CREATE ROLE lim_app LOGIN PASSWORD 'lim_app_test' NOBYPASSRLS;
+            END IF;
+          END $$;
+          GRANT USAGE ON SCHEMA public TO lim_app;
+          GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO lim_app;
+          GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO lim_app;
+          SQL
+      - name: Verify RLS as lim_app
+        env:
+          DATABASE_URL: postgresql://lim_app:lim_app_test@localhost:5432/lim_test
+        run: bun run db:verify-rls
