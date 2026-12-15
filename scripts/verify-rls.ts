@@ -41,6 +41,19 @@ const TM2 = 'rls_verify_titik_mukim_2'  // unitId U2
 const TD1 = 'rls_verify_titik_dakwah_1' // unitId U1
 const DG1 = 'rls_verify_delegasi_a'     // unitId U1, userId USER_A
 const JR1 = 'rls_verify_jurnal_a'       // delegasi DG1
+// Panitia (ADR-018 PR-4): hierarki unit uji P0(PP) -> P1(PW) -> P2/P3(PC)
+const P0 = 'rls_verify_panitia_pp'
+const P1 = 'rls_verify_panitia_pw'
+const P2 = 'rls_verify_panitia_pc1'
+const P3 = 'rls_verify_panitia_pc2'
+const MGR = 'rls_verify_mgr_owner'       // role OWNER (pengelola panitia)
+const CONTENTU = 'rls_verify_content'   // role CONTENT_MANAGER (scope PUSAT, bukan pengelola)
+const PWU = 'rls_verify_pw_user'         // pengurus PW (akun organisasi -> P1)
+const PC1U = 'rls_verify_pc1_user'       // pengurus PC1 (akun organisasi -> P2)
+const PC2U = 'rls_verify_pc2_user'       // pengurus PC2 (akun organisasi -> P3)
+const PANU = 'rls_verify_panitia_acct'   // akun panitia (tanpa akun organisasi)
+const PAN1 = 'rls_verify_panitia_1'      // unitId P2
+const PAN2 = 'rls_verify_panitia_2'      // unitId P3
 const FIXTURE_PREFIX = 'rls_verify_'
 
 type Tx = Prisma.TransactionClient
@@ -54,6 +67,13 @@ async function setScope(tx: Tx, scope: string | null, unitId: string | null = nu
 async function visibleTitikMukim(tx: Tx) {
   const rows = await tx.$queryRaw<{ id: string }[]>`
     SELECT id FROM "TitikMukim" WHERE id IN (${TM1}, ${TM2}) ORDER BY id`
+  return rows.map((r) => r.id)
+}
+
+async function visiblePanitia(tx: Tx, userId: string) {
+  await setScope(tx, 'UNIT', null, userId)
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "PanitiaSafariDaerah" WHERE id IN (${PAN1}, ${PAN2}) ORDER BY id`
   return rows.map((r) => r.id)
 }
 
@@ -92,6 +112,14 @@ async function main() {
   )
   check('4 tenant policies on every tenant table', expectedPolicies.filter((n) => !policyNames.has(n)), [])
 
+  // PanitiaSafariDaerah (ADR-018 PR-4) memakai nama policy sendiri, bukan pola _tenant_.
+  const panitiaPolicies = await prisma.$queryRaw<{ policyname: string }[]>`
+    SELECT policyname FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'PanitiaSafariDaerah'`
+  const panitiaPolicyNames = new Set(panitiaPolicies.map((p) => p.policyname))
+  check('panitia_* policies exist (PR-4)', ['panitia_select', 'panitia_insert', 'panitia_update', 'panitia_delete'].filter((n) => !panitiaPolicyNames.has(n)), [])
+  check('old panitia tenant policies removed', ['PanitiaSafariDaerah_tenant_select', 'PanitiaSafariDaerah_tenant_insert', 'PanitiaSafariDaerah_tenant_update', 'PanitiaSafariDaerah_tenant_delete'].filter((n) => panitiaPolicyNames.has(n)), [])
+
   try {
     await prisma.$transaction(async (tx) => {
       await setScope(tx, 'PUSAT')
@@ -118,6 +146,28 @@ async function main() {
         (${DG1}, ${TM1}, ${TD1}, ${USER_A}, 'Delegasi A', '0812', ${U1}, now())`
       await tx.$executeRaw`INSERT INTO "JurnalHarianSafari"(id, "delegasiId", tanggal, kegiatan, "jenisKegiatan", lokasi, "updatedAt") VALUES
         (${JR1}, ${DG1}, now(), 'Kultum', 'KULTUM', 'TITIK_MUKIM', now())`
+
+      // Fixture panitia (ADR-018 PR-4): insert sebagai pengelola agar lolos policy baru.
+      await setScope(tx, 'PUSAT', null, MGR)
+      await tx.$executeRaw`INSERT INTO "User"(id, email, name, role, "accountType", "updatedAt") VALUES
+        (${MGR}, 'rls-verify-mgr@test.invalid', 'RLS Mgr', 'OWNER', 'PERSONAL', now()),
+        (${CONTENTU}, 'rls-verify-content@test.invalid', 'RLS Content', 'CONTENT_MANAGER', 'PERSONAL', now()),
+        (${PWU}, 'rls-verify-pw@test.invalid', 'RLS PW', 'PW', 'ORGANIZATIONAL', now()),
+        (${PC1U}, 'rls-verify-pc1@test.invalid', 'RLS PC1', 'PC', 'ORGANIZATIONAL', now()),
+        (${PC2U}, 'rls-verify-pc2@test.invalid', 'RLS PC2', 'PC', 'ORGANIZATIONAL', now()),
+        (${PANU}, 'rls-verify-panitia@test.invalid', 'RLS Panitia', 'PANITIA_SAFARI_DAERAH', 'PERSONAL', now())`
+      await tx.$executeRaw`INSERT INTO "UnitOrganisasi"(id, "namaUnit", "levelCode", "parentId", "updatedAt") VALUES
+        (${P0}, 'RLS PP', 'RLS_TEST_PP', NULL, now()),
+        (${P1}, 'RLS PW', 'RLS_TEST_PW', ${P0}, now()),
+        (${P2}, 'RLS PC1', 'RLS_TEST_PC1', ${P1}, now()),
+        (${P3}, 'RLS PC2', 'RLS_TEST_PC2', ${P1}, now())`
+      await tx.$executeRaw`INSERT INTO "OrganizationalAccount"(id, "userId", "unitId", "updatedAt") VALUES
+        ('rls_verify_oa_pw', ${PWU}, ${P1}, now()),
+        ('rls_verify_oa_pc1', ${PC1U}, ${P2}, now()),
+        ('rls_verify_oa_pc2', ${PC2U}, ${P3}, now())`
+      await tx.$executeRaw`INSERT INTO "PanitiaSafariDaerah"(id, "kodeIndeks", nama, tingkat, "unitId", "updatedAt") VALUES
+        (${PAN1}, 'RLS.TEST.1', 'Panitia PC1', 'PC', ${P2}, now()),
+        (${PAN2}, 'RLS.TEST.2', 'Panitia PC2', 'PC', ${P3}, now())`
 
       await setScope(tx, null)
       check('no context: Lembaga invisible', (await visibleLembaga(tx)).length, 0)
@@ -146,6 +196,25 @@ async function main() {
       await setScope(tx, 'PUSAT')
       check('PUSAT: sees all TitikMukim', (await visibleTitikMukim(tx)).length, 2)
 
+      // Panitia (ADR-018 PR-4): policy membaca app.user_id + OrganizationalAccount,
+      // bukan app.scope/app.unit_id. Scope di setScope hanya pemicu konteks.
+      check('PANITIA: manager sees all', await visiblePanitia(tx, MGR), [PAN1, PAN2])
+      check('PANITIA: CONTENT_MANAGER (scope PUSAT) sees none', await visiblePanitia(tx, CONTENTU), [])
+      check('PANITIA: PC1 sees own only', await visiblePanitia(tx, PC1U), [PAN1])
+      check('PANITIA: PC2 sees own only', await visiblePanitia(tx, PC2U), [PAN2])
+      check('PANITIA: PW ancestor sees descendants', await visiblePanitia(tx, PWU), [PAN1, PAN2])
+      check('PANITIA: panitia account sees none', await visiblePanitia(tx, PANU), [])
+      check('PANITIA: no user sees none', await visiblePanitia(tx, ''), [])
+
+      await setScope(tx, 'UNIT', null, PWU)
+      const pwUpdated = await tx.$executeRaw`UPDATE "PanitiaSafariDaerah" SET nama = 'Hacked' WHERE id = ${PAN1}`
+      check('PANITIA: PW ancestor cannot update descendant', pwUpdated, 0)
+      await setScope(tx, 'UNIT', null, PC1U)
+      const pcUpdated = await tx.$executeRaw`UPDATE "PanitiaSafariDaerah" SET nama = 'Panitia PC1 Baru' WHERE id = ${PAN1}`
+      check('PANITIA: PC1 can update own', pcUpdated, 1)
+      const pcDeleted = await tx.$executeRaw`DELETE FROM "PanitiaSafariDaerah" WHERE id = ${PAN2}`
+      check('PANITIA: PC1 cannot hard-delete PC2 row', pcDeleted, 0)
+
       await setScope(tx, 'PUBLIC')
       check('PUBLIC: no Lembaga access', (await visibleLembaga(tx)).length, 0)
       const publicLetters = await tx.$queryRaw<{ id: string }[]>`
@@ -163,7 +232,9 @@ async function main() {
       const deleted = await tx.$executeRaw`DELETE FROM "Lembaga" WHERE id = ${L3}`
       check('UNIT 1: cannot delete UNIT 2 row', deleted, 0)
 
-      // Last: a denied INSERT aborts the transaction, so it must be the final statement.
+      // A denied INSERT aborts the transaction, so wrap each in a savepoint to
+      // continue afterwards; the final throw rolls everything back.
+      await tx.$executeRaw`SAVEPOINT sp_lembaga_insert`
       const insertDenied = await tx.$executeRaw`INSERT INTO "Lembaga"(id, "namaLembaga", "namaPimpinan", "alamatLengkap", kategori, "unitId", "updatedAt")
         VALUES ('rls_verify_forbidden', 'Forbidden', 'Pimpinan', 'Alamat', 'INTERNAL', ${U2}, now())`
         .then(
@@ -173,7 +244,22 @@ async function main() {
             return 'denied'
           },
         )
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lembaga_insert`
       check('UNIT 1: cannot insert into UNIT 2', insertDenied, 'denied')
+
+      await setScope(tx, 'UNIT', null, PC1U)
+      await tx.$executeRaw`SAVEPOINT sp_panitia_insert`
+      const panitiaInsertDenied = await tx.$executeRaw`INSERT INTO "PanitiaSafariDaerah"(id, "kodeIndeks", nama, tingkat, "unitId", "updatedAt")
+        VALUES ('rls_verify_panitia_denied', 'RLS.TEST.DENIED', 'Forbidden', 'PC', ${P3}, now())`
+        .then(
+          () => 'inserted',
+          (error: unknown) => {
+            if (!isRlsDenial(error)) throw error
+            return 'denied'
+          },
+        )
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_panitia_insert`
+      check('PANITIA: PC1 cannot insert for PC2 unit', panitiaInsertDenied, 'denied')
 
       throw ROLLBACK
     }, { timeout: 30_000 })
@@ -191,7 +277,9 @@ async function main() {
            + (SELECT count(*) FROM "TitikMukim" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
            + (SELECT count(*) FROM "TitikDakwah" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
            + (SELECT count(*) FROM "DelegasiSafari" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
-           + (SELECT count(*) FROM "JurnalHarianSafari" WHERE id LIKE ${FIXTURE_PREFIX + '%'}) AS n`
+           + (SELECT count(*) FROM "JurnalHarianSafari" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
+           + (SELECT count(*) FROM "PanitiaSafariDaerah" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
+           + (SELECT count(*) FROM "OrganizationalAccount" WHERE id LIKE ${FIXTURE_PREFIX + '%'}) AS n`
   })
   check('fixtures rolled back', Number(leftovers[0].n), 0)
 

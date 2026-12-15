@@ -1,7 +1,7 @@
 // modules/safari/application/panitia-safari-daerah.ts
 // ADR-018 PR-3: use case Panitia Safari Daerah.
-// "Menaungi" ditentukan dari PenugasanStruktural aktif pada PeriodeKhidmat
-// aktif (resolve di repository), bukan dari role saja. Pengelola panitia
+// "Menaungi" ditentukan dari unit akun organisasi pengguna (resolve di
+// repository; keputusan Owner 2026-12-15: bukan PenugasanStruktural). Pengelola panitia
 // eksplisit (OWNER/ADMIN_SEKRETARIAT/ADMIN_BIDANG_SAFARI) selalu boleh.
 import type {
   PanitiaSafariDaerahRecord,
@@ -46,7 +46,7 @@ async function assertCanManageUnit(
   unitId: string,
 ) {
   if (actor.isPanitiaManager) return
-  const activeUnitIds = await repo.findActiveUnitIdsByUserId(actor.userId)
+  const activeUnitIds = await repo.findUnitIdsByUserId(actor.userId)
   if (!activeUnitIds.includes(unitId)) {
     await recordDenied(repo, actor, unitId, { unitId, reason: 'bukan pengurus unit' })
     throw new ApiError('FORBIDDEN', 'Anda bukan pengurus unit yang menaungi panitia ini', 403)

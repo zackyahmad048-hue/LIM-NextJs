@@ -46,7 +46,7 @@ function fakeRepo(opts: {
     findByUnitId: async (unitId) => [...store.values()].find((p) => p.unitId === unitId) ?? null,
     findUnitById: async (unitId) =>
       unitId in units ? { id: unitId, tingkat: units[unitId] } : null,
-    findActiveUnitIdsByUserId: async (userId) => activeUnits[userId] ?? [],
+    findUnitIdsByUserId: async (userId) => activeUnits[userId] ?? [],
     create: async (data) => {
       const row: PanitiaSafariDaerahRecord = {
         id: `p${++seq}`,
@@ -116,7 +116,7 @@ describe('createPanitiaSafariDaerah (ADR-018 PR-3)', () => {
     expect(audits).toContainEqual({ action: 'ACCESS_DENIED', entityId: 'unit-pc1' })
   })
 
-  it('pengguna tanpa penugasan aktif ditolak meski role-nya pengurus', async () => {
+  it('pengguna tanpa akun organisasi ditolak meski role-nya pengurus', async () => {
     const { repo } = fakeRepo({ activeUnits: {} })
     await expect(
       createPanitiaSafariDaerah(repo, PENGURUS_PC1, {
