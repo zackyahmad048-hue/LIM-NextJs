@@ -2,6 +2,7 @@
 'use server'
 
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
+import { isOwner } from '@/modules/authorization/domain/permissions'
 import { z } from 'zod'
 import { deleteUnit } from '@/modules/kepengurusan/application/unit'
 import { PrismaUnitRepository } from '@/modules/kepengurusan/infrastructure/prisma-unit.repository'
@@ -23,10 +24,13 @@ export async function deleteUnitAction(formData: FormData): Promise<ActionResult
   if (!decision.allowed) {
     return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul kepengurusan.', code: 'FORBIDDEN' }
   }
+  if (!isOwner(session.user.role)) {
+    return { success: false, error: 'Forbidden: hanya OWNER yang boleh menghapus unit.', code: 'FORBIDDEN' }
+  }
 
   return runWithSessionTenant(session, async () => {
     try {
-      await deleteUnit(repo, parsed.data.id)
+      await deleteUnit(repo, parsed.data.id, { isOwner: true })
       return { success: true, data: { id: parsed.data.id } }
     } catch (error) {
       if (error instanceof ApiError) return { success: false, error: error.message, code: error.code }

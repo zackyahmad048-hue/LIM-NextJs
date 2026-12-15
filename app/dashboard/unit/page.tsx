@@ -98,13 +98,15 @@ export default async function UnitPage({
                         Ubah
                       </Link>
                     )}
-                    <ConfirmActionForm
-                      action={deleteUnitAction}
-                      label="Hapus"
-                      confirmMessage="Hapus unit ini?"
-                      buttonClassName="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50"
-                      fields={{ id: u.id }}
-                    />
+                    {ownerOnly && (
+                      <ConfirmActionForm
+                        action={deleteUnitAction}
+                        label="Hapus"
+                        confirmMessage="Hapus unit ini?"
+                        buttonClassName="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50"
+                        fields={{ id: u.id }}
+                      />
+                    )}
                   </div>
                 </div>
               )

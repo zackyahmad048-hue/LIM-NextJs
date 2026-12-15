@@ -117,7 +117,15 @@ export async function updateUnit(repo: UnitRepository, id: string, input: Update
   return repo.update(id, input)
 }
 
-export async function deleteUnit(repo: UnitRepository, id: string) {
+export async function deleteUnit(
+  repo: UnitRepository,
+  id: string,
+  actor: UnitActor = { isOwner: false },
+) {
+  // Penghapusan unit mengubah struktur — khusus OWNER (pola sama dengan createUnit).
+  if (!actor.isOwner) {
+    throw new ApiError('FORBIDDEN', 'Hanya OWNER yang boleh menghapus unit', 403)
+  }
   await getUnitById(repo, id)
   return repo.remove(id)
 }
