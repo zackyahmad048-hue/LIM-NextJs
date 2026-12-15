@@ -1373,8 +1373,8 @@ model PanitiaSafariDaerah {
   nama        String
   tingkat     TingkatKepengurusan
   parentId    String?
-  // ADR-018 PR-1: FK ke kepengurusan induk (nullable sementara sampai backfill PR-2 dikunci NOT NULL).
-  unitId      String?
+  // ADR-018 PR-1/PR-2: FK ke kepengurusan induk; @unique = maks. satu panitia per kepengurusan.
+  unitId      String?  @unique
   createdAt   DateTime            @default(now())
   updatedAt   DateTime            @updatedAt
   deletedAt   DateTime?

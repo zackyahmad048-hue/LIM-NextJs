@@ -88936,20 +88936,20 @@ export namespace Prisma {
   export type PanitiaSafariDaerahWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     kodeIndeks?: string
+    unitId?: string
     AND?: PanitiaSafariDaerahWhereInput | PanitiaSafariDaerahWhereInput[]
     OR?: PanitiaSafariDaerahWhereInput[]
     NOT?: PanitiaSafariDaerahWhereInput | PanitiaSafariDaerahWhereInput[]
     nama?: StringFilter<"PanitiaSafariDaerah"> | string
     tingkat?: EnumTingkatKepengurusanFilter<"PanitiaSafariDaerah"> | $Enums.TingkatKepengurusan
     parentId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
-    unitId?: StringNullableFilter<"PanitiaSafariDaerah"> | string | null
     createdAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
     updatedAt?: DateTimeFilter<"PanitiaSafariDaerah"> | Date | string
     deletedAt?: DateTimeNullableFilter<"PanitiaSafariDaerah"> | Date | string | null
     parent?: XOR<PanitiaSafariDaerahNullableScalarRelationFilter, PanitiaSafariDaerahWhereInput> | null
     children?: PanitiaSafariDaerahListRelationFilter
     unit?: XOR<UnitOrganisasiNullableScalarRelationFilter, UnitOrganisasiWhereInput> | null
-  }, "id" | "kodeIndeks">
+  }, "id" | "kodeIndeks" | "unitId">
 
   export type PanitiaSafariDaerahOrderByWithAggregationInput = {
     id?: SortOrder
