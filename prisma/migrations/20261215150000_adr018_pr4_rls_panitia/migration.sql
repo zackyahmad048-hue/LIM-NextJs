@@ -54,6 +54,7 @@ AS $$
                         SELECT p."parentId", a.depth + 1
                         FROM public."UnitOrganisasi" p
                         JOIN ancestors a ON p.id = a.unit_id
+                        -- depth < 20: pengaman anti-lingkaran; organisasi nyata hanya ~4 tingkat.
                         WHERE a.depth < 20 AND p."parentId" IS NOT NULL
                     )
                     SELECT 1 FROM ancestors
