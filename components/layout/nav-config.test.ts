@@ -111,12 +111,12 @@ describe('getNavGroups', () => {
     })
 
     it('should show Panitia Safari Daerah only for eligible roles (ADR-018 PR-5)', () => {
-      for (const role of ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PAC'] as const) {
+      for (const role of ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC'] as const) {
         const groups = getNavGroups(role)
         const item = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Panitia Safari Daerah')
         expect(item?.href, role).toBe('/dashboard/safari/panitia')
       }
-      for (const role of ['PANITIA_SAFARI_DAERAH', 'DELEGASI_SAFARI_DAERAH', 'CONTENT_MANAGER', 'TIM_WAJIB_KHIDMAH', 'GURU_BANTU'] as const) {
+      for (const role of ['PAC', 'PANITIA_SAFARI_DAERAH', 'DELEGASI_SAFARI_DAERAH', 'CONTENT_MANAGER', 'TIM_WAJIB_KHIDMAH', 'GURU_BANTU'] as const) {
         const groups = getNavGroups(role)
         const found = groups.some((g) => g.items.some((i) => i.label === 'Panitia Safari Daerah'))
         expect(found, role).toBe(false)

@@ -139,7 +139,7 @@ const navDefinition: NavGroupDefinition[] = [
         label: 'Panitia Safari Daerah',
         icon: 'safari',
         match: '/dashboard/safari/panitia',
-        roles: ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PAC'],
+        roles: ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC'],
       },
       {
         href: '/dashboard/pesantren/sekolah-mitra',
