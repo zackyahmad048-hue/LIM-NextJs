@@ -1,16 +1,12 @@
 // modules/authentication/domain/permissions.ts
 import type { Role, AccountType } from '@/generated/client'
+import { PUSAT_ROLES, isPusatRole } from '@/modules/authorization/domain/permissions'
 
-export const PUSAT_ROLES: Role[] = [
-  'OWNER', 'ADMIN_SEKRETARIAT', 'TIM_WAJIB_KHIDMAH', 'CONTENT_MANAGER',
-  'ADMIN_BIDANG_SAFARI', 'ADMIN_BIDANG_PESANTREN_RAMADAN',
-]
+// Satu sumber daftar PUSAT_ROLES ada di authorization/domain/permissions;
+// re-export di sini menjaga API modul authentication tetap sama bagi pemakai lama.
+export { PUSAT_ROLES, isPusatRole }
 
 export const ORGANIZATIONAL_ROLES: Role[] = ['PW', 'PC', 'PONDOK_INTERNAL', 'LEMBAGA_EKSTERNAL']
-
-export function isPusatRole(role: Role): boolean {
-  return PUSAT_ROLES.includes(role)
-}
 
 export function isOrganizationalAccount(role: Role, accountType?: AccountType): boolean {
   if (accountType) return accountType === 'ORGANIZATIONAL'

@@ -64,6 +64,22 @@ export function isOwner(role: Role): boolean {
   return role === 'OWNER'
 }
 
+// Satu-satunya daftar role berscope PUSAT (tenant). Dipakai bersama oleh
+// lib/auth-subject (resolveTenantScope) dan domain/matrix (scope global) —
+// jangan duplikasi daftar ini di tempat lain.
+export const PUSAT_ROLES: readonly Role[] = [
+  'OWNER',
+  'ADMIN_SEKRETARIAT',
+  'TIM_WAJIB_KHIDMAH',
+  'CONTENT_MANAGER',
+  'ADMIN_BIDANG_SAFARI',
+  'ADMIN_BIDANG_PESANTREN_RAMADAN',
+]
+
+export function isPusatRole(role: Role): boolean {
+  return PUSAT_ROLES.includes(role)
+}
+
 export type AuthzDecision = {
   allowed: boolean
   reason?: string
