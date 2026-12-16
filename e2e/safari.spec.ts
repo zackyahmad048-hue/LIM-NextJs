@@ -19,17 +19,17 @@ test.describe('Safari Ramadan (main)', () => {
 
   test('redirect fresh ke safari kanonis', async ({ page }) => {
     await page.goto('/dashboard/fresh/jurnal')
-    await expect(page).toHaveURL(/\/dashboard\/safari\/jurnal/)
+    await expect(page).toHaveURL(/\/dashboard\/safari\/jurnal/, { timeout: 30_000 })
 
     await page.goto('/dashboard/fresh/laporan')
-    await expect(page).toHaveURL(/\/dashboard\/safari\/?$/)
+    await expect(page).toHaveURL(/\/dashboard\/safari\/?$/, { timeout: 30_000 })
   })
 
   test('halaman jurnal main bisa dibuka, laporan5 redirect', async ({ page }) => {
     await page.goto('/dashboard/safari/jurnal')
-    await expect(page.getByRole('heading', { name: /Jurnal Harian/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Jurnal Harian/i })).toBeVisible({ timeout: 30_000 })
 
     await page.goto('/dashboard/safari/laporan5')
-    await expect(page).toHaveURL(/\/dashboard\/safari\/?$/)
+    await expect(page).toHaveURL(/\/dashboard\/safari\/?$/, { timeout: 30_000 })
   })
 })

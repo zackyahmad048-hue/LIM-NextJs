@@ -38,4 +38,9 @@ describe('kirimJurnalSchema kondisional', () => {
   it('kuliah subuh dilaksanakan wajib kulsubIsi', () => {
     expect(kirimJurnalSchema.safeParse({ ...base, kuliahSubuhDilaksanakan: true }).success).toBe(false)
   })
+
+  it('mengajar TPQ wajib pelajaranTpq', () => {
+    expect(kirimJurnalSchema.safeParse({ ...base, mengajarTpqDilaksanakan: true }).success).toBe(false)
+    expect(kirimJurnalSchema.safeParse({ ...base, mengajarTpqDilaksanakan: true, pelajaranTpq: 'Hafalan juz 30' }).success).toBe(true)
+  })
 })

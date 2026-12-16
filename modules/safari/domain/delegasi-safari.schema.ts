@@ -1,5 +1,6 @@
 // modules/safari/domain/delegasi-safari.schema.ts
 import { z } from 'zod'
+import { cuidOpsional, enumOpsional } from './schema-helpers'
 
 const teksDelegasiOpsional = z.string().trim().max(200).optional().or(z.literal('').transform(() => undefined))
 
@@ -12,9 +13,11 @@ export const createDelegasiSchema = z
     noHp: z.string().trim().min(5).max(30),
     asalPondok: teksDelegasiOpsional,
     // ADR-019 PR-6c-2: kepemilikan panitia + profil pendaftaran (dari fresh).
-    panitiaSafariDaerahId: z.string().cuid({ message: 'Panitia tidak valid' }).optional(),
+    panitiaSafariDaerahId: cuidOpsional,
+    kategoriDelegasi: enumOpsional('WAJIB', 'NORMAL', 'QODLO'),
+    sertifikasiAlQuran: z.boolean().optional(),
     asalDaerah: teksDelegasiOpsional,
-    jenisPondok: z.enum(['INDUK', 'UNIT']).optional(),
+    jenisPondok: enumOpsional('INDUK', 'UNIT'),
     himpunanPelajar: teksDelegasiOpsional,
     unitPondok: teksDelegasiOpsional,
     kamar: teksDelegasiOpsional,
@@ -77,9 +80,11 @@ export const updateDelegasiSchema = z
     namaLengkap: z.string().trim().min(2).max(200).optional(),
     noHp: z.string().trim().min(5).max(30).optional(),
     asalPondok: teksDelegasiOpsional,
-    panitiaSafariDaerahId: z.string().cuid({ message: 'Panitia tidak valid' }).optional(),
+    panitiaSafariDaerahId: cuidOpsional,
+    kategoriDelegasi: enumOpsional('WAJIB', 'NORMAL', 'QODLO'),
+    sertifikasiAlQuran: z.boolean().optional(),
     asalDaerah: teksDelegasiOpsional,
-    jenisPondok: z.enum(['INDUK', 'UNIT']).optional(),
+    jenisPondok: enumOpsional('INDUK', 'UNIT'),
     himpunanPelajar: teksDelegasiOpsional,
     unitPondok: teksDelegasiOpsional,
     kamar: teksDelegasiOpsional,

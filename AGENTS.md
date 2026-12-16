@@ -73,6 +73,7 @@ Next.js 16: route protection lives in root `proxy.ts`, not `middleware.ts`. `par
 - Prisma Client output: `generated/client`. Import only from `@/generated/client`.
 - Production schema changes via `migrate deploy`; never `db push`/`--force-reset` on production.
 - **Preview deploys share the production database** (Vercel preview `DATABASE_URL` = production, Owner decision): pushing any branch triggers a preview build whose `migrate deploy` applies pending migrations to production. Show new migration SQL to the Owner and get approval **before pushing**; keep migrations additive-only until merged.
+- **Partial unique index on `DelegasiSafari.userId` WHERE `deletedAt` IS NULL** exists in production DB (created via raw SQL in PR #80 migration `20261216180000_adr019_drop_approval_unique_delegasi`). Prisma schema does **not** declare this index (`@@unique([userId])` partial not supported). **Do not** accept `DROP INDEX` proposals from `prisma migrate dev` for this index; it only exists in DB, not in Prisma schema. CI uses `prisma migrate deploy` (not `migrate diff`), so this is not an issue currently.
 
 ## Auth & authorization
 

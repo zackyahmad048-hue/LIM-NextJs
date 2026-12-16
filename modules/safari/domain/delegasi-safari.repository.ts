@@ -110,6 +110,8 @@ export interface UpdateDelegasiData {
   unitId?: string
   asalDaerah?: string
   jenisPondok?: 'INDUK' | 'UNIT'
+  kategoriDelegasi?: 'WAJIB' | 'NORMAL' | 'QODLO'
+  sertifikasiAlQuran?: boolean
   himpunanPelajar?: string
   unitPondok?: string
   kamar?: string

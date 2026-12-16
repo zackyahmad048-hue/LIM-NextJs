@@ -17,7 +17,7 @@ export function JurnalDeleteForm({ jurnalId }: { jurnalId: string }) {
         className="inline-flex items-center gap-1"
         onSubmit={(e) => { if (!confirm('Hapus jurnal ini? Tindakan ini tercatat audit.')) e.preventDefault() }}
       >
-        <input name="id" value={jurnalId} hidden />
+        <input type="hidden" name="id" value={jurnalId} />
         <input name="alasan" required minLength={10} placeholder="Alasan (min. 10 karakter)" className="w-44 rounded-md border bg-transparent px-2 py-1 text-xs" />
         <button type="submit" disabled={pending} className="rounded-md px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50">
           {pending ? 'Menghapus…' : 'Hapus'}

@@ -131,7 +131,7 @@ export class PrismaJurnalSafariRepository implements JurnalSafariRepository {
   }
 
   async listBelumMengisi(tanggal: Date, panitiaSafariDaerahId?: string) {
-    const start = new Date(tanggal.getFullYear(), tanggal.getMonth(), tanggal.getDate())
+    const start = new Date(Date.UTC(tanggal.getUTCFullYear(), tanggal.getUTCMonth(), tanggal.getUTCDate()))
     const end = new Date(start.getTime() + 86_400_000)
     const rows = await prisma.delegasiSafari.findMany({
       where: {

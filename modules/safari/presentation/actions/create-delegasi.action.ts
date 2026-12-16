@@ -16,7 +16,12 @@ import { ApiError } from '@/lib/api/errors'
 const repo = new PrismaDelegasiRepository()
 
 export async function createDelegasiAction(formData: FormData): Promise<ActionResult<DelegasiSafariRecord>> {
-  const parsed = createDelegasiSchema.safeParse(Object.fromEntries(formData))
+  const raw = Object.fromEntries(formData)
+  const parsed = createDelegasiSchema.safeParse({
+    ...raw,
+    // Checkbox form mengirim "true"/"on"; tidak dicentang berarti false.
+    sertifikasiAlQuran: raw.sertifikasiAlQuran === 'true' || raw.sertifikasiAlQuran === 'on',
+  })
   if (!parsed.success) return { success: false, errors: parsed.error.flatten().fieldErrors }
 
   const session = (await getSession()) as LIMSession | null

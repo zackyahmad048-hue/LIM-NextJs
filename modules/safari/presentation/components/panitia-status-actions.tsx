@@ -31,7 +31,7 @@ export function PanitiaStatusActions({
           if (!confirm(msg)) e.preventDefault()
         }}
       >
-        <input name="id" value={panitiaId} hidden />
+        <input type="hidden" name="id" value={panitiaId} />
         <button
           type="submit"
           disabled={pending}

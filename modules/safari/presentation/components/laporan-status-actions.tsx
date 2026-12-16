@@ -40,8 +40,8 @@ export function LaporanStatusActions({
             className="inline"
             onSubmit={(e) => { if (!confirm('Kirim laporan ini? Setelah terkirim tidak dapat diubah.')) e.preventDefault() }}
           >
-            <input name="jenis" value={jenis} hidden />
-            <input name="id" value={id} hidden />
+            <input type="hidden" name="jenis" value={jenis} />
+            <input type="hidden" name="id" value={id} />
             <button type="submit" disabled={sendPending} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted disabled:opacity-50">
               {sendPending ? 'Mengirim…' : 'Kirim'}
             </button>
@@ -53,8 +53,8 @@ export function LaporanStatusActions({
             className="inline"
             onSubmit={(e) => { if (!confirm('Hapus draft laporan ini?')) e.preventDefault() }}
           >
-            <input name="jenis" value={jenis} hidden />
-            <input name="id" value={id} hidden />
+            <input type="hidden" name="jenis" value={jenis} />
+            <input type="hidden" name="id" value={id} />
             <button type="submit" disabled={delDraftPending} className="rounded-md px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50">
               {delDraftPending ? 'Menghapus…' : 'Hapus Draft'}
             </button>
@@ -67,8 +67,8 @@ export function LaporanStatusActions({
           className="inline-flex items-center gap-1"
           onSubmit={(e) => { if (!confirm('Hapus laporan TERKIRIM ini? Panitia harus mengisi ulang. Tindakan ini tercatat audit.')) e.preventDefault() }}
         >
-          <input name="jenis" value={jenis} hidden />
-          <input name="id" value={id} hidden />
+          <input type="hidden" name="jenis" value={jenis} />
+          <input type="hidden" name="id" value={id} />
           <input name="alasan" required minLength={10} placeholder="Alasan (min. 10 karakter)" className="w-44 rounded-md border bg-transparent px-2 py-1 text-xs" />
           <button type="submit" disabled={delSentPending} className="rounded-md px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50">
             {delSentPending ? 'Menghapus…' : 'Hapus Terkirim'}
