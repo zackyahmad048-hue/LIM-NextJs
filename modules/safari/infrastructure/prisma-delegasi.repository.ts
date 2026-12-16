@@ -96,6 +96,8 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
             role: 'DELEGASI_SAFARI_DAERAH',
             accountType: 'PERSONAL',
             emailVerified: true,
+            // ADR-019: akun delegasi baru wajib ganti sandi di login pertama.
+            mustChangePassword: true,
           },
         })
         await tx.account.create({
@@ -117,6 +119,28 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
       if (konflik) throw konflik
       throw error
     }
+  }
+
+  /**
+   * ADR-019: reset sandi delegasi dalam satu transaksi — hash sandi baru (hasher
+   * Better Auth), set mustChangePassword, cabut semua sesi aktif, tulis audit.
+   * Audit gagal = rollback semua.
+   */
+  async resetSandiDelegasi(userId: string, delegasiId: string, password: string, audit: DelegasiAuditDraft): Promise<{ email: string }> {
+    return prisma.$transaction(async (tx) => {
+      const user = await tx.user.update({
+        where: { id: userId },
+        data: { mustChangePassword: true },
+        select: { email: true },
+      })
+      await tx.account.updateMany({
+        where: { userId, providerId: 'credential' },
+        data: { password: await hashPassword(password) },
+      })
+      await tx.session.deleteMany({ where: { userId } })
+      await writeAudit(tx as unknown as typeof prisma, { ...audit, entityId: delegasiId })
+      return { email: user.email }
+    })
   }
 
   /** Kandidat akun delegasi: berrole DELEGASI_SAFARI_DAERAH, aktif, belum punya delegasi aktif. */
@@ -197,7 +221,7 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
   async findUserById(id: string) {
     return prisma.user.findUnique({
       where: { id },
-      select: { id: true, role: true, deletedAt: true },
+      select: { id: true, email: true, role: true, deletedAt: true },
     })
   }
 
