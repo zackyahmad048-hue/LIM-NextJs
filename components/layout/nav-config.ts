@@ -142,6 +142,20 @@ const navDefinition: NavGroupDefinition[] = [
         roles: ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC'],
       },
       {
+        href: '/dashboard/safari/laporan',
+        label: 'Laporan Safari',
+        icon: 'safari',
+        match: '/dashboard/safari/laporan',
+        roles: ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH'],
+      },
+      {
+        href: '/dashboard/safari/akun-panitia',
+        label: 'Akun Panitia Safari',
+        icon: 'safari',
+        match: '/dashboard/safari/akun-panitia',
+        roles: ['OWNER', 'ADMIN_SEKRETARIAT'],
+      },
+      {
         href: '/dashboard/pesantren/sekolah-mitra',
         label: 'Pesantren Ramadan',
         icon: 'pesantren',
