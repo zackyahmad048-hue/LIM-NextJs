@@ -19,7 +19,6 @@ type SafariCounts = {
   totalDelegasi: number;
   totalTitikMukim: number;
   totalTitikDakwah: number;
-  totalLaporan5: number;
   jurnalToday: number;
 };
 
@@ -32,7 +31,6 @@ async function getSafariCounts(): Promise<SafariCounts> {
     totalDelegasi,
     totalTitikMukim,
     totalTitikDakwah,
-    totalLaporan5,
     jurnalToday,
   ] = await Promise.all([
     prisma.delegasiSafari.count({
@@ -50,11 +48,6 @@ async function getSafariCounts(): Promise<SafariCounts> {
         ...(unitId ? tenantUnitIdFilter(tenantContext) : {}),
       },
     }),
-    prisma.laporan5.count({
-      where: {
-        ...(unitId ? tenantUnitIdFilter(tenantContext) : {}),
-      },
-    }),
     prisma.jurnalHarianSafari.count({
       where: {
         tanggal: {
@@ -66,36 +59,32 @@ async function getSafariCounts(): Promise<SafariCounts> {
     }),
   ]);
 
-  return { totalDelegasi, totalTitikMukim, totalTitikDakwah, totalLaporan5, jurnalToday };
+  return { totalDelegasi, totalTitikMukim, totalTitikDakwah, jurnalToday };
 }
 
 // Get role-specific cards
 function buildCards(actor: DashboardActor, counts: SafariCounts): SafariDashboardCard[] {
   if (!SAFARI_DASHBOARD_ROLES.has(actor.role)) return [];
 
-  const { totalDelegasi, totalTitikMukim, totalTitikDakwah, totalLaporan5, jurnalToday } = counts;
+  const { totalDelegasi, totalTitikMukim, totalTitikDakwah, jurnalToday } = counts;
 
   const cards: Record<string, SafariDashboardCard[]> = {
     ADMIN_BIDANG_SAFARI: [
       { title: "Total Daerah", value: totalTitikMukim, icon: "MapPinned", href: "/dashboard/safari/titik-mukim", description: "Titik mukim & dakwah" },
       { title: "Delegasi", value: totalDelegasi, icon: "Users", href: "/dashboard/safari/delegasi", description: "Delegasi aktif" },
       { title: "Titik Dakwah", value: totalTitikDakwah, icon: "Building2", href: "/dashboard/safari/titik-dakwah", description: "Masjid & mushola" },
-      { title: "Laporan Masuk", value: totalLaporan5, icon: "FileText", href: "/dashboard/safari/laporan5", description: "Laporan 5 (I-V)" },
     ],
     PANITIA_SAFARI_DAERAH: [
       { title: "Delegasi", value: totalDelegasi, icon: "Users", href: "/dashboard/safari/delegasi", description: "Delegasi daerah" },
       { title: "Titik (Mukim & Dakwah)", value: totalTitikMukim + totalTitikDakwah, icon: "MapPinned", href: "/dashboard/safari/titik-mukim", description: "Lokasi di wilayah" },
-      { title: "Laporan ke-n", value: totalLaporan5, icon: "FileText", href: "/dashboard/safari/laporan5", description: "Laporan 5 (I-V) ke Pusat" },
     ],
     PC: [
       { title: "Titik di Wilayah", value: totalTitikMukim + totalTitikDakwah, icon: "MapPinned", href: "/dashboard/safari/titik-mukim", description: "Titik mukim & dakwah" },
       { title: "Anggaran", value: 0, icon: "CreditCard", href: "/dashboard/safari/anggaran", description: "Pengajuan & realisasi" },
-      { title: "Status LPJ", value: totalLaporan5, icon: "FileCheck", href: "/dashboard/safari/laporan5", description: "LPJ daerah" },
     ],
     PW: [
       { title: "Titik di Wilayah", value: totalTitikMukim + totalTitikDakwah, icon: "MapPinned", href: "/dashboard/safari/titik-mukim", description: "Titik mukim & dakwah" },
       { title: "Setujui Anggaran", value: 0, icon: "CheckCircle", href: "/dashboard/safari/anggaran", description: "Persetujuan dana" },
-      { title: "Terima LPJ", value: totalLaporan5, icon: "FileCheck", href: "/dashboard/safari/laporan5", description: "LPJ dari daerah" },
     ],
     DELEGASI_SAFARI_DAERAH: [
       { title: "Titik Tugas", value: 1, icon: "MapPin", href: "/dashboard/safari/titik-mukim", description: "Mukim & dakwah" },
@@ -116,16 +105,10 @@ async function getQueue(actor: DashboardActor): Promise<SafariDashboardQueueItem
 
   switch (actor.role) {
     case "ADMIN_BIDANG_SAFARI": {
-      const [poskoPending, lpjPending, jurnalPending] = await Promise.all([
+      const [poskoPending, jurnalPending] = await Promise.all([
         prisma.basecamp.count({
           where: {
             status: "AKTIF",
-            ...(unitId ? tenantUnitIdFilter(getTenantContext()) : {}),
-          },
-        }),
-        prisma.laporan5.count({
-          where: {
-            status: "DIKIRIM",
             ...(unitId ? tenantUnitIdFilter(getTenantContext()) : {}),
           },
         }),
@@ -140,19 +123,12 @@ async function getQueue(actor: DashboardActor): Promise<SafariDashboardQueueItem
       ]);
       return [
         { id: "posko-pending", title: "Persetujuan posko", status: "pending", link: "/dashboard/safari/basecamp", metadata: { count: String(poskoPending) } },
-        { id: "lpj-pending", title: "LPJ menunggu review", status: "pending", link: "/dashboard/safari/laporan5", metadata: { count: String(lpjPending) } },
         { id: "jurnal-pending", title: "Jurnal menunggu approval", status: "pending", link: "/dashboard/safari/jurnal", metadata: { count: String(jurnalPending) } },
       ];
     }
 
     case "PANITIA_SAFARI_DAERAH": {
-      const [pendingLaporan, pendingJurnal] = await Promise.all([
-        prisma.laporan5.count({
-          where: {
-            status: "DRAFT",
-            ...(unitId ? tenantUnitIdFilter(getTenantContext()) : {}),
-          },
-        }),
+      const [pendingJurnal] = await Promise.all([
         prisma.approvalJurnal.count({
           where: {
             isApproved: false,
@@ -163,36 +139,21 @@ async function getQueue(actor: DashboardActor): Promise<SafariDashboardQueueItem
         }),
       ]);
       return [
-        { id: "pending-laporan", title: "Laporan ke-n (Draft)", status: "draft", link: "/dashboard/safari/laporan5", metadata: { count: String(pendingLaporan) } },
         { id: "pending-jurnal", title: "Jurnal menunggu approval", status: "pending", link: "/dashboard/safari/jurnal", metadata: { count: String(pendingJurnal) } },
       ];
     }
 
     case "PC": {
-      const pendingLpj = await prisma.laporan5.count({
-        where: {
-          status: "DIKIRIM",
-          ...(unitId ? tenantUnitIdFilter(getTenantContext()) : {}),
-        },
-      });
       return [
         { id: "pending-anggaran", title: "Setujui anggaran", status: "pending", link: "/dashboard/safari/anggaran", metadata: { count: "0" } },
         { id: "pending-evaluasi", title: "Evaluasi mingguan", status: "pending", link: "/dashboard/safari/sidak", metadata: { count: "0" } },
-        { id: "pending-lpj", title: "Terima LPJ daerah", status: "pending", link: "/dashboard/safari/laporan5", metadata: { count: String(pendingLpj) } },
       ];
     }
 
     case "PW": {
-      const pendingLpj = await prisma.laporan5.count({
-        where: {
-          status: "DIKIRIM",
-          ...(unitId ? tenantUnitIdFilter(getTenantContext()) : {}),
-        },
-      });
       return [
         { id: "pending-anggaran", title: "Setujui anggaran", status: "pending", link: "/dashboard/safari/anggaran", metadata: { count: "0" } },
         { id: "pending-evaluasi", title: "Evaluasi mingguan", status: "pending", link: "/dashboard/safari/sidak", metadata: { count: "0" } },
-        { id: "pending-lpj", title: "Terima LPJ daerah", status: "pending", link: "/dashboard/safari/laporan5", metadata: { count: String(pendingLpj) } },
       ];
     }
 

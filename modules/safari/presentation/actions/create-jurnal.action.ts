@@ -15,7 +15,8 @@ export async function createJurnalAction(formData: FormData): Promise<ActionResu
   const raw = Object.fromEntries(formData)
   const parsed = createJurnalSchema.safeParse({
     ...raw,
-    jumlahJamaah: raw.jumlahJamaah ? Number(raw.jumlahJamaah) : undefined,
+    ...Object.fromEntries(['kultumDilaksanakan','muasyarohDilaksanakan','imamSubuh','imamDzuhur','imamAshar','imamMaghrib','imamIsya','imamTarawihDilaksanakan','mengajarTpqDilaksanakan','ngajiKupingDilaksanakan','kuliahSubuhDilaksanakan','ziarahMakamDilaksanakan','baktiSosialDilaksanakan','adaKendala'].map((f) => [f, raw[f] === 'on' || raw[f] === 'true'])),
+    ...Object.fromEntries(['kultumJumlahJamaah','jumlahSantriTpq','kulsubJumlahJamaah'].map((f) => [f, raw[f] ? Number(raw[f]) : undefined])),
   })
   if (!parsed.success) return { success: false, errors: parsed.error.flatten().fieldErrors }
 

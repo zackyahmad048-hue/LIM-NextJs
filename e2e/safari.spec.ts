@@ -22,14 +22,14 @@ test.describe('Safari Ramadan (main)', () => {
     await expect(page).toHaveURL(/\/dashboard\/safari\/jurnal/)
 
     await page.goto('/dashboard/fresh/laporan')
-    await expect(page).toHaveURL(/\/dashboard\/safari\/laporan5/)
+    await expect(page).toHaveURL(/\/dashboard\/safari\/?$/)
   })
 
-  test('halaman jurnal & laporan5 main bisa dibuka', async ({ page }) => {
+  test('halaman jurnal main bisa dibuka, laporan5 redirect', async ({ page }) => {
     await page.goto('/dashboard/safari/jurnal')
     await expect(page.getByRole('heading', { name: /Jurnal Harian/i })).toBeVisible()
 
     await page.goto('/dashboard/safari/laporan5')
-    await expect(page.getByRole('heading', { name: /Laporan 1-5/i })).toBeVisible()
+    await expect(page).toHaveURL(/\/dashboard\/safari\/?$/)
   })
 })

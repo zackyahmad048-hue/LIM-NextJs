@@ -52,7 +52,6 @@ interface SafariDashboardData {
     totalDelegasi: number;
     totalTitikMukim: number;
     totalTitikDakwah: number;
-    totalLaporan5: number;
     jurnalPendingApproval: number;
     jurnalToday: number;
   };
@@ -162,9 +161,6 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
           <Badge variant="secondary" className="text-xs">
             {(data.summary?.totalTitikMukim ?? 0) + (data.summary?.totalTitikDakwah ?? 0)} Titik
           </Badge>
-          <Badge variant="secondary" className="text-xs">
-            {data.summary?.totalLaporan5 ?? 0} Laporan
-          </Badge>
         </div>
       </motion.div>
 
@@ -194,12 +190,6 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
               value={data.summary.totalTitikDakwah}
               icon={Building2}
               href="/dashboard/safari/titik-dakwah"
-            />
-            <StatCard
-              title="Laporan 5 (I-V)"
-              value={data.summary.totalLaporan5}
-              icon={FileText}
-              href="/dashboard/safari/laporan5"
             />
           </>
         )}

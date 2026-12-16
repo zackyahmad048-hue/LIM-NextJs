@@ -166,23 +166,35 @@ export const jurnalDtoSchema = z.object({
   id: z.string(),
   delegasiId: z.string(),
   tanggal: z.string().datetime(),
-  kegiatan: z.string(),
-  jenisKegiatan: z.enum([
-    'KULTUM',
-    'MUASAROH',
-    'IMAM_TARAWIH',
-    'TPQ_MADIN',
-    'NGAJI_KUPING',
-    'KUPPUR_HAI',
-    'ZIARAH',
-    'BAKTIF_SOSIAL',
-    'KEGIATAN_LAINNYA'
-  ]),
-  lokasi: z.enum(['TITIK_MUKIM', 'TITIK_DAKWAH']),
-  jumlahJamaah: z.number().int().nullable(),
-  catatan: z.string().nullable(),
-  dikirimKePusat: z.boolean(),
-  tanggalDikirim: z.string().datetime().nullable(),
+  kultumDilaksanakan: z.boolean(),
+  muasyarohDilaksanakan: z.boolean(),
+  imamSubuh: z.boolean(),
+  imamDzuhur: z.boolean(),
+  imamAshar: z.boolean(),
+  imamMaghrib: z.boolean(),
+  imamIsya: z.boolean(),
+  imamTarawihDilaksanakan: z.boolean(),
+  mengajarTpqDilaksanakan: z.boolean(),
+  ngajiKupingDilaksanakan: z.boolean(),
+  kuliahSubuhDilaksanakan: z.boolean(),
+  ziarahMakamDilaksanakan: z.boolean(),
+  baktiSosialDilaksanakan: z.boolean(),
+  adaKendala: z.boolean(),
+  kultumIsi: z.string().nullable(),
+  kultumCatatan: z.string().nullable(),
+  muasyarohCatatan: z.string().nullable(),
+  pelajaranTpq: z.string().nullable(),
+  ngajiKupingMateri: z.string().nullable(),
+  kulsubIsi: z.string().nullable(),
+  kulsubCatatan: z.string().nullable(),
+  ziarahCatatan: z.string().nullable(),
+  baktiSosialCatatan: z.string().nullable(),
+  kegiatanPositifLain: z.string().nullable(),
+  kendalaCatatan: z.string().nullable(),
+  catatanUmum: z.string().nullable(),
+  kultumJumlahJamaah: z.number().int().nullable(),
+  jumlahSantriTpq: z.number().int().nullable(),
+  kulsubJumlahJamaah: z.number().int().nullable(),
   createdAt: z.string().datetime(),
 })
 export type JurnalDto = z.infer<typeof jurnalDtoSchema>
@@ -191,26 +203,70 @@ export function toJurnalDto(j: {
   id: string
   delegasiId: string
   tanggal: Date
-  kegiatan: string
-  jenisKegiatan: 'KULTUM' | 'MUASAROH' | 'IMAM_TARAWIH' | 'TPQ_MADIN' | 'NGAJI_KUPING' | 'KUPPUR_HAI' | 'ZIARAH' | 'BAKTIF_SOSIAL' | 'KEGIATAN_LAINNYA'
-  lokasi: 'TITIK_MUKIM' | 'TITIK_DAKWAH'
-  jumlahJamaah: number | null
-  catatan: string | null
-  dikirimKePusat: boolean
-  tanggalDikirim: Date | null
+  kultumDilaksanakan: boolean
+  muasyarohDilaksanakan: boolean
+  imamSubuh: boolean
+  imamDzuhur: boolean
+  imamAshar: boolean
+  imamMaghrib: boolean
+  imamIsya: boolean
+  imamTarawihDilaksanakan: boolean
+  mengajarTpqDilaksanakan: boolean
+  ngajiKupingDilaksanakan: boolean
+  kuliahSubuhDilaksanakan: boolean
+  ziarahMakamDilaksanakan: boolean
+  baktiSosialDilaksanakan: boolean
+  adaKendala: boolean
+  kultumIsi: string | null
+  kultumCatatan: string | null
+  muasyarohCatatan: string | null
+  pelajaranTpq: string | null
+  ngajiKupingMateri: string | null
+  kulsubIsi: string | null
+  kulsubCatatan: string | null
+  ziarahCatatan: string | null
+  baktiSosialCatatan: string | null
+  kegiatanPositifLain: string | null
+  kendalaCatatan: string | null
+  catatanUmum: string | null
+  kultumJumlahJamaah: number | null
+  jumlahSantriTpq: number | null
+  kulsubJumlahJamaah: number | null
   createdAt: Date
 }): JurnalDto {
   return {
     id: j.id,
     delegasiId: j.delegasiId,
     tanggal: j.tanggal.toISOString(),
-    kegiatan: j.kegiatan,
-    jenisKegiatan: j.jenisKegiatan,
-    lokasi: j.lokasi,
-    jumlahJamaah: j.jumlahJamaah,
-    catatan: j.catatan,
-    dikirimKePusat: j.dikirimKePusat,
-    tanggalDikirim: j.tanggalDikirim?.toISOString() || null,
+    kultumDilaksanakan: j.kultumDilaksanakan,
+    muasyarohDilaksanakan: j.muasyarohDilaksanakan,
+    imamSubuh: j.imamSubuh,
+    imamDzuhur: j.imamDzuhur,
+    imamAshar: j.imamAshar,
+    imamMaghrib: j.imamMaghrib,
+    imamIsya: j.imamIsya,
+    imamTarawihDilaksanakan: j.imamTarawihDilaksanakan,
+    mengajarTpqDilaksanakan: j.mengajarTpqDilaksanakan,
+    ngajiKupingDilaksanakan: j.ngajiKupingDilaksanakan,
+    kuliahSubuhDilaksanakan: j.kuliahSubuhDilaksanakan,
+    ziarahMakamDilaksanakan: j.ziarahMakamDilaksanakan,
+    baktiSosialDilaksanakan: j.baktiSosialDilaksanakan,
+    adaKendala: j.adaKendala,
+    kultumIsi: j.kultumIsi,
+    kultumCatatan: j.kultumCatatan,
+    muasyarohCatatan: j.muasyarohCatatan,
+    pelajaranTpq: j.pelajaranTpq,
+    ngajiKupingMateri: j.ngajiKupingMateri,
+    kulsubIsi: j.kulsubIsi,
+    kulsubCatatan: j.kulsubCatatan,
+    ziarahCatatan: j.ziarahCatatan,
+    baktiSosialCatatan: j.baktiSosialCatatan,
+    kegiatanPositifLain: j.kegiatanPositifLain,
+    kendalaCatatan: j.kendalaCatatan,
+    catatanUmum: j.catatanUmum,
+    kultumJumlahJamaah: j.kultumJumlahJamaah,
+    jumlahSantriTpq: j.jumlahSantriTpq,
+    kulsubJumlahJamaah: j.kulsubJumlahJamaah,
     createdAt: j.createdAt.toISOString(),
   }
 }
@@ -303,21 +359,35 @@ export const createDelegasiRequestSchema = z.object({
 export const createJurnalRequestSchema = z.object({
   delegasiId: z.string().trim().min(1),
   tanggal: z.union([z.string().datetime(), z.string().min(1)]),
-  kegiatan: z.string().trim().min(5),
-  jenisKegiatan: z.enum([
-    'KULTUM',
-    'MUASAROH',
-    'IMAM_TARAWIH',
-    'TPQ_MADIN',
-    'NGAJI_KUPING',
-    'KUPPUR_HAI',
-    'ZIARAH',
-    'BAKTIF_SOSIAL',
-    'KEGIATAN_LAINNYA'
-  ]),
-  lokasi: z.enum(['TITIK_MUKIM', 'TITIK_DAKWAH']),
-  jumlahJamaah: z.number().int().min(0).optional(),
-  catatan: z.string().trim().max(2000).optional(),
+  kultumDilaksanakan: z.boolean().optional(),
+  muasyarohDilaksanakan: z.boolean().optional(),
+  imamSubuh: z.boolean().optional(),
+  imamDzuhur: z.boolean().optional(),
+  imamAshar: z.boolean().optional(),
+  imamMaghrib: z.boolean().optional(),
+  imamIsya: z.boolean().optional(),
+  imamTarawihDilaksanakan: z.boolean().optional(),
+  mengajarTpqDilaksanakan: z.boolean().optional(),
+  ngajiKupingDilaksanakan: z.boolean().optional(),
+  kuliahSubuhDilaksanakan: z.boolean().optional(),
+  ziarahMakamDilaksanakan: z.boolean().optional(),
+  baktiSosialDilaksanakan: z.boolean().optional(),
+  adaKendala: z.boolean().optional(),
+  kultumIsi: z.string().trim().max(2000).optional(),
+  kultumCatatan: z.string().trim().max(2000).optional(),
+  muasyarohCatatan: z.string().trim().max(2000).optional(),
+  pelajaranTpq: z.string().trim().max(2000).optional(),
+  ngajiKupingMateri: z.string().trim().max(2000).optional(),
+  kulsubIsi: z.string().trim().max(2000).optional(),
+  kulsubCatatan: z.string().trim().max(2000).optional(),
+  ziarahCatatan: z.string().trim().max(2000).optional(),
+  baktiSosialCatatan: z.string().trim().max(2000).optional(),
+  kegiatanPositifLain: z.string().trim().max(2000).optional(),
+  kendalaCatatan: z.string().trim().max(2000).optional(),
+  catatanUmum: z.string().trim().max(2000).optional(),
+  kultumJumlahJamaah: z.number().int().min(0).optional(),
+  jumlahSantriTpq: z.number().int().min(0).optional(),
+  kulsubJumlahJamaah: z.number().int().min(0).optional(),
 })
 
 export const createLaporanSidakRequestSchema = z.object({
@@ -486,64 +556,4 @@ export const createDelegasiBasecampRequestSchema = z.object({
   tanggalMasuk: z.union([z.string().datetime(), z.string().min(1)]),
   tanggalKeluar: z.union([z.string().datetime(), z.string().min(1)]).optional(),
   keterangan: z.string().trim().max(2000).optional(),
-})
-
-// ============================================
-// LAPORAN 5 DTO
-// ============================================
-export const laporan5DtoSchema = z.object({
-  id: z.string(),
-  unitId: z.string().nullable(),
-  nomor: z.number().int(),
-  judul: z.string(),
-  isi: z.string(),
-  tanggal: z.string().datetime(),
-  status: z.enum(['DRAFT', 'DIKIRIM', 'DITERIMA', 'DITOLAK']),
-  createdById: z.string(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-})
-export type Laporan5Dto = z.infer<typeof laporan5DtoSchema>
-
-export function toLaporan5Dto(l: {
-  id: string
-  unitId: string | null
-  nomor: number
-  judul: string
-  isi: string
-  tanggal: Date
-  status: 'DRAFT' | 'DIKIRIM' | 'DITERIMA' | 'DITOLAK'
-  createdById: string
-  createdAt: Date
-  updatedAt: Date
-}): Laporan5Dto {
-  return {
-    id: l.id,
-    unitId: l.unitId,
-    nomor: l.nomor,
-    judul: l.judul,
-    isi: l.isi,
-    tanggal: l.tanggal.toISOString(),
-    status: l.status,
-    createdById: l.createdById,
-    createdAt: l.createdAt.toISOString(),
-    updatedAt: l.updatedAt.toISOString(),
-  }
-}
-
-// ============================================
-// LAPORAN 5 REQUESTS
-// ============================================
-export const createLaporan5RequestSchema = z.object({
-  unitId: z.string().trim().optional(),
-  nomor: z.coerce.number().int().min(1).max(5),
-  judul: z.string().trim().min(5).max(200),
-  isi: z.string().trim().min(10),
-  tanggal: z.union([z.string().datetime(), z.string().min(1)]),
-  status: z.enum(['DRAFT', 'DIKIRIM', 'DITERIMA', 'DITOLAK']).optional(),
-})
-
-export const updateLaporan5StatusRequestSchema = z.object({
-  id: z.string().trim().min(1),
-  status: z.enum(['DRAFT', 'DIKIRIM', 'DITERIMA', 'DITOLAK']),
 })
