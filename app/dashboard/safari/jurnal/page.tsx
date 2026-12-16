@@ -21,33 +21,16 @@ export default async function SafariJurnalPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField label="Delegasi ID" name="delegasiId"><input name="delegasiId" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
             <FormField label="Tanggal" name="tanggal"><input name="tanggal" type="date" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="Jenis Kegiatan" name="jenisKegiatan">
-              <select name="jenisKegiatan" required defaultValue="" className="w-full rounded-md border bg-transparent px-3 py-2">
-                <option value="" disabled>Pilih jenis</option>
-                <option value="KULTUM">Kultum</option>
-                <option value="MUASAROH">Muasaroh</option>
-                <option value="IMAM_TARAWIH">Imam Tarawih</option>
-                <option value="TPQ_MADIN">TPQ/Madin</option>
-                <option value="NGAJI_KUPING">Ngaji Kuping</option>
-                <option value="KUPPUR_HAI">Kuppur Hai</option>
-                <option value="ZIARAH">Ziarah</option>
-                <option value="BAKTIF_SOSIAL">Bakti Sosial</option>
-                <option value="KEGIATAN_LAINNYA">Kegiatan Lainnya</option>
-              </select>
-            </FormField>
-            <FormField label="Lokasi" name="lokasi">
-              <select name="lokasi" required defaultValue="" className="w-full rounded-md border bg-transparent px-3 py-2">
-                <option value="" disabled>Pilih lokasi</option>
-                <option value="TITIK_MUKIM">Titik Mukim</option>
-                <option value="TITIK_DAKWAH">Titik Dakwah</option>
-              </select>
-            </FormField>
-            <FormField label="Jumlah Jamaah (ops.)" name="jumlahJamaah"><input name="jumlahJamaah" type="number" min="0" className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
+            <label className="flex items-center gap-2 text-sm"><input name="kultumDilaksanakan" type="checkbox" className="w-4 h-4" /> Kultum dilaksanakan</label>
+            <FormField label="Isi kultum (ops.)" name="kultumIsi"><input name="kultumIsi" className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
+            <FormField label="Jumlah jamaah kultum (ops.)" name="kultumJumlahJamaah"><input name="kultumJumlahJamaah" type="number" min="0" className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
+            <label className="flex items-center gap-2 text-sm"><input name="imamSubuh" type="checkbox" className="w-4 h-4" /> Imam Subuh</label>
+            <label className="flex items-center gap-2 text-sm"><input name="imamDzuhur" type="checkbox" className="w-4 h-4" /> Imam Dzuhur</label>
+            <label className="flex items-center gap-2 text-sm"><input name="imamAshar" type="checkbox" className="w-4 h-4" /> Imam Ashar</label>
+            <label className="flex items-center gap-2 text-sm"><input name="imamMaghrib" type="checkbox" className="w-4 h-4" /> Imam Maghrib</label>
+            <label className="flex items-center gap-2 text-sm"><input name="imamIsya" type="checkbox" className="w-4 h-4" /> Imam Isya</label>
             <div className="sm:col-span-2">
-              <FormField label="Kegiatan" name="kegiatan"><textarea name="kegiatan" required rows={3} className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            </div>
-            <div className="sm:col-span-2">
-              <FormField label="Catatan (ops.)" name="catatan"><textarea name="catatan" rows={2} className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
+              <FormField label="Catatan umum (ops.)" name="catatanUmum"><textarea name="catatanUmum" rows={2} className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
             </div>
           </div>
         </ActionForm>
@@ -58,15 +41,14 @@ export default async function SafariJurnalPage() {
         {rows.length === 0 ? <EmptyState title="Belum ada jurnal" /> : (
           <div className="overflow-x-auto rounded-lg border">
             <table className="w-full text-sm">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-3">Tanggal</th><th className="p-3">Delegasi</th><th className="p-3">Jenis</th><th className="p-3">Lokasi</th><th className="p-3">Kegiatan</th></tr></thead>
+              <thead className="bg-muted/50 text-left"><tr><th className="p-3">Tanggal</th><th className="p-3">Delegasi</th><th className="p-3">Kultum</th><th className="p-3">Isi Kultum</th></tr></thead>
               <tbody>
                 {rows.map((j) => (
                   <tr key={j.id} className="border-t">
                     <td className="p-3">{new Date(j.tanggal).toLocaleDateString('id-ID')}</td>
                     <td className="p-3 font-mono text-xs">{j.delegasiId}</td>
-                    <td className="p-3">{j.jenisKegiatan}</td>
-                    <td className="p-3">{j.lokasi}</td>
-                    <td className="p-3">{j.kegiatan}</td>
+                    <td className="p-3">{j.kultumDilaksanakan ? 'Ya' : 'Tidak'}</td>
+                    <td className="p-3">{j.kultumIsi ?? '—'}</td>
                   </tr>
                 ))}
               </tbody>

@@ -29,11 +29,6 @@ export {
   createBasecampRecord,
   createDelegasiBasecampRecord,
   listDelegasiBasecampByDelegasi,
-  // Laporan 5
-  listLaporan5,
-  getLaporan5ById,
-  createLaporan5Record,
-  updateLaporan5StatusRecord,
   // Public listing functions for presentation layer
   listAllTitikMukimPublic,
   listAllTitikDakwahPublic,
@@ -45,6 +40,5 @@ export {
   listAllLaporanSidakPublic,
   listAllMediatorPublic,
   listAllBasecampPublic,
-  listAllLaporan5Public,
   type SafariActor,
 } from '@/modules/safari/infrastructure/safari.service'

@@ -25,7 +25,6 @@ export interface SafariDashboardData {
     totalDelegasi: number;
     totalTitikMukim: number;
     totalTitikDakwah: number;
-    totalLaporan5: number;
     jurnalPendingApproval: number;
     jurnalToday: number;
   };

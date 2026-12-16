@@ -8,7 +8,7 @@ const TENANT_TABLES = [
   'DaerahBinaan', 'DelegasiSafari', 'EvaluasiInduk', 'EvaluasiKasus', 'KontenDakwah',
   'LaporanMingguan', 'Lembaga', 'Letter', 'Penugasan', 'PenugasanPesantren',
   'PermohonanGuruBantu', 'SekolahMitra',
-  'TitikMukim', 'TitikDakwah', 'Laporan5', 'JurnalHarianSafari', 'ApprovalJurnal',
+  'TitikMukim', 'TitikDakwah', 'JurnalHarianSafari', 'ApprovalJurnal',
   'LaporanSidak', 'DelegasiMediator', 'DelegasiBasecamp', 'Mediator', 'Basecamp',
   'LaporanSafariI', 'LaporanSafariII', 'LaporanSafariIII', 'LaporanSafariIV', 'LaporanSafariV', 'UserPanitia',
 ]
@@ -42,7 +42,9 @@ const TM2 = 'rls_verify_titik_mukim_2'  // unitId U2
 const TD1 = 'rls_verify_titik_dakwah_1' // unitId U1
 const TD2 = 'rls_verify_titik_dakwah_2' // unitId U2
 const DG1 = 'rls_verify_delegasi_a'     // unitId U1, userId USER_A
-const JR1 = 'rls_verify_jurnal_a'       // delegasi DG1
+const JR1 = 'rls_verify_jurnal_a'       // delegasi DG1 (user USER_A)
+const JR2 = 'rls_verify_jurnal_b'       // delegasi DG2 (panitia PAN1, user USER_B)
+const ABS = 'rls_verify_abs_user'       // role ADMIN_BIDANG_SAFARI (pengelola, bukan owner-sekretariat)
 // Panitia (ADR-018 PR-4): hierarki unit uji P0(PP) -> P1(PW) -> P2/P3(PC)
 const P0 = 'rls_verify_panitia_pp'
 const P1 = 'rls_verify_panitia_pw'
@@ -116,6 +118,13 @@ async function visibleDelegasiPanitia(tx: Tx, userId: string) {
   return rows.map((r) => r.id)
 }
 
+async function visibleJurnalId(tx: Tx, userId: string, scope: string, jurnalId: string) {
+  await setScope(tx, scope, null, userId)
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "JurnalHarianSafari" WHERE id = ${jurnalId}`
+  return rows.map((r) => r.id)
+}
+
 async function visibleJurnal(tx: Tx) {
   const rows = await tx.$queryRaw<{ id: string }[]>`
     SELECT id FROM "JurnalHarianSafari" WHERE id = ${JR1}`
@@ -184,8 +193,6 @@ async function main() {
         (${TD2}, 'TD 2', 'Alamat', 'Jawa Timur', 'Sidoarjo', 'Kec', 'Desa', ${U2}, now())`
       await tx.$executeRaw`INSERT INTO "DelegasiSafari"(id, "titikMukimId", "titikDakwahId", "userId", "namaLengkap", "noHp", "unitId", "updatedAt") VALUES
         (${DG1}, ${TM1}, ${TD1}, ${USER_A}, 'Delegasi A', '0812', ${U1}, now())`
-      await tx.$executeRaw`INSERT INTO "JurnalHarianSafari"(id, "delegasiId", tanggal, kegiatan, "jenisKegiatan", lokasi, "updatedAt") VALUES
-        (${JR1}, ${DG1}, now(), 'Kultum', 'KULTUM', 'TITIK_MUKIM', now())`
 
       // Fixture panitia (ADR-018 PR-4): insert sebagai pengelola agar lolos policy baru.
       await setScope(tx, 'PUSAT', null, MGR)
@@ -196,7 +203,8 @@ async function main() {
         (${PC1U}, 'rls-verify-pc1@test.invalid', 'RLS PC1', 'PC', 'ORGANIZATIONAL', now()),
         (${PC2U}, 'rls-verify-pc2@test.invalid', 'RLS PC2', 'PC', 'ORGANIZATIONAL', now()),
         (${PANU}, 'rls-verify-panitia@test.invalid', 'RLS Panitia', 'PANITIA_SAFARI_DAERAH', 'PERSONAL', now()),
-        (${PANU2}, 'rls-verify-panitia2@test.invalid', 'RLS Panitia 2', 'PANITIA_SAFARI_DAERAH', 'PERSONAL', now())`
+        (${PANU2}, 'rls-verify-panitia2@test.invalid', 'RLS Panitia 2', 'PANITIA_SAFARI_DAERAH', 'PERSONAL', now()),
+        (${ABS}, 'rls-verify-abs@test.invalid', 'RLS ABS', 'ADMIN_BIDANG_SAFARI', 'PERSONAL', now())`
       await tx.$executeRaw`INSERT INTO "UnitOrganisasi"(id, "namaUnit", "levelCode", "parentId", "updatedAt") VALUES
         (${P0}, 'RLS PP', 'RLS_TEST_PP', NULL, now()),
         (${P1}, 'RLS PW', 'RLS_TEST_PW', ${P0}, now()),
@@ -218,6 +226,9 @@ async function main() {
       await tx.$executeRaw`INSERT INTO "DelegasiSafari"(id, "titikMukimId", "titikDakwahId", "userId", "namaLengkap", "noHp", "unitId", "panitiaSafariDaerahId", "updatedAt") VALUES
         (${DG2}, ${TM1}, ${TD1}, ${USER_B}, 'Delegasi Pan1', '0813', ${P2}, ${PAN1}, now()),
         (${DG3}, ${TM2}, ${TD2}, ${USER_B}, 'Delegasi Pan2', '0814', ${P3}, ${PAN2}, now())`
+      await tx.$executeRaw`INSERT INTO "JurnalHarianSafari"(id, "delegasiId", tanggal, "kultumDilaksanakan", "updatedAt") VALUES
+        (${JR1}, ${DG1}, now(), true, now()),
+        (${JR2}, ${DG2}, now(), true, now())`
       await tx.$executeRaw`INSERT INTO "Basecamp"(id, nama, alamat, provinsi, kabupaten, kecamatan, "panitiaSafariDaerahId", "unitId", "updatedAt") VALUES
         (${BC1}, 'BC Pan1', 'Alamat', 'Jawa Timur', 'Kediri', 'Kec', ${PAN1}, ${P2}, now()),
         (${BC2}, 'BC Legacy', 'Alamat', 'Jawa Timur', 'Surabaya', 'Kec', NULL, NULL, now())`
@@ -379,21 +390,77 @@ async function main() {
       await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_mixed`
       check('LAPORAN1: mixed panitia/unit insert denied', lapMixed, 'denied')
 
-      // Akun panitia tidak boleh UPDATE status ke DITERIMA.
-      await tx.$executeRaw`SAVEPOINT sp_lap_pan_update_status`
-      const lapPanStatus = await tx.$executeRaw`UPDATE "LaporanSafariI" SET status = 'DITERIMA' WHERE id = ${LAP1}`
-        .then((n) => `updated:${n}`, (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
-      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_pan_update_status`
-      check('LAPORAN1: panitia acct cannot set DITERIMA', lapPanStatus, 'denied')
+      // Panitia terpetakan: UPDATE DRAFT miliknya boleh.
+      const lapPanUpdateDraft = await tx.$executeRaw`UPDATE "LaporanSafariI" SET "jumlahDelegasiWajib" = 3 WHERE id = ${LAP1}`
+      check('LAPORAN1: panitia acct can update own DRAFT', lapPanUpdateDraft, 1)
 
-      // Akun panitia tidak boleh UPDATE laporan berstatus DIKIRIM miliknya (LAP2 dibuat DIKIRIM; buat kasus milik PAN1 via insert sementara tidak praktis -> pakai LAP2 status DIKIRIM panitia lain: tetap 0)
-      const lapPanSent = await tx.$executeRaw`UPDATE "LaporanSafariI" SET "catatanPenerimaan" = 'x' WHERE id = ${LAP2}`
-      check('LAPORAN1: panitia acct cannot update DIKIRIM other', lapPanSent, 0)
+      // Panitia: DELETE laporan (DRAFT) ditolak (DELETE hanya pengelola untuk DRAFT).
+      const lapPanDelete = await tx.$executeRaw`DELETE FROM "LaporanSafariI" WHERE id = ${LAP1}`
+      check('LAPORAN1: panitia acct cannot delete DRAFT', lapPanDelete, 0)
 
-      // Pengelola boleh proses DIKIRIM -> DITERIMA lintas panitia.
+      // Panitia: kirim DRAFT -> DIKIRIM boleh (final).
+      const lapPanSend = await tx.$executeRaw`UPDATE "LaporanSafariI" SET status = 'DIKIRIM' WHERE id = ${LAP1}`
+      check('LAPORAN1: panitia acct can send DRAFT->DIKIRIM', lapPanSend, 1)
+
+      // Setelah DIKIRIM: UPDATE oleh panitia = 0 baris.
+      const lapSentUpdate = await tx.$executeRaw`UPDATE "LaporanSafariI" SET "jumlahDelegasiWajib" = 5 WHERE id = ${LAP1}`
+      check('LAPORAN1: sent report cannot be updated by panitia', lapSentUpdate, 0)
+
+      // Setelah DIKIRIM: UPDATE oleh pengelola juga 0 baris (policy USING status DRAFT;
+      // trigger BEFORE UPDATE adalah pengaman tambahan untuk jalur bypass — tidak tercapai via policy).
       await setScope(tx, 'PUSAT', null, MGR)
-      const mgrProcessed = await tx.$executeRaw`UPDATE "LaporanSafariI" SET status = 'DITERIMA', "catatanPenerimaan" = 'ok' WHERE id = ${LAP2}`
-      check('LAPORAN1: manager can process DIKIRIM->DITERIMA', mgrProcessed, 1)
+      const lapMgrUpdateSent = await tx.$executeRaw`UPDATE "LaporanSafariI" SET periode = 'hack' WHERE id = ${LAP1}`
+      check('LAPORAN1: sent report cannot be updated by manager', lapMgrUpdateSent, 0)
+      const lapMgrSoftDeleteSent = await tx.$executeRaw`UPDATE "LaporanSafariI" SET "deletedAt" = now() WHERE id = ${LAP1}`
+      check('LAPORAN1: sent report cannot be soft-deleted by manager', lapMgrSoftDeleteSent, 0)
+
+      // ADMIN_BIDANG_SAFARI tidak boleh DELETE laporan DIKIRIM.
+      await setScope(tx, 'UNIT', null, ABS)
+      const lapAbsDeleteSent = await tx.$executeRaw`DELETE FROM "LaporanSafariI" WHERE id = ${LAP1}`
+      check('LAPORAN1: ADMIN_BIDANG_SAFARI cannot delete DIKIRIM', lapAbsDeleteSent, 0)
+
+      // OWNER (safari_is_owner_sekretariat) boleh hard DELETE laporan DIKIRIM, lalu panitia isi ulang.
+      await setScope(tx, 'PUSAT', null, MGR)
+      const lapOwnerDeleteSent = await tx.$executeRaw`DELETE FROM "LaporanSafariI" WHERE id = ${LAP1}`
+      check('LAPORAN1: OWNER can hard-delete DIKIRIM', lapOwnerDeleteSent, 1)
+      await setScope(tx, 'UNIT', null, PANU)
+      await tx.$executeRaw`SAVEPOINT sp_lap_refill`
+      const lapRefill = await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, status, "createdById", "unitId", "updatedAt")
+        VALUES ('rls_verify_lap_refill', ${PAN1}, '2026-ramadan', 'DRAFT', ${PANU}, ${P2}, now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_refill`
+      check('LAPORAN1: panitia can refill after OWNER delete', lapRefill, 'inserted')
+
+      // Pengelola boleh DELETE laporan DRAFT.
+      await setScope(tx, 'PUSAT', null, MGR)
+      await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, status, "createdById", "unitId", "updatedAt")
+        VALUES ('rls_verify_lap_draft_del', ${PAN2}, '2026-uji-del', 'DRAFT', ${MGR}, ${P3}, now())`
+      const lapMgrDeleteDraft = await tx.$executeRaw`DELETE FROM "LaporanSafariI" WHERE id = 'rls_verify_lap_draft_del'`
+      check('LAPORAN1: manager can delete DRAFT', lapMgrDeleteDraft, 1)
+
+      // Unique (panitia, periode): insert kedua ditolak.
+      await tx.$executeRaw`SAVEPOINT sp_lap_unique`
+      const lapUnique = await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, status, "createdById", "unitId", "updatedAt")
+        VALUES ('rls_verify_lap_unique', ${PAN2}, '2026-ramadan', 'DRAFT', ${MGR}, ${P3}, now())`
+        .then(() => 'inserted', (error: unknown) => {
+          const code = (error as { meta?: { code?: string } })?.meta?.code
+          if (code === '23505') return 'unique-denied'
+          throw error
+        })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_unique`
+      check('LAPORAN1: duplicate (panitia,periode) rejected', lapUnique, 'unique-denied')
+
+      // Status di luar enum baru ditolak.
+      await tx.$executeRaw`SAVEPOINT sp_lap_enum`
+      const lapEnum = await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, status, "createdById", "unitId", "updatedAt")
+        VALUES ('rls_verify_lap_enum', ${PAN2}, '2026-enum', 'DITERIMA', ${MGR}, ${P3}, now())`
+        .then(() => 'inserted', (error: unknown) => {
+          const code = (error as { meta?: { code?: string } })?.meta?.code
+          if (code === '22P02') return 'enum-denied'
+          throw error
+        })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_enum`
+      check('LAPORAN1: legacy status value rejected', lapEnum, 'enum-denied')
 
       // PC1 tanpa UserPanitia: INSERT laporan unitnya sendiri ditolak.
       await setScope(tx, 'UNIT', null, PC1U)
@@ -472,6 +539,62 @@ async function main() {
       await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_bc_mgr_delete`
       check('BASECAMP: manager can delete legacy', bcMgrDelete, 'deleted:1')
 
+      // Jurnal (RLS ketat): delegasi sendiri boleh tulis jurnalnya.
+      await setScope(tx, 'SELF', null, USER_A)
+      check('JURNAL: delegasi sees own jurnal', await visibleJurnalId(tx, USER_A, 'SELF', JR1), [JR1])
+      await tx.$executeRaw`SAVEPOINT sp_jr_insert_own`
+      const jrInsertOwn = await tx.$executeRaw`INSERT INTO "JurnalHarianSafari"(id, "delegasiId", tanggal, "updatedAt")
+        VALUES ('rls_verify_jr_own', ${DG1}, now() + interval '1 day', now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_insert_own`
+      check('JURNAL: delegasi can insert own jurnal', jrInsertOwn, 'inserted')
+      await tx.$executeRaw`SAVEPOINT sp_jr_insert_other`
+      const jrInsertOther = await tx.$executeRaw`INSERT INTO "JurnalHarianSafari"(id, "delegasiId", tanggal, "updatedAt")
+        VALUES ('rls_verify_jr_other', ${DG2}, now(), now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_insert_other`
+      check('JURNAL: delegasi cannot insert other jurnal', jrInsertOther, 'denied')
+      await tx.$executeRaw`SAVEPOINT sp_jr_move`
+      const jrMove = await tx.$executeRaw`UPDATE "JurnalHarianSafari" SET "delegasiId" = ${DG2} WHERE id = ${JR1}`
+        .then((n) => `updated:${n}`, (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_move`
+      check('JURNAL: delegasi cannot move jurnal to other delegasi', jrMove, 'denied')
+      await tx.$executeRaw`SAVEPOINT sp_jr_update_own`
+      const jrUpdateOwn = await tx.$executeRaw`UPDATE "JurnalHarianSafari" SET "catatanUmum" = 'ok' WHERE id = ${JR1}`
+        .then((n) => `updated:${n}`, (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_update_own`
+      check('JURNAL: delegasi can update own jurnal', jrUpdateOwn, 'updated:1')
+
+      // Jurnal: panitia terpetakan hanya SELECT, tidak menulis.
+      check('JURNAL: panitia acct can read panitia jurnal', await visibleJurnalId(tx, PANU, 'UNIT', JR2), [JR2])
+      await setScope(tx, 'UNIT', null, PANU)
+      await tx.$executeRaw`SAVEPOINT sp_jr_pan_insert`
+      const jrPanInsert = await tx.$executeRaw`INSERT INTO "JurnalHarianSafari"(id, "delegasiId", tanggal, "updatedAt")
+        VALUES ('rls_verify_jr_pan', ${DG2}, now(), now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_pan_insert`
+      check('JURNAL: panitia acct cannot insert jurnal', jrPanInsert, 'denied')
+
+      // Jurnal: PC dalam cakupan unit SELECT boleh, tulis ditolak.
+      check('JURNAL: PC in scope can read jurnal', await visibleJurnalId(tx, PC1U, 'UNIT', JR2), [JR2])
+      await setScope(tx, 'UNIT', null, PC1U)
+      await tx.$executeRaw`SAVEPOINT sp_jr_pc_insert`
+      const jrPcInsert = await tx.$executeRaw`INSERT INTO "JurnalHarianSafari"(id, "delegasiId", tanggal, "updatedAt")
+        VALUES ('rls_verify_jr_pc', ${DG2}, now(), now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_pc_insert`
+      check('JURNAL: PC cannot insert jurnal', jrPcInsert, 'denied')
+
+      // Jurnal: pengelola semua.
+      await setScope(tx, 'PUSAT', null, MGR)
+      const jrMgrUpdate = await tx.$executeRaw`UPDATE "JurnalHarianSafari" SET "catatanUmum" = 'mgr' WHERE id = ${JR2}`
+      check('JURNAL: manager can update any jurnal', jrMgrUpdate, 1)
+      await tx.$executeRaw`SAVEPOINT sp_jr_mgr_delete`
+      const jrMgrDelete = await tx.$executeRaw`DELETE FROM "JurnalHarianSafari" WHERE id = ${JR2}`
+        .then((n) => `deleted:${n}`, (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_mgr_delete`
+      check('JURNAL: manager can delete jurnal', jrMgrDelete, 'deleted:1')
+
       // DelegasiSafari: panitia hanya mengelola delegasi panitianya.
       await setScope(tx, 'UNIT', null, PANU)
       await tx.$executeRaw`SAVEPOINT sp_dg_insert_other`
@@ -487,7 +610,7 @@ async function main() {
       check('DELEGASI: panitia acct cannot move delegasi to other panitia', dgMove, 'denied')
 
       throw ROLLBACK
-    }, { timeout: 30_000 })
+    }, { timeout: 120_000 })
   } catch (error) {
     if (error !== ROLLBACK) throw error
   }

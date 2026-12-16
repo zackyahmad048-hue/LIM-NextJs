@@ -21,14 +21,37 @@ export interface JurnalHarianSafariRecord {
   id: string
   delegasiId: string
   tanggal: Date
-  kegiatan: string
-  jenisKegiatan: 'KULTUM' | 'MUASAROH' | 'IMAM_TARAWIH' | 'TPQ_MADIN' | 'NGAJI_KUPING' | 'KUPPUR_HAI' | 'ZIARAH' | 'BAKTIF_SOSIAL' | 'KEGIATAN_LAINNYA'
-  lokasi: 'TITIK_MUKIM' | 'TITIK_DAKWAH'
-  jumlahJamaah: number | null
-  catatan: string | null
-  dikirimKePusat: boolean
-  tanggalDikirim: Date | null
-  dikirimOlehId: string | null
+  kultumDilaksanakan: boolean
+  muasyarohDilaksanakan: boolean
+  imamSubuh: boolean
+  imamDzuhur: boolean
+  imamAshar: boolean
+  imamMaghrib: boolean
+  imamIsya: boolean
+  imamTarawihDilaksanakan: boolean
+  mengajarTpqDilaksanakan: boolean
+  ngajiKupingDilaksanakan: boolean
+  kuliahSubuhDilaksanakan: boolean
+  ziarahMakamDilaksanakan: boolean
+  baktiSosialDilaksanakan: boolean
+  adaKendala: boolean
+  kultumIsi: string | null
+  kultumCatatan: string | null
+  muasyarohCatatan: string | null
+  pelajaranTpq: string | null
+  ngajiKupingMateri: string | null
+  kulsubIsi: string | null
+  kulsubCatatan: string | null
+  ziarahCatatan: string | null
+  baktiSosialCatatan: string | null
+  kegiatanPositifLain: string | null
+  kendalaCatatan: string | null
+  catatanUmum: string | null
+  kultumJumlahJamaah: number | null
+  jumlahSantriTpq: number | null
+  kulsubJumlahJamaah: number | null
+  createdById: string | null
+  deletedAt: Date | null
   createdAt: Date
   updatedAt: Date
 }
@@ -47,11 +70,35 @@ export interface CreateDelegasiData {
 export interface CreateJurnalData {
   delegasiId: string
   tanggal: Date
-  kegiatan: string
-  jenisKegiatan: 'KULTUM' | 'MUASAROH' | 'IMAM_TARAWIH' | 'TPQ_MADIN' | 'NGAJI_KUPING' | 'KUPPUR_HAI' | 'ZIARAH' | 'BAKTIF_SOSIAL' | 'KEGIATAN_LAINNYA'
-  lokasi: 'TITIK_MUKIM' | 'TITIK_DAKWAH'
-  jumlahJamaah?: number
-  catatan?: string
+  kultumDilaksanakan?: boolean
+  muasyarohDilaksanakan?: boolean
+  imamSubuh?: boolean
+  imamDzuhur?: boolean
+  imamAshar?: boolean
+  imamMaghrib?: boolean
+  imamIsya?: boolean
+  imamTarawihDilaksanakan?: boolean
+  mengajarTpqDilaksanakan?: boolean
+  ngajiKupingDilaksanakan?: boolean
+  kuliahSubuhDilaksanakan?: boolean
+  ziarahMakamDilaksanakan?: boolean
+  baktiSosialDilaksanakan?: boolean
+  adaKendala?: boolean
+  kultumIsi?: string
+  kultumCatatan?: string
+  muasyarohCatatan?: string
+  pelajaranTpq?: string
+  ngajiKupingMateri?: string
+  kulsubIsi?: string
+  kulsubCatatan?: string
+  ziarahCatatan?: string
+  baktiSosialCatatan?: string
+  kegiatanPositifLain?: string
+  kendalaCatatan?: string
+  catatanUmum?: string
+  kultumJumlahJamaah?: number
+  jumlahSantriTpq?: number
+  kulsubJumlahJamaah?: number
 }
 
 export interface DelegasiRepository {

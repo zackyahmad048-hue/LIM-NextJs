@@ -80,7 +80,6 @@ model User {
   articlesWritten             Article[]
   delegasiSafari              DelegasiSafari[]
   laporanSidak                LaporanSidak[]
-  jurnalHarianDikirim         JurnalHarianSafari[]   @relation("PengirimJurnal")
   penugasanSebagaiPengajar    PenugasanPesantren[]   @relation("PengajarPesantren")
   penugasanSebagaiKoordinator PenugasanPesantren[]   @relation("KoordinatorPesantren")
   penilaianPusat              UmpanBalikPusat[]
@@ -101,7 +100,6 @@ model User {
   lettersUpdated              Letter[]               @relation("LetterUpdater")
   riwayatDibuat               RiwayatPermohonan[]
   absensiHarian               AbsensiHarian[]
-  laporan5Dibuat              Laporan5[]             @relation("Laporan5Creator")
   delegasiSafariDibuat        DelegasiSafari[]       @relation("DelegasiSafariCreator")
   jurnalDibuat                JurnalHarianSafari[]   @relation("JurnalCreator")
   basecampDibuat              Basecamp[]             @relation("BasecampCreator")
@@ -212,7 +210,6 @@ model UnitOrganisasi {
   penugasanPesantren    PenugasanPesantren[]
   kontenDakwah          KontenDakwah[]
   daerahBinaan          DaerahBinaan[]
-  laporan5              Laporan5[]   @relation("Laporan5Unit")
   panitiaSafariDaerah   PanitiaSafariDaerah[]
   basecamp              Basecamp[]
   laporanSafariI        LaporanSafariI[]   @relation("LaporanSafariIUnit")
@@ -1077,18 +1074,6 @@ enum StatusPenugasanPesantren {
   EVALUASI_BURUK
 }
 
-enum JenisKegiatan {
-  KULTUM
-  MUASAROH
-  IMAM_TARAWIH
-  TPQ_MADIN
-  NGAJI_KUPING
-  KUPPUR_HAI
-  ZIARAH
-  BAKTIF_SOSIAL
-  KEGIATAN_LAINNYA
-}
-
 enum JenisMediator {
   PENGHUBUNG
   PENGANTAR
@@ -1110,11 +1095,6 @@ enum KategoriDelegasi {
   WAJIB
   NORMAL
   QODLO
-}
-
-enum LokasiKegiatan {
-  TITIK_MUKIM
-  TITIK_DAKWAH
 }
 
 enum TipeDakwah {
@@ -1237,16 +1217,6 @@ model JurnalHarianSafari {
   id              String @id @default(cuid())
   delegasiId      String
   tanggal         DateTime
-  kegiatan        String   @db.Text
-  jenisKegiatan   JenisKegiatan
-  lokasi          LokasiKegiatan
-  jumlahJamaah    Int?
-  catatan         String?  @db.Text
-
-  dikirimKePusat  Boolean @default(false)
-  tanggalDikirim  DateTime?
-  dikirimOlehId   String?
-
   // ADR-019 PR-6b: butir E-Jurnal (aditif; kolom lama dihapus di PR-6c)
   kultumDilaksanakan       Boolean @default(false)
   kultumIsi                String?
@@ -1284,7 +1254,6 @@ model JurnalHarianSafari {
   updatedAt       DateTime @updatedAt
 
   delegasi DelegasiSafari @relation(fields: [delegasiId], references: [id], onDelete: Cascade)
-  pengirim User? @relation("PengirimJurnal", fields: [dikirimOlehId], references: [id])
   dibuatOleh User? @relation("JurnalCreator", fields: [createdById], references: [id])
 
   @@unique([delegasiId, tanggal])
@@ -1331,31 +1300,11 @@ model LaporanSidak {
   @@index([penilaiId])
 }
 
-model Laporan5 {
-  id          String @id @default(cuid())
-  unitId      String?
-  nomor       Int    // 1, 2, 3, 4, 5
-  judul       String
-  isi         String @db.Text
-  tanggal     DateTime
-  status      StatusLaporan5 @default(DRAFT)
-  createdById String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  unit        UnitOrganisasi? @relation("Laporan5Unit", fields: [unitId], references: [id])
-  createdBy   User            @relation("Laporan5Creator", fields: [createdById], references: [id])
-
-  @@unique([unitId, nomor])
-  @@index([unitId])
-}
-
-// ADR-019 PR-6b: Laporan Safari I-V terstruktur (pengganti Laporan5 di PR-6c/6d).
 model LaporanSafariI {
   id                      String        @id @default(cuid())
   panitiaSafariDaerahId   String
   periode                 String
-  status                  StatusLaporan5 @default(DRAFT)
+  status                  StatusLaporanSafari @default(DRAFT)
   jumlahDelegasiWajib     Int           @default(0)
   jumlahDelegasiNonWajib  Int           @default(0)
   jumlahDelegasiQodlo     Int           @default(0)
@@ -1364,7 +1313,6 @@ model LaporanSafariI {
   titikDakwah             String?
   titikMukim              String?
   mckDanFasilitas         String?
-  catatanPenerimaan       String?
   createdById             String
   unitId                  String?
   deletedAt               DateTime?
@@ -1385,14 +1333,13 @@ model LaporanSafariII {
   id                             String        @id @default(cuid())
   panitiaSafariDaerahId          String
   periode                        String
-  status                         StatusLaporan5 @default(DRAFT)
+  status                         StatusLaporanSafari @default(DRAFT)
   cekKegiatanDelegasi            String?
   konsumsi                       String?
   kondisiEkonomiMasyarakat       String?
   sikapPerhatianPcPwHimasal      String?
   cekDataDelegasiDanMediator     String?
   sowanTokohMasyarakat           String?
-  catatanPenerimaan              String?
   createdById                    String
   unitId                         String?
   deletedAt                      DateTime?
@@ -1413,13 +1360,12 @@ model LaporanSafariIII {
   id                            String        @id @default(cuid())
   panitiaSafariDaerahId         String
   periode                       String
-  status                        StatusLaporan5 @default(DRAFT)
+  status                        StatusLaporanSafari @default(DRAFT)
   tingkatKeagamaanMasyarakat    String?
   teknisPemantauanPcPwBsr       String?
   partisipasiMasyarakat         String?
   perkembanganKegiatanDelegasi  String?
   muasyarahDanAnjangsana        String?
-  catatanPenerimaan             String?
   createdById                   String
   unitId                        String?
   deletedAt                     DateTime?
@@ -1440,13 +1386,12 @@ model LaporanSafariIV {
   id                            String        @id @default(cuid())
   panitiaSafariDaerahId         String
   periode                       String
-  status                        StatusLaporan5 @default(DRAFT)
+  status                        StatusLaporanSafari @default(DRAFT)
   laporanHasilSidak             String?
   tanggapanMasyarakat           String?
   tingkatDayaSerapMateri        String?
   perkembanganProgramPanitia    String?
   perkembanganMuasyarah         String?
-  catatanPenerimaan             String?
   createdById                   String
   unitId                        String?
   deletedAt                     DateTime?
@@ -1467,12 +1412,11 @@ model LaporanSafariV {
   id                              String        @id @default(cuid())
   panitiaSafariDaerahId           String
   periode                         String
-  status                          StatusLaporan5 @default(DRAFT)
+  status                          StatusLaporanSafari @default(DRAFT)
   teknisPenutupanDanPemulangan    String?
   validasiDataDelegasi            String?
   masukanDariMasyarakat           String?
   tindakLanjut                    String?
-  catatanPenerimaan               String?
   createdById                     String
   unitId                          String?
   deletedAt                       DateTime?
@@ -1489,11 +1433,10 @@ model LaporanSafariV {
   @@index([updatedAt])
 }
 
-enum StatusLaporan5 {
+
+enum StatusLaporanSafari {
   DRAFT
   DIKIRIM
-  DITERIMA
-  DITOLAK
 }
 
 enum JenisPondok {

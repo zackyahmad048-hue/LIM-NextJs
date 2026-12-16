@@ -1,4 +1,4 @@
-import { Prisma, type StatusDelegasiSafari, type StatusLaporan5 } from '@/generated/client'
+import { Prisma, type StatusDelegasiSafari } from '@/generated/client'
 import { prisma } from '@/lib/prisma'
 import { ApiError } from '@/lib/api/errors'
 import type { AuthzSubject } from '@/modules/authorization/domain/permissions'
@@ -225,13 +225,9 @@ export async function listJurnal(input: { page: number; limit: number; delegasiI
 }
 
 export async function createJurnalRecord(input: {
-  delegasiId: string; 
-  tanggal: string | Date; 
-  kegiatan: string; 
-  jenisKegiatan: 'KULTUM' | 'MUASAROH' | 'IMAM_TARAWIH' | 'TPQ_MADIN' | 'NGAJI_KUPING' | 'KUPPUR_HAI' | 'ZIARAH' | 'BAKTIF_SOSIAL' | 'KEGIATAN_LAINNYA';
-  lokasi: 'TITIK_MUKIM' | 'TITIK_DAKWAH';
-  jumlahJamaah?: number; 
-  catatan?: string
+  delegasiId: string;
+  tanggal: string | Date;
+  kultumDilaksanakan?: boolean; muasyarohDilaksanakan?: boolean; imamSubuh?: boolean; imamDzuhur?: boolean; imamAshar?: boolean; imamMaghrib?: boolean; imamIsya?: boolean; imamTarawihDilaksanakan?: boolean; mengajarTpqDilaksanakan?: boolean; ngajiKupingDilaksanakan?: boolean; kuliahSubuhDilaksanakan?: boolean; ziarahMakamDilaksanakan?: boolean; baktiSosialDilaksanakan?: boolean; adaKendala?: boolean; kultumIsi?: string; kultumCatatan?: string; muasyarohCatatan?: string; pelajaranTpq?: string; ngajiKupingMateri?: string; kulsubIsi?: string; kulsubCatatan?: string; ziarahCatatan?: string; baktiSosialCatatan?: string; kegiatanPositifLain?: string; kendalaCatatan?: string; catatanUmum?: string; kultumJumlahJamaah?: number; jumlahSantriTpq?: number; kulsubJumlahJamaah?: number
 }, actor: SafariActor) {
   assertCan(actor, 'create')
   if (actor.role !== 'DELEGASI_SAFARI_DAERAH') {
@@ -240,22 +236,45 @@ export async function createJurnalRecord(input: {
   const delegasi = await prisma.delegasiSafari.findFirst({ where: { id: input.delegasiId, userId: actor.userId } })
   if (!delegasi) throw new ApiError('FORBIDDEN', 'Anda tidak memiliki akses ke delegasi ini', 403)
   if (delegasi.status !== 'AKTIF') throw new ApiError('CONFLICT', 'Delegasi tidak aktif', 409)
-  
-  // Validasi tanggal jurnal: harus dalam rentang Ramadan (H-2 s.d. 23 Ramadan)
+
   const validasiTanggal = validasiTanggalRamadanCepat(new Date(input.tanggal))
   if (!validasiTanggal.valid) {
     throw new ApiError('VALIDATION_ERROR', validasiTanggal.error || 'Tanggal jurnal tidak valid', 422)
   }
-  
+
   return prisma.jurnalHarianSafari.create({
     data: {
       delegasiId: input.delegasiId,
       tanggal: new Date(input.tanggal),
-      kegiatan: input.kegiatan,
-      jenisKegiatan: input.jenisKegiatan,
-      lokasi: input.lokasi,
-      jumlahJamaah: input.jumlahJamaah,
-      catatan: input.catatan,
+      kultumDilaksanakan: input.kultumDilaksanakan ?? false,
+      muasyarohDilaksanakan: input.muasyarohDilaksanakan ?? false,
+      imamSubuh: input.imamSubuh ?? false,
+      imamDzuhur: input.imamDzuhur ?? false,
+      imamAshar: input.imamAshar ?? false,
+      imamMaghrib: input.imamMaghrib ?? false,
+      imamIsya: input.imamIsya ?? false,
+      imamTarawihDilaksanakan: input.imamTarawihDilaksanakan ?? false,
+      mengajarTpqDilaksanakan: input.mengajarTpqDilaksanakan ?? false,
+      ngajiKupingDilaksanakan: input.ngajiKupingDilaksanakan ?? false,
+      kuliahSubuhDilaksanakan: input.kuliahSubuhDilaksanakan ?? false,
+      ziarahMakamDilaksanakan: input.ziarahMakamDilaksanakan ?? false,
+      baktiSosialDilaksanakan: input.baktiSosialDilaksanakan ?? false,
+      adaKendala: input.adaKendala ?? false,
+      kultumIsi: input.kultumIsi,
+      kultumCatatan: input.kultumCatatan,
+      muasyarohCatatan: input.muasyarohCatatan,
+      pelajaranTpq: input.pelajaranTpq,
+      ngajiKupingMateri: input.ngajiKupingMateri,
+      kulsubIsi: input.kulsubIsi,
+      kulsubCatatan: input.kulsubCatatan,
+      ziarahCatatan: input.ziarahCatatan,
+      baktiSosialCatatan: input.baktiSosialCatatan,
+      kegiatanPositifLain: input.kegiatanPositifLain,
+      kendalaCatatan: input.kendalaCatatan,
+      catatanUmum: input.catatanUmum,
+      kultumJumlahJamaah: input.kultumJumlahJamaah,
+      jumlahSantriTpq: input.jumlahSantriTpq,
+      kulsubJumlahJamaah: input.kulsubJumlahJamaah,
     },
   })
 }
@@ -575,65 +594,4 @@ export async function listAllBasecampPublic(filter?: { provinsi?: string; kabupa
   if (filter?.provinsi) where.provinsi = filter.provinsi
   if (filter?.kabupaten) where.kabupaten = filter.kabupaten
   return prisma.basecamp.findMany({ where, orderBy: { createdAt: 'desc' } })
-}
-
-// ============================================
-// LAPORAN 5 (I-V)
-// ============================================
-export async function listLaporan5(input: { page: number; limit: number; unitId?: string; status?: string }, actor: SafariActor) {
-  assertCan(actor, 'read')
-  const where: Prisma.Laporan5WhereInput = {}
-  if (input.unitId) where.unitId = input.unitId
-  if (input.status) where.status = input.status as StatusLaporan5
-  const unitId = unitIdOf(actor)
-  if (actor.role === 'PANITIA_SAFARI_DAERAH' && unitId) {
-    where.unitId = unitId
-  }
-  const [items, total] = await Promise.all([
-    prisma.laporan5.findMany({ where, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { nomor: 'asc' } }),
-    prisma.laporan5.count({ where }),
-  ])
-  return { items, total }
-}
-
-export async function getLaporan5ById(id: string, actor: SafariActor) {
-  assertCan(actor, 'read')
-  const item = await prisma.laporan5.findUnique({ where: { id } })
-  if (!item) throw new ApiError('NOT_FOUND', 'Laporan 5 tidak ditemukan', 404)
-  return item
-}
-
-export async function createLaporan5Record(input: {
-  unitId?: string; nomor: number; judul: string; isi: string; tanggal: string | Date; status?: 'DRAFT' | 'DIKIRIM' | 'DITERIMA' | 'DITOLAK'
-}, actor: SafariActor) {
-  assertCan(actor, 'create')
-  if (!['PANITIA_SAFARI_DAERAH', 'OWNER', 'ADMIN_BIDANG_SAFARI'].includes(actor.role)) {
-    throw new ApiError('FORBIDDEN', 'Anda tidak memiliki izin membuat laporan 5', 403)
-  }
-  const unitId = input.unitId || unitIdOf(actor)
-  if (!unitId) throw new ApiError('VALIDATION_ERROR', 'Unit organisasi tidak ditemukan', 422)
-
-  // Check if report number already exists for this unit
-  const existing = await prisma.laporan5.findUnique({ where: { unitId_nomor: { unitId, nomor: input.nomor } } })
-  if (existing) throw new ApiError('CONFLICT', `Laporan nomor ${input.nomor} sudah ada untuk unit ini`, 409)
-
-  return prisma.laporan5.create({ data: { ...input, unitId, createdById: actor.userId, status: input.status || 'DRAFT', tanggal: new Date(input.tanggal) } })
-}
-
-export async function updateLaporan5StatusRecord(input: { id: string; status: 'DRAFT' | 'DIKIRIM' | 'DITERIMA' | 'DITOLAK' }, actor: SafariActor) {
-  assertCan(actor, 'update')
-  if (!['OWNER', 'ADMIN_BIDANG_SAFARI'].includes(actor.role)) {
-    throw new ApiError('FORBIDDEN', 'Hanya Pusat yang dapat mengubah status laporan', 403)
-  }
-  const existing = await prisma.laporan5.findUnique({ where: { id: input.id } })
-  if (!existing) throw new ApiError('NOT_FOUND', 'Laporan tidak ditemukan', 404)
-  return prisma.laporan5.update({ where: { id: input.id }, data: { status: input.status } })
-}
-
-// Public listings
-export async function listAllLaporan5Public(filter?: { unitId?: string; status?: string }) {
-  const where: Prisma.Laporan5WhereInput = {}
-  if (filter?.unitId) where.unitId = filter.unitId
-  if (filter?.status) where.status = filter.status as StatusLaporan5
-  return prisma.laporan5.findMany({ where, orderBy: { nomor: 'asc' } })
 }
