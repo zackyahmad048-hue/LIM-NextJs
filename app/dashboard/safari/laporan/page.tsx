@@ -5,7 +5,7 @@ import { withModuleGuard, getSession } from '@/lib/auth'
 import { isPanitiaManager, isOwnerOrSekretariat } from '@/modules/authorization/domain/permissions'
 import { listLaporanSafari } from '@/modules/safari/presentation/queries/list-laporan-safari.query'
 import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
-import { getUserPanitiaId } from '@/modules/safari/presentation/queries/get-user-panitia.query'
+import { getUserPanitia } from '@/modules/safari/presentation/queries/get-user-panitia.query'
 import { LaporanForm } from '@/modules/safari/presentation/components/laporan-form'
 import { LaporanStatusActions } from '@/modules/safari/presentation/components/laporan-status-actions'
 import { isJenisLaporanSafari } from '@/modules/safari/domain/laporan-safari.schema'
@@ -25,28 +25,27 @@ export default async function SafariLaporanPage({
 
   const data = await withModuleGuard('safari', 'read', async () => {
     const actor = { userId: session!.user.id, isPanitiaManager: manager }
-    const [list, panitiaRows, userPanitiaId] = await Promise.all([
+    const [list, panitiaRows, userPanitia] = await Promise.all([
       listLaporanSafari(jenis, { page: 1, limit: 50 }),
       manager ? listPanitiaSafariDaerah(actor, { status: 'aktif' }) : Promise.resolve([]),
-      !manager ? getUserPanitiaId(session!.user.id) : Promise.resolve(null),
+      !manager ? getUserPanitia(session!.user.id) : Promise.resolve(null),
     ])
-    return { list, panitiaRows, userPanitiaId }
+    return { list, panitiaRows, userPanitia }
   })
   if (data === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
 
-  const { list, panitiaRows, userPanitiaId } = data
-  const panitiaById = new Map(panitiaRows.map((p) => [p.id, p]))
+  const { list, panitiaRows, userPanitia } = data
+  const userPanitiaId = userPanitia?.id ?? null
+  // Kode committees milik aktor ikut dipetakan supaya kolom tabel tidak menampilkan id mentah.
+  const kodePanitia = new Map(panitiaRows.map((p) => [p.id, p.kodeIndeks]))
+  if (userPanitia?.kodeIndeks) kodePanitia.set(userPanitia.id, userPanitia.kodeIndeks)
   const editing = params.edit ? list.rows.find((r) => r.id === params.edit && r.status === 'DRAFT') : undefined
 
   const canForm = manager || (session?.user.role === 'PANITIA_SAFARI_DAERAH' && !!userPanitiaId)
   /** Baris milik panitia aktor saja (bukan seluruh unit) boleh diubah/dikirim. */
   const canManageRow = (panitiaId: string) => manager || (!!userPanitiaId && userPanitiaId === panitiaId)
 
-  const getPanitiaKode = (panitiaId: string) => {
-    if (manager) return panitiaById.get(panitiaId)?.kodeIndeks ?? panitiaId
-    if (userPanitiaId === panitiaId) return panitiaById.get(panitiaId)?.kodeIndeks ?? panitiaId
-    return panitiaId
-  }
+  const getPanitiaKode = (panitiaId: string) => kodePanitia.get(panitiaId) ?? panitiaId
 
   return (
     <div className="space-y-8">

@@ -1,20 +1,62 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import {
+  bersihkanFixtureRun,
+  cariUserByEmail,
+  dbTersedia,
+  hapusLaporanPeriode,
+  hapusJurnalPada,
+  lepasTautanPengguna,
+  pastikanDelegasi,
+  pastikanPanitia,
+} from './safari-db'
 
-// E2E Safari (model main, ADR-018 PR-6). Butuh akun fixture OWNER.
-// Dilewati bila env tidak disetel.
+// E2E Safari (ADR-019 PR-6c-2; standar issue #45): satu file per domain,
+// fixture DB dengan prefix unik per run, cleanup di afterAll.
+// Spec yang menulis DB hanya jalan bila E2E_ALLOW_DB_WRITE=1 dan DATABASE_URL
+// menunjuk branch uji (bukan koneksi production di .env lokal).
+
+const PERIODE_LAPORAN = '2099H'
+// Tanggal 2026-02-20 berada dalam rentang jurnal Ramadhan 1447 H dan sudah lewat,
+// sehingga lolos validasi tanggal (tidak boleh di masa depan).
+const TANGGAL_JURNAL = '2026-02-20'
+
+/** Id committee fixture run ini (dipilih di form laporan/akun panitia). */
+let committeeFixtureId = ''
+
+async function login(page: Page, email: string, password: string) {
+  await page.goto('/login')
+  await page.locator('input#email').fill(email)
+  await page.locator('input#password').fill(password)
+  await page.getByRole('button', { name: 'Masuk', exact: true }).click()
+  await page.waitForURL(/\/dashboard/, { timeout: 30_000 }).catch(() => {})
+  if (!page.url().includes('/dashboard')) test.skip(true, `Login ${email} gagal (cek env E2E_*)`)
+}
+
+async function pilihPanitia(page: Page, committeeId: string) {
+  const panitiaSelect = page.locator('select[name="panitiaSafariDaerahId"]')
+  const opsi = panitiaSelect.locator(`option[value="${committeeId}"]`)
+  if ((await opsi.count()) === 0) test.skip(true, 'Committee fixture tidak ada di daftar')
+  await panitiaSelect.selectOption(committeeId)
+}
+
+test.afterAll(async () => {
+  if (!dbTersedia()) return
+  await bersihkanFixtureRun(PERIODE_LAPORAN)
+})
 
 test.describe('Safari Ramadan (main)', () => {
   test.use({ baseURL: process.env.PW_BASE_URL || 'http://localhost:3000' })
+  // Dev server (Turbopack) lambat pada compile pertama.
+  test.setTimeout(120_000)
+
+  const ownerEmail = process.env.E2E_OWNER_EMAIL ?? 'owner@lim.or.id'
+  const ownerPassword = process.env.E2E_OWNER_PASSWORD ?? 'owner123'
+
+  // Butuh login -> butuh DB (session). Tanpa DB (mis. job CI e2e-smoke) spec di-skip.
+  test.skip(!dbTersedia(), 'Butuh DB uji: E2E_ALLOW_DB_WRITE=1 + DATABASE_URL branch uji')
 
   test.beforeEach(async ({ page }) => {
-    const ownerEmail = process.env.E2E_OWNER_EMAIL ?? 'owner@lim.or.id'
-    const ownerPassword = process.env.E2E_OWNER_PASSWORD ?? 'owner123'
-    await page.goto('/login')
-    await page.locator('input#email').fill(ownerEmail)
-    await page.locator('input#password').fill(ownerPassword)
-    await page.getByRole('button', { name: 'Masuk', exact: true }).click()
-    await page.waitForURL(/\/dashboard/, { timeout: 30_000 }).catch(() => {})
-    if (!page.url().includes('/dashboard')) test.skip(true, 'Login OWNER gagal (cek env E2E_OWNER_*)')
+    await login(page, ownerEmail, ownerPassword)
   })
 
   test('redirect fresh ke safari kanonis', async ({ page }) => {
@@ -31,5 +73,190 @@ test.describe('Safari Ramadan (main)', () => {
 
     await page.goto('/dashboard/safari/laporan5')
     await expect(page).toHaveURL(/\/dashboard\/safari\/?$/, { timeout: 30_000 })
+  })
+})
+
+test.describe('Safari Laporan (OWNER)', () => {
+  test.use({ baseURL: process.env.PW_BASE_URL || 'http://localhost:3000' })
+  // Dev server (Turbopack) lambat pada compile pertama.
+  test.setTimeout(120_000)
+  test.describe.configure({ mode: 'serial' })
+
+  const ownerEmail = process.env.E2E_OWNER_EMAIL ?? 'owner@lim.or.id'
+  const ownerPassword = process.env.E2E_OWNER_PASSWORD ?? 'owner123'
+
+  test.skip(!dbTersedia(), 'Butuh DB uji: E2E_ALLOW_DB_WRITE=1 + DATABASE_URL branch uji')
+
+  test.beforeEach(async ({ page }) => {
+    await hapusLaporanPeriode(PERIODE_LAPORAN)
+    committeeFixtureId = (await pastikanPanitia()).id
+
+    page.on('dialog', (dialog) => dialog.accept())
+    await login(page, ownerEmail, ownerPassword)
+  })
+
+  test('draft → kirim → tombol Ubah hilang → hapus terkirim butuh alasan ≥ 10 karakter', async ({ page }) => {
+    await page.goto('/dashboard/safari/laporan?jenis=I')
+    await expect(page.getByRole('heading', { name: 'Safari Ramadan: Laporan' })).toBeVisible()
+
+    // Pengelola wajib memilih panitia fixture (agar cleanup hanya menyentuh baris fixture).
+    await pilihPanitia(page, committeeFixtureId)
+
+    await page.locator('input[name="periode"]').fill(PERIODE_LAPORAN)
+    await page.locator('input[name="jumlahDelegasiWajib"]').fill('10')
+    await page.locator('input[name="jumlahDelegasiNonWajib"]').fill('5')
+    await page.locator('input[name="jumlahDelegasiQodlo"]').fill('2')
+    await page.locator('input[name="teknisPemberangkatan"]').fill('Teknis pemberangkatan lancar')
+    await page.locator('input[name="lokasiSafariDakwah"]').fill('Masjid Al-Ikhlas')
+    await page.locator('input[name="titikDakwah"]').fill('Titik dakwah 1')
+    await page.locator('input[name="titikMukim"]').fill('Titik mukim 1')
+    await page.locator('input[name="mckDanFasilitas"]').fill('MCK memadai')
+
+    await page.getByRole('button', { name: 'Simpan Draft' }).click()
+    await expect(page.getByText('Berhasil disimpan.')).toBeVisible({ timeout: 20_000 })
+
+    const baris = page.locator('tr', { hasText: PERIODE_LAPORAN })
+    await expect(baris).toBeVisible({ timeout: 20_000 })
+    await expect(baris.getByRole('cell', { name: 'Draft', exact: true })).toBeVisible()
+
+    // Kirim laporan.
+    await baris.getByRole('button', { name: 'Kirim' }).click()
+    await expect(baris.getByRole('cell', { name: 'Terkirim', exact: true })).toBeVisible({ timeout: 20_000 })
+    await expect(baris.getByRole('link', { name: 'Ubah' })).toHaveCount(0)
+
+    // Alasan < 10 karakter ditahan validasi browser: baris tetap terkirim.
+    await baris.locator('input[name="alasan"]').fill('salah')
+    await baris.getByRole('button', { name: 'Hapus Terkirim' }).click()
+    await expect(baris.getByRole('cell', { name: 'Terkirim', exact: true })).toBeVisible()
+
+    // Alasan >= 10 karakter: laporan terhapus.
+    await baris.locator('input[name="alasan"]').fill('salah kirim periode laporan')
+    await baris.getByRole('button', { name: 'Hapus Terkirim' }).click()
+    await expect(page.locator('tr', { hasText: PERIODE_LAPORAN })).toHaveCount(0, { timeout: 20_000 })
+  })
+})
+
+test.describe('Safari Jurnal (Delegasi & Pengelola)', () => {
+  test.use({ baseURL: process.env.PW_BASE_URL || 'http://localhost:3000' })
+  // Dev server (Turbopack) lambat pada compile pertama.
+  test.setTimeout(120_000)
+  test.describe.configure({ mode: 'serial' })
+
+  const delegasiEmail = process.env.E2E_DELEGASI_EMAIL
+  const delegasiPassword = process.env.E2E_DELEGASI_PASSWORD
+  const ownerEmail = process.env.E2E_OWNER_EMAIL
+  const ownerPassword = process.env.E2E_OWNER_PASSWORD
+
+  const configured = Boolean(delegasiEmail && delegasiPassword && ownerEmail && ownerPassword)
+
+  test.skip(!configured || !dbTersedia(), 'Butuh DB uji + akun fixture (E2E_DELEGASI_*, E2E_OWNER_*)')
+
+  test('delegasi: jurnal TPQ terkirim, tanggal sama ditolak, tombol Perbaiki tidak ada', async ({ page }) => {
+    // Bersihkan jurnal lama pada tanggal yang sama agar spec bisa dijalankan ulang.
+    const user = await cariUserByEmail(delegasiEmail!)
+    if (!user) throw new Error(`User ${delegasiEmail} tidak ada di DB`)
+    await pastikanDelegasi(user.id)
+    await hapusJurnalPada(user.id, TANGGAL_JURNAL)
+
+    await login(page, delegasiEmail!, delegasiPassword!)
+    await page.goto('/dashboard/safari/jurnal')
+    await expect(page.getByRole('heading', { name: 'Safari Ramadan: Jurnal Harian' })).toBeVisible()
+
+    await page.locator('input[name="tanggal"]').fill(TANGGAL_JURNAL)
+    await page.locator('input[name="mengajarTpqDilaksanakan"]').check()
+    await page.locator('input[name="jumlahSantriTpq"]').fill('15')
+    await page.locator('textarea[name="pelajaranTpq"]').fill('Hafalan juz 30')
+    await page.getByRole('button', { name: 'Kirim Jurnal' }).click()
+    await expect(page.getByText('Berhasil disimpan.')).toBeVisible({ timeout: 20_000 })
+
+    // Jurnal kedua pada tanggal sama -> CONFLICT.
+    await page.locator('input[name="tanggal"]').fill(TANGGAL_JURNAL)
+    await page.locator('input[name="mengajarTpqDilaksanakan"]').check()
+    await page.locator('input[name="jumlahSantriTpq"]').fill('20')
+    await page.locator('textarea[name="pelajaranTpq"]').fill('Hafalan juz 29')
+    await page.getByRole('button', { name: 'Kirim Jurnal' }).click()
+    await expect(page.getByText('Jurnal tanggal ini sudah terkirim')).toBeVisible({ timeout: 20_000 })
+
+    // Delegasi tidak boleh memperbaiki jurnal.
+    await expect(page.getByRole('link', { name: 'Perbaiki' })).toHaveCount(0)
+  })
+
+  test('pengelola: dapat membuka form perbaiki jurnal', async ({ page }) => {
+    await login(page, ownerEmail!, ownerPassword!)
+    await page.goto('/dashboard/safari/jurnal')
+    await expect(page.getByRole('heading', { name: 'Safari Ramadan: Jurnal Harian' })).toBeVisible()
+
+    const editLink = page.getByRole('link', { name: 'Perbaiki' }).first()
+    if ((await editLink.count()) === 0) test.skip(true, 'Belum ada jurnal di DB (butuh fixture)')
+    await editLink.click()
+    await expect(page.getByRole('button', { name: 'Simpan Perbaikan' })).toBeVisible({ timeout: 20_000 })
+  })
+})
+
+test.describe('Safari Akun Panitia', () => {
+  test.use({ baseURL: process.env.PW_BASE_URL || 'http://localhost:3000' })
+  // Dev server (Turbopack) lambat pada compile pertama.
+  test.setTimeout(120_000)
+  test.describe.configure({ mode: 'serial' })
+
+  const ownerEmail = process.env.E2E_OWNER_EMAIL
+  const ownerPassword = process.env.E2E_OWNER_PASSWORD
+  const adminEmail = process.env.E2E_ADMIN_EMAIL
+  const adminPassword = process.env.E2E_ADMIN_PASSWORD
+  const absEmail = process.env.E2E_ABS_EMAIL
+  const absPassword = process.env.E2E_ABS_PASSWORD
+  const panitiaUserId = process.env.E2E_PANITIA_USER_ID
+
+  const configured = Boolean(
+    ownerEmail && ownerPassword && adminEmail && adminPassword && absEmail && absPassword && panitiaUserId,
+  )
+
+  test.skip(!configured || !dbTersedia(), 'Butuh DB uji + fixture akun (E2E_OWNER_*, E2E_ADMIN_*, E2E_ABS_*, E2E_PANITIA_USER_ID)')
+
+  test.beforeEach(async () => {
+    committeeFixtureId = (await pastikanPanitia()).id
+    // Starting clean: akun panitia harus belum tertaut ke committee fixture.
+    const user = await cariUserByEmail(process.env.E2E_PANITIA_EMAIL ?? '')
+    if (user) await lepasTautanPengguna(user.id)
+    else await lepasTautanPengguna(panitiaUserId!)
+  })
+
+  test('OWNER bisa tautkan & lepas akun panitia', async ({ page }) => {
+    page.on('dialog', (dialog) => dialog.accept())
+    await login(page, ownerEmail!, ownerPassword!)
+    await page.goto('/dashboard/safari/akun-panitia')
+    await expect(page.getByRole('heading', { name: 'Akun Panitia Safari' })).toBeVisible()
+
+    await pilihPanitia(page, committeeFixtureId)
+    await page.locator('input[name="userId"][required]').fill(panitiaUserId!)
+    await page.getByRole('button', { name: 'Tautkan' }).click()
+    await expect(page.getByText('Berhasil disimpan.')).toBeVisible({ timeout: 20_000 })
+
+    const baris = page.locator('tr', { hasText: panitiaUserId! })
+    await expect(baris).toBeVisible({ timeout: 10_000 })
+    await baris.getByRole('button', { name: 'Lepas' }).click()
+    await expect(page.locator('tr', { hasText: panitiaUserId! })).toHaveCount(0, { timeout: 20_000 })
+  })
+
+  test('ADMIN_SEKRETARIAT bisa tautkan & lepas akun panitia', async ({ page }) => {
+    page.on('dialog', (dialog) => dialog.accept())
+    await login(page, adminEmail!, adminPassword!)
+    await page.goto('/dashboard/safari/akun-panitia')
+    await expect(page.getByRole('heading', { name: 'Akun Panitia Safari' })).toBeVisible()
+
+    await pilihPanitia(page, committeeFixtureId)
+    await page.locator('input[name="userId"][required]').fill(panitiaUserId!)
+    await page.getByRole('button', { name: 'Tautkan' }).click()
+    await expect(page.getByText('Berhasil disimpan.')).toBeVisible({ timeout: 20_000 })
+
+    const baris = page.locator('tr', { hasText: panitiaUserId! })
+    await baris.getByRole('button', { name: 'Lepas' }).click()
+    await expect(page.locator('tr', { hasText: panitiaUserId! })).toHaveCount(0, { timeout: 20_000 })
+  })
+
+  test('ADMIN_BIDANG_SAFARI tidak dapat mengelola tautan akun panitia', async ({ page }) => {
+    await login(page, absEmail!, absPassword!)
+    await page.goto('/dashboard/safari/akun-panitia')
+    await expect(page.getByText('Tidak ada akses')).toBeVisible({ timeout: 20_000 })
   })
 })

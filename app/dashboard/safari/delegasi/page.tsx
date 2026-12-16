@@ -8,7 +8,7 @@ import { withModuleGuard, getSession } from '@/lib/auth'
 import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { listDelegasiSafariPage } from '@/modules/safari/presentation/queries/list-delegasi-safari.query'
 import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
-import { getUserPanitiaId } from '@/modules/safari/presentation/queries/get-user-panitia.query'
+import { getUserPanitia } from '@/modules/safari/presentation/queries/get-user-panitia.query'
 import { createDelegasiAction } from '@/modules/safari/presentation/actions/create-delegasi.action'
 import { updateDelegasiAction } from '@/modules/safari/presentation/actions/update-delegasi.action'
 import { softDeleteDelegasiAction } from '@/modules/safari/presentation/actions/soft-delete-delegasi.action'
@@ -27,33 +27,38 @@ export default async function SafariDelegasiPage({
   const manager = session ? isPanitiaManager(session.user.role) : false
 
   const data = await withModuleGuard('safari', 'read', async () => {
-    const [list, panitiaRows, userPanitiaId] = await Promise.all([
+    const [list, panitiaRows, userPanitia] = await Promise.all([
       listDelegasiSafariPage({ page: 1, limit: 100 }),
       manager
         ? listPanitiaSafariDaerah({ userId: session!.user.id, isPanitiaManager: true }, { status: 'aktif' })
         : Promise.resolve([]),
-      !manager ? getUserPanitiaId(session!.user.id) : Promise.resolve(null),
+      !manager ? getUserPanitia(session!.user.id) : Promise.resolve(null),
     ])
-    return { list, panitiaRows, userPanitiaId }
+    return { list, panitiaRows, userPanitia }
   })
   if (data === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
 
   const rows = data.list.rows
-  const panitiaById = new Map(data.panitiaRows.map((p) => [p.id, p]))
   const panitiaOptions = data.panitiaRows.map((p) => ({ id: p.id, label: `${p.kodeIndeks} — ${p.nama}` }))
-  const userPanitiaId = data.userPanitiaId
+  const userPanitiaId = data.userPanitia?.id ?? null
+  // Kode committees milik aktor ikut dipetakan supaya kolom tabel tidak menampilkan id mentah.
+  const kodePanitia = new Map(data.panitiaRows.map((p) => [p.id, p.kodeIndeks]))
+  if (data.userPanitia?.kodeIndeks) kodePanitia.set(data.userPanitia.id, data.userPanitia.kodeIndeks)
 
   const canManageDelegasi = (d: typeof rows[number]) =>
     manager || (!!userPanitiaId && d.panitiaSafariDaerahId === userPanitiaId)
 
   const canCreate = manager || !!userPanitiaId
   const editing = params.edit ? rows.find((r) => r.id === params.edit && canManageDelegasi(r)) : undefined
+  const editDitolak = Boolean(params.edit) && !editing
 
   return (
     <div className="space-y-8">
       <PageHeader title="Safari Ramadan: Delegasi" />
       <section className="max-w-2xl space-y-3">
-        {editing ? (
+        {editDitolak ? (
+          <EmptyState title="Tidak ada akses" description="Delegasi tidak ditemukan atau bukan milik panitia Anda." />
+        ) : editing ? (
           <>
             <div className="flex items-center justify-between">
               <h2 className="font-medium">Ubah Delegasi: {editing.namaLengkap}</h2>
@@ -152,7 +157,7 @@ export default async function SafariDelegasiPage({
                 {rows.map((d) => (
                   <tr key={d.id} className="border-t">
                     <td className="p-3">{d.namaLengkap}</td>
-                    <td className="p-3">{d.panitiaSafariDaerahId ? (panitiaById.get(d.panitiaSafariDaerahId)?.kodeIndeks ?? d.panitiaSafariDaerahId) : '—'}</td>
+                    <td className="p-3">{d.panitiaSafariDaerahId ? (kodePanitia.get(d.panitiaSafariDaerahId) ?? d.panitiaSafariDaerahId) : '—'}</td>
                     <td className="p-3 font-mono text-xs">{d.titikMukimId}</td>
                     <td className="p-3 font-mono text-xs">{d.titikDakwahId}</td>
                     <td className="p-3">{d.status}</td>

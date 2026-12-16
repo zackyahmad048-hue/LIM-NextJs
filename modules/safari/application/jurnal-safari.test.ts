@@ -196,6 +196,19 @@ describe('perbaikiJurnal konsistensi (merge lama+input)', () => {
     const fixed = await perbaikiJurnal(repo, MGR, row.id, { catatanUmum: '' })
     expect(fixed.catatanUmum).toBeNull()
   })
+
+  it('melepas centang kegiatan juga mengosongkan isi turunannya', async () => {
+    const { repo } = fakeRepo()
+    const row = await kirimJurnal(
+      repo,
+      DELEGASI,
+      baseInput({ mengajarTpqDilaksanakan: true, pelajaranTpq: 'Hafalan juz 30', jumlahSantriTpq: 15 }),
+    )
+    const fixed = await perbaikiJurnal(repo, MGR, row.id, { mengajarTpqDilaksanakan: false })
+    expect(fixed.mengajarTpqDilaksanakan).toBe(false)
+    expect(fixed.pelajaranTpq).toBeNull()
+    expect(fixed.jumlahSantriTpq).toBeNull()
+  })
 })
 
 describe('tanggal UTC eksplisit', () => {
