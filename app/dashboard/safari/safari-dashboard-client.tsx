@@ -52,7 +52,6 @@ interface SafariDashboardData {
     totalDelegasi: number;
     totalTitikMukim: number;
     totalTitikDakwah: number;
-    jurnalPendingApproval: number;
     jurnalToday: number;
   };
 }
@@ -318,12 +317,6 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
         >
           <h2 className="mb-4 text-lg font-semibold">Ringkasan</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <StatCardSimple
-              title="Jurnal Pending Approval"
-              value={data.summary.jurnalPendingApproval}
-              icon={AlertCircle}
-              href="/dashboard/safari/jurnal"
-            />
             <StatCardSimple
               title="Jurnal Hari Ini"
               value={data.summary.jurnalToday}

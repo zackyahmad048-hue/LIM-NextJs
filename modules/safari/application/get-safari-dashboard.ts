@@ -105,42 +105,19 @@ async function getQueue(actor: DashboardActor): Promise<SafariDashboardQueueItem
 
   switch (actor.role) {
     case "ADMIN_BIDANG_SAFARI": {
-      const [poskoPending, jurnalPending] = await Promise.all([
-        prisma.basecamp.count({
-          where: {
-            status: "AKTIF",
-            ...(unitId ? tenantUnitIdFilter(getTenantContext()) : {}),
-          },
-        }),
-        prisma.approvalJurnal.count({
-          where: {
-            isApproved: false,
-            ...(tenantContext?.unitId
-              ? { delegasi: { unitId: tenantContext.unitId } }
-              : {}),
-          },
-        }),
-      ]);
+      const poskoPending = await prisma.basecamp.count({
+        where: {
+          status: "AKTIF",
+          ...(unitId ? tenantUnitIdFilter(getTenantContext()) : {}),
+        },
+      });
       return [
         { id: "posko-pending", title: "Persetujuan posko", status: "pending", link: "/dashboard/safari/basecamp", metadata: { count: String(poskoPending) } },
-        { id: "jurnal-pending", title: "Jurnal menunggu approval", status: "pending", link: "/dashboard/safari/jurnal", metadata: { count: String(jurnalPending) } },
       ];
     }
 
     case "PANITIA_SAFARI_DAERAH": {
-      const [pendingJurnal] = await Promise.all([
-        prisma.approvalJurnal.count({
-          where: {
-            isApproved: false,
-            ...(tenantContext?.unitId
-              ? { delegasi: { unitId: tenantContext.unitId } }
-              : {}),
-          },
-        }),
-      ]);
-      return [
-        { id: "pending-jurnal", title: "Jurnal menunggu approval", status: "pending", link: "/dashboard/safari/jurnal", metadata: { count: String(pendingJurnal) } },
-      ];
+      return [];
     }
 
     case "PC": {
@@ -199,19 +176,9 @@ export async function getSafariDashboardData(actor: DashboardActor) {
     return { role: actor.role, cards: [], queue: [], summary: undefined };
   }
 
-  const tenantContext = getTenantContext();
-
-  const [counts, queue, jurnalPendingApproval] = await Promise.all([
+  const [counts, queue] = await Promise.all([
     getSafariCounts(),
     getQueue(actor),
-    prisma.approvalJurnal.count({
-      where: {
-        isApproved: false,
-        ...(tenantContext?.unitId
-          ? { delegasi: { unitId: tenantContext.unitId } }
-          : {}),
-      },
-    }),
   ]);
 
   return {
@@ -220,7 +187,6 @@ export async function getSafariDashboardData(actor: DashboardActor) {
     queue,
     summary: {
       ...counts,
-      jurnalPendingApproval,
     },
   };
 }

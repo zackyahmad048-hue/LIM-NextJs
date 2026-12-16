@@ -16,6 +16,7 @@ export async function getPendingActionCounts(actor: DashboardActor): Promise<{
   safari: number
   taskQueue: number
 }> {
+  void actor // ApprovalJurnal dihapus: safari selalu 0, actor tidak dipakai di sini lagi
   const tenantContext = getTenantContext()
   const [letters, evaluasiWk, dakwah, safari] = await Promise.all([
     prisma.letter.count({
@@ -31,14 +32,7 @@ export async function getPendingActionCounts(actor: DashboardActor): Promise<{
     prisma.kontenDakwah.count({
       where: { status: 'PENDING_REVIEW', ...tenantUnitIdFilter(tenantContext) },
     }),
-    SAFARI_ROLE_ALLOWLIST.has(actor.role)
-      ? prisma.approvalJurnal.count({
-          where: {
-            isApproved: false,
-            ...(tenantContext?.unitId ? { delegasi: { unitId: tenantContext.unitId } } : {}),
-          },
-        })
-      : Promise.resolve(0),
+    Promise.resolve(0), // ApprovalJurnal dihapus: badge safari selalu 0
   ])
   return { letters, evaluasiWk, dakwah, safari, taskQueue: letters + evaluasiWk + dakwah + safari }
 }

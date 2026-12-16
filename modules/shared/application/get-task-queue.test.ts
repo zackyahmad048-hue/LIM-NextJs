@@ -86,7 +86,7 @@ describe('getTaskQueueData', () => {
     expect(mockPrisma.approvalJurnal.findMany).not.toHaveBeenCalled();
   });
 
-  it('includes Safari task rows for ADMIN_BIDANG_SAFARI role', async () => {
+  it('ApprovalJurnal dihapus: tidak ada Safari task rows untuk ADMIN_BIDANG_SAFARI', async () => {
     mockPrisma.letter.findMany.mockResolvedValue([]);
     mockPrisma.approvalJurnal.findMany.mockResolvedValue([]);
 
@@ -101,8 +101,7 @@ describe('getTaskQueueData', () => {
 
     await getTaskQueueData(actor);
 
-    // OWNER and ADMIN_BIDANG_SAFARI should see safari rows
-    expect(mockPrisma.approvalJurnal.findMany).toHaveBeenCalled();
+    expect(mockPrisma.approvalJurnal.findMany).not.toHaveBeenCalled();
   });
 
   it('limits total rows to 20', async () => {
@@ -174,7 +173,7 @@ describe('getTaskQueueData', () => {
       expect(callArgs.where.unitId).toBe('unit-org-1');
     });
 
-    it('applies tenant context unitId to Safari query via nested relation', async () => {
+    it('ApprovalJurnal dihapus: Safari query tidak dijalankan', async () => {
       mockPrisma.letter.findMany.mockResolvedValue([]);
       mockPrisma.approvalJurnal.findMany.mockResolvedValue([]);
       mockGetTenantContext.mockReturnValue({
@@ -194,9 +193,7 @@ describe('getTaskQueueData', () => {
 
       await getTaskQueueData(actor);
 
-      const callArgs = mockPrisma.approvalJurnal.findMany.mock.calls[0][0];
-      // Tenant context's unitId is applied via nested relation
-      expect(callArgs.where.delegasi.unitId).toBe('unit-org-2');
+      expect(mockPrisma.approvalJurnal.findMany).not.toHaveBeenCalled();
     });
 
     it('two organizations cannot share letter data (different tenant contexts)', async () => {
@@ -253,7 +250,7 @@ describe('getTaskQueueData', () => {
       expect(org1CallArgs.where.unitId).not.toBe(org2CallArgs.where.unitId);
     });
 
-    it('two organizations cannot share Safari jurnal data (different tenant contexts)', async () => {
+    it('ApprovalJurnal dihapus: dua organisasi sama-sama tidak mendapat baris safari', async () => {
       mockPrisma.letter.findMany.mockResolvedValue([]);
       mockPrisma.approvalJurnal.findMany.mockResolvedValue([
         { id: 'a1', delegasiId: 'd1', createdAt: new Date() },
@@ -261,47 +258,20 @@ describe('getTaskQueueData', () => {
 
       const { getTaskQueueData } = await import('./get-task-queue');
 
-      // Query for Org 1 - tenant context returns unit-org-1
       mockGetTenantContext.mockReturnValue({
         scope: 'UNIT',
         unitId: 'unit-org-1',
         userId: 'user-org1',
       });
-
       const actorOrg1 = {
         id: 'user-org1',
-        role: 'OWNER' as const, // OWNER can see Safari
-        accountType: 'PERSONAL' as const,
-        unitId: null,
-      };
-
-      await getTaskQueueData(actorOrg1);
-      const org1CallArgs = mockPrisma.approvalJurnal.findMany.mock.calls[0][0];
-      expect(org1CallArgs.where.delegasi.unitId).toBe('unit-org-1');
-
-      // Query for Org 2 - tenant context returns unit-org-2
-      mockPrisma.approvalJurnal.findMany.mockClear().mockResolvedValue([
-        { id: 'a2', delegasiId: 'd2', createdAt: new Date() },
-      ]);
-      mockGetTenantContext.mockReturnValue({
-        scope: 'UNIT',
-        unitId: 'unit-org-2',
-        userId: 'user-org2',
-      });
-
-      const actorOrg2 = {
-        id: 'user-org2',
         role: 'OWNER' as const,
         accountType: 'PERSONAL' as const,
         unitId: null,
       };
-
-      await getTaskQueueData(actorOrg2);
-      const org2CallArgs = mockPrisma.approvalJurnal.findMany.mock.calls[0][0];
-      expect(org2CallArgs.where.delegasi.unitId).toBe('unit-org-2');
-
-      // Verify different unitId filters were applied
-      expect(org1CallArgs.where.delegasi.unitId).not.toBe(org2CallArgs.where.delegasi.unitId);
+      const r1 = await getTaskQueueData(actorOrg1);
+      expect(r1.rows.filter((r) => r.module === 'safari')).toHaveLength(0);
+      expect(mockPrisma.approvalJurnal.findMany).not.toHaveBeenCalled();
     });
   });
 });

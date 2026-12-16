@@ -39,7 +39,6 @@ export function registerSafariOpenApi(registry: OpenAPIRegistry) {
   const CreateDelegasi = registry.register('SafariCreateDelegasiRequest', createDelegasiRequestSchema)
   const CreateJurnal = registry.register('SafariCreateJurnalRequest', createJurnalRequestSchema)
   const CreateSidak = registry.register('SafariCreateLaporanSidakRequest', createLaporanSidakRequestSchema)
-  const Approval = registry.register('SafariApprovalJurnal', z.object({ id: z.string(), delegasiId: z.string(), approverRole: z.string(), approverName: z.string(), approverJabatan: z.string().nullable(), isApproved: z.boolean(), tanggalApproval: z.string().datetime().nullable(), createdAt: z.string().datetime() }))
   registry.register('PaginationMeta', PaginationMeta)
   registry.register('ErrorResponse', ErrorResponse)
 
@@ -67,7 +66,6 @@ export function registerSafariOpenApi(registry: OpenAPIRegistry) {
   // Jurnal
   registry.registerPath({ method: 'get', path: '/safari/jurnal', tags: ['Safari'], summary: 'Daftar jurnal harian', security, request: { query: queryList }, responses: { 200: json(envelope(z.array(Jurnal), PaginationMeta)), 401: json(ErrorResponse), 403: json(ErrorResponse) }, 'x-lim-auth': xLimAuthForSafari('read') } as Parameters<typeof registry.registerPath>[0])
   registry.registerPath({ method: 'post', path: '/safari/jurnal', tags: ['Safari'], summary: 'Buat jurnal harian (delegasi)', description: 'Hanya DELEGASI_SAFARI_DAERAH untuk delegasi miliknya. Idempotency-Key didukung.', security, request: { body: { content: { 'application/json': { schema: CreateJurnal } } } }, responses: { 201: json(envelope(Jurnal)), 401: json(ErrorResponse), 403: json(ErrorResponse), 409: json(ErrorResponse), 422: json(ErrorResponse) }, 'x-lim-auth': xLimAuthForSafari('create') } as Parameters<typeof registry.registerPath>[0])
-  registry.registerPath({ method: 'post', path: '/safari/jurnal/approve', tags: ['Safari'], summary: 'Approve/reject jurnal (by delegasi)', description: 'Idempotency-Key didukung.', security, request: { body: { content: { 'application/json': { schema: z.object({ delegasiId: z.string(), isApproved: z.boolean().default(true), approverJabatan: z.string().optional() }) } } } }, responses: { 201: json(envelope(Approval)), 401: json(ErrorResponse), 403: json(ErrorResponse), 404: json(ErrorResponse), 422: json(ErrorResponse) }, 'x-lim-auth': xLimAuthForSafari('approve') } as Parameters<typeof registry.registerPath>[0])
 
   // Laporan Sidak
   registry.registerPath({ method: 'get', path: '/safari/sidak', tags: ['Safari'], summary: 'Daftar laporan sidak', security, request: { query: queryList }, responses: { 200: json(envelope(z.array(Sidak), PaginationMeta)), 401: json(ErrorResponse), 403: json(ErrorResponse) }, 'x-lim-auth': xLimAuthForSafari('read') } as Parameters<typeof registry.registerPath>[0])
