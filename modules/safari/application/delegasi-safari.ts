@@ -57,6 +57,9 @@ async function resolvePanitia(
     }
     const panitia = await repo.findPanitiaById(clientPanitiaId)
     if (!panitia) throw new ApiError('NOT_FOUND', 'Panitia tidak ditemukan', 404)
+    if (panitia.deletedAt) {
+      throw new ApiError('VALIDATION_ERROR', 'Panitia sudah tidak aktif', 422)
+    }
     if (!panitia.unitId) {
       throw new ApiError('VALIDATION_ERROR', 'Panitia belum memiliki unit induk', 422)
     }
@@ -72,6 +75,9 @@ async function resolvePanitia(
     throw new ApiError('FORBIDDEN', 'Akun ini tidak terpetakan ke panitia Safari Daerah', 403)
   }
   const panitia = await repo.findPanitiaById(mappedPanitiaId)
+  if (panitia?.deletedAt) {
+    throw new ApiError('VALIDATION_ERROR', 'Panitia sudah tidak aktif', 422)
+  }
   if (!panitia?.unitId) {
     throw new ApiError('VALIDATION_ERROR', 'Panitia belum memiliki unit induk', 422)
   }
@@ -100,6 +106,21 @@ export async function createDelegasiSafari(
   actor: DelegasiActor,
   input: CreateDelegasiInput,
 ): Promise<DelegasiSafariRecord> {
+  const targetUser = await repo.findUserById(input.userId)
+  if (!targetUser) {
+    throw new ApiError('NOT_FOUND', 'User tidak ditemukan', 404)
+  }
+  if (targetUser.deletedAt) {
+    throw new ApiError('VALIDATION_ERROR', 'User sudah tidak aktif', 422)
+  }
+  if (targetUser.role !== 'DELEGASI_SAFARI_DAERAH') {
+    throw new ApiError('VALIDATION_ERROR', 'User harus berrole DELEGASI_SAFARI_DAERAH', 422)
+  }
+  const existingDelegasi = await repo.findActiveDelegasiByUserId(input.userId)
+  if (existingDelegasi) {
+    throw new ApiError('CONFLICT', 'Akun sudah menjadi delegasi', 409)
+  }
+
   const panitia = await resolvePanitia(repo, actor, input.panitiaSafariDaerahId)
   const { panitiaSafariDaerahId: _client, ...rest } = input
   void _client
@@ -138,6 +159,9 @@ export async function updateDelegasiSafari(
     }
     const panitia = await repo.findPanitiaById(panitiaSafariDaerahId)
     if (!panitia) throw new ApiError('NOT_FOUND', 'Panitia tidak ditemukan', 404)
+    if (panitia.deletedAt) {
+      throw new ApiError('VALIDATION_ERROR', 'Panitia sudah tidak aktif', 422)
+    }
     if (!panitia.unitId) {
       throw new ApiError('VALIDATION_ERROR', 'Panitia belum memiliki unit induk', 422)
     }

@@ -43,9 +43,15 @@ export class PrismaBasecampRepository implements BasecampRepository {
 
   async updateBerpanitia(id: string, data: UpdateBasecampData, audit: BasecampAuditDraft) {
     return prisma.$transaction(async (tx) => {
-      const updated = await tx.basecamp.update({ where: { id }, data: { ...data } })
+      const result = await tx.basecamp.updateMany({
+        where: { id, deletedAt: null },
+        data: { ...data },
+      })
+      if (result.count === 0) {
+        throw new ApiError('NOT_FOUND', 'Basecamp tidak ditemukan', 404)
+      }
       await writeAudit(tx as unknown as typeof prisma, { ...audit, entityId: id })
-      return updated
+      return tx.basecamp.findUniqueOrThrow({ where: { id } })
     })
   }
 
@@ -73,7 +79,7 @@ export class PrismaBasecampRepository implements BasecampRepository {
   async findPanitiaById(id: string) {
     return prisma.panitiaSafariDaerah.findUnique({
       where: { id },
-      select: { id: true, unitId: true },
+      select: { id: true, unitId: true, deletedAt: true },
     })
   }
 

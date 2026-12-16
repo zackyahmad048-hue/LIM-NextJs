@@ -162,7 +162,9 @@ export interface DelegasiRepository {
   softDeleteDelegasiSafari(id: string, audit: DelegasiAuditDraft): Promise<void>
   listDelegasiSafari(filter: { panitiaSafariDaerahId?: string; status?: string; page: number; limit: number }): Promise<{ rows: DelegasiSafariRecord[]; total: number }>
   findPanitiaIdByUserId(userId: string): Promise<string | null>
-  findPanitiaById(id: string): Promise<{ id: string; unitId: string | null } | null>
+  findPanitiaById(id: string): Promise<{ id: string; unitId: string | null; deletedAt: Date | null } | null>
+  findUserById(id: string): Promise<{ id: string; role: string; deletedAt: Date | null } | null>
+  findActiveDelegasiByUserId(userId: string): Promise<DelegasiSafariRecord | null>
   recordAudit(audit: DelegasiAuditDraft & { entityId: string }): Promise<void>
   findDelegasiById(id: string): Promise<DelegasiSafariRecord | null>
   findDelegasiByUser(userId: string): Promise<DelegasiSafariRecord | null>

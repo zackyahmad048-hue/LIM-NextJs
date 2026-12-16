@@ -50,7 +50,19 @@ function delegasiRepo() {
     softDeleteDelegasiSafari: async (id) => { store.get(id)!.deletedAt = new Date() },
     listDelegasiSafari: async () => ({ rows: [...store.values()], total: store.size }),
     findPanitiaIdByUserId: async (userId) => (userId === 'panitia-user' ? 'pan1' : null),
-    findPanitiaById: async (id) => (id === 'pan1' ? { id, unitId: 'unit-pc1' } : id === 'pan2' ? { id, unitId: 'unit-pc2' } : null),
+    findPanitiaById: async (id) =>
+      id === 'pan1' ? { id, unitId: 'unit-pc1', deletedAt: null }
+      : id === 'pan2' ? { id, unitId: 'unit-pc2', deletedAt: null }
+      : id === 'pan-deleted' ? { id, unitId: 'unit-pc1', deletedAt: new Date() }
+      : null,
+    findUserById: async (id) => {
+      if (id === 'user-baru' || id === 'user-d1') return { id, role: 'DELEGASI_SAFARI_DAERAH', deletedAt: null }
+      if (id === 'user-pw') return { id, role: 'PW', deletedAt: null }
+      if (id === 'user-deleted') return { id, role: 'DELEGASI_SAFARI_DAERAH', deletedAt: new Date() }
+      return null
+    },
+    findActiveDelegasiByUserId: async (userId) =>
+      [...store.values()].find((r) => r.userId === userId && !r.deletedAt) ?? null,
     recordAudit: async () => {},
   }
   return { repo, store }
@@ -76,6 +88,29 @@ describe('createDelegasiSafari', () => {
     await expect(createDelegasiSafari(repo, PW, delegasiInput)).rejects.toMatchObject({ code: 'FORBIDDEN' })
   })
 
+  it('user tidak ada -> NOT_FOUND; role salah -> VALIDATION_ERROR; user nonaktif -> VALIDATION_ERROR', async () => {
+    const { repo } = delegasiRepo()
+    await expect(createDelegasiSafari(repo, MGR, { ...delegasiInput, userId: 'tidak-ada', panitiaSafariDaerahId: 'pan1' }))
+      .rejects.toMatchObject({ code: 'NOT_FOUND' })
+    await expect(createDelegasiSafari(repo, MGR, { ...delegasiInput, userId: 'user-pw', panitiaSafariDaerahId: 'pan1' }))
+      .rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
+    await expect(createDelegasiSafari(repo, MGR, { ...delegasiInput, userId: 'user-deleted', panitiaSafariDaerahId: 'pan1' }))
+      .rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
+  })
+
+  it('satu user satu delegasi aktif: kedua -> CONFLICT', async () => {
+    const { repo } = delegasiRepo()
+    await createDelegasiSafari(repo, MGR, { ...delegasiInput, panitiaSafariDaerahId: 'pan1' })
+    await expect(createDelegasiSafari(repo, MGR, { ...delegasiInput, panitiaSafariDaerahId: 'pan2' }))
+      .rejects.toMatchObject({ code: 'CONFLICT' })
+  })
+
+  it('panitia soft-deleted ditolak (create)', async () => {
+    const { repo } = delegasiRepo()
+    await expect(createDelegasiSafari(repo, MGR, { ...delegasiInput, panitiaSafariDaerahId: 'pan-deleted' }))
+      .rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
+  })
+
   it('pindah panitia hanya pengelola; soft-delete oleh panitia pemilik', async () => {
     const { repo } = delegasiRepo()
     const row = await createDelegasiSafari(repo, PANITIA, delegasiInput)
@@ -83,7 +118,9 @@ describe('createDelegasiSafari', () => {
       .rejects.toMatchObject({ code: 'FORBIDDEN' })
     await expect(updateDelegasiSafari(repo, MGR, row.id, { panitiaSafariDaerahId: 'pan2' }))
       .resolves.toMatchObject({ panitiaSafariDaerahId: 'pan2', unitId: 'unit-pc2' })
-    const row2 = await createDelegasiSafari(repo, PANITIA, delegasiInput)
+    await expect(updateDelegasiSafari(repo, MGR, row.id, { panitiaSafariDaerahId: 'pan-deleted' }))
+      .rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
+    const row2 = await createDelegasiSafari(repo, PANITIA, { ...delegasiInput, userId: 'user-d1' })
     await expect(softDeleteDelegasiSafari(repo, PANITIA, row2.id)).resolves.toEqual({ id: row2.id })
   })
 })
@@ -107,7 +144,11 @@ function basecampRepo() {
     updateBerpanitia: async (id, data) => { Object.assign(store.get(id)!, data); return store.get(id)! },
     softDeleteBerpanitia: async (id) => { store.get(id)!.deletedAt = new Date() },
     findPanitiaIdByUserId: async (userId) => (userId === 'panitia-user' ? 'pan1' : null),
-    findPanitiaById: async (id) => (id === 'pan1' ? { id, unitId: 'unit-pc1' } : id === 'pan2' ? { id, unitId: 'unit-pc2' } : null),
+    findPanitiaById: async (id) =>
+      id === 'pan1' ? { id, unitId: 'unit-pc1', deletedAt: null }
+      : id === 'pan2' ? { id, unitId: 'unit-pc2', deletedAt: null }
+      : id === 'pan-deleted' ? { id, unitId: 'unit-pc1', deletedAt: new Date() }
+      : null,
     recordAudit: async () => {},
     findMany: async () => [...store.values()],
     findById: async (id) => store.get(id) ?? null,
@@ -128,6 +169,12 @@ describe('basecamp', () => {
     const row = await createBasecampBerpanitia(repo, PANITIA, { ...bcInput, panitiaSafariDaerahId: 'pan2' })
     expect(row.panitiaSafariDaerahId).toBe('pan1')
     expect(row.unitId).toBe('unit-pc1')
+  })
+
+  it('panitia soft-deleted ditolak saat create basecamp', async () => {
+    const { repo } = basecampRepo()
+    await expect(createBasecampBerpanitia(repo, MGR, { ...bcInput, panitiaSafariDaerahId: 'pan-deleted' }))
+      .rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
   })
 
   it('legacy (panitia NULL) tidak bisa diubah non-pengelola; pengelola bisa', async () => {

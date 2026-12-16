@@ -57,6 +57,9 @@ async function resolvePanitia(
     }
     const panitia = await repo.findPanitiaById(clientPanitiaId)
     if (!panitia) throw new ApiError('NOT_FOUND', 'Panitia tidak ditemukan', 404)
+    if (panitia.deletedAt) {
+      throw new ApiError('VALIDATION_ERROR', 'Panitia sudah tidak aktif', 422)
+    }
     if (!panitia.unitId) {
       throw new ApiError('VALIDATION_ERROR', 'Panitia belum memiliki unit induk', 422)
     }
@@ -72,6 +75,9 @@ async function resolvePanitia(
     throw new ApiError('FORBIDDEN', 'Akun ini tidak terpetakan ke panitia Safari Daerah', 403)
   }
   const panitia = await repo.findPanitiaById(mappedPanitiaId)
+  if (panitia?.deletedAt) {
+    throw new ApiError('VALIDATION_ERROR', 'Panitia sudah tidak aktif', 422)
+  }
   if (!panitia?.unitId) {
     throw new ApiError('VALIDATION_ERROR', 'Panitia belum memiliki unit induk', 422)
   }
@@ -139,6 +145,9 @@ export async function updateBasecampBerpanitia(
     }
     const panitia = await repo.findPanitiaById(panitiaSafariDaerahId)
     if (!panitia) throw new ApiError('NOT_FOUND', 'Panitia tidak ditemukan', 404)
+    if (panitia.deletedAt) {
+      throw new ApiError('VALIDATION_ERROR', 'Panitia sudah tidak aktif', 422)
+    }
     if (!panitia.unitId) {
       throw new ApiError('VALIDATION_ERROR', 'Panitia belum memiliki unit induk', 422)
     }

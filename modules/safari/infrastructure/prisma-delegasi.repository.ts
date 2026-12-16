@@ -52,7 +52,8 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
   }
 
   async createDelegasiSafari(data: CreateDelegasiData, audit: DelegasiAuditDraft) {
-    return prisma.$transaction(async (tx) => {
+    try {
+      const result = await prisma.$transaction(async (tx) => {
       const created = await tx.delegasiSafari.create({
         data: {
           titikMukimId: data.titikMukimId,
@@ -80,15 +81,29 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
           namaMediator: data.namaMediator,
         },
       })
-      await writeAudit(tx as unknown as typeof prisma, { ...audit, entityId: created.id })
-      return created
-    })
+        await writeAudit(tx as unknown as typeof prisma, { ...audit, entityId: created.id })
+        return created
+      })
+      return result
+    } catch (error) {
+      if (typeof error === 'object' && error !== null && 'code' in error && (error as { code?: string }).code === 'P2002') {
+        throw new ApiError('CONFLICT', 'Akun sudah menjadi delegasi', 409)
+      }
+      throw error
+    }
   }
 
   async updateDelegasiSafari(id: string, data: UpdateDelegasiData, audit: DelegasiAuditDraft) {
     return prisma.$transaction(async (tx) => {
-      const updated = await tx.delegasiSafari.update({ where: { id }, data: { ...data } })
+      const result = await tx.delegasiSafari.updateMany({
+        where: { id, deletedAt: null },
+        data: { ...data },
+      })
+      if (result.count === 0) {
+        throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
+      }
       await writeAudit(tx as unknown as typeof prisma, { ...audit, entityId: id })
+      const updated = await tx.delegasiSafari.findUniqueOrThrow({ where: { id } })
       return updated
     })
   }
@@ -133,7 +148,20 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
   async findPanitiaById(id: string) {
     return prisma.panitiaSafariDaerah.findUnique({
       where: { id },
-      select: { id: true, unitId: true },
+      select: { id: true, unitId: true, deletedAt: true },
+    })
+  }
+
+  async findUserById(id: string) {
+    return prisma.user.findUnique({
+      where: { id },
+      select: { id: true, role: true, deletedAt: true },
+    })
+  }
+
+  async findActiveDelegasiByUserId(userId: string) {
+    return prisma.delegasiSafari.findFirst({
+      where: { userId, deletedAt: null },
     })
   }
 

@@ -82,7 +82,7 @@ export interface BasecampRepository {
   updateBerpanitia(id: string, data: UpdateBasecampData, audit: BasecampAuditDraft): Promise<BasecampRecord>
   softDeleteBerpanitia(id: string, audit: BasecampAuditDraft): Promise<void>
   findPanitiaIdByUserId(userId: string): Promise<string | null>
-  findPanitiaById(id: string): Promise<{ id: string; unitId: string | null } | null>
+  findPanitiaById(id: string): Promise<{ id: string; unitId: string | null; deletedAt: Date | null } | null>
   recordAudit(audit: BasecampAuditDraft & { entityId: string }): Promise<void>
   findMany(filter?: { provinsi?: string; kabupaten?: string; unitId?: string }): Promise<BasecampRecord[]>
   findById(id: string): Promise<BasecampRecord | null>
