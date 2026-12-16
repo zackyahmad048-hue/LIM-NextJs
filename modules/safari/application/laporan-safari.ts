@@ -110,7 +110,7 @@ function cleanFields(jenis: JenisLaporanSafari, fields: LaporanFieldValues): Lap
 export async function listLaporan(
   repo: LaporanSafariRepository,
   jenis: JenisLaporanSafari,
-  filter: { periode?: string; panitiaSafariDaerahId?: string; page: number; limit: number },
+  filter: { periode?: string; panitiaSafariDaerahId?: string; status?: import('@/modules/safari/domain/laporan-safari.types').LaporanSafariStatus; page: number; limit: number },
 ): Promise<{ rows: LaporanSafariRow[]; total: number }> {
   return repo.list(jenis, filter)
 }
