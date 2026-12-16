@@ -18,9 +18,6 @@ const mockPrisma = {
   kontenDakwah: {
     count: vi.fn(),
   },
-  approvalJurnal: {
-    count: vi.fn(),
-  },
 }
 vi.mock('@/lib/prisma', () => ({
   prisma: mockPrisma,
@@ -38,7 +35,6 @@ describe('getDashboardBadgeCounts', () => {
     mockPrisma.letter.count.mockResolvedValue(0)
     mockPrisma.evaluasiKasus.count.mockResolvedValue(0)
     mockPrisma.kontenDakwah.count.mockResolvedValue(0)
-    mockPrisma.approvalJurnal.count.mockResolvedValue(0)
   })
 
   afterEach(() => {
@@ -94,11 +90,10 @@ describe('getDashboardBadgeCounts', () => {
   })
 
   describe('Safari badge access', () => {
-    it('ApprovalJurnal dihapus: safari badge selalu kosong dan count tidak dipanggil', async () => {
+    it('safari badge selalu kosong (ApprovalJurnal dihapus)', async () => {
       const { getDashboardBadgeCounts } = await import('./get-dashboard-badge-counts')
       const result = await getDashboardBadgeCounts('user-123', 'OWNER', 'PERSONAL')
       expect(result.safari).toBeUndefined()
-      expect(mockPrisma.approvalJurnal.count).not.toHaveBeenCalled()
     })
   })
 
@@ -116,9 +111,7 @@ describe('getDashboardBadgeCounts', () => {
       mockPrisma.letter.count.mockResolvedValue(5)
       mockPrisma.evaluasiKasus.count.mockResolvedValue(0)
       mockPrisma.kontenDakwah.count.mockResolvedValue(3)
-      // Safari is in allowlist for OWNER, but count is 0 (not included in taskQueue when 0)
-      mockPrisma.approvalJurnal.count.mockResolvedValue(0)
-
+  
       const { getDashboardBadgeCounts } = await import('./get-dashboard-badge-counts')
       const result = await getDashboardBadgeCounts('user-123', 'OWNER', 'PERSONAL')
 
@@ -159,7 +152,6 @@ describe('Organization isolation', () => {
       userId: 'user-test-456',
     })
     mockPrisma.letter.count.mockResolvedValue(0)
-    mockPrisma.approvalJurnal.count.mockResolvedValue(0)
   })
 
   afterEach(() => {

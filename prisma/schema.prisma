@@ -1044,14 +1044,6 @@ enum StatusDelegasiSafari {
   IZIN
 }
 
-enum StatusApprovalJurnal {
-  MENUNGGU
-  DISETUJUI_PANITIA_DAERAH
-  DISETUJUI_PW_PC
-  DISETUJUI_KADES
-  LENGKAP
-}
-
 enum JenjangSekolah {
   SD
   SMP
@@ -1197,11 +1189,12 @@ model DelegasiSafari {
   panitiaSafariDaerah PanitiaSafariDaerah? @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
   dibuatOleh      User?                @relation("DelegasiSafariCreator", fields: [createdById], references: [id])
   jurnalHarian    JurnalHarianSafari[]
-  approvalJurnal  ApprovalJurnal[]
   laporanSidak    LaporanSidak[]
   mediatorLinks   DelegasiMediator[]
   basecampLinks   DelegasiBasecamp[]
 
+  // Unique parsial "satu akun satu delegasi aktif" (userId WHERE deletedAt IS NULL)
+  // hanya ada di DB: prisma/migrations/20261216180000_adr019_drop_approval_unique_delegasi.
   @@unique([titikMukimId, userId])
   @@unique([titikDakwahId, userId])
   @@index([titikMukimId])
@@ -1260,23 +1253,6 @@ model JurnalHarianSafari {
   @@index([delegasiId])
   @@index([tanggal])
   @@index([deletedAt])
-}
-
-model ApprovalJurnal {
-  id              String    @id @default(cuid())
-  delegasiId      String
-  approverRole    String
-  approverName    String
-  approverJabatan String?
-  isApproved      Boolean   @default(false)
-  tanggalApproval DateTime?
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @default(now()) @updatedAt
-
-  delegasi DelegasiSafari @relation(fields: [delegasiId], references: [id], onDelete: Cascade)
-
-  @@index([delegasiId])
-  @@index([approverRole])
 }
 
 model LaporanSidak {

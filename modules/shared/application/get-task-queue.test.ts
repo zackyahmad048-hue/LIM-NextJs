@@ -22,9 +22,6 @@ const mockPrisma = {
   kontenDakwah: {
     findMany: vi.fn().mockResolvedValue([]),
   },
-  approvalJurnal: {
-    findMany: vi.fn().mockResolvedValue([]),
-  },
 };
 vi.mock('@/lib/prisma', () => ({
   prisma: mockPrisma,
@@ -41,7 +38,6 @@ describe('getTaskQueueData', () => {
     mockPrisma.letter.findMany.mockClear().mockResolvedValue([]);
     mockPrisma.evaluasiKasus.findMany.mockClear().mockResolvedValue([]);
     mockPrisma.kontenDakwah.findMany.mockClear().mockResolvedValue([]);
-    mockPrisma.approvalJurnal.findMany.mockClear().mockResolvedValue([]);
   });
 
   afterEach(() => {
@@ -66,7 +62,6 @@ describe('getTaskQueueData', () => {
 
   it('filters Safari task rows by allowed roles only', async () => {
     mockPrisma.letter.findMany.mockResolvedValue([]);
-    mockPrisma.approvalJurnal.findMany.mockResolvedValue([]);
 
     const { getTaskQueueData } = await import('./get-task-queue');
 
@@ -83,12 +78,10 @@ describe('getTaskQueueData', () => {
     // Safari rows should be empty for GURU_BANTU role
     const safariRows = result.rows.filter((r) => r.module === 'safari');
     expect(safariRows).toHaveLength(0);
-    expect(mockPrisma.approvalJurnal.findMany).not.toHaveBeenCalled();
   });
 
   it('ApprovalJurnal dihapus: tidak ada Safari task rows untuk ADMIN_BIDANG_SAFARI', async () => {
     mockPrisma.letter.findMany.mockResolvedValue([]);
-    mockPrisma.approvalJurnal.findMany.mockResolvedValue([]);
 
     const { getTaskQueueData } = await import('./get-task-queue');
 
@@ -101,7 +94,6 @@ describe('getTaskQueueData', () => {
 
     await getTaskQueueData(actor);
 
-    expect(mockPrisma.approvalJurnal.findMany).not.toHaveBeenCalled();
   });
 
   it('limits total rows to 20', async () => {
@@ -122,11 +114,6 @@ describe('getTaskQueueData', () => {
       id: `k${i}`,
       judul: `Konten ${i}`,
       jenisKonten: 'WEBINAR' as const,
-      createdAt: new Date(),
-    })));
-    mockPrisma.approvalJurnal.findMany.mockResolvedValue(Array(10).fill(null).map((_, i) => ({
-      id: `a${i}`,
-      delegasiId: `d${i}`,
       createdAt: new Date(),
     })));
 
@@ -175,8 +162,7 @@ describe('getTaskQueueData', () => {
 
     it('ApprovalJurnal dihapus: Safari query tidak dijalankan', async () => {
       mockPrisma.letter.findMany.mockResolvedValue([]);
-      mockPrisma.approvalJurnal.findMany.mockResolvedValue([]);
-      mockGetTenantContext.mockReturnValue({
+        mockGetTenantContext.mockReturnValue({
         scope: 'UNIT',
         unitId: 'unit-org-2',
         userId: 'user-test-456',
@@ -193,8 +179,7 @@ describe('getTaskQueueData', () => {
 
       await getTaskQueueData(actor);
 
-      expect(mockPrisma.approvalJurnal.findMany).not.toHaveBeenCalled();
-    });
+      });
 
     it('two organizations cannot share letter data (different tenant contexts)', async () => {
       mockPrisma.letter.findMany.mockResolvedValue([
@@ -202,8 +187,7 @@ describe('getTaskQueueData', () => {
       ]);
       mockPrisma.evaluasiKasus.findMany.mockResolvedValue([]);
       mockPrisma.kontenDakwah.findMany.mockResolvedValue([]);
-      mockPrisma.approvalJurnal.findMany.mockResolvedValue([]);
-
+  
       const { getTaskQueueData } = await import('./get-task-queue');
 
       // Query for Org 1 - tenant context returns unit-org-1
@@ -250,28 +234,5 @@ describe('getTaskQueueData', () => {
       expect(org1CallArgs.where.unitId).not.toBe(org2CallArgs.where.unitId);
     });
 
-    it('ApprovalJurnal dihapus: dua organisasi sama-sama tidak mendapat baris safari', async () => {
-      mockPrisma.letter.findMany.mockResolvedValue([]);
-      mockPrisma.approvalJurnal.findMany.mockResolvedValue([
-        { id: 'a1', delegasiId: 'd1', createdAt: new Date() },
-      ]);
-
-      const { getTaskQueueData } = await import('./get-task-queue');
-
-      mockGetTenantContext.mockReturnValue({
-        scope: 'UNIT',
-        unitId: 'unit-org-1',
-        userId: 'user-org1',
-      });
-      const actorOrg1 = {
-        id: 'user-org1',
-        role: 'OWNER' as const,
-        accountType: 'PERSONAL' as const,
-        unitId: null,
-      };
-      const r1 = await getTaskQueueData(actorOrg1);
-      expect(r1.rows.filter((r) => r.module === 'safari')).toHaveLength(0);
-      expect(mockPrisma.approvalJurnal.findMany).not.toHaveBeenCalled();
-    });
   });
 });
