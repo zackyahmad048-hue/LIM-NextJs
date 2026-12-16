@@ -4,40 +4,50 @@ import { cuidOpsional, enumOpsional } from './schema-helpers'
 
 const teksDelegasiOpsional = z.string().trim().max(200).optional().or(z.literal('').transform(() => undefined))
 
-export const createDelegasiSchema = z
-  .object({
-    titikMukimId: z.string().trim().min(1, 'Titik mukim wajib dipilih'),
-    titikDakwahId: z.string().trim().min(1, 'Titik dakwah wajib dipilih'),
-    userId: z.string().trim().min(1, 'User wajib dipilih'),
-    namaLengkap: z.string().trim().min(2).max(200),
-    noHp: z.string().trim().min(5).max(30),
-    asalPondok: teksDelegasiOpsional,
-    // ADR-019 PR-6c-2: kepemilikan panitia + profil pendaftaran (dari fresh).
-    panitiaSafariDaerahId: cuidOpsional,
-    kategoriDelegasi: enumOpsional('WAJIB', 'NORMAL', 'QODLO'),
-    sertifikasiAlQuran: z.boolean().optional(),
-    asalDaerah: teksDelegasiOpsional,
-    jenisPondok: enumOpsional('INDUK', 'UNIT'),
-    himpunanPelajar: teksDelegasiOpsional,
-    unitPondok: teksDelegasiOpsional,
-    kamar: teksDelegasiOpsional,
-    dusun: teksDelegasiOpsional,
-    rtRw: z.string().trim().max(20).optional().or(z.literal('').transform(() => undefined)),
-    desa: teksDelegasiOpsional,
-    kecamatan: teksDelegasiOpsional,
-    kabupatenKota: teksDelegasiOpsional,
-    namaMediator: teksDelegasiOpsional,
-  })
-  .superRefine((val, ctx) => {
-    if (val.jenisPondok === 'INDUK' && !val.himpunanPelajar) {
-      ctx.addIssue({ code: 'custom', path: ['himpunanPelajar'], message: 'Himpunan pelajar wajib diisi untuk pondok induk' })
-    }
-    if (val.jenisPondok === 'UNIT' && !val.unitPondok) {
-      ctx.addIssue({ code: 'custom', path: ['unitPondok'], message: 'Unit pondok wajib diisi untuk pondok unit' })
-    }
-  })
+const dasarDelegasi = z.object({
+  titikMukimId: z.string().trim().min(1, 'Titik mukim wajib dipilih'),
+  titikDakwahId: z.string().trim().min(1, 'Titik dakwah wajib dipilih'),
+  namaLengkap: z.string().trim().min(2).max(200),
+  noHp: z.string().trim().min(5).max(30),
+  asalPondok: teksDelegasiOpsional,
+  // ADR-019 PR-6c-2: kepemilikan panitia + profil pendaftaran (dari fresh).
+  panitiaSafariDaerahId: cuidOpsional,
+  kategoriDelegasi: enumOpsional('WAJIB', 'NORMAL', 'QODLO'),
+  sertifikasiAlQuran: z.boolean().optional(),
+  asalDaerah: teksDelegasiOpsional,
+  jenisPondok: enumOpsional('INDUK', 'UNIT'),
+  himpunanPelajar: teksDelegasiOpsional,
+  unitPondok: teksDelegasiOpsional,
+  kamar: teksDelegasiOpsional,
+  dusun: teksDelegasiOpsional,
+  rtRw: z.string().trim().max(20).optional().or(z.literal('').transform(() => undefined)),
+  desa: teksDelegasiOpsional,
+  kecamatan: teksDelegasiOpsional,
+  kabupatenKota: teksDelegasiOpsional,
+  namaMediator: teksDelegasiOpsional,
+})
+
+const wajibIsiPondok = (val: { jenisPondok?: 'INDUK' | 'UNIT'; himpunanPelajar?: string; unitPondok?: string }, ctx: z.RefinementCtx) => {
+  if (val.jenisPondok === 'INDUK' && !val.himpunanPelajar) {
+    ctx.addIssue({ code: 'custom', path: ['himpunanPelajar'], message: 'Himpunan pelajar wajib diisi untuk pondok induk' })
+  }
+  if (val.jenisPondok === 'UNIT' && !val.unitPondok) {
+    ctx.addIssue({ code: 'custom', path: ['unitPondok'], message: 'Unit pondok wajib diisi untuk pondok unit' })
+  }
+}
+
+export const createDelegasiSchema = dasarDelegasi
+  .extend({ userId: z.string().trim().min(1, 'User wajib dipilih') })
+  .superRefine(wajibIsiPondok)
 
 export type CreateDelegasiInput = z.infer<typeof createDelegasiSchema>
+
+// ADR-019: satu langkah — akun User + DelegasiSafari dibuat bersamaan.
+export const createDelegasiDenganAkunSchema = dasarDelegasi
+  .extend({ email: z.string().trim().toLowerCase().pipe(z.email('Format email tidak valid')) })
+  .superRefine(wajibIsiPondok)
+
+export type CreateDelegasiDenganAkunInput = z.infer<typeof createDelegasiDenganAkunSchema>
 
 export const createJurnalSchema = z.object({
   delegasiId: z.string().trim().min(1),
