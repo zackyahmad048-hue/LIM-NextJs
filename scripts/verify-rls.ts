@@ -558,12 +558,9 @@ async function main() {
       const jrMove = await tx.$executeRaw`UPDATE "JurnalHarianSafari" SET "delegasiId" = ${DG2} WHERE id = ${JR1}`
         .then((n) => `updated:${n}`, (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
       await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_move`
-      check('JURNAL: delegasi cannot move jurnal to other delegasi', jrMove, 'denied')
-      await tx.$executeRaw`SAVEPOINT sp_jr_update_own`
+      check('JURNAL: delegasi cannot move jurnal to other delegasi', jrMove, 'updated:0')
       const jrUpdateOwn = await tx.$executeRaw`UPDATE "JurnalHarianSafari" SET "catatanUmum" = 'ok' WHERE id = ${JR1}`
-        .then((n) => `updated:${n}`, (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
-      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_update_own`
-      check('JURNAL: delegasi can update own jurnal', jrUpdateOwn, 'updated:1')
+      check('JURNAL: delegasi cannot update own jurnal (terkunci)', jrUpdateOwn, 0)
 
       // Jurnal: panitia terpetakan hanya SELECT, tidak menulis.
       check('JURNAL: panitia acct can read panitia jurnal', await visibleJurnalId(tx, PANU, 'UNIT', JR2), [JR2])
@@ -594,6 +591,45 @@ async function main() {
         .then((n) => `deleted:${n}`, (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
       await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_mgr_delete`
       check('JURNAL: manager can delete jurnal', jrMgrDelete, 'deleted:1')
+
+      // PR-6b-3: ADMIN_BIDANG_SAFARI boleh UPDATE, tidak boleh DELETE; OWNER boleh DELETE.
+      await setScope(tx, 'UNIT', null, ABS)
+      const jrAbsUpdate = await tx.$executeRaw`UPDATE "JurnalHarianSafari" SET "catatanUmum" = 'abs' WHERE id = ${JR2}`
+      check('JURNAL: ADMIN_BIDANG_SAFARI can update', jrAbsUpdate, 1)
+      const jrAbsDelete = await tx.$executeRaw`DELETE FROM "JurnalHarianSafari" WHERE id = ${JR2}`
+      check('JURNAL: ADMIN_BIDANG_SAFARI cannot delete', jrAbsDelete, 0)
+
+      // Trigger identitas: pengelola pun tidak bisa mengubah delegasiId/tanggal.
+      await setScope(tx, 'PUSAT', null, MGR)
+      await tx.$executeRaw`SAVEPOINT sp_jr_identity`
+      const jrIdentity = await tx.$executeRaw`UPDATE "JurnalHarianSafari" SET tanggal = now() + interval '1 day' WHERE id = ${JR2}`
+        .then((n) => `updated:${n}`, (error: unknown) => {
+          const code = (error as { meta?: { code?: string } })?.meta?.code
+          if (code === 'P0001') return 'identity-denied'
+          throw error
+        })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_identity`
+      check('JURNAL: manager cannot change tanggal (identity lock)', jrIdentity, 'identity-denied')
+
+      // Trigger soft-delete: ADMIN_BIDANG_SAFARI tidak bisa soft-delete lewat UPDATE.
+      await setScope(tx, 'UNIT', null, ABS)
+      await tx.$executeRaw`SAVEPOINT sp_jr_softdel_abs`
+      const jrSoftDelAbs = await tx.$executeRaw`UPDATE "JurnalHarianSafari" SET "deletedAt" = now() WHERE id = ${JR2}`
+        .then((n) => `updated:${n}`, (error: unknown) => {
+          const code = (error as { meta?: { code?: string } })?.meta?.code
+          if (code === 'P0001' || code === '42501') return 'denied'
+          throw error
+        })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_softdel_abs`
+      check('JURNAL: ADMIN_BIDANG_SAFARI cannot soft-delete via UPDATE', jrSoftDelAbs, 'denied')
+
+      // OWNER boleh soft-delete lewat UPDATE (rollback savepoint).
+      await setScope(tx, 'PUSAT', null, MGR)
+      await tx.$executeRaw`SAVEPOINT sp_jr_softdel_owner`
+      const jrSoftDelOwner = await tx.$executeRaw`UPDATE "JurnalHarianSafari" SET "deletedAt" = now() WHERE id = ${JR2}`
+        .then((n) => `updated:${n}`, (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_softdel_owner`
+      check('JURNAL: OWNER can soft-delete via UPDATE', jrSoftDelOwner, 'updated:1')
 
       // DelegasiSafari: panitia hanya mengelola delegasi panitianya.
       await setScope(tx, 'UNIT', null, PANU)
