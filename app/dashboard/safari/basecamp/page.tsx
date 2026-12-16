@@ -8,7 +8,7 @@ import { withModuleGuard, getSession } from '@/lib/auth'
 import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { listAllBasecampPublic } from '@/modules/safari/application/safari-operations'
 import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
-import { getUserPanitiaId } from '@/modules/safari/presentation/queries/get-user-panitia.query'
+import { getUserPanitia } from '@/modules/safari/presentation/queries/get-user-panitia.query'
 import { createBasecampAction } from '@/modules/safari/presentation/actions/create-basecamp.action'
 import { updateBasecampAction } from '@/modules/safari/presentation/actions/update-basecamp.action'
 import { softDeleteBasecampAction } from '@/modules/safari/presentation/actions/soft-delete-basecamp.action'
@@ -27,27 +27,30 @@ export default async function SafariBasecampPage({
   const manager = session ? isPanitiaManager(session.user.role) : false
 
   const data = await withModuleGuard('safari', 'read', async () => {
-    const [allRows, panitiaRows, userPanitiaId] = await Promise.all([
+    const [allRows, panitiaRows, userPanitia] = await Promise.all([
       listAllBasecampPublic(),
       manager
         ? listPanitiaSafariDaerah({ userId: session!.user.id, isPanitiaManager: true }, { status: 'semua' })
         : Promise.resolve([]),
-      !manager ? getUserPanitiaId(session!.user.id) : Promise.resolve(null),
+      !manager ? getUserPanitia(session!.user.id) : Promise.resolve(null),
     ])
-    return { rows: allRows.filter((b) => !b.deletedAt), panitiaRows, userPanitiaId }
+    return { rows: allRows.filter((b) => !b.deletedAt), panitiaRows, userPanitia }
   })
   if (data === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
 
   const rows = data.rows
-  const panitiaById = new Map(data.panitiaRows.map((p) => [p.id, p]))
   const panitiaOptions = data.panitiaRows.map((p) => ({ id: p.id, label: `${p.kodeIndeks} — ${p.nama}` }))
-  const userPanitiaId = data.userPanitiaId
+  const userPanitiaId = data.userPanitia?.id ?? null
+  // Kode committees milik aktor ikut dipetakan supaya kolom tabel tidak menampilkan id mentah.
+  const kodePanitia = new Map(data.panitiaRows.map((p) => [p.id, p.kodeIndeks]))
+  if (data.userPanitia?.kodeIndeks) kodePanitia.set(data.userPanitia.id, data.userPanitia.kodeIndeks)
 
   const canManageBasecamp = (b: typeof rows[number]) =>
     manager || (!!userPanitiaId && b.panitiaSafariDaerahId === userPanitiaId)
 
   const canCreate = manager || !!userPanitiaId
   const editing = params.edit ? rows.find((b) => b.id === params.edit && canManageBasecamp(b)) : undefined
+  const editDitolak = Boolean(params.edit) && !editing
 
   const fields = (initial?: typeof rows[number]) => (
     <div className="grid gap-4 sm:grid-cols-2">
@@ -82,7 +85,9 @@ export default async function SafariBasecampPage({
     <div className="space-y-6">
       <PageHeader title="Safari Ramadan: Basecamp" description="Tempat tinggal delegasi (kapasitas maksimal 4 orang)" />
       <section className="max-w-2xl space-y-3">
-        {editing ? (
+        {editDitolak ? (
+          <EmptyState title="Tidak ada akses" description="Basecamp tidak ditemukan atau bukan milik panitia Anda." />
+        ) : editing ? (
           <>
             <div className="flex items-center justify-between">
               <h2 className="font-medium">Ubah Basecamp: {editing.nama}</h2>
@@ -112,7 +117,7 @@ export default async function SafariBasecampPage({
                 {rows.map((b) => (
                   <tr key={b.id} className="border-t">
                     <td className="p-3">{b.nama}</td>
-                    <td className="p-3">{b.panitiaSafariDaerahId ? (panitiaById.get(b.panitiaSafariDaerahId)?.kodeIndeks ?? b.panitiaSafariDaerahId) : '(legacy)'}</td>
+                    <td className="p-3">{b.panitiaSafariDaerahId ? (kodePanitia.get(b.panitiaSafariDaerahId) ?? b.panitiaSafariDaerahId) : '(legacy)'}</td>
                     <td className="p-3">{b.kabupaten}, {b.provinsi}</td>
                     <td className="p-3">{b.kapasitas} orang</td>
                     <td className="p-3">{b.penanggungJawab ?? '-'}</td>

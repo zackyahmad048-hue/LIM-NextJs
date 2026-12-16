@@ -284,7 +284,8 @@ async function main() {
       check('PANITIA: PC1 sees own only', await visiblePanitia(tx, PC1U), [PAN1])
       check('PANITIA: PC2 sees own only', await visiblePanitia(tx, PC2U), [PAN2])
       check('PANITIA: PW ancestor sees descendants', await visiblePanitia(tx, PWU), [PAN1, PAN2])
-      check('PANITIA: panitia account sees none', await visiblePanitia(tx, PANU), [])
+      check('PANITIA: panitia account mapped sees own committee', await visiblePanitia(tx, PANU), [PAN1])
+      check('PANITIA: panitia account mapped sees own only', await visiblePanitia(tx, PANU2), [PAN2])
       check('PANITIA: no user sees none', await visiblePanitia(tx, ''), [])
       check('LAPORAN1: manager sees all', await visibleLaporan1(tx, MGR), [LAP1, LAP2])
       check('LAPORAN1: PC1 sees own only', await visibleLaporan1(tx, PC1U), [LAP1])
@@ -308,6 +309,9 @@ async function main() {
       check('PANITIA: PC1 can update own', pcUpdated, 1)
       const pcDeleted = await tx.$executeRaw`DELETE FROM "PanitiaSafariDaerah" WHERE id = ${PAN2}`
       check('PANITIA: PC1 cannot hard-delete PC2 row', pcDeleted, 0)
+      await setScope(tx, 'UNIT', null, PANU)
+      const panUpdated = await tx.$executeRaw`UPDATE "PanitiaSafariDaerah" SET nama = 'Hacked' WHERE id = ${PAN1}`
+      check('PANITIA: panitia account cannot update own committee', panUpdated, 0)
 
       await setScope(tx, 'PUBLIC')
       check('PUBLIC: no Lembaga access', (await visibleLembaga(tx)).length, 0)
