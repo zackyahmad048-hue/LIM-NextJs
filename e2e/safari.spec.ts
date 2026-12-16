@@ -44,16 +44,17 @@ test.afterAll(async () => {
 
 test.describe('Safari Ramadan (main)', () => {
   test.use({ baseURL: process.env.PW_BASE_URL || 'http://localhost:3000' })
+  // Dev server (Turbopack) lambat pada compile pertama.
+  test.setTimeout(120_000)
+
+  const ownerEmail = process.env.E2E_OWNER_EMAIL ?? 'owner@lim.or.id'
+  const ownerPassword = process.env.E2E_OWNER_PASSWORD ?? 'owner123'
+
+  // Butuh login -> butuh DB (session). Tanpa DB (mis. job CI e2e-smoke) spec di-skip.
+  test.skip(!dbTersedia(), 'Butuh DB uji: E2E_ALLOW_DB_WRITE=1 + DATABASE_URL branch uji')
 
   test.beforeEach(async ({ page }) => {
-    const ownerEmail = process.env.E2E_OWNER_EMAIL ?? 'owner@lim.or.id'
-    const ownerPassword = process.env.E2E_OWNER_PASSWORD ?? 'owner123'
-    await page.goto('/login')
-    await page.locator('input#email').fill(ownerEmail)
-    await page.locator('input#password').fill(ownerPassword)
-    await page.getByRole('button', { name: 'Masuk', exact: true }).click()
-    await page.waitForURL(/\/dashboard/, { timeout: 30_000 }).catch(() => {})
-    if (!page.url().includes('/dashboard')) test.skip(true, 'Login OWNER gagal (cek env E2E_OWNER_*)')
+    await login(page, ownerEmail, ownerPassword)
   })
 
   test('redirect fresh ke safari kanonis', async ({ page }) => {
