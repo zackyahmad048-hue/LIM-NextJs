@@ -29,6 +29,7 @@ function delegasiRepo() {
     findDelegasiById: async (id) => store.get(id) ?? null,
     findDelegasiByUser: async () => null,
     createDelegasiDenganAkun: async () => { throw new Error('tidak dipakai') },
+    resetSandiDelegasi: async () => { throw new Error('tidak dipakai') },
     listKandidatUserDelegasi: async () => [],
     createDelegasiSafari: async (data) => {
       const row = {
@@ -58,9 +59,9 @@ function delegasiRepo() {
       : id === 'pan-deleted' ? { id, unitId: 'unit-pc1', deletedAt: new Date() }
       : null,
     findUserById: async (id) => {
-      if (id === 'user-baru' || id === 'user-d1') return { id, role: 'DELEGASI_SAFARI_DAERAH', deletedAt: null }
-      if (id === 'user-pw') return { id, role: 'PW', deletedAt: null }
-      if (id === 'user-deleted') return { id, role: 'DELEGASI_SAFARI_DAERAH', deletedAt: new Date() }
+      if (id === 'user-baru' || id === 'user-d1') return { id, email: 'd1@lim.or.id', role: 'DELEGASI_SAFARI_DAERAH', deletedAt: null }
+      if (id === 'user-pw') return { id, email: 'pw@lim.or.id', role: 'PW', deletedAt: null }
+      if (id === 'user-deleted') return { id, email: 'del@lim.or.id', role: 'DELEGASI_SAFARI_DAERAH', deletedAt: new Date() }
       return null
     },
     findActiveDelegasiByUserId: async (userId) =>

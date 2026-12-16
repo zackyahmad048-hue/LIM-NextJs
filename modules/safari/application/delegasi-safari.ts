@@ -175,6 +175,40 @@ export async function buatDelegasiDenganAkun(
   return { ...hasil, temporaryPassword }
 }
 
+/**
+ * ADR-019: reset sandi delegasi oleh panitia pemilik / pengelola. Sandi acak baru
+ * dibuat server, ditampilkan sekali oleh action; sesi target dicabut dan flag
+ * wajib-ganti-sandi aktif. Audit `DELEGASI_SANDI_RESET` tanpa sandi, satu transaksi.
+ */
+export async function resetSandiDelegasi(
+  repo: DelegasiRepository,
+  actor: DelegasiActor,
+  delegasiId: string,
+): Promise<{ email: string; temporaryPassword: string }> {
+  const row = await repo.findDelegasiById(delegasiId)
+  if (!row || row.deletedAt) {
+    throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
+  }
+  await assertCanManageDelegasi(repo, actor, row)
+
+  const target = await repo.findUserById(row.userId)
+  if (!target || target.deletedAt) {
+    throw new ApiError('NOT_FOUND', 'User tidak ditemukan', 404)
+  }
+  if (target.role !== 'DELEGASI_SAFARI_DAERAH') {
+    throw new ApiError('VALIDATION_ERROR', 'User harus berrole DELEGASI_SAFARI_DAERAH', 422)
+  }
+
+  const temporaryPassword = kataSandiSementara()
+  await repo.resetSandiDelegasi(
+    row.userId,
+    row.id,
+    temporaryPassword,
+    auditFor(actor, 'DELEGASI_SANDI_RESET', { panitiaSafariDaerahId: row.panitiaSafariDaerahId }),
+  )
+  return { email: target.email, temporaryPassword }
+}
+
 export async function updateDelegasiSafari(
   repo: DelegasiRepository,
   actor: DelegasiActor,
