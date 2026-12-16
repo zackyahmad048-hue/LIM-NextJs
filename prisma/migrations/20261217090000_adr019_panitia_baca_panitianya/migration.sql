@@ -1,9 +1,11 @@
 -- Panel panitia (akun PANITIA_SAFARI_DAERAH) boleh membaca baris panitianya
--- sendiri lewat tautan UserPanitia, supaya kode/bitcommittee tampil di dashboard
--- (sebelumnya hanya id mentah yang tampil karena policy select hanya mengizinkan
--- pengelola atau pembaca unit).
+-- sendiri lewat tautan UserPanitia, supaya kode panitia tampil di dashboard.
 -- Hanya SELECT yang dilonggarkan; policy update/delete tetap sama.
--- Rollback: buat ulang policy panic_select tanpa clause UserPanitia.
+-- Rollback:
+--   DROP POLICY "panitia_select" ON "PanitiaSafariDaerah";
+--   CREATE POLICY "panitia_select" ON "PanitiaSafariDaerah"
+--       FOR SELECT
+--       USING (public.panitia_is_manager() OR public.panitia_can_read("unitId"));
 
 DROP POLICY IF EXISTS "panitia_select" ON "PanitiaSafariDaerah";
 CREATE POLICY "panitia_select" ON "PanitiaSafariDaerah"
