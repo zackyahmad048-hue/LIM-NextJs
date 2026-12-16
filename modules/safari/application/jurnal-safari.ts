@@ -7,6 +7,7 @@
 import { ApiError } from '@/lib/api/errors'
 import { validasiTanggalRamadanCepat } from '@/modules/safari/domain/ramadan-validation'
 import { konsistensiJurnalIssues } from '@/modules/safari/domain/jurnal-safari.schema'
+import { DEPENDEN_JURNAL } from '@/modules/safari/domain/jurnal-safari.fields'
 import type {
   JurnalSafariAuditDraft,
   JurnalSafariRepository,
@@ -148,6 +149,12 @@ export async function perbaikiJurnal(
   for (const [k, v] of Object.entries(input)) {
     if (v === undefined) continue
     cleaned[k] = v === '' ? null : v
+  }
+  // Keputusan Owner: melepas centang kegiatan juga mengosongkan isi turunannya,
+  // supaya jurnal tidak kontradiktif ("tidak dilaksanakan" tapi isinya masih ada).
+  for (const [flag, fields] of Object.entries(DEPENDEN_JURNAL)) {
+    if (cleaned[flag] !== false) continue
+    for (const field of fields) cleaned[field] = null
   }
   const merged = { ...row, ...cleaned } as unknown as Record<string, unknown>
   const issues = konsistensiJurnalIssues(merged as Parameters<typeof konsistensiJurnalIssues>[0])

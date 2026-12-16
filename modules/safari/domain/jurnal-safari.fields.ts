@@ -97,3 +97,18 @@ export const JURNAL_SECTIONS: JurnalSectionDef[] = [
 
 /** Field yang dirender terpisah di luar seksi (bukan input kegiatan). */
 export const JURNAL_FIELD_KHUSUS = ['delegasiId', 'tanggal'] as const
+
+/**
+ * Field turunan tiap kegiatan: isi field wajib kosong bila kegiatannya tidak
+ * dilaksanakan. Dipakai use case perbaiki agar melepas centang juga mengosongkan
+ * isinya. Diturunkan dari `dependsOn` supaya form dan aturan ini tidak diverge.
+ */
+export const DEPENDEN_JURNAL: Record<string, string[]> = {}
+for (const section of JURNAL_SECTIONS) {
+  for (const field of section.fields) {
+    if (!field.dependsOn) continue
+    const list = DEPENDEN_JURNAL[field.dependsOn] ?? []
+    list.push(field.name)
+    DEPENDEN_JURNAL[field.dependsOn] = list
+  }
+}
