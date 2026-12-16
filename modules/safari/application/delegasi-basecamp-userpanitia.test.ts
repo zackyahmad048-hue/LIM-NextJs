@@ -28,6 +28,8 @@ function delegasiRepo() {
     createJurnal: async () => { throw new Error('tidak dipakai') },
     findDelegasiById: async (id) => store.get(id) ?? null,
     findDelegasiByUser: async () => null,
+    createDelegasiDenganAkun: async () => { throw new Error('tidak dipakai') },
+    listKandidatUserDelegasi: async () => [],
     createDelegasiSafari: async (data) => {
       const row = {
         id: `dg${++seq}`, titikMukimId: data.titikMukimId, titikDakwahId: data.titikDakwahId, userId: data.userId,
