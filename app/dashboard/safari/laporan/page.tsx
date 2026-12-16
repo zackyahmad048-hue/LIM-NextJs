@@ -1,0 +1,121 @@
+import Link from 'next/link'
+import { PageHeader } from '@/components/layout/page-header'
+import { EmptyState } from '@/components/data/states'
+import { withModuleGuard, getSession } from '@/lib/auth'
+import { isPanitiaManager, isOwnerOrSekretariat } from '@/modules/authorization/domain/permissions'
+import { listLaporanSafari } from '@/modules/safari/presentation/queries/list-laporan-safari.query'
+import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
+import { LaporanForm } from '@/modules/safari/presentation/components/laporan-form'
+import { LaporanStatusActions } from '@/modules/safari/presentation/components/laporan-status-actions'
+import { isJenisLaporanSafari } from '@/modules/safari/domain/laporan-safari.schema'
+import { JENIS_LAPORAN_SAFARI, LAPORAN_SAFARI_JUDUL, type JenisLaporanSafari } from '@/modules/safari/domain/laporan-safari.types'
+export const instant = false
+
+export default async function SafariLaporanPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ jenis?: string; edit?: string }>
+}) {
+  const params = await searchParams
+  const jenis: JenisLaporanSafari = params.jenis && isJenisLaporanSafari(params.jenis) ? params.jenis : 'I'
+  const session = await getSession()
+  const manager = session ? isPanitiaManager(session.user.role) : false
+  const canDeleteSent = session ? isOwnerOrSekretariat(session.user.role) : false
+  const canForm = manager || session?.user.role === 'PANITIA_SAFARI_DAERAH'
+
+  const data = await withModuleGuard('safari', 'read', async () => {
+    const actor = { userId: session!.user.id, isPanitiaManager: manager }
+    const [list, panitiaRows] = await Promise.all([
+      listLaporanSafari(jenis, { page: 1, limit: 50 }),
+      manager ? listPanitiaSafariDaerah(actor, { status: 'aktif' }) : Promise.resolve([]),
+    ])
+    return { list, panitiaRows }
+  })
+  if (data === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
+
+  const { list, panitiaRows } = data
+  const panitiaById = new Map(panitiaRows.map((p) => [p.id, p]))
+  const editing = params.edit ? list.rows.find((r) => r.id === params.edit && r.status === 'DRAFT') : undefined
+
+  return (
+    <div className="space-y-8">
+      <PageHeader title="Safari Ramadan: Laporan" />
+      <nav className="flex flex-wrap gap-2 text-sm">
+        {JENIS_LAPORAN_SAFARI.map((j) => (
+          <Link
+            key={j}
+            href={`/dashboard/safari/laporan?jenis=${j}`}
+            className={j === jenis ? 'rounded-md bg-primary px-3 py-1 text-primary-foreground' : 'rounded-md border px-3 py-1 hover:bg-muted'}
+          >
+            Laporan {j}
+          </Link>
+        ))}
+      </nav>
+      <h2 className="font-medium">{LAPORAN_SAFARI_JUDUL[jenis]}</h2>
+
+      {canForm && (
+        <section className="max-w-2xl space-y-3">
+          {editing ? (
+            <>
+              <div className="flex items-center justify-between">
+                <h3 className="font-medium">Ubah Draft Periode {editing.periode}</h3>
+                <Link href={`/dashboard/safari/laporan?jenis=${jenis}`} className="text-sm text-primary hover:underline">Batal</Link>
+              </div>
+              <LaporanForm
+                jenis={jenis}
+                panitiaOptions={manager ? panitiaRows.map((p) => ({ id: p.id, label: `${p.kodeIndeks} — ${p.nama}` })) : null}
+                initial={editing}
+              />
+            </>
+          ) : (
+            <>
+              <h3 className="font-medium">Simpan Draft Laporan {jenis}</h3>
+              <LaporanForm
+                jenis={jenis}
+                panitiaOptions={manager ? panitiaRows.map((p) => ({ id: p.id, label: `${p.kodeIndeks} — ${p.nama}` })) : null}
+              />
+            </>
+          )}
+        </section>
+      )}
+
+      <section className="space-y-3">
+        <h3 className="font-medium">Daftar Laporan {jenis} ({list.total})</h3>
+        {list.rows.length === 0 ? <EmptyState title="Belum ada laporan" /> : (
+          <div className="overflow-x-auto rounded-lg border">
+            <table className="w-full text-sm">
+              <thead className="bg-muted/50 text-left"><tr><th className="p-3">Periode</th><th className="p-3">Panitia</th><th className="p-3">Status</th><th className="p-3">Diperbarui</th><th className="p-3">Aksi</th></tr></thead>
+              <tbody>
+                {list.rows.map((r) => (
+                  <tr key={r.id} className="border-t">
+                    <td className="p-3">{r.periode}</td>
+                    <td className="p-3">{panitiaById.get(r.panitiaSafariDaerahId)?.kodeIndeks ?? r.panitiaSafariDaerahId}</td>
+                    <td className="p-3">{r.status === 'DIKIRIM' ? 'Terkirim' : 'Draft'}</td>
+                    <td className="p-3">{new Date(r.updatedAt).toLocaleDateString('id-ID')}</td>
+                    <td className="p-3">
+                      <span className="inline-flex items-center gap-2">
+                        {r.status === 'DRAFT' && canForm && (
+                          <Link href={`/dashboard/safari/laporan?jenis=${jenis}&edit=${r.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">
+                            Ubah
+                          </Link>
+                        )}
+                        <LaporanStatusActions
+                          jenis={jenis}
+                          id={r.id}
+                          status={r.status}
+                          canKirim={canForm}
+                          canHapusDraft={manager}
+                          canHapusTerkirim={canDeleteSent}
+                        />
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </div>
+  )
+}

@@ -1,0 +1,74 @@
+'use client'
+
+import { useActionState } from 'react'
+import { FormField } from '@/components/forms/form-field'
+import { FieldError } from '@/components/forms/action-form'
+import { saveLaporanSafariAction } from '@/modules/safari/presentation/actions/save-laporan-safari.action'
+import type { ActionResult } from '@/types/api'
+import type { JenisLaporanSafari, LaporanSafariRow } from '@/modules/safari/domain/laporan-safari.types'
+import { LAPORAN_SAFARI_FIELDS } from '@/modules/safari/domain/laporan-safari.types'
+
+const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
+
+export interface LaporanPanitiaOption {
+  id: string
+  label: string
+}
+
+export function LaporanForm({
+  jenis,
+  panitiaOptions,
+  initial,
+}: {
+  jenis: JenisLaporanSafari
+  /** null = panitia aktor (dipaksa server, tanpa select); array = pengelola memilih. */
+  panitiaOptions: LaporanPanitiaOption[] | null
+  initial?: LaporanSafariRow
+}) {
+  const [state, formAction, pending] = useActionState(
+    async (_prev: ActionResult<unknown>, formData: FormData) => saveLaporanSafariAction(formData),
+    { success: false } as ActionResult<unknown>,
+  )
+
+  return (
+    <form action={formAction}>
+      {state.error && (
+        <p role="alert" className="mb-4 rounded-md bg-destructive/10 p-2 text-sm text-destructive">{state.error}</p>
+      )}
+      {state.success && (
+        <p role="status" className="mb-4 rounded-md bg-success/10 p-2 text-sm text-success">Berhasil disimpan.</p>
+      )}
+      <input type="hidden" name="jenis" value={jenis} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        {panitiaOptions && (
+          <FormField label="Panitia Safari Daerah" name="panitiaSafariDaerahId">
+            <select name="panitiaSafariDaerahId" required defaultValue={initial?.panitiaSafariDaerahId ?? ''} className={inputClass}>
+              <option value="" disabled>Pilih panitia</option>
+              {panitiaOptions.map((o) => (
+                <option key={o.id} value={o.id}>{o.label}</option>
+              ))}
+            </select>
+            <FieldError errors={state.errors} name="panitiaSafariDaerahId" />
+          </FormField>
+        )}
+        <FormField label="Periode (mis. 1448H)" name="periode">
+          <input name="periode" required defaultValue={initial?.periode ?? ''} className={inputClass} />
+          <FieldError errors={state.errors} name="periode" />
+        </FormField>
+        {LAPORAN_SAFARI_FIELDS[jenis].map((field) => (
+          <FormField key={field.name} label={field.label} name={field.name}>
+            {field.kind === 'number' ? (
+              <input name={field.name} type="number" min={0} defaultValue={initial ? String(initial[field.name] ?? '') : ''} className={inputClass} />
+            ) : (
+              <input name={field.name} defaultValue={initial ? String(initial[field.name] ?? '') : ''} className={inputClass} />
+            )}
+            <FieldError errors={state.errors} name={field.name} />
+          </FormField>
+        ))}
+      </div>
+      <button type="submit" disabled={pending} className="mt-4 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50">
+        {pending ? 'Menyimpan…' : initial ? 'Simpan Perubahan Draft' : 'Simpan Draft'}
+      </button>
+    </form>
+  )
+}

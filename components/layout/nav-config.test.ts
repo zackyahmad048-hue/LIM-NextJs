@@ -123,6 +123,24 @@ describe('getNavGroups', () => {
       }
     })
 
+    it('should show Laporan Safari for panitia-inclusive roles and Akun Panitia only for OWNER/SEKRETARIAT (PR-6d)', () => {
+      for (const role of ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH'] as const) {
+        const groups = getNavGroups(role)
+        const item = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Laporan Safari')
+        expect(item?.href, role).toBe('/dashboard/safari/laporan')
+      }
+      for (const role of ['OWNER', 'ADMIN_SEKRETARIAT'] as const) {
+        const groups = getNavGroups(role)
+        const item = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Akun Panitia Safari')
+        expect(item?.href, role).toBe('/dashboard/safari/akun-panitia')
+      }
+      for (const role of ['ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH', 'PAC'] as const) {
+        const groups = getNavGroups(role)
+        const found = groups.some((g) => g.items.some((i) => i.label === 'Akun Panitia Safari'))
+        expect(found, role).toBe(false)
+      }
+    })
+
     it('should hide Wajib Khidmah children for role without permission', () => {
       const groups = getNavGroups('PW')
 
