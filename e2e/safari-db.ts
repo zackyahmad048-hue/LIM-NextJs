@@ -196,6 +196,34 @@ export async function hapusAkunSementara(email: string) {
   })
 }
 
+let titikFixture: { mukimId: string; dakwahId: string } | null = null
+
+/** Titik mukim/dakwah fixture (prefix e2e-safari-) untuk form delegasi; dihapus di afterAll. */
+export async function pastikanTitikFixture() {
+  pastikanBolehNulis()
+  if (titikFixture) return titikFixture
+  return sebagaiPengelola(async () => {
+    const mukim = await prisma.titikMukim.create({
+      data: { nama: `${PREFIX_E2E} Mukim`, alamat: 'Jl. E2E No. 1', provinsi: 'Jawa Timur', kabupaten: 'Surabaya', kecamatan: 'Gubeng', desa: 'Gubeng' },
+    })
+    const dakwah = await prisma.titikDakwah.create({
+      data: { nama: `${PREFIX_E2E} Dakwah`, alamat: 'Jl. E2E No. 1', provinsi: 'Jawa Timur', kabupaten: 'Surabaya', kecamatan: 'Gubeng', desa: 'Gubeng' },
+    })
+    titikFixture = { mukimId: mukim.id, dakwahId: dakwah.id }
+    return titikFixture
+  })
+}
+
+/** Hapus titik fixture yang tersisa (mis. test gagal sebelum delegasi dibuat). */
+export async function bersihkanTitikFixture() {
+  pastikanBolehNulis()
+  if (!titikFixture) return
+  return sebagaiPengelola(async () => {
+    await prisma.titikMukim.deleteMany({ where: { id: titikFixture!.mukimId } })
+    await prisma.titikDakwah.deleteMany({ where: { id: titikFixture!.dakwahId } })
+  })
+}
+
 /** Lepas tautan UserPanitia ke committee fixture (agar spec tautan/lepas bisa dijalankan berulang). */
 export async function lepasTautanPengguna(userId: string) {
   pastikanBolehNulis()

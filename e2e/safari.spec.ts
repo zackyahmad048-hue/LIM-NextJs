@@ -3,12 +3,14 @@ import {
   bersihkanFixtureRun,
   cariUserByEmail,
   dbTersedia,
+  bersihkanTitikFixture,
   hapusAkunSementara,
   hapusLaporanPeriode,
   hapusJurnalPada,
   lepasTautanPengguna,
   pastikanDelegasi,
   pastikanPanitia,
+  pastikanTitikFixture,
 } from './safari-db'
 
 // E2E Safari (ADR-019 PR-6c-2; standar issue #45): satu file per domain,
@@ -285,6 +287,7 @@ test.describe('Safari Wajib Ganti Sandi (ADR-019)', () => {
     if (!dbTersedia()) return
     await hapusAkunSementara(emailAkun)
     await bersihkanFixtureRun()
+    await bersihkanTitikFixture()
   })
 
   test('akun delegasi baru diarahkan ke ganti sandi, lalu bisa login dengan sandi baru', async ({ page }) => {
@@ -292,14 +295,13 @@ test.describe('Safari Wajib Ganti Sandi (ADR-019)', () => {
     const committeeId = (await pastikanPanitia()).id
     await login(page, ownerEmail, ownerPassword)
 
+    const titik = await pastikanTitikFixture()
     await page.goto('/dashboard/safari/delegasi')
-    const titikMukim = page.locator('select[name="titikMukimId"] option:not([value=""])')
-    if ((await titikMukim.count()) === 0) test.skip(true, 'Titik mukim belum ada di DB (butuh fixture)')
     await page.locator('input[name="email"]').fill(emailAkun)
     await page.locator('input[name="namaLengkap"]').fill(namaDelegasi)
     await page.locator('input[name="noHp"]').fill('0812e2e0001')
-    await page.locator('select[name="titikMukimId"]').selectOption({ index: 1 })
-    await page.locator('select[name="titikDakwahId"]').selectOption({ index: 1 })
+    await page.locator('select[name="titikMukimId"]').selectOption(titik.mukimId)
+    await page.locator('select[name="titikDakwahId"]').selectOption(titik.dakwahId)
     await pilihPanitia(page, committeeId)
     await page.getByRole('button', { name: 'Buat Akun Delegasi' }).click()
     const kodeSandi = page.locator('code').first()
