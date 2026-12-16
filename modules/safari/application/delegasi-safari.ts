@@ -1,62 +1,200 @@
 // modules/safari/application/delegasi-safari.ts
-import type { DelegasiRepository, CreateDelegasiData } from '@/modules/safari/domain/delegasi-safari.repository'
-import type { CreateDelegasiInput, CreateJurnalInput } from '@/modules/safari/domain/delegasi-safari.schema'
+// ADR-019 PR-6c-2: use case Delegasi Safari (kepemilikan panitia dipaksa server).
+// Panitia mengelola delegasi panitianya; pengelola semua; delegasi hanya baca barisnya.
 
-export class DelegasiError extends Error {
-  constructor(message: string) { super(message); this.name = 'DelegasiError' }
+import { ApiError } from '@/lib/api/errors'
+import type {
+  DelegasiAuditDraft,
+  DelegasiRepository,
+  DelegasiSafariRecord,
+} from '@/modules/safari/domain/delegasi-safari.repository'
+import type {
+  CreateDelegasiInput,
+  UpdateDelegasiInput,
+} from '@/modules/safari/domain/delegasi-safari.schema'
+
+export type DelegasiActor = {
+  userId: string
+  role: string
+  isPanitiaManager: boolean
+  ipAddress?: string
 }
 
-export async function createDelegasi(repo: DelegasiRepository, input: CreateDelegasiInput) {
-  const data: CreateDelegasiData = {
-    titikMukimId: input.titikMukimId,
-    titikDakwahId: input.titikDakwahId,
-    userId: input.userId,
-    namaLengkap: input.namaLengkap,
-    noHp: input.noHp,
-    asalPondok: input.asalPondok,
-  }
-  return repo.createDelegasi(data)
+const ENTITY = 'DelegasiSafari'
+
+function auditFor(actor: DelegasiActor, action: string, metadata: Record<string, unknown>): DelegasiAuditDraft {
+  return { userId: actor.userId, action, metadata, ipAddress: actor.ipAddress }
 }
 
-export async function createJurnal(repo: DelegasiRepository, input: CreateJurnalInput, sessionUserId: string) {
-  const delegasi = await repo.findDelegasiByUser(sessionUserId)
-  if (!delegasi || delegasi.id !== input.delegasiId) {
-    throw new DelegasiError('Anda tidak memiliki akses ke delegasi ini')
+async function recordDenied(
+  repo: DelegasiRepository,
+  actor: DelegasiActor,
+  entityId: string,
+  metadata: Record<string, unknown>,
+) {
+  try {
+    await repo.recordAudit({
+      userId: actor.userId,
+      action: 'ACCESS_DENIED',
+      entityId,
+      metadata,
+      ipAddress: actor.ipAddress,
+    })
+  } catch {
+    // Audit penolakan bersifat best-effort.
   }
-  if (delegasi.status !== 'AKTIF') {
-    throw new DelegasiError('Delegasi tidak aktif')
+}
+
+async function resolvePanitia(
+  repo: DelegasiRepository,
+  actor: DelegasiActor,
+  clientPanitiaId?: string,
+  entityIdForAudit?: string,
+): Promise<{ id: string; unitId: string }> {
+  if (actor.isPanitiaManager) {
+    if (!clientPanitiaId) {
+      throw new ApiError('VALIDATION_ERROR', 'Panitia wajib dipilih', 422)
+    }
+    const panitia = await repo.findPanitiaById(clientPanitiaId)
+    if (!panitia) throw new ApiError('NOT_FOUND', 'Panitia tidak ditemukan', 404)
+    if (!panitia.unitId) {
+      throw new ApiError('VALIDATION_ERROR', 'Panitia belum memiliki unit induk', 422)
+    }
+    return { id: panitia.id, unitId: panitia.unitId }
   }
-  return repo.createJurnal({
-    delegasiId: input.delegasiId,
-    tanggal: input.tanggal,
-    kultumDilaksanakan: input.kultumDilaksanakan,
-    muasyarohDilaksanakan: input.muasyarohDilaksanakan,
-    imamSubuh: input.imamSubuh,
-    imamDzuhur: input.imamDzuhur,
-    imamAshar: input.imamAshar,
-    imamMaghrib: input.imamMaghrib,
-    imamIsya: input.imamIsya,
-    imamTarawihDilaksanakan: input.imamTarawihDilaksanakan,
-    mengajarTpqDilaksanakan: input.mengajarTpqDilaksanakan,
-    ngajiKupingDilaksanakan: input.ngajiKupingDilaksanakan,
-    kuliahSubuhDilaksanakan: input.kuliahSubuhDilaksanakan,
-    ziarahMakamDilaksanakan: input.ziarahMakamDilaksanakan,
-    baktiSosialDilaksanakan: input.baktiSosialDilaksanakan,
-    adaKendala: input.adaKendala,
-    kultumIsi: input.kultumIsi,
-    kultumCatatan: input.kultumCatatan,
-    muasyarohCatatan: input.muasyarohCatatan,
-    pelajaranTpq: input.pelajaranTpq,
-    ngajiKupingMateri: input.ngajiKupingMateri,
-    kulsubIsi: input.kulsubIsi,
-    kulsubCatatan: input.kulsubCatatan,
-    ziarahCatatan: input.ziarahCatatan,
-    baktiSosialCatatan: input.baktiSosialCatatan,
-    kegiatanPositifLain: input.kegiatanPositifLain,
-    kendalaCatatan: input.kendalaCatatan,
-    catatanUmum: input.catatanUmum,
-    kultumJumlahJamaah: input.kultumJumlahJamaah,
-    jumlahSantriTpq: input.jumlahSantriTpq,
-    kulsubJumlahJamaah: input.kulsubJumlahJamaah,
-  })
+
+  const mappedPanitiaId = await repo.findPanitiaIdByUserId(actor.userId)
+  if (!mappedPanitiaId) {
+    await recordDenied(repo, actor, entityIdForAudit ?? actor.userId, {
+      entity: ENTITY,
+      reason: 'akun tidak terpetakan ke panitia',
+    })
+    throw new ApiError('FORBIDDEN', 'Akun ini tidak terpetakan ke panitia Safari Daerah', 403)
+  }
+  const panitia = await repo.findPanitiaById(mappedPanitiaId)
+  if (!panitia?.unitId) {
+    throw new ApiError('VALIDATION_ERROR', 'Panitia belum memiliki unit induk', 422)
+  }
+  return { id: panitia.id, unitId: panitia.unitId }
+}
+
+async function assertCanManageDelegasi(
+  repo: DelegasiRepository,
+  actor: DelegasiActor,
+  row: DelegasiSafariRecord,
+) {
+  if (actor.isPanitiaManager) return
+  const mappedPanitiaId = await repo.findPanitiaIdByUserId(actor.userId)
+  if (!mappedPanitiaId || mappedPanitiaId !== row.panitiaSafariDaerahId) {
+    await recordDenied(repo, actor, row.id, {
+      entity: ENTITY,
+      panitiaSafariDaerahId: row.panitiaSafariDaerahId,
+      reason: 'bukan panitia pemilik delegasi',
+    })
+    throw new ApiError('FORBIDDEN', 'Anda hanya dapat mengelola delegasi panitia Anda', 403)
+  }
+}
+
+export async function createDelegasiSafari(
+  repo: DelegasiRepository,
+  actor: DelegasiActor,
+  input: CreateDelegasiInput,
+): Promise<DelegasiSafariRecord> {
+  const panitia = await resolvePanitia(repo, actor, input.panitiaSafariDaerahId)
+  const { panitiaSafariDaerahId: _client, ...rest } = input
+  void _client
+  return repo.createDelegasiSafari(
+    {
+      ...rest,
+      panitiaSafariDaerahId: panitia.id,
+      unitId: panitia.unitId,
+      createdById: actor.userId,
+    },
+    auditFor(actor, 'DELEGASI_SAFARI_CREATED', {
+      panitiaSafariDaerahId: panitia.id,
+      userId: input.userId,
+    }),
+  )
+}
+
+export async function updateDelegasiSafari(
+  repo: DelegasiRepository,
+  actor: DelegasiActor,
+  id: string,
+  input: UpdateDelegasiInput,
+): Promise<DelegasiSafariRecord> {
+  const row = await repo.findDelegasiById(id)
+  if (!row || row.deletedAt) {
+    throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
+  }
+  await assertCanManageDelegasi(repo, actor, row)
+
+  const { panitiaSafariDaerahId, ...rest } = input
+  let unitId: string | undefined
+  if (panitiaSafariDaerahId && panitiaSafariDaerahId !== row.panitiaSafariDaerahId) {
+    if (!actor.isPanitiaManager) {
+      await recordDenied(repo, actor, id, { entity: ENTITY, reason: 'pindah panitia hanya pengelola' })
+      throw new ApiError('FORBIDDEN', 'Hanya pengelola yang dapat memindahkan delegasi ke panitia lain', 403)
+    }
+    const panitia = await repo.findPanitiaById(panitiaSafariDaerahId)
+    if (!panitia) throw new ApiError('NOT_FOUND', 'Panitia tidak ditemukan', 404)
+    if (!panitia.unitId) {
+      throw new ApiError('VALIDATION_ERROR', 'Panitia belum memiliki unit induk', 422)
+    }
+    unitId = panitia.unitId
+  }
+
+  return repo.updateDelegasiSafari(
+    id,
+    {
+      ...rest,
+      ...(panitiaSafariDaerahId ? { panitiaSafariDaerahId } : {}),
+      ...(unitId ? { unitId } : {}),
+    },
+    auditFor(actor, 'DELEGASI_SAFARI_UPDATED', {
+      panitiaSafariDaerahId: row.panitiaSafariDaerahId,
+    }),
+  )
+}
+
+export async function softDeleteDelegasiSafari(
+  repo: DelegasiRepository,
+  actor: DelegasiActor,
+  id: string,
+): Promise<{ id: string }> {
+  const row = await repo.findDelegasiById(id)
+  if (!row || row.deletedAt) {
+    throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
+  }
+  await assertCanManageDelegasi(repo, actor, row)
+  await repo.softDeleteDelegasiSafari(
+    id,
+    auditFor(actor, 'DELEGASI_SAFARI_DELETED', {
+      panitiaSafariDaerahId: row.panitiaSafariDaerahId,
+    }),
+  )
+  return { id }
+}
+
+export async function getDelegasiSafari(
+  repo: DelegasiRepository,
+  actor: DelegasiActor,
+  id: string,
+): Promise<DelegasiSafariRecord> {
+  const row = await repo.findDelegasiById(id)
+  if (!row || row.deletedAt) {
+    throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
+  }
+  if (actor.role === 'DELEGASI_SAFARI_DAERAH' && row.userId !== actor.userId) {
+    await recordDenied(repo, actor, id, { entity: ENTITY, reason: 'delegasi membaca delegasi lain' })
+    throw new ApiError('FORBIDDEN', 'Anda hanya dapat melihat data delegasi Anda', 403)
+  }
+  return row
+}
+
+export async function listDelegasiSafari(
+  repo: DelegasiRepository,
+  filter: { panitiaSafariDaerahId?: string; status?: string; page: number; limit: number },
+): Promise<{ rows: DelegasiSafariRecord[]; total: number }> {
+  return repo.listDelegasiSafari(filter)
 }
