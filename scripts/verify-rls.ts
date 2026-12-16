@@ -40,6 +40,7 @@ const LT3 = 'rls_verify_letter_noslug'
 const TM1 = 'rls_verify_titik_mukim_1'  // unitId U1
 const TM2 = 'rls_verify_titik_mukim_2'  // unitId U2
 const TD1 = 'rls_verify_titik_dakwah_1' // unitId U1
+const TD2 = 'rls_verify_titik_dakwah_2' // unitId U2
 const DG1 = 'rls_verify_delegasi_a'     // unitId U1, userId USER_A
 const JR1 = 'rls_verify_jurnal_a'       // delegasi DG1
 // Panitia (ADR-018 PR-4): hierarki unit uji P0(PP) -> P1(PW) -> P2/P3(PC)
@@ -57,7 +58,13 @@ const PAN1 = 'rls_verify_panitia_1'      // unitId P2
 const PAN2 = 'rls_verify_panitia_2'      // unitId P3
 const LAP1 = 'rls_verify_laporan1'       // LaporanSafariI, unitId P2
 const LAP2 = 'rls_verify_laporan2'       // LaporanSafariI, unitId P3
-const UP1 = 'rls_verify_userpanitia'     // UserPanitia: PC1U -> PAN1
+const UP1 = 'rls_verify_userpanitia'     // UserPanitia: PANU -> PAN1
+const PANU2 = 'rls_verify_panitia_acct2' // akun panitia ke-2 (UserPanitia -> PAN2)
+const UP2 = 'rls_verify_userpanitia2'    // UserPanitia: PANU2 -> PAN2
+const DG2 = 'rls_verify_delegasi_pan1'   // DelegasiSafari panitia PAN1, user USER_B
+const DG3 = 'rls_verify_delegasi_pan2'   // DelegasiSafari panitia PAN2, user USER_B (titik beda)
+const BC1 = 'rls_verify_basecamp_pan1'   // Basecamp ber-panitia PAN1 (unit P2)
+const BC2 = 'rls_verify_basecamp_legacy' // Basecamp legacy (panitia NULL)
 const FIXTURE_PREFIX = 'rls_verify_'
 
 type Tx = Prisma.TransactionClient
@@ -92,6 +99,20 @@ async function visibleUserPanitia(tx: Tx, userId: string) {
   await setScope(tx, 'UNIT', null, userId)
   const rows = await tx.$queryRaw<{ id: string }[]>`
     SELECT id FROM "UserPanitia" WHERE id = ${UP1}`
+  return rows.map((r) => r.id)
+}
+
+async function visibleBasecamp(tx: Tx, userId: string, scope: string = 'UNIT') {
+  await setScope(tx, scope, null, userId)
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "Basecamp" WHERE id IN (${BC1}, ${BC2}) ORDER BY id`
+  return rows.map((r) => r.id)
+}
+
+async function visibleDelegasiPanitia(tx: Tx, userId: string) {
+  await setScope(tx, 'UNIT', null, userId)
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "DelegasiSafari" WHERE id IN (${DG2}, ${DG3}) ORDER BY id`
   return rows.map((r) => r.id)
 }
 
@@ -159,7 +180,8 @@ async function main() {
         (${TM1}, 'TM 1', 'Alamat', 'Jawa Timur', 'Surabaya', 'Kec', 'Desa', ${U1}, now()),
         (${TM2}, 'TM 2', 'Alamat', 'Jawa Timur', 'Sidoarjo', 'Kec', 'Desa', ${U2}, now())`
       await tx.$executeRaw`INSERT INTO "TitikDakwah"(id, "nama", "alamat", provinsi, kabupaten, kecamatan, desa, "unitId", "updatedAt") VALUES
-        (${TD1}, 'TD 1', 'Alamat', 'Jawa Timur', 'Surabaya', 'Kec', 'Desa', ${U1}, now())`
+        (${TD1}, 'TD 1', 'Alamat', 'Jawa Timur', 'Surabaya', 'Kec', 'Desa', ${U1}, now()),
+        (${TD2}, 'TD 2', 'Alamat', 'Jawa Timur', 'Sidoarjo', 'Kec', 'Desa', ${U2}, now())`
       await tx.$executeRaw`INSERT INTO "DelegasiSafari"(id, "titikMukimId", "titikDakwahId", "userId", "namaLengkap", "noHp", "unitId", "updatedAt") VALUES
         (${DG1}, ${TM1}, ${TD1}, ${USER_A}, 'Delegasi A', '0812', ${U1}, now())`
       await tx.$executeRaw`INSERT INTO "JurnalHarianSafari"(id, "delegasiId", tanggal, kegiatan, "jenisKegiatan", lokasi, "updatedAt") VALUES
@@ -173,7 +195,8 @@ async function main() {
         (${PWU}, 'rls-verify-pw@test.invalid', 'RLS PW', 'PW', 'ORGANIZATIONAL', now()),
         (${PC1U}, 'rls-verify-pc1@test.invalid', 'RLS PC1', 'PC', 'ORGANIZATIONAL', now()),
         (${PC2U}, 'rls-verify-pc2@test.invalid', 'RLS PC2', 'PC', 'ORGANIZATIONAL', now()),
-        (${PANU}, 'rls-verify-panitia@test.invalid', 'RLS Panitia', 'PANITIA_SAFARI_DAERAH', 'PERSONAL', now())`
+        (${PANU}, 'rls-verify-panitia@test.invalid', 'RLS Panitia', 'PANITIA_SAFARI_DAERAH', 'PERSONAL', now()),
+        (${PANU2}, 'rls-verify-panitia2@test.invalid', 'RLS Panitia 2', 'PANITIA_SAFARI_DAERAH', 'PERSONAL', now())`
       await tx.$executeRaw`INSERT INTO "UnitOrganisasi"(id, "namaUnit", "levelCode", "parentId", "updatedAt") VALUES
         (${P0}, 'RLS PP', 'RLS_TEST_PP', NULL, now()),
         (${P1}, 'RLS PW', 'RLS_TEST_PW', ${P0}, now()),
@@ -186,11 +209,18 @@ async function main() {
       await tx.$executeRaw`INSERT INTO "PanitiaSafariDaerah"(id, "kodeIndeks", nama, tingkat, "unitId", "updatedAt") VALUES
         (${PAN1}, 'RLS.TEST.1', 'Panitia PC1', 'PC', ${P2}, now()),
         (${PAN2}, 'RLS.TEST.2', 'Panitia PC2', 'PC', ${P3}, now())`
-      await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, "createdById", "unitId", "updatedAt") VALUES
-        (${LAP1}, ${PAN1}, '2026-ramadan', ${MGR}, ${P2}, now()),
-        (${LAP2}, ${PAN2}, '2026-ramadan', ${MGR}, ${P3}, now())`
+      await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, status, "createdById", "unitId", "updatedAt") VALUES
+        (${LAP1}, ${PAN1}, '2026-ramadan', 'DRAFT', ${MGR}, ${P2}, now()),
+        (${LAP2}, ${PAN2}, '2026-ramadan', 'DIKIRIM', ${MGR}, ${P3}, now())`
       await tx.$executeRaw`INSERT INTO "UserPanitia"(id, "userId", "panitiaSafariDaerahId", "updatedAt") VALUES
-        (${UP1}, ${PC1U}, ${PAN1}, now())`
+        (${UP1}, ${PANU}, ${PAN1}, now()),
+        (${UP2}, ${PANU2}, ${PAN2}, now())`
+      await tx.$executeRaw`INSERT INTO "DelegasiSafari"(id, "titikMukimId", "titikDakwahId", "userId", "namaLengkap", "noHp", "unitId", "panitiaSafariDaerahId", "updatedAt") VALUES
+        (${DG2}, ${TM1}, ${TD1}, ${USER_B}, 'Delegasi Pan1', '0813', ${P2}, ${PAN1}, now()),
+        (${DG3}, ${TM2}, ${TD2}, ${USER_B}, 'Delegasi Pan2', '0814', ${P3}, ${PAN2}, now())`
+      await tx.$executeRaw`INSERT INTO "Basecamp"(id, nama, alamat, provinsi, kabupaten, kecamatan, "panitiaSafariDaerahId", "unitId", "updatedAt") VALUES
+        (${BC1}, 'BC Pan1', 'Alamat', 'Jawa Timur', 'Kediri', 'Kec', ${PAN1}, ${P2}, now()),
+        (${BC2}, 'BC Legacy', 'Alamat', 'Jawa Timur', 'Surabaya', 'Kec', NULL, NULL, now())`
 
       await setScope(tx, null)
       check('no context: Lembaga invisible', (await visibleLembaga(tx)).length, 0)
@@ -232,10 +262,15 @@ async function main() {
       check('LAPORAN1: PC1 sees own only', await visibleLaporan1(tx, PC1U), [LAP1])
       check('LAPORAN1: PC2 sees own only', await visibleLaporan1(tx, PC2U), [LAP2])
       check('LAPORAN1: PW ancestor sees descendants', await visibleLaporan1(tx, PWU), [LAP1, LAP2])
-      check('LAPORAN1: panitia account sees none', await visibleLaporan1(tx, PANU), [])
+      check('LAPORAN1: panitia acct2 sees other only', await visibleLaporan1(tx, PANU2), [LAP2])
       check('USERPANITIA: manager sees mapping', await visibleUserPanitia(tx, MGR), [UP1])
-      check('USERPANITIA: mapped user sees own', await visibleUserPanitia(tx, PC1U), [UP1])
-      check('USERPANITIA: other user sees none', await visibleUserPanitia(tx, PC2U), [])
+      check('USERPANITIA: mapped user sees own', await visibleUserPanitia(tx, PANU), [UP1])
+      check('USERPANITIA: other user sees none', await visibleUserPanitia(tx, PC1U), [])
+      check('LAPORAN1: panitia acct mapped sees own', await visibleLaporan1(tx, PANU), [LAP1])
+      check('BASECAMP: panitia acct sees own + legacy', await visibleBasecamp(tx, PANU), [BC2, BC1])
+      check('BASECAMP: other panitia acct sees no BC1', (await visibleBasecamp(tx, PANU2)).includes(BC1), false)
+      check('BASECAMP: legacy row visible to UNIT scope', (await visibleBasecamp(tx, PC2U)).includes(BC2), true)
+      check('DELEGASI: panitia acct sees own delegasi only', await visibleDelegasiPanitia(tx, PANU), [DG2])
 
       await setScope(tx, 'UNIT', null, PWU)
       const pwUpdated = await tx.$executeRaw`UPDATE "PanitiaSafariDaerah" SET nama = 'Hacked' WHERE id = ${PAN1}`
@@ -319,6 +354,99 @@ async function main() {
         )
       await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_userpanitia_insert`
       check('USERPANITIA: non-manager cannot insert mapping', userPanitiaInsertDenied, 'denied')
+      // Akun panitia terpetakan (PANU -> PAN1): insert DRAFT panitianya sendiri boleh.
+      await setScope(tx, 'UNIT', null, PANU)
+      await tx.$executeRaw`SAVEPOINT sp_lap_pan_insert`
+      const lapPanInsert = await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, status, "createdById", "unitId", "updatedAt")
+        VALUES ('rls_verify_lap_pan_ok', ${PAN1}, '2026-uji', 'DRAFT', ${PANU}, ${P2}, now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_pan_insert`
+      check('LAPORAN1: panitia acct can insert own DRAFT', lapPanInsert, 'inserted')
+
+      // Akun panitia: insert untuk panitia lain ditolak.
+      await tx.$executeRaw`SAVEPOINT sp_lap_pan_insert2`
+      const lapPanInsert2 = await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, status, "createdById", "unitId", "updatedAt")
+        VALUES ('rls_verify_lap_pan_denied', ${PAN2}, '2026-uji', 'DRAFT', ${PANU}, ${P3}, now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_pan_insert2`
+      check('LAPORAN1: panitia acct cannot insert for PAN2', lapPanInsert2, 'denied')
+
+      // Kasus campuran: panitia PAN2 tetapi unitId sendiri (P2) ditolak.
+      await tx.$executeRaw`SAVEPOINT sp_lap_mixed`
+      const lapMixed = await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, status, "createdById", "unitId", "updatedAt")
+        VALUES ('rls_verify_lap_mixed', ${PAN2}, '2026-uji', 'DRAFT', ${PANU}, ${P2}, now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_mixed`
+      check('LAPORAN1: mixed panitia/unit insert denied', lapMixed, 'denied')
+
+      // Akun panitia tidak boleh UPDATE status ke DITERIMA.
+      await tx.$executeRaw`SAVEPOINT sp_lap_pan_update_status`
+      const lapPanStatus = await tx.$executeRaw`UPDATE "LaporanSafariI" SET status = 'DITERIMA' WHERE id = ${LAP1}`
+        .then((n) => `updated:${n}`, (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_pan_update_status`
+      check('LAPORAN1: panitia acct cannot set DITERIMA', lapPanStatus, 'denied')
+
+      // Akun panitia tidak boleh UPDATE laporan berstatus DIKIRIM miliknya (LAP2 dibuat DIKIRIM; buat kasus milik PAN1 via insert sementara tidak praktis -> pakai LAP2 status DIKIRIM panitia lain: tetap 0)
+      const lapPanSent = await tx.$executeRaw`UPDATE "LaporanSafariI" SET "catatanPenerimaan" = 'x' WHERE id = ${LAP2}`
+      check('LAPORAN1: panitia acct cannot update DIKIRIM other', lapPanSent, 0)
+
+      // Pengelola boleh proses DIKIRIM -> DITERIMA lintas panitia.
+      await setScope(tx, 'PUSAT', null, MGR)
+      const mgrProcessed = await tx.$executeRaw`UPDATE "LaporanSafariI" SET status = 'DITERIMA', "catatanPenerimaan" = 'ok' WHERE id = ${LAP2}`
+      check('LAPORAN1: manager can process DIKIRIM->DITERIMA', mgrProcessed, 1)
+
+      // PC1 tanpa UserPanitia: INSERT laporan unitnya sendiri ditolak.
+      await setScope(tx, 'UNIT', null, PC1U)
+      await tx.$executeRaw`SAVEPOINT sp_lap_pc1_own`
+      const pc1OwnInsert = await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, status, "createdById", "unitId", "updatedAt")
+        VALUES ('rls_verify_lap_pc1_own', ${PAN1}, '2026-uji', 'DRAFT', ${PC1U}, ${P2}, now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_pc1_own`
+      check('LAPORAN1: PC1 without mapping cannot insert own unit', pc1OwnInsert, 'denied')
+      const pc1Update = await tx.$executeRaw`UPDATE "LaporanSafariI" SET periode = 'hack' WHERE id = ${LAP1}`
+      check('LAPORAN1: PC1 without mapping cannot update', pc1Update, 0)
+
+      // PW ancestor: tulis ditolak.
+      await setScope(tx, 'UNIT', null, PWU)
+      await tx.$executeRaw`SAVEPOINT sp_lap_pw_insert`
+      const pwInsert = await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, status, "createdById", "unitId", "updatedAt")
+        VALUES ('rls_verify_lap_pw', ${PAN1}, '2026-uji', 'DRAFT', ${PWU}, ${P2}, now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_pw_insert`
+      check('LAPORAN1: PW ancestor cannot insert', pwInsert, 'denied')
+
+      // UserPanitia: non-pengelola tidak bisa update/delete; userId unik.
+      await setScope(tx, 'UNIT', null, PC1U)
+      const upUpdate = await tx.$executeRaw`UPDATE "UserPanitia" SET "panitiaSafariDaerahId" = ${PAN2} WHERE id = ${UP1}`
+      check('USERPANITIA: non-manager cannot update mapping', upUpdate, 0)
+      const upDelete = await tx.$executeRaw`DELETE FROM "UserPanitia" WHERE id = ${UP1}`
+      check('USERPANITIA: non-manager cannot delete mapping', upDelete, 0)
+      await setScope(tx, 'PUSAT', null, MGR)
+      await tx.$executeRaw`SAVEPOINT sp_up_unique`
+      const upUnique = await tx.$executeRaw`INSERT INTO "UserPanitia"(id, "userId", "panitiaSafariDaerahId", "updatedAt")
+        VALUES ('rls_verify_up_dup', ${PANU}, ${PAN2}, now())`
+        .then(() => 'inserted', (error: unknown) => {
+          const code = (error as { meta?: { code?: string } })?.meta?.code
+          if (code === '23505') return 'unique-denied'
+          throw error
+        })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_up_unique`
+      check('USERPANITIA: userId unique enforced', upUnique, 'unique-denied')
+
+
+      // DelegasiSafari: panitia hanya mengelola delegasi panitianya.
+      await setScope(tx, 'UNIT', null, PANU)
+      await tx.$executeRaw`SAVEPOINT sp_dg_insert_other`
+      const dgInsertOther = await tx.$executeRaw`INSERT INTO "DelegasiSafari"(id, "titikMukimId", "titikDakwahId", "userId", "namaLengkap", "noHp", "unitId", "panitiaSafariDaerahId", "updatedAt")
+        VALUES ('rls_verify_dg_denied', ${TM1}, ${TD1}, ${MGR}, 'Dilarang', '08', ${P3}, ${PAN2}, now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_dg_insert_other`
+      check('DELEGASI: panitia acct cannot insert other panitia delegasi', dgInsertOther, 'denied')
+      await tx.$executeRaw`SAVEPOINT sp_dg_move`
+      const dgMove = await tx.$executeRaw`UPDATE "DelegasiSafari" SET "panitiaSafariDaerahId" = ${PAN2} WHERE id = ${DG2}`
+        .then((n) => `updated:${n}`, (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_dg_move`
+      check('DELEGASI: panitia acct cannot move delegasi to other panitia', dgMove, 'denied')
 
       throw ROLLBACK
     }, { timeout: 30_000 })
@@ -340,7 +468,8 @@ async function main() {
            + (SELECT count(*) FROM "PanitiaSafariDaerah" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
            + (SELECT count(*) FROM "OrganizationalAccount" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
            + (SELECT count(*) FROM "LaporanSafariI" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
-           + (SELECT count(*) FROM "UserPanitia" WHERE id LIKE ${FIXTURE_PREFIX + '%'}) AS n`
+           + (SELECT count(*) FROM "UserPanitia" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
+           + (SELECT count(*) FROM "Basecamp" WHERE id LIKE ${FIXTURE_PREFIX + '%'}) AS n`
   })
   check('fixtures rolled back', Number(leftovers[0].n), 0)
 
