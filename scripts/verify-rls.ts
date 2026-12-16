@@ -434,6 +434,44 @@ async function main() {
       check('USERPANITIA: userId unique enforced', upUnique, 'unique-denied')
 
 
+      // Basecamp legacy (PR-6b fix 2): non-pengelola tidak bisa INSERT panitia NULL.
+      await setScope(tx, 'UNIT', null, PANU)
+      await tx.$executeRaw`SAVEPOINT sp_bc_insert_null`
+      const bcInsertNull = await tx.$executeRaw`INSERT INTO "Basecamp"(id, nama, alamat, provinsi, kabupaten, kecamatan, "panitiaSafariDaerahId", "updatedAt")
+        VALUES ('rls_verify_bc_null', 'BC Null', 'Alamat', 'Jawa Timur', 'Kediri', 'Kec', NULL, now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_bc_insert_null`
+      check('BASECAMP: non-manager cannot insert legacy (NULL panitia)', bcInsertNull, 'denied')
+
+      // Panitia terpetakan tidak bisa UPDATE basecamp miliknya menjadi panitia NULL.
+      await tx.$executeRaw`SAVEPOINT sp_bc_set_null`
+      const bcSetNull = await tx.$executeRaw`UPDATE "Basecamp" SET "panitiaSafariDaerahId" = NULL WHERE id = ${BC1}`
+        .then((n) => `updated:${n}`, (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_bc_set_null`
+      check('BASECAMP: panitia cannot set panitia to NULL', bcSetNull, 'denied')
+
+      // Non-pengelola tidak bisa UPDATE/DELETE basecamp legacy.
+      const bcLegacyUpdate = await tx.$executeRaw`UPDATE "Basecamp" SET nama = 'Hacked' WHERE id = ${BC2}`
+      check('BASECAMP: non-manager cannot update legacy', bcLegacyUpdate, 0)
+      const bcLegacyDelete = await tx.$executeRaw`DELETE FROM "Basecamp" WHERE id = ${BC2}`
+      check('BASECAMP: non-manager cannot delete legacy', bcLegacyDelete, 0)
+
+      // Pengelola bisa semuanya (legacy insert/update/delete + berpanitia).
+      await setScope(tx, 'PUSAT', null, MGR)
+      await tx.$executeRaw`SAVEPOINT sp_bc_mgr_null`
+      const bcMgrNull = await tx.$executeRaw`INSERT INTO "Basecamp"(id, nama, alamat, provinsi, kabupaten, kecamatan, "panitiaSafariDaerahId", "updatedAt")
+        VALUES ('rls_verify_bc_mgr_null', 'BC Mgr', 'Alamat', 'Jawa Timur', 'Kediri', 'Kec', NULL, now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_bc_mgr_null`
+      check('BASECAMP: manager can insert legacy', bcMgrNull, 'inserted')
+      const bcMgrUpdate = await tx.$executeRaw`UPDATE "Basecamp" SET nama = 'BC Legacy Baru' WHERE id = ${BC2}`
+      check('BASECAMP: manager can update legacy', bcMgrUpdate, 1)
+      await tx.$executeRaw`SAVEPOINT sp_bc_mgr_delete`
+      const bcMgrDelete = await tx.$executeRaw`DELETE FROM "Basecamp" WHERE id = ${BC2}`
+        .then((n) => `deleted:${n}`, (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_bc_mgr_delete`
+      check('BASECAMP: manager can delete legacy', bcMgrDelete, 'deleted:1')
+
       // DelegasiSafari: panitia hanya mengelola delegasi panitianya.
       await setScope(tx, 'UNIT', null, PANU)
       await tx.$executeRaw`SAVEPOINT sp_dg_insert_other`
