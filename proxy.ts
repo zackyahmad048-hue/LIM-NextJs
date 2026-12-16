@@ -27,6 +27,12 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl)
   }
 
+  // ADR-019: akun dengan flag wajib ganti sandi hanya boleh ke halaman ganti sandi.
+  const wajibGanti = (session.user as { mustChangePassword?: boolean }).mustChangePassword
+  if (wajibGanti && pathname !== '/dashboard/ganti-sandi') {
+    return NextResponse.redirect(new URL('/dashboard/ganti-sandi', request.url))
+  }
+
   const role = (session.user as { role?: string }).role
   for (const [route, allowedRoles] of Object.entries(roleBasedRoutes)) {
     if (pathname.startsWith(route) && role && !allowedRoles.includes(role)) {
