@@ -4,12 +4,16 @@
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
+import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { createDelegasiSchema } from '@/modules/safari/domain/delegasi-safari.schema'
-import { createDelegasiRecord } from '@/modules/safari/application/safari-operations'
+import { createDelegasiSafari } from '@/modules/safari/application/delegasi-safari'
+import { PrismaDelegasiRepository } from '@/modules/safari/infrastructure/prisma-delegasi.repository'
 import type { ActionResult } from '@/types/api'
 import type { DelegasiSafariRecord } from '@/modules/safari/domain/delegasi-safari.repository'
 import type { LIMSession } from '@/types/auth'
 import { ApiError } from '@/lib/api/errors'
+
+const repo = new PrismaDelegasiRepository()
 
 export async function createDelegasiAction(formData: FormData): Promise<ActionResult<DelegasiSafariRecord>> {
   const parsed = createDelegasiSchema.safeParse(Object.fromEntries(formData))
@@ -26,12 +30,12 @@ export async function createDelegasiAction(formData: FormData): Promise<ActionRe
     try {
       const h = await headers()
       const ipAddress = h.get('x-forwarded-for')?.split(',')[0]?.trim() || undefined
-      const result = await createDelegasiRecord(parsed.data, {
+      const result = await createDelegasiSafari(repo, {
         userId: session.user.id,
         role: session.user.role,
-        accountType: session.user.accountType,
+        isPanitiaManager: isPanitiaManager(session.user.role),
         ipAddress,
-      })
+      }, parsed.data)
       revalidatePath('/dashboard/safari/delegasi', 'page')
       return { success: true, data: result }
     } catch (error) {
@@ -39,6 +43,5 @@ export async function createDelegasiAction(formData: FormData): Promise<ActionRe
       console.error('[createDelegasiAction]', error)
       return { success: false, error: 'Gagal membuat delegasi', code: 'INTERNAL_ERROR' }
     }
-
   })
 }
