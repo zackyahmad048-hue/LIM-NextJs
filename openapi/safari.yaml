@@ -203,40 +203,94 @@ components:
         tanggal:
           type: string
           format: date-time
-        kegiatan:
-          type: string
-        jenisKegiatan:
-          type: string
-          enum:
-            - KULTUM
-            - MUASAROH
-            - IMAM_TARAWIH
-            - TPQ_MADIN
-            - NGAJI_KUPING
-            - KUPPUR_HAI
-            - ZIARAH
-            - BAKTIF_SOSIAL
-            - KEGIATAN_LAINNYA
-        lokasi:
-          type: string
-          enum:
-            - TITIK_MUKIM
-            - TITIK_DAKWAH
-        jumlahJamaah:
+        kultumDilaksanakan:
+          type: boolean
+        muasyarohDilaksanakan:
+          type: boolean
+        imamSubuh:
+          type: boolean
+        imamDzuhur:
+          type: boolean
+        imamAshar:
+          type: boolean
+        imamMaghrib:
+          type: boolean
+        imamIsya:
+          type: boolean
+        imamTarawihDilaksanakan:
+          type: boolean
+        mengajarTpqDilaksanakan:
+          type: boolean
+        ngajiKupingDilaksanakan:
+          type: boolean
+        kuliahSubuhDilaksanakan:
+          type: boolean
+        ziarahMakamDilaksanakan:
+          type: boolean
+        baktiSosialDilaksanakan:
+          type: boolean
+        adaKendala:
+          type: boolean
+        kultumIsi:
+          type:
+            - string
+            - "null"
+        kultumCatatan:
+          type:
+            - string
+            - "null"
+        muasyarohCatatan:
+          type:
+            - string
+            - "null"
+        pelajaranTpq:
+          type:
+            - string
+            - "null"
+        ngajiKupingMateri:
+          type:
+            - string
+            - "null"
+        kulsubIsi:
+          type:
+            - string
+            - "null"
+        kulsubCatatan:
+          type:
+            - string
+            - "null"
+        ziarahCatatan:
+          type:
+            - string
+            - "null"
+        baktiSosialCatatan:
+          type:
+            - string
+            - "null"
+        kegiatanPositifLain:
+          type:
+            - string
+            - "null"
+        kendalaCatatan:
+          type:
+            - string
+            - "null"
+        catatanUmum:
+          type:
+            - string
+            - "null"
+        kultumJumlahJamaah:
           type:
             - integer
             - "null"
-        catatan:
+        jumlahSantriTpq:
           type:
-            - string
+            - integer
             - "null"
-        dikirimKePusat:
-          type: boolean
-        tanggalDikirim:
+        kulsubJumlahJamaah:
           type:
-            - string
+            - integer
             - "null"
-          format: date-time
         createdAt:
           type: string
           format: date-time
@@ -244,13 +298,35 @@ components:
         - id
         - delegasiId
         - tanggal
-        - kegiatan
-        - jenisKegiatan
-        - lokasi
-        - jumlahJamaah
-        - catatan
-        - dikirimKePusat
-        - tanggalDikirim
+        - kultumDilaksanakan
+        - muasyarohDilaksanakan
+        - imamSubuh
+        - imamDzuhur
+        - imamAshar
+        - imamMaghrib
+        - imamIsya
+        - imamTarawihDilaksanakan
+        - mengajarTpqDilaksanakan
+        - ngajiKupingDilaksanakan
+        - kuliahSubuhDilaksanakan
+        - ziarahMakamDilaksanakan
+        - baktiSosialDilaksanakan
+        - adaKendala
+        - kultumIsi
+        - kultumCatatan
+        - muasyarohCatatan
+        - pelajaranTpq
+        - ngajiKupingMateri
+        - kulsubIsi
+        - kulsubCatatan
+        - ziarahCatatan
+        - baktiSosialCatatan
+        - kegiatanPositifLain
+        - kendalaCatatan
+        - catatanUmum
+        - kultumJumlahJamaah
+        - jumlahSantriTpq
+        - kulsubJumlahJamaah
         - createdAt
     SafariLaporanSidak:
       type: object
@@ -500,38 +576,82 @@ components:
               format: date-time
             - type: string
               minLength: 1
-        kegiatan:
-          type: string
-          minLength: 5
-        jenisKegiatan:
-          type: string
-          enum:
-            - KULTUM
-            - MUASAROH
-            - IMAM_TARAWIH
-            - TPQ_MADIN
-            - NGAJI_KUPING
-            - KUPPUR_HAI
-            - ZIARAH
-            - BAKTIF_SOSIAL
-            - KEGIATAN_LAINNYA
-        lokasi:
-          type: string
-          enum:
-            - TITIK_MUKIM
-            - TITIK_DAKWAH
-        jumlahJamaah:
-          type: integer
-          minimum: 0
-        catatan:
+        kultumDilaksanakan:
+          type: boolean
+        muasyarohDilaksanakan:
+          type: boolean
+        imamSubuh:
+          type: boolean
+        imamDzuhur:
+          type: boolean
+        imamAshar:
+          type: boolean
+        imamMaghrib:
+          type: boolean
+        imamIsya:
+          type: boolean
+        imamTarawihDilaksanakan:
+          type: boolean
+        mengajarTpqDilaksanakan:
+          type: boolean
+        ngajiKupingDilaksanakan:
+          type: boolean
+        kuliahSubuhDilaksanakan:
+          type: boolean
+        ziarahMakamDilaksanakan:
+          type: boolean
+        baktiSosialDilaksanakan:
+          type: boolean
+        adaKendala:
+          type: boolean
+        kultumIsi:
           type: string
           maxLength: 2000
+        kultumCatatan:
+          type: string
+          maxLength: 2000
+        muasyarohCatatan:
+          type: string
+          maxLength: 2000
+        pelajaranTpq:
+          type: string
+          maxLength: 2000
+        ngajiKupingMateri:
+          type: string
+          maxLength: 2000
+        kulsubIsi:
+          type: string
+          maxLength: 2000
+        kulsubCatatan:
+          type: string
+          maxLength: 2000
+        ziarahCatatan:
+          type: string
+          maxLength: 2000
+        baktiSosialCatatan:
+          type: string
+          maxLength: 2000
+        kegiatanPositifLain:
+          type: string
+          maxLength: 2000
+        kendalaCatatan:
+          type: string
+          maxLength: 2000
+        catatanUmum:
+          type: string
+          maxLength: 2000
+        kultumJumlahJamaah:
+          type: integer
+          minimum: 0
+        jumlahSantriTpq:
+          type: integer
+          minimum: 0
+        kulsubJumlahJamaah:
+          type: integer
+          minimum: 0
       required:
         - delegasiId
         - tanggal
-        - kegiatan
-        - jenisKegiatan
-        - lokasi
     SafariCreateLaporanSidakRequest:
       type: object
       properties:
