@@ -4,12 +4,16 @@
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
+import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { createBasecampSchema } from '@/modules/safari/domain/basecamp.schema'
-import { createBasecampRecord } from '@/modules/safari/application/safari-operations'
+import { createBasecampBerpanitia } from '@/modules/safari/application/basecamp'
+import { PrismaBasecampRepository } from '@/modules/safari/infrastructure/prisma-basecamp.repository'
 import type { ActionResult } from '@/types/api'
 import type { BasecampRecord } from '@/modules/safari/domain/basecamp.repository'
 import type { LIMSession } from '@/types/auth'
 import { ApiError } from '@/lib/api/errors'
+
+const repo = new PrismaBasecampRepository()
 
 export async function createBasecampAction(formData: FormData): Promise<ActionResult<BasecampRecord>> {
   const parsed = createBasecampSchema.safeParse(Object.fromEntries(formData))
@@ -26,12 +30,12 @@ export async function createBasecampAction(formData: FormData): Promise<ActionRe
     try {
       const h = await headers()
       const ipAddress = h.get('x-forwarded-for')?.split(',')[0]?.trim() || undefined
-      const result = await createBasecampRecord(parsed.data, {
+      const result = await createBasecampBerpanitia(repo, {
         userId: session.user.id,
         role: session.user.role,
-        accountType: session.user.accountType,
+        isPanitiaManager: isPanitiaManager(session.user.role),
         ipAddress,
-      })
+      }, parsed.data)
       revalidatePath('/dashboard/safari/basecamp', 'page')
       return { success: true, data: result }
     } catch (error) {
