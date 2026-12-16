@@ -19,7 +19,14 @@ const repo = new PrismaDelegasiRepository()
 const schema = z.object({ id: z.string().min(1) }).and(updateDelegasiSchema)
 
 export async function updateDelegasiAction(formData: FormData): Promise<ActionResult<DelegasiSafariRecord>> {
-  const parsed = schema.safeParse(Object.fromEntries(formData))
+  const raw = Object.fromEntries(formData)
+  const parsed = schema.safeParse({
+    ...raw,
+    // Checkbox memakai hidden "false" + checkbox "true"; absen = tidak diubah.
+    ...(raw.sertifikasiAlQuran === undefined
+      ? {}
+      : { sertifikasiAlQuran: raw.sertifikasiAlQuran === 'true' || raw.sertifikasiAlQuran === 'on' }),
+  })
   if (!parsed.success) return { success: false, errors: parsed.error.flatten().fieldErrors }
 
   const session = (await getSession()) as LIMSession | null

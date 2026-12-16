@@ -1,5 +1,6 @@
 // modules/safari/domain/basecamp.schema.ts
 import { z } from 'zod'
+import { cuidOpsional, enumOpsional } from './schema-helpers'
 
 export const createBasecampSchema = z.object({
   nama: z.string().trim().min(3, 'Nama minimal 3 karakter').max(200),
@@ -11,8 +12,8 @@ export const createBasecampSchema = z.object({
   kapasitas: z.coerce.number().int().positive().optional(),
   penanggungJawab: z.string().trim().max(200).optional().or(z.literal('').transform(() => undefined)),
   noHp: z.string().trim().max(30).optional().or(z.literal('').transform(() => undefined)),
-  status: z.enum(['AKTIF', 'TIDAK_AKTIF', 'DISELESAI']).optional(),
-  panitiaSafariDaerahId: z.string().cuid({ message: 'Panitia tidak valid' }).optional(),
+  status: enumOpsional('AKTIF', 'TIDAK_AKTIF', 'DISELESAI'),
+  panitiaSafariDaerahId: cuidOpsional,
 })
 
 export type CreateBasecampInput = z.infer<typeof createBasecampSchema>
@@ -37,8 +38,8 @@ export const updateBasecampSchema = z.object({
   kapasitas: z.coerce.number().int().positive().optional(),
   penanggungJawab: z.string().trim().max(200).optional().or(z.literal('').transform(() => undefined)),
   noHp: z.string().trim().max(30).optional().or(z.literal('').transform(() => undefined)),
-  status: z.enum(['AKTIF', 'TIDAK_AKTIF', 'DISELESAI']).optional(),
-  panitiaSafariDaerahId: z.string().cuid({ message: 'Panitia tidak valid' }).optional(),
+  status: enumOpsional('AKTIF', 'TIDAK_AKTIF', 'DISELESAI'),
+  panitiaSafariDaerahId: cuidOpsional,
 }).refine((v) => Object.values(v).some((x) => x !== undefined), { message: 'Tidak ada perubahan' })
 
 export type UpdateBasecampInput = z.infer<typeof updateBasecampSchema>
