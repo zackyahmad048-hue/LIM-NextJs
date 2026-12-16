@@ -20,6 +20,9 @@ const PERIODE_LAPORAN = '2099H'
 // sehingga lolos validasi tanggal (tidak boleh di masa depan).
 const TANGGAL_JURNAL = '2026-02-20'
 
+/** Id committee fixture run ini (dipilih di form laporan/akun panitia). */
+let committeeFixtureId = ''
+
 async function login(page: Page, email: string, password: string) {
   await page.goto('/login')
   await page.locator('input#email').fill(email)
@@ -29,12 +32,11 @@ async function login(page: Page, email: string, password: string) {
   if (!page.url().includes('/dashboard')) test.skip(true, `Login ${email} gagal (cek env E2E_*)`)
 }
 
-async function pilihPanitia(page: Page) {
+async function pilihPanitia(page: Page, committeeId: string) {
   const panitiaSelect = page.locator('select[name="panitiaSafariDaerahId"]')
-  const opsi = panitiaSelect.locator('option')
-  if ((await opsi.count()) < 2) test.skip(true, 'Belum ada panitia di DB (butuh fixture)')
-  const nilai = await opsi.nth(1).getAttribute('value')
-  await panitiaSelect.selectOption(nilai!)
+  const opsi = panitiaSelect.locator(`option[value="${committeeId}"]`)
+  if ((await opsi.count()) === 0) test.skip(true, 'Committee fixture tidak ada di daftar')
+  await panitiaSelect.selectOption(committeeId)
 }
 
 test.afterAll(async () => {
@@ -87,7 +89,7 @@ test.describe('Safari Laporan (OWNER)', () => {
 
   test.beforeEach(async ({ page }) => {
     await hapusLaporanPeriode(PERIODE_LAPORAN)
-    await pastikanPanitia()
+    committeeFixtureId = (await pastikanPanitia()).id
 
     page.on('dialog', (dialog) => dialog.accept())
     await login(page, ownerEmail, ownerPassword)
@@ -97,14 +99,8 @@ test.describe('Safari Laporan (OWNER)', () => {
     await page.goto('/dashboard/safari/laporan?jenis=I')
     await expect(page.getByRole('heading', { name: 'Safari Ramadan: Laporan' })).toBeVisible()
 
-    // Pengelola wajib memilih panitia.
-    const panitiaSelect = page.locator('select[name="panitiaSafariDaerahId"]')
-    if ((await panitiaSelect.count()) > 0) {
-      const opsi = panitiaSelect.locator('option')
-      if ((await opsi.count()) < 2) test.skip(true, 'Belum ada panitia di DB (butuh fixture)')
-      const nilaiPanitia = await opsi.nth(1).getAttribute('value')
-      await panitiaSelect.selectOption(nilaiPanitia!)
-    }
+    // Pengelola wajib memilih panitia fixture (agar cleanup hanya menyentuh baris fixture).
+    await pilihPanitia(page, committeeFixtureId)
 
     await page.locator('input[name="periode"]').fill(PERIODE_LAPORAN)
     await page.locator('input[name="jumlahDelegasiWajib"]').fill('10')
@@ -218,7 +214,8 @@ test.describe('Safari Akun Panitia', () => {
   test.skip(!configured || !dbTersedia(), 'Butuh DB uji + fixture akun (E2E_OWNER_*, E2E_ADMIN_*, E2E_ABS_*, E2E_PANITIA_USER_ID)')
 
   test.beforeEach(async () => {
-    // Starting clean: akun panitia harus belum tertaut.
+    committeeFixtureId = (await pastikanPanitia()).id
+    // Starting clean: akun panitia harus belum tertaut ke committee fixture.
     const user = await cariUserByEmail(process.env.E2E_PANITIA_EMAIL ?? '')
     if (user) await lepasTautanPengguna(user.id)
     else await lepasTautanPengguna(panitiaUserId!)
@@ -230,7 +227,7 @@ test.describe('Safari Akun Panitia', () => {
     await page.goto('/dashboard/safari/akun-panitia')
     await expect(page.getByRole('heading', { name: 'Akun Panitia Safari' })).toBeVisible()
 
-    await pilihPanitia(page)
+    await pilihPanitia(page, committeeFixtureId)
     await page.locator('input[name="userId"][required]').fill(panitiaUserId!)
     await page.getByRole('button', { name: 'Tautkan' }).click()
     await expect(page.getByText('Berhasil disimpan.')).toBeVisible({ timeout: 20_000 })
@@ -247,7 +244,7 @@ test.describe('Safari Akun Panitia', () => {
     await page.goto('/dashboard/safari/akun-panitia')
     await expect(page.getByRole('heading', { name: 'Akun Panitia Safari' })).toBeVisible()
 
-    await pilihPanitia(page)
+    await pilihPanitia(page, committeeFixtureId)
     await page.locator('input[name="userId"][required]').fill(panitiaUserId!)
     await page.getByRole('button', { name: 'Tautkan' }).click()
     await expect(page.getByText('Berhasil disimpan.')).toBeVisible({ timeout: 20_000 })

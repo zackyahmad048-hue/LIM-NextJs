@@ -1,9 +1,7 @@
 // e2e/safari-db.ts
 // Helper DB untuk spec E2E Safari: menyiapkan/membersihkan data uji.
 // WAJIB: hanya boleh menulis ke branch uji (keputusan Owner issue #45).
-// Koneksi production yang tercatat di .env lokal tidak boleh jadi target tulis.
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+// Daftar host yang boleh ditulis ditentukan eksplisit lewat E2E_DB_HOST_ALLOWLIST.
 import { prisma } from '../lib/prisma'
 import { runWithTenantContext } from '../lib/tenant-context'
 
@@ -12,12 +10,13 @@ const PUSAT = { scope: 'PUSAT' as const, unitId: null, userId: null }
 /** Prefix unik per run: fixture antar eksekusi tidak saling tabrakan. */
 export const PREFIX_E2E = `e2e-safari-${Date.now().toString(36)}`
 
-/** DATABASE_URL yang tercatat di .env lokal (koneksi production dev). */
-function databaseUrlDiDotEnv(): string | null {
+/** Prefix keluarga fixture: penanda baris yang boleh dihapus helper E2E. */
+const PREFIX_FIXTURE = 'e2e-safari-'
+
+function hostDatabaseUrl(url: string | undefined): string | null {
+  if (!url) return null
   try {
-    const isi = readFileSync(resolve(process.cwd(), '.env'), 'utf8')
-    const baris = isi.split('\n').find((b) => b.trim().startsWith('DATABASE_URL='))
-    return baris ? baris.slice('DATABASE_URL='.length).trim().replace(/^["']|["']$/g, '') : null
+    return new URL(url).hostname.toLowerCase()
   } catch {
     return null
   }
@@ -26,19 +25,24 @@ function databaseUrlDiDotEnv(): string | null {
 /**
  * Spec E2E boleh menulis DB hanya bila:
  * 1. operator meng opted-in lewat E2E_ALLOW_DB_WRITE=1, dan
- * 2. DATABASE_URL bukan koneksi production yang ada di .env lokal.
+ * 2. host DATABASE_URL ada di E2E_DB_HOST_ALLOWLIST (daftar host dipisah koma).
+ * Tanpa allowlist -> spec di-skip.
  */
 export function dbTersedia(): boolean {
   if (process.env.E2E_ALLOW_DB_WRITE !== '1') return false
-  const url = process.env.DATABASE_URL
-  if (!url) return false
-  return url !== databaseUrlDiDotEnv()
+  const host = hostDatabaseUrl(process.env.DATABASE_URL)
+  if (!host) return false
+  const allowlist = (process.env.E2E_DB_HOST_ALLOWLIST ?? '')
+    .split(',')
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean)
+  return allowlist.includes(host)
 }
 
 function pastikanBolehNulis() {
   if (!dbTersedia()) {
     throw new Error(
-      'E2E Safari menulis DB: butuh E2E_ALLOW_DB_WRITE=1 dan DATABASE_URL ke branch uji (issue #45).',
+      'E2E Safari menulis DB: butuh E2E_ALLOW_DB_WRITE=1 dan host DATABASE_URL di E2E_DB_HOST_ALLOWLIST (issue #45).',
     )
   }
 }
@@ -55,18 +59,35 @@ export async function sebagaiPengelola<T>(fn: () => Promise<T>): Promise<T> {
   })
 }
 
-/** Pastikan ada satu panitia Safari Daerah (aktif) + unit induknya. */
+let committeeFixture: { id: string; unitId: string; kodeIndeks: string } | null = null
+
+/** Id panitia fixture (prefix keluarga) — hanya baris ini boleh dihapus helper E2E. */
+async function idPanitiaFixture(): Promise<string[]> {
+  const rows = await prisma.panitiaSafariDaerah.findMany({
+    where: { kodeIndeks: { startsWith: PREFIX_FIXTURE } },
+    select: { id: true },
+  })
+  return rows.map((r) => r.id)
+}
+
+/**
+ * Committee fixture run ini. Satu unit hanya boleh punya satu committee
+ * (unitId unik), jadi pakai unit yang belum dipakai committee lain.
+ */
 export async function pastikanPanitia() {
   pastikanBolehNulis()
+  if (committeeFixture) return committeeFixture
   return sebagaiPengelola(async () => {
-    const ada = await prisma.panitiaSafariDaerah.findFirst({
+    const dipakai = await prisma.panitiaSafariDaerah.findMany({
       where: { deletedAt: null },
-      include: { unit: true },
+      select: { unitId: true },
     })
-    if (ada?.unit) return { id: ada.id, unitId: ada.unit.id, kodeIndeks: ada.kodeIndeks }
+    const unitIds = dipakai.map((c) => c.unitId).filter((v): v is string => Boolean(v))
+    const unit =
+      (await prisma.unitOrganisasi.findFirst({ where: { levelCode: 'PP', id: { notIn: unitIds } } })) ??
+      (await prisma.unitOrganisasi.findFirst({ where: { id: { notIn: unitIds } }, orderBy: { levelCode: 'asc' } }))
+    if (!unit) throw new Error('Tidak ada unit bebas untuk committee fixture; jalankan db:seed dulu')
 
-    const unit = await prisma.unitOrganisasi.findFirst({ where: { levelCode: 'PP' } })
-    if (!unit) throw new Error('Unit PP belum ada; jalankan db:seed dulu')
     const committee = await prisma.panitiaSafariDaerah.create({
       data: {
         kodeIndeks: `${PREFIX_E2E}-PANITIA`,
@@ -75,7 +96,8 @@ export async function pastikanPanitia() {
         unitId: unit.id,
       },
     })
-    return { id: committee.id, unitId: unit.id, kodeIndeks: committee.kodeIndeks }
+    committeeFixture = { id: committee.id, unitId: unit.id, kodeIndeks: committee.kodeIndeks }
+    return committeeFixture
   })
 }
 
@@ -131,11 +153,14 @@ export async function pastikanDelegasi(userId: string) {
   })
 }
 
-/** Hapus jurnal delegasi pada tanggal tertentu (agar spec bisa dijalankan ulang). */
+/** Hapus jurnal delegasi fixture pada tanggal tertentu (agar spec bisa dijalankan ulang). */
 export async function hapusJurnalPada(userId: string, tanggal: string) {
   pastikanBolehNulis()
   return sebagaiPengelola(async () => {
-    const delegasi = await prisma.delegasiSafari.findFirst({ where: { userId }, select: { id: true } })
+    const delegasi = await prisma.delegasiSafari.findFirst({
+      where: { userId, deletedAt: null, namaLengkap: { startsWith: PREFIX_FIXTURE } },
+      select: { id: true },
+    })
     if (!delegasi) return
     await prisma.jurnalHarianSafari.deleteMany({
       where: { delegasiId: delegasi.id, tanggal: new Date(`${tanggal}T00:00:00.000Z`) },
@@ -143,11 +168,15 @@ export async function hapusJurnalPada(userId: string, tanggal: string) {
   })
 }
 
-/** Hapus laporan jenis I pada periode tertentu (agar spec bisa dijalankan ulang). */
+/** Hapus laporan jenis I pada periode tertentu, hanya untuk panitia fixture. */
 export async function hapusLaporanPeriode(periode: string) {
   pastikanBolehNulis()
   return sebagaiPengelola(async () => {
-    await prisma.laporanSafariI.deleteMany({ where: { periode } })
+    const committeeIds = await idPanitiaFixture()
+    if (committeeIds.length === 0) return
+    await prisma.laporanSafariI.deleteMany({
+      where: { periode, panitiaSafariDaerahId: { in: committeeIds } },
+    })
   })
 }
 
@@ -156,38 +185,52 @@ export async function cariUserByEmail(email: string) {
   return prisma.user.findUnique({ where: { email }, select: { id: true, role: true } })
 }
 
-/** Lepas tautan UserPanitia (agar spec tautan/lepas bisa dijalankan berulang). */
+/** Lepas tautan UserPanitia ke committee fixture (agar spec tautan/lepas bisa dijalankan berulang). */
 export async function lepasTautanPengguna(userId: string) {
   pastikanBolehNulis()
   return sebagaiPengelola(async () => {
-    await prisma.userPanitia.deleteMany({ where: { userId } })
+    const committeeIds = await idPanitiaFixture()
+    if (committeeIds.length === 0) return
+    await prisma.userPanitia.deleteMany({
+      where: { userId, panitiaSafariDaerahId: { in: committeeIds } },
+    })
   })
 }
 
 /**
- * Bersihkan fixture run ini (prefix unik): jurnal → delegasi → titik → panitia.
- * Dipanggil di afterAll supaya data uji tidak menumpuk di branch uji.
+ * Bersihkan fixture (prefix keluarga): jurnal → laporan → delegasi → titik → panitia.
+ * Hanya baris fixture yang dihapus; data lain tidak disentuh.
  */
 export async function bersihkanFixtureRun(periodeLaporan?: string) {
   pastikanBolehNulis()
   return sebagaiPengelola(async () => {
+    const committeeIds = await idPanitiaFixture()
     const delegasi = await prisma.delegasiSafari.findMany({
-      where: { namaLengkap: { startsWith: PREFIX_E2E } },
+      where: { namaLengkap: { startsWith: PREFIX_FIXTURE } },
       select: { id: true, titikMukimId: true, titikDakwahId: true },
     })
     const delegasiIds = delegasi.map((d) => d.id)
     if (delegasiIds.length > 0) {
       await prisma.jurnalHarianSafari.deleteMany({ where: { delegasiId: { in: delegasiIds } } })
-      await prisma.delegasiSafari.deleteMany({ where: { id: { in: delegasiIds } } })
     }
+    if (committeeIds.length > 0) {
+      await prisma.laporanSafariI.deleteMany({
+        where: {
+          panitiaSafariDaerahId: { in: committeeIds },
+          ...(periodeLaporan ? { periode: periodeLaporan } : {}),
+        },
+      })
+      await prisma.userPanitia.deleteMany({ where: { panitiaSafariDaerahId: { in: committeeIds } } })
+    }
+    if (delegasiIds.length > 0) await prisma.delegasiSafari.deleteMany({ where: { id: { in: delegasiIds } } })
     const titikMukimIds = [...new Set(delegasi.map((d) => d.titikMukimId))]
     const titikDakwahIds = [...new Set(delegasi.map((d) => d.titikDakwahId))]
     if (titikMukimIds.length > 0) await prisma.titikMukim.deleteMany({ where: { id: { in: titikMukimIds } } })
     if (titikDakwahIds.length > 0) await prisma.titikDakwah.deleteMany({ where: { id: { in: titikDakwahIds } } })
-
-    if (periodeLaporan) await prisma.laporanSafariI.deleteMany({ where: { periode: periodeLaporan } })
-    const panitiaUserId = process.env.E2E_PANITIA_USER_ID
-    if (panitiaUserId) await prisma.userPanitia.deleteMany({ where: { userId: panitiaUserId } })
-    await prisma.panitiaSafariDaerah.deleteMany({ where: { kodeIndeks: { startsWith: PREFIX_E2E } } })
+    if (committeeIds.length > 0) {
+      await prisma.panitiaSafariDaerah.deleteMany({
+        where: { id: { in: committeeIds }, delegasiSafari: { none: {} } },
+      })
+    }
   })
 }
