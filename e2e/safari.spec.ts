@@ -74,6 +74,14 @@ test.describe('Safari Ramadan (main)', () => {
     await page.goto('/dashboard/safari/laporan5')
     await expect(page).toHaveURL(/\/dashboard\/safari\/?$/, { timeout: 30_000 })
   })
+
+  test('form delegasi pakai select titik, bukan isian ID manual', async ({ page }) => {
+    await page.goto('/dashboard/safari/delegasi')
+    await expect(page.getByRole('heading', { name: 'Tambah Delegasi + Akun Baru' })).toBeVisible({ timeout: 30_000 })
+    await expect(page.locator('select[name="titikMukimId"]').first()).toBeAttached()
+    await expect(page.locator('select[name="titikDakwahId"]').first()).toBeAttached()
+    await expect(page.locator('input[name="email"]').first()).toBeAttached()
+  })
 })
 
 test.describe('Safari Laporan (OWNER)', () => {
