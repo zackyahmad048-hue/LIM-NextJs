@@ -5,6 +5,7 @@ import { withModuleGuard, getSession } from '@/lib/auth'
 import { isPanitiaManager, isOwnerOrSekretariat } from '@/modules/authorization/domain/permissions'
 import { listLaporanSafari } from '@/modules/safari/presentation/queries/list-laporan-safari.query'
 import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
+import { getUserPanitiaId } from '@/modules/safari/presentation/queries/get-user-panitia.query'
 import { LaporanForm } from '@/modules/safari/presentation/components/laporan-form'
 import { LaporanStatusActions } from '@/modules/safari/presentation/components/laporan-status-actions'
 import { isJenisLaporanSafari } from '@/modules/safari/domain/laporan-safari.schema'
@@ -21,21 +22,31 @@ export default async function SafariLaporanPage({
   const session = await getSession()
   const manager = session ? isPanitiaManager(session.user.role) : false
   const canDeleteSent = session ? isOwnerOrSekretariat(session.user.role) : false
-  const canForm = manager || session?.user.role === 'PANITIA_SAFARI_DAERAH'
 
   const data = await withModuleGuard('safari', 'read', async () => {
     const actor = { userId: session!.user.id, isPanitiaManager: manager }
-    const [list, panitiaRows] = await Promise.all([
+    const [list, panitiaRows, userPanitiaId] = await Promise.all([
       listLaporanSafari(jenis, { page: 1, limit: 50 }),
       manager ? listPanitiaSafariDaerah(actor, { status: 'aktif' }) : Promise.resolve([]),
+      !manager ? getUserPanitiaId(session!.user.id) : Promise.resolve(null),
     ])
-    return { list, panitiaRows }
+    return { list, panitiaRows, userPanitiaId }
   })
   if (data === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
 
-  const { list, panitiaRows } = data
+  const { list, panitiaRows, userPanitiaId } = data
   const panitiaById = new Map(panitiaRows.map((p) => [p.id, p]))
   const editing = params.edit ? list.rows.find((r) => r.id === params.edit && r.status === 'DRAFT') : undefined
+
+  const canForm = manager || (session?.user.role === 'PANITIA_SAFARI_DAERAH' && !!userPanitiaId)
+  /** Baris milik panitia aktor saja (bukan seluruh unit) boleh diubah/dikirim. */
+  const canManageRow = (panitiaId: string) => manager || (!!userPanitiaId && userPanitiaId === panitiaId)
+
+  const getPanitiaKode = (panitiaId: string) => {
+    if (manager) return panitiaById.get(panitiaId)?.kodeIndeks ?? panitiaId
+    if (userPanitiaId === panitiaId) return panitiaById.get(panitiaId)?.kodeIndeks ?? panitiaId
+    return panitiaId
+  }
 
   return (
     <div className="space-y-8">
@@ -89,12 +100,12 @@ export default async function SafariLaporanPage({
                 {list.rows.map((r) => (
                   <tr key={r.id} className="border-t">
                     <td className="p-3">{r.periode}</td>
-                    <td className="p-3">{panitiaById.get(r.panitiaSafariDaerahId)?.kodeIndeks ?? r.panitiaSafariDaerahId}</td>
+                    <td className="p-3">{getPanitiaKode(r.panitiaSafariDaerahId)}</td>
                     <td className="p-3">{r.status === 'DIKIRIM' ? 'Terkirim' : 'Draft'}</td>
                     <td className="p-3">{new Date(r.updatedAt).toLocaleDateString('id-ID')}</td>
                     <td className="p-3">
                       <span className="inline-flex items-center gap-2">
-                        {r.status === 'DRAFT' && canForm && (
+                        {r.status === 'DRAFT' && canManageRow(r.panitiaSafariDaerahId) && (
                           <Link href={`/dashboard/safari/laporan?jenis=${jenis}&edit=${r.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">
                             Ubah
                           </Link>
@@ -103,7 +114,7 @@ export default async function SafariLaporanPage({
                           jenis={jenis}
                           id={r.id}
                           status={r.status}
-                          canKirim={canForm}
+                          canKirim={canManageRow(r.panitiaSafariDaerahId)}
                           canHapusDraft={manager}
                           canHapusTerkirim={canDeleteSent}
                         />

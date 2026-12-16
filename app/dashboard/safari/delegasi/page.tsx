@@ -8,6 +8,7 @@ import { withModuleGuard, getSession } from '@/lib/auth'
 import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { listDelegasiSafariPage } from '@/modules/safari/presentation/queries/list-delegasi-safari.query'
 import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
+import { getUserPanitiaId } from '@/modules/safari/presentation/queries/get-user-panitia.query'
 import { createDelegasiAction } from '@/modules/safari/presentation/actions/create-delegasi.action'
 import { updateDelegasiAction } from '@/modules/safari/presentation/actions/update-delegasi.action'
 import { softDeleteDelegasiAction } from '@/modules/safari/presentation/actions/soft-delete-delegasi.action'
@@ -26,20 +27,27 @@ export default async function SafariDelegasiPage({
   const manager = session ? isPanitiaManager(session.user.role) : false
 
   const data = await withModuleGuard('safari', 'read', async () => {
-    const [list, panitiaRows] = await Promise.all([
+    const [list, panitiaRows, userPanitiaId] = await Promise.all([
       listDelegasiSafariPage({ page: 1, limit: 100 }),
       manager
         ? listPanitiaSafariDaerah({ userId: session!.user.id, isPanitiaManager: true }, { status: 'aktif' })
         : Promise.resolve([]),
+      !manager ? getUserPanitiaId(session!.user.id) : Promise.resolve(null),
     ])
-    return { list, panitiaRows }
+    return { list, panitiaRows, userPanitiaId }
   })
   if (data === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
 
   const rows = data.list.rows
   const panitiaById = new Map(data.panitiaRows.map((p) => [p.id, p]))
-  const editing = params.edit ? rows.find((r) => r.id === params.edit) : undefined
   const panitiaOptions = data.panitiaRows.map((p) => ({ id: p.id, label: `${p.kodeIndeks} — ${p.nama}` }))
+  const userPanitiaId = data.userPanitiaId
+
+  const canManageDelegasi = (d: typeof rows[number]) =>
+    manager || (!!userPanitiaId && d.panitiaSafariDaerahId === userPanitiaId)
+
+  const canCreate = manager || !!userPanitiaId
+  const editing = params.edit ? rows.find((r) => r.id === params.edit && canManageDelegasi(r)) : undefined
 
   return (
     <div className="space-y-8">
@@ -72,12 +80,24 @@ export default async function SafariDelegasiPage({
                     <option value="UNIT">Unit</option>
                   </select>
                 </FormField>
+                <FormField label="Kategori (ops.)" name="kategoriDelegasi">
+                  <select name="kategoriDelegasi" defaultValue={editing.kategoriDelegasi ?? ''} className={inputClass}>
+                    <option value="">Pilih kategori</option>
+                    <option value="WAJIB">Wajib</option>
+                    <option value="NORMAL">Normal</option>
+                    <option value="QODLO">Qodlo</option>
+                  </select>
+                </FormField>
+                <FormField label="Sertifikasi Al-Quran" name="sertifikasiAlQuran">
+                  <input type="hidden" name="sertifikasiAlQuran" value="false" />
+                  <input name="sertifikasiAlQuran" type="checkbox" value="true" defaultChecked={editing.sertifikasiAlQuran} className="w-4 h-4" />
+                </FormField>
                 <FormField label="Kamar (ops.)" name="kamar"><input name="kamar" defaultValue={editing.kamar ?? ''} className={inputClass} /></FormField>
                 <FormField label="Nama mediator (ops.)" name="namaMediator"><input name="namaMediator" defaultValue={editing.namaMediator ?? ''} className={inputClass} /></FormField>
               </div>
             </ActionForm>
           </>
-        ) : (
+        ) : canCreate ? (
           <>
             <h2 className="font-medium">Tambah Delegasi</h2>
             <ActionForm action={createDelegasiAction} submitLabel="Simpan Delegasi">
@@ -114,12 +134,13 @@ export default async function SafariDelegasiPage({
                   </select>
                 </FormField>
                 <FormField label="Sertifikasi Al-Quran" name="sertifikasiAlQuran">
-                  <input name="sertifikasiAlQuran" type="checkbox" className="w-4 h-4" />
+                  <input type="hidden" name="sertifikasiAlQuran" value="false" />
+                  <input name="sertifikasiAlQuran" type="checkbox" value="true" className="w-4 h-4" />
                 </FormField>
               </div>
             </ActionForm>
           </>
-        )}
+        ) : null}
       </section>
       <section className="space-y-3">
         <h2 className="font-medium">Daftar Delegasi ({data.list.total})</h2>
@@ -137,14 +158,19 @@ export default async function SafariDelegasiPage({
                     <td className="p-3">{d.status}</td>
                     <td className="p-3">
                       <span className="inline-flex items-center gap-2">
-                        <Link href={`/dashboard/safari/delegasi?edit=${d.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Ubah</Link>
-                        <ConfirmActionForm
-                          action={softDeleteDelegasiAction}
-                          label="Hapus"
-                          confirmMessage="Hapus delegasi ini? Data disembunyikan (soft delete)."
-                          buttonClassName="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50"
-                          fields={{ id: d.id }}
-                        />
+                        {canManageDelegasi(d) && (
+                          <Link href={`/dashboard/safari/delegasi?edit=${d.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Ubah</Link>
+                        )}
+                        {canManageDelegasi(d) && (
+                          <ConfirmActionForm
+                            action={softDeleteDelegasiAction}
+                            label="Hapus"
+                            confirmMessage="Hapus delegasi ini? Data disembunyikan (soft delete)."
+                            buttonClassName="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50"
+                            fields={{ id: d.id }}
+                          />
+                        )}
+                        {!canManageDelegasi(d) && <span className="text-xs text-muted-foreground">—</span>}
                       </span>
                     </td>
                   </tr>

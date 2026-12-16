@@ -39,7 +39,7 @@ export function ConfirmActionForm({
         }}
       >
         {Object.entries(fields).map(([name, value]) => (
-          <input key={name} name={name} value={value} hidden readOnly />
+          <input key={name} name={name} value={value} type="hidden" readOnly />
         ))}
         <button
           type="submit"

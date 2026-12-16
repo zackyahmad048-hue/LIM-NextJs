@@ -8,6 +8,7 @@ import { withModuleGuard, getSession } from '@/lib/auth'
 import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { listAllBasecampPublic } from '@/modules/safari/application/safari-operations'
 import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
+import { getUserPanitiaId } from '@/modules/safari/presentation/queries/get-user-panitia.query'
 import { createBasecampAction } from '@/modules/safari/presentation/actions/create-basecamp.action'
 import { updateBasecampAction } from '@/modules/safari/presentation/actions/update-basecamp.action'
 import { softDeleteBasecampAction } from '@/modules/safari/presentation/actions/soft-delete-basecamp.action'
@@ -26,20 +27,27 @@ export default async function SafariBasecampPage({
   const manager = session ? isPanitiaManager(session.user.role) : false
 
   const data = await withModuleGuard('safari', 'read', async () => {
-    const [allRows, panitiaRows] = await Promise.all([
+    const [allRows, panitiaRows, userPanitiaId] = await Promise.all([
       listAllBasecampPublic(),
       manager
         ? listPanitiaSafariDaerah({ userId: session!.user.id, isPanitiaManager: true }, { status: 'semua' })
         : Promise.resolve([]),
+      !manager ? getUserPanitiaId(session!.user.id) : Promise.resolve(null),
     ])
-    return { rows: allRows.filter((b) => !b.deletedAt), panitiaRows }
+    return { rows: allRows.filter((b) => !b.deletedAt), panitiaRows, userPanitiaId }
   })
   if (data === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
 
   const rows = data.rows
   const panitiaById = new Map(data.panitiaRows.map((p) => [p.id, p]))
-  const editing = params.edit ? rows.find((b) => b.id === params.edit) : undefined
   const panitiaOptions = data.panitiaRows.map((p) => ({ id: p.id, label: `${p.kodeIndeks} — ${p.nama}` }))
+  const userPanitiaId = data.userPanitiaId
+
+  const canManageBasecamp = (b: typeof rows[number]) =>
+    manager || (!!userPanitiaId && b.panitiaSafariDaerahId === userPanitiaId)
+
+  const canCreate = manager || !!userPanitiaId
+  const editing = params.edit ? rows.find((b) => b.id === params.edit && canManageBasecamp(b)) : undefined
 
   const fields = (initial?: typeof rows[number]) => (
     <div className="grid gap-4 sm:grid-cols-2">
@@ -85,14 +93,14 @@ export default async function SafariBasecampPage({
               {fields(editing)}
             </ActionForm>
           </>
-        ) : (
+        ) : canCreate ? (
           <>
             <h2 className="font-medium">Tambah Basecamp</h2>
             <ActionForm action={createBasecampAction} submitLabel="Simpan Basecamp">
               {fields()}
             </ActionForm>
           </>
-        )}
+        ) : null}
       </section>
       <section className="space-y-3">
         <h2 className="font-medium">Daftar Basecamp</h2>
@@ -111,14 +119,19 @@ export default async function SafariBasecampPage({
                     <td className="p-3">{b.status}</td>
                     <td className="p-3">
                       <span className="inline-flex items-center gap-2">
-                        <Link href={`/dashboard/safari/basecamp?edit=${b.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Ubah</Link>
-                        <ConfirmActionForm
-                          action={softDeleteBasecampAction}
-                          label="Hapus"
-                          confirmMessage="Hapus basecamp ini? Data disembunyikan (soft delete)."
-                          buttonClassName="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50"
-                          fields={{ id: b.id }}
-                        />
+                        {canManageBasecamp(b) && (
+                          <Link href={`/dashboard/safari/basecamp?edit=${b.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Ubah</Link>
+                        )}
+                        {canManageBasecamp(b) && (
+                          <ConfirmActionForm
+                            action={softDeleteBasecampAction}
+                            label="Hapus"
+                            confirmMessage="Hapus basecamp ini? Data disembunyikan (soft delete)."
+                            buttonClassName="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50"
+                            fields={{ id: b.id }}
+                          />
+                        )}
+                        {!canManageBasecamp(b) && <span className="text-xs text-muted-foreground">—</span>}
                       </span>
                     </td>
                   </tr>
