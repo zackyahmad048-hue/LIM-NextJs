@@ -185,6 +185,17 @@ export async function cariUserByEmail(email: string) {
   return prisma.user.findUnique({ where: { email }, select: { id: true, role: true } })
 }
 
+/**
+ * Hapus akun sementara berasal dari email fixture (akun delegasi buatan E2E).
+ * Session/account ikut cascade; AuditLog.userId menjadi NULL.
+ */
+export async function hapusAkunSementara(email: string) {
+  pastikanBolehNulis()
+  return sebagaiPengelola(async () => {
+    await prisma.user.deleteMany({ where: { email } })
+  })
+}
+
 /** Lepas tautan UserPanitia ke committee fixture (agar spec tautan/lepas bisa dijalankan berulang). */
 export async function lepasTautanPengguna(userId: string) {
   pastikanBolehNulis()
