@@ -259,3 +259,7 @@ export async function listDelegasiSafari(
 ): Promise<{ rows: DelegasiSafariRecord[]; total: number }> {
   return repo.listDelegasiSafari(filter)
 }
+
+export async function listKandidatUserDelegasi(repo: DelegasiRepository) {
+  return repo.listKandidatUserDelegasi()
+}
