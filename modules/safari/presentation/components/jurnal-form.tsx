@@ -6,12 +6,12 @@ import { FormField } from '@/components/forms/form-field'
 import { FieldError } from '@/components/forms/action-form'
 import { createJurnalAction } from '@/modules/safari/presentation/actions/create-jurnal.action'
 import { fixJurnalAction } from '@/modules/safari/presentation/actions/fix-jurnal.action'
+import { JURNAL_SECTIONS, type JurnalFieldDef } from '@/modules/safari/domain/jurnal-safari.fields'
 import type { ActionResult } from '@/types/api'
 import type { JurnalHarianSafariRecord } from '@/modules/safari/domain/delegasi-safari.repository'
 
 const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
 const checkClass = 'w-4 h-4'
-const textAreaClass = 'w-full rounded-md border bg-transparent px-3 py-2'
 
 export interface DelegasiSelectOption {
   id: string
@@ -25,83 +25,6 @@ interface JurnalFormProps {
   manager?: boolean
   delegasiOptions?: DelegasiSelectOption[]
 }
-
-const JURNAL_SECTIONS = [
-  {
-    title: 'Kultum',
-    fields: [
-      { name: 'kultumDilaksanakan', label: 'Kultum dilaksanakan', type: 'checkbox' as const },
-      { name: 'kultumIsi', label: 'Isi kultum', type: 'textarea' as const, rows: 2, dependsOn: 'kultumDilaksanakan' },
-      { name: 'kultumJumlahJamaah', label: 'Jumlah jamaah', type: 'number' as const, min: 0, dependsOn: 'kultumDilaksanakan' },
-      { name: 'kultumCatatan', label: 'Catatan', type: 'text' as const, dependsOn: 'kultumDilaksanakan' },
-    ],
-  },
-  {
-    title: 'Muasyaroh',
-    fields: [
-      { name: 'muasyarohDilaksanakan', label: 'Muasyaroh dilaksanakan', type: 'checkbox' as const },
-      { name: 'muasyarohCatatan', label: 'Catatan', type: 'textarea' as const, rows: 2, dependsOn: 'muasyarohDilaksanakan' },
-    ],
-  },
-  {
-    title: 'Imam Sholat',
-    fields: [
-      { name: 'imamSubuh', label: 'Imam Subuh', type: 'checkbox' as const },
-      { name: 'imamDzuhur', label: 'Imam Dzuhur', type: 'checkbox' as const },
-      { name: 'imamAshar', label: 'Imam Ashar', type: 'checkbox' as const },
-      { name: 'imamMaghrib', label: 'Imam Maghrib', type: 'checkbox' as const },
-      { name: 'imamIsya', label: 'Imam Isya', type: 'checkbox' as const },
-      { name: 'imamTarawihDilaksanakan', label: 'Imam Tarawih', type: 'checkbox' as const },
-    ],
-  },
-  {
-    title: 'Mengajar TPQ',
-    fields: [
-      { name: 'mengajarTpqDilaksanakan', label: 'Mengajar TPQ', type: 'checkbox' as const },
-      { name: 'jumlahSantriTpq', label: 'Jumlah santri', type: 'number' as const, min: 0, dependsOn: 'mengajarTpqDilaksanakan' },
-      { name: 'pelajaranTpq', label: 'Pelajaran', type: 'textarea' as const, rows: 2, dependsOn: 'mengajarTpqDilaksanakan' },
-    ],
-  },
-  {
-    title: 'Ngaji Kuping',
-    fields: [
-      { name: 'ngajiKupingDilaksanakan', label: 'Ngaji kuping', type: 'checkbox' as const },
-      { name: 'ngajiKupingMateri', label: 'Materi', type: 'textarea' as const, rows: 2, dependsOn: 'ngajiKupingDilaksanakan' },
-    ],
-  },
-  {
-    title: 'Kuliah Subuh',
-    fields: [
-      { name: 'kuliahSubuhDilaksanakan', label: 'Kuliah subuh', type: 'checkbox' as const },
-      { name: 'kulsubIsi', label: 'Isi kuliah', type: 'textarea' as const, rows: 2, dependsOn: 'kuliahSubuhDilaksanakan' },
-      { name: 'kulsubJumlahJamaah', label: 'Jumlah jamaah', type: 'number' as const, min: 0, dependsOn: 'kuliahSubuhDilaksanakan' },
-      { name: 'kulsubCatatan', label: 'Catatan', type: 'text' as const, dependsOn: 'kuliahSubuhDilaksanakan' },
-    ],
-  },
-  {
-    title: 'Ziarah Makam',
-    fields: [
-      { name: 'ziarahMakamDilaksanakan', label: 'Ziarah makam', type: 'checkbox' as const },
-      { name: 'ziarahCatatan', label: 'Catatan', type: 'textarea' as const, rows: 2, dependsOn: 'ziarahMakamDilaksanakan' },
-    ],
-  },
-  {
-    title: 'Bakti Sosial',
-    fields: [
-      { name: 'baktiSosialDilaksanakan', label: 'Bakti sosial', type: 'checkbox' as const },
-      { name: 'baktiSosialCatatan', label: 'Catatan', type: 'textarea' as const, rows: 2, dependsOn: 'baktiSosialDilaksanakan' },
-    ],
-  },
-  {
-    title: 'Lainnya',
-    fields: [
-      { name: 'kegiatanPositifLain', label: 'Kegiatan positif lain', type: 'textarea' as const, rows: 2 },
-      { name: 'adaKendala', label: 'Ada kendala', type: 'checkbox' as const },
-      { name: 'kendalaCatatan', label: 'Kendala (bila ada)', type: 'textarea' as const, rows: 2, dependsOn: 'adaKendala' },
-      { name: 'catatanUmum', label: 'Catatan umum', type: 'textarea' as const, rows: 2 },
-    ],
-  },
-]
 
 function getInitialValue(initial: JurnalHarianSafariRecord | undefined, name: string): string | number | boolean | undefined {
   if (!initial) return undefined
@@ -122,10 +45,6 @@ function getStringVal(initial: JurnalHarianSafariRecord | undefined, name: strin
 export function JurnalForm({ mode, initial, isDelegasi = false, manager = false, delegasiOptions }: JurnalFormProps) {
   const isEdit = mode === 'edit'
   const action = isEdit ? fixJurnalAction : createJurnalAction
-  const [state, formAction, pending] = useActionState(
-    async (_prev: ActionResult<unknown>, formData: FormData) => action(formData),
-    { success: false } as ActionResult<unknown>,
-  )
 
   const getVal = (name: string) => getStringVal(initial, name)
 
@@ -146,11 +65,23 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
     return initialChecked
   })
 
+  const [state, formAction, pending] = useActionState(
+    async (_prev: ActionResult<unknown>, formData: FormData) => {
+      const result = await action(formData)
+      // React 19 mengosongkan field uncontrolled setelah action selesai (termasuk saat
+      // validasi gagal). Checkbox dibuat controlled agar tampilan selalu sama dengan
+      // state yang menentukan field mana yang tampil.
+      if (result.success && !isEdit) setCheckedState({})
+      return result
+    },
+    { success: false } as ActionResult<unknown>,
+  )
+
   const handleCheckboxChange = (name: string, checked: boolean) => {
     setCheckedState((prev) => ({ ...prev, [name]: checked }))
   }
 
-  const shouldShow = (field: (typeof JURNAL_SECTIONS)[number]['fields'][number]) => {
+  const shouldShow = (field: JurnalFieldDef) => {
     if (!field.dependsOn) return true
     return checkedState[field.dependsOn] === true
   }
@@ -198,7 +129,7 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
                         <input
                           name={field.name}
                           type="checkbox"
-                          defaultChecked={getChecked(field.name)}
+                          checked={checkedState[field.name] === true}
                           onChange={(e) => handleCheckboxChange(field.name, e.target.checked)}
                           className={checkClass}
                         />
@@ -209,7 +140,7 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
                         name={field.name}
                         defaultValue={getVal(field.name)}
                         rows={field.rows ?? 2}
-                        className={textAreaClass}
+                        className={inputClass}
                       />
                     ) : field.type === 'number' ? (
                       <input

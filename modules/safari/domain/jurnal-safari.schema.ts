@@ -10,46 +10,46 @@ const teksOpsional = z.string().trim().max(2000).optional().or(z.literal('').tra
 const teksPerbaiki = z.string().trim().max(2000).nullable().optional()
 const angkaOpsional = z.coerce.number().int().min(0).optional()
 
-export const kirimJurnalSchema = z
-  .object({
-    delegasiId: z.string().trim().min(1).optional(),
-    tanggal: z.coerce.date(),
-    kultumDilaksanakan: z.boolean(),
-    kultumIsi: teksOpsional,
-    kultumJumlahJamaah: angkaOpsional,
-    kultumCatatan: teksOpsional,
-    muasyarohDilaksanakan: z.boolean(),
-    muasyarohCatatan: teksOpsional,
-    imamSubuh: z.boolean(),
-    imamDzuhur: z.boolean(),
-    imamAshar: z.boolean(),
-    imamMaghrib: z.boolean(),
-    imamIsya: z.boolean(),
-    imamTarawihDilaksanakan: z.boolean(),
-    mengajarTpqDilaksanakan: z.boolean(),
-    jumlahSantriTpq: angkaOpsional,
-    pelajaranTpq: teksOpsional,
-    ngajiKupingDilaksanakan: z.boolean(),
-    ngajiKupingMateri: teksOpsional,
-    kuliahSubuhDilaksanakan: z.boolean(),
-    kulsubIsi: teksOpsional,
-    kulsubJumlahJamaah: angkaOpsional,
-    kulsubCatatan: teksOpsional,
-    ziarahMakamDilaksanakan: z.boolean(),
-    ziarahCatatan: teksOpsional,
-    baktiSosialDilaksanakan: z.boolean(),
-    baktiSosialCatatan: teksOpsional,
-    kegiatanPositifLain: teksOpsional,
-    adaKendala: z.boolean(),
-    kendalaCatatan: teksOpsional,
-    catatanUmum: teksOpsional,
-  })
-  .superRefine((val, ctx) => {
-    for (const issue of konsistensiJurnalIssues(val)) {
-      ctx.addIssue({ code: 'custom', path: [issue.path], message: issue.message })
-    }
-  })
+/** Field jurnal (dipisah dari schema agar test bisa membandingkan daftar form). */
+export const jurnalFields = z.object({
+  delegasiId: z.string().trim().min(1).optional(),
+  tanggal: z.coerce.date(),
+  kultumDilaksanakan: z.boolean(),
+  kultumIsi: teksOpsional,
+  kultumJumlahJamaah: angkaOpsional,
+  kultumCatatan: teksOpsional,
+  muasyarohDilaksanakan: z.boolean(),
+  muasyarohCatatan: teksOpsional,
+  imamSubuh: z.boolean(),
+  imamDzuhur: z.boolean(),
+  imamAshar: z.boolean(),
+  imamMaghrib: z.boolean(),
+  imamIsya: z.boolean(),
+  imamTarawihDilaksanakan: z.boolean(),
+  mengajarTpqDilaksanakan: z.boolean(),
+  jumlahSantriTpq: angkaOpsional,
+  pelajaranTpq: teksOpsional,
+  ngajiKupingDilaksanakan: z.boolean(),
+  ngajiKupingMateri: teksOpsional,
+  kuliahSubuhDilaksanakan: z.boolean(),
+  kulsubIsi: teksOpsional,
+  kulsubJumlahJamaah: angkaOpsional,
+  kulsubCatatan: teksOpsional,
+  ziarahMakamDilaksanakan: z.boolean(),
+  ziarahCatatan: teksOpsional,
+  baktiSosialDilaksanakan: z.boolean(),
+  baktiSosialCatatan: teksOpsional,
+  kegiatanPositifLain: teksOpsional,
+  adaKendala: z.boolean(),
+  kendalaCatatan: teksOpsional,
+  catatanUmum: teksOpsional,
+})
 
+export const kirimJurnalSchema = jurnalFields.superRefine((val, ctx) => {
+  for (const issue of konsistensiJurnalIssues(val)) {
+    ctx.addIssue({ code: 'custom', path: [issue.path], message: issue.message })
+  }
+})
 
 export interface KonsistensiJurnalIssue { path: string; message: string }
 
