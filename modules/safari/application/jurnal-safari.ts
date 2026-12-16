@@ -150,7 +150,7 @@ export async function perbaikiJurnal(
     if (v === undefined) continue
     cleaned[k] = v === '' ? null : v
   }
-  // Keputusan Owner: melepas centang kegiatan juga mengosongkan isi turunannya,
+  // Aturan produk: melepas centang kegiatan juga mengosongkan isi turunannya,
   // supaya jurnal tidak kontradiktif ("tidak dilaksanakan" tapi isinya masih ada).
   for (const [flag, fields] of Object.entries(DEPENDEN_JURNAL)) {
     if (cleaned[flag] !== false) continue
