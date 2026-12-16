@@ -29,7 +29,7 @@ const MAPPING: Record<string, string> = { 'panitia-user': 'pan1' }
 
 type AuditCall = LaporanSafariAuditDraft & { entityId?: string }
 
-function fakeRepo(opts: { failAuditOnDeleteSent?: boolean } = {}) {
+function fakeRepo(opts: { failAuditOnDeleteSent?: boolean; failDeleteSentCount0?: boolean } = {}) {
   const store = new Map<string, Map<string, LaporanSafariRow>>()
   const audits: AuditCall[] = []
   let seq = 0
@@ -89,6 +89,11 @@ function fakeRepo(opts: { failAuditOnDeleteSent?: boolean } = {}) {
     },
     deleteSentWithAudit: async (jenis, id, audit) => {
       if (opts.failAuditOnDeleteSent) throw new Error('audit gagal')
+      // Simulasi rollback transaksi: count 0 -> throw, audit tidak tercatat, baris utuh.
+      if (opts.failDeleteSentCount0) {
+        const { ApiError } = await import('@/lib/api/errors')
+        throw new ApiError('NOT_FOUND', 'Laporan terkirim tidak ditemukan atau tidak dapat dihapus', 404)
+      }
       audits.push({ ...audit, entityId: id })
       table(jenis).delete(id)
     },
@@ -250,6 +255,18 @@ describe('hapusDraft / hapusTerkirim', () => {
     })
     await kirimLaporan(repo, MGR, 'II', row.id)
     await expect(hapusTerkirim(repo, MGR, 'II', row.id, 'salah kirim periode laporan')).rejects.toThrow('audit gagal')
+    expect(await repo.findById('II', row.id)).not.toBeNull()
+  })
+
+  it('deleteSentWithAudit count 0 -> NOT_FOUND dan tidak ada audit tersisa (rollback)', async () => {
+    const { repo, audits } = fakeRepo({ failDeleteSentCount0: true })
+    const row = await seedDraft(repo, MGR, {
+      kondisiEkonomiMasyarakat: 'Baik', sikapPerhatianPcPwHimasal: 'Baik',
+      cekDataDelegasiDanMediator: 'OK', sowanTokohMasyarakat: 'Ada',
+    })
+    await kirimLaporan(repo, MGR, 'II', row.id)
+    await expect(hapusTerkirim(repo, MGR, 'II', row.id, 'salah kirim periode laporan')).rejects.toMatchObject({ code: 'NOT_FOUND' })
+    expect(audits.some((a) => a.action === 'LAPORAN_SAFARI_DELETE_DIKIRIM')).toBe(false)
     expect(await repo.findById('II', row.id)).not.toBeNull()
   })
 

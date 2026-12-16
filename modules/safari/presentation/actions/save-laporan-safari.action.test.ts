@@ -19,9 +19,10 @@ vi.mock('@/modules/safari/application/laporan-safari', () => ({
   listLaporan: vi.fn(),
   getLaporan: vi.fn(),
 }))
+const recordAuditMock = vi.hoisted(() => vi.fn().mockResolvedValue(undefined))
 vi.mock('@/modules/safari/infrastructure/prisma-laporan-safari.repository', () => ({
   PrismaLaporanSafariRepository: class {
-    recordAudit = vi.fn().mockResolvedValue(undefined)
+    recordAudit = recordAuditMock
   },
 }))
 
@@ -103,6 +104,7 @@ describe('deleteLaporanSafariSentAction', () => {
     expect(r.success).toBe(false)
     expect(r.code).toBe('FORBIDDEN')
     expect(vi.mocked(hapusTerkirim)).not.toHaveBeenCalled()
+    expect(recordAuditMock).toHaveBeenCalledWith(expect.objectContaining({ action: 'ACCESS_DENIED' }))
   })
 
   it('OWNER boleh: use case dipanggil', async () => {
@@ -112,5 +114,96 @@ describe('deleteLaporanSafariSentAction', () => {
     const r = await deleteLaporanSafariSentAction(sentForm())
     expect(r.success).toBe(true)
     expect(vi.mocked(hapusTerkirim)).toHaveBeenCalledOnce()
+  })
+})
+
+import { sendLaporanSafariAction } from './send-laporan-safari.action'
+import { kirimLaporan } from '@/modules/safari/application/laporan-safari'
+
+describe('sendLaporanSafariAction', () => {
+  beforeEach(() => {
+    vi.mocked(getSession).mockReset()
+    vi.mocked(authorizePage).mockReset()
+    vi.mocked(kirimLaporan).mockReset()
+  })
+
+  function sendForm() {
+    const fd = new FormData()
+    fd.append('jenis', 'II')
+    fd.append('id', 'lap1')
+    return fd
+  }
+
+  it('tanpa sesi -> UNAUTHORIZED', async () => {
+    vi.mocked(getSession).mockResolvedValue(null as never)
+    const r = await sendLaporanSafariAction(sendForm())
+    expect(r.success).toBe(false)
+    expect(r.code).toBe('UNAUTHORIZED')
+  })
+
+  it('role tanpa izin modul -> FORBIDDEN, use case tidak dipanggil', async () => {
+    vi.mocked(getSession).mockResolvedValue({ user: { id: 'u1', role: 'GURU_BANTU' } } as never)
+    vi.mocked(authorizePage).mockResolvedValue({ allowed: false } as never)
+    const r = await sendLaporanSafariAction(sendForm())
+    expect(r.success).toBe(false)
+    expect(r.code).toBe('FORBIDDEN')
+    expect(vi.mocked(kirimLaporan)).not.toHaveBeenCalled()
+  })
+
+  it('panitia sah -> sukses', async () => {
+    vi.mocked(getSession).mockResolvedValue({ user: { id: 'panitia-user', role: 'PANITIA_SAFARI_DAERAH' } } as never)
+    vi.mocked(authorizePage).mockResolvedValue({ allowed: true } as never)
+    vi.mocked(kirimLaporan).mockResolvedValue(row as never)
+    const r = await sendLaporanSafariAction(sendForm())
+    expect(r.success).toBe(true)
+  })
+})
+
+describe('deleteLaporanSafariSentAction (tambahan)', () => {
+  beforeEach(() => {
+    vi.mocked(getSession).mockReset()
+    vi.mocked(authorizePage).mockReset()
+    vi.mocked(hapusTerkirim).mockReset()
+  })
+
+  function sentForm(alasan = 'salah kirim periode laporan') {
+    const fd = new FormData()
+    fd.append('jenis', 'II')
+    fd.append('id', 'lap1')
+    fd.append('alasan', alasan)
+    return fd
+  }
+
+  it('tanpa sesi -> UNAUTHORIZED', async () => {
+    vi.mocked(getSession).mockResolvedValue(null as never)
+    const r = await deleteLaporanSafariSentAction(sentForm())
+    expect(r.success).toBe(false)
+    expect(r.code).toBe('UNAUTHORIZED')
+  })
+
+  it('role tanpa izin modul -> FORBIDDEN', async () => {
+    vi.mocked(getSession).mockResolvedValue({ user: { id: 'u1', role: 'GURU_BANTU' } } as never)
+    vi.mocked(authorizePage).mockResolvedValue({ allowed: false } as never)
+    const r = await deleteLaporanSafariSentAction(sentForm())
+    expect(r.success).toBe(false)
+    expect(r.code).toBe('FORBIDDEN')
+    expect(vi.mocked(hapusTerkirim)).not.toHaveBeenCalled()
+  })
+
+  it('ADMIN_SEKRETARIAT -> sukses', async () => {
+    vi.mocked(getSession).mockResolvedValue({ user: { id: 'sekretariat', role: 'ADMIN_SEKRETARIAT' } } as never)
+    vi.mocked(authorizePage).mockResolvedValue({ allowed: true } as never)
+    vi.mocked(hapusTerkirim).mockResolvedValue({ id: 'lap1' } as never)
+    const r = await deleteLaporanSafariSentAction(sentForm())
+    expect(r.success).toBe(true)
+    expect(vi.mocked(hapusTerkirim)).toHaveBeenCalledOnce()
+  })
+
+  it('alasan < 10 karakter -> error validasi, use case tidak dipanggil', async () => {
+    vi.mocked(getSession).mockResolvedValue({ user: { id: 'owner', role: 'OWNER' } } as never)
+    vi.mocked(authorizePage).mockResolvedValue({ allowed: true } as never)
+    const r = await deleteLaporanSafariSentAction(sentForm('salah'))
+    expect(r.success).toBe(false)
+    expect(vi.mocked(hapusTerkirim)).not.toHaveBeenCalled()
   })
 })

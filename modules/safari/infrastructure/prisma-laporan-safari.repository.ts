@@ -26,6 +26,8 @@ interface LaporanDelegate {
   create(args: Record<string, unknown>): Promise<RowRecord>
   updateMany(args: Record<string, unknown>): Promise<{ count: number }>
   delete(args: Record<string, unknown>): Promise<RowRecord>
+  deleteMany(args: Record<string, unknown>): Promise<{ count: number }>
+  count(args: Record<string, unknown>): Promise<number>
 }
 
 function delegatesOf(client: typeof prisma): Record<JenisLaporanSafari, LaporanDelegate> {
@@ -105,9 +107,9 @@ export class PrismaLaporanSafariRepository implements LaporanSafariRepository {
         skip: (filter.page - 1) * filter.limit,
         take: filter.limit,
       }),
-      delegate.findMany({ where, select: { id: true } }),
+      delegate.count({ where }),
     ])
-    return { rows: records.map((r) => toRow(jenis, r)), total: total.length }
+    return { rows: records.map((r) => toRow(jenis, r)), total }
   }
 
   async findById(jenis: JenisLaporanSafari, id: string) {
@@ -197,7 +199,13 @@ export class PrismaLaporanSafariRepository implements LaporanSafariRepository {
         metadata: audit.metadata,
         ipAddress: audit.ipAddress,
       })
-      await delegatesOf(tx as unknown as typeof prisma)[jenis].delete({ where: { id } })
+      const deleted = await delegatesOf(tx as unknown as typeof prisma)[jenis].deleteMany({
+        where: { id, status: 'DIKIRIM' },
+      })
+      if (deleted.count === 0) {
+        // Rollback transaksi (termasuk AuditLog di atas) via throw.
+        throw new ApiError('NOT_FOUND', 'Laporan terkirim tidak ditemukan atau tidak dapat dihapus', 404)
+      }
     })
   }
 
