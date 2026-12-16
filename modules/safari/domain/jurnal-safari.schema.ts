@@ -4,6 +4,10 @@
 import { z } from 'zod'
 
 const teksOpsional = z.string().trim().max(2000).optional().or(z.literal('').transform(() => undefined))
+
+// Pada skema perbaiki, teks menerima null secara eksplisit (= kosongkan -> NULL);
+// undefined berarti tidak diubah. String kosong dari form juga diperlakukan kosongkan di application.
+const teksPerbaiki = z.string().trim().max(2000).nullable().optional()
 const angkaOpsional = z.coerce.number().int().min(0).optional()
 
 export const kirimJurnalSchema = z
@@ -41,28 +45,51 @@ export const kirimJurnalSchema = z
     catatanUmum: teksOpsional,
   })
   .superRefine((val, ctx) => {
-    const wajibBilaDilaksanakan = (dilaksanakan: boolean, value: unknown, path: string, pesan: string) => {
-      if (dilaksanakan && (value === undefined || value === '')) {
-        ctx.addIssue({ code: 'custom', path: [path], message: pesan })
-      }
+    for (const issue of konsistensiJurnalIssues(val)) {
+      ctx.addIssue({ code: 'custom', path: [issue.path], message: issue.message })
     }
-    wajibBilaDilaksanakan(val.kultumDilaksanakan, val.kultumIsi, 'kultumIsi', 'Isi kultum wajib diisi bila kultum dilaksanakan')
-    wajibBilaDilaksanakan(val.kuliahSubuhDilaksanakan, val.kulsubIsi, 'kulsubIsi', 'Isi kuliah subuh wajib diisi bila dilaksanakan')
-    wajibBilaDilaksanakan(val.mengajarTpqDilaksanakan, val.pelajaranTpq, 'pelajaranTpq', 'Pelajaran TPQ wajib diisi bila dilaksanakan')
-    wajibBilaDilaksanakan(val.ngajiKupingDilaksanakan, val.ngajiKupingMateri, 'ngajiKupingMateri', 'Materi ngaji kuping wajib diisi bila dilaksanakan')
-    wajibBilaDilaksanakan(val.adaKendala, val.kendalaCatatan, 'kendalaCatatan', 'Kendala wajib dijelaskan bila ada kendala')
   })
+
+
+export interface KonsistensiJurnalIssue { path: string; message: string }
+
+/** Aturan konsistensi jurnal yang sama untuk kirim dan perbaiki (setelah merge). */
+export function konsistensiJurnalIssues(val: {
+  kultumDilaksanakan?: boolean
+  kultumIsi?: string | null
+  kuliahSubuhDilaksanakan?: boolean
+  kulsubIsi?: string | null
+  mengajarTpqDilaksanakan?: boolean
+  pelajaranTpq?: string | null
+  ngajiKupingDilaksanakan?: boolean
+  ngajiKupingMateri?: string | null
+  adaKendala?: boolean
+  kendalaCatatan?: string | null
+}): KonsistensiJurnalIssue[] {
+  const issues: KonsistensiJurnalIssue[] = []
+  const wajibBila = (dilaksanakan: boolean | undefined, value: string | null | undefined, path: string, pesan: string) => {
+    if (dilaksanakan && (value === undefined || value === null || value === '')) {
+      issues.push({ path, message: pesan })
+    }
+  }
+  wajibBila(val.kultumDilaksanakan, val.kultumIsi, 'kultumIsi', 'Isi kultum wajib diisi bila kultum dilaksanakan')
+  wajibBila(val.kuliahSubuhDilaksanakan, val.kulsubIsi, 'kulsubIsi', 'Isi kuliah subuh wajib diisi bila dilaksanakan')
+  wajibBila(val.mengajarTpqDilaksanakan, val.pelajaranTpq, 'pelajaranTpq', 'Pelajaran TPQ wajib diisi bila dilaksanakan')
+  wajibBila(val.ngajiKupingDilaksanakan, val.ngajiKupingMateri, 'ngajiKupingMateri', 'Materi ngaji kuping wajib diisi bila dilaksanakan')
+  wajibBila(val.adaKendala, val.kendalaCatatan, 'kendalaCatatan', 'Kendala wajib dijelaskan bila ada kendala')
+  return issues
+}
 
 export type KirimJurnalInput = z.infer<typeof kirimJurnalSchema>
 
 /** Perubahan jurnal oleh pengelola: tanpa delegasiId/tanggal (kunci identitas DB). */
 export const perbaikiJurnalSchema = z.object({
   kultumDilaksanakan: z.boolean().optional(),
-  kultumIsi: teksOpsional,
+  kultumIsi: teksPerbaiki,
   kultumJumlahJamaah: angkaOpsional,
-  kultumCatatan: teksOpsional,
+  kultumCatatan: teksPerbaiki,
   muasyarohDilaksanakan: z.boolean().optional(),
-  muasyarohCatatan: teksOpsional,
+  muasyarohCatatan: teksPerbaiki,
   imamSubuh: z.boolean().optional(),
   imamDzuhur: z.boolean().optional(),
   imamAshar: z.boolean().optional(),
@@ -71,21 +98,21 @@ export const perbaikiJurnalSchema = z.object({
   imamTarawihDilaksanakan: z.boolean().optional(),
   mengajarTpqDilaksanakan: z.boolean().optional(),
   jumlahSantriTpq: angkaOpsional,
-  pelajaranTpq: teksOpsional,
+  pelajaranTpq: teksPerbaiki,
   ngajiKupingDilaksanakan: z.boolean().optional(),
-  ngajiKupingMateri: teksOpsional,
+  ngajiKupingMateri: teksPerbaiki,
   kuliahSubuhDilaksanakan: z.boolean().optional(),
-  kulsubIsi: teksOpsional,
+  kulsubIsi: teksPerbaiki,
   kulsubJumlahJamaah: angkaOpsional,
-  kulsubCatatan: teksOpsional,
+  kulsubCatatan: teksPerbaiki,
   ziarahMakamDilaksanakan: z.boolean().optional(),
-  ziarahCatatan: teksOpsional,
+  ziarahCatatan: teksPerbaiki,
   baktiSosialDilaksanakan: z.boolean().optional(),
-  baktiSosialCatatan: teksOpsional,
-  kegiatanPositifLain: teksOpsional,
+  baktiSosialCatatan: teksPerbaiki,
+  kegiatanPositifLain: teksPerbaiki,
   adaKendala: z.boolean().optional(),
-  kendalaCatatan: teksOpsional,
-  catatanUmum: teksOpsional,
+  kendalaCatatan: teksPerbaiki,
+  catatanUmum: teksPerbaiki,
 })
 
 export type PerbaikiJurnalInput = z.infer<typeof perbaikiJurnalSchema>

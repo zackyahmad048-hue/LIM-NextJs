@@ -6,6 +6,7 @@
 
 import { ApiError } from '@/lib/api/errors'
 import { validasiTanggalRamadanCepat } from '@/modules/safari/domain/ramadan-validation'
+import { konsistensiJurnalIssues } from '@/modules/safari/domain/jurnal-safari.schema'
 import type {
   JurnalSafariAuditDraft,
   JurnalSafariRepository,
@@ -51,18 +52,24 @@ async function recordDenied(
   }
 }
 
-function dateOnly(d: Date): Date {
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate())
+/** Normalisasi ke tengah malam UTC dari komponen tanggal UTC (konsisten di semua TZ server). */
+export function normalisasiTanggalUtc(d: Date): Date {
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()))
 }
 
-function todayWib(): Date {
+/** Hari ini dalam WIB sebagai tengah malam UTC, eksplisit via Intl timeZone. */
+export function hariIniWibUtc(instant: Date = new Date()): Date {
   const [y, m, d] = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Jakarta',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-  }).format(new Date()).split('-').map(Number)
-  return new Date(y, m - 1, d)
+  }).format(instant).split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d))
+}
+
+function dateOnly(d: Date): Date {
+  return normalisasiTanggalUtc(d)
 }
 
 function snapshotOf(row: JurnalSafariRecord): Record<string, unknown> {
@@ -109,7 +116,7 @@ export async function kirimJurnal(
   if (!validasi.valid) {
     throw new ApiError('VALIDATION_ERROR', validasi.error || 'Tanggal jurnal tidak valid', 422)
   }
-  if (!actor.isPanitiaManager && tanggal > todayWib()) {
+  if (!actor.isPanitiaManager && tanggal > hariIniWibUtc()) {
     throw new ApiError('VALIDATION_ERROR', 'Tanggal jurnal tidak boleh di masa depan', 422)
   }
 
@@ -136,13 +143,21 @@ export async function perbaikiJurnal(
     await recordDenied(repo, actor, id, { reason: 'perbaiki jurnal hanya pengelola' })
     throw new ApiError('FORBIDDEN', 'Hanya pengelola yang dapat memperbaiki jurnal', 403)
   }
-  const after: Record<string, unknown> = { ...snapshotOf(row) }
+  // Normalisasi pengosongan: null dan '' berarti kosongkan (-> NULL); undefined = tidak diubah.
+  const cleaned: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(input)) {
-    if (v !== undefined) after[k] = v
+    if (v === undefined) continue
+    cleaned[k] = v === '' ? null : v
   }
+  const merged = { ...row, ...cleaned } as unknown as Record<string, unknown>
+  const issues = konsistensiJurnalIssues(merged as Parameters<typeof konsistensiJurnalIssues>[0])
+  if (issues.length > 0) {
+    throw new ApiError('VALIDATION_ERROR', `Tidak dapat disimpan: ${issues[0].path} — ${issues[0].message}`, 422)
+  }
+  const after: Record<string, unknown> = { ...snapshotOf(row), ...cleaned }
   const updated = await repo.update(
     id,
-    input,
+    cleaned as PerbaikiJurnalInput,
     auditFor(actor, 'JURNAL_SAFARI_UPDATED', { before: snapshotOf(row), after }),
   )
   if (updated === 0) {

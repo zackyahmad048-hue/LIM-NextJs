@@ -2,7 +2,9 @@ import { describe, it, expect } from 'vitest'
 import {
   daftarBelumMengisi,
   hapusJurnal,
+  hariIniWibUtc,
   kirimJurnal,
+  normalisasiTanggalUtc,
   perbaikiJurnal,
   type JurnalActor,
 } from './jurnal-safari'
@@ -170,6 +172,41 @@ describe('hapusJurnal', () => {
     const { repo } = fakeRepo()
     const row = await kirimJurnal(repo, MGR, baseInput({ delegasiId: 'd1' }))
     await expect(hapusJurnal(repo, MGR, row.id, { alasan: 'salah' })).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
+  })
+})
+
+describe('perbaikiJurnal konsistensi (merge lama+input)', () => {
+  it('adaKendala=true tanpa kendalaCatatan ditolak', async () => {
+    const { repo } = fakeRepo()
+    const row = await kirimJurnal(repo, DELEGASI, baseInput())
+    await expect(perbaikiJurnal(repo, MGR, row.id, { adaKendala: true })).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
+    await expect(perbaikiJurnal(repo, MGR, row.id, { adaKendala: true, kendalaCatatan: 'Hujan deras' }))
+      .resolves.toMatchObject({ adaKendala: true })
+  })
+
+  it('kultumDilaksanakan=true tanpa kultumIsi ditolak', async () => {
+    const { repo } = fakeRepo()
+    const row = await kirimJurnal(repo, DELEGASI, baseInput({ kultumDilaksanakan: false, kultumIsi: undefined }))
+    await expect(perbaikiJurnal(repo, MGR, row.id, { kultumDilaksanakan: true })).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
+  })
+
+  it('mengosongkan catatanUmum berhasil (null/\'\' -> NULL)', async () => {
+    const { repo } = fakeRepo()
+    const row = await kirimJurnal(repo, DELEGASI, baseInput({ catatanUmum: 'isi lama' }))
+    const fixed = await perbaikiJurnal(repo, MGR, row.id, { catatanUmum: '' })
+    expect(fixed.catatanUmum).toBeNull()
+  })
+})
+
+describe('tanggal UTC eksplisit', () => {
+  it('normalisasiTanggalUtc memakai komponen UTC', () => {
+    const d = normalisasiTanggalUtc(new Date('2026-02-20T23:30:00.000Z'))
+    expect(d.getTime()).toBe(Date.UTC(2026, 1, 20))
+  })
+
+  it('hariIniWibUtc untuk instant 2026-02-20T17:30Z adalah 2026-02-21 (WIB sudah lewat tengah malam)', () => {
+    const wib = hariIniWibUtc(new Date('2026-02-20T17:30:00.000Z'))
+    expect(wib.getTime()).toBe(Date.UTC(2026, 1, 21))
   })
 })
 
