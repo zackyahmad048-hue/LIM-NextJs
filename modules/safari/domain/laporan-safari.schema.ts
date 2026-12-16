@@ -66,7 +66,7 @@ export const simpanDraftSchemas: Record<JenisLaporanSafari, z.ZodTypeAny> = {
 
 export const kirimSchemas: Record<JenisLaporanSafari, z.ZodTypeAny> = {
   'I': z.object({
-    panitiaSafariDaerahId: z.string().cuid(),
+    panitiaSafariDaerahId: z.string().min(1),
     periode: periodeLaporanSchema,
     jumlahDelegasiWajib: z.coerce.number().int().min(0),
     jumlahDelegasiNonWajib: z.coerce.number().int().min(0),
@@ -78,7 +78,7 @@ export const kirimSchemas: Record<JenisLaporanSafari, z.ZodTypeAny> = {
     mckDanFasilitas: z.string().trim().min(1, 'Wajib diisi untuk dikirim').max(2000),
   }),
   'II': z.object({
-    panitiaSafariDaerahId: z.string().cuid(),
+    panitiaSafariDaerahId: z.string().min(1),
     periode: periodeLaporanSchema,
     cekKegiatanDelegasi: z.string().trim().min(1, 'Wajib diisi untuk dikirim').max(2000),
     konsumsi: z.string().trim().min(1, 'Wajib diisi untuk dikirim').max(2000),
@@ -88,7 +88,7 @@ export const kirimSchemas: Record<JenisLaporanSafari, z.ZodTypeAny> = {
     sowanTokohMasyarakat: z.string().trim().min(1, 'Wajib diisi untuk dikirim').max(2000),
   }),
   'III': z.object({
-    panitiaSafariDaerahId: z.string().cuid(),
+    panitiaSafariDaerahId: z.string().min(1),
     periode: periodeLaporanSchema,
     tingkatKeagamaanMasyarakat: z.string().trim().min(1, 'Wajib diisi untuk dikirim').max(2000),
     teknisPemantauanPcPwBsr: z.string().trim().min(1, 'Wajib diisi untuk dikirim').max(2000),
@@ -97,7 +97,7 @@ export const kirimSchemas: Record<JenisLaporanSafari, z.ZodTypeAny> = {
     muasyarahDanAnjangsana: z.string().trim().min(1, 'Wajib diisi untuk dikirim').max(2000),
   }),
   'IV': z.object({
-    panitiaSafariDaerahId: z.string().cuid(),
+    panitiaSafariDaerahId: z.string().min(1),
     periode: periodeLaporanSchema,
     laporanHasilSidak: z.string().trim().min(1, 'Wajib diisi untuk dikirim').max(2000),
     tanggapanMasyarakat: z.string().trim().min(1, 'Wajib diisi untuk dikirim').max(2000),
@@ -106,7 +106,7 @@ export const kirimSchemas: Record<JenisLaporanSafari, z.ZodTypeAny> = {
     perkembanganMuasyarah: z.string().trim().min(1, 'Wajib diisi untuk dikirim').max(2000),
   }),
   'V': z.object({
-    panitiaSafariDaerahId: z.string().cuid(),
+    panitiaSafariDaerahId: z.string().min(1),
     periode: periodeLaporanSchema,
     teknisPenutupanDanPemulangan: z.string().trim().min(1, 'Wajib diisi untuk dikirim').max(2000),
     validasiDataDelegasi: z.string().trim().min(1, 'Wajib diisi untuk dikirim').max(2000),
