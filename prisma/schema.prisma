@@ -57,6 +57,8 @@ model User {
   image            String?
   role             Role        @default(GURU_BANTU)
   accountType      AccountType @default(PERSONAL)
+  // ADR-019: true = wajib ganti sandi di /dashboard/ganti-sandi sebelum lanjut.
+  mustChangePassword Boolean   @default(false)
   twoFactorEnabled Boolean     @default(false)
   createdAt        DateTime    @default(now())
   updatedAt        DateTime    @updatedAt
