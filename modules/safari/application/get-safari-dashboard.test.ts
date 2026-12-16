@@ -10,7 +10,6 @@ vi.mock("@/lib/prisma", () => ({
     titikMukim: { count: vi.fn() },
     titikDakwah: { count: vi.fn() },
     jurnalHarianSafari: { count: vi.fn() },
-    approvalJurnal: { count: vi.fn() },
     basecamp: { count: vi.fn() },
   },
 }));
@@ -29,7 +28,6 @@ describe("getSafariDashboardData", () => {
     mockPrisma.titikMukim.count.mockResolvedValue(3);
     mockPrisma.titikDakwah.count.mockResolvedValue(2);
     mockPrisma.jurnalHarianSafari.count.mockResolvedValue(1);
-    mockPrisma.approvalJurnal.count.mockResolvedValue(9);
     mockPrisma.basecamp.count.mockResolvedValue(5);
   });
 

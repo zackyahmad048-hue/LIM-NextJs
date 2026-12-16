@@ -8,7 +8,7 @@ const TENANT_TABLES = [
   'DaerahBinaan', 'DelegasiSafari', 'EvaluasiInduk', 'EvaluasiKasus', 'KontenDakwah',
   'LaporanMingguan', 'Lembaga', 'Letter', 'Penugasan', 'PenugasanPesantren',
   'PermohonanGuruBantu', 'SekolahMitra',
-  'TitikMukim', 'TitikDakwah', 'JurnalHarianSafari', 'ApprovalJurnal',
+  'TitikMukim', 'TitikDakwah', 'JurnalHarianSafari',
   'LaporanSidak', 'DelegasiMediator', 'DelegasiBasecamp', 'Mediator', 'Basecamp',
   'LaporanSafariI', 'LaporanSafariII', 'LaporanSafariIII', 'LaporanSafariIV', 'LaporanSafariV', 'UserPanitia',
 ]
@@ -31,6 +31,7 @@ const U1 = 'rls_verify_unit_1'
 const U2 = 'rls_verify_unit_2'
 const USER_A = 'rls_verify_user_a'
 const USER_B = 'rls_verify_user_b'
+const USER_C = 'rls_verify_user_c'
 const L1 = 'rls_verify_lembaga_self'   // unitId null, createdBy A -> SELF only
 const L2 = 'rls_verify_lembaga_unit1'  // unitId U1, createdBy B
 const L3 = 'rls_verify_lembaga_unit2'  // unitId U2, createdBy B
@@ -64,7 +65,7 @@ const UP1 = 'rls_verify_userpanitia'     // UserPanitia: PANU -> PAN1
 const PANU2 = 'rls_verify_panitia_acct2' // akun panitia ke-2 (UserPanitia -> PAN2)
 const UP2 = 'rls_verify_userpanitia2'    // UserPanitia: PANU2 -> PAN2
 const DG2 = 'rls_verify_delegasi_pan1'   // DelegasiSafari panitia PAN1, user USER_B
-const DG3 = 'rls_verify_delegasi_pan2'   // DelegasiSafari panitia PAN2, user USER_B (titik beda)
+const DG3 = 'rls_verify_delegasi_pan2'   // DelegasiSafari panitia PAN2, user USER_C (satu user satu delegasi aktif)
 const BC1 = 'rls_verify_basecamp_pan1'   // Basecamp ber-panitia PAN1 (unit P2)
 const BC2 = 'rls_verify_basecamp_legacy' // Basecamp legacy (panitia NULL)
 const FIXTURE_PREFIX = 'rls_verify_'
@@ -173,7 +174,8 @@ async function main() {
       await setScope(tx, 'PUSAT')
       await tx.$executeRaw`INSERT INTO "User"(id, email, name, "updatedAt") VALUES
         (${USER_A}, 'rls-verify-a@test.invalid', 'RLS A', now()),
-        (${USER_B}, 'rls-verify-b@test.invalid', 'RLS B', now())`
+        (${USER_B}, 'rls-verify-b@test.invalid', 'RLS B', now()),
+        (${USER_C}, 'rls-verify-c@test.invalid', 'RLS C', now())`
       await tx.$executeRaw`INSERT INTO "UnitOrganisasi"(id, "namaUnit", "levelCode", "updatedAt") VALUES
         (${U1}, 'RLS Unit 1', 'RLS_TEST_1', now()),
         (${U2}, 'RLS Unit 2', 'RLS_TEST_2', now())`
@@ -225,13 +227,28 @@ async function main() {
         (${UP2}, ${PANU2}, ${PAN2}, now())`
       await tx.$executeRaw`INSERT INTO "DelegasiSafari"(id, "titikMukimId", "titikDakwahId", "userId", "namaLengkap", "noHp", "unitId", "panitiaSafariDaerahId", "updatedAt") VALUES
         (${DG2}, ${TM1}, ${TD1}, ${USER_B}, 'Delegasi Pan1', '0813', ${P2}, ${PAN1}, now()),
-        (${DG3}, ${TM2}, ${TD2}, ${USER_B}, 'Delegasi Pan2', '0814', ${P3}, ${PAN2}, now())`
+        (${DG3}, ${TM2}, ${TD2}, ${USER_C}, 'Delegasi Pan2', '0814', ${P3}, ${PAN2}, now())`
       await tx.$executeRaw`INSERT INTO "JurnalHarianSafari"(id, "delegasiId", tanggal, "kultumDilaksanakan", "updatedAt") VALUES
         (${JR1}, ${DG1}, now(), true, now()),
         (${JR2}, ${DG2}, now(), true, now())`
       await tx.$executeRaw`INSERT INTO "Basecamp"(id, nama, alamat, provinsi, kabupaten, kecamatan, "panitiaSafariDaerahId", "unitId", "updatedAt") VALUES
         (${BC1}, 'BC Pan1', 'Alamat', 'Jawa Timur', 'Kediri', 'Kec', ${PAN1}, ${P2}, now()),
         (${BC2}, 'BC Legacy', 'Alamat', 'Jawa Timur', 'Surabaya', 'Kec', NULL, NULL, now())`
+
+      // Unique parsial (ADR-019): satu akun satu delegasi aktif, baris terhapus tidak dihitung.
+      await tx.$executeRaw`SAVEPOINT sp_dg_unique`
+      const dgDup = await tx.$executeRaw`INSERT INTO "DelegasiSafari"(id, "titikMukimId", "titikDakwahId", "userId", "namaLengkap", "noHp", "unitId", "updatedAt")
+        VALUES ('rls_verify_dg_dup', ${TM2}, ${TD2}, ${USER_A}, 'Duplikat', '0899', ${U1}, now())`
+        .then(() => 'inserted', (error: unknown) => error instanceof Prisma.PrismaClientKnownRequestError && error.meta?.code === '23505' ? 'unique' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_dg_unique`
+      check('DELEGASI: akun dengan delegasi aktif tidak bisa ditambah lagi (unique parsial)', dgDup, 'unique')
+      await tx.$executeRaw`SAVEPOINT sp_dg_unique_del`
+      await tx.$executeRaw`UPDATE "DelegasiSafari" SET "deletedAt" = now() WHERE id = ${DG3}`
+      const dgAfterDel = await tx.$executeRaw`INSERT INTO "DelegasiSafari"(id, "titikMukimId", "titikDakwahId", "userId", "namaLengkap", "noHp", "unitId", "updatedAt")
+        VALUES ('rls_verify_dg_after_del', ${TM1}, ${TD1}, ${USER_C}, 'Ganti', '0898', ${U1}, now())`
+        .then(() => 'inserted', (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_dg_unique_del`
+      check('DELEGASI: delegasi terhapus tidak menghalangi akun yang sama', dgAfterDel, 'inserted')
 
       await setScope(tx, null)
       check('no context: Lembaga invisible', (await visibleLembaga(tx)).length, 0)

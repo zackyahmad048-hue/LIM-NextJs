@@ -5,7 +5,6 @@ const tx = {
   laporanMingguan: { count: vi.fn().mockResolvedValue(0) },
   evaluasiKasus: { count: vi.fn().mockResolvedValue(0) },
   delegasiSafari: { count: vi.fn().mockResolvedValue(0) },
-  approvalJurnal: { count: vi.fn().mockResolvedValue(0) },
   sekolahMitra: { count: vi.fn().mockResolvedValue(0) },
   penugasanPesantren: { count: vi.fn().mockResolvedValue(0) },
   laporanHarianPengajar: { count: vi.fn().mockResolvedValue(0) },
