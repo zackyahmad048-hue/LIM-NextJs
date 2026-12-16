@@ -11,6 +11,21 @@
 --   * Laporan5: buat ulang tabel dari definisi schema sebelum migrasi ini (kosong saat drop).
 --   * DROP trigger/fungsi/policy baru di bawah.
 
+DO $$
+DECLARE n bigint;
+BEGIN
+  -- Role migrasi adalah pemilik tabel (neondb_owner di Neon); row_security=off
+  -- memastikan FORCE RLS tidak menyaring hitungan. Di-reset sebelum statement berikutnya.
+  SET LOCAL row_security = off;
+  SELECT count(*) INTO n FROM "Laporan5";
+  IF n > 0 THEN RAISE EXCEPTION 'Laporan5 tidak kosong (% baris): migrasi dibatalkan, jangan drop', n; END IF;
+  SELECT count(*) INTO n FROM "JurnalHarianSafari";
+  IF n > 0 THEN RAISE EXCEPTION 'JurnalHarianSafari tidak kosong (% baris): migrasi dibatalkan', n; END IF;
+  SELECT (SELECT count(*) FROM "LaporanSafariI") + (SELECT count(*) FROM "LaporanSafariII") + (SELECT count(*) FROM "LaporanSafariIII") + (SELECT count(*) FROM "LaporanSafariIV") + (SELECT count(*) FROM "LaporanSafariV") INTO n;
+  IF n > 0 THEN RAISE EXCEPTION 'LaporanSafariI-V tidak kosong (% baris): migrasi dibatalkan', n; END IF;
+  SET LOCAL row_security = on;
+END $$;
+
 DROP POLICY IF EXISTS "LaporanSafariI_tenant_select" ON "LaporanSafariI";
 DROP POLICY IF EXISTS "LaporanSafariI_tenant_insert" ON "LaporanSafariI";
 DROP POLICY IF EXISTS "LaporanSafariI_tenant_update" ON "LaporanSafariI";
