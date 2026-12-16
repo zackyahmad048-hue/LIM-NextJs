@@ -9,6 +9,10 @@ import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { listDelegasiSafariPage } from '@/modules/safari/presentation/queries/list-delegasi-safari.query'
 import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
 import { getUserPanitia } from '@/modules/safari/presentation/queries/get-user-panitia.query'
+import { listTitikMukim } from '@/modules/safari/presentation/queries/list-titik-mukim.query'
+import { listTitikDakwah } from '@/modules/safari/presentation/queries/list-titik-dakwah.query'
+import { listKandidatUserDelegasiPage } from '@/modules/safari/presentation/queries/list-kandidat-user-delegasi.query'
+import { DelegasiAkunForm } from '@/modules/safari/presentation/components/delegasi-akun-form'
 import { createDelegasiAction } from '@/modules/safari/presentation/actions/create-delegasi.action'
 import { updateDelegasiAction } from '@/modules/safari/presentation/actions/update-delegasi.action'
 import { softDeleteDelegasiAction } from '@/modules/safari/presentation/actions/soft-delete-delegasi.action'
@@ -27,19 +31,25 @@ export default async function SafariDelegasiPage({
   const manager = session ? isPanitiaManager(session.user.role) : false
 
   const data = await withModuleGuard('safari', 'read', async () => {
-    const [list, panitiaRows, userPanitia] = await Promise.all([
+    const [list, panitiaRows, userPanitia, titikMukimRows, titikDakwahRows, kandidatUser] = await Promise.all([
       listDelegasiSafariPage({ page: 1, limit: 100 }),
       manager
         ? listPanitiaSafariDaerah({ userId: session!.user.id, isPanitiaManager: true }, { status: 'aktif' })
         : Promise.resolve([]),
       !manager ? getUserPanitia(session!.user.id) : Promise.resolve(null),
+      listTitikMukim(),
+      listTitikDakwah(),
+      manager ? listKandidatUserDelegasiPage() : Promise.resolve([]),
     ])
-    return { list, panitiaRows, userPanitia }
+    return { list, panitiaRows, userPanitia, titikMukimRows, titikDakwahRows, kandidatUser }
   })
   if (data === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
 
   const rows = data.list.rows
   const panitiaOptions = data.panitiaRows.map((p) => ({ id: p.id, label: `${p.kodeIndeks} — ${p.nama}` }))
+  const titikMukimOptions = data.titikMukimRows.map((t) => ({ id: t.id, label: `${t.nama} (${t.kabupaten})` }))
+  const titikDakwahOptions = data.titikDakwahRows.map((t) => ({ id: t.id, label: `${t.nama} (${t.kabupaten})` }))
+  const kandidatOptions = data.kandidatUser.map((u) => ({ id: u.id, label: `${u.name ?? u.email} (${u.email})` }))
   const userPanitiaId = data.userPanitia?.id ?? null
   // Kode committees milik aktor ikut dipetakan supaya kolom tabel tidak menampilkan id mentah.
   const kodePanitia = new Map(data.panitiaRows.map((p) => [p.id, p.kodeIndeks]))
@@ -104,46 +114,73 @@ export default async function SafariDelegasiPage({
           </>
         ) : canCreate ? (
           <>
-            <h2 className="font-medium">Tambah Delegasi</h2>
-            <ActionForm action={createDelegasiAction} submitLabel="Simpan Delegasi">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <FormField label="Titik Mukim ID" name="titikMukimId"><input name="titikMukimId" required className={inputClass} /></FormField>
-                <FormField label="Titik Dakwah ID" name="titikDakwahId"><input name="titikDakwahId" required className={inputClass} /></FormField>
-                <FormField label="User ID" name="userId"><input name="userId" required className={inputClass} /></FormField>
-                <FormField label="Nama lengkap" name="namaLengkap"><input name="namaLengkap" required className={inputClass} /></FormField>
-                <FormField label="No HP" name="noHp"><input name="noHp" required className={inputClass} /></FormField>
-                <FormField label="Asal pondok (ops.)" name="asalPondok"><input name="asalPondok" className={inputClass} /></FormField>
-                {manager && (
-                  <FormField label="Panitia" name="panitiaSafariDaerahId">
-                    <select name="panitiaSafariDaerahId" required defaultValue="" className={inputClass}>
-                      <option value="" disabled>Pilih panitia</option>
-                      {panitiaOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-                    </select>
-                  </FormField>
-                )}
-                <FormField label="Jenis pondok (ops.)" name="jenisPondok">
-                  <select name="jenisPondok" defaultValue="" className={inputClass}>
-                    <option value="">Pilih</option>
-                    <option value="INDUK">Induk</option>
-                    <option value="UNIT">Unit</option>
-                  </select>
-                </FormField>
-                <FormField label="Kamar (ops.)" name="kamar"><input name="kamar" className={inputClass} /></FormField>
-                <FormField label="Nama mediator (ops.)" name="namaMediator"><input name="namaMediator" className={inputClass} /></FormField>
-                <FormField label="Kategori (ops.)" name="kategoriDelegasi">
-                  <select name="kategoriDelegasi" className={inputClass}>
-                    <option value="">Pilih kategori</option>
-                    <option value="WAJIB">Wajib</option>
-                    <option value="NORMAL">Normal</option>
-                    <option value="QODLO">Qodlo</option>
-                  </select>
-                </FormField>
-                <FormField label="Sertifikasi Al-Quran" name="sertifikasiAlQuran">
-                  <input type="hidden" name="sertifikasiAlQuran" value="false" />
-                  <input name="sertifikasiAlQuran" type="checkbox" value="true" className="w-4 h-4" />
-                </FormField>
-              </div>
-            </ActionForm>
+            <h2 className="font-medium">Tambah Delegasi + Akun Baru</h2>
+            <p className="text-sm text-muted-foreground">
+              Akun login dibuat sekaligus dengan data delegasi. Kata sandi sementara hanya ditampilkan sekali setelah
+              disimpan.
+            </p>
+            <DelegasiAkunForm
+              titikMukimOptions={titikMukimOptions}
+              titikDakwahOptions={titikDakwahOptions}
+              panitiaOptions={manager ? panitiaOptions : null}
+            />
+            {manager && (
+              <>
+                <h2 className="pt-6 font-medium">Tambah Delegasi (pakai akun yang sudah ada)</h2>
+                <ActionForm action={createDelegasiAction} submitLabel="Simpan Delegasi">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <FormField label="Titik Mukim" name="titikMukimId">
+                      <select name="titikMukimId" required defaultValue="" className={inputClass}>
+                        <option value="" disabled>Pilih titik mukim</option>
+                        {titikMukimOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+                      </select>
+                    </FormField>
+                    <FormField label="Titik Dakwah" name="titikDakwahId">
+                      <select name="titikDakwahId" required defaultValue="" className={inputClass}>
+                        <option value="" disabled>Pilih titik dakwah</option>
+                        {titikDakwahOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+                      </select>
+                    </FormField>
+                    <FormField label="User (role delegasi, belum terdaftar)" name="userId">
+                      <select name="userId" required defaultValue="" className={inputClass}>
+                        <option value="" disabled>Pilih akun</option>
+                        {kandidatOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+                      </select>
+                    </FormField>
+                    <FormField label="Nama lengkap" name="namaLengkap"><input name="namaLengkap" required className={inputClass} /></FormField>
+                    <FormField label="No HP" name="noHp"><input name="noHp" required className={inputClass} /></FormField>
+                    <FormField label="Asal pondok (ops.)" name="asalPondok"><input name="asalPondok" className={inputClass} /></FormField>
+                    <FormField label="Panitia" name="panitiaSafariDaerahId">
+                      <select name="panitiaSafariDaerahId" required defaultValue="" className={inputClass}>
+                        <option value="" disabled>Pilih panitia</option>
+                        {panitiaOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+                      </select>
+                    </FormField>
+                    <FormField label="Jenis pondok (ops.)" name="jenisPondok">
+                      <select name="jenisPondok" defaultValue="" className={inputClass}>
+                        <option value="">Pilih</option>
+                        <option value="INDUK">Induk</option>
+                        <option value="UNIT">Unit</option>
+                      </select>
+                    </FormField>
+                    <FormField label="Kamar (ops.)" name="kamar"><input name="kamar" className={inputClass} /></FormField>
+                    <FormField label="Nama mediator (ops.)" name="namaMediator"><input name="namaMediator" className={inputClass} /></FormField>
+                    <FormField label="Kategori (ops.)" name="kategoriDelegasi">
+                      <select name="kategoriDelegasi" className={inputClass}>
+                        <option value="">Pilih kategori</option>
+                        <option value="WAJIB">Wajib</option>
+                        <option value="NORMAL">Normal</option>
+                        <option value="QODLO">Qodlo</option>
+                      </select>
+                    </FormField>
+                    <FormField label="Sertifikasi Al-Quran" name="sertifikasiAlQuran">
+                      <input type="hidden" name="sertifikasiAlQuran" value="false" />
+                      <input name="sertifikasiAlQuran" type="checkbox" value="true" className="w-4 h-4" />
+                    </FormField>
+                  </div>
+                </ActionForm>
+              </>
+            )}
           </>
         ) : null}
       </section>

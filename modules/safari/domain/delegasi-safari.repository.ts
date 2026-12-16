@@ -123,6 +123,23 @@ export interface UpdateDelegasiData {
   namaMediator?: string
 }
 
+/** ADR-019: data akun baru untuk delegasi (password plaintext hanya lewat sini, tidak pernah disimpan/log). */
+export interface AkunDelegasiBaru {
+  email: string
+  nama: string
+  password: string
+}
+
+export interface HasilAkunDelegasi {
+  user: { id: string; email: string }
+  delegasi: DelegasiSafariRecord
+}
+
+export interface CreateDelegasiDenganAkunData {
+  akun: AkunDelegasiBaru
+  delegasi: Omit<CreateDelegasiData, 'userId'>
+}
+
 export interface CreateJurnalData {
   delegasiId: string
   tanggal: Date
@@ -160,9 +177,11 @@ export interface CreateJurnalData {
 export interface DelegasiRepository {
   createDelegasi(data: CreateDelegasiData): Promise<DelegasiSafariRecord>
   createDelegasiSafari(data: CreateDelegasiData, audit: DelegasiAuditDraft): Promise<DelegasiSafariRecord>
+  createDelegasiDenganAkun(data: CreateDelegasiDenganAkunData, audit: DelegasiAuditDraft): Promise<HasilAkunDelegasi>
   updateDelegasiSafari(id: string, data: UpdateDelegasiData, audit: DelegasiAuditDraft): Promise<DelegasiSafariRecord>
   softDeleteDelegasiSafari(id: string, audit: DelegasiAuditDraft): Promise<void>
   listDelegasiSafari(filter: { panitiaSafariDaerahId?: string; status?: string; page: number; limit: number }): Promise<{ rows: DelegasiSafariRecord[]; total: number }>
+  listKandidatUserDelegasi(): Promise<{ id: string; name: string | null; email: string }[]>
   findPanitiaIdByUserId(userId: string): Promise<string | null>
   findPanitiaById(id: string): Promise<{ id: string; unitId: string | null; deletedAt: Date | null } | null>
   findUserById(id: string): Promise<{ id: string; role: string; deletedAt: Date | null } | null>

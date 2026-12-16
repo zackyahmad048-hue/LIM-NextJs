@@ -1,6 +1,7 @@
+import { hashPassword } from 'better-auth/crypto'
 import { prisma } from '@/lib/prisma'
 import { ApiError } from '@/lib/api/errors'
-import type { DelegasiAuditDraft, DelegasiRepository, CreateDelegasiData, UpdateDelegasiData, CreateJurnalData } from '@/modules/safari/domain/delegasi-safari.repository'
+import type { DelegasiAuditDraft, DelegasiRepository, CreateDelegasiData, UpdateDelegasiData, CreateJurnalData, CreateDelegasiDenganAkunData, HasilAkunDelegasi } from '@/modules/safari/domain/delegasi-safari.repository'
 
 const ENTITY = 'DelegasiSafari'
 
@@ -20,77 +21,118 @@ async function writeAudit(
   })
 }
 
+function isUniqueViolation(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && 'code' in error && (error as { code?: string }).code === 'P2002'
+}
+
+/** P2002 -> ApiError CONFLICT dengan pesan sesuai constraint (email user vs delegasi aktif). */
+export function konversiDuplikat(error: unknown): ApiError | null {
+  if (!isUniqueViolation(error)) return null
+  const target = String((error as { meta?: { target?: unknown } }).meta?.target ?? '')
+  if (target.includes('userId')) return new ApiError('CONFLICT', 'Akun sudah menjadi delegasi', 409)
+  if (target.includes('email')) return new ApiError('CONFLICT', 'Email sudah terdaftar', 409)
+  return null
+}
+
+function keDataDelegasi(data: CreateDelegasiData) {
+  return {
+    titikMukimId: data.titikMukimId,
+    titikDakwahId: data.titikDakwahId,
+    userId: data.userId,
+    namaLengkap: data.namaLengkap,
+    noHp: data.noHp,
+    asalPondok: data.asalPondok,
+    status: 'AKTIF' as const,
+    kategoriDelegasi: data.kategoriDelegasi || 'NORMAL',
+    sertifikasiAlQuran: data.sertifikasiAlQuran || false,
+    panitiaSafariDaerahId: data.panitiaSafariDaerahId,
+    unitId: data.unitId,
+    createdById: data.createdById,
+    asalDaerah: data.asalDaerah,
+    jenisPondok: data.jenisPondok,
+    himpunanPelajar: data.himpunanPelajar,
+    unitPondok: data.unitPondok,
+    kamar: data.kamar,
+    dusun: data.dusun,
+    rtRw: data.rtRw,
+    desa: data.desa,
+    kecamatan: data.kecamatan,
+    kabupatenKota: data.kabupatenKota,
+    namaMediator: data.namaMediator,
+  }
+}
+
 export class PrismaDelegasiRepository implements DelegasiRepository {
   async createDelegasi(data: CreateDelegasiData) {
-    return prisma.delegasiSafari.create({
-      data: {
-        titikMukimId: data.titikMukimId,
-        titikDakwahId: data.titikDakwahId,
-        userId: data.userId,
-        namaLengkap: data.namaLengkap,
-        noHp: data.noHp,
-        asalPondok: data.asalPondok,
-        status: 'AKTIF',
-        kategoriDelegasi: data.kategoriDelegasi || 'NORMAL',
-        sertifikasiAlQuran: data.sertifikasiAlQuran || false,
-        panitiaSafariDaerahId: data.panitiaSafariDaerahId,
-        unitId: data.unitId,
-        createdById: data.createdById,
-        asalDaerah: data.asalDaerah,
-        jenisPondok: data.jenisPondok,
-        himpunanPelajar: data.himpunanPelajar,
-        unitPondok: data.unitPondok,
-        kamar: data.kamar,
-        dusun: data.dusun,
-        rtRw: data.rtRw,
-        desa: data.desa,
-        kecamatan: data.kecamatan,
-        kabupatenKota: data.kabupatenKota,
-        namaMediator: data.namaMediator,
-      },
-    })
+    return prisma.delegasiSafari.create({ data: keDataDelegasi(data) })
   }
 
   async createDelegasiSafari(data: CreateDelegasiData, audit: DelegasiAuditDraft) {
     try {
-      const result = await prisma.$transaction(async (tx) => {
-      const created = await tx.delegasiSafari.create({
-        data: {
-          titikMukimId: data.titikMukimId,
-          titikDakwahId: data.titikDakwahId,
-          userId: data.userId,
-          namaLengkap: data.namaLengkap,
-          noHp: data.noHp,
-          asalPondok: data.asalPondok,
-          status: 'AKTIF',
-          kategoriDelegasi: data.kategoriDelegasi || 'NORMAL',
-          sertifikasiAlQuran: data.sertifikasiAlQuran || false,
-          panitiaSafariDaerahId: data.panitiaSafariDaerahId,
-          unitId: data.unitId,
-          createdById: data.createdById,
-          asalDaerah: data.asalDaerah,
-          jenisPondok: data.jenisPondok,
-          himpunanPelajar: data.himpunanPelajar,
-          unitPondok: data.unitPondok,
-          kamar: data.kamar,
-          dusun: data.dusun,
-          rtRw: data.rtRw,
-          desa: data.desa,
-          kecamatan: data.kecamatan,
-          kabupatenKota: data.kabupatenKota,
-          namaMediator: data.namaMediator,
-        },
-      })
+      return await prisma.$transaction(async (tx) => {
+        const created = await tx.delegasiSafari.create({ data: keDataDelegasi(data) })
         await writeAudit(tx as unknown as typeof prisma, { ...audit, entityId: created.id })
         return created
       })
-      return result
     } catch (error) {
-      if (typeof error === 'object' && error !== null && 'code' in error && (error as { code?: string }).code === 'P2002') {
-        throw new ApiError('CONFLICT', 'Akun sudah menjadi delegasi', 409)
-      }
+      const konflik = konversiDuplikat(error)
+      if (konflik) throw konflik
       throw error
     }
+  }
+
+  /**
+   * ADR-019: satu transaksi — User (role dipaksa server) + account credential
+   * (hash via hasher Better Auth, sama dengan default signUpEmail) + delegasi + audit.
+   * Password plaintext hanya dipakai untuk hash di sini; tidak disimpan, tidak masuk audit.
+   */
+  async createDelegasiDenganAkun(data: CreateDelegasiDenganAkunData, audit: DelegasiAuditDraft): Promise<HasilAkunDelegasi> {
+    try {
+      return await prisma.$transaction(async (tx) => {
+        const user = await tx.user.create({
+          data: {
+            name: data.akun.nama,
+            email: data.akun.email,
+            role: 'DELEGASI_SAFARI_DAERAH',
+            accountType: 'PERSONAL',
+            emailVerified: true,
+          },
+        })
+        await tx.account.create({
+          data: {
+            userId: user.id,
+            accountId: user.id,
+            providerId: 'credential',
+            password: await hashPassword(data.akun.password),
+          },
+        })
+        const delegasi = await tx.delegasiSafari.create({
+          data: keDataDelegasi({ ...data.delegasi, userId: user.id }),
+        })
+        await writeAudit(tx as unknown as typeof prisma, { ...audit, entityId: delegasi.id })
+        return { user: { id: user.id, email: user.email }, delegasi }
+      })
+    } catch (error) {
+      const konflik = konversiDuplikat(error)
+      if (konflik) throw konflik
+      throw error
+    }
+  }
+
+  /** Kandidat akun delegasi: berrole DELEGASI_SAFARI_DAERAH, aktif, belum punya delegasi aktif. */
+  async listKandidatUserDelegasi() {
+    const users = await prisma.user.findMany({
+      where: { role: 'DELEGASI_SAFARI_DAERAH', deletedAt: null },
+      select: { id: true, name: true, email: true },
+      orderBy: [{ name: 'asc' }],
+    })
+    if (users.length === 0) return []
+    const terpakai = await prisma.delegasiSafari.findMany({
+      where: { deletedAt: null, userId: { in: users.map((u) => u.id) } },
+      select: { userId: true },
+    })
+    const dipakai = new Set(terpakai.map((t) => t.userId))
+    return users.filter((u) => !dipakai.has(u.id))
   }
 
   async updateDelegasiSafari(id: string, data: UpdateDelegasiData, audit: DelegasiAuditDraft) {

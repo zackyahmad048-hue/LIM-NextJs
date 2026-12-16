@@ -2,14 +2,17 @@
 // ADR-019 PR-6c-2: use case Delegasi Safari (kepemilikan panitia dipaksa server).
 // Panitia mengelola delegasi panitianya; pengelola semua; delegasi hanya baca barisnya.
 
+import { randomBytes } from 'node:crypto'
 import { ApiError } from '@/lib/api/errors'
 import type {
   DelegasiAuditDraft,
   DelegasiRepository,
   DelegasiSafariRecord,
+  HasilAkunDelegasi,
 } from '@/modules/safari/domain/delegasi-safari.repository'
 import type {
   CreateDelegasiInput,
+  CreateDelegasiDenganAkunInput,
   UpdateDelegasiInput,
 } from '@/modules/safari/domain/delegasi-safari.schema'
 
@@ -138,6 +141,40 @@ export async function createDelegasiSafari(
   )
 }
 
+/** Kata sandi sementara acak (>=8 karakter, base64url); hanya ditampilkan sekali oleh action. */
+function kataSandiSementara(): string {
+  return randomBytes(9).toString('base64url')
+}
+
+/**
+ * ADR-019: satu langkah — akun User (role DELEGASI_SAFARI_DAERAH dipaksa server)
+ * + DelegasiSafari dibuat atomik oleh repo. Password acak dikembalikan sekali,
+ * tidak pernah masuk audit/log.
+ */
+export async function buatDelegasiDenganAkun(
+  repo: DelegasiRepository,
+  actor: DelegasiActor,
+  input: CreateDelegasiDenganAkunInput,
+): Promise<HasilAkunDelegasi & { temporaryPassword: string }> {
+  const panitia = await resolvePanitia(repo, actor, input.panitiaSafariDaerahId)
+  const temporaryPassword = kataSandiSementara()
+  const { email, panitiaSafariDaerahId: _klien, ...profilDelegasi } = input
+  void _klien
+  const hasil = await repo.createDelegasiDenganAkun(
+    {
+      akun: { email, nama: profilDelegasi.namaLengkap, password: temporaryPassword },
+      delegasi: {
+        ...profilDelegasi,
+        panitiaSafariDaerahId: panitia.id,
+        unitId: panitia.unitId,
+        createdById: actor.userId,
+      },
+    },
+    auditFor(actor, 'DELEGASI_AKUN_DIBUAT', { panitiaSafariDaerahId: panitia.id, email }),
+  )
+  return { ...hasil, temporaryPassword }
+}
+
 export async function updateDelegasiSafari(
   repo: DelegasiRepository,
   actor: DelegasiActor,
@@ -221,4 +258,8 @@ export async function listDelegasiSafari(
   filter: { panitiaSafariDaerahId?: string; status?: string; page: number; limit: number },
 ): Promise<{ rows: DelegasiSafariRecord[]; total: number }> {
   return repo.listDelegasiSafari(filter)
+}
+
+export async function listKandidatUserDelegasi(repo: DelegasiRepository) {
+  return repo.listKandidatUserDelegasi()
 }
