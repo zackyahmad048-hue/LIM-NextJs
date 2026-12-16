@@ -94,68 +94,11 @@ describe('getDashboardBadgeCounts', () => {
   })
 
   describe('Safari badge access', () => {
-    it('returns safari count for OWNER role', async () => {
-      mockPrisma.approvalJurnal.count.mockResolvedValue(3)
-
+    it('ApprovalJurnal dihapus: safari badge selalu kosong dan count tidak dipanggil', async () => {
       const { getDashboardBadgeCounts } = await import('./get-dashboard-badge-counts')
       const result = await getDashboardBadgeCounts('user-123', 'OWNER', 'PERSONAL')
-
-      expect(result.safari).toBe(3)
-      expect(mockPrisma.approvalJurnal.count).toHaveBeenCalled()
-    })
-
-    it('returns safari count for ADMIN_BIDANG_SAFARI role', async () => {
-      mockPrisma.approvalJurnal.count.mockResolvedValue(2)
-
-      const { getDashboardBadgeCounts } = await import('./get-dashboard-badge-counts')
-      const result = await getDashboardBadgeCounts('user-123', 'ADMIN_BIDANG_SAFARI', 'PERSONAL')
-
-      expect(result.safari).toBe(2)
-    })
-
-    it('returns safari count for PW role', async () => {
-      mockPrisma.approvalJurnal.count.mockResolvedValue(1)
-
-      const { getDashboardBadgeCounts } = await import('./get-dashboard-badge-counts')
-      const result = await getDashboardBadgeCounts('user-123', 'PW', 'PERSONAL')
-
-      expect(result.safari).toBe(1)
-    })
-
-    it('returns safari count for PC role', async () => {
-      mockPrisma.approvalJurnal.count.mockResolvedValue(4)
-
-      const { getDashboardBadgeCounts } = await import('./get-dashboard-badge-counts')
-      const result = await getDashboardBadgeCounts('user-123', 'PC', 'PERSONAL')
-
-      expect(result.safari).toBe(4)
-    })
-
-    it('returns safari count for PANITIA_SAFARI_DAERAH role', async () => {
-      mockPrisma.approvalJurnal.count.mockResolvedValue(1)
-
-      const { getDashboardBadgeCounts } = await import('./get-dashboard-badge-counts')
-      const result = await getDashboardBadgeCounts('user-123', 'PANITIA_SAFARI_DAERAH', 'PERSONAL')
-
-      expect(result.safari).toBe(1)
-    })
-
-    it('returns no safari badge for non-authorized roles', async () => {
-      // GURU_BANTU is not in the Safari allowlist
-      const { getDashboardBadgeCounts } = await import('./get-dashboard-badge-counts')
-      const result = await getDashboardBadgeCounts('user-123', 'GURU_BANTU', 'PERSONAL')
-
       expect(result.safari).toBeUndefined()
       expect(mockPrisma.approvalJurnal.count).not.toHaveBeenCalled()
-    })
-
-    it('applies unitId filter to safari query via nested relation', async () => {
-      mockPrisma.approvalJurnal.count.mockResolvedValue(2)
-
-      const { getDashboardBadgeCounts } = await import('./get-dashboard-badge-counts')
-      await getDashboardBadgeCounts('user-123', 'OWNER', 'PERSONAL')
-
-      expect(mockPrisma.approvalJurnal.count).toHaveBeenCalled()
     })
   })
 

@@ -31,8 +31,6 @@ vi.mock('@/modules/safari/application/safari-operations', () => ({
   createDelegasiRecord: vi.fn(),
   listJurnal: vi.fn(),
   createJurnalRecord: vi.fn(),
-  approveJurnalRecord: vi.fn(),
-  listApprovalByDelegasi: vi.fn(),
   listLaporanSidak: vi.fn(),
   createLaporanSidakRecord: vi.fn(),
 }))

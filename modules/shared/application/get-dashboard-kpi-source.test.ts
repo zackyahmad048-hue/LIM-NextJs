@@ -58,8 +58,6 @@ describe('getDashboardKpiSource', () => {
       where: { statusMediasi: 'MENUNGGU_PUSAT' },
     })
 
-    // safari jurnal pending
-    expect(tx.approvalJurnal.count).toHaveBeenCalledWith({ where: { isApproved: false } })
     // penugasan pesantren berjalan
     expect(tx.penugasanPesantren.count).toHaveBeenCalledWith({ where: { status: 'BERJALAN' } })
     // daerah binaan lulus

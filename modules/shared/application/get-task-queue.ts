@@ -1,7 +1,7 @@
 // modules/shared/application/get-task-queue.ts
 import { prisma } from '@/lib/prisma'
 import type { TaskQueueData, TaskRow, TaskModule } from '@/modules/shared/domain/task-queue.types'
-import { SAFARI_ROLE_ALLOWLIST, type DashboardActor } from './shared-types'
+import type { DashboardActor } from './shared-types'
 import { getTenantContext } from '@/lib/tenant-context'
 import { tenantUnitIdFilter } from '@/lib/tenant-query-helpers'
 
@@ -96,42 +96,10 @@ async function buildDakwahTaskRows(): Promise<TaskRow[]> {
   }))
 }
 
-// Build task row for safari jurnal pending approval
-// Only returns rows for roles in the Safari allowlist with explicit unitId filter
-async function buildSafariTaskRows(actor: DashboardActor): Promise<TaskRow[]> {
-  // Filter for Safari allowlist roles only
-  if (!SAFARI_ROLE_ALLOWLIST.has(actor.role)) {
-    return []
-  }
-
-  const tenantContext = getTenantContext()
-  const rows = await prisma.approvalJurnal.findMany({
-    where: {
-      isApproved: false,
-      // Explicit unitId filter via nested relation (delegasi.unitId)
-      ...(tenantContext?.unitId
-        ? {
-            delegasi: {
-              unitId: tenantContext.unitId,
-            },
-          }
-        : {}),
-    },
-    orderBy: { createdAt: 'desc' },
-    take: 10,
-    select: {
-      id: true,
-      delegasiId: true,
-      createdAt: true,
-    },
-  })
-  return rows.map((a) => ({
-    id: a.id,
-    module: 'safari' as TaskModule,
-    summary: `Jurnal delegasi: ${a.delegasiId}`,
-    status: 'Pending Approval',
-    link: '/dashboard/safari/jurnal',
-  }))
+// ApprovalJurnal dihapus: tidak ada lagi antrean approval jurnal.
+async function buildSafariTaskRows(_actor: DashboardActor): Promise<TaskRow[]> {
+  void _actor
+  return []
 }
 
 // Aggregate task queue from all modules

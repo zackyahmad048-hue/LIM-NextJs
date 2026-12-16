@@ -279,100 +279,6 @@ export async function createJurnalRecord(input: {
   })
 }
 
-// ============================================
-// APPROVAL JURNAL
-// ============================================
-export async function approveJurnalRecord(input: {
-  delegasiId: string; isApproved: boolean; approverJabatan?: string
-}, actor: SafariActor) {
-  assertCan(actor, 'approve')
-  const allowed: string[] = ['OWNER', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH']
-  if (!allowed.includes(actor.role)) throw new ApiError('FORBIDDEN', 'Anda tidak memiliki izin approval jurnal', 403)
-  const delegasi = await prisma.delegasiSafari.findUnique({ where: { id: input.delegasiId } })
-  if (!delegasi) throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
-
-  const approval = await prisma.$transaction(async (tx) => {
-    const created = await tx.approvalJurnal.create({
-      data: {
-        delegasiId: input.delegasiId,
-        approverRole: actor.role,
-        approverName: actor.name || actor.userId,
-        approverJabatan: input.approverJabatan,
-        isApproved: input.isApproved,
-        tanggalApproval: input.isApproved ? new Date() : null,
-      },
-    })
-    await tx.auditLog.create({
-      data: {
-        userId: actor.userId,
-        action: input.isApproved ? 'SAFARI_JURNAL_APPROVED' : 'SAFARI_JURNAL_REJECTED',
-        entity: 'ApprovalJurnal',
-        entityId: created.id,
-        metadata: { delegasiId: input.delegasiId },
-        ipAddress: actor.ipAddress,
-      },
-    })
-    return created
-  })
-  return approval
-}
-
-// Bulk approve all jurnal for a delegasi by PW/PC after kegiatan usai
-export async function bulkApproveJurnalByDelegasi(input: {
-  delegasiId: string; isApproved: boolean; approverJabatan?: string
-}, actor: SafariActor) {
-  assertCan(actor, 'approve')
-  const allowed: string[] = ['OWNER', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC']
-  if (!allowed.includes(actor.role)) throw new ApiError('FORBIDDEN', 'Hanya PW/PC yang dapat bulk approve jurnal', 403)
-
-  const delegasi = await prisma.delegasiSafari.findUnique({ where: { id: input.delegasiId } })
-  if (!delegasi) throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
-
-  // Scope check for PW/PC
-  const scope = await wilayahScopeOf(actor)
-  if (scope && ['PW', 'PC'].includes(actor.role)) {
-    const mukim = await prisma.titikMukim.findUnique({ where: { id: delegasi.titikMukimId } })
-    if (!mukim || !scope.provinsiList.includes(mukim.provinsi) || !scope.kabupatenList.includes(mukim.kabupaten)) {
-      throw new ApiError('FORBIDDEN', 'Delegasi di luar wilayah Anda', 403)
-    }
-  }
-
-  return prisma.$transaction(async (tx) => {
-    // Create single approval record for bulk approval
-    const created = await tx.approvalJurnal.create({
-      data: {
-        delegasiId: input.delegasiId,
-        approverRole: actor.role,
-        approverName: actor.name || actor.userId,
-        approverJabatan: input.approverJabatan,
-        isApproved: input.isApproved,
-        tanggalApproval: input.isApproved ? new Date() : null,
-      },
-    })
-    await tx.auditLog.create({
-      data: {
-        userId: actor.userId,
-        action: input.isApproved ? 'SAFARI_JURNAL_BULK_APPROVED' : 'SAFARI_JURNAL_BULK_REJECTED',
-        entity: 'ApprovalJurnal',
-        entityId: created.id,
-        metadata: { delegasiId: input.delegasiId, bulk: true },
-        ipAddress: actor.ipAddress,
-      },
-    })
-    return created
-  })
-}
-
-export async function listApprovalByDelegasi(delegasiId: string, actor: SafariActor) {
-  assertCan(actor, 'read')
-  const delegasi = await prisma.delegasiSafari.findUnique({ where: { id: delegasiId } })
-  if (!delegasi) throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
-  return prisma.approvalJurnal.findMany({ where: { delegasiId }, orderBy: { createdAt: 'desc' } })
-}
-
-// ============================================
-// LAPORAN SIDAK
-// ============================================
 export async function listLaporanSidak(input: { page: number; limit: number; delegasiId?: string }, actor: SafariActor) {
   assertCan(actor, 'read')
   const where: Prisma.LaporanSidakWhereInput = {}
@@ -463,16 +369,8 @@ export async function listAllJurnalPublic() {
   return prisma.jurnalHarianSafari.findMany({ orderBy: { tanggal: 'desc' }, take: 100 })
 }
 
-export async function listAllApprovalPublic() {
-  return prisma.approvalJurnal.findMany({ orderBy: { createdAt: 'desc' }, take: 100 })
-}
-
 export async function listAllJurnalByDelegasiPublic(delegasiId: string) {
   return prisma.jurnalHarianSafari.findMany({ where: { delegasiId }, orderBy: { tanggal: 'desc' } })
-}
-
-export async function listAllApprovalByDelegasiPublic(delegasiId: string) {
-  return prisma.approvalJurnal.findMany({ where: { delegasiId }, orderBy: { createdAt: 'desc' } })
 }
 
 export async function listAllLaporanSidakPublic() {

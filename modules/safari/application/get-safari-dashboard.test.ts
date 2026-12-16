@@ -51,7 +51,6 @@ describe("getSafariDashboardData", () => {
       totalDelegasi: 7,
       totalTitikMukim: 3,
       totalTitikDakwah: 2,
-      jurnalPendingApproval: 9,
       jurnalToday: 1,
     });
     expect(result.cards).toContainEqual(
