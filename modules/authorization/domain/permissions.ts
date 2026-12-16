@@ -60,6 +60,14 @@ export function isPanitiaManager(role: Role): boolean {
   return PANITIA_MANAGER_ROLES.includes(role)
 }
 
+// ADR-019 PR-6c-1: satu-satunya sumber daftar role yang boleh menghapus laporan DIKIRIM
+// (koreksi salah kirim). ADMIN_BIDANG_SAFARI sengaja tidak termasuk.
+export const OWNER_SEKRETARIAT_ROLES: readonly Role[] = ['OWNER', 'ADMIN_SEKRETARIAT']
+
+export function isOwnerOrSekretariat(role: Role): boolean {
+  return OWNER_SEKRETARIAT_ROLES.includes(role)
+}
+
 export function isOwner(role: Role): boolean {
   return role === 'OWNER'
 }
