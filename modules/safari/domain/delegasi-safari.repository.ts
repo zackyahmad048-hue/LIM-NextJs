@@ -13,8 +13,29 @@ export interface DelegasiSafariRecord {
   alasanGugur: string | null
   kategoriDelegasi: 'WAJIB' | 'NORMAL' | 'QODLO'
   sertifikasiAlQuran: boolean
+  panitiaSafariDaerahId: string | null
+  createdById: string | null
+  deletedAt: Date | null
+  asalDaerah: string | null
+  jenisPondok: 'INDUK' | 'UNIT' | null
+  himpunanPelajar: string | null
+  unitPondok: string | null
+  kamar: string | null
+  dusun: string | null
+  rtRw: string | null
+  desa: string | null
+  kecamatan: string | null
+  kabupatenKota: string | null
+  namaMediator: string | null
   createdAt: Date
   updatedAt: Date
+}
+
+export interface DelegasiAuditDraft {
+  userId: string
+  action: string
+  metadata?: Record<string, unknown>
+  ipAddress?: string
 }
 
 export interface JurnalHarianSafariRecord {
@@ -65,6 +86,39 @@ export interface CreateDelegasiData {
   asalPondok?: string
   kategoriDelegasi?: 'WAJIB' | 'NORMAL' | 'QODLO'
   sertifikasiAlQuran?: boolean
+  panitiaSafariDaerahId: string
+  unitId: string
+  createdById: string
+  asalDaerah?: string
+  jenisPondok?: 'INDUK' | 'UNIT'
+  himpunanPelajar?: string
+  unitPondok?: string
+  kamar?: string
+  dusun?: string
+  rtRw?: string
+  desa?: string
+  kecamatan?: string
+  kabupatenKota?: string
+  namaMediator?: string
+}
+
+export interface UpdateDelegasiData {
+  namaLengkap?: string
+  noHp?: string
+  asalPondok?: string
+  panitiaSafariDaerahId?: string
+  unitId?: string
+  asalDaerah?: string
+  jenisPondok?: 'INDUK' | 'UNIT'
+  himpunanPelajar?: string
+  unitPondok?: string
+  kamar?: string
+  dusun?: string
+  rtRw?: string
+  desa?: string
+  kecamatan?: string
+  kabupatenKota?: string
+  namaMediator?: string
 }
 
 export interface CreateJurnalData {
@@ -103,6 +157,13 @@ export interface CreateJurnalData {
 
 export interface DelegasiRepository {
   createDelegasi(data: CreateDelegasiData): Promise<DelegasiSafariRecord>
+  createDelegasiSafari(data: CreateDelegasiData, audit: DelegasiAuditDraft): Promise<DelegasiSafariRecord>
+  updateDelegasiSafari(id: string, data: UpdateDelegasiData, audit: DelegasiAuditDraft): Promise<DelegasiSafariRecord>
+  softDeleteDelegasiSafari(id: string, audit: DelegasiAuditDraft): Promise<void>
+  listDelegasiSafari(filter: { panitiaSafariDaerahId?: string; status?: string; page: number; limit: number }): Promise<{ rows: DelegasiSafariRecord[]; total: number }>
+  findPanitiaIdByUserId(userId: string): Promise<string | null>
+  findPanitiaById(id: string): Promise<{ id: string; unitId: string | null } | null>
+  recordAudit(audit: DelegasiAuditDraft & { entityId: string }): Promise<void>
   findDelegasiById(id: string): Promise<DelegasiSafariRecord | null>
   findDelegasiByUser(userId: string): Promise<DelegasiSafariRecord | null>
   createJurnal(data: CreateJurnalData): Promise<JurnalHarianSafariRecord>
