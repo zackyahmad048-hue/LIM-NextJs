@@ -192,7 +192,19 @@ export async function cariUserByEmail(email: string) {
 export async function hapusAkunSementara(email: string) {
   pastikanBolehNulis()
   return sebagaiPengelola(async () => {
-    await prisma.user.deleteMany({ where: { email } })
+    const user = await prisma.user.findUnique({ where: { email }, select: { id: true } })
+    if (!user) return
+    // FK DelegasiSafari.userId RESTRICT: baris delegasi (+ jurnalnya) harus hilang dulu.
+    const delegasi = await prisma.delegasiSafari.findMany({
+      where: { userId: user.id },
+      select: { id: true },
+    })
+    const delegasiIds = delegasi.map((d) => d.id)
+    if (delegasiIds.length > 0) {
+      await prisma.jurnalHarianSafari.deleteMany({ where: { delegasiId: { in: delegasiIds } } })
+      await prisma.delegasiSafari.deleteMany({ where: { id: { in: delegasiIds } } })
+    }
+    await prisma.user.deleteMany({ where: { id: user.id } })
   })
 }
 
