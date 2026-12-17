@@ -1,15 +1,18 @@
 // prisma/seed.ts
 import { Role, AccountType } from '@/generated/client'
-import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { runWithTenantContext } from '@/lib/tenant-context'
+import {
+  createUserWithCredential,
+  findUserByEmail,
+} from '@/modules/authentication/infrastructure/user.repository'
 import { seedKepengurusan } from './seed-kepengurusan'
 
 async function main() {
   return runWithTenantContext({ scope: 'PUSAT', unitId: null, userId: null }, async () => {
   console.log('🌱 Starting seed...')
 
-  // Helper function untuk membuat user dengan Better Auth
+  // Helper function untuk membuat user + credential (hash via hasher Better Auth).
   async function seedUser(
     email: string,
     name: string,
@@ -17,21 +20,12 @@ async function main() {
     accountType: AccountType,
     password: string
   ) {
-    try {
-      await auth.api.signUpEmail({ body: { email, name, password } })
-      await prisma.user.update({
-        where: { email },
-        data: { role, accountType, emailVerified: true },
-      })
-      console.log(`✅ Created User: ${email} (${role})`)
-    } catch (error: unknown) {
-      // Type guard: Pastikan error adalah objek Error sebelum akses .message
-      if (error instanceof Error && error.message.includes('already exists')) {
-        console.log(`⏭️  User already exists: ${email}`)
-      } else {
-        throw error
-      }
+    if (await findUserByEmail(email)) {
+      console.log(`⏭️  User already exists: ${email}`)
+      return
     }
+    await createUserWithCredential({ name, email, password, role, accountType })
+    console.log(`✅ Created User: ${email} (${role})`)
   }
 
   // 1. Buat User Owner & Admin

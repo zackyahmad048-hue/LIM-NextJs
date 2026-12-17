@@ -7,4 +7,5 @@ export const authClient = createAuthClient({
 })
 
 // Export helper functions untuk kemudahan
-export const { signIn, signUp, signOut, useSession } = authClient
+// signUp tidak diekspor: pendaftaran mandiri dimatikan di server.
+export const { signIn, signOut, useSession } = authClient

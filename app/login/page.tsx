@@ -240,13 +240,7 @@ export default function LoginPage() {
         </Card>
 
         <motion.p variants={item} className="mt-6 text-center text-sm text-muted-foreground">
-          Belum punya akun?{' '}
-          <Link
-            href="/register"
-            className="rounded-sm font-medium text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            Daftar di sini
-          </Link>
+          Belum punya akun? Hubungi pengelola LIM untuk dibuatkan akun.
         </motion.p>
       </motion.div>
     </div>

@@ -1,5 +1,6 @@
 // modules/authentication/infrastructure/user.repository.ts
 // Satu-satunya lapisan yang menyentuh Prisma untuk manajemen akun.
+import { hashPassword } from 'better-auth/crypto'
 import { prisma } from '@/lib/prisma'
 import type { AccountType, Role } from '@/generated/client'
 
@@ -43,17 +44,44 @@ export function clearMustChangePassword(userId: string) {
   })
 }
 
-/** Buat akun organisasi dalam satu transaksi: set role/tipe + tautkan ke unit. */
-export async function createUserWithOrg(email: string, role: Role, accountType: AccountType, unitId: string) {
+/**
+ * Buat akun + credential (hash via hasher Better Auth) dalam satu transaksi.
+ * Dipakai karena pendaftaran mandiri dimatikan: seluruh akun lahir dari
+ * server (OWNER di /dashboard/pengguna, pengelola, atau sistem).
+ * Tautan unit (OrganizationalAccount) dibuat bila unitId diberikan.
+ */
+export async function createUserWithCredential(input: {
+  name: string
+  email: string
+  password: string
+  role: Role
+  accountType: AccountType
+  unitId?: string
+}) {
   return prisma.$transaction(async (tx) => {
-    const user = await tx.user.update({
-      where: { email },
-      data: { role, accountType, emailVerified: true },
+    const user = await tx.user.create({
+      data: {
+        name: input.name,
+        email: input.email,
+        role: input.role,
+        accountType: input.accountType,
+        emailVerified: true,
+      },
       select: { id: true },
     })
-    await tx.organizationalAccount.create({
-      data: { userId: user.id, unitId },
+    await tx.account.create({
+      data: {
+        userId: user.id,
+        accountId: user.id,
+        providerId: 'credential',
+        password: await hashPassword(input.password),
+      },
     })
+    if (input.unitId) {
+      await tx.organizationalAccount.create({
+        data: { userId: user.id, unitId: input.unitId },
+      })
+    }
     return user
   })
 }

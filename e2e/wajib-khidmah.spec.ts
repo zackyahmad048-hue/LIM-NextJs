@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { hashPassword } from 'better-auth/crypto'
 import { prisma } from '../lib/prisma'
 import { runWithTenantContext } from '../lib/tenant-context'
 
@@ -17,7 +18,6 @@ const PASSWORD = 'e2e-Rahasia-123'
 const TA_TAHUN = `${PREFIX} 2026/2027`
 const OWNER_EMAIL = process.env.E2E_OWNER_EMAIL ?? 'owner@lim.or.id'
 const OWNER_PASSWORD = process.env.E2E_OWNER_PASSWORD ?? 'owner123'
-const APP_URL = process.env.BETTER_AUTH_URL ?? 'http://localhost:3000'
 
 const ids = {
   tahunAjaran: '',
@@ -46,14 +46,28 @@ async function login(page: Page, email: string, password: string) {
   await page.waitForURL('**/dashboard', { timeout: 60_000 })
 }
 
-// Akun guru dibuat lewat endpoint Better Auth agar password di-hash oleh aplikasi.
-async function signUpGuru() {
-  const response = await fetch(`${APP_URL}/api/auth/sign-up/email`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', origin: 'http://localhost:3000' },
-    body: JSON.stringify({ email: GURU_EMAIL, name: GURU_NAME, password: PASSWORD }),
+// Akun guru dibuat langsung di DB (pendaftaran mandiri dimatikan di server):
+// user + credential account, password di-hash dengan hasher Better Auth.
+async function createGuruAccount() {
+  const user = await db!.user.create({
+    data: {
+      email: GURU_EMAIL,
+      name: GURU_NAME,
+      role: 'GURU_BANTU',
+      accountType: 'PERSONAL',
+      emailVerified: true,
+    },
+    select: { id: true },
   })
-  if (!response.ok) throw new Error(`Gagal sign up guru: ${response.status} ${await response.text()}`)
+  await db!.account.create({
+    data: {
+      userId: user.id,
+      accountId: user.id,
+      providerId: 'credential',
+      password: await hashPassword(PASSWORD),
+    },
+  })
+  return user
 }
 
 test.describe('Wajib Khidmah F2', () => {
@@ -114,9 +128,7 @@ test.describe('Wajib Khidmah F2', () => {
       })
       ids.permohonan = permohonan.id
 
-      await signUpGuru()
-      const guruUser = await db!.user.findUniqueOrThrow({ where: { email: GURU_EMAIL }, select: { id: true } })
-      await db!.user.update({ where: { id: guruUser.id }, data: { emailVerified: true } })
+      const guruUser = await createGuruAccount()
       const guruProfile = await db!.guruBantuProfile.create({
         data: {
           userId: guruUser.id,
