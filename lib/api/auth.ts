@@ -17,6 +17,8 @@ export type ApiPrincipal = {
   method: AuthMethod
   apiKeyId?: string
   apiKeyPermissions?: Record<string, string[]> | null
+  /** ADR-019: hanya untuk principal berbasis sesi; api-key selalu undefined. */
+  mustChangePassword?: boolean
 }
 
 function extractApiKey(request: Request): string | null {
@@ -50,7 +52,11 @@ export async function authenticateRequest(request: Request): Promise<ApiPrincipa
   const session = await auth.api.getSession({ headers: request.headers })
   if (session?.user) {
     const subject = await loadSubject(session.user as { id: string; role?: string; accountType?: string })
-    return { subject, method: 'session' }
+    return {
+      subject,
+      method: 'session',
+      mustChangePassword: (session.user as { mustChangePassword?: boolean }).mustChangePassword ?? false,
+    }
   }
 
   // 2) Try API key auth

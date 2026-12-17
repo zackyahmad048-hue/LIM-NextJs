@@ -5,6 +5,7 @@ import { jsonError, jsonOk, jsonValidationError } from './response'
 import { withCors, preflight } from './cors'
 import { enforceRateLimit, getClientIp } from './rate-limit'
 import { authenticateRequest, requireAuth, type ApiPrincipal } from './auth'
+import { ApiError } from './errors'
 import { runWithTenantContext, tenantContextFromSubject } from '@/lib/tenant'
 import {
   abortIdempotent,
@@ -66,6 +67,13 @@ export function createApiHandler<TParams = Record<string, string>>(
         principal = await authenticateRequest(request)
       } else {
         principal = await requireAuth(request)
+      }
+
+      // ADR-019: akun berflag wajib ganti sandi tidak boleh memakai API v1.
+      // Endpoint auth/sign-out/ganti-sandi bukan route createApiHandler,
+      // jadi tidak terpengaruh gate ini.
+      if (principal?.mustChangePassword) {
+        throw new ApiError('PASSWORD_CHANGE_REQUIRED', 'Anda harus mengganti kata sandi terlebih dahulu', 403)
       }
 
       // Per-principal rate limit for authenticated requests
