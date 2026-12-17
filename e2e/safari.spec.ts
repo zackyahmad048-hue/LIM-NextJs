@@ -85,6 +85,24 @@ test.describe('Safari Ramadan (main)', () => {
     await expect(page.locator('select[name="titikDakwahId"]').first()).toBeAttached()
     await expect(page.locator('input[name="email"]').first()).toBeAttached()
   })
+
+  test('halaman pendukung terbuka dengan form dan select', async ({ page }) => {
+    await page.goto('/dashboard/safari/titik-mukim')
+    await expect(page.getByRole('heading', { name: 'Tambah Titik Mukim' })).toBeVisible({ timeout: 30_000 })
+    await expect(page.locator('input[name="nama"]')).toBeVisible()
+
+    await page.goto('/dashboard/safari/titik-dakwah')
+    await expect(page.getByRole('heading', { name: 'Tambah Titik Dakwah' })).toBeVisible({ timeout: 30_000 })
+    await expect(page.locator('select[name="titikMukimId"]')).toBeAttached()
+
+    await page.goto('/dashboard/safari/mediator')
+    await expect(page.getByRole('heading', { name: 'Tambah Mediator' })).toBeVisible({ timeout: 30_000 })
+
+    await page.goto('/dashboard/safari/sidak')
+    await expect(page.getByRole('heading', { name: 'Tambah Laporan Sidak' })).toBeVisible({ timeout: 30_000 })
+    await expect(page.locator('select[name="delegasiId"]')).toBeAttached()
+    await expect(page.locator('input[name="delegasiId"]')).toHaveCount(0)
+  })
 })
 
 test.describe('Safari Laporan (OWNER)', () => {
