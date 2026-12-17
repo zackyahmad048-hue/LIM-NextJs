@@ -217,10 +217,10 @@ async function main() {
   try {
     await prisma.$transaction(async (tx) => {
       await setScope(tx, 'PUSAT')
-      await tx.$executeRaw`INSERT INTO "User"(id, email, name, "updatedAt") VALUES
-        (${USER_A}, 'rls-verify-a@test.invalid', 'RLS A', now()),
-        (${USER_B}, 'rls-verify-b@test.invalid', 'RLS B', now()),
-        (${USER_C}, 'rls-verify-c@test.invalid', 'RLS C', now())`
+      await tx.$executeRaw`INSERT INTO "User"(id, email, name, role, "accountType", "updatedAt") VALUES
+        (${USER_A}, 'rls-verify-a@test.invalid', 'RLS A', 'DELEGASI_SAFARI_DAERAH', 'PERSONAL', now()),
+        (${USER_B}, 'rls-verify-b@test.invalid', 'RLS B', 'DELEGASI_SAFARI_DAERAH', 'PERSONAL', now()),
+        (${USER_C}, 'rls-verify-c@test.invalid', 'RLS C', 'DELEGASI_SAFARI_DAERAH', 'PERSONAL', now())`
       await tx.$executeRaw`INSERT INTO "UnitOrganisasi"(id, "namaUnit", "levelCode", "updatedAt") VALUES
         (${U1}, 'RLS Unit 1', 'RLS_TEST_1', now()),
         (${U2}, 'RLS Unit 2', 'RLS_TEST_2', now())`
