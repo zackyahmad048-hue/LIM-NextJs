@@ -87,6 +87,8 @@ test.describe('Safari Ramadan (main)', () => {
   })
 
   test('halaman pendukung terbuka dengan form dan select', async ({ page }) => {
+    // Empat navigasi pertama memicu kompilasi Turbopack di dev server dingin.
+    test.setTimeout(300_000)
     await page.goto('/dashboard/safari/titik-mukim')
     await expect(page.getByRole('heading', { name: 'Tambah Titik Mukim' })).toBeVisible({ timeout: 30_000 })
     await expect(page.locator('input[name="nama"]')).toBeVisible()
