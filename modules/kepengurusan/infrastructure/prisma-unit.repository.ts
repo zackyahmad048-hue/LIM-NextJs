@@ -16,7 +16,10 @@ export class PrismaUnitRepository implements UnitRepository {
     })
   }
   async list() {
-    return prisma.unitOrganisasi.findMany({ orderBy: { namaUnit: 'asc' } })
+    // Urutan tingkat (PP → PW → PC, urutan enum DB) lalu nama unit.
+    return prisma.unitOrganisasi.findMany({
+      orderBy: [{ tingkat: 'asc' }, { namaUnit: 'asc' }],
+    })
   }
   async findById(id: string) {
     return prisma.unitOrganisasi.findUnique({ where: { id } })

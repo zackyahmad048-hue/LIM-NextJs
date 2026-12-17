@@ -6,15 +6,14 @@ import { FormField } from '@/components/forms/form-field'
 import { createUserAction } from '../actions/create-user.action'
 import type { ActionResult } from '@/types/api'
 
-export type OpsiUnit = { id: string; label: string; tingkat: string | null }
-export type OpsiPeran = { value: string; label: string }
+export type OpsiUnit = { id: string; label: string }
+export type OpsiPeran = { value: string; label: string; butuhUnit: boolean; opsiUnit: OpsiUnit[] }
 
-type Hasil = ActionResult<{ id: string; name: string; email: string }>
+type Hasil = ActionResult<{ id: string; name: string; email: string; mustChangePassword: boolean }>
 
-const PERAN_DENGAN_UNIT = ['PW', 'PC', 'PONDOK_INTERNAL']
 const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
 
-export function FormBuatAkun({ units, peran }: { units: OpsiUnit[]; peran: OpsiPeran[] }) {
+export function FormBuatAkun({ peran }: { peran: OpsiPeran[] }) {
   const [hasil, setHasil] = useState<Hasil | null>(null)
   const [pending, startTransition] = useTransition()
   const [nama, setNama] = useState('')
@@ -40,12 +39,8 @@ export function FormBuatAkun({ units, peran }: { units: OpsiUnit[]; peran: OpsiP
     })
   }
 
-  const unitSesuaiPeran =
-    peranTerpilih === 'PW'
-      ? units.filter((u) => u.tingkat === 'PW')
-      : peranTerpilih === 'PC'
-        ? units.filter((u) => u.tingkat === 'PC')
-        : units
+  // Opsi unit sudah difilter server sesuai tingkat peran.
+  const peranAktif = peran.find((p) => p.value === peranTerpilih) ?? null
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -66,8 +61,9 @@ export function FormBuatAkun({ units, peran }: { units: OpsiUnit[]; peran: OpsiP
       )}
       {hasil?.success && hasil.data && (
         <p role="status" className="rounded-md bg-success/10 p-2 text-sm text-success">
-          Akun {hasil.data.name} ({hasil.data.email}) berhasil dibuat. Pengguna akan diminta
-          mengganti sandi saat pertama login.
+          Akun {hasil.data.name} ({hasil.data.email}) berhasil dibuat.
+          {hasil.data.mustChangePassword &&
+            ' Pengguna akan diminta mengganti sandi saat pertama login.'}
         </p>
       )}
 
@@ -113,7 +109,7 @@ export function FormBuatAkun({ units, peran }: { units: OpsiUnit[]; peran: OpsiP
             className={inputClass}
           />
           <p className="text-xs text-muted-foreground">
-            Minimal 8 karakter. Pengguna akan diminta mengganti sandi saat pertama login.
+            Minimal 8 karakter. Sandi ini hanya dipakai sementara.
           </p>
         </FormField>
 
@@ -139,7 +135,7 @@ export function FormBuatAkun({ units, peran }: { units: OpsiUnit[]; peran: OpsiP
           <p className="text-xs text-muted-foreground">Menentukan halaman dan hak akses pengguna.</p>
         </FormField>
 
-        {PERAN_DENGAN_UNIT.includes(peranTerpilih) && (
+        {peranAktif?.butuhUnit && (
           <FormField label="Unit" name="unitId" errors={hasil?.errors}>
             <select
               id="unitId"
@@ -150,7 +146,7 @@ export function FormBuatAkun({ units, peran }: { units: OpsiUnit[]; peran: OpsiP
               className={inputClass}
             >
               <option value="">— Pilih unit —</option>
-              {unitSesuaiPeran.map((u) => (
+              {peranAktif.opsiUnit.map((u) => (
                 <option key={u.id} value={u.id}>
                   {u.label}
                 </option>

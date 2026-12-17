@@ -4,11 +4,10 @@ import { EmptyState } from '@/components/data/states'
 import { Badge } from '@/components/ui/badge'
 import { getSession, runWithSessionTenant } from '@/lib/auth'
 import { formatRoleLabel } from '@/components/layout/nav-config'
-import { CREATABLE_ROLES } from '@/modules/authentication/domain/user.schema'
 import { listUsers } from '@/modules/authentication/application/list-users'
+import { listOpsiBuatAkun } from '@/modules/authentication/application/opsi-buat-akun'
 import { FormBuatAkun } from '@/modules/authentication/presentation/components/form-buat-akun'
 import { auditOrgAccountsAction } from '@/modules/authentication/presentation/actions/audit-org-accounts.action'
-import { listUnitOptions } from '@/modules/kepengurusan/presentation/queries/list-unit.query'
 import type { LIMSession } from '@/types/auth'
 
 // Membaca sesi + DB tiap request; navigasi boleh menunggu (Cache Components tidak bisa mem-prerender).
@@ -20,7 +19,7 @@ export default async function PenggunaPage() {
   if (!session || session.user.role !== 'OWNER') redirect('/dashboard')
 
   const users = await runWithSessionTenant(session, () => listUsers())
-  const units = await runWithSessionTenant(session, () => listUnitOptions())
+  const opsiPeran = await runWithSessionTenant(session, () => listOpsiBuatAkun())
   const audit = await auditOrgAccountsAction()
   const orphans = audit.data ?? []
 
@@ -31,8 +30,12 @@ export default async function PenggunaPage() {
       <section className="max-w-2xl space-y-3">
         <h2 className="font-medium">Buat Akun</h2>
         <FormBuatAkun
-          units={units}
-          peran={CREATABLE_ROLES.map((role) => ({ value: role, label: formatRoleLabel(role) }))}
+          peran={opsiPeran.map((p) => ({
+            value: p.value,
+            label: formatRoleLabel(p.value),
+            butuhUnit: p.butuhUnit,
+            opsiUnit: p.opsiUnit,
+          }))}
         />
       </section>
 

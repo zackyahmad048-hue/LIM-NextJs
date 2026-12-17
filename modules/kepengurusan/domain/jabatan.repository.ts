@@ -1,9 +1,18 @@
 // modules/kepengurusan/domain/jabatan.repository.ts
-import type { Bidang, Jabatan, UnitOrganisasi } from '@/generated/client'
+import type { Jabatan } from '@/generated/client'
+
+// Tipe polos untuk domain — layer domain tidak bergantung model Prisma.
+export type UnitUntukJabatan = {
+  id: string
+  namaUnit: string
+  tingkat: 'PP' | 'PW' | 'PC' | null
+  levelCode: string
+}
+export type BidangUntukJabatan = { id: string; namaBidang: string }
 
 export type JabatanDenganUnit = Jabatan & {
-  unit: UnitOrganisasi
-  bidang: Bidang | null
+  unit: UnitUntukJabatan
+  bidang: BidangUntukJabatan | null
 }
 
 export interface JabatanRepository {

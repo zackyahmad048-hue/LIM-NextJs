@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createUnit, deleteUnit, updateUnit } from './unit'
+import { createUnit, deleteUnit, updateUnit, listUnitOptions } from './unit'
 import type { UnitRepository } from '@/modules/kepengurusan/domain/unit.repository'
 import type { UnitOrganisasi } from '@/generated/client'
 
@@ -182,6 +182,34 @@ describe('updateUnit hierarki + hak PUSAT (ADR-018 PR-3)', () => {
     await expect(
       updateUnit(repo, 'pc1', { tingkat: 'PW' }, { isOwner: true }),
     ).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
+  })
+})
+
+describe('listUnitOptions (opsi form)', () => {
+  it('label "tingkat nama" dan urutan mengikuti repository', async () => {
+    const { repo } = fakeRepo([
+      row({ id: 'pp', namaUnit: 'Pengurus Pusat', levelCode: 'PP', tingkat: 'PP' }),
+      row({ id: 'pw', namaUnit: 'Jawa Timur', levelCode: 'PW.I', tingkat: 'PW' }),
+      row({ id: 'pc', namaUnit: 'Kediri', levelCode: 'PC.I.1', tingkat: 'PC' }),
+    ])
+
+    const options = await listUnitOptions(repo)
+
+    expect(options).toEqual([
+      { id: 'pp', label: 'PP Pengurus Pusat', tingkat: 'PP' },
+      { id: 'pw', label: 'PW Jawa Timur', tingkat: 'PW' },
+      { id: 'pc', label: 'PC Kediri', tingkat: 'PC' },
+    ])
+  })
+
+  it('unit tanpa tingkat memakai levelCode sebagai label', async () => {
+    const { repo } = fakeRepo([
+      row({ id: 'lama', namaUnit: 'Unit Lama', levelCode: 'PC.IX.1', tingkat: null }),
+    ])
+
+    const options = await listUnitOptions(repo)
+
+    expect(options[0].label).toBe('PC.IX.1 Unit Lama')
   })
 })
 

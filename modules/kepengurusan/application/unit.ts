@@ -62,6 +62,26 @@ export async function listUnit(repo: UnitRepository) {
   return repo.list()
 }
 
+export type OpsiUnit = {
+  id: string
+  label: string
+  tingkat: TingkatUnit | null
+}
+
+/** Label unit untuk ditampilkan ke pengguna: "PW Jawa Timur". */
+export function labelUnit(unit: { namaUnit: string; tingkat: string | null; levelCode: string }) {
+  return `${unit.tingkat ?? unit.levelCode} ${unit.namaUnit}`
+}
+
+/**
+ * Unit siap pakai untuk form: label "PW Jawa Timur" + id unit.
+ * Urutan mengikuti repository (tingkat lalu nama).
+ */
+export async function listUnitOptions(repo: UnitRepository): Promise<OpsiUnit[]> {
+  const units = await repo.list()
+  return units.map((u) => ({ id: u.id, label: labelUnit(u), tingkat: u.tingkat }))
+}
+
 export async function getUnitById(repo: UnitRepository, id: string) {
   const unit = await repo.findById(id)
   if (!unit) throw new Error('Unit tidak ditemukan')

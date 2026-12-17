@@ -7,8 +7,9 @@ import { createJabatanAction } from '@/modules/kepengurusan/presentation/actions
 import { updateJabatanAction } from '@/modules/kepengurusan/presentation/actions/update-jabatan.action'
 import { deleteJabatanAction } from '@/modules/kepengurusan/presentation/actions/delete-jabatan.action'
 import { listJabatan } from '@/modules/kepengurusan/application/jabatan'
+import { labelUnit, listUnitOptions } from '@/modules/kepengurusan/application/unit'
 import { PrismaJabatanRepository } from '@/modules/kepengurusan/infrastructure/prisma-jabatan.repository'
-import { labelUnit, listUnitOptions } from '@/modules/kepengurusan/presentation/queries/list-unit.query'
+import { PrismaUnitRepository } from '@/modules/kepengurusan/infrastructure/prisma-unit.repository'
 
 export const instant = false
 
@@ -16,10 +17,14 @@ const repo = new PrismaJabatanRepository()
 const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
 
 export default async function JabatanPage() {
-  const rows = await withModuleGuard('kepengurusan', 'read', () => listJabatan(repo))
-  if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul kepengurusan." />
+  const hasil = await withModuleGuard('kepengurusan', 'read', async () => ({
+    jabatan: await listJabatan(repo),
+    unit: await listUnitOptions(new PrismaUnitRepository()),
+  }))
+  if (!hasil) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul kepengurusan." />
 
-  const units = await listUnitOptions()
+  const rows = hasil.jabatan
+  const units = hasil.unit
 
   return (
     <div className="space-y-8">

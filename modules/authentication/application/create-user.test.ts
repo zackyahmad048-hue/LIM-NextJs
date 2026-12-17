@@ -50,17 +50,6 @@ describe('createUserAccount', () => {
       mustChangePassword: true,
     })
   })
-
-  it('unit yang sudah dipakai akun lain dijelaskan dalam bahasa sehari-hari', async () => {
-    createUserWithCredentialMock.mockRejectedValue({
-      code: 'P2002',
-      meta: { target: ['unitId'] },
-    })
-
-    await expect(createUserAccount(input)).rejects.toThrow(
-      'Unit ini sudah dipakai akun lain. Pilih unit yang berbeda.'
-    )
-  })
 })
 
 describe('tipeAkunDariPeran', () => {

@@ -10,6 +10,11 @@ vi.mock('@/modules/authentication/application/create-user', async (importOrigina
     await importOriginal<typeof import('@/modules/authentication/application/create-user')>()
   return { ...actual, createUserAccount: vi.fn() }
 })
+vi.mock('@/modules/kepengurusan/infrastructure/prisma-unit.repository', () => ({
+  PrismaUnitRepository: class {
+    list = vi.fn().mockResolvedValue([])
+  },
+}))
 
 import { createUserAction } from './create-user.action'
 import { createUserAccount } from '@/modules/authentication/application/create-user'
@@ -64,6 +69,16 @@ describe('createUserAction', () => {
     expect(vi.mocked(createUserAccount)).not.toHaveBeenCalled()
   })
 
+  it('peran yang tidak dibuat lewat form ini ditolak di server', async () => {
+    const hasil = await createUserAction(
+      form({ ...dasar, role: 'PONDOK_INTERNAL', unitId: 'clx000000000000000000000002' })
+    )
+
+    expect(hasil.success).toBe(false)
+    expect(hasil.errors?.role).toEqual(['Peran ini tidak bisa dibuat dari form ini.'])
+    expect(vi.mocked(createUserAccount)).not.toHaveBeenCalled()
+  })
+
   it('akun buatan admin wajib ganti sandi saat pertama login', async () => {
     await createUserAction(form({ ...dasar, role: 'GURU_BANTU' }))
 
@@ -73,6 +88,23 @@ describe('createUserAction', () => {
   it('pesan sukses menyebut nama dan email', async () => {
     const hasil = await createUserAction(form({ ...dasar, role: 'GURU_BANTU' }))
 
-    expect(hasil.data).toEqual({ id: 'u2', name: dasar.name, email: dasar.email })
+    expect(hasil.data).toEqual({
+      id: 'u2',
+      name: dasar.name,
+      email: dasar.email,
+      mustChangePassword: true,
+    })
+  })
+
+  it('unit yang sudah dipakai akun lain dijelaskan dalam bahasa sehari-hari', async () => {
+    const { ApiError } = await import('@/lib/api/errors')
+    vi.mocked(createUserAccount).mockRejectedValue(
+      new ApiError('CONFLICT', 'Unit ini sudah dipakai akun lain. Pilih unit yang berbeda.', 409)
+    )
+
+    const hasil = await createUserAction(form({ ...dasar, role: 'PW', unitId: 'clx000000000000000000000002' }))
+
+    expect(hasil.success).toBe(false)
+    expect(hasil.error).toBe('Unit ini sudah dipakai akun lain. Pilih unit yang berbeda.')
   })
 })
