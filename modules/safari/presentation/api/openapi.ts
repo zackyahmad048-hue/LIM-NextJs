@@ -1,15 +1,9 @@
 import { z } from 'zod'
 import { OpenAPIRegistry, extendZodWithOpenApi } from '@asteasolutions/zod-to-openapi'
 import {
-  titikMukimDtoSchema,
-  titikDakwahDtoSchema,
   delegasiDtoSchema,
   jurnalDtoSchema,
   laporanSidakDtoSchema,
-  createTitikMukimRequestSchema,
-  updateTitikMukimRequestSchema,
-  createTitikDakwahRequestSchema,
-  updateTitikDakwahRequestSchema,
   createDelegasiRequestSchema,
   createJurnalRequestSchema,
   createLaporanSidakRequestSchema,
@@ -27,15 +21,9 @@ const PaginationMeta = z.object({ page: z.number().int(), limit: z.number().int(
 const ErrorResponse = z.object({ success: z.literal(false), error: z.string().optional(), errors: z.record(z.string(), z.array(z.string())).optional(), code: z.string().optional(), requestId: z.string().optional() }).openapi('ErrorResponse')
 
 export function registerSafariOpenApi(registry: OpenAPIRegistry) {
-  const TitikMukim = registry.register('SafariTitikMukim', titikMukimDtoSchema)
-  const TitikDakwah = registry.register('SafariTitikDakwah', titikDakwahDtoSchema)
   const Delegasi = registry.register('SafariDelegasi', delegasiDtoSchema)
   const Jurnal = registry.register('SafariJurnal', jurnalDtoSchema)
   const Sidak = registry.register('SafariLaporanSidak', laporanSidakDtoSchema)
-  const CreateTitikMukim = registry.register('SafariCreateTitikMukimRequest', createTitikMukimRequestSchema)
-  const UpdateTitikMukim = registry.register('SafariUpdateTitikMukimRequest', updateTitikMukimRequestSchema)
-  const CreateTitikDakwah = registry.register('SafariCreateTitikDakwahRequest', createTitikDakwahRequestSchema)
-  const UpdateTitikDakwah = registry.register('SafariUpdateTitikDakwahRequest', updateTitikDakwahRequestSchema)
   const CreateDelegasi = registry.register('SafariCreateDelegasiRequest', createDelegasiRequestSchema)
   const CreateJurnal = registry.register('SafariCreateJurnalRequest', createJurnalRequestSchema)
   const CreateSidak = registry.register('SafariCreateLaporanSidakRequest', createLaporanSidakRequestSchema)
@@ -44,19 +32,7 @@ export function registerSafariOpenApi(registry: OpenAPIRegistry) {
 
   const security: Array<Record<string, string[]>> = [{ BearerAuth: [] }, { CookieAuth: [] }]
   const json = (schema: z.ZodTypeAny, description = 'OK') => ({ description, content: { 'application/json': { schema } } })
-  const queryList = z.object({ page: z.coerce.number().int().positive().default(1).optional(), limit: z.coerce.number().int().min(1).max(100).default(20).optional(), titikMukimId: z.string().optional(), titikDakwahId: z.string().optional(), delegasiId: z.string().optional(), provinsi: z.string().optional(), kabupaten: z.string().optional() })
-
-  // Titik Mukim
-  registry.registerPath({ method: 'get', path: '/safari/titik-mukim', tags: ['Safari'], summary: 'Daftar titik mukim', security, request: { query: queryList }, responses: { 200: json(envelope(z.array(TitikMukim), PaginationMeta)), 401: json(ErrorResponse), 403: json(ErrorResponse) }, 'x-lim-auth': xLimAuthForSafari('read') } as Parameters<typeof registry.registerPath>[0])
-  registry.registerPath({ method: 'post', path: '/safari/titik-mukim', tags: ['Safari'], summary: 'Buat titik mukim', security, request: { body: { content: { 'application/json': { schema: CreateTitikMukim } } } }, responses: { 201: json(envelope(TitikMukim)), 401: json(ErrorResponse), 403: json(ErrorResponse), 422: json(ErrorResponse) }, 'x-lim-auth': xLimAuthForSafari('create') } as Parameters<typeof registry.registerPath>[0])
-  registry.registerPath({ method: 'get', path: '/safari/titik-mukim/{id}', tags: ['Safari'], summary: 'Detail titik mukim', security, request: { params: z.object({ id: z.string() }) }, responses: { 200: json(envelope(TitikMukim)), 401: json(ErrorResponse), 403: json(ErrorResponse), 404: json(ErrorResponse) }, 'x-lim-auth': xLimAuthForSafari('read') } as Parameters<typeof registry.registerPath>[0])
-  registry.registerPath({ method: 'patch', path: '/safari/titik-mukim/{id}', tags: ['Safari'], summary: 'Ubah titik mukim', security, request: { params: z.object({ id: z.string() }), body: { content: { 'application/json': { schema: UpdateTitikMukim } } } }, responses: { 200: json(envelope(TitikMukim)), 401: json(ErrorResponse), 403: json(ErrorResponse), 404: json(ErrorResponse), 422: json(ErrorResponse) }, 'x-lim-auth': xLimAuthForSafari('update') } as Parameters<typeof registry.registerPath>[0])
-
-  // Titik Dakwah
-  registry.registerPath({ method: 'get', path: '/safari/titik-dakwah', tags: ['Safari'], summary: 'Daftar titik dakwah', security, request: { query: queryList }, responses: { 200: json(envelope(z.array(TitikDakwah), PaginationMeta)), 401: json(ErrorResponse), 403: json(ErrorResponse) }, 'x-lim-auth': xLimAuthForSafari('read') } as Parameters<typeof registry.registerPath>[0])
-  registry.registerPath({ method: 'post', path: '/safari/titik-dakwah', tags: ['Safari'], summary: 'Buat titik dakwah', security, request: { body: { content: { 'application/json': { schema: CreateTitikDakwah } } } }, responses: { 201: json(envelope(TitikDakwah)), 401: json(ErrorResponse), 403: json(ErrorResponse), 422: json(ErrorResponse) }, 'x-lim-auth': xLimAuthForSafari('create') } as Parameters<typeof registry.registerPath>[0])
-  registry.registerPath({ method: 'get', path: '/safari/titik-dakwah/{id}', tags: ['Safari'], summary: 'Detail titik dakwah', security, request: { params: z.object({ id: z.string() }) }, responses: { 200: json(envelope(TitikDakwah)), 401: json(ErrorResponse), 403: json(ErrorResponse), 404: json(ErrorResponse) }, 'x-lim-auth': xLimAuthForSafari('read') } as Parameters<typeof registry.registerPath>[0])
-  registry.registerPath({ method: 'patch', path: '/safari/titik-dakwah/{id}', tags: ['Safari'], summary: 'Ubah titik dakwah', security, request: { params: z.object({ id: z.string() }), body: { content: { 'application/json': { schema: UpdateTitikDakwah } } } }, responses: { 200: json(envelope(TitikDakwah)), 401: json(ErrorResponse), 403: json(ErrorResponse), 404: json(ErrorResponse), 422: json(ErrorResponse) }, 'x-lim-auth': xLimAuthForSafari('update') } as Parameters<typeof registry.registerPath>[0])
+  const queryList = z.object({ page: z.coerce.number().int().positive().default(1).optional(), limit: z.coerce.number().int().min(1).max(100).default(20).optional(), delegasiId: z.string().optional(), provinsi: z.string().optional(), kabupaten: z.string().optional() })
 
   // Delegasi
   registry.registerPath({ method: 'get', path: '/safari/delegasi', tags: ['Safari'], summary: 'Daftar delegasi safari', security, request: { query: queryList }, responses: { 200: json(envelope(z.array(Delegasi), PaginationMeta)), 401: json(ErrorResponse), 403: json(ErrorResponse) }, 'x-lim-auth': xLimAuthForSafari('read') } as Parameters<typeof registry.registerPath>[0])

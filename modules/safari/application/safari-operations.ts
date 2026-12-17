@@ -1,12 +1,4 @@
 export {
-  listTitikMukim,
-  getTitikMukimById,
-  createTitikMukimRecord,
-  updateTitikMukimRecord,
-  listTitikDakwah,
-  getTitikDakwahById,
-  createTitikDakwahRecord,
-  updateTitikDakwahRecord,
   listDelegasi,
   getDelegasiById,
   createDelegasiRecord,
@@ -14,12 +6,6 @@ export {
   createJurnalRecord,
   listLaporanSidak,
   createLaporanSidakRecord,
-  // Mediator
-  listMediator,
-  getMediatorById,
-  createMediatorRecord,
-  createDelegasiMediatorRecord,
-  listDelegasiMediatorByDelegasi,
   // Basecamp
   listBasecamp,
   getBasecampById,
@@ -27,13 +13,10 @@ export {
   createDelegasiBasecampRecord,
   listDelegasiBasecampByDelegasi,
   // Public listing functions for presentation layer
-  listAllTitikMukimPublic,
-  listAllTitikDakwahPublic,
   listAllDelegasiPublic,
   listAllJurnalPublic,
   listAllJurnalByDelegasiPublic,
   listAllLaporanSidakPublic,
-  listAllMediatorPublic,
   listAllBasecampPublic,
   type SafariActor,
 } from '@/modules/safari/infrastructure/safari.service'
