@@ -3,7 +3,10 @@ import { prisma } from '@/lib/prisma'
 import { ApiError } from '@/lib/api/errors'
 import type { AuthzSubject } from '@/modules/authorization/domain/permissions'
 import { getSafariActionsForRole } from '@/modules/authorization/domain/matrix'
+import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { validasiTanggalRamadanCepat } from '@/modules/safari/domain/ramadan-validation'
+import { createDelegasiMediatorSchema } from '@/modules/safari/domain/mediator.schema'
+import { createDelegasiBasecampSchema } from '@/modules/safari/domain/delegasi-basecamp.schema'
 import { getTenantContext } from '@/lib/tenant-context'
 import { gabungWilayahScope, type WilayahScope, type WilayahScopeKind } from '@/modules/safari/infrastructure/wilayah-scope'
 
@@ -17,6 +20,29 @@ function assertCan(subject: AuthzSubject, action: 'read' | 'create' | 'update' |
 // Server Actions pass only the session user; the tenant context carries the resolved unit.
 function unitIdOf(actor: SafariActor) {
   return actor.organisasiId ?? getTenantContext()?.unitId ?? undefined
+}
+
+// Unit aktor panitia: dari sesi bila ada, jika tidak dari tautan UserPanitia.
+async function unitPanitiaAktor(actor: SafariActor): Promise<string | undefined> {
+  const direct = unitIdOf(actor)
+  if (direct) return direct
+  const link = await prisma.userPanitia.findUnique({
+    where: { userId: actor.userId },
+    select: { panitiaSafariDaerahId: true },
+  })
+  if (!link) return undefined
+  const panitia = await prisma.panitiaSafariDaerah.findUnique({
+    where: { id: link.panitiaSafariDaerahId },
+    select: { unitId: true },
+  })
+  return panitia?.unitId ?? undefined
+}
+
+// Unit pemilik data untuk aktor non-pengelola (PW/PC dari sesi, panitia dari tautan).
+async function unitAktorNonPengelola(actor: SafariActor, pesan: string): Promise<string> {
+  const unitId = actor.role === 'PANITIA_SAFARI_DAERAH' ? await unitPanitiaAktor(actor) : unitIdOf(actor)
+  if (!unitId) throw new ApiError('FORBIDDEN', pesan, 403)
+  return unitId
 }
 
 // Scope wilayah untuk PW/PC/PANITIA: provinsi/kabupaten dari titik unit-nya.
@@ -76,26 +102,52 @@ export async function getTitikMukimById(id: string, actor: SafariActor) {
   return item
 }
 
+// ADR-019 pendukung: pembuat titik = pengelola, PW/PC, panitia (unit dipaksa dari aktor).
+// Delegasi hanya memilih titik pada profilnya, tidak membuat data master.
+const PEMBUAT_TITIK = ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH']
+
 export async function createTitikMukimRecord(input: {
   nama: string; alamat: string; provinsi: string; kabupaten: string; kecamatan: string; desa: string; dusun?: string; picNama?: string; picNoHp?: string; kapasitas?: number
 }, actor: SafariActor) {
   assertCan(actor, 'create')
-  if (!['OWNER', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC'].includes(actor.role)) {
+  if (!PEMBUAT_TITIK.includes(actor.role)) {
     throw new ApiError('FORBIDDEN', 'Anda tidak memiliki izin membuat titik mukim', 403)
   }
-  return prisma.titikMukim.create({ data: { ...input, unitId: unitIdOf(actor) } })
+  const unitId = isPanitiaManager(actor.role) ? unitIdOf(actor) : await unitAktorNonPengelola(actor, 'Akun tidak terpetakan ke unit')
+  return prisma.$transaction(async (tx) => {
+    const created = await tx.titikMukim.create({ data: { ...input, unitId } })
+    await tx.auditLog.create({
+      data: { userId: actor.userId, action: 'TITIK_MUKIM_CREATED', entity: 'TitikMukim', entityId: created.id, metadata: { unitId }, ipAddress: actor.ipAddress },
+    })
+    return created
+  })
 }
 
 export async function updateTitikMukimRecord(id: string, input: Partial<{
   nama: string; alamat: string; provinsi: string; kabupaten: string; kecamatan: string; desa: string; dusun?: string; picNama?: string; picNoHp?: string; kapasitas?: number
 }>, actor: SafariActor) {
   assertCan(actor, 'update')
-  if (!['OWNER', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC'].includes(actor.role)) {
+  if (!PEMBUAT_TITIK.includes(actor.role)) {
     throw new ApiError('FORBIDDEN', 'Anda tidak memiliki izin mengubah titik mukim', 403)
   }
   const existing = await prisma.titikMukim.findUnique({ where: { id } })
   if (!existing) throw new ApiError('NOT_FOUND', 'Titik mukim tidak ditemukan', 404)
-  return prisma.titikMukim.update({ where: { id }, data: input })
+  const manager = isPanitiaManager(actor.role)
+  const actorUnit = manager ? undefined : await unitAktorNonPengelola(actor, 'Akun tidak terpetakan ke unit')
+  if (!manager && existing.unitId !== actorUnit) {
+    throw new ApiError('FORBIDDEN', 'Anda hanya dapat mengubah titik mukim unit Anda', 403)
+  }
+  return prisma.$transaction(async (tx) => {
+    const result = await tx.titikMukim.updateMany({
+      where: manager ? { id } : { id, unitId: actorUnit },
+      data: input,
+    })
+    if (result.count === 0) throw new ApiError('NOT_FOUND', 'Titik mukim tidak ditemukan', 404)
+    await tx.auditLog.create({
+      data: { userId: actor.userId, action: 'TITIK_MUKIM_UPDATED', entity: 'TitikMukim', entityId: id, metadata: { unitId: existing.unitId }, ipAddress: actor.ipAddress },
+    })
+    return tx.titikMukim.findUniqueOrThrow({ where: { id } })
+  })
 }
 
 // ============================================
@@ -127,22 +179,44 @@ export async function createTitikDakwahRecord(input: {
   nama: string; alamat: string; provinsi: string; kabupaten: string; kecamatan: string; desa: string; dusun?: string; tipeDakwah?: 'MASJID' | 'MUSHOLA' | 'LANGGAR' | 'LAINNYA'; picNama?: string; picNoHp?: string; titikMukimId?: string
 }, actor: SafariActor) {
   assertCan(actor, 'create')
-  if (!['OWNER', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC'].includes(actor.role)) {
+  if (!PEMBUAT_TITIK.includes(actor.role)) {
     throw new ApiError('FORBIDDEN', 'Anda tidak memiliki izin membuat titik dakwah', 403)
   }
-  return prisma.titikDakwah.create({ data: { ...input, unitId: unitIdOf(actor) } })
+  const unitId = isPanitiaManager(actor.role) ? unitIdOf(actor) : await unitAktorNonPengelola(actor, 'Akun tidak terpetakan ke unit')
+  return prisma.$transaction(async (tx) => {
+    const created = await tx.titikDakwah.create({ data: { ...input, unitId } })
+    await tx.auditLog.create({
+      data: { userId: actor.userId, action: 'TITIK_DAKWAH_CREATED', entity: 'TitikDakwah', entityId: created.id, metadata: { unitId }, ipAddress: actor.ipAddress },
+    })
+    return created
+  })
 }
 
 export async function updateTitikDakwahRecord(id: string, input: Partial<{
   nama: string; alamat: string; provinsi: string; kabupaten: string; kecamatan: string; desa: string; dusun?: string; tipeDakwah?: 'MASJID' | 'MUSHOLA' | 'LANGGAR' | 'LAINNYA'; picNama?: string; picNoHp?: string; titikMukimId?: string
 }>, actor: SafariActor) {
   assertCan(actor, 'update')
-  if (!['OWNER', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC'].includes(actor.role)) {
+  if (!PEMBUAT_TITIK.includes(actor.role)) {
     throw new ApiError('FORBIDDEN', 'Anda tidak memiliki izin mengubah titik dakwah', 403)
   }
   const existing = await prisma.titikDakwah.findUnique({ where: { id } })
   if (!existing) throw new ApiError('NOT_FOUND', 'Titik dakwah tidak ditemukan', 404)
-  return prisma.titikDakwah.update({ where: { id }, data: input })
+  const manager = isPanitiaManager(actor.role)
+  const actorUnit = manager ? undefined : await unitAktorNonPengelola(actor, 'Akun tidak terpetakan ke unit')
+  if (!manager && existing.unitId !== actorUnit) {
+    throw new ApiError('FORBIDDEN', 'Anda hanya dapat mengubah titik dakwah unit Anda', 403)
+  }
+  return prisma.$transaction(async (tx) => {
+    const result = await tx.titikDakwah.updateMany({
+      where: manager ? { id } : { id, unitId: actorUnit },
+      data: input,
+    })
+    if (result.count === 0) throw new ApiError('NOT_FOUND', 'Titik dakwah tidak ditemukan', 404)
+    await tx.auditLog.create({
+      data: { userId: actor.userId, action: 'TITIK_DAKWAH_UPDATED', entity: 'TitikDakwah', entityId: id, metadata: { unitId: existing.unitId }, ipAddress: actor.ipAddress },
+    })
+    return tx.titikDakwah.findUniqueOrThrow({ where: { id } })
+  })
 }
 
 // ============================================
@@ -281,15 +355,15 @@ export async function createJurnalRecord(input: {
 
 export async function listLaporanSidak(input: { page: number; limit: number; delegasiId?: string }, actor: SafariActor) {
   assertCan(actor, 'read')
+  // ADR-019 pendukung: sidak hanya dibaca pengelola dan PW/PC dalam cakupan;
+  // delegasi dan panitia tidak membaca laporan sidak.
+  if (actor.role === 'DELEGASI_SAFARI_DAERAH' || actor.role === 'PANITIA_SAFARI_DAERAH') {
+    return { items: [], total: 0 }
+  }
   const where: Prisma.LaporanSidakWhereInput = {}
   if (input.delegasiId) where.delegasiId = input.delegasiId
-  if (actor.role === 'DELEGASI_SAFARI_DAERAH') {
-    const delegasi = await prisma.delegasiSafari.findFirst({ where: { userId: actor.userId } })
-    if (!delegasi) return { items: [], total: 0 }
-    where.delegasiId = delegasi.id
-  }
 
-  // Scope filtering for PW/PC/PANITIA_SAFARI_DAERAH by wilayah
+  // Scope filtering for PW/PC by wilayah
   const scopedWhere = await withWilayahScope(actor, where, 'delegasiRelasi')
 
   const [items, total] = await Promise.all([
@@ -303,9 +377,10 @@ export async function createLaporanSidakRecord(input: {
   delegasiId: string; tanggalSidak: string | Date; kondisiKegiatan: string; kondisiDelegasi: string; kendala?: string; rekomendasi?: string
 }, actor: SafariActor) {
   assertCan(actor, 'create')
-  if (!['OWNER', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC'].includes(actor.role)) {
+  if (!['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC'].includes(actor.role)) {
     throw new ApiError('FORBIDDEN', 'Anda tidak memiliki izin membuat laporan sidak', 403)
   }
+  // Fetch dalam konteks tenant: delegasi di luar cakupan RLS aktor tampak tidak ada.
   const delegasi = await prisma.delegasiSafari.findUnique({ where: { id: input.delegasiId } })
   if (!delegasi) throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
 
@@ -404,27 +479,74 @@ export async function createMediatorRecord(input: {
   nama: string; noHp: string; email?: string; alamat?: string; kecamatan: string; kabupaten: string; provinsi: string; peran?: 'PENGHUBUNG' | 'PENGANTAR' | 'PENGELOL'; status?: 'AKTIF' | 'TIDAK_AKTIF'
 }, actor: SafariActor) {
   assertCan(actor, 'create')
-  if (!['OWNER', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH'].includes(actor.role)) {
+  if (!['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH'].includes(actor.role)) {
     throw new ApiError('FORBIDDEN', 'Anda tidak memiliki izin membuat mediator', 403)
   }
-  return prisma.mediator.create({ data: { ...input } })
+  return prisma.$transaction(async (tx) => {
+    const created = await tx.mediator.create({ data: { ...input } })
+    await tx.auditLog.create({
+      data: { userId: actor.userId, action: 'MEDIATOR_CREATED', entity: 'Mediator', entityId: created.id, ipAddress: actor.ipAddress },
+    })
+    return created
+  })
+}
+
+// ADR-019 pendukung: tautan delegasi dikelola pengelola dan panitia pemilik delegasi.
+type DelegasiUntukTautan = { id: string; userId: string; panitiaSafariDaerahId: string | null }
+
+async function panitiaPemilikDelegasi(actor: SafariActor, delegasi: DelegasiUntukTautan): Promise<boolean> {
+  if (isPanitiaManager(actor.role)) return true
+  if (!delegasi.panitiaSafariDaerahId) return false
+  const link = await prisma.userPanitia.findUnique({
+    where: { userId: actor.userId },
+    select: { panitiaSafariDaerahId: true },
+  })
+  return link?.panitiaSafariDaerahId === delegasi.panitiaSafariDaerahId
+}
+
+async function assertCanManageDelegasiLink(actor: SafariActor, delegasi: DelegasiUntukTautan) {
+  if (await panitiaPemilikDelegasi(actor, delegasi)) return
+  throw new ApiError('FORBIDDEN', 'Anda hanya dapat mengelola tautan delegasi panitia Anda', 403)
+}
+
+async function assertCanReadDelegasiLink(actor: SafariActor, delegasi: DelegasiUntukTautan) {
+  if (await panitiaPemilikDelegasi(actor, delegasi)) return
+  if (actor.role === 'DELEGASI_SAFARI_DAERAH' && delegasi.userId === actor.userId) return
+  if (actor.role === 'PW' || actor.role === 'PC' || actor.role === 'PAC') return
+  throw new ApiError('FORBIDDEN', 'Anda tidak memiliki izin melihat tautan delegasi ini', 403)
 }
 
 export async function createDelegasiMediatorRecord(input: {
   delegasiId: string; mediatorId: string; tanggal: string | Date; aktivitas?: string
 }, actor: SafariActor) {
   assertCan(actor, 'create')
-  const delegasi = await prisma.delegasiSafari.findUnique({ where: { id: input.delegasiId } })
+  const parsed = createDelegasiMediatorSchema.safeParse(input)
+  if (!parsed.success) {
+    throw new ApiError('VALIDATION_ERROR', 'Input tidak valid', 422, parsed.error.flatten().fieldErrors)
+  }
+  const delegasi = await prisma.delegasiSafari.findUnique({ where: { id: parsed.data.delegasiId } })
   if (!delegasi) throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
-  const mediator = await prisma.mediator.findUnique({ where: { id: input.mediatorId } })
+  await assertCanManageDelegasiLink(actor, delegasi)
+  const mediator = await prisma.mediator.findUnique({ where: { id: parsed.data.mediatorId } })
   if (!mediator) throw new ApiError('NOT_FOUND', 'Mediator tidak ditemukan', 404)
-  return prisma.delegasiMediator.create({ data: { ...input, tanggal: new Date(input.tanggal) } })
+  return prisma.$transaction(async (tx) => {
+    const created = await tx.delegasiMediator.create({ data: parsed.data })
+    await tx.auditLog.create({
+      data: {
+        userId: actor.userId, action: 'DELEGASI_MEDIATOR_CREATED', entity: 'DelegasiMediator', entityId: created.id,
+        metadata: { delegasiId: parsed.data.delegasiId, mediatorId: parsed.data.mediatorId, panitiaSafariDaerahId: delegasi.panitiaSafariDaerahId },
+        ipAddress: actor.ipAddress,
+      },
+    })
+    return created
+  })
 }
 
 export async function listDelegasiMediatorByDelegasi(delegasiId: string, actor: SafariActor) {
   assertCan(actor, 'read')
   const delegasi = await prisma.delegasiSafari.findUnique({ where: { id: delegasiId } })
   if (!delegasi) throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
+  await assertCanReadDelegasiLink(actor, delegasi)
   return prisma.delegasiMediator.findMany({ where: { delegasiId }, orderBy: { createdAt: 'desc' } })
 }
 
@@ -465,17 +587,33 @@ export async function createDelegasiBasecampRecord(input: {
   delegasiId: string; basecampId: string; tanggalMasuk: string | Date; tanggalKeluar?: string | Date; keterangan?: string
 }, actor: SafariActor) {
   assertCan(actor, 'create')
-  const delegasi = await prisma.delegasiSafari.findUnique({ where: { id: input.delegasiId } })
+  const parsed = createDelegasiBasecampSchema.safeParse(input)
+  if (!parsed.success) {
+    throw new ApiError('VALIDATION_ERROR', 'Input tidak valid', 422, parsed.error.flatten().fieldErrors)
+  }
+  const delegasi = await prisma.delegasiSafari.findUnique({ where: { id: parsed.data.delegasiId } })
   if (!delegasi) throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
-  const basecamp = await prisma.basecamp.findUnique({ where: { id: input.basecampId } })
+  await assertCanManageDelegasiLink(actor, delegasi)
+  const basecamp = await prisma.basecamp.findUnique({ where: { id: parsed.data.basecampId } })
   if (!basecamp) throw new ApiError('NOT_FOUND', 'Basecamp tidak ditemukan', 404)
-  return prisma.delegasiBasecamp.create({ data: { ...input, tanggalMasuk: new Date(input.tanggalMasuk), tanggalKeluar: input.tanggalKeluar ? new Date(input.tanggalKeluar) : undefined } })
+  return prisma.$transaction(async (tx) => {
+    const created = await tx.delegasiBasecamp.create({ data: parsed.data })
+    await tx.auditLog.create({
+      data: {
+        userId: actor.userId, action: 'DELEGASI_BASECAMP_CREATED', entity: 'DelegasiBasecamp', entityId: created.id,
+        metadata: { delegasiId: parsed.data.delegasiId, basecampId: parsed.data.basecampId, panitiaSafariDaerahId: delegasi.panitiaSafariDaerahId },
+        ipAddress: actor.ipAddress,
+      },
+    })
+    return created
+  })
 }
 
 export async function listDelegasiBasecampByDelegasi(delegasiId: string, actor: SafariActor) {
   assertCan(actor, 'read')
   const delegasi = await prisma.delegasiSafari.findUnique({ where: { id: delegasiId } })
   if (!delegasi) throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
+  await assertCanReadDelegasiLink(actor, delegasi)
   return prisma.delegasiBasecamp.findMany({ where: { delegasiId }, orderBy: { createdAt: 'desc' } })
 }
 
