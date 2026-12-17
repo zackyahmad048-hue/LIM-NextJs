@@ -124,7 +124,8 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
   /**
    * ADR-019: reset sandi delegasi dalam satu transaksi — hash sandi baru (hasher
    * Better Auth), set mustChangePassword, cabut semua sesi aktif, tulis audit.
-   * Audit gagal = rollback semua.
+   * Akun credential tidak ditemukan atau audit gagal = rollback semua, dan
+   * sandi baru tidak pernah dikembalikan ke pemanggil.
    */
   async resetSandiDelegasi(userId: string, delegasiId: string, password: string, audit: DelegasiAuditDraft): Promise<{ email: string }> {
     return prisma.$transaction(async (tx) => {
@@ -133,10 +134,13 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
         data: { mustChangePassword: true },
         select: { email: true },
       })
-      await tx.account.updateMany({
+      const updated = await tx.account.updateMany({
         where: { userId, providerId: 'credential' },
         data: { password: await hashPassword(password) },
       })
+      if (updated.count === 0) {
+        throw new ApiError('NOT_FOUND', 'Akun login tidak ditemukan', 404)
+      }
       await tx.session.deleteMany({ where: { userId } })
       await writeAudit(tx as unknown as typeof prisma, { ...audit, entityId: delegasiId })
       return { email: user.email }
