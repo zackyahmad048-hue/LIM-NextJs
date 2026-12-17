@@ -308,8 +308,22 @@ test.describe('Safari Wajib Ganti Sandi (ADR-019)', () => {
     await formAkun.locator('input[name="email"]').fill(emailAkun)
     await formAkun.locator('input[name="namaLengkap"]').fill(namaDelegasi)
     await formAkun.locator('input[name="noHp"]').fill('0812e2e0001')
+    await formAkun.locator('input[name="asalDaerah"]').fill('Sidoarjo')
+    await formAkun.locator('input[name="jenisPondok"][value="INDUK"]').check()
+    await formAkun.locator('input[name="himpunanPelajar"]').fill('Himpunan Pelajar E2E')
+    await formAkun.locator('input[name="kamar"]').fill('A12')
     await formAkun.locator('input[name="titikMukim"]').fill('Rumah Pak RT E2E')
     await formAkun.locator('input[name="titikDakwah"]').fill('Masjid Jami E2E')
+    await formAkun.locator('input[name="namaMediator"]').fill('Bapak Hendra E2E')
+    await formAkun.locator('input[name="dusun"]').fill('Dusun 1')
+    await formAkun.locator('input[name="rtRw"]').fill('RT 02 / RW 05')
+    // Alamat berjenjang: pakai input teks manual supaya tidak bergantung API wilayah.
+    if ((await formAkun.locator('input[name="kabupatenKota"]').count()) === 0) {
+      await formAkun.getByRole('button', { name: 'Isi manual' }).click()
+    }
+    await formAkun.locator('input[name="kabupatenKota"]').fill('Kota Surabaya')
+    await formAkun.locator('input[name="kecamatan"]').fill('Wonokromo')
+    await formAkun.locator('input[name="desaKelurahan"]').fill('Dukuh Pakis')
     await formAkun.locator('select[name="panitiaSafariDaerahId"]').selectOption(committeeId)
     await page.getByRole('button', { name: 'Buat Akun Delegasi' }).click()
     const kodeSandi = page.locator('code').first()
