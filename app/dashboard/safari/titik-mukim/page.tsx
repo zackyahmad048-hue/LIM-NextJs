@@ -1,35 +1,29 @@
 import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
-import { ActionForm } from '@/components/forms/action-form'
-import { FormField } from '@/components/forms/form-field'
-import { withRequiredSessionTenant } from '@/lib/auth'
+import { withModuleGuard, getSession } from '@/lib/auth'
 import { listTitikMukim } from '@/modules/safari/presentation/queries/list-titik-mukim.query'
-import { createTitikMukimAction } from '@/modules/safari/presentation/actions/create-titik-mukim.action'
+import { TitikMukimForm } from '@/modules/safari/presentation/components/titik-mukim-form'
 
 export const instant = false
 
+const PEMBUAT_TITIK = ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH']
+
 export default async function SafariTitikMukimPage() {
-  const rows = await withRequiredSessionTenant(() => listTitikMukim())
+  const session = await getSession()
+  const canCreate = PEMBUAT_TITIK.includes(session?.user.role ?? '')
+
+  const rows = await withModuleGuard('safari', 'read', () => listTitikMukim())
+  if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
+
   return (
     <div className="space-y-6">
       <PageHeader title="Safari Ramadan: Titik Mukim" description="Tempat tinggal delegasi (rumah mediator, gedung TPQ, dll)" />
-      <section className="max-w-2xl space-y-3">
-        <h2 className="font-medium">Tambah Titik Mukim</h2>
-        <ActionForm action={createTitikMukimAction} submitLabel="Simpan Titik Mukim">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <FormField label="Nama" name="nama"><input name="nama" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="Alamat" name="alamat"><input name="alamat" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="Provinsi" name="provinsi"><input name="provinsi" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="Kabupaten" name="kabupaten"><input name="kabupaten" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="Kecamatan" name="kecamatan"><input name="kecamatan" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="Desa" name="desa"><input name="desa" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="Dusun (ops.)" name="dusun"><input name="dusun" className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="PIC nama (ops.)" name="picNama"><input name="picNama" className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="PIC no HP (ops.)" name="picNoHp"><input name="picNoHp" className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="Kapasitas (ops.)" name="kapasitas"><input name="kapasitas" type="number" className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-          </div>
-        </ActionForm>
-      </section>
+      {canCreate && (
+        <section className="max-w-2xl space-y-3">
+          <h2 className="font-medium">Tambah Titik Mukim</h2>
+          <TitikMukimForm />
+        </section>
+      )}
       <section className="space-y-3">
         <h2 className="font-medium">Daftar Titik Mukim</h2>
         {rows.length === 0 ? <EmptyState title="Belum ada titik mukim" /> : (
