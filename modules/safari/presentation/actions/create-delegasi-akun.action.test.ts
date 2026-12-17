@@ -21,8 +21,8 @@ vi.mock('@/modules/safari/infrastructure/prisma-delegasi.repository', () => ({
 function form(extra: Record<string, string> = {}) {
   const fd = new FormData()
   fd.append('email', 'delegasi@lim.or.id')
-  fd.append('titikMukimId', 'tm1')
-  fd.append('titikDakwahId', 'td1')
+  fd.append('titikMukim', 'Rumah Pak RT')
+  fd.append('titikDakwah', 'Masjid Jami')
   fd.append('namaLengkap', 'Ahmad Fauzi')
   fd.append('noHp', '08123456789')
   for (const [k, v] of Object.entries(extra)) fd.append(k, v)

@@ -4,10 +4,33 @@ import { cuidOpsional, enumOpsional } from './schema-helpers'
 
 const teksDelegasiOpsional = z.string().trim().max(200).optional().or(z.literal('').transform(() => undefined))
 
+const teksUpperOpsional = z
+  .string()
+  .trim()
+  .max(200)
+  .transform((v) => v.toUpperCase())
+  .optional()
+  .or(z.literal('').transform(() => undefined))
+
+/** ADR-019 profil: kapitalisasi awal tiap kata, spasi ganda dirapikan. */
+function normalisasiNama(v: string): string {
+  return v.split(/\s+/).filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ')
+}
+
+const namaLengkapProfil = z.string().trim().min(2).max(200).transform(normalisasiNama)
+
+/** ADR-019 profil: pilihan unit pondok (konstanta domain; disimpan sebagai teks tervalidasi). */
+export const UNIT_PONDOK_OPTIONS = [
+  'PPHMC', 'PPHMA', 'PPHMS', 'PP AL GHUROBA', 'PP ALBAQOROH', 'PPHMP', 'PPMQ', 'PPHY', 'PP AR RISALAH',
+] as const
+
+const unitPondokOpsional = z
+  .enum(UNIT_PONDOK_OPTIONS)
+  .optional()
+  .or(z.literal('').transform(() => undefined))
+
 const dasarDelegasi = z.object({
-  titikMukimId: z.string().trim().min(1, 'Titik mukim wajib dipilih'),
-  titikDakwahId: z.string().trim().min(1, 'Titik dakwah wajib dipilih'),
-  namaLengkap: z.string().trim().min(2).max(200),
+  namaLengkap: namaLengkapProfil,
   noHp: z.string().trim().min(5).max(30),
   asalPondok: teksDelegasiOpsional,
   // ADR-019 PR-6c-2: kepemilikan panitia + profil pendaftaran (dari fresh).
@@ -16,12 +39,15 @@ const dasarDelegasi = z.object({
   sertifikasiAlQuran: z.boolean().optional(),
   asalDaerah: teksDelegasiOpsional,
   jenisPondok: enumOpsional('INDUK', 'UNIT'),
-  himpunanPelajar: teksDelegasiOpsional,
-  unitPondok: teksDelegasiOpsional,
-  kamar: teksDelegasiOpsional,
+  himpunanPelajar: teksUpperOpsional,
+  unitPondok: unitPondokOpsional,
+  kamar: teksUpperOpsional,
+  // ADR-019 rework: titik mukim/dakwah adalah teks isian delegasi pada profilnya.
+  titikMukim: teksDelegasiOpsional,
+  titikDakwah: teksDelegasiOpsional,
   dusun: teksDelegasiOpsional,
   rtRw: z.string().trim().max(20).optional().or(z.literal('').transform(() => undefined)),
-  desa: teksDelegasiOpsional,
+  desaKelurahan: teksDelegasiOpsional,
   kecamatan: teksDelegasiOpsional,
   kabupatenKota: teksDelegasiOpsional,
   namaMediator: teksDelegasiOpsional,
@@ -87,7 +113,7 @@ export type CreateJurnalInput = z.infer<typeof createJurnalSchema>
 
 export const updateDelegasiSchema = z
   .object({
-    namaLengkap: z.string().trim().min(2).max(200).optional(),
+    namaLengkap: namaLengkapProfil.optional(),
     noHp: z.string().trim().min(5).max(30).optional(),
     asalPondok: teksDelegasiOpsional,
     panitiaSafariDaerahId: cuidOpsional,
@@ -95,12 +121,14 @@ export const updateDelegasiSchema = z
     sertifikasiAlQuran: z.boolean().optional(),
     asalDaerah: teksDelegasiOpsional,
     jenisPondok: enumOpsional('INDUK', 'UNIT'),
-    himpunanPelajar: teksDelegasiOpsional,
-    unitPondok: teksDelegasiOpsional,
-    kamar: teksDelegasiOpsional,
+    himpunanPelajar: teksUpperOpsional,
+    unitPondok: unitPondokOpsional,
+    kamar: teksUpperOpsional,
+    titikMukim: teksDelegasiOpsional,
+    titikDakwah: teksDelegasiOpsional,
     dusun: teksDelegasiOpsional,
     rtRw: z.string().trim().max(20).optional().or(z.literal('').transform(() => undefined)),
-    desa: teksDelegasiOpsional,
+    desaKelurahan: teksDelegasiOpsional,
     kecamatan: teksDelegasiOpsional,
     kabupatenKota: teksDelegasiOpsional,
     namaMediator: teksDelegasiOpsional,

@@ -1151,8 +1151,9 @@ model TitikDakwah {
 
 model DelegasiSafari {
   id                  String @id @default(cuid())
-  titikMukimId        String
-  titikDakwahId       String
+  // ADR-019 rework: FK lama dipertahankan (nullable) sampai PR penghapusan tabel terpisah.
+  titikMukimId        String?
+  titikDakwahId       String?
   userId              String
   unitId              String?
 
@@ -1180,13 +1181,16 @@ model DelegasiSafari {
   kecamatan             String?
   kabupatenKota         String?
   namaMediator          String?
+  // ADR-019 rework: titik mukim/dakwah diisi delegasi sebagai teks profil.
+  titikMukim            String? @db.Text
+  titikDakwah           String? @db.Text
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   unit            UnitOrganisasi?      @relation(fields: [unitId], references: [id])
-  titikMukim      TitikMukim           @relation(fields: [titikMukimId], references: [id], onDelete: Cascade)
-  titikDakwah     TitikDakwah          @relation(fields: [titikDakwahId], references: [id], onDelete: Cascade)
+  titikMukimRel      TitikMukim?          @relation(fields: [titikMukimId], references: [id], onDelete: Cascade)
+  titikDakwahRel     TitikDakwah?         @relation(fields: [titikDakwahId], references: [id], onDelete: Cascade)
   user            User                 @relation(fields: [userId], references: [id])
   panitiaSafariDaerah PanitiaSafariDaerah? @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
   dibuatOleh      User?                @relation("DelegasiSafariCreator", fields: [createdById], references: [id])

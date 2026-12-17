@@ -9,8 +9,6 @@ import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { listDelegasiSafariPage } from '@/modules/safari/presentation/queries/list-delegasi-safari.query'
 import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
 import { getUserPanitia } from '@/modules/safari/presentation/queries/get-user-panitia.query'
-import { listTitikMukim } from '@/modules/safari/presentation/queries/list-titik-mukim.query'
-import { listTitikDakwah } from '@/modules/safari/presentation/queries/list-titik-dakwah.query'
 import { listKandidatUserDelegasiPage } from '@/modules/safari/presentation/queries/list-kandidat-user-delegasi.query'
 import { DelegasiAkunForm } from '@/modules/safari/presentation/components/delegasi-akun-form'
 import { ResetSandiDelegasiButton } from '@/modules/safari/presentation/components/reset-sandi-delegasi-button'
@@ -32,24 +30,20 @@ export default async function SafariDelegasiPage({
   const manager = session ? isPanitiaManager(session.user.role) : false
 
   const data = await withModuleGuard('safari', 'read', async () => {
-    const [list, panitiaRows, userPanitia, titikMukimRows, titikDakwahRows, kandidatUser] = await Promise.all([
+    const [list, panitiaRows, userPanitia, kandidatUser] = await Promise.all([
       listDelegasiSafariPage({ page: 1, limit: 100 }),
       manager
         ? listPanitiaSafariDaerah({ userId: session!.user.id, isPanitiaManager: true }, { status: 'aktif' })
         : Promise.resolve([]),
       !manager ? getUserPanitia(session!.user.id) : Promise.resolve(null),
-      listTitikMukim(),
-      listTitikDakwah(),
       manager ? listKandidatUserDelegasiPage() : Promise.resolve([]),
     ])
-    return { list, panitiaRows, userPanitia, titikMukimRows, titikDakwahRows, kandidatUser }
+    return { list, panitiaRows, userPanitia, kandidatUser }
   })
   if (data === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
 
   const rows = data.list.rows
   const panitiaOptions = data.panitiaRows.map((p) => ({ id: p.id, label: `${p.kodeIndeks} — ${p.nama}` }))
-  const titikMukimOptions = data.titikMukimRows.map((t) => ({ id: t.id, label: `${t.nama} (${t.kabupaten})` }))
-  const titikDakwahOptions = data.titikDakwahRows.map((t) => ({ id: t.id, label: `${t.nama} (${t.kabupaten})` }))
   const kandidatOptions = data.kandidatUser.map((u) => ({ id: u.id, label: `${u.name ?? u.email} (${u.email})` }))
   const userPanitiaId = data.userPanitia?.id ?? null
   // Kode committees milik aktor ikut dipetakan supaya kolom tabel tidak menampilkan id mentah.
@@ -109,6 +103,8 @@ export default async function SafariDelegasiPage({
                   <input name="sertifikasiAlQuran" type="checkbox" value="true" defaultChecked={editing.sertifikasiAlQuran} className="w-4 h-4" />
                 </FormField>
                 <FormField label="Kamar (ops.)" name="kamar"><input name="kamar" defaultValue={editing.kamar ?? ''} className={inputClass} /></FormField>
+                <FormField label="Titik Mukim (ops.)" name="titikMukim"><input name="titikMukim" defaultValue={editing.titikMukim ?? ''} className={inputClass} /></FormField>
+                <FormField label="Titik Dakwah (ops.)" name="titikDakwah"><input name="titikDakwah" defaultValue={editing.titikDakwah ?? ''} className={inputClass} /></FormField>
                 <FormField label="Nama mediator (ops.)" name="namaMediator"><input name="namaMediator" defaultValue={editing.namaMediator ?? ''} className={inputClass} /></FormField>
               </div>
             </ActionForm>
@@ -121,27 +117,16 @@ export default async function SafariDelegasiPage({
               disimpan.
             </p>
             <DelegasiAkunForm
-              titikMukimOptions={titikMukimOptions}
-              titikDakwahOptions={titikDakwahOptions}
               panitiaOptions={manager ? panitiaOptions : null}
+              panitiaLabel={data.userPanitia?.kodeIndeks ?? undefined}
             />
             {manager && (
               <>
                 <h2 className="pt-6 font-medium">Tambah Delegasi (pakai akun yang sudah ada)</h2>
                 <ActionForm action={createDelegasiAction} submitLabel="Simpan Delegasi">
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <FormField label="Titik Mukim" name="titikMukimId">
-                      <select name="titikMukimId" required defaultValue="" className={inputClass}>
-                        <option value="" disabled>Pilih titik mukim</option>
-                        {titikMukimOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-                      </select>
-                    </FormField>
-                    <FormField label="Titik Dakwah" name="titikDakwahId">
-                      <select name="titikDakwahId" required defaultValue="" className={inputClass}>
-                        <option value="" disabled>Pilih titik dakwah</option>
-                        {titikDakwahOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-                      </select>
-                    </FormField>
+                    <FormField label="Titik Mukim (ops.)" name="titikMukim"><input name="titikMukim" className={inputClass} /></FormField>
+                    <FormField label="Titik Dakwah (ops.)" name="titikDakwah"><input name="titikDakwah" className={inputClass} /></FormField>
                     <FormField label="User (role delegasi, belum terdaftar)" name="userId">
                       <select name="userId" required defaultValue="" className={inputClass}>
                         <option value="" disabled>Pilih akun</option>
@@ -196,8 +181,8 @@ export default async function SafariDelegasiPage({
                   <tr key={d.id} className="border-t">
                     <td className="p-3">{d.namaLengkap}</td>
                     <td className="p-3">{d.panitiaSafariDaerahId ? (kodePanitia.get(d.panitiaSafariDaerahId) ?? d.panitiaSafariDaerahId) : '—'}</td>
-                    <td className="p-3 font-mono text-xs">{d.titikMukimId}</td>
-                    <td className="p-3 font-mono text-xs">{d.titikDakwahId}</td>
+                    <td className="p-3">{d.titikMukim ?? '—'}</td>
+                    <td className="p-3">{d.titikDakwah ?? '—'}</td>
                     <td className="p-3">{d.status}</td>
                     <td className="p-3">
                       <span className="inline-flex items-center gap-2">

@@ -3,14 +3,12 @@ import {
   bersihkanFixtureRun,
   cariUserByEmail,
   dbTersedia,
-  bersihkanTitikFixture,
   hapusAkunSementara,
   hapusLaporanPeriode,
   hapusJurnalPada,
   lepasTautanPengguna,
   pastikanDelegasi,
   pastikanPanitia,
-  pastikanTitikFixture,
 } from './safari-db'
 
 // E2E Safari (ADR-019 PR-6c-2; standar issue #45): satu file per domain,
@@ -78,12 +76,22 @@ test.describe('Safari Ramadan (main)', () => {
     await expect(page).toHaveURL(/\/dashboard\/safari\/?$/, { timeout: 30_000 })
   })
 
-  test('form delegasi pakai select titik, bukan isian ID manual', async ({ page }) => {
+  test('form delegasi memakai teks titik, bukan select ID', async ({ page }) => {
     await page.goto('/dashboard/safari/delegasi')
     await expect(page.getByRole('heading', { name: 'Tambah Delegasi + Akun Baru' })).toBeVisible({ timeout: 30_000 })
-    await expect(page.locator('select[name="titikMukimId"]').first()).toBeAttached()
-    await expect(page.locator('select[name="titikDakwahId"]').first()).toBeAttached()
+    await expect(page.locator('input[name="titikMukim"]').first()).toBeAttached()
+    await expect(page.locator('input[name="titikDakwah"]').first()).toBeAttached()
+    await expect(page.locator('select[name="titikMukimId"]')).toHaveCount(0)
     await expect(page.locator('input[name="email"]').first()).toBeAttached()
+  })
+
+  test('halaman sidak terbuka dengan form dan select delegasi', async ({ page }) => {
+    // Navigasi pertama memicu kompilasi Turbopack di dev server dingin.
+    test.setTimeout(300_000)
+    await page.goto('/dashboard/safari/sidak')
+    await expect(page.getByRole('heading', { name: 'Tambah Laporan Sidak' })).toBeVisible({ timeout: 30_000 })
+    await expect(page.locator('select[name="delegasiId"]')).toBeAttached()
+    await expect(page.locator('input[name="delegasiId"]')).toHaveCount(0)
   })
 })
 
@@ -287,7 +295,6 @@ test.describe('Safari Wajib Ganti Sandi (ADR-019)', () => {
     if (!dbTersedia()) return
     await hapusAkunSementara(emailAkun)
     await bersihkanFixtureRun()
-    await bersihkanTitikFixture()
   })
 
   test('akun delegasi baru diarahkan ke ganti sandi, lalu bisa login dengan sandi baru', async ({ page }) => {
@@ -295,15 +302,14 @@ test.describe('Safari Wajib Ganti Sandi (ADR-019)', () => {
     const committeeId = (await pastikanPanitia()).id
     await login(page, ownerEmail, ownerPassword)
 
-    const titik = await pastikanTitikFixture()
     await page.goto('/dashboard/safari/delegasi')
     // Form pertama = form akun+delegasi; form lama (akun sudah ada) punya nama field sama.
     const formAkun = page.locator('form').first()
     await formAkun.locator('input[name="email"]').fill(emailAkun)
     await formAkun.locator('input[name="namaLengkap"]').fill(namaDelegasi)
     await formAkun.locator('input[name="noHp"]').fill('0812e2e0001')
-    await formAkun.locator('select[name="titikMukimId"]').selectOption(titik.mukimId)
-    await formAkun.locator('select[name="titikDakwahId"]').selectOption(titik.dakwahId)
+    await formAkun.locator('input[name="titikMukim"]').fill('Rumah Pak RT E2E')
+    await formAkun.locator('input[name="titikDakwah"]').fill('Masjid Jami E2E')
     await formAkun.locator('select[name="panitiaSafariDaerahId"]').selectOption(committeeId)
     await page.getByRole('button', { name: 'Buat Akun Delegasi' }).click()
     const kodeSandi = page.locator('code').first()

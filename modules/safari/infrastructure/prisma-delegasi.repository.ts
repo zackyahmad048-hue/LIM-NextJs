@@ -36,8 +36,6 @@ export function konversiDuplikat(error: unknown): ApiError | null {
 
 function keDataDelegasi(data: CreateDelegasiData) {
   return {
-    titikMukimId: data.titikMukimId,
-    titikDakwahId: data.titikDakwahId,
     userId: data.userId,
     namaLengkap: data.namaLengkap,
     noHp: data.noHp,
@@ -53,9 +51,11 @@ function keDataDelegasi(data: CreateDelegasiData) {
     himpunanPelajar: data.himpunanPelajar,
     unitPondok: data.unitPondok,
     kamar: data.kamar,
+    titikMukim: data.titikMukim,
+    titikDakwah: data.titikDakwah,
     dusun: data.dusun,
     rtRw: data.rtRw,
-    desa: data.desa,
+    desa: data.desaKelurahan,
     kecamatan: data.kecamatan,
     kabupatenKota: data.kabupatenKota,
     namaMediator: data.namaMediator,
@@ -164,10 +164,11 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
   }
 
   async updateDelegasiSafari(id: string, data: UpdateDelegasiData, audit: DelegasiAuditDraft) {
+    const { desaKelurahan, ...rest } = data
     return prisma.$transaction(async (tx) => {
       const result = await tx.delegasiSafari.updateMany({
         where: { id, deletedAt: null },
-        data: { ...data },
+        data: { ...rest, ...(desaKelurahan !== undefined ? { desa: desaKelurahan } : {}) },
       })
       if (result.count === 0) {
         throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)

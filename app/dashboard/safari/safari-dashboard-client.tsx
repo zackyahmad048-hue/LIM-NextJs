@@ -178,18 +178,6 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
               icon={Users}
               href="/dashboard/safari/delegasi"
             />
-            <StatCard
-              title="Titik Mukim"
-              value={data.summary.totalTitikMukim}
-              icon={MapPinned}
-              href="/dashboard/safari/titik-mukim"
-            />
-            <StatCard
-              title="Titik Dakwah"
-              value={data.summary.totalTitikDakwah}
-              icon={Building2}
-              href="/dashboard/safari/titik-dakwah"
-            />
           </>
         )}
       </motion.div>
