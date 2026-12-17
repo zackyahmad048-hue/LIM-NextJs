@@ -23,7 +23,7 @@
 
 Dokumen ini memandu setup sistem autentikasi menggunakan Better Auth dan pengisian data awal (seed) ke database Neon. Setelah mengikuti panduan ini, Anda akan memiliki:
 
-- Sistem login/register yang berfungsi.
+- Sistem login yang berfungsi (tanpa pendaftaran mandiri).
 - Session management yang aman.
 - Route protection via `proxy.ts` (Next.js 16).
 - 1 User Owner untuk testing.
@@ -121,6 +121,7 @@ export const auth = betterAuth({
   // Email & Password authentication
   emailAndPassword: {
     enabled: true,
+    disableSignUp: true, // Tidak ada pendaftaran mandiri (lihat 3.1)
     requireEmailVerification: false, // Disable untuk MVP
     minPasswordLength: 8,
     maxPasswordLength: 128,
@@ -189,6 +190,20 @@ if (process.env.NODE_ENV !== 'production') {
   globalForPrisma.prisma = prisma
 }
 ```
+
+### 3.3 Akun dibuat di server (tanpa pendaftaran mandiri)
+
+`disableSignUp: true` mematikan endpoint `/api/auth/sign-up/email`: tidak ada form publik untuk membuat akun. Akun hanya lahir dari server:
+
+| Sumber | Alur | Kode |
+|---|---|---|
+| OWNER | Form "Buat Akun" di `/dashboard/pengguna` (Server Action `createUserAction`, re-check role OWNER) | `modules/authentication/application/create-user.ts` |
+| Pengelola | Membuat akun delegasi satu langkah | `modules/safari/infrastructure/prisma-delegasi.repository.ts` |
+| Sistem | Approve permohonan lembaga (akun `LEMBAGA_EKSTERNAL`) lalu tautan reset sandi | `modules/wajib-khidmah/infrastructure/wajib-khidmah.service.ts` |
+| Seed | Akun awal (owner/admin) | `prisma/seed.ts` |
+
+Semua jalur membuat `User` + `Account` (`providerId: 'credential'`) dengan hash dari hasher Better Auth (`hashPassword` dari `better-auth/crypto`) dalam satu transaksi. Password plaintext tidak pernah disimpan atau masuk audit.
+
 ---
 
 ## 4. Setup Session & Middleware
@@ -739,7 +754,8 @@ export const authClient = createAuthClient({
   baseURL: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',
 })
 
-export const { signIn, signUp, signOut, useSession } = authClient
+// signUp tidak diekspor: pendaftaran mandiri dimatikan di server.
+export const { signIn, signOut, useSession } = authClient
 ```
 
 ### 7.3 Test Login
