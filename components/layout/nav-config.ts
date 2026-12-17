@@ -20,8 +20,6 @@ export type NavIconKey =
   | 'users'
   | 'unit'
   | 'periode'
-  | 'jabatan'
-  | 'penugasan'
   | 'pengguna'
   | 'matrix'
 
@@ -187,8 +185,6 @@ const navDefinition: NavGroupDefinition[] = [
       { href: '/dashboard/falak/konfigurasi', label: 'Falak', icon: 'falak', match: '/dashboard/falak', module: 'falak' },
       { href: '/dashboard/unit', label: 'Unit Organisasi', icon: 'unit', match: '/dashboard/unit', module: 'kepengurusan' },
       { href: '/dashboard/periode', label: 'Periode Khidmat', icon: 'periode', match: '/dashboard/periode', module: 'kepengurusan' },
-      { href: '/dashboard/jabatan', label: 'Jabatan', icon: 'jabatan', match: '/dashboard/jabatan', module: 'kepengurusan' },
-      { href: '/dashboard/penugasan-struktural', label: 'Penugasan Struktural', icon: 'penugasan', match: '/dashboard/penugasan-struktural', module: 'kepengurusan' },
       { href: '/dashboard/pengguna', label: 'Pengguna', icon: 'users', match: '/dashboard/pengguna', module: 'pengguna' },
     ],
   },
