@@ -14,7 +14,10 @@ export class PrismaJabatanRepository implements JabatanRepository {
     })
   }
   async list() {
-    return prisma.jabatan.findMany({ orderBy: { urutanTampilan: 'asc' } })
+    return prisma.jabatan.findMany({
+      orderBy: { urutanTampilan: 'asc' },
+      include: { unit: true, bidang: true },
+    })
   }
   async findById(id: string) {
     return prisma.jabatan.findUnique({ where: { id } })
