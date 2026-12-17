@@ -1151,8 +1151,9 @@ model TitikDakwah {
 
 model DelegasiSafari {
   id                  String @id @default(cuid())
-  titikMukimId        String
-  titikDakwahId       String
+  // ADR-019 rework: FK lama dipertahankan (nullable) sampai PR penghapusan tabel terpisah.
+  titikMukimId        String?
+  titikDakwahId       String?
   userId              String
   unitId              String?
 
@@ -1180,6 +1181,9 @@ model DelegasiSafari {
   kecamatan             String?
   kabupatenKota         String?
   namaMediator          String?
+  // ADR-019 rework: titik mukim/dakwah diisi delegasi sebagai teks profil.
+  titikMukim            String? @db.Text
+  titikDakwah           String? @db.Text
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
