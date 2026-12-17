@@ -4,6 +4,7 @@ import { useActionState, useState } from 'react'
 import { FormField } from '@/components/forms/form-field'
 import { FieldError } from '@/components/forms/action-form'
 import { createDelegasiDenganAkunAction } from '../actions/create-delegasi.action'
+import { UNIT_PONDOK_OPTIONS } from '@/modules/safari/domain/delegasi-safari.schema'
 import type { ActionResult } from '@/types/api'
 
 const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
@@ -16,18 +17,19 @@ export interface OpsiDelegasi {
 type HasilAkunDelegasi = { delegasiId: string; email: string; temporaryPassword: string }
 
 /**
- * ADR-019 satu langkah: akun User + DelegasiSafari dibuat bersamaan.
+ * ADR-019 satu langkah: akun User + profil DelegasiSafari dibuat bersamaan.
+ * Safari Daerah untuk panitia hanya tampil (diambil dari indeks panitia aktor);
+ * pengelola memilih panitia karena bisa mendaftarkan ke panitia mana pun.
  * Kata sandi sementara hanya ada di hasil action ini; tidak pernah dikirim ulang.
  */
 export function DelegasiAkunForm({
-  titikMukimOptions,
-  titikDakwahOptions,
   panitiaOptions,
+  panitiaLabel,
 }: {
-  titikMukimOptions: OpsiDelegasi[]
-  titikDakwahOptions: OpsiDelegasi[]
-  /** null = akun panitia (panitia dipaksa server, tanpa select); array = pengelola memilih. */
+  /** null = akun panitia (Safari Daerah tampil saja); array = pengelola memilih. */
   panitiaOptions: OpsiDelegasi[] | null
+  /** Label Safari Daerah milik aktor panitia (indeks panitia), untuk mode tampil saja. */
+  panitiaLabel?: string
 }) {
   const [state, formAction, pending] = useActionState(
     async (_prev: ActionResult<unknown>, formData: FormData) => createDelegasiDenganAkunAction(formData),
@@ -42,6 +44,19 @@ export function DelegasiAkunForm({
       )}
       {hasil && <HasilSandiSekali email={hasil.email} password={hasil.temporaryPassword} judul="Akun delegasi untuk" />}
       <div className="grid gap-4 sm:grid-cols-2">
+        {panitiaOptions ? (
+          <FormField label="Safari Daerah (Wilayah/Cabang)" name="panitiaSafariDaerahId">
+            <select name="panitiaSafariDaerahId" required defaultValue="" className={inputClass}>
+              <option value="" disabled>Pilih Safari Daerah</option>
+              {panitiaOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+            </select>
+            <FieldError errors={state.errors} name="panitiaSafariDaerahId" />
+          </FormField>
+        ) : panitiaLabel ? (
+          <FormField label="Safari Daerah (Wilayah/Cabang)" name="panitiaLabel">
+            <p className="w-full rounded-md border bg-muted/50 px-3 py-2">{panitiaLabel}</p>
+          </FormField>
+        ) : null}
         <FormField label="Email akun" name="email">
           <input name="email" type="email" required className={inputClass} />
           <FieldError errors={state.errors} name="email" />
@@ -54,28 +69,69 @@ export function DelegasiAkunForm({
           <input name="noHp" required className={inputClass} />
           <FieldError errors={state.errors} name="noHp" />
         </FormField>
-        {panitiaOptions && (
-          <FormField label="Panitia Safari Daerah" name="panitiaSafariDaerahId">
-            <select name="panitiaSafariDaerahId" required defaultValue="" className={inputClass}>
-              <option value="" disabled>Pilih panitia</option>
-              {panitiaOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-            </select>
-            <FieldError errors={state.errors} name="panitiaSafariDaerahId" />
-          </FormField>
-        )}
-        <FormField label="Titik Mukim" name="titikMukimId">
-          <select name="titikMukimId" required defaultValue="" className={inputClass}>
-            <option value="" disabled>Pilih titik mukim</option>
-            {titikMukimOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-          </select>
-          <FieldError errors={state.errors} name="titikMukimId" />
+        <FormField label="Asal daerah (Kota/Kabupaten) (ops.)" name="asalDaerah">
+          <input name="asalDaerah" className={inputClass} />
+          <FieldError errors={state.errors} name="asalDaerah" />
         </FormField>
-        <FormField label="Titik Dakwah" name="titikDakwahId">
-          <select name="titikDakwahId" required defaultValue="" className={inputClass}>
-            <option value="" disabled>Pilih titik dakwah</option>
-            {titikDakwahOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+        <FormField label="Jenis pondok" name="jenisPondok">
+          <span className="flex items-center gap-4 py-2">
+            <label className="inline-flex items-center gap-2">
+              <input name="jenisPondok" type="radio" value="INDUK" className="h-4 w-4" />
+              Induk
+            </label>
+            <label className="inline-flex items-center gap-2">
+              <input name="jenisPondok" type="radio" value="UNIT" className="h-4 w-4" />
+              Unit
+            </label>
+          </span>
+          <FieldError errors={state.errors} name="jenisPondok" />
+        </FormField>
+        <FormField label="Himpunan pelajar (wajib bila induk)" name="himpunanPelajar">
+          <input name="himpunanPelajar" className={inputClass} />
+          <FieldError errors={state.errors} name="himpunanPelajar" />
+        </FormField>
+        <FormField label="Unit pondok (wajib bila unit)" name="unitPondok">
+          <select name="unitPondok" defaultValue="" className={inputClass}>
+            <option value="">Pilih unit pondok</option>
+            {UNIT_PONDOK_OPTIONS.map((u) => <option key={u} value={u}>{u}</option>)}
           </select>
-          <FieldError errors={state.errors} name="titikDakwahId" />
+          <FieldError errors={state.errors} name="unitPondok" />
+        </FormField>
+        <FormField label="Kamar (ops.)" name="kamar">
+          <input name="kamar" className={inputClass} />
+          <FieldError errors={state.errors} name="kamar" />
+        </FormField>
+        <FormField label="Titik Mukim (ops.)" name="titikMukim">
+          <input name="titikMukim" className={inputClass} />
+          <FieldError errors={state.errors} name="titikMukim" />
+        </FormField>
+        <FormField label="Titik Dakwah (ops.)" name="titikDakwah">
+          <input name="titikDakwah" className={inputClass} />
+          <FieldError errors={state.errors} name="titikDakwah" />
+        </FormField>
+        <FormField label="Dusun (ops.)" name="dusun">
+          <input name="dusun" className={inputClass} />
+          <FieldError errors={state.errors} name="dusun" />
+        </FormField>
+        <FormField label="RT/RW (ops.)" name="rtRw">
+          <input name="rtRw" className={inputClass} />
+          <FieldError errors={state.errors} name="rtRw" />
+        </FormField>
+        <FormField label="Desa/Kelurahan (ops.)" name="desaKelurahan">
+          <input name="desaKelurahan" className={inputClass} />
+          <FieldError errors={state.errors} name="desaKelurahan" />
+        </FormField>
+        <FormField label="Kecamatan (ops.)" name="kecamatan">
+          <input name="kecamatan" className={inputClass} />
+          <FieldError errors={state.errors} name="kecamatan" />
+        </FormField>
+        <FormField label="Kabupaten/Kota (ops.)" name="kabupatenKota">
+          <input name="kabupatenKota" className={inputClass} />
+          <FieldError errors={state.errors} name="kabupatenKota" />
+        </FormField>
+        <FormField label="Nama mediator (ops.)" name="namaMediator">
+          <input name="namaMediator" className={inputClass} />
+          <FieldError errors={state.errors} name="namaMediator" />
         </FormField>
       </div>
       <button type="submit" disabled={pending} className="mt-4 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50">
