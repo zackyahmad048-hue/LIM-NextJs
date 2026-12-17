@@ -23,7 +23,8 @@ import {
 export type LaporanSafariActor = {
   userId: string
   isPanitiaManager: boolean
-  canDeleteSent: boolean
+  /** Hapus keras laporan (draft maupun terkirim): HANYA OWNER (ADR-019, Owner 17 Des 2026). */
+  canDelete: boolean
   ipAddress?: string
 }
 
@@ -139,9 +140,28 @@ export async function simpanDraft(
   const existing = await repo.findByPanitiaPeriode(jenis, panitia.id, input.periode)
   if (existing) {
     if (existing.status === 'DIKIRIM') {
-      throw new ApiError('CONFLICT', 'Laporan sudah dikirim dan tidak dapat diubah', 409)
+      // Locked: panitia tidak boleh menyentuh laporan terkirim. Pengelola boleh
+      // memperbaiki (CRU) dengan audit before/after.
+      if (!actor.isPanitiaManager) {
+        throw new ApiError('CONFLICT', 'Laporan sudah dikirim dan tidak dapat diubah', 409)
+      }
+      const before = snapshotOf(existing)
+      const updated = await repo.update(
+        jenis,
+        existing.id,
+        fields,
+        auditFor(actor, 'LAPORAN_SAFARI_UPDATED_SENT', {
+          before,
+          after: { ...before, ...fields },
+        }),
+        'DIKIRIM',
+      )
+      if (updated === 0) {
+        throw new ApiError('CONFLICT', 'Laporan sudah dikirim dan tidak dapat diubah', 409)
+      }
+      return getLaporan(repo, jenis, existing.id)
     }
-    const updated = await repo.updateDraft(
+    const updated = await repo.update(
       jenis,
       existing.id,
       fields,
@@ -149,6 +169,7 @@ export async function simpanDraft(
         panitiaSafariDaerahId: panitia.id,
         periode: input.periode,
       }),
+      'DRAFT',
     )
     if (updated === 0) {
       throw new ApiError('CONFLICT', 'Laporan sudah dikirim dan tidak dapat diubah', 409)
@@ -232,9 +253,9 @@ export async function hapusDraft(
   id: string,
 ): Promise<{ id: string }> {
   const row = await getLaporan(repo, jenis, id)
-  if (!actor.isPanitiaManager) {
-    await recordDenied(repo, actor, jenis, id, { reason: 'hapus draft hanya pengelola' })
-    throw new ApiError('FORBIDDEN', 'Hanya pengelola yang dapat menghapus draft laporan', 403)
+  if (!actor.canDelete) {
+    await recordDenied(repo, actor, jenis, id, { reason: 'hapus draft hanya OWNER' })
+    throw new ApiError('FORBIDDEN', 'Hanya OWNER yang dapat menghapus laporan', 403)
   }
   if (row.status === 'DIKIRIM') {
     throw new ApiError('CONFLICT', 'Laporan sudah dikirim; gunakan hapus laporan terkirim', 409)
@@ -268,9 +289,9 @@ export async function hapusTerkirim(
   id: string,
   alasan: string,
 ): Promise<{ id: string }> {
-  if (!actor.canDeleteSent) {
-    await recordDenied(repo, actor, jenis, id, { reason: 'hapus terkirim bukan OWNER/ADMIN_SEKRETARIAT' })
-    throw new ApiError('FORBIDDEN', 'Hanya OWNER atau ADMIN_SEKRETARIAT yang dapat menghapus laporan terkirim', 403)
+  if (!actor.canDelete) {
+    await recordDenied(repo, actor, jenis, id, { reason: 'hapus terkirim hanya OWNER' })
+    throw new ApiError('FORBIDDEN', 'Hanya OWNER yang dapat menghapus laporan terkirim', 403)
   }
   const alasanBersih = alasan.trim()
   if (alasanBersih.length < 10) {

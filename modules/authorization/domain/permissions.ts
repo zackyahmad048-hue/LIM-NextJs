@@ -68,6 +68,8 @@ export function isOwnerOrSekretariat(role: Role): boolean {
   return OWNER_SEKRETARIAT_ROLES.includes(role)
 }
 
+// ADR-019 (Owner 17 Des 2026): hapus keras jurnal & laporan Safari HANYA OWNER
+// (ADMIN_SEKRETARIAT/ADMIN_BIDANG_SAFARI tetap boleh create/read/update).
 export function isOwner(role: Role): boolean {
   return role === 'OWNER'
 }

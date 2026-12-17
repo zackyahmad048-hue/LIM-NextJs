@@ -4,7 +4,7 @@
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
-import { isPanitiaManager, isOwnerOrSekretariat } from '@/modules/authorization/domain/permissions'
+import { isOwner, isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { isJenisLaporanSafari, simpanDraftSchemas } from '@/modules/safari/domain/laporan-safari.schema'
 import { simpanDraft, type LaporanSafariActor } from '@/modules/safari/application/laporan-safari'
 import { PrismaLaporanSafariRepository } from '@/modules/safari/infrastructure/prisma-laporan-safari.repository'
@@ -23,7 +23,7 @@ export async function buildLaporanActor(session: LIMSession): Promise<LaporanSaf
   return {
     userId: session.user.id,
     isPanitiaManager: isPanitiaManager(session.user.role),
-    canDeleteSent: isOwnerOrSekretariat(session.user.role),
+    canDelete: isOwner(session.user.role),
     ipAddress: h.get('x-forwarded-for')?.split(',')[0]?.trim() || undefined,
   }
 }

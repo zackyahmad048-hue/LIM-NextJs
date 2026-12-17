@@ -2,58 +2,85 @@ import Link from 'next/link'
 import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
 import { withModuleGuard, getSession } from '@/lib/auth'
-import { isPanitiaManager, isOwnerOrSekretariat } from '@/modules/authorization/domain/permissions'
-import { listJurnalSafari } from '@/modules/safari/presentation/queries/list-jurnal-safari.query'
+import { isOwner, isPanitiaManager } from '@/modules/authorization/domain/permissions'
+import {
+  listJurnalSafari,
+  parseFilterJurnal,
+  queryStringJurnal,
+  rentangRoster,
+  type JurnalFilterInput,
+} from '@/modules/safari/presentation/queries/list-jurnal-safari.query'
+import { getJurnalSafari } from '@/modules/safari/presentation/queries/get-jurnal-safari.query'
+import { rosterJurnalSafari } from '@/modules/safari/presentation/queries/roster-jurnal-safari.query'
 import { daftarBelumMengisiPage } from '@/modules/safari/presentation/queries/daftar-belum-mengisi.query'
 import { listDelegasiSafariPage } from '@/modules/safari/presentation/queries/list-delegasi-safari.query'
 import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
 import { JurnalForm } from '@/modules/safari/presentation/components/jurnal-form'
 import { JurnalDeleteForm } from '@/modules/safari/presentation/components/jurnal-delete-form'
+import { JurnalTable } from '@/modules/safari/presentation/components/jurnal-table'
+import { JurnalRoster } from '@/modules/safari/presentation/components/jurnal-roster'
+import { JurnalDetail } from '@/modules/safari/presentation/components/jurnal-detail'
 import { ApiError } from '@/lib/api/errors'
 import { hariIniWibUtc } from '@/modules/safari/application/jurnal-safari'
 
 export const instant = false
 
+const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
+
 export default async function SafariJurnalPage({
   searchParams,
 }: {
-  searchParams: Promise<{ edit?: string }>
+  searchParams: Promise<JurnalFilterInput & { edit?: string; jurnal?: string }>
 }) {
   const params = await searchParams
   const session = await getSession()
   const manager = session ? isPanitiaManager(session.user.role) : false
-  const canDelete = session ? isOwnerOrSekretariat(session.user.role) : false
+  const canDelete = session ? isOwner(session.user.role) : false
   const isDelegasi = session?.user.role === 'DELEGASI_SAFARI_DAERAH'
+  const filter = parseFilterJurnal(params)
+  const rosterRange = rentangRoster(filter.dari, filter.sampai)
 
   const data = await withModuleGuard('safari', 'read', async () => {
     const actor = {
       userId: session!.user.id,
       role: session!.user.role,
       isPanitiaManager: manager,
-      canDeleteSent: canDelete,
+      canDelete,
     }
-    const [list, belum, delegasiRows, panitiaRows] = await Promise.all([
-      listJurnalSafari({ page: 1, limit: 50 }),
+    const [list, belum, delegasiRows, panitiaRows, roster, detail] = await Promise.all([
+      listJurnalSafari(filter),
       daftarBelumMengisiPage(actor, hariIniWibUtc()).catch((e: unknown) => {
         if (e instanceof ApiError && e.code === 'FORBIDDEN') return []
         throw e
       }),
       manager && !isDelegasi ? listDelegasiSafariPage({ page: 1, limit: 200 }) : Promise.resolve(null),
-      manager && !isDelegasi
-        ? listPanitiaSafariDaerah({ userId: session!.user.id, isPanitiaManager: true }, { status: 'semua' })
-        : Promise.resolve([]),
+      listPanitiaSafariDaerah({ userId: session!.user.id, isPanitiaManager: manager }, { status: 'semua' }),
+      rosterJurnalSafari({
+        dari: rosterRange.dari,
+        sampai: rosterRange.sampai,
+        delegasiId: filter.delegasiId,
+        panitiaSafariDaerahId: filter.panitiaSafariDaerahId,
+      }),
+      params.jurnal
+        ? getJurnalSafari(params.jurnal).catch((e: unknown) => {
+            if (e instanceof ApiError && e.code === 'NOT_FOUND') return null
+            throw e
+          })
+        : Promise.resolve(null),
     ])
-    return { list, belum, delegasiRows, panitiaRows }
+    return { list, belum, delegasiRows, panitiaRows, roster, detail }
   })
   if (data === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
 
   const rows = data.list.rows
+  const totalHalaman = Math.max(1, Math.ceil(data.list.total / filter.limit))
   const editing = manager && params.edit ? rows.find((r) => r.id === params.edit) : undefined
   const panitiaById = new Map(data.panitiaRows.map((p) => [p.id, p]))
   const delegasiOptions = (data.delegasiRows?.rows ?? []).map((d) => ({
     id: d.id,
     label: `${d.namaLengkap} — ${d.panitiaSafariDaerahId ? (panitiaById.get(d.panitiaSafariDaerahId)?.kodeIndeks ?? 'tanpa panitia') : 'tanpa panitia'}`,
   }))
+  const pilihanPanitia = data.panitiaRows.map((p) => ({ id: p.id, label: `${p.kodeIndeks} — ${p.nama}` }))
 
   return (
     <div className="space-y-8">
@@ -72,6 +99,8 @@ export default async function SafariJurnalPage({
               isDelegasi={false}
             />
           </>
+        ) : data.detail ? (
+          <JurnalDetail row={data.detail} canEdit={manager} />
         ) : (
           <>
             <h2 className="font-medium">Tambah Jurnal</h2>
@@ -98,31 +127,91 @@ export default async function SafariJurnalPage({
       )}
 
       <section className="space-y-3">
-        <h2 className="font-medium">Daftar Jurnal ({data.list.total})</h2>
-        {rows.length === 0 ? <EmptyState title="Belum ada jurnal" /> : (
-          <div className="overflow-x-auto rounded-lg border">
-            <table className="w-full text-sm">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-3">Tanggal</th><th className="p-3">Delegasi</th><th className="p-3">Kultum</th><th className="p-3">Isi Kultum</th><th className="p-3">Aksi</th></tr></thead>
-              <tbody>
-                {rows.map((j) => (
-                  <tr key={j.id} className="border-t">
-                    <td className="p-3">{new Date(j.tanggal).toLocaleDateString('id-ID')}</td>
-                    <td className="p-3 font-mono text-xs">{j.delegasiId}</td>
-                    <td className="p-3">{j.kultumDilaksanakan ? 'Ya' : 'Tidak'}</td>
-                    <td className="p-3">{j.kultumIsi ?? '—'}</td>
-                    <td className="p-3">
-                      <span className="inline-flex items-center gap-2">
-                        {manager && (
-                          <Link href={`/dashboard/safari/jurnal?edit=${j.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Perbaiki</Link>
-                        )}
-                        {canDelete && <JurnalDeleteForm jurnalId={j.id} />}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <h2 className="font-medium">Isian Jurnal ({data.list.total})</h2>
+        <form method="get" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <label className="text-xs text-muted-foreground">
+            Dari tanggal
+            <input type="date" name="dari" defaultValue={params.dari ?? ''} className={inputClass} />
+          </label>
+          <label className="text-xs text-muted-foreground">
+            Sampai tanggal
+            <input type="date" name="sampai" defaultValue={params.sampai ?? ''} className={inputClass} />
+          </label>
+          <label className="text-xs text-muted-foreground">
+            Delegasi
+            <select name="delegasi" defaultValue={params.delegasi ?? ''} className={inputClass}>
+              <option value="">Semua delegasi</option>
+              {delegasiOptions.map((o) => (
+                <option key={o.id} value={o.id}>{o.label}</option>
+              ))}
+            </select>
+          </label>
+          <label className="text-xs text-muted-foreground">
+            Panitia
+            <select name="panitia" defaultValue={params.panitia ?? ''} className={inputClass}>
+              <option value="">Semua panitia</option>
+              {pilihanPanitia.map((o) => (
+                <option key={o.id} value={o.id}>{o.label}</option>
+              ))}
+            </select>
+          </label>
+          <div className="flex items-end gap-2">
+            <button type="submit" className="rounded-md border px-3 py-2 text-sm hover:bg-muted">Filter</button>
+            <Link href="/dashboard/safari/jurnal" className="rounded-md px-3 py-2 text-sm text-primary hover:bg-muted">Reset</Link>
           </div>
+        </form>
+
+        {rows.length === 0 ? <EmptyState title="Belum ada jurnal" /> : (
+          <JurnalTable
+            rows={rows}
+            aksi={(row) => (
+              <span className="inline-flex items-center gap-2">
+                <Link href={`/dashboard/safari/jurnal?jurnal=${row.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Lihat</Link>
+                {manager && (
+                  <Link href={`/dashboard/safari/jurnal?edit=${row.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Perbaiki</Link>
+                )}
+                {canDelete && <JurnalDeleteForm jurnalId={row.id} />}
+              </span>
+            )}
+          />
+        )}
+
+        {totalHalaman > 1 && (
+          <nav className="flex items-center justify-between text-sm">
+            <span className="text-muted-foreground">
+              Halaman {filter.page} dari {totalHalaman} ({data.list.total} jurnal)
+            </span>
+            <span className="inline-flex items-center gap-2">
+              {filter.page > 1 && (
+                <Link
+                  href={`/dashboard/safari/jurnal?${queryStringJurnal(params, { page: String(filter.page - 1) })}`}
+                  className="rounded-md border px-3 py-1 hover:bg-muted"
+                >
+                  Sebelumnya
+                </Link>
+              )}
+              {filter.page < totalHalaman && (
+                <Link
+                  href={`/dashboard/safari/jurnal?${queryStringJurnal(params, { page: String(filter.page + 1) })}`}
+                  className="rounded-md border px-3 py-1 hover:bg-muted"
+                >
+                  Berikutnya
+                </Link>
+              )}
+            </span>
+          </nav>
+        )}
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-medium">Roster Pengisian Jurnal</h2>
+        <p className="text-xs text-muted-foreground">
+          Kolom = tanggal jurnal Ramadan yang sah. Sel &ldquo;Sudah&rdquo; membuka jurnal.
+        </p>
+        {data.roster.length === 0 ? (
+          <EmptyState title="Belum ada delegasi aktif" description="Tidak ada delegasi aktif dalam cakupan Anda." />
+        ) : (
+          <JurnalRoster rows={data.roster} tanggal={rosterRange.tanggal} />
         )}
       </section>
     </div>

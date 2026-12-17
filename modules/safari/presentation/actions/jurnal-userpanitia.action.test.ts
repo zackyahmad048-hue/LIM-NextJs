@@ -40,6 +40,8 @@ function jurnalForm() {
   fd.append('tanggal', '2026-02-20')
   fd.append('kultumDilaksanakan', 'on')
   fd.append('kultumIsi', 'Kultum subuh')
+  fd.append('kendalaCatatan', '-')
+  fd.append('catatanUmum', 'Catatan harian')
   return fd
 }
 

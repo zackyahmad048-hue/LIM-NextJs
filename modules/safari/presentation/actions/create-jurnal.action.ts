@@ -4,7 +4,7 @@
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
-import { isPanitiaManager, isOwnerOrSekretariat } from '@/modules/authorization/domain/permissions'
+import { isOwner, isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { kirimJurnalSchema } from '@/modules/safari/domain/jurnal-safari.schema'
 import { kirimJurnal } from '@/modules/safari/application/jurnal-safari'
 import { PrismaJurnalSafariRepository } from '@/modules/safari/infrastructure/prisma-jurnal-safari.repository'
@@ -15,8 +15,8 @@ import { ApiError } from '@/lib/api/errors'
 
 const repo = new PrismaJurnalSafariRepository()
 
-const BOOLEAN_FIELDS = ['kultumDilaksanakan','muasyarohDilaksanakan','imamSubuh','imamDzuhur','imamAshar','imamMaghrib','imamIsya','imamTarawihDilaksanakan','mengajarTpqDilaksanakan','ngajiKupingDilaksanakan','kuliahSubuhDilaksanakan','ziarahMakamDilaksanakan','baktiSosialDilaksanakan','adaKendala']
-const INT_FIELDS = ['kultumJumlahJamaah','jumlahSantriTpq','kulsubJumlahJamaah']
+const BOOLEAN_FIELDS = ['kultumDilaksanakan','muasyarohDilaksanakan','imamSubuh','imamDzuhur','imamAshar','imamMaghrib','imamIsya','imamTarawihDilaksanakan','mengajarTpqDilaksanakan','ngajiKupingDilaksanakan','kuliahSubuhDilaksanakan','ziarahMakamDilaksanakan','baktiSosialDilaksanakan']
+const INT_FIELDS = ['jumlahSantriTpq']
 
 export async function createJurnalAction(formData: FormData): Promise<ActionResult<JurnalHarianSafariRecord>> {
   const raw = Object.fromEntries(formData)
@@ -42,7 +42,7 @@ export async function createJurnalAction(formData: FormData): Promise<ActionResu
         userId: session.user.id,
         role: session.user.role,
         isPanitiaManager: isPanitiaManager(session.user.role),
-        canDeleteSent: isOwnerOrSekretariat(session.user.role),
+        canDelete: isOwner(session.user.role),
         ipAddress,
       }, parsed.data)
       revalidatePath('/dashboard/safari/jurnal', 'page')

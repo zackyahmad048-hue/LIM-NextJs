@@ -6,6 +6,7 @@ import {
   kirimJurnal,
   normalisasiTanggalUtc,
   perbaikiJurnal,
+  rosterJurnal,
   type JurnalActor,
 } from './jurnal-safari'
 import type {
@@ -20,11 +21,11 @@ import { ApiError } from '@/lib/api/errors'
 // Rentang Ramadan terverifikasi data kalender (1447H ~ Feb-Mar 2026).
 const RAMADAN = new Date(2026, 1, 20)
 
-const MGR: JurnalActor = { userId: 'mgr', role: 'OWNER', isPanitiaManager: true, canDeleteSent: true }
-const ABS: JurnalActor = { userId: 'abs', role: 'ADMIN_BIDANG_SAFARI', isPanitiaManager: true, canDeleteSent: false }
-const DELEGASI: JurnalActor = { userId: 'user-d1', role: 'DELEGASI_SAFARI_DAERAH', isPanitiaManager: false, canDeleteSent: false }
-const PANITIA: JurnalActor = { userId: 'panitia-user', role: 'PANITIA_SAFARI_DAERAH', isPanitiaManager: false, canDeleteSent: false }
-const PW: JurnalActor = { userId: 'pw-user', role: 'PW', isPanitiaManager: false, canDeleteSent: false }
+const MGR: JurnalActor = { userId: 'mgr', role: 'OWNER', isPanitiaManager: true, canDelete: true }
+const ABS: JurnalActor = { userId: 'abs', role: 'ADMIN_BIDANG_SAFARI', isPanitiaManager: true, canDelete: false }
+const DELEGASI: JurnalActor = { userId: 'user-d1', role: 'DELEGASI_SAFARI_DAERAH', isPanitiaManager: false, canDelete: false }
+const PANITIA: JurnalActor = { userId: 'panitia-user', role: 'PANITIA_SAFARI_DAERAH', isPanitiaManager: false, canDelete: false }
+const PW: JurnalActor = { userId: 'pw-user', role: 'PW', isPanitiaManager: false, canDelete: false }
 
 function delegasi(partial: Partial<DelegasiRingkas> & { id: string }): DelegasiRingkas {
   return { userId: 'user-d1', panitiaSafariDaerahId: 'pan1', namaLengkap: 'Delegasi 1', status: 'AKTIF', deletedAt: null, ...partial }
@@ -42,7 +43,7 @@ function fakeRepo(delegasis: DelegasiRingkas[] = [delegasi({ id: 'd1' }), delega
       const row = {
         id: `j${++seq}`, delegasiId: data.delegasiId, tanggal: data.tanggal,
         kultumDilaksanakan: data.kultumDilaksanakan ?? false, kultumIsi: data.kultumIsi ?? null,
-        kultumJumlahJamaah: data.kultumJumlahJamaah ?? null, kultumCatatan: data.kultumCatatan ?? null,
+        kultumJumlahJamaah: null, kultumCatatan: null,
         muasyarohDilaksanakan: data.muasyarohDilaksanakan ?? false, muasyarohCatatan: data.muasyarohCatatan ?? null,
         imamSubuh: data.imamSubuh ?? false, imamDzuhur: data.imamDzuhur ?? false, imamAshar: data.imamAshar ?? false,
         imamMaghrib: data.imamMaghrib ?? false, imamIsya: data.imamIsya ?? false,
@@ -50,7 +51,7 @@ function fakeRepo(delegasis: DelegasiRingkas[] = [delegasi({ id: 'd1' }), delega
         mengajarTpqDilaksanakan: data.mengajarTpqDilaksanakan ?? false, jumlahSantriTpq: data.jumlahSantriTpq ?? null, pelajaranTpq: data.pelajaranTpq ?? null,
         ngajiKupingDilaksanakan: data.ngajiKupingDilaksanakan ?? false, ngajiKupingMateri: data.ngajiKupingMateri ?? null,
         kuliahSubuhDilaksanakan: data.kuliahSubuhDilaksanakan ?? false, kulsubIsi: data.kulsubIsi ?? null,
-        kulsubJumlahJamaah: data.kulsubJumlahJamaah ?? null, kulsubCatatan: data.kulsubCatatan ?? null,
+        kulsubJumlahJamaah: null, kulsubCatatan: null,
         ziarahMakamDilaksanakan: data.ziarahMakamDilaksanakan ?? false, ziarahCatatan: data.ziarahCatatan ?? null,
         baktiSosialDilaksanakan: data.baktiSosialDilaksanakan ?? false, baktiSosialCatatan: data.baktiSosialCatatan ?? null,
         kegiatanPositifLain: data.kegiatanPositifLain ?? null, adaKendala: data.adaKendala ?? false,
@@ -72,7 +73,32 @@ function fakeRepo(delegasis: DelegasiRingkas[] = [delegasi({ id: 'd1' }), delega
       audits.push({ ...audit, entityId: id })
       store.delete(id)
     },
-    list: async () => ({ rows: [...store.values()], total: store.size }),
+    list: async () => ({
+      rows: [...store.values()].map((r) => ({
+        ...r,
+        delegasiNama: delegasis.find((d) => d.id === r.delegasiId)?.namaLengkap ?? r.delegasiId,
+      })),
+      total: store.size,
+    }),
+    listRoster: async (filter) =>
+      delegasis
+        .filter((d) => d.status === 'AKTIF' && !d.deletedAt)
+        .filter((d) => !filter.panitiaSafariDaerahId || d.panitiaSafariDaerahId === filter.panitiaSafariDaerahId)
+        .filter((d) => !filter.delegasiId || d.id === filter.delegasiId)
+        .map((d) => {
+          const jurnal: Record<string, string> = {}
+          for (const row of store.values()) {
+            if (row.delegasiId !== d.id) continue
+            if (row.tanggal < filter.dari || row.tanggal > filter.sampai) continue
+            jurnal[row.tanggal.toISOString().slice(0, 10)] = row.id
+          }
+          return {
+            delegasiId: d.id,
+            namaLengkap: d.namaLengkap,
+            panitiaSafariDaerahId: d.panitiaSafariDaerahId,
+            jurnal,
+          }
+        }),
     findDelegasiById: async (id) => delegasis.find((d) => d.id === id) ?? null,
     findDelegasiByUserId: async (userId) => delegasis.find((d) => d.userId === userId && d.status === 'AKTIF') ?? null,
     findPanitiaIdByUserId: async (userId) => (userId === 'panitia-user' ? 'pan1' : null),
@@ -93,10 +119,10 @@ function baseInput(partial: Partial<KirimJurnalInput> = {}): KirimJurnalInput {
     kultumDilaksanakan: true, kultumIsi: 'Kultum', muasyarohDilaksanakan: false,
     imamSubuh: true, imamDzuhur: true, imamAshar: true, imamMaghrib: true, imamIsya: true,
     imamTarawihDilaksanakan: false, mengajarTpqDilaksanakan: false, ngajiKupingDilaksanakan: false,
-    kuliahSubuhDilaksanakan: false, ziarahMakamDilaksanakan: false, baktiSosialDilaksanakan: false,
-    adaKendala: false,
+    kuliahSubuhDilaksanakan: false, ziarahMakamDilaksanakan: false,
+    kendalaCatatan: '-', catatanUmum: 'Catatan harian',
     ...partial,
-  }
+  } as KirimJurnalInput
 }
 
 describe('kirimJurnal', () => {
@@ -126,8 +152,15 @@ describe('kirimJurnal', () => {
     expect(store.size).toBe(1)
   })
 
-  it('delegasi ditolak untuk tanggal masa depan', async () => {
+  it('adaKendala diturunkan dari teks kendala saat kirim', async () => {
     const { repo } = fakeRepo()
+    const ada = await kirimJurnal(repo, DELEGASI, baseInput({ kendalaCatatan: 'Hujan deras' }))
+    expect(ada.adaKendala).toBe(true)
+    const tidak = await kirimJurnal(repo, MGR, baseInput({ delegasiId: 'd2', kendalaCatatan: '-' }))
+    expect(tidak.adaKendala).toBe(false)
+  })
+
+  it('delegasi ditolak untuk tanggal masa depan', async () => {    const { repo } = fakeRepo()
     const future = new Date(Date.now() + 3 * 86_400_000)
     // Di luar rentang Ramadan pun VALIDATION_ERROR; khusus masa depan dicek setelah rentang bila dalam rentang.
     await expect(kirimJurnal(repo, DELEGASI, baseInput({ tanggal: future }))).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
@@ -152,7 +185,7 @@ describe('perbaikiJurnal', () => {
 })
 
 describe('hapusJurnal', () => {
-  it('ADMIN_BIDANG_SAFARI tidak boleh hapus (canDeleteSent=false)', async () => {
+  it('ADMIN_BIDANG_SAFARI tidak boleh hapus (canDelete=false)', async () => {
     const { repo } = fakeRepo()
     const row = await kirimJurnal(repo, MGR, baseInput({ delegasiId: 'd1' }))
     await expect(hapusJurnal(repo, ABS, row.id, { alasan: 'salah tanggal jurnal' })).rejects.toMatchObject({ code: 'FORBIDDEN' })
@@ -176,12 +209,13 @@ describe('hapusJurnal', () => {
 })
 
 describe('perbaikiJurnal konsistensi (merge lama+input)', () => {
-  it('adaKendala=true tanpa kendalaCatatan ditolak', async () => {
+  it('adaKendala diturunkan dari teks kendala (tanda hubung atau "tidak ada" berarti tidak ada kendala)', async () => {
     const { repo } = fakeRepo()
     const row = await kirimJurnal(repo, DELEGASI, baseInput())
-    await expect(perbaikiJurnal(repo, MGR, row.id, { adaKendala: true })).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
-    await expect(perbaikiJurnal(repo, MGR, row.id, { adaKendala: true, kendalaCatatan: 'Hujan deras' }))
+    await expect(perbaikiJurnal(repo, MGR, row.id, { kendalaCatatan: 'Hujan deras' }))
       .resolves.toMatchObject({ adaKendala: true })
+    await expect(perbaikiJurnal(repo, MGR, row.id, { kendalaCatatan: 'tidak ada' }))
+      .resolves.toMatchObject({ adaKendala: false })
   })
 
   it('kultumDilaksanakan=true tanpa kultumIsi ditolak', async () => {
@@ -190,11 +224,15 @@ describe('perbaikiJurnal konsistensi (merge lama+input)', () => {
     await expect(perbaikiJurnal(repo, MGR, row.id, { kultumDilaksanakan: true })).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
   })
 
-  it('mengosongkan catatanUmum berhasil (null/\'\' -> NULL)', async () => {
+  it('kendala dan catatan wajib diisi (dikosongkan ditolak)', async () => {
     const { repo } = fakeRepo()
     const row = await kirimJurnal(repo, DELEGASI, baseInput({ catatanUmum: 'isi lama' }))
-    const fixed = await perbaikiJurnal(repo, MGR, row.id, { catatanUmum: '' })
-    expect(fixed.catatanUmum).toBeNull()
+    await expect(perbaikiJurnal(repo, MGR, row.id, { catatanUmum: '' })).rejects.toMatchObject({
+      code: 'VALIDATION_ERROR',
+    })
+    await expect(perbaikiJurnal(repo, MGR, row.id, { kendalaCatatan: '' })).rejects.toMatchObject({
+      code: 'VALIDATION_ERROR',
+    })
   })
 
   it('melepas centang kegiatan juga mengosongkan isi turunannya', async () => {
@@ -208,6 +246,33 @@ describe('perbaikiJurnal konsistensi (merge lama+input)', () => {
     expect(fixed.mengajarTpqDilaksanakan).toBe(false)
     expect(fixed.pelajaranTpq).toBeNull()
     expect(fixed.jumlahSantriTpq).toBeNull()
+  })
+})
+
+describe('rosterJurnal', () => {
+  it('baris = delegasi aktif, sel terisi menandai tanggal yang sudah diisi', async () => {
+    const { repo } = fakeRepo()
+    await kirimJurnal(repo, DELEGASI, baseInput({ delegasiId: 'd1', tanggal: new Date(Date.UTC(2026, 1, 20)) }))
+    const roster = await rosterJurnal(repo, {
+      dari: new Date(Date.UTC(2026, 1, 19)),
+      sampai: new Date(Date.UTC(2026, 1, 21)),
+    })
+    const d1 = roster.find((r) => r.delegasiId === 'd1')
+    const d2 = roster.find((r) => r.delegasiId === 'd2')
+    expect(d1?.jurnal['2026-02-20']).toBeTruthy()
+    expect(d2?.jurnal['2026-02-20']).toBeUndefined()
+  })
+
+  it('delegasi nonaktif tidak masuk roster', async () => {
+    const { repo } = fakeRepo([
+      delegasi({ id: 'd1' }),
+      delegasi({ id: 'd3', status: 'GUGUR', namaLengkap: 'Delegasi 3' }),
+    ])
+    const roster = await rosterJurnal(repo, {
+      dari: new Date(Date.UTC(2026, 1, 19)),
+      sampai: new Date(Date.UTC(2026, 1, 21)),
+    })
+    expect(roster.map((r) => r.delegasiId)).toEqual(['d1'])
   })
 })
 

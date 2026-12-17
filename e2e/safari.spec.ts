@@ -177,27 +177,50 @@ test.describe('Safari Jurnal (Delegasi & Pengelola)', () => {
     await pastikanDelegasi(user.id)
     await hapusJurnalPada(user.id, TANGGAL_JURNAL)
 
+    // Form jurnal (rancangan Owner 17 Des 2026): Kendala + Catatan wajib diisi.
+    async function isiFormJurnal(jumlahSantri: string, pelajaran: string) {
+      await page.locator('input[name="tanggal"]').fill(TANGGAL_JURNAL)
+      await page.locator('input[name="mengajarTpqDilaksanakan"]').check()
+      await page.locator('input[name="jumlahSantriTpq"]').fill(jumlahSantri)
+      await page.locator('textarea[name="pelajaranTpq"]').fill(pelajaran)
+      await page.locator('textarea[name="kendalaCatatan"]').fill('-')
+      await page.locator('textarea[name="catatanUmum"]').fill('Catatan harian E2E')
+    }
+
     await login(page, delegasiEmail!, delegasiPassword!)
     await page.goto('/dashboard/safari/jurnal')
     await expect(page.getByRole('heading', { name: 'Safari Ramadan: Jurnal Harian' })).toBeVisible()
 
-    await page.locator('input[name="tanggal"]').fill(TANGGAL_JURNAL)
-    await page.locator('input[name="mengajarTpqDilaksanakan"]').check()
-    await page.locator('input[name="jumlahSantriTpq"]').fill('15')
-    await page.locator('textarea[name="pelajaranTpq"]').fill('Hafalan juz 30')
+    await isiFormJurnal('15', 'Hafalan juz 30')
     await page.getByRole('button', { name: 'Kirim Jurnal' }).click()
     await expect(page.getByText('Berhasil disimpan.')).toBeVisible({ timeout: 20_000 })
 
     // Jurnal kedua pada tanggal sama -> CONFLICT.
-    await page.locator('input[name="tanggal"]').fill(TANGGAL_JURNAL)
-    await page.locator('input[name="mengajarTpqDilaksanakan"]').check()
-    await page.locator('input[name="jumlahSantriTpq"]').fill('20')
-    await page.locator('textarea[name="pelajaranTpq"]').fill('Hafalan juz 29')
+    await isiFormJurnal('20', 'Hafalan juz 29')
     await page.getByRole('button', { name: 'Kirim Jurnal' }).click()
     await expect(page.getByText('Jurnal tanggal ini sudah terkirim')).toBeVisible({ timeout: 20_000 })
 
     // Delegasi tidak boleh memperbaiki jurnal.
     await expect(page.getByRole('link', { name: 'Perbaiki' })).toHaveCount(0)
+  })
+
+  test('pengelola: tabel isian + roster jurnal tampil dan sel roster membuka jurnal', async ({ page }) => {
+    await login(page, ownerEmail!, ownerPassword!)
+    await page.goto('/dashboard/safari/jurnal')
+    await expect(page.getByRole('heading', { name: /Isian Jurnal/i })).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByRole('heading', { name: /Roster Pengisian Jurnal/i })).toBeVisible()
+
+    // Filter tanggal pada URL (query GET).
+    await page.locator('input[name="dari"]').fill(TANGGAL_JURNAL)
+    await page.locator('input[name="sampai"]').fill(TANGGAL_JURNAL)
+    await page.getByRole('button', { name: 'Filter' }).click()
+    await expect(page).toHaveURL(/dari=2026-02-20/)
+
+    // Sel roster "Sudah" membuka detail jurnal.
+    const sudah = page.getByRole('link', { name: 'Sudah' }).first()
+    if ((await sudah.count()) === 0) test.skip(true, 'Belum ada jurnal terisi di DB (butuh fixture)')
+    await sudah.click()
+    await expect(page.getByRole('heading', { name: /^Jurnal / })).toBeVisible({ timeout: 20_000 })
   })
 
   test('pengelola: dapat membuka form perbaiki jurnal', async ({ page }) => {

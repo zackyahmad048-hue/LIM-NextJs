@@ -3,10 +3,12 @@
 import { prisma } from '@/lib/prisma'
 import { ApiError } from '@/lib/api/errors'
 import type {
+  JurnalRosterFilter,
+  JurnalRosterRow,
   JurnalSafariAuditDraft,
   JurnalSafariRepository,
 } from '@/modules/safari/domain/jurnal-safari.repository'
-import type { PerbaikiJurnalInput } from '@/modules/safari/domain/jurnal-safari.schema'
+import type { PerbaikiJurnalData } from '@/modules/safari/domain/jurnal-safari.schema'
 
 const ENTITY = 'JurnalHarianSafari'
 
@@ -57,7 +59,7 @@ export class PrismaJurnalSafariRepository implements JurnalSafariRepository {
     return prisma.jurnalHarianSafari.findUnique({ where: { id } })
   }
 
-  async update(id: string, fields: PerbaikiJurnalInput, audit: JurnalSafariAuditDraft) {
+  async update(id: string, fields: PerbaikiJurnalData, audit: JurnalSafariAuditDraft) {
     return prisma.$transaction(async (tx) => {
       const result = await tx.jurnalHarianSafari.updateMany({
         where: { id },
@@ -91,21 +93,70 @@ export class PrismaJurnalSafariRepository implements JurnalSafariRepository {
     })
   }
 
-  async list(filter: { dari?: Date; sampai?: Date; delegasiId?: string; page: number; limit: number }) {
+  async list(filter: {
+    dari?: Date
+    sampai?: Date
+    delegasiId?: string
+    panitiaSafariDaerahId?: string
+    page: number
+    limit: number
+  }) {
     const where: Record<string, unknown> = { deletedAt: null }
     if (filter.dari) where.tanggal = { ...(where.tanggal as object | undefined), gte: filter.dari }
     if (filter.sampai) where.tanggal = { ...(where.tanggal as object | undefined), lte: filter.sampai }
     if (filter.delegasiId) where.delegasiId = filter.delegasiId
+    if (filter.panitiaSafariDaerahId) {
+      where.delegasi = { panitiaSafariDaerahId: filter.panitiaSafariDaerahId }
+    }
     const [rows, total] = await Promise.all([
       prisma.jurnalHarianSafari.findMany({
         where,
         orderBy: [{ tanggal: 'desc' }],
         skip: (filter.page - 1) * filter.limit,
         take: filter.limit,
+        include: { delegasi: { select: { namaLengkap: true } } },
       }),
       prisma.jurnalHarianSafari.count({ where }),
     ])
-    return { rows, total }
+    return {
+      rows: rows.map((r) => ({
+        ...r,
+        delegasiNama: r.delegasi.namaLengkap,
+      })),
+      total,
+    }
+  }
+
+  async listRoster(filter: JurnalRosterFilter): Promise<JurnalRosterRow[]> {
+    // Satu query: delegasi aktif + jurnal pada rentang tanggal (tanpa N+1).
+    const rows = await prisma.delegasiSafari.findMany({
+      where: {
+        status: 'AKTIF',
+        deletedAt: null,
+        ...(filter.panitiaSafariDaerahId ? { panitiaSafariDaerahId: filter.panitiaSafariDaerahId } : {}),
+        ...(filter.delegasiId ? { id: filter.delegasiId } : {}),
+      },
+      select: {
+        id: true,
+        namaLengkap: true,
+        panitiaSafariDaerahId: true,
+        jurnalHarian: {
+          where: { deletedAt: null, tanggal: { gte: filter.dari, lte: filter.sampai } },
+          select: { id: true, tanggal: true },
+        },
+      },
+      orderBy: { namaLengkap: 'asc' },
+    })
+    return rows.map((r) => {
+      const jurnal: Record<string, string> = {}
+      for (const j of r.jurnalHarian) jurnal[j.tanggal.toISOString().slice(0, 10)] = j.id
+      return {
+        delegasiId: r.id,
+        namaLengkap: r.namaLengkap,
+        panitiaSafariDaerahId: r.panitiaSafariDaerahId,
+        jurnal,
+      }
+    })
   }
 
   async findDelegasiById(id: string) {

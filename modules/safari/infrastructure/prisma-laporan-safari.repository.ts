@@ -15,6 +15,7 @@ import {
   type JenisLaporanSafari,
   type LaporanFieldValues,
   type LaporanSafariRow,
+  type LaporanSafariStatus,
 } from '@/modules/safari/domain/laporan-safari.types'
 
 type RowRecord = Record<string, unknown>
@@ -147,10 +148,16 @@ export class PrismaLaporanSafariRepository implements LaporanSafariRepository {
     }
   }
 
-  async updateDraft(jenis: JenisLaporanSafari, id: string, fields: LaporanFieldValues, audit: LaporanSafariAuditDraft) {
+  async update(
+    jenis: JenisLaporanSafari,
+    id: string,
+    fields: LaporanFieldValues,
+    audit: LaporanSafariAuditDraft,
+    status: LaporanSafariStatus,
+  ) {
     return prisma.$transaction(async (tx) => {
       const result = await delegatesOf(tx as unknown as typeof prisma)[jenis].updateMany({
-        where: { id, status: 'DRAFT', deletedAt: null },
+        where: { id, status, deletedAt: null },
         data: fieldData(jenis, fields),
       })
       if (result.count > 0) {

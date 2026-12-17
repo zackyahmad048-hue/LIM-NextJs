@@ -3,7 +3,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
-import { isOwnerOrSekretariat } from '@/modules/authorization/domain/permissions'
+import { isOwner } from '@/modules/authorization/domain/permissions'
 import { hapusTerkirimSchema, isJenisLaporanSafari } from '@/modules/safari/domain/laporan-safari.schema'
 import { hapusTerkirim } from '@/modules/safari/application/laporan-safari'
 import { PrismaLaporanSafariRepository } from '@/modules/safari/infrastructure/prisma-laporan-safari.repository'
@@ -35,20 +35,20 @@ export async function deleteLaporanSafariSentAction(
     return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul safari.', code: 'FORBIDDEN' }
   }
 
-  // Re-check di action (selain di use case): hanya OWNER/ADMIN_SEKRETARIAT.
-  if (!isOwnerOrSekretariat(session.user.role)) {
+  // Re-check di action (selain di use case): hapus laporan terkirim hanya OWNER.
+  if (!isOwner(session.user.role)) {
     try {
       await repo.recordAudit({
         userId: session.user.id,
         action: 'ACCESS_DENIED',
         entity: `LaporanSafari${jenis}`,
         entityId: parsed.data.id,
-        metadata: { reason: 'hapus terkirim bukan OWNER/ADMIN_SEKRETARIAT' },
+        metadata: { reason: 'hapus terkirim hanya OWNER' },
       })
     } catch {
       // Audit penolakan bersifat best-effort.
     }
-    return { success: false, error: 'Forbidden: Hanya OWNER atau ADMIN_SEKRETARIAT yang dapat menghapus laporan terkirim.', code: 'FORBIDDEN' }
+    return { success: false, error: 'Forbidden: Hanya OWNER yang dapat menghapus laporan terkirim.', code: 'FORBIDDEN' }
   }
 
   return runWithSessionTenant(session, async () => {

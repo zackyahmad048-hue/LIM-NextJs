@@ -42,6 +42,7 @@ const DG1 = 'rls_verify_delegasi_a'     // unitId U1, userId USER_A
 const JR1 = 'rls_verify_jurnal_a'       // delegasi DG1 (user USER_A)
 const JR2 = 'rls_verify_jurnal_b'       // delegasi DG2 (panitia PAN1, user USER_B)
 const ABS = 'rls_verify_abs_user'       // role ADMIN_BIDANG_SAFARI (pengelola, bukan owner-sekretariat)
+const SEK = 'rls_verify_sek_user'       // role ADMIN_SEKRETARIAT (CRU, bukan OWNER)
 // Panitia (ADR-018 PR-4): hierarki unit uji P0(PP) -> P1(PW) -> P2/P3(PC)
 const P0 = 'rls_verify_panitia_pp'
 const P1 = 'rls_verify_panitia_pw'
@@ -207,7 +208,8 @@ async function main() {
         (${PC2U}, 'rls-verify-pc2@test.invalid', 'RLS PC2', 'PC', 'ORGANIZATIONAL', now()),
         (${PANU}, 'rls-verify-panitia@test.invalid', 'RLS Panitia', 'PANITIA_SAFARI_DAERAH', 'PERSONAL', now()),
         (${PANU2}, 'rls-verify-panitia2@test.invalid', 'RLS Panitia 2', 'PANITIA_SAFARI_DAERAH', 'PERSONAL', now()),
-        (${ABS}, 'rls-verify-abs@test.invalid', 'RLS ABS', 'ADMIN_BIDANG_SAFARI', 'PERSONAL', now())`
+        (${ABS}, 'rls-verify-abs@test.invalid', 'RLS ABS', 'ADMIN_BIDANG_SAFARI', 'PERSONAL', now()),
+        (${SEK}, 'rls-verify-sek@test.invalid', 'RLS SEK', 'ADMIN_SEKRETARIAT', 'PERSONAL', now())`
       await tx.$executeRaw`INSERT INTO "UnitOrganisasi"(id, "namaUnit", "levelCode", "parentId", "updatedAt") VALUES
         (${P0}, 'RLS PP', 'RLS_TEST_PP', NULL, now()),
         (${P1}, 'RLS PW', 'RLS_TEST_PW', ${P0}, now()),
@@ -294,6 +296,10 @@ async function main() {
       check('USERPANITIA: mapped user sees own', await visibleUserPanitia(tx, PANU), [UP1])
       check('USERPANITIA: other user sees none', await visibleUserPanitia(tx, PC1U), [])
       check('LAPORAN1: panitia acct mapped sees own', await visibleLaporan1(tx, PANU), [LAP1])
+      // Delegasi boleh membaca laporan panitianya (ADR-019, Owner 17 Des 2026).
+      check('LAPORAN1: delegasi sees report of own committee', await visibleLaporan1(tx, USER_B), [LAP1])
+      check('LAPORAN1: delegasi sees report of own committee (committee 2)', await visibleLaporan1(tx, USER_C), [LAP2])
+      check('LAPORAN1: delegasi cannot see report of other committee', (await visibleLaporan1(tx, USER_C)).includes(LAP1), false)
       check('BASECAMP: panitia acct sees own + legacy', await visibleBasecamp(tx, PANU), [BC2, BC1])
       check('BASECAMP: other panitia acct sees no BC1', (await visibleBasecamp(tx, PANU2)).includes(BC1), false)
       check('BASECAMP: legacy row visible to UNIT scope', (await visibleBasecamp(tx, PC2U)).includes(BC2), true)
@@ -469,18 +475,55 @@ async function main() {
       const lapSentUpdate = await tx.$executeRaw`UPDATE "LaporanSafariI" SET "jumlahDelegasiWajib" = 5 WHERE id = ${LAP1}`
       check('LAPORAN1: sent report cannot be updated by panitia', lapSentUpdate, 0)
 
-      // Setelah DIKIRIM: UPDATE oleh pengelola juga 0 baris (policy USING status DRAFT;
-      // trigger BEFORE UPDATE adalah pengaman tambahan untuk jalur bypass — tidak tercapai via policy).
+      // Setelah DIKIRIM: pengelola boleh memperbaiki (CRU) -> 1 baris terpengaruh.
       await setScope(tx, 'PUSAT', null, MGR)
-      const lapMgrUpdateSent = await tx.$executeRaw`UPDATE "LaporanSafariI" SET periode = 'hack' WHERE id = ${LAP1}`
-      check('LAPORAN1: sent report cannot be updated by manager', lapMgrUpdateSent, 0)
-      const lapMgrSoftDeleteSent = await tx.$executeRaw`UPDATE "LaporanSafariI" SET "deletedAt" = now() WHERE id = ${LAP1}`
-      check('LAPORAN1: sent report cannot be soft-deleted by manager', lapMgrSoftDeleteSent, 0)
+      const lapMgrUpdateSent = await tx.$executeRaw`UPDATE "LaporanSafariI" SET "jumlahDelegasiWajib" = 7 WHERE id = ${LAP1}`
+      check('LAPORAN1: manager can update sent report', lapMgrUpdateSent, 1)
+
+      // Periode terkunci walau pengelola (trigger).
+      await tx.$executeRaw`SAVEPOINT sp_lap_periode`
+      const lapPeriode = await tx.$executeRaw`UPDATE "LaporanSafariI" SET periode = 'hack' WHERE id = ${LAP1}`
+        .then((n) => `updated:${n}`, (error: unknown) => {
+          const code = (error as { meta?: { code?: string } })?.meta?.code
+          if (code === 'P0001') return 'locked-denied'
+          throw error
+        })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_periode`
+      check('LAPORAN1: periode locked even for manager', lapPeriode, 'locked-denied')
+
+      // Status DIKIRIM tidak boleh kembali ke DRAFT (trigger).
+      await tx.$executeRaw`SAVEPOINT sp_lap_draft`
+      const lapBackDraft = await tx.$executeRaw`UPDATE "LaporanSafariI" SET status = 'DRAFT' WHERE id = ${LAP1}`
+        .then((n) => `updated:${n}`, (error: unknown) => {
+          const code = (error as { meta?: { code?: string } })?.meta?.code
+          if (code === 'P0001') return 'locked-denied'
+          throw error
+        })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_draft`
+      check('LAPORAN1: sent report cannot return to DRAFT', lapBackDraft, 'locked-denied')
+
+      // Soft delete laporan hanya OWNER: ADMIN_BIDANG_SAFARI ditolak.
+      await setScope(tx, 'UNIT', null, ABS)
+      await tx.$executeRaw`SAVEPOINT sp_lap_abs_softdel`
+      const lapAbsSoftDelete = await tx.$executeRaw`UPDATE "LaporanSafariI" SET "deletedAt" = now() WHERE id = ${LAP1}`
+        .then((n) => `updated:${n}`, (error: unknown) => {
+          const code = (error as { meta?: { code?: string } })?.meta?.code
+          if (code === 'P0001' || code === '42501') return 'denied'
+          throw error
+        })
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_abs_softdel`
+      check('LAPORAN1: ADMIN_BIDANG_SAFARI cannot soft-delete report', lapAbsSoftDelete, 'denied')
 
       // ADMIN_BIDANG_SAFARI tidak boleh DELETE laporan DIKIRIM.
-      await setScope(tx, 'UNIT', null, ABS)
       const lapAbsDeleteSent = await tx.$executeRaw`DELETE FROM "LaporanSafariI" WHERE id = ${LAP1}`
       check('LAPORAN1: ADMIN_BIDANG_SAFARI cannot delete DIKIRIM', lapAbsDeleteSent, 0)
+
+      // ADMIN_SEKRETARIAT (CRU, bukan OWNER): boleh memperbaiki, tidak boleh menghapus.
+      await setScope(tx, 'UNIT', null, SEK)
+      const lapSekUpdateSent = await tx.$executeRaw`UPDATE "LaporanSafariI" SET "jumlahDelegasiNonWajib" = 2 WHERE id = ${LAP1}`
+      check('LAPORAN1: ADMIN_SEKRETARIAT can update sent report', lapSekUpdateSent, 1)
+      const lapSekDeleteSent = await tx.$executeRaw`DELETE FROM "LaporanSafariI" WHERE id = ${LAP1}`
+      check('LAPORAN1: ADMIN_SEKRETARIAT cannot delete DIKIRIM', lapSekDeleteSent, 0)
 
       // OWNER (safari_is_owner_sekretariat) boleh hard DELETE laporan DIKIRIM, lalu panitia isi ulang.
       await setScope(tx, 'PUSAT', null, MGR)
@@ -494,12 +537,17 @@ async function main() {
       await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lap_refill`
       check('LAPORAN1: panitia can refill after OWNER delete', lapRefill, 'inserted')
 
-      // Pengelola boleh DELETE laporan DRAFT.
+      // Pengelola boleh DELETE laporan DRAFT; hapus laporan HANYA OWNER.
       await setScope(tx, 'PUSAT', null, MGR)
       await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, status, "createdById", "unitId", "updatedAt")
         VALUES ('rls_verify_lap_draft_del', ${PAN2}, '2026-uji-del', 'DRAFT', ${MGR}, ${P3}, now())`
       const lapMgrDeleteDraft = await tx.$executeRaw`DELETE FROM "LaporanSafariI" WHERE id = 'rls_verify_lap_draft_del'`
-      check('LAPORAN1: manager can delete DRAFT', lapMgrDeleteDraft, 1)
+      check('LAPORAN1: OWNER can delete DRAFT', lapMgrDeleteDraft, 1)
+      await setScope(tx, 'UNIT', null, SEK)
+      await tx.$executeRaw`INSERT INTO "LaporanSafariI"(id, "panitiaSafariDaerahId", periode, status, "createdById", "unitId", "updatedAt")
+        VALUES ('rls_verify_lap_draft_del_sek', ${PAN2}, '2026-uji-del-sek', 'DRAFT', ${SEK}, ${P3}, now())`
+      const lapSekDeleteDraft = await tx.$executeRaw`DELETE FROM "LaporanSafariI" WHERE id = 'rls_verify_lap_draft_del_sek'`
+      check('LAPORAN1: ADMIN_SEKRETARIAT cannot delete DRAFT', lapSekDeleteDraft, 0)
 
       // Unique (panitia, periode): insert kedua ditolak.
       await tx.$executeRaw`SAVEPOINT sp_lap_unique`
@@ -653,14 +701,21 @@ async function main() {
       const jrMgrDelete = await tx.$executeRaw`DELETE FROM "JurnalHarianSafari" WHERE id = ${JR2}`
         .then((n) => `deleted:${n}`, (error: unknown) => { if (!isRlsDenial(error)) throw error; return 'denied' })
       await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_jr_mgr_delete`
-      check('JURNAL: manager can delete jurnal', jrMgrDelete, 'deleted:1')
+      check('JURNAL: OWNER can delete jurnal', jrMgrDelete, 'deleted:1')
 
-      // PR-6b-3: ADMIN_BIDANG_SAFARI boleh UPDATE, tidak boleh DELETE; OWNER boleh DELETE.
+      // PR-6b-3 + ADR-019 (Owner 17 Des 2026): ADMIN_BIDANG_SAFARI & ADMIN_SEKRETARIAT
+      // boleh UPDATE, tidak boleh DELETE; hapus HANYA OWNER.
       await setScope(tx, 'UNIT', null, ABS)
       const jrAbsUpdate = await tx.$executeRaw`UPDATE "JurnalHarianSafari" SET "catatanUmum" = 'abs' WHERE id = ${JR2}`
       check('JURNAL: ADMIN_BIDANG_SAFARI can update', jrAbsUpdate, 1)
       const jrAbsDelete = await tx.$executeRaw`DELETE FROM "JurnalHarianSafari" WHERE id = ${JR2}`
       check('JURNAL: ADMIN_BIDANG_SAFARI cannot delete', jrAbsDelete, 0)
+
+      await setScope(tx, 'UNIT', null, SEK)
+      const jrSekUpdate = await tx.$executeRaw`UPDATE "JurnalHarianSafari" SET "catatanUmum" = 'sek' WHERE id = ${JR2}`
+      check('JURNAL: ADMIN_SEKRETARIAT can update', jrSekUpdate, 1)
+      const jrSekDelete = await tx.$executeRaw`DELETE FROM "JurnalHarianSafari" WHERE id = ${JR2}`
+      check('JURNAL: ADMIN_SEKRETARIAT cannot delete', jrSekDelete, 0)
 
       // Trigger identitas: pengelola pun tidak bisa mengubah delegasiId/tanggal.
       await setScope(tx, 'PUSAT', null, MGR)

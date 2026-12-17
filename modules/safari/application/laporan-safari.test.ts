@@ -16,10 +16,10 @@ import type {
   LaporanSafariRow,
 } from '@/modules/safari/domain/laporan-safari.types'
 
-const MGR: LaporanSafariActor = { userId: 'mgr-1', isPanitiaManager: true, canDeleteSent: true }
-const ABS: LaporanSafariActor = { userId: 'abs-1', isPanitiaManager: true, canDeleteSent: false }
-const PANITIA: LaporanSafariActor = { userId: 'panitia-user', isPanitiaManager: false, canDeleteSent: false }
-const PW: LaporanSafariActor = { userId: 'pw-user', isPanitiaManager: false, canDeleteSent: false }
+const MGR: LaporanSafariActor = { userId: 'mgr-1', isPanitiaManager: true, canDelete: true }
+const ABS: LaporanSafariActor = { userId: 'abs-1', isPanitiaManager: true, canDelete: false }
+const PANITIA: LaporanSafariActor = { userId: 'panitia-user', isPanitiaManager: false, canDelete: false }
+const PW: LaporanSafariActor = { userId: 'pw-user', isPanitiaManager: false, canDelete: false }
 
 const PANITIA_BY_ID: Record<string, PanitiaInfo> = {
   pan1: { id: 'pan1', unitId: 'unit-pc1' },
@@ -66,10 +66,10 @@ function fakeRepo(opts: { failAuditOnDeleteSent?: boolean; failDeleteSentCount0?
       table(jenis).set(row.id, row)
       return row
     },
-    updateDraft: async (jenis, id, fields, audit) => {
+    update: async (jenis, id, fields, audit, status) => {
       audits.push(audit)
       const row = table(jenis).get(id)
-      if (!row || row.status !== 'DRAFT' || row.deletedAt) return 0
+      if (!row || row.status !== status || row.deletedAt) return 0
       Object.assign(row, Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, v ?? null])))
       return 1
     },
@@ -160,14 +160,22 @@ describe('simpanDraft', () => {
     expect(second.konsumsi).toBe('Diubah')
   })
 
-  it('draft yang sudah DIKIRIM tidak bisa disimpan draft lagi (CONFLICT)', async () => {
-    const { repo } = fakeRepo()
+  it('laporan terkirim: panitia ditolak (CONFLICT), pengelola boleh memperbaiki + audit before/after', async () => {
+    const { repo, audits } = fakeRepo()
     const row = await seedDraft(repo, MGR, {
       kondisiEkonomiMasyarakat: 'Baik', sikapPerhatianPcPwHimasal: 'Baik',
       cekDataDelegasiDanMediator: 'OK', sowanTokohMasyarakat: 'Ada',
     })
     await kirimLaporan(repo, MGR, 'II', row.id)
-    await expect(seedDraft(repo, MGR)).rejects.toMatchObject({ code: 'CONFLICT' })
+    await expect(seedDraft(repo, PANITIA)).rejects.toMatchObject({ code: 'CONFLICT' })
+    const fixed = await simpanDraft(repo, MGR, 'II', {
+      panitiaSafariDaerahId: 'pan1', periode: '1448H', fields: { konsumsi: 'Direvisi' },
+    })
+    expect(fixed.status).toBe('DIKIRIM')
+    expect(fixed.konsumsi).toBe('Direvisi')
+    const audit = audits.find((a) => a.action === 'LAPORAN_SAFARI_UPDATED_SENT')
+    expect((audit?.metadata?.before as Record<string, unknown>)?.konsumsi).toBe('Nasi')
+    expect((audit?.metadata?.after as Record<string, unknown>)?.konsumsi).toBe('Direvisi')
   })
 })
 
@@ -197,17 +205,18 @@ describe('kirimLaporan', () => {
       kondisiEkonomiMasyarakat: 'Baik', sikapPerhatianPcPwHimasal: 'Baik',
       cekDataDelegasiDanMediator: 'OK', sowanTokohMasyarakat: 'Ada',
     })
-    const other: LaporanSafariActor = { userId: 'panitia-lain', isPanitiaManager: false, canDeleteSent: false }
+    const other: LaporanSafariActor = { userId: 'panitia-lain', isPanitiaManager: false, canDelete: false }
     // panitia-lain tidak punya mapping sama sekali
     await expect(kirimLaporan(repo, other, 'II', row.id)).rejects.toMatchObject({ code: 'FORBIDDEN' })
   })
 })
 
 describe('hapusDraft / hapusTerkirim', () => {
-  it('hapusDraft hanya pengelola; panitia ditolak', async () => {
+  it('hapusDraft hanya OWNER; panitia dan pengelola non-OWNER ditolak', async () => {
     const { repo } = fakeRepo()
     const row = await seedDraft(repo, MGR)
     await expect(hapusDraft(repo, PANITIA, 'II', row.id)).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    await expect(hapusDraft(repo, ABS, 'II', row.id)).rejects.toMatchObject({ code: 'FORBIDDEN' })
     await expect(hapusDraft(repo, MGR, 'II', row.id)).resolves.toEqual({ id: row.id })
   })
 
@@ -221,7 +230,7 @@ describe('hapusDraft / hapusTerkirim', () => {
     await expect(hapusDraft(repo, MGR, 'II', row.id)).rejects.toMatchObject({ code: 'CONFLICT' })
   })
 
-  it('hapusTerkirim oleh ADMIN_BIDANG_SAFARI (canDeleteSent=false) ditolak', async () => {
+  it('hapusTerkirim oleh ADMIN_BIDANG_SAFARI (canDelete=false) ditolak', async () => {
     const { repo } = fakeRepo()
     const row = await seedDraft(repo, MGR, {
       kondisiEkonomiMasyarakat: 'Baik', sikapPerhatianPcPwHimasal: 'Baik',
