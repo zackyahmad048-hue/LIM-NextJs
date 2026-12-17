@@ -18,14 +18,28 @@ vi.mock('@/modules/safari/infrastructure/prisma-delegasi.repository', () => ({
   PrismaDelegasiRepository: class {},
 }))
 
+/** Profil delegasi wajib (ADR-019). */
+const profil: Record<string, string> = {
+  namaLengkap: 'Ahmad Fauzi',
+  asalDaerah: 'Sidoarjo',
+  jenisPondok: 'INDUK',
+  himpunanPelajar: 'Himpunan Pelajar Surabaya',
+  kamar: 'A1',
+  titikMukim: 'Rumah Pak RT',
+  titikDakwah: 'Masjid Jami',
+  dusun: 'Dusun 1',
+  rtRw: 'RT 02 / RW 05',
+  desaKelurahan: 'Sukasari',
+  kecamatan: 'Sukasari',
+  kabupatenKota: 'Kota Bandung',
+  namaMediator: 'Bapak Hendra',
+}
+
 function form(extra: Record<string, string> = {}) {
   const fd = new FormData()
   fd.append('email', 'delegasi@lim.or.id')
-  fd.append('titikMukim', 'Rumah Pak RT')
-  fd.append('titikDakwah', 'Masjid Jami')
-  fd.append('namaLengkap', 'Ahmad Fauzi')
   fd.append('noHp', '08123456789')
-  for (const [k, v] of Object.entries(extra)) fd.append(k, v)
+  for (const [k, v] of Object.entries({ ...profil, ...extra })) fd.append(k, v)
   return fd
 }
 
@@ -57,6 +71,16 @@ describe('createDelegasiDenganAkunAction', () => {
     const r = await createDelegasiDenganAkunAction(form({ email: 'bukan-email' }))
     expect(r.success).toBe(false)
     expect(r.errors?.email).toBeTruthy()
+  })
+
+  it('kolom profil wajib kosong ditolak per field dan use case tidak jalan', async () => {
+    vi.mocked(getSession).mockResolvedValue({ user: { id: 'u1', role: 'OWNER' } } as never)
+    vi.mocked(authorizePage).mockResolvedValue({ allowed: true } as never)
+    const r = await createDelegasiDenganAkunAction(form({ titikMukim: '   ', kabupatenKota: '' }))
+    expect(r.success).toBe(false)
+    expect(r.errors?.titikMukim).toEqual(['Titik mukim wajib diisi'])
+    expect(r.errors?.kabupatenKota).toEqual(['Kabupaten/kota wajib diisi'])
+    expect(vi.mocked(buatDelegasiDenganAkun)).not.toHaveBeenCalled()
   })
 
   it('sukses: role aktor PANITIA_SAFARI_DAERAH, hasil membawa kata sandi sementara sekali', async () => {

@@ -71,9 +71,27 @@ function delegasiRepo() {
   return { repo, store }
 }
 
+/** Profil delegasi wajib (ADR-019). */
+const profil = {
+  namaLengkap: 'Delegasi Baru',
+  asalDaerah: 'Sidoarjo',
+  jenisPondok: 'INDUK' as const,
+  himpunanPelajar: 'Himpunan Pelajar Surabaya',
+  kamar: 'A1',
+  titikMukim: 'Rumah Pak RT',
+  titikDakwah: 'Masjid Jami',
+  dusun: 'Dusun 1',
+  rtRw: 'RT 02 / RW 05',
+  desaKelurahan: 'Sukasari',
+  kecamatan: 'Sukasari',
+  kabupatenKota: 'Kota Bandung',
+  namaMediator: 'Bapak Hendra',
+}
+
 const delegasiInput = {
   userId: 'user-baru',
-  namaLengkap: 'Delegasi Baru', noHp: '0812000000',
+  noHp: '0812000000',
+  ...profil,
 }
 
 describe('createDelegasiSafari', () => {
@@ -117,11 +135,11 @@ describe('createDelegasiSafari', () => {
   it('pindah panitia hanya pengelola; soft-delete oleh panitia pemilik', async () => {
     const { repo } = delegasiRepo()
     const row = await createDelegasiSafari(repo, PANITIA, delegasiInput)
-    await expect(updateDelegasiSafari(repo, PANITIA, row.id, { panitiaSafariDaerahId: 'pan2' }))
+    await expect(updateDelegasiSafari(repo, PANITIA, row.id, { ...profil, panitiaSafariDaerahId: 'pan2' }))
       .rejects.toMatchObject({ code: 'FORBIDDEN' })
-    await expect(updateDelegasiSafari(repo, MGR, row.id, { panitiaSafariDaerahId: 'pan2' }))
+    await expect(updateDelegasiSafari(repo, MGR, row.id, { ...profil, panitiaSafariDaerahId: 'pan2' }))
       .resolves.toMatchObject({ panitiaSafariDaerahId: 'pan2', unitId: 'unit-pc2' })
-    await expect(updateDelegasiSafari(repo, MGR, row.id, { panitiaSafariDaerahId: 'pan-deleted' }))
+    await expect(updateDelegasiSafari(repo, MGR, row.id, { ...profil, panitiaSafariDaerahId: 'pan-deleted' }))
       .rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
     const row2 = await createDelegasiSafari(repo, PANITIA, { ...delegasiInput, userId: 'user-d1' })
     await expect(softDeleteDelegasiSafari(repo, PANITIA, row2.id)).resolves.toEqual({ id: row2.id })

@@ -19,14 +19,35 @@ vi.mock('@/modules/safari/infrastructure/prisma-delegasi.repository', () => ({
   PrismaDelegasiRepository: class {},
 }))
 
+/** Profil delegasi wajib (ADR-019). */
+const profil: Record<string, string> = {
+  namaLengkap: 'Ahmad Fauzi',
+  asalDaerah: 'Sidoarjo',
+  jenisPondok: 'INDUK',
+  himpunanPelajar: 'Himpunan Pelajar Surabaya',
+  kamar: 'A1',
+  titikMukim: 'Rumah Pak RT',
+  titikDakwah: 'Masjid Jami',
+  dusun: 'Dusun 1',
+  rtRw: 'RT 02 / RW 05',
+  desaKelurahan: 'Sukasari',
+  kecamatan: 'Sukasari',
+  kabupatenKota: 'Kota Bandung',
+  namaMediator: 'Bapak Hendra',
+}
+
 function formCreate(extra?: Record<string, string>) {
   const fd = new FormData()
-  fd.append('titikMukim', 'Rumah Pak RT')
-  fd.append('titikDakwah', 'Masjid Jami')
   fd.append('userId', 'u1')
-  fd.append('namaLengkap', 'Ahmad Fauzi')
   fd.append('noHp', '08123456789')
-  for (const [k, v] of Object.entries(extra ?? {})) fd.append(k, v)
+  for (const [k, v] of Object.entries({ ...profil, ...(extra ?? {}) })) fd.append(k, v)
+  return fd
+}
+
+function formUpdate(extra?: Record<string, string>) {
+  const fd = new FormData()
+  fd.append('id', 'd1')
+  for (const [k, v] of Object.entries({ ...profil, ...(extra ?? {}) })) fd.append(k, v)
   return fd
 }
 
@@ -53,8 +74,15 @@ describe('createDelegasiAction', () => {
   })
 
   it('select kosong tidak menggagalkan validasi', async () => {
-    const r = await createDelegasiAction(formCreate({ jenisPondok: '', panitiaSafariDaerahId: '', kategoriDelegasi: '' }))
+    const r = await createDelegasiAction(formCreate({ jenisPondok: 'INDUK', panitiaSafariDaerahId: '', kategoriDelegasi: '' }))
     expect(r.success).toBe(true)
+  })
+
+  it('kolom profil wajib kosong ditolak per field', async () => {
+    const r = await createDelegasiAction(formCreate({ namaMediator: '  ' }))
+    expect(r.success).toBe(false)
+    expect(r.errors?.namaMediator).toEqual(['Nama mediator wajib diisi'])
+    expect(vi.mocked(createDelegasiSafari)).not.toHaveBeenCalled()
   })
 })
 
@@ -69,22 +97,21 @@ describe('updateDelegasiAction', () => {
   })
 
   it('checkbox tidak dicentang (hidden false) berarti false', async () => {
-    const fd = new FormData()
-    fd.append('id', 'd1')
-    fd.append('namaLengkap', 'Ahmad')
-    fd.append('sertifikasiAlQuran', 'false')
-    const r = await updateDelegasiAction(fd)
+    const r = await updateDelegasiAction(formUpdate({ sertifikasiAlQuran: 'false' }))
     expect(r.success).toBe(true)
     expect(vi.mocked(updateDelegasiSafari).mock.calls[0]?.[3]).toMatchObject({ sertifikasiAlQuran: false })
   })
 
   it('checkbox tercentang berarti true', async () => {
-    const fd = new FormData()
-    fd.append('id', 'd1')
-    fd.append('namaLengkap', 'Ahmad')
-    fd.append('sertifikasiAlQuran', 'true')
-    const r = await updateDelegasiAction(fd)
+    const r = await updateDelegasiAction(formUpdate({ sertifikasiAlQuran: 'true' }))
     expect(r.success).toBe(true)
     expect(vi.mocked(updateDelegasiSafari).mock.calls[0]?.[3]).toMatchObject({ sertifikasiAlQuran: true })
+  })
+
+  it('kolom profil wajib kosong ditolak per field', async () => {
+    const r = await updateDelegasiAction(formUpdate({ kecamatan: '  ' }))
+    expect(r.success).toBe(false)
+    expect(r.errors?.kecamatan).toEqual(['Kecamatan wajib diisi'])
+    expect(vi.mocked(updateDelegasiSafari)).not.toHaveBeenCalled()
   })
 })
