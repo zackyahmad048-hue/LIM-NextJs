@@ -17,7 +17,12 @@ function normalisasiNama(v: string): string {
   return v.split(/\s+/).filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ')
 }
 
-const namaLengkapProfil = z.string().trim().min(2).max(200).transform(normalisasiNama)
+const namaLengkapProfil = z
+  .string()
+  .trim()
+  .min(2, 'Nama lengkap wajib diisi')
+  .max(200, 'Nama lengkap maksimal 200 karakter')
+  .transform(normalisasiNama)
 
 /** ADR-019 profil: pilihan unit pondok (konstanta domain; disimpan sebagai teks tervalidasi). */
 export const UNIT_PONDOK_OPTIONS = [
@@ -29,28 +34,44 @@ const unitPondokOpsional = z
   .optional()
   .or(z.literal('').transform(() => undefined))
 
-const dasarDelegasi = z.object({
+/** ADR-019: teks profil wajib (isi create dan update). */
+const teksWajib = (label: string, maks = 200) =>
+  z.string().trim().min(1, `${label} wajib diisi`).max(maks, `${label} maksimal ${maks} karakter`)
+
+/**
+ * ADR-019: profil delegasi wajib. Bentuk yang sama dipakai create dan update,
+ * jadi edit baris lama yang belum lengkap memaksa pelengkap isian.
+ */
+const profilDelegasi = {
   namaLengkap: namaLengkapProfil,
-  noHp: z.string().trim().min(5).max(30),
+  asalDaerah: teksWajib('Asal daerah'),
+  jenisPondok: z.enum(['INDUK', 'UNIT'], { message: 'Jenis pondok wajib diisi' }),
+  kamar: z
+    .string()
+    .trim()
+    .min(1, 'Kamar wajib diisi')
+    .max(200, 'Kamar maksimal 200 karakter')
+    .transform((v) => v.toUpperCase()),
+  titikMukim: teksWajib('Titik mukim'),
+  titikDakwah: teksWajib('Titik dakwah'),
+  dusun: teksWajib('Dusun'),
+  rtRw: z.string().trim().min(1, 'RT/RW wajib diisi').max(20, 'RT/RW maksimal 20 karakter'),
+  desaKelurahan: teksWajib('Desa/kelurahan'),
+  kecamatan: teksWajib('Kecamatan'),
+  kabupatenKota: teksWajib('Kabupaten/kota'),
+  namaMediator: teksWajib('Nama mediator'),
+}
+
+const dasarDelegasi = z.object({
+  ...profilDelegasi,
+  noHp: z.string().trim().min(5, 'No HP wajib diisi').max(30, 'No HP maksimal 30 karakter'),
   asalPondok: teksDelegasiOpsional,
   // ADR-019 PR-6c-2: kepemilikan panitia + profil pendaftaran (dari fresh).
   panitiaSafariDaerahId: cuidOpsional,
   kategoriDelegasi: enumOpsional('WAJIB', 'NORMAL', 'QODLO'),
   sertifikasiAlQuran: z.boolean().optional(),
-  asalDaerah: teksDelegasiOpsional,
-  jenisPondok: enumOpsional('INDUK', 'UNIT'),
   himpunanPelajar: teksUpperOpsional,
   unitPondok: unitPondokOpsional,
-  kamar: teksUpperOpsional,
-  // ADR-019 rework: titik mukim/dakwah adalah teks isian delegasi pada profilnya.
-  titikMukim: teksDelegasiOpsional,
-  titikDakwah: teksDelegasiOpsional,
-  dusun: teksDelegasiOpsional,
-  rtRw: z.string().trim().max(20).optional().or(z.literal('').transform(() => undefined)),
-  desaKelurahan: teksDelegasiOpsional,
-  kecamatan: teksDelegasiOpsional,
-  kabupatenKota: teksDelegasiOpsional,
-  namaMediator: teksDelegasiOpsional,
 })
 
 const wajibIsiPondok = (val: { jenisPondok?: 'INDUK' | 'UNIT'; himpunanPelajar?: string; unitPondok?: string }, ctx: z.RefinementCtx) => {
@@ -113,26 +134,15 @@ export type CreateJurnalInput = z.infer<typeof createJurnalSchema>
 
 export const updateDelegasiSchema = z
   .object({
-    namaLengkap: namaLengkapProfil.optional(),
+    ...profilDelegasi,
     noHp: z.string().trim().min(5).max(30).optional(),
     asalPondok: teksDelegasiOpsional,
     panitiaSafariDaerahId: cuidOpsional,
     kategoriDelegasi: enumOpsional('WAJIB', 'NORMAL', 'QODLO'),
     sertifikasiAlQuran: z.boolean().optional(),
-    asalDaerah: teksDelegasiOpsional,
-    jenisPondok: enumOpsional('INDUK', 'UNIT'),
     himpunanPelajar: teksUpperOpsional,
     unitPondok: unitPondokOpsional,
-    kamar: teksUpperOpsional,
-    titikMukim: teksDelegasiOpsional,
-    titikDakwah: teksDelegasiOpsional,
-    dusun: teksDelegasiOpsional,
-    rtRw: z.string().trim().max(20).optional().or(z.literal('').transform(() => undefined)),
-    desaKelurahan: teksDelegasiOpsional,
-    kecamatan: teksDelegasiOpsional,
-    kabupatenKota: teksDelegasiOpsional,
-    namaMediator: teksDelegasiOpsional,
   })
-  .refine((v) => Object.values(v).some((x) => x !== undefined), { message: 'Tidak ada perubahan' })
+  .superRefine(wajibIsiPondok)
 
 export type UpdateDelegasiInput = z.infer<typeof updateDelegasiSchema>
