@@ -68,6 +68,15 @@ const DG2 = 'rls_verify_delegasi_pan1'   // DelegasiSafari panitia PAN1, user US
 const DG3 = 'rls_verify_delegasi_pan2'   // DelegasiSafari panitia PAN2, user USER_C (satu user satu delegasi aktif)
 const BC1 = 'rls_verify_basecamp_pan1'   // Basecamp ber-panitia PAN1 (unit P2)
 const BC2 = 'rls_verify_basecamp_legacy' // Basecamp legacy (panitia NULL)
+const TM3 = 'rls_verify_titik_mukim_3'  // unitId P2
+const TM4 = 'rls_verify_titik_mukim_4'  // unitId P3
+const TD3 = 'rls_verify_titik_dakwah_3' // unitId P2
+const TD4 = 'rls_verify_titik_dakwah_4' // unitId P3
+const MED1 = 'rls_verify_mediator_1'
+const LS1 = 'rls_verify_sidak_1'        // delegasi DG2 (panitia PAN1, unit P2)
+const LS2 = 'rls_verify_sidak_2'        // delegasi DG3 (panitia PAN2, unit P3)
+const LM1 = 'rls_verify_link_mediator_1' // DG2 <-> MED1
+const LB1 = 'rls_verify_link_basecamp_1' // DG2 <-> BC1
 const FIXTURE_PREFIX = 'rls_verify_'
 
 type Tx = Prisma.TransactionClient
@@ -78,9 +87,45 @@ async function setScope(tx: Tx, scope: string | null, unitId: string | null = nu
   await tx.$executeRaw`SELECT set_config('app.user_id', ${userId}, true)`
 }
 
-async function visibleTitikMukim(tx: Tx) {
+async function visibleTitikMukim(tx: Tx, userId: string) {
+  await setScope(tx, 'UNIT', null, userId)
   const rows = await tx.$queryRaw<{ id: string }[]>`
-    SELECT id FROM "TitikMukim" WHERE id IN (${TM1}, ${TM2}) ORDER BY id`
+    SELECT id FROM "TitikMukim" WHERE id IN (${TM1}, ${TM2}, ${TM3}, ${TM4}) ORDER BY id`
+  return rows.map((r) => r.id)
+}
+
+async function visibleTitikDakwah(tx: Tx, userId: string) {
+  await setScope(tx, 'UNIT', null, userId)
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "TitikDakwah" WHERE id IN (${TD1}, ${TD2}, ${TD3}, ${TD4}) ORDER BY id`
+  return rows.map((r) => r.id)
+}
+
+async function visibleMediator(tx: Tx, userId: string) {
+  await setScope(tx, 'UNIT', null, userId)
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "Mediator" WHERE id = ${MED1}`
+  return rows.map((r) => r.id)
+}
+
+async function visibleSidak(tx: Tx, userId: string) {
+  await setScope(tx, 'UNIT', null, userId)
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "LaporanSidak" WHERE id IN (${LS1}, ${LS2}) ORDER BY id`
+  return rows.map((r) => r.id)
+}
+
+async function visibleDelegasiMediator(tx: Tx, userId: string) {
+  await setScope(tx, 'UNIT', null, userId)
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "DelegasiMediator" WHERE id = ${LM1}`
+  return rows.map((r) => r.id)
+}
+
+async function visibleDelegasiBasecamp(tx: Tx, userId: string) {
+  await setScope(tx, 'UNIT', null, userId)
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "DelegasiBasecamp" WHERE id = ${LB1}`
   return rows.map((r) => r.id)
 }
 
@@ -187,6 +232,9 @@ async function main() {
         (${LT1}, 'KELUAR', 'PUSAT', 'Publik', 'isi', 'rls-verify-public', ${USER_A}, ${U1}, now(), NULL),
         (${LT2}, 'KELUAR', 'PUSAT', 'Terhapus', 'isi', 'rls-verify-deleted', ${USER_A}, ${U1}, now(), now()),
         (${LT3}, 'KELUAR', 'PUSAT', 'Tanpa slug', 'isi', NULL, ${USER_A}, ${U1}, now(), NULL)`
+      await tx.$executeRaw`INSERT INTO "User"(id, email, name, role, "accountType", "updatedAt") VALUES
+        (${MGR}, 'rls-verify-mgr@test.invalid', 'RLS Mgr', 'OWNER', 'PERSONAL', now())`
+      await setScope(tx, 'PUSAT', null, MGR)
       await tx.$executeRaw`INSERT INTO "TitikMukim"(id, "nama", "alamat", provinsi, kabupaten, kecamatan, desa, "unitId", "updatedAt") VALUES
         (${TM1}, 'TM 1', 'Alamat', 'Jawa Timur', 'Surabaya', 'Kec', 'Desa', ${U1}, now()),
         (${TM2}, 'TM 2', 'Alamat', 'Jawa Timur', 'Sidoarjo', 'Kec', 'Desa', ${U2}, now())`
@@ -199,7 +247,6 @@ async function main() {
       // Fixture panitia (ADR-018 PR-4): insert sebagai pengelola agar lolos policy baru.
       await setScope(tx, 'PUSAT', null, MGR)
       await tx.$executeRaw`INSERT INTO "User"(id, email, name, role, "accountType", "updatedAt") VALUES
-        (${MGR}, 'rls-verify-mgr@test.invalid', 'RLS Mgr', 'OWNER', 'PERSONAL', now()),
         (${CONTENTU}, 'rls-verify-content@test.invalid', 'RLS Content', 'CONTENT_MANAGER', 'PERSONAL', now()),
         (${PWU}, 'rls-verify-pw@test.invalid', 'RLS PW', 'PW', 'ORGANIZATIONAL', now()),
         (${PC1U}, 'rls-verify-pc1@test.invalid', 'RLS PC1', 'PC', 'ORGANIZATIONAL', now()),
@@ -234,6 +281,21 @@ async function main() {
       await tx.$executeRaw`INSERT INTO "Basecamp"(id, nama, alamat, provinsi, kabupaten, kecamatan, "panitiaSafariDaerahId", "unitId", "updatedAt") VALUES
         (${BC1}, 'BC Pan1', 'Alamat', 'Jawa Timur', 'Kediri', 'Kec', ${PAN1}, ${P2}, now()),
         (${BC2}, 'BC Legacy', 'Alamat', 'Jawa Timur', 'Surabaya', 'Kec', NULL, NULL, now())`
+      await tx.$executeRaw`INSERT INTO "TitikMukim"(id, "nama", "alamat", provinsi, kabupaten, kecamatan, desa, "unitId", "updatedAt") VALUES
+        (${TM3}, 'TM 3', 'Alamat', 'Jawa Timur', 'Kediri', 'Kec', 'Desa', ${P2}, now()),
+        (${TM4}, 'TM 4', 'Alamat', 'Jawa Timur', 'Malang', 'Kec', 'Desa', ${P3}, now())`
+      await tx.$executeRaw`INSERT INTO "TitikDakwah"(id, "nama", "alamat", provinsi, kabupaten, kecamatan, desa, "unitId", "updatedAt") VALUES
+        (${TD3}, 'TD 3', 'Alamat', 'Jawa Timur', 'Kediri', 'Kec', 'Desa', ${P2}, now()),
+        (${TD4}, 'TD 4', 'Alamat', 'Jawa Timur', 'Malang', 'Kec', 'Desa', ${P3}, now())`
+      await tx.$executeRaw`INSERT INTO "Mediator"(id, nama, "noHp", kecamatan, kabupaten, provinsi, "updatedAt") VALUES
+        (${MED1}, 'Mediator Uji', '0812', 'Kec', 'Kab', 'Prov', now())`
+      await tx.$executeRaw`INSERT INTO "LaporanSidak"(id, "delegasiId", "penilaiId", "tanggalSidak", "kondisiKegiatan", "kondisiDelegasi", "updatedAt") VALUES
+        (${LS1}, ${DG2}, ${MGR}, now(), 'Kegiatan', 'Delegasi', now()),
+        (${LS2}, ${DG3}, ${MGR}, now(), 'Kegiatan', 'Delegasi', now())`
+      await tx.$executeRaw`INSERT INTO "DelegasiMediator"(id, "delegasiId", "mediatorId", tanggal) VALUES
+        (${LM1}, ${DG2}, ${MED1}, now())`
+      await tx.$executeRaw`INSERT INTO "DelegasiBasecamp"(id, "delegasiId", "basecampId", "tanggalMasuk") VALUES
+        (${LB1}, ${DG2}, ${BC1}, now())`
 
       // Unique parsial (ADR-019): satu akun satu delegasi aktif, baris terhapus tidak dihitung.
       await tx.$executeRaw`SAVEPOINT sp_dg_unique`
@@ -268,14 +330,18 @@ async function main() {
       check('SELF: sees own created row only', await visibleLembaga(tx), [L1])
       check('SELF: delegate sees own jurnal', await visibleJurnal(tx), [JR1])
       await setScope(tx, null)
-      check('no context: TitikMukim invisible', (await visibleTitikMukim(tx)).length, 0)
       check('no context: Jurnal invisible', (await visibleJurnal(tx)).length, 0)
-      await setScope(tx, 'UNIT', U1)
-      check('UNIT 1: sees own TitikMukim only', await visibleTitikMukim(tx), [TM1])
-      await setScope(tx, 'UNIT', U2)
-      check('UNIT 2: sees own TitikMukim only', await visibleTitikMukim(tx), [TM2])
-      await setScope(tx, 'PUSAT')
-      check('PUSAT: sees all TitikMukim', (await visibleTitikMukim(tx)).length, 2)
+      // Titik (ADR-019 pendukung): policy berbasis aktor (app.user_id), bukan scope GUC.
+      check('TITIK: manager sees all mukim', await visibleTitikMukim(tx, MGR), [TM1, TM2, TM3, TM4])
+      check('TITIK: PW ancestor sees descendant mukim', await visibleTitikMukim(tx, PWU), [TM3, TM4])
+      check('TITIK: PC1 sees own mukim only', await visibleTitikMukim(tx, PC1U), [TM3])
+      check('TITIK: panitia acct sees own unit mukim', await visibleTitikMukim(tx, PANU), [TM3])
+      check('TITIK: delegasi sees own unit mukim', await visibleTitikMukim(tx, USER_B), [TM3])
+      check('TITIK: delegasi A sees U1 mukim', await visibleTitikMukim(tx, USER_A), [TM1])
+      check('TITIK: CONTENT_MANAGER sees no mukim', await visibleTitikMukim(tx, CONTENTU), [])
+      check('TITIK: no user sees no mukim', await visibleTitikMukim(tx, ''), [])
+      check('TITIK: manager sees all dakwah', await visibleTitikDakwah(tx, MGR), [TD1, TD2, TD3, TD4])
+      check('TITIK: PC1 sees own dakwah only', await visibleTitikDakwah(tx, PC1U), [TD3])
 
       // Panitia (ADR-018 PR-4): policy membaca app.user_id + OrganizationalAccount,
       // bukan app.scope/app.unit_id. Scope di setScope hanya pemicu konteks.
@@ -300,6 +366,133 @@ async function main() {
       check('BASECAMP: other panitia acct sees no BC1', (await visibleBasecamp(tx, PANU2)).includes(BC1), false)
       check('BASECAMP: legacy row visible to UNIT scope', (await visibleBasecamp(tx, PC2U)).includes(BC2), true)
       check('DELEGASI: panitia acct sees own delegasi only', await visibleDelegasiPanitia(tx, PANU), [DG2])
+
+      // --- Pendukung (ADR-019): tulis titik/mediator/sidak/tautan ---
+      // Insert ditolak membatalkan transaksi; bungkus savepoint agar bisa lanjut.
+      await setScope(tx, 'UNIT', null, PANU)
+      await tx.$executeRaw`SAVEPOINT sp_tm_pan_ins`
+      const tmPanIns = await tx.$executeRaw`INSERT INTO "TitikMukim"(id, "nama", "alamat", provinsi, kabupaten, kecamatan, desa, "unitId", "updatedAt")
+        VALUES ('rls_verify_tm_ins_pan', 'TM Tes', 'Alamat', 'Jawa Timur', 'Kediri', 'Kec', 'Desa', ${P2}, now())`
+        .then(() => 'inserted', (error: unknown) => isRlsDenial(error) ? 'denied' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_tm_pan_ins`
+      check('TITIK: panitia insert own unit', tmPanIns, 'inserted')
+      await tx.$executeRaw`SAVEPOINT sp_tm_pan_ins2`
+      const tmPanIns2 = await tx.$executeRaw`INSERT INTO "TitikMukim"(id, "nama", "alamat", provinsi, kabupaten, kecamatan, desa, "unitId", "updatedAt")
+        VALUES ('rls_verify_tm_ins_pan2', 'TM Tes', 'Alamat', 'Jawa Timur', 'Malang', 'Kec', 'Desa', ${P3}, now())`
+        .then(() => 'inserted', (error: unknown) => isRlsDenial(error) ? 'denied' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_tm_pan_ins2`
+      check('TITIK: panitia insert other unit denied', tmPanIns2, 'denied')
+      await setScope(tx, 'UNIT', null, USER_B)
+      await tx.$executeRaw`SAVEPOINT sp_tm_dg_ins`
+      const tmDgIns = await tx.$executeRaw`INSERT INTO "TitikMukim"(id, "nama", "alamat", provinsi, kabupaten, kecamatan, desa, "unitId", "updatedAt")
+        VALUES ('rls_verify_tm_ins_dg', 'TM Tes', 'Alamat', 'Jawa Timur', 'Kediri', 'Kec', 'Desa', ${P2}, now())`
+        .then(() => 'inserted', (error: unknown) => isRlsDenial(error) ? 'denied' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_tm_dg_ins`
+      check('TITIK: delegasi insert titik denied', tmDgIns, 'denied')
+      await setScope(tx, 'UNIT', null, PANU2)
+      const tmPan2Upd = await tx.$executeRaw`UPDATE "TitikMukim" SET nama = 'Hacked' WHERE id = ${TM3}`
+      check('TITIK: panitia lain cannot update others titik', tmPan2Upd, 0)
+      await setScope(tx, 'UNIT', null, PC1U)
+      const tmPcUpd = await tx.$executeRaw`UPDATE "TitikMukim" SET nama = 'TM 3 Baru' WHERE id = ${TM3}`
+      check('TITIK: PC1 can update own titik', tmPcUpd, 1)
+      await setScope(tx, 'UNIT', null, PANU)
+      const tmPanDel = await tx.$executeRaw`DELETE FROM "TitikMukim" WHERE id = ${TM3}`
+      check('TITIK: panitia cannot delete titik', tmPanDel, 0)
+      await setScope(tx, 'UNIT', null, MGR)
+      const tmMgrDel = await tx.$executeRaw`DELETE FROM "TitikMukim" WHERE id = ${TM4}`
+      check('TITIK: manager can delete titik', tmMgrDel, 1)
+
+      check('MEDIATOR: delegasi can read registry', await visibleMediator(tx, USER_B), [MED1])
+      check('MEDIATOR: CONTENT_MANAGER sees none', await visibleMediator(tx, CONTENTU), [])
+      await setScope(tx, 'UNIT', null, PANU)
+      await tx.$executeRaw`SAVEPOINT sp_med_pan_ins`
+      const medPanIns = await tx.$executeRaw`INSERT INTO "Mediator"(id, nama, "noHp", kecamatan, kabupaten, provinsi, "updatedAt")
+        VALUES ('rls_verify_med_pan', 'Med Pan', '0812', 'Kec', 'Kab', 'Prov', now())`
+        .then(() => 'inserted', (error: unknown) => isRlsDenial(error) ? 'denied' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_med_pan_ins`
+      check('MEDIATOR: panitia insert ok', medPanIns, 'inserted')
+      await setScope(tx, 'UNIT', null, USER_B)
+      await tx.$executeRaw`SAVEPOINT sp_med_dg_ins`
+      const medDgIns = await tx.$executeRaw`INSERT INTO "Mediator"(id, nama, "noHp", kecamatan, kabupaten, provinsi, "updatedAt")
+        VALUES ('rls_verify_med_dg', 'Med Dg', '0812', 'Kec', 'Kab', 'Prov', now())`
+        .then(() => 'inserted', (error: unknown) => isRlsDenial(error) ? 'denied' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_med_dg_ins`
+      check('MEDIATOR: delegasi insert denied', medDgIns, 'denied')
+      await setScope(tx, 'UNIT', null, PWU)
+      const medPwUpd = await tx.$executeRaw`UPDATE "Mediator" SET nama = 'Hacked' WHERE id = ${MED1}`
+      check('MEDIATOR: PW cannot update mediator (manager only)', medPwUpd, 0)
+      await setScope(tx, 'UNIT', null, MGR)
+      const medMgrUpd = await tx.$executeRaw`UPDATE "Mediator" SET nama = 'Mediator Baru' WHERE id = ${MED1}`
+      check('MEDIATOR: manager can update mediator', medMgrUpd, 1)
+
+      check('SIDAK: manager sees all', await visibleSidak(tx, MGR), [LS1, LS2])
+      check('SIDAK: PW ancestor sees descendants', await visibleSidak(tx, PWU), [LS1, LS2])
+      check('SIDAK: PC1 sees own scope only', await visibleSidak(tx, PC1U), [LS1])
+      check('SIDAK: panitia sees none', await visibleSidak(tx, PANU), [])
+      check('SIDAK: delegasi sees none', await visibleSidak(tx, USER_B), [])
+      await setScope(tx, 'UNIT', null, PWU)
+      await tx.$executeRaw`SAVEPOINT sp_sid_pw_ins`
+      const sidPwIns = await tx.$executeRaw`INSERT INTO "LaporanSidak"(id, "delegasiId", "penilaiId", "tanggalSidak", "kondisiKegiatan", "kondisiDelegasi", "updatedAt")
+        VALUES ('rls_verify_sid_pw', ${DG2}, ${PWU}, now(), 'Kegiatan', 'Delegasi', now())`
+        .then(() => 'inserted', (error: unknown) => isRlsDenial(error) ? 'denied' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_sid_pw_ins`
+      check('SIDAK: PW insert in scope ok', sidPwIns, 'inserted')
+      await setScope(tx, 'UNIT', null, PC1U)
+      await tx.$executeRaw`SAVEPOINT sp_sid_pc_ins`
+      const sidPcIns = await tx.$executeRaw`INSERT INTO "LaporanSidak"(id, "delegasiId", "penilaiId", "tanggalSidak", "kondisiKegiatan", "kondisiDelegasi", "updatedAt")
+        VALUES ('rls_verify_sid_pc', ${DG3}, ${PC1U}, now(), 'Kegiatan', 'Delegasi', now())`
+        .then(() => 'inserted', (error: unknown) => isRlsDenial(error) ? 'denied' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_sid_pc_ins`
+      check('SIDAK: PC1 insert out of scope denied', sidPcIns, 'denied')
+      await setScope(tx, 'UNIT', null, PANU)
+      await tx.$executeRaw`SAVEPOINT sp_sid_pan_ins`
+      const sidPanIns = await tx.$executeRaw`INSERT INTO "LaporanSidak"(id, "delegasiId", "penilaiId", "tanggalSidak", "kondisiKegiatan", "kondisiDelegasi", "updatedAt")
+        VALUES ('rls_verify_sid_pan', ${DG2}, ${PANU}, now(), 'Kegiatan', 'Delegasi', now())`
+        .then(() => 'inserted', (error: unknown) => isRlsDenial(error) ? 'denied' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_sid_pan_ins`
+      check('SIDAK: panitia insert denied', sidPanIns, 'denied')
+
+      check('LINKMED: panitia pemilik sees link', await visibleDelegasiMediator(tx, PANU), [LM1])
+      check('LINKMED: panitia lain sees none', await visibleDelegasiMediator(tx, PANU2), [])
+      check('LINKMED: delegasi sees own link', await visibleDelegasiMediator(tx, USER_B), [LM1])
+      await setScope(tx, 'UNIT', null, PANU)
+      await tx.$executeRaw`SAVEPOINT sp_lm_pan_ins`
+      const lmPanIns = await tx.$executeRaw`INSERT INTO "DelegasiMediator"(id, "delegasiId", "mediatorId", tanggal)
+        VALUES ('rls_verify_lm_pan', ${DG2}, ${MED1}, '2026-01-01')`
+        .then(() => 'inserted', (error: unknown) => isRlsDenial(error) ? 'denied' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lm_pan_ins`
+      check('LINKMED: panitia pemilik insert ok', lmPanIns, 'inserted')
+      await setScope(tx, 'UNIT', null, PANU2)
+      await tx.$executeRaw`SAVEPOINT sp_lm_pan2_ins`
+      const lmPan2Ins = await tx.$executeRaw`INSERT INTO "DelegasiMediator"(id, "delegasiId", "mediatorId", tanggal)
+        VALUES ('rls_verify_lm_pan2', ${DG2}, ${MED1}, '2026-01-02')`
+        .then(() => 'inserted', (error: unknown) => isRlsDenial(error) ? 'denied' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lm_pan2_ins`
+      check('LINKMED: panitia lain insert denied', lmPan2Ins, 'denied')
+      await setScope(tx, 'UNIT', null, USER_B)
+      await tx.$executeRaw`SAVEPOINT sp_lm_dg_ins`
+      const lmDgIns = await tx.$executeRaw`INSERT INTO "DelegasiMediator"(id, "delegasiId", "mediatorId", tanggal)
+        VALUES ('rls_verify_lm_dg', ${DG2}, ${MED1}, '2026-01-03')`
+        .then(() => 'inserted', (error: unknown) => isRlsDenial(error) ? 'denied' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lm_dg_ins`
+      check('LINKMED: delegasi insert own link denied', lmDgIns, 'denied')
+
+      check('LINKBC: panitia pemilik sees link', await visibleDelegasiBasecamp(tx, PANU), [LB1])
+      check('LINKBC: delegasi sees own link', await visibleDelegasiBasecamp(tx, USER_B), [LB1])
+      await setScope(tx, 'UNIT', null, PANU)
+      await tx.$executeRaw`SAVEPOINT sp_lb_pan_ins`
+      const lbPanIns = await tx.$executeRaw`INSERT INTO "DelegasiBasecamp"(id, "delegasiId", "basecampId", "tanggalMasuk")
+        VALUES ('rls_verify_lb_pan', ${DG2}, ${BC1}, '2026-01-01')`
+        .then(() => 'inserted', (error: unknown) => isRlsDenial(error) ? 'denied' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lb_pan_ins`
+      check('LINKBC: panitia pemilik insert ok', lbPanIns, 'inserted')
+      await setScope(tx, 'UNIT', null, PANU2)
+      await tx.$executeRaw`SAVEPOINT sp_lb_pan2_ins`
+      const lbPan2Ins = await tx.$executeRaw`INSERT INTO "DelegasiBasecamp"(id, "delegasiId", "basecampId", "tanggalMasuk")
+        VALUES ('rls_verify_lb_pan2', ${DG2}, ${BC1}, '2026-01-02')`
+        .then(() => 'inserted', (error: unknown) => isRlsDenial(error) ? 'denied' : 'other')
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT sp_lb_pan2_ins`
+      check('LINKBC: panitia lain insert denied', lbPan2Ins, 'denied')
 
       await setScope(tx, 'UNIT', null, PWU)
       const pwUpdated = await tx.$executeRaw`UPDATE "PanitiaSafariDaerah" SET nama = 'Hacked' WHERE id = ${PAN1}`
