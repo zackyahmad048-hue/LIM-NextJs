@@ -8,7 +8,7 @@ vi.mock('../infrastructure/user.repository', () => ({
   createUserWithCredential: (...args: unknown[]) => createUserWithCredentialMock(...args),
 }))
 
-import { createUserAccount, UserError } from './create-user'
+import { createUserAccount, tipeAkunDariPeran, UserError } from './create-user'
 import type { CreateUserInput } from '../domain/user.schema'
 
 const input: CreateUserInput = {
@@ -35,7 +35,44 @@ describe('createUserAccount', () => {
   it('membuat user + credential di server (tidak lewat signUpEmail)', async () => {
     const user = await createUserAccount(input)
 
-    expect(createUserWithCredentialMock).toHaveBeenCalledWith(input)
+    expect(createUserWithCredentialMock).toHaveBeenCalledWith({
+      ...input,
+      mustChangePassword: false,
+    })
     expect(user).toEqual({ id: 'u1' })
+  })
+
+  it('akun admin ditandai wajib ganti sandi saat pertama login', async () => {
+    await createUserAccount(input, { mustChangePassword: true })
+
+    expect(createUserWithCredentialMock).toHaveBeenCalledWith({
+      ...input,
+      mustChangePassword: true,
+    })
+  })
+
+  it('unit yang sudah dipakai akun lain dijelaskan dalam bahasa sehari-hari', async () => {
+    createUserWithCredentialMock.mockRejectedValue({
+      code: 'P2002',
+      meta: { target: ['unitId'] },
+    })
+
+    await expect(createUserAccount(input)).rejects.toThrow(
+      'Unit ini sudah dipakai akun lain. Pilih unit yang berbeda.'
+    )
+  })
+})
+
+describe('tipeAkunDariPeran', () => {
+  it('peran organisasi memakai akun organisasi', () => {
+    expect(tipeAkunDariPeran('PW')).toBe('ORGANIZATIONAL')
+    expect(tipeAkunDariPeran('PC')).toBe('ORGANIZATIONAL')
+    expect(tipeAkunDariPeran('PONDOK_INTERNAL')).toBe('ORGANIZATIONAL')
+  })
+
+  it('peran lain memakai akun personal', () => {
+    expect(tipeAkunDariPeran('GURU_BANTU')).toBe('PERSONAL')
+    expect(tipeAkunDariPeran('ADMIN_SEKRETARIAT')).toBe('PERSONAL')
+    expect(tipeAkunDariPeran('LEMBAGA_EKSTERNAL')).toBe('PERSONAL')
   })
 })

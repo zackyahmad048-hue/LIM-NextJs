@@ -49,6 +49,7 @@ export function clearMustChangePassword(userId: string) {
  * Dipakai karena pendaftaran mandiri dimatikan: seluruh akun lahir dari
  * server (OWNER di /dashboard/pengguna, pengelola, atau sistem).
  * Tautan unit (OrganizationalAccount) dibuat bila unitId diberikan.
+ * mustChangePassword=true → pengguna wajib ganti sandi saat pertama masuk.
  */
 export async function createUserWithCredential(input: {
   name: string
@@ -57,6 +58,7 @@ export async function createUserWithCredential(input: {
   role: Role
   accountType: AccountType
   unitId?: string
+  mustChangePassword?: boolean
 }) {
   return prisma.$transaction(async (tx) => {
     const user = await tx.user.create({
@@ -66,6 +68,7 @@ export async function createUserWithCredential(input: {
         role: input.role,
         accountType: input.accountType,
         emailVerified: true,
+        mustChangePassword: input.mustChangePassword ?? false,
       },
       select: { id: true },
     })
