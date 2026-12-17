@@ -123,6 +123,13 @@ export const safariMatrix: ModuleMatrix = {
     scope: 'self',
     actions: ['read', 'create', 'update'],
   },
+  // ADR-019 (Owner 17 Des 2026): hapus keras jurnal & laporan Safari hanya OWNER.
+  // 'safari:manage' tetap punya 'delete' untuk soft-delete delegasi/basecamp.
+  'safari:hapus-jurnal-laporan': {
+    roles: ['OWNER'],
+    scope: 'global',
+    actions: ['delete'],
+  },
 }
 
 export function getSafariActionsForRole(role: Role): PermissionAction[] {

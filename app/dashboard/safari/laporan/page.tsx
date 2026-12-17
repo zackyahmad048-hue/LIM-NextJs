@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
 import { withModuleGuard, getSession } from '@/lib/auth'
-import { isPanitiaManager, isOwnerOrSekretariat } from '@/modules/authorization/domain/permissions'
+import { isOwner, isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { listLaporanSafari } from '@/modules/safari/presentation/queries/list-laporan-safari.query'
 import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
 import { getUserPanitia } from '@/modules/safari/presentation/queries/get-user-panitia.query'
@@ -21,7 +21,7 @@ export default async function SafariLaporanPage({
   const jenis: JenisLaporanSafari = params.jenis && isJenisLaporanSafari(params.jenis) ? params.jenis : 'I'
   const session = await getSession()
   const manager = session ? isPanitiaManager(session.user.role) : false
-  const canDeleteSent = session ? isOwnerOrSekretariat(session.user.role) : false
+  const canDelete = session ? isOwner(session.user.role) : false
 
   const data = await withModuleGuard('safari', 'read', async () => {
     const actor = { userId: session!.user.id, isPanitiaManager: manager }
@@ -39,7 +39,10 @@ export default async function SafariLaporanPage({
   // Kode committees milik aktor ikut dipetakan supaya kolom tabel tidak menampilkan id mentah.
   const kodePanitia = new Map(panitiaRows.map((p) => [p.id, p.kodeIndeks]))
   if (userPanitia?.kodeIndeks) kodePanitia.set(userPanitia.id, userPanitia.kodeIndeks)
-  const editing = params.edit ? list.rows.find((r) => r.id === params.edit && r.status === 'DRAFT') : undefined
+  // Pengelola boleh memperbaiki laporan terkirim (CRU, audit before/after); panitia hanya DRAFT.
+  const editing = params.edit
+    ? list.rows.find((r) => r.id === params.edit && (r.status === 'DRAFT' || manager))
+    : undefined
 
   const canForm = manager || (session?.user.role === 'PANITIA_SAFARI_DAERAH' && !!userPanitiaId)
   /** Baris milik panitia aktor saja (bukan seluruh unit) boleh diubah/dikirim. */
@@ -68,13 +71,17 @@ export default async function SafariLaporanPage({
           {editing ? (
             <>
               <div className="flex items-center justify-between">
-                <h3 className="font-medium">Ubah Draft Periode {editing.periode}</h3>
+                <h3 className="font-medium">
+                  Ubah Laporan Periode {editing.periode}
+                  {editing.status === 'DIKIRIM' ? ' (terkirim)' : ''}
+                </h3>
                 <Link href={`/dashboard/safari/laporan?jenis=${jenis}`} className="text-sm text-primary hover:underline">Batal</Link>
               </div>
               <LaporanForm
                 jenis={jenis}
                 panitiaOptions={manager ? panitiaRows.map((p) => ({ id: p.id, label: `${p.kodeIndeks} — ${p.nama}` })) : null}
                 initial={editing}
+                terkirim={editing.status === 'DIKIRIM'}
               />
             </>
           ) : (
@@ -104,7 +111,7 @@ export default async function SafariLaporanPage({
                     <td className="p-3">{new Date(r.updatedAt).toLocaleDateString('id-ID')}</td>
                     <td className="p-3">
                       <span className="inline-flex items-center gap-2">
-                        {r.status === 'DRAFT' && canManageRow(r.panitiaSafariDaerahId) && (
+                        {(r.status === 'DRAFT' || manager) && canManageRow(r.panitiaSafariDaerahId) && (
                           <Link href={`/dashboard/safari/laporan?jenis=${jenis}&edit=${r.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">
                             Ubah
                           </Link>
@@ -114,8 +121,8 @@ export default async function SafariLaporanPage({
                           id={r.id}
                           status={r.status}
                           canKirim={canManageRow(r.panitiaSafariDaerahId)}
-                          canHapusDraft={manager}
-                          canHapusTerkirim={canDeleteSent}
+                          canHapusDraft={canDelete}
+                          canHapusTerkirim={canDelete}
                         />
                       </span>
                     </td>

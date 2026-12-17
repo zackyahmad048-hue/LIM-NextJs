@@ -4,7 +4,7 @@
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
-import { isPanitiaManager, isOwnerOrSekretariat } from '@/modules/authorization/domain/permissions'
+import { isOwner, isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { hapusJurnalSchema } from '@/modules/safari/domain/jurnal-safari.schema'
 import { hapusJurnal } from '@/modules/safari/application/jurnal-safari'
 import { PrismaJurnalSafariRepository } from '@/modules/safari/infrastructure/prisma-jurnal-safari.repository'
@@ -29,18 +29,19 @@ export async function deleteJurnalAction(formData: FormData): Promise<ActionResu
     return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul safari.', code: 'FORBIDDEN' }
   }
 
-  if (!isOwnerOrSekretariat(session.user.role)) {
+  // Re-check di action (selain di use case): hapus jurnal hanya OWNER.
+  if (!isOwner(session.user.role)) {
     try {
       await repo.recordAudit({
         userId: session.user.id,
         action: 'ACCESS_DENIED',
         entityId: parsed.data.id,
-        metadata: { reason: 'hapus jurnal bukan OWNER/ADMIN_SEKRETARIAT' },
+        metadata: { reason: 'hapus jurnal hanya OWNER' },
       })
     } catch {
       // Audit penolakan bersifat best-effort.
     }
-    return { success: false, error: 'Forbidden: Hanya OWNER atau ADMIN_SEKRETARIAT yang dapat menghapus jurnal.', code: 'FORBIDDEN' }
+    return { success: false, error: 'Forbidden: Hanya OWNER yang dapat menghapus jurnal.', code: 'FORBIDDEN' }
   }
 
   return runWithSessionTenant(session, async () => {
@@ -51,7 +52,7 @@ export async function deleteJurnalAction(formData: FormData): Promise<ActionResu
         userId: session.user.id,
         role: session.user.role,
         isPanitiaManager: isPanitiaManager(session.user.role),
-        canDeleteSent: isOwnerOrSekretariat(session.user.role),
+        canDelete: isOwner(session.user.role),
         ipAddress,
       }, parsed.data.id, { alasan: parsed.data.alasan })
       revalidatePath('/dashboard/safari/jurnal', 'page')

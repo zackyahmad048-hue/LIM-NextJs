@@ -66,9 +66,9 @@ describe('saveLaporanSafariAction', () => {
     const r = await saveLaporanSafariAction(saveForm({ panitiaSafariDaerahId: 'cjld2cjxh0000qzrmn831i7rn' }))
     expect(r.success).toBe(true)
     expect(vi.mocked(simpanDraft)).toHaveBeenCalledOnce()
-    const actor = vi.mocked(simpanDraft).mock.calls[0][1] as { isPanitiaManager: boolean; canDeleteSent: boolean }
+    const actor = vi.mocked(simpanDraft).mock.calls[0][1] as { isPanitiaManager: boolean; canDelete: boolean }
     expect(actor.isPanitiaManager).toBe(false)
-    expect(actor.canDeleteSent).toBe(false)
+    expect(actor.canDelete).toBe(false)
   })
 
   it('pengelola: actor manager terisi', async () => {
@@ -190,13 +190,13 @@ describe('deleteLaporanSafariSentAction (tambahan)', () => {
     expect(vi.mocked(hapusTerkirim)).not.toHaveBeenCalled()
   })
 
-  it('ADMIN_SEKRETARIAT -> sukses', async () => {
+  it('ADMIN_SEKRETARIAT -> FORBIDDEN (hapus terkirim hanya OWNER)', async () => {
     vi.mocked(getSession).mockResolvedValue({ user: { id: 'sekretariat', role: 'ADMIN_SEKRETARIAT' } } as never)
     vi.mocked(authorizePage).mockResolvedValue({ allowed: true } as never)
-    vi.mocked(hapusTerkirim).mockResolvedValue({ id: 'lap1' } as never)
     const r = await deleteLaporanSafariSentAction(sentForm())
-    expect(r.success).toBe(true)
-    expect(vi.mocked(hapusTerkirim)).toHaveBeenCalledOnce()
+    expect(r.success).toBe(false)
+    expect(r.code).toBe('FORBIDDEN')
+    expect(vi.mocked(hapusTerkirim)).not.toHaveBeenCalled()
   })
 
   it('alasan < 10 karakter -> error validasi, use case tidak dipanggil', async () => {

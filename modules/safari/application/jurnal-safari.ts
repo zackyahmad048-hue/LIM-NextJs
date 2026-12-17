@@ -23,7 +23,8 @@ export type JurnalActor = {
   userId: string
   role: string
   isPanitiaManager: boolean
-  canDeleteSent: boolean
+  /** Hapus keras jurnal: HANYA OWNER (ADR-019, Owner 17 Des 2026). */
+  canDelete: boolean
   ipAddress?: string
 }
 
@@ -181,9 +182,9 @@ export async function hapusJurnal(
   id: string,
   input: HapusJurnalInput,
 ): Promise<{ id: string }> {
-  if (!actor.canDeleteSent) {
-    await recordDenied(repo, actor, id, { reason: 'hapus jurnal bukan OWNER/ADMIN_SEKRETARIAT' })
-    throw new ApiError('FORBIDDEN', 'Hanya OWNER atau ADMIN_SEKRETARIAT yang dapat menghapus jurnal', 403)
+  if (!actor.canDelete) {
+    await recordDenied(repo, actor, id, { reason: 'hapus jurnal hanya OWNER' })
+    throw new ApiError('FORBIDDEN', 'Hanya OWNER yang dapat menghapus jurnal', 403)
   }
   if (input.alasan.trim().length < 10) {
     throw new ApiError('VALIDATION_ERROR', 'Alasan wajib diisi minimal 10 karakter', 422)

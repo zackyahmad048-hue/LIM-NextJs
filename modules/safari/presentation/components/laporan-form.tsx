@@ -19,11 +19,14 @@ export function LaporanForm({
   jenis,
   panitiaOptions,
   initial,
+  terkirim = false,
 }: {
   jenis: JenisLaporanSafari
   /** null = panitia aktor (dipaksa server, tanpa select); array = pengelola memilih. */
   panitiaOptions: LaporanPanitiaOption[] | null
   initial?: LaporanSafariRow
+  /**>true = perbaikan laporan terkirim oleh pengelola (tercatat audit before/after). */
+  terkirim?: boolean
 }) {
   const [state, formAction, pending] = useActionState(
     async (_prev: ActionResult<unknown>, formData: FormData) => saveLaporanSafariAction(formData),
@@ -39,6 +42,11 @@ export function LaporanForm({
         <p role="status" className="mb-4 rounded-md bg-success/10 p-2 text-sm text-success">Berhasil disimpan.</p>
       )}
       <input type="hidden" name="jenis" value={jenis} />
+      {terkirim && (
+        <p className="mb-3 rounded-md bg-warning/10 p-2 text-xs text-warning">
+          Perbaikan laporan terkirim oleh pengelola. Perubahan dicatat di audit log (before/after).
+        </p>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         {panitiaOptions && (
           <FormField label="Panitia Safari Daerah" name="panitiaSafariDaerahId">
@@ -67,7 +75,7 @@ export function LaporanForm({
         ))}
       </div>
       <button type="submit" disabled={pending} className="mt-4 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50">
-        {pending ? 'Menyimpan…' : initial ? 'Simpan Perubahan Draft' : 'Simpan Draft'}
+        {pending ? 'Menyimpan…' : initial ? (terkirim ? 'Simpan Perubahan' : 'Simpan Perubahan Draft') : 'Simpan Draft'}
       </button>
     </form>
   )

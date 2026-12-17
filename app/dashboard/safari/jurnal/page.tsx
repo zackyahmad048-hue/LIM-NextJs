@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
 import { withModuleGuard, getSession } from '@/lib/auth'
-import { isPanitiaManager, isOwnerOrSekretariat } from '@/modules/authorization/domain/permissions'
+import { isOwner, isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { listJurnalSafari } from '@/modules/safari/presentation/queries/list-jurnal-safari.query'
 import { daftarBelumMengisiPage } from '@/modules/safari/presentation/queries/daftar-belum-mengisi.query'
 import { listDelegasiSafariPage } from '@/modules/safari/presentation/queries/list-delegasi-safari.query'
@@ -22,7 +22,7 @@ export default async function SafariJurnalPage({
   const params = await searchParams
   const session = await getSession()
   const manager = session ? isPanitiaManager(session.user.role) : false
-  const canDelete = session ? isOwnerOrSekretariat(session.user.role) : false
+  const canDelete = session ? isOwner(session.user.role) : false
   const isDelegasi = session?.user.role === 'DELEGASI_SAFARI_DAERAH'
 
   const data = await withModuleGuard('safari', 'read', async () => {
@@ -30,7 +30,7 @@ export default async function SafariJurnalPage({
       userId: session!.user.id,
       role: session!.user.role,
       isPanitiaManager: manager,
-      canDeleteSent: canDelete,
+      canDelete,
     }
     const [list, belum, delegasiRows, panitiaRows] = await Promise.all([
       listJurnalSafari({ page: 1, limit: 50 }),

@@ -20,11 +20,11 @@ import { ApiError } from '@/lib/api/errors'
 // Rentang Ramadan terverifikasi data kalender (1447H ~ Feb-Mar 2026).
 const RAMADAN = new Date(2026, 1, 20)
 
-const MGR: JurnalActor = { userId: 'mgr', role: 'OWNER', isPanitiaManager: true, canDeleteSent: true }
-const ABS: JurnalActor = { userId: 'abs', role: 'ADMIN_BIDANG_SAFARI', isPanitiaManager: true, canDeleteSent: false }
-const DELEGASI: JurnalActor = { userId: 'user-d1', role: 'DELEGASI_SAFARI_DAERAH', isPanitiaManager: false, canDeleteSent: false }
-const PANITIA: JurnalActor = { userId: 'panitia-user', role: 'PANITIA_SAFARI_DAERAH', isPanitiaManager: false, canDeleteSent: false }
-const PW: JurnalActor = { userId: 'pw-user', role: 'PW', isPanitiaManager: false, canDeleteSent: false }
+const MGR: JurnalActor = { userId: 'mgr', role: 'OWNER', isPanitiaManager: true, canDelete: true }
+const ABS: JurnalActor = { userId: 'abs', role: 'ADMIN_BIDANG_SAFARI', isPanitiaManager: true, canDelete: false }
+const DELEGASI: JurnalActor = { userId: 'user-d1', role: 'DELEGASI_SAFARI_DAERAH', isPanitiaManager: false, canDelete: false }
+const PANITIA: JurnalActor = { userId: 'panitia-user', role: 'PANITIA_SAFARI_DAERAH', isPanitiaManager: false, canDelete: false }
+const PW: JurnalActor = { userId: 'pw-user', role: 'PW', isPanitiaManager: false, canDelete: false }
 
 function delegasi(partial: Partial<DelegasiRingkas> & { id: string }): DelegasiRingkas {
   return { userId: 'user-d1', panitiaSafariDaerahId: 'pan1', namaLengkap: 'Delegasi 1', status: 'AKTIF', deletedAt: null, ...partial }
@@ -152,7 +152,7 @@ describe('perbaikiJurnal', () => {
 })
 
 describe('hapusJurnal', () => {
-  it('ADMIN_BIDANG_SAFARI tidak boleh hapus (canDeleteSent=false)', async () => {
+  it('ADMIN_BIDANG_SAFARI tidak boleh hapus (canDelete=false)', async () => {
     const { repo } = fakeRepo()
     const row = await kirimJurnal(repo, MGR, baseInput({ delegasiId: 'd1' }))
     await expect(hapusJurnal(repo, ABS, row.id, { alasan: 'salah tanggal jurnal' })).rejects.toMatchObject({ code: 'FORBIDDEN' })

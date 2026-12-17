@@ -55,12 +55,16 @@ export interface LaporanSafariRepository {
     data: CreateLaporanSafariData,
     audit: LaporanSafariAuditDraft,
   ): Promise<LaporanSafariRow>
-  /** Update hanya baris DRAFT (deletedAt null); mengembalikan jumlah baris terpengaruh. */
-  updateDraft(
+  /**
+   * Update baris laporan. Default `DRAFT` (panitia); `DIKIRIM` dipakai pengelola
+   * untuk memperbaiki laporan terkirim (audit before/after di pemanggil).
+   */
+  update(
     jenis: JenisLaporanSafari,
     id: string,
     fields: LaporanFieldValues,
     audit: LaporanSafariAuditDraft,
+    status: LaporanSafariStatus,
   ): Promise<number>
   /** DRAFT -> DIKIRIM secara atomik (kondisi status DRAFT); jumlah baris terpengaruh. */
   markSent(
