@@ -114,29 +114,6 @@ export async function pastikanDelegasi(userId: string) {
       return { delegasiId: existing.id, panitiaId: committee.id, unitId: committee.unitId }
     }
 
-    const titikMukim = await prisma.titikMukim.create({
-      data: {
-        unitId: committee.unitId,
-        nama: `${PREFIX_E2E} Titik Mukim`,
-        alamat: 'Jl. E2E No. 1',
-        provinsi: 'Jawa Timur',
-        kabupaten: 'Surabaya',
-        kecamatan: 'Gubeng',
-        desa: 'Gubeng',
-      },
-    })
-    const titikDakwah = await prisma.titikDakwah.create({
-      data: {
-        unitId: committee.unitId,
-        nama: `${PREFIX_E2E} Titik Dakwah`,
-        alamat: 'Jl. E2E No. 2',
-        provinsi: 'Jawa Timur',
-        kabupaten: 'Surabaya',
-        kecamatan: 'Gubeng',
-        desa: 'Gubeng',
-        titikMukimId: titikMukim.id,
-      },
-    })
     const delegasi = await prisma.delegasiSafari.create({
       data: {
         userId,
@@ -145,8 +122,8 @@ export async function pastikanDelegasi(userId: string) {
         status: 'AKTIF',
         unitId: committee.unitId,
         panitiaSafariDaerahId: committee.id,
-        titikMukimId: titikMukim.id,
-        titikDakwahId: titikDakwah.id,
+        titikMukim: `${PREFIX_E2E} Titik Mukim`,
+        titikDakwah: `${PREFIX_E2E} Titik Dakwah`,
       },
     })
     return { delegasiId: delegasi.id, panitiaId: committee.id, unitId: committee.unitId }
@@ -208,34 +185,6 @@ export async function hapusAkunSementara(email: string) {
   })
 }
 
-let titikFixture: { mukimId: string; dakwahId: string } | null = null
-
-/** Titik mukim/dakwah fixture (prefix e2e-safari-) untuk form delegasi; dihapus di afterAll. */
-export async function pastikanTitikFixture() {
-  pastikanBolehNulis()
-  if (titikFixture) return titikFixture
-  return sebagaiPengelola(async () => {
-    const mukim = await prisma.titikMukim.create({
-      data: { nama: `${PREFIX_E2E} Mukim`, alamat: 'Jl. E2E No. 1', provinsi: 'Jawa Timur', kabupaten: 'Surabaya', kecamatan: 'Gubeng', desa: 'Gubeng' },
-    })
-    const dakwah = await prisma.titikDakwah.create({
-      data: { nama: `${PREFIX_E2E} Dakwah`, alamat: 'Jl. E2E No. 1', provinsi: 'Jawa Timur', kabupaten: 'Surabaya', kecamatan: 'Gubeng', desa: 'Gubeng' },
-    })
-    titikFixture = { mukimId: mukim.id, dakwahId: dakwah.id }
-    return titikFixture
-  })
-}
-
-/** Hapus titik fixture yang tersisa (mis. test gagal sebelum delegasi dibuat). */
-export async function bersihkanTitikFixture() {
-  pastikanBolehNulis()
-  if (!titikFixture) return
-  return sebagaiPengelola(async () => {
-    await prisma.titikMukim.deleteMany({ where: { id: titikFixture!.mukimId } })
-    await prisma.titikDakwah.deleteMany({ where: { id: titikFixture!.dakwahId } })
-  })
-}
-
 /** Lepas tautan UserPanitia ke committee fixture (agar spec tautan/lepas bisa dijalankan berulang). */
 export async function lepasTautanPengguna(userId: string) {
   pastikanBolehNulis()
@@ -249,7 +198,7 @@ export async function lepasTautanPengguna(userId: string) {
 }
 
 /**
- * Bersihkan fixture (prefix keluarga): jurnal → laporan → delegasi → titik → panitia.
+ * Bersihkan fixture (prefix keluarga): jurnal → laporan → delegasi → panitia.
  * Hanya baris fixture yang dihapus; data lain tidak disentuh.
  */
 export async function bersihkanFixtureRun(periodeLaporan?: string) {
@@ -258,7 +207,7 @@ export async function bersihkanFixtureRun(periodeLaporan?: string) {
     const committeeIds = await idPanitiaFixture()
     const delegasi = await prisma.delegasiSafari.findMany({
       where: { namaLengkap: { startsWith: PREFIX_FIXTURE } },
-      select: { id: true, titikMukimId: true, titikDakwahId: true },
+      select: { id: true },
     })
     const delegasiIds = delegasi.map((d) => d.id)
     if (delegasiIds.length > 0) {
@@ -274,10 +223,6 @@ export async function bersihkanFixtureRun(periodeLaporan?: string) {
       await prisma.userPanitia.deleteMany({ where: { panitiaSafariDaerahId: { in: committeeIds } } })
     }
     if (delegasiIds.length > 0) await prisma.delegasiSafari.deleteMany({ where: { id: { in: delegasiIds } } })
-    const titikMukimIds = [...new Set(delegasi.map((d) => d.titikMukimId))]
-    const titikDakwahIds = [...new Set(delegasi.map((d) => d.titikDakwahId))]
-    if (titikMukimIds.length > 0) await prisma.titikMukim.deleteMany({ where: { id: { in: titikMukimIds } } })
-    if (titikDakwahIds.length > 0) await prisma.titikDakwah.deleteMany({ where: { id: { in: titikDakwahIds } } })
     if (committeeIds.length > 0) {
       await prisma.panitiaSafariDaerah.deleteMany({
         where: { id: { in: committeeIds }, delegasiSafari: { none: {} } },
