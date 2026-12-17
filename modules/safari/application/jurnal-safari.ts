@@ -9,6 +9,9 @@ import { validasiTanggalRamadanCepat } from '@/modules/safari/domain/ramadan-val
 import { konsistensiJurnalIssues } from '@/modules/safari/domain/jurnal-safari.schema'
 import { DEPENDEN_JURNAL } from '@/modules/safari/domain/jurnal-safari.fields'
 import type {
+  JurnalListRow,
+  JurnalRosterFilter,
+  JurnalRosterRow,
   JurnalSafariAuditDraft,
   JurnalSafariRepository,
   JurnalSafariRecord,
@@ -224,9 +227,27 @@ export async function hapusJurnal(
 
 export async function listJurnal(
   repo: JurnalSafariRepository,
-  filter: { dari?: Date; sampai?: Date; delegasiId?: string; page: number; limit: number },
-): Promise<{ rows: JurnalSafariRecord[]; total: number }> {
+  filter: {
+    dari?: Date
+    sampai?: Date
+    delegasiId?: string
+    panitiaSafariDaerahId?: string
+    page: number
+    limit: number
+  },
+): Promise<{ rows: JurnalListRow[]; total: number }> {
   return repo.list(filter)
+}
+
+/**
+ * Roster pengisian jurnal (delegasi aktif x tanggal Ramadan). Selalu dalam
+ * cakupan RLS: baris delegasi yang tidak terlihat tidak muncul.
+ */
+export async function rosterJurnal(
+  repo: JurnalSafariRepository,
+  filter: JurnalRosterFilter,
+): Promise<JurnalRosterRow[]> {
+  return repo.listRoster(filter)
 }
 
 export async function getJurnal(

@@ -72,6 +72,47 @@ export function getRamadanRange(tahunHijri: number): RamadanRange | null {
 }
 
 /**
+ * Rentang Ramadan terdekat dari tanggal acuan: yang memuat tanggal acuan, atau
+ * jika tidak ada, yang jaraknya paling dekat. Dipakai roster dashboard jurnal
+ * (kolom = tanggal jurnal yang sah).
+ */
+export function rentangRamadanTerdekat(referensi: Date = new Date()): RamadanRange | null {
+  const hijri = keHijri(referensi)
+  if (!hijri) return null
+  const memuatAcuan = getRamadanRange(hijri.tahun)
+  if (memuatAcuan && referensi >= memuatAcuan.mulaiMasehi && referensi <= memuatAcuan.akhirMasehi) {
+    return memuatAcuan
+  }
+  let terdekat: RamadanRange | null = null
+  let jarakTerdekat = Number.POSITIVE_INFINITY
+  for (const tahun of kalenderHijri.years) {
+    const range = getRamadanRange(tahun.hijri_year)
+    if (!range) continue
+    const jarak =
+      referensi < range.mulaiMasehi
+        ? range.mulaiMasehi.getTime() - referensi.getTime()
+        : referensi > range.akhirMasehi
+          ? referensi.getTime() - range.akhirMasehi.getTime()
+          : 0
+    if (jarak < jarakTerdekat) {
+      jarakTerdekat = jarak
+      terdekat = range
+    }
+  }
+  return terdekat
+}
+
+/** Daftar tanggal jurnal yang sah dalam satu rentang Ramadan (urut naik). */
+export function tanggalJurnalRamadan(range: Pick<RamadanRange, 'mulaiMasehi' | 'akhirMasehi'>): Date[] {
+  const tanggal: Date[] = []
+  const akhir = range.akhirMasehi.getTime()
+  for (let t = range.mulaiMasehi.getTime(); t <= akhir; t += 86_400_000) {
+    tanggal.push(new Date(t))
+  }
+  return tanggal
+}
+
+/**
  * Validasi cepak menggunakan rentang Masehi (untuk performa)
  */
 export function validasiTanggalRamadanCepat(tanggal: Date): { valid: boolean; error?: string } {

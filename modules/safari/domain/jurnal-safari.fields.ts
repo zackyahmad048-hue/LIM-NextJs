@@ -94,6 +94,17 @@ export const JURNAL_SECTIONS: JurnalSectionDef[] = [
 export const JURNAL_FIELD_KHUSUS = ['delegasiId', 'tanggal'] as const
 
 /**
+ * Nilai field jurnal untuk tabel/detail: checkbox jadi Ya/Tidak, teks kosong
+ * jadi tanda hubung.
+ */
+export function nilaiJurnalField(row: Record<string, unknown>, field: JurnalFieldDef): string {
+  const value = row[field.name]
+  if (field.type === 'checkbox') return value === true ? 'Ya' : 'Tidak'
+  if (value === null || value === undefined || value === '') return '—'
+  return String(value)
+}
+
+/**
  * Field turunan tiap kegiatan: isi field wajib kosong bila kegiatannya tidak
  * dilaksanakan. Dipakai use case perbaiki agar melepas centang juga mengosongkan
  * isinya. Diturunkan dari `dependsOn` supaya form dan aturan ini tidak diverge.

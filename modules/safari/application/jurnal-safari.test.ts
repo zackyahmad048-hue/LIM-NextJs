@@ -6,6 +6,7 @@ import {
   kirimJurnal,
   normalisasiTanggalUtc,
   perbaikiJurnal,
+  rosterJurnal,
   type JurnalActor,
 } from './jurnal-safari'
 import type {
@@ -72,7 +73,32 @@ function fakeRepo(delegasis: DelegasiRingkas[] = [delegasi({ id: 'd1' }), delega
       audits.push({ ...audit, entityId: id })
       store.delete(id)
     },
-    list: async () => ({ rows: [...store.values()], total: store.size }),
+    list: async () => ({
+      rows: [...store.values()].map((r) => ({
+        ...r,
+        delegasiNama: delegasis.find((d) => d.id === r.delegasiId)?.namaLengkap ?? r.delegasiId,
+      })),
+      total: store.size,
+    }),
+    listRoster: async (filter) =>
+      delegasis
+        .filter((d) => d.status === 'AKTIF' && !d.deletedAt)
+        .filter((d) => !filter.panitiaSafariDaerahId || d.panitiaSafariDaerahId === filter.panitiaSafariDaerahId)
+        .filter((d) => !filter.delegasiId || d.id === filter.delegasiId)
+        .map((d) => {
+          const jurnal: Record<string, string> = {}
+          for (const row of store.values()) {
+            if (row.delegasiId !== d.id) continue
+            if (row.tanggal < filter.dari || row.tanggal > filter.sampai) continue
+            jurnal[row.tanggal.toISOString().slice(0, 10)] = row.id
+          }
+          return {
+            delegasiId: d.id,
+            namaLengkap: d.namaLengkap,
+            panitiaSafariDaerahId: d.panitiaSafariDaerahId,
+            jurnal,
+          }
+        }),
     findDelegasiById: async (id) => delegasis.find((d) => d.id === id) ?? null,
     findDelegasiByUserId: async (userId) => delegasis.find((d) => d.userId === userId && d.status === 'AKTIF') ?? null,
     findPanitiaIdByUserId: async (userId) => (userId === 'panitia-user' ? 'pan1' : null),
@@ -198,11 +224,15 @@ describe('perbaikiJurnal konsistensi (merge lama+input)', () => {
     await expect(perbaikiJurnal(repo, MGR, row.id, { kultumDilaksanakan: true })).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
   })
 
-  it('mengosongkan catatanUmum berhasil (null/\'\' -> NULL)', async () => {
+  it('kendala dan catatan wajib diisi (dikosongkan ditolak)', async () => {
     const { repo } = fakeRepo()
     const row = await kirimJurnal(repo, DELEGASI, baseInput({ catatanUmum: 'isi lama' }))
-    const fixed = await perbaikiJurnal(repo, MGR, row.id, { catatanUmum: '' })
-    expect(fixed.catatanUmum).toBeNull()
+    await expect(perbaikiJurnal(repo, MGR, row.id, { catatanUmum: '' })).rejects.toMatchObject({
+      code: 'VALIDATION_ERROR',
+    })
+    await expect(perbaikiJurnal(repo, MGR, row.id, { kendalaCatatan: '' })).rejects.toMatchObject({
+      code: 'VALIDATION_ERROR',
+    })
   })
 
   it('melepas centang kegiatan juga mengosongkan isi turunannya', async () => {
@@ -216,6 +246,33 @@ describe('perbaikiJurnal konsistensi (merge lama+input)', () => {
     expect(fixed.mengajarTpqDilaksanakan).toBe(false)
     expect(fixed.pelajaranTpq).toBeNull()
     expect(fixed.jumlahSantriTpq).toBeNull()
+  })
+})
+
+describe('rosterJurnal', () => {
+  it('baris = delegasi aktif, sel terisi menandai tanggal yang sudah diisi', async () => {
+    const { repo } = fakeRepo()
+    await kirimJurnal(repo, DELEGASI, baseInput({ delegasiId: 'd1', tanggal: new Date(Date.UTC(2026, 1, 20)) }))
+    const roster = await rosterJurnal(repo, {
+      dari: new Date(Date.UTC(2026, 1, 19)),
+      sampai: new Date(Date.UTC(2026, 1, 21)),
+    })
+    const d1 = roster.find((r) => r.delegasiId === 'd1')
+    const d2 = roster.find((r) => r.delegasiId === 'd2')
+    expect(d1?.jurnal['2026-02-20']).toBeTruthy()
+    expect(d2?.jurnal['2026-02-20']).toBeUndefined()
+  })
+
+  it('delegasi nonaktif tidak masuk roster', async () => {
+    const { repo } = fakeRepo([
+      delegasi({ id: 'd1' }),
+      delegasi({ id: 'd3', status: 'GUGUR', namaLengkap: 'Delegasi 3' }),
+    ])
+    const roster = await rosterJurnal(repo, {
+      dari: new Date(Date.UTC(2026, 1, 19)),
+      sampai: new Date(Date.UTC(2026, 1, 21)),
+    })
+    expect(roster.map((r) => r.delegasiId)).toEqual(['d1'])
   })
 })
 

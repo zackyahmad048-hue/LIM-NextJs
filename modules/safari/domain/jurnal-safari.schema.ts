@@ -63,6 +63,8 @@ export function konsistensiJurnalIssues(val: {
   jumlahSantriTpq?: number | null
   ngajiKupingDilaksanakan?: boolean
   ngajiKupingMateri?: string | null
+  kendalaCatatan?: string | null
+  catatanUmum?: string | null
 }): KonsistensiJurnalIssue[] {
   const issues: KonsistensiJurnalIssue[] = []
   const wajibBila = (dilaksanakan: boolean | undefined, value: string | number | null | undefined, path: string, pesan: string) => {
@@ -86,6 +88,12 @@ export function konsistensiJurnalIssues(val: {
     'ngajiKupingMateri',
     'Materi ngaji kuping wajib diisi bila dilaksanakan',
   )
+  if (!val.kendalaCatatan?.trim()) {
+    issues.push({ path: 'kendalaCatatan', message: 'Kendala wajib diisi' })
+  }
+  if (!val.catatanUmum?.trim()) {
+    issues.push({ path: 'catatanUmum', message: 'Catatan wajib diisi' })
+  }
   return issues
 }
 

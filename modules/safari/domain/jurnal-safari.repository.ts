@@ -5,6 +5,11 @@ import type { KirimJurnalData, PerbaikiJurnalData } from './jurnal-safari.schema
 
 export type JurnalSafariRecord = JurnalHarianSafariRecord
 
+/** Baris tabel jurnal: record jurnal + nama delegasi (untuk kolom tabel). */
+export interface JurnalListRow extends JurnalSafariRecord {
+  delegasiNama: string
+}
+
 export interface JurnalSafariAuditDraft {
   userId: string
   action: string
@@ -20,6 +25,22 @@ export interface DelegasiRingkas {
   namaLengkap: string
   status: string
   deletedAt: Date | null
+}
+
+/** Baris roster: delegasi aktif + jurnal yang sudah diisi per tanggal. */
+export interface JurnalRosterRow {
+  delegasiId: string
+  namaLengkap: string
+  panitiaSafariDaerahId: string | null
+  /** Tanggal (yyyy-mm-dd) -> id jurnal yang sudah diisi delegasi tersebut. */
+  jurnal: Record<string, string>
+}
+
+export interface JurnalRosterFilter {
+  dari: Date
+  sampai: Date
+  panitiaSafariDaerahId?: string
+  delegasiId?: string
 }
 
 export interface JurnalBelumMengisi {
@@ -47,9 +68,12 @@ export interface JurnalSafariRepository {
     dari?: Date
     sampai?: Date
     delegasiId?: string
+    panitiaSafariDaerahId?: string
     page: number
     limit: number
-  }): Promise<{ rows: JurnalSafariRecord[]; total: number }>
+  }): Promise<{ rows: JurnalListRow[]; total: number }>
+  /** Roster pengisian jurnal: delegasi aktif + tanggal yang sudah diisi (satu query). */
+  listRoster(filter: JurnalRosterFilter): Promise<JurnalRosterRow[]>
   findDelegasiById(id: string): Promise<DelegasiRingkas | null>
   findDelegasiByUserId(userId: string): Promise<DelegasiRingkas | null>
   findPanitiaIdByUserId(userId: string): Promise<string | null>
