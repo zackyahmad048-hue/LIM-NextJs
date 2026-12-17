@@ -83,7 +83,7 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
 
   /**
    * ADR-019: satu transaksi — User (role dipaksa server) + account credential
-   * (hash via hasher Better Auth, sama dengan default signUpEmail) + delegasi + audit.
+   * (hash via hasher Better Auth) + delegasi + audit.
    * Password plaintext hanya dipakai untuk hash di sini; tidak disimpan, tidak masuk audit.
    */
   async createDelegasiDenganAkun(data: CreateDelegasiDenganAkunData, audit: DelegasiAuditDraft): Promise<HasilAkunDelegasi> {

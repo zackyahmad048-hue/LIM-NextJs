@@ -68,6 +68,10 @@ export const auth = betterAuth({
 
   emailAndPassword: {
     enabled: true,
+    // Pendaftaran mandiri dimatikan: tidak ada akun dari form publik.
+    // Akun hanya dibuat server-side (OWNER di /dashboard/pengguna, pengelola
+    // untuk delegasi/panitia, atau sistem saat approve lembaga).
+    disableSignUp: true,
     requireEmailVerification: false,
     minPasswordLength: 8,
     maxPasswordLength: 128,
