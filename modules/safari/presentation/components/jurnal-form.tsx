@@ -123,35 +123,47 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
                 if (!show) return null
 
                 return (
-                  <FormField key={field.name} label={field.label} name={field.name}>
+                  <FormField
+                    key={field.name}
+                    label={field.required ? `${field.label} (wajib)` : field.label}
+                    name={field.name}
+                  >
                     {field.type === 'checkbox' ? (
-                      <label className="flex items-center gap-2 text-sm">
-                        <input
-                          name={field.name}
-                          type="checkbox"
-                          checked={checkedState[field.name] === true}
-                          onChange={(e) => handleCheckboxChange(field.name, e.target.checked)}
-                          className={checkClass}
-                        />
-                        {field.label}
-                      </label>
+                      <input
+                        id={field.name}
+                        name={field.name}
+                        type="checkbox"
+                        checked={checkedState[field.name] === true}
+                        onChange={(e) => handleCheckboxChange(field.name, e.target.checked)}
+                        className={checkClass}
+                      />
                     ) : field.type === 'textarea' ? (
                       <textarea
+                        id={field.name}
                         name={field.name}
+                        required={field.required}
                         defaultValue={getVal(field.name)}
                         rows={field.rows ?? 2}
                         className={inputClass}
                       />
                     ) : field.type === 'number' ? (
                       <input
+                        id={field.name}
                         name={field.name}
                         type="number"
+                        required={field.required}
                         min={field.min ?? 0}
                         defaultValue={getVal(field.name)}
                         className={inputClass}
                       />
                     ) : (
-                      <input name={field.name} defaultValue={getVal(field.name)} className={inputClass} />
+                      <input
+                        id={field.name}
+                        name={field.name}
+                        required={field.required}
+                        defaultValue={getVal(field.name)}
+                        className={inputClass}
+                      />
                     )}
                     <FieldError errors={state.errors} name={field.name} />
                   </FormField>

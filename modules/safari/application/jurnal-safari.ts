@@ -15,7 +15,9 @@ import type {
 } from '@/modules/safari/domain/jurnal-safari.repository'
 import type {
   HapusJurnalInput,
+  KirimJurnalData,
   KirimJurnalInput,
+  PerbaikiJurnalData,
   PerbaikiJurnalInput,
 } from '@/modules/safari/domain/jurnal-safari.schema'
 
@@ -52,6 +54,15 @@ async function recordDenied(
   } catch {
     // Audit penolakan bersifat best-effort.
   }
+}
+
+/**
+ * `adaKendala` diturunkan server dari teks kendala (rancangan Owner 17 Des 2026):
+ * '-' atau 'tidak ada' berarti tidak ada kendala, selain itu berarti ada.
+ */
+export function adaKendalaDariTeks(teks: string | null | undefined): boolean {
+  const t = (teks ?? '').trim().toLowerCase()
+  return t !== '' && t !== '-' && t !== 'tidak ada'
 }
 
 /** Normalisasi ke tengah malam UTC dari komponen tanggal UTC (konsisten di semua TZ server). */
@@ -125,8 +136,14 @@ export async function kirimJurnal(
   const fields: Record<string, unknown> = { ...input }
   delete fields.delegasiId
   delete fields.tanggal
+  const data: KirimJurnalData = {
+    ...(fields as Omit<KirimJurnalInput, 'delegasiId'>),
+    adaKendala: adaKendalaDariTeks(input.kendalaCatatan),
+    delegasiId,
+    tanggal,
+  }
   return repo.create(
-    { ...(fields as Omit<KirimJurnalInput, 'delegasiId'>), delegasiId, tanggal, createdById: actor.userId },
+    { ...data, createdById: actor.userId },
     auditFor(actor, 'JURNAL_SAFARI_CREATED', { delegasiId, tanggal: tanggal.toISOString() }),
   )
 }
@@ -158,6 +175,7 @@ export async function perbaikiJurnal(
     for (const field of fields) cleaned[field] = null
   }
   const merged = { ...row, ...cleaned } as unknown as Record<string, unknown>
+  cleaned.adaKendala = adaKendalaDariTeks(merged.kendalaCatatan as string | null | undefined)
   const issues = konsistensiJurnalIssues(merged as Parameters<typeof konsistensiJurnalIssues>[0])
   if (issues.length > 0) {
     throw new ApiError('VALIDATION_ERROR', `Tidak dapat disimpan: ${issues[0].path} — ${issues[0].message}`, 422)
@@ -165,7 +183,7 @@ export async function perbaikiJurnal(
   const after: Record<string, unknown> = { ...snapshotOf(row), ...cleaned }
   const updated = await repo.update(
     id,
-    cleaned as PerbaikiJurnalInput,
+    cleaned as PerbaikiJurnalData,
     auditFor(actor, 'JURNAL_SAFARI_UPDATED', { before: snapshotOf(row), after }),
   )
   if (updated === 0) {

@@ -1,7 +1,7 @@
 // modules/safari/domain/jurnal-safari.repository.ts
 // ADR-019 PR-6c-2: interface repository Jurnal E-Jurnal (tanpa Prisma).
 import type { JurnalHarianSafariRecord } from './delegasi-safari.repository'
-import type { KirimJurnalInput, PerbaikiJurnalInput } from './jurnal-safari.schema'
+import type { KirimJurnalData, PerbaikiJurnalData } from './jurnal-safari.schema'
 
 export type JurnalSafariRecord = JurnalHarianSafariRecord
 
@@ -30,13 +30,13 @@ export interface JurnalBelumMengisi {
 
 export interface JurnalSafariRepository {
   create(
-    data: Omit<KirimJurnalInput, 'delegasiId'> & { delegasiId: string; createdById: string },
+    data: Omit<KirimJurnalData, 'delegasiId'> & { delegasiId: string; createdById: string },
     audit: JurnalSafariAuditDraft,
   ): Promise<JurnalSafariRecord>
   findById(id: string): Promise<JurnalSafariRecord | null>
   update(
     id: string,
-    fields: PerbaikiJurnalInput,
+    fields: PerbaikiJurnalData,
     audit: JurnalSafariAuditDraft,
   ): Promise<number>
   deleteWithAudit(

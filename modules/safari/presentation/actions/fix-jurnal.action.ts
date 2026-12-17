@@ -18,8 +18,8 @@ const repo = new PrismaJurnalSafariRepository()
 
 const schema = z.object({ id: z.string().min(1) }).and(perbaikiJurnalSchema)
 
-const BOOLEAN_FIELDS = ['kultumDilaksanakan','muasyarohDilaksanakan','imamSubuh','imamDzuhur','imamAshar','imamMaghrib','imamIsya','imamTarawihDilaksanakan','mengajarTpqDilaksanakan','ngajiKupingDilaksanakan','kuliahSubuhDilaksanakan','ziarahMakamDilaksanakan','baktiSosialDilaksanakan','adaKendala']
-const INT_FIELDS = ['kultumJumlahJamaah','jumlahSantriTpq','kulsubJumlahJamaah']
+const BOOLEAN_FIELDS = ['kultumDilaksanakan','muasyarohDilaksanakan','imamSubuh','imamDzuhur','imamAshar','imamMaghrib','imamIsya','imamTarawihDilaksanakan','mengajarTpqDilaksanakan','ngajiKupingDilaksanakan','kuliahSubuhDilaksanakan','ziarahMakamDilaksanakan','baktiSosialDilaksanakan']
+const INT_FIELDS = ['jumlahSantriTpq']
 
 export async function fixJurnalAction(formData: FormData): Promise<ActionResult<JurnalHarianSafariRecord>> {
   const raw = Object.fromEntries(formData)

@@ -1,6 +1,8 @@
 // modules/safari/domain/jurnal-safari.fields.ts
-// Daftar field form jurnal. Dipakai form (client component) dan test
-// kelengkapan: setiap field skema wajib punya input di sini.
+// Daftar field form jurnal (rancangan Owner 17 Des 2026). Dipakai form (client
+// component) dan test kelengkapan: setiap field skema wajib punya input di sini.
+// Kolom DB yang tidak ada di rancangan (jumlah jamaah, catatan kultum/kuliah
+// subuh) sengaja tidak tampil di form; kolomnya di DB dibiarkan.
 export type JurnalFieldType = 'checkbox' | 'text' | 'textarea' | 'number'
 
 export interface JurnalFieldDef {
@@ -11,6 +13,8 @@ export interface JurnalFieldDef {
   min?: number
   /** Nama checkbox yang harus aktif agar field ini tampil. */
   dependsOn?: string
+  /** Wajib diisi (selalu, atau hanya bila checkbox dependsOn aktif). */
+  required?: boolean
 }
 
 export interface JurnalSectionDef {
@@ -20,23 +24,23 @@ export interface JurnalSectionDef {
 
 export const JURNAL_SECTIONS: JurnalSectionDef[] = [
   {
-    title: 'Kultum',
+    title: 'Kegiatan Prioritas',
     fields: [
       { name: 'kultumDilaksanakan', label: 'Kultum dilaksanakan', type: 'checkbox' },
-      { name: 'kultumIsi', label: 'Isi kultum', type: 'textarea', rows: 2, dependsOn: 'kultumDilaksanakan' },
-      { name: 'kultumJumlahJamaah', label: 'Jumlah jamaah', type: 'number', min: 0, dependsOn: 'kultumDilaksanakan' },
-      { name: 'kultumCatatan', label: 'Catatan', type: 'text', dependsOn: 'kultumDilaksanakan' },
-    ],
-  },
-  {
-    title: 'Muasyaroh',
-    fields: [
+      { name: 'kultumIsi', label: 'Materi kultum', type: 'textarea', rows: 2, dependsOn: 'kultumDilaksanakan', required: true },
       { name: 'muasyarohDilaksanakan', label: 'Muasyaroh dilaksanakan', type: 'checkbox' },
-      { name: 'muasyarohCatatan', label: 'Catatan', type: 'textarea', rows: 2, dependsOn: 'muasyarohDilaksanakan' },
+      {
+        name: 'muasyarohCatatan',
+        label: 'Ke siapa / anjangsana ke rumah siapa',
+        type: 'textarea',
+        rows: 2,
+        dependsOn: 'muasyarohDilaksanakan',
+        required: true,
+      },
     ],
   },
   {
-    title: 'Imam Sholat',
+    title: 'Penunjang',
     fields: [
       { name: 'imamSubuh', label: 'Imam Subuh', type: 'checkbox' },
       { name: 'imamDzuhur', label: 'Imam Dzuhur', type: 'checkbox' },
@@ -44,53 +48,44 @@ export const JURNAL_SECTIONS: JurnalSectionDef[] = [
       { name: 'imamMaghrib', label: 'Imam Maghrib', type: 'checkbox' },
       { name: 'imamIsya', label: 'Imam Isya', type: 'checkbox' },
       { name: 'imamTarawihDilaksanakan', label: 'Imam Tarawih', type: 'checkbox' },
-    ],
-  },
-  {
-    title: 'Mengajar TPQ',
-    fields: [
       { name: 'mengajarTpqDilaksanakan', label: 'Mengajar TPQ', type: 'checkbox' },
-      { name: 'jumlahSantriTpq', label: 'Jumlah santri', type: 'number', min: 0, dependsOn: 'mengajarTpqDilaksanakan' },
-      { name: 'pelajaranTpq', label: 'Pelajaran', type: 'textarea', rows: 2, dependsOn: 'mengajarTpqDilaksanakan' },
-    ],
-  },
-  {
-    title: 'Ngaji Kuping',
-    fields: [
+      { name: 'pelajaranTpq', label: 'Materi TPQ', type: 'textarea', rows: 2, dependsOn: 'mengajarTpqDilaksanakan', required: true },
+      { name: 'jumlahSantriTpq', label: 'Jumlah santri', type: 'number', min: 0, dependsOn: 'mengajarTpqDilaksanakan', required: true },
       { name: 'ngajiKupingDilaksanakan', label: 'Ngaji kuping', type: 'checkbox' },
-      { name: 'ngajiKupingMateri', label: 'Materi', type: 'textarea', rows: 2, dependsOn: 'ngajiKupingDilaksanakan' },
-    ],
-  },
-  {
-    title: 'Kuliah Subuh',
-    fields: [
+      {
+        name: 'ngajiKupingMateri',
+        label: 'Materi ngaji kuping',
+        type: 'textarea',
+        rows: 2,
+        dependsOn: 'ngajiKupingDilaksanakan',
+        required: true,
+      },
       { name: 'kuliahSubuhDilaksanakan', label: 'Kuliah subuh', type: 'checkbox' },
-      { name: 'kulsubIsi', label: 'Isi kuliah', type: 'textarea', rows: 2, dependsOn: 'kuliahSubuhDilaksanakan' },
-      { name: 'kulsubJumlahJamaah', label: 'Jumlah jamaah', type: 'number', min: 0, dependsOn: 'kuliahSubuhDilaksanakan' },
-      { name: 'kulsubCatatan', label: 'Catatan', type: 'text', dependsOn: 'kuliahSubuhDilaksanakan' },
-    ],
-  },
-  {
-    title: 'Ziarah Makam',
-    fields: [
+      { name: 'kulsubIsi', label: 'Materi kuliah subuh', type: 'textarea', rows: 2, dependsOn: 'kuliahSubuhDilaksanakan', required: true },
       { name: 'ziarahMakamDilaksanakan', label: 'Ziarah makam', type: 'checkbox' },
-      { name: 'ziarahCatatan', label: 'Catatan', type: 'textarea', rows: 2, dependsOn: 'ziarahMakamDilaksanakan' },
-    ],
-  },
-  {
-    title: 'Bakti Sosial',
-    fields: [
+      {
+        name: 'ziarahCatatan',
+        label: 'Ke makam siapa dan kapan',
+        type: 'textarea',
+        rows: 2,
+        dependsOn: 'ziarahMakamDilaksanakan',
+      },
       { name: 'baktiSosialDilaksanakan', label: 'Bakti sosial', type: 'checkbox' },
-      { name: 'baktiSosialCatatan', label: 'Catatan', type: 'textarea', rows: 2, dependsOn: 'baktiSosialDilaksanakan' },
+      {
+        name: 'baktiSosialCatatan',
+        label: 'Bentuk bakti sosial',
+        type: 'textarea',
+        rows: 2,
+        dependsOn: 'baktiSosialDilaksanakan',
+      },
+      { name: 'kegiatanPositifLain', label: 'Kegiatan positif lain', type: 'textarea', rows: 2 },
     ],
   },
   {
-    title: 'Lainnya',
+    title: 'Lain-lain',
     fields: [
-      { name: 'kegiatanPositifLain', label: 'Kegiatan positif lain', type: 'textarea', rows: 2 },
-      { name: 'adaKendala', label: 'Ada kendala', type: 'checkbox' },
-      { name: 'kendalaCatatan', label: 'Kendala (bila ada)', type: 'textarea', rows: 2, dependsOn: 'adaKendala' },
-      { name: 'catatanUmum', label: 'Catatan umum', type: 'textarea', rows: 2 },
+      { name: 'kendalaCatatan', label: 'Kendala', type: 'textarea', rows: 2, required: true },
+      { name: 'catatanUmum', label: 'Catatan', type: 'textarea', rows: 2, required: true },
     ],
   },
 ]

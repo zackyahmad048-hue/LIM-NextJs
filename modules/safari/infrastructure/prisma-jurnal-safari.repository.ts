@@ -6,7 +6,7 @@ import type {
   JurnalSafariAuditDraft,
   JurnalSafariRepository,
 } from '@/modules/safari/domain/jurnal-safari.repository'
-import type { PerbaikiJurnalInput } from '@/modules/safari/domain/jurnal-safari.schema'
+import type { PerbaikiJurnalData } from '@/modules/safari/domain/jurnal-safari.schema'
 
 const ENTITY = 'JurnalHarianSafari'
 
@@ -57,7 +57,7 @@ export class PrismaJurnalSafariRepository implements JurnalSafariRepository {
     return prisma.jurnalHarianSafari.findUnique({ where: { id } })
   }
 
-  async update(id: string, fields: PerbaikiJurnalInput, audit: JurnalSafariAuditDraft) {
+  async update(id: string, fields: PerbaikiJurnalData, audit: JurnalSafariAuditDraft) {
     return prisma.$transaction(async (tx) => {
       const result = await tx.jurnalHarianSafari.updateMany({
         where: { id },

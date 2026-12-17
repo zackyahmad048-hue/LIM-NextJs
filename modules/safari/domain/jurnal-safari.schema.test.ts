@@ -17,30 +17,48 @@ const base = {
   kuliahSubuhDilaksanakan: false,
   ziarahMakamDilaksanakan: false,
   baktiSosialDilaksanakan: false,
-  adaKendala: false,
+  kendalaCatatan: '-',
+  catatanUmum: 'Catatan harian',
 }
 
-describe('kirimJurnalSchema kondisional', () => {
-  it('semua tidak dilaksanakan lolos tanpa turunan', () => {
+describe('kirimJurnalSchema (rancangan Owner 17 Des 2026)', () => {
+  it('semua kegiatan tidak dilaksanakan lolos tanpa turunan', () => {
     expect(kirimJurnalSchema.safeParse(base).success).toBe(true)
   })
 
-  it('kultum dilaksanakan wajib kultumIsi', () => {
+  it('kultum dilaksanakan wajib materi kultum', () => {
     expect(kirimJurnalSchema.safeParse({ ...base, kultumDilaksanakan: true }).success).toBe(false)
     expect(kirimJurnalSchema.safeParse({ ...base, kultumDilaksanakan: true, kultumIsi: 'Isi' }).success).toBe(true)
   })
 
-  it('adaKendala wajib kendalaCatatan', () => {
-    expect(kirimJurnalSchema.safeParse({ ...base, adaKendala: true }).success).toBe(false)
-    expect(kirimJurnalSchema.safeParse({ ...base, adaKendala: true, kendalaCatatan: 'Hujan' }).success).toBe(true)
+  it('muasyaroh dilaksanakan wajib ke siapa / anjangsana ke rumah siapa', () => {
+    expect(kirimJurnalSchema.safeParse({ ...base, muasyarohDilaksanakan: true }).success).toBe(false)
+    expect(
+      kirimJurnalSchema.safeParse({ ...base, muasyarohDilaksanakan: true, muasyarohCatatan: 'Rumah Bapak Hendra' }).success,
+    ).toBe(true)
   })
 
-  it('kuliah subuh dilaksanakan wajib kulsubIsi', () => {
+  it('mengajar TPQ wajib materi dan jumlah santri', () => {
+    expect(kirimJurnalSchema.safeParse({ ...base, mengajarTpqDilaksanakan: true }).success).toBe(false)
+    expect(
+      kirimJurnalSchema.safeParse({ ...base, mengajarTpqDilaksanakan: true, pelajaranTpq: 'Hafalan juz 30' }).success,
+    ).toBe(false)
+    expect(
+      kirimJurnalSchema.safeParse({
+        ...base,
+        mengajarTpqDilaksanakan: true,
+        pelajaranTpq: 'Hafalan juz 30',
+        jumlahSantriTpq: 15,
+      }).success,
+    ).toBe(true)
+  })
+
+  it('kuliah subuh dilaksanakan wajib materi', () => {
     expect(kirimJurnalSchema.safeParse({ ...base, kuliahSubuhDilaksanakan: true }).success).toBe(false)
   })
 
-  it('mengajar TPQ wajib pelajaranTpq', () => {
-    expect(kirimJurnalSchema.safeParse({ ...base, mengajarTpqDilaksanakan: true }).success).toBe(false)
-    expect(kirimJurnalSchema.safeParse({ ...base, mengajarTpqDilaksanakan: true, pelajaranTpq: 'Hafalan juz 30' }).success).toBe(true)
+  it('kendala dan catatan wajib diisi', () => {
+    expect(kirimJurnalSchema.safeParse({ ...base, kendalaCatatan: '   ' }).success).toBe(false)
+    expect(kirimJurnalSchema.safeParse({ ...base, catatanUmum: '' }).success).toBe(false)
   })
 })

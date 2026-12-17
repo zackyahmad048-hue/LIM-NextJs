@@ -42,7 +42,7 @@ function fakeRepo(delegasis: DelegasiRingkas[] = [delegasi({ id: 'd1' }), delega
       const row = {
         id: `j${++seq}`, delegasiId: data.delegasiId, tanggal: data.tanggal,
         kultumDilaksanakan: data.kultumDilaksanakan ?? false, kultumIsi: data.kultumIsi ?? null,
-        kultumJumlahJamaah: data.kultumJumlahJamaah ?? null, kultumCatatan: data.kultumCatatan ?? null,
+        kultumJumlahJamaah: null, kultumCatatan: null,
         muasyarohDilaksanakan: data.muasyarohDilaksanakan ?? false, muasyarohCatatan: data.muasyarohCatatan ?? null,
         imamSubuh: data.imamSubuh ?? false, imamDzuhur: data.imamDzuhur ?? false, imamAshar: data.imamAshar ?? false,
         imamMaghrib: data.imamMaghrib ?? false, imamIsya: data.imamIsya ?? false,
@@ -50,7 +50,7 @@ function fakeRepo(delegasis: DelegasiRingkas[] = [delegasi({ id: 'd1' }), delega
         mengajarTpqDilaksanakan: data.mengajarTpqDilaksanakan ?? false, jumlahSantriTpq: data.jumlahSantriTpq ?? null, pelajaranTpq: data.pelajaranTpq ?? null,
         ngajiKupingDilaksanakan: data.ngajiKupingDilaksanakan ?? false, ngajiKupingMateri: data.ngajiKupingMateri ?? null,
         kuliahSubuhDilaksanakan: data.kuliahSubuhDilaksanakan ?? false, kulsubIsi: data.kulsubIsi ?? null,
-        kulsubJumlahJamaah: data.kulsubJumlahJamaah ?? null, kulsubCatatan: data.kulsubCatatan ?? null,
+        kulsubJumlahJamaah: null, kulsubCatatan: null,
         ziarahMakamDilaksanakan: data.ziarahMakamDilaksanakan ?? false, ziarahCatatan: data.ziarahCatatan ?? null,
         baktiSosialDilaksanakan: data.baktiSosialDilaksanakan ?? false, baktiSosialCatatan: data.baktiSosialCatatan ?? null,
         kegiatanPositifLain: data.kegiatanPositifLain ?? null, adaKendala: data.adaKendala ?? false,
@@ -93,10 +93,10 @@ function baseInput(partial: Partial<KirimJurnalInput> = {}): KirimJurnalInput {
     kultumDilaksanakan: true, kultumIsi: 'Kultum', muasyarohDilaksanakan: false,
     imamSubuh: true, imamDzuhur: true, imamAshar: true, imamMaghrib: true, imamIsya: true,
     imamTarawihDilaksanakan: false, mengajarTpqDilaksanakan: false, ngajiKupingDilaksanakan: false,
-    kuliahSubuhDilaksanakan: false, ziarahMakamDilaksanakan: false, baktiSosialDilaksanakan: false,
-    adaKendala: false,
+    kuliahSubuhDilaksanakan: false, ziarahMakamDilaksanakan: false,
+    kendalaCatatan: '-', catatanUmum: 'Catatan harian',
     ...partial,
-  }
+  } as KirimJurnalInput
 }
 
 describe('kirimJurnal', () => {
@@ -126,8 +126,15 @@ describe('kirimJurnal', () => {
     expect(store.size).toBe(1)
   })
 
-  it('delegasi ditolak untuk tanggal masa depan', async () => {
+  it('adaKendala diturunkan dari teks kendala saat kirim', async () => {
     const { repo } = fakeRepo()
+    const ada = await kirimJurnal(repo, DELEGASI, baseInput({ kendalaCatatan: 'Hujan deras' }))
+    expect(ada.adaKendala).toBe(true)
+    const tidak = await kirimJurnal(repo, MGR, baseInput({ delegasiId: 'd2', kendalaCatatan: '-' }))
+    expect(tidak.adaKendala).toBe(false)
+  })
+
+  it('delegasi ditolak untuk tanggal masa depan', async () => {    const { repo } = fakeRepo()
     const future = new Date(Date.now() + 3 * 86_400_000)
     // Di luar rentang Ramadan pun VALIDATION_ERROR; khusus masa depan dicek setelah rentang bila dalam rentang.
     await expect(kirimJurnal(repo, DELEGASI, baseInput({ tanggal: future }))).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
@@ -176,12 +183,13 @@ describe('hapusJurnal', () => {
 })
 
 describe('perbaikiJurnal konsistensi (merge lama+input)', () => {
-  it('adaKendala=true tanpa kendalaCatatan ditolak', async () => {
+  it('adaKendala diturunkan dari teks kendala (tanda hubung atau "tidak ada" berarti tidak ada kendala)', async () => {
     const { repo } = fakeRepo()
     const row = await kirimJurnal(repo, DELEGASI, baseInput())
-    await expect(perbaikiJurnal(repo, MGR, row.id, { adaKendala: true })).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
-    await expect(perbaikiJurnal(repo, MGR, row.id, { adaKendala: true, kendalaCatatan: 'Hujan deras' }))
+    await expect(perbaikiJurnal(repo, MGR, row.id, { kendalaCatatan: 'Hujan deras' }))
       .resolves.toMatchObject({ adaKendala: true })
+    await expect(perbaikiJurnal(repo, MGR, row.id, { kendalaCatatan: 'tidak ada' }))
+      .resolves.toMatchObject({ adaKendala: false })
   })
 
   it('kultumDilaksanakan=true tanpa kultumIsi ditolak', async () => {
