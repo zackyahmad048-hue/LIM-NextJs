@@ -76,8 +76,8 @@ function akunRepo(opsi: { gagalkanDelegasi?: boolean; gagalkanAudit?: boolean } 
 
 const input = {
   email: 'delegasi@lim.or.id',
-  titikMukimId: 'tm1',
-  titikDakwahId: 'td1',
+  titikMukim: 'Rumah Pak RT',
+  titikDakwah: 'Masjid Jami',
   namaLengkap: 'Delegasi Baru',
   noHp: '0812000000',
   panitiaSafariDaerahId: 'pan2',

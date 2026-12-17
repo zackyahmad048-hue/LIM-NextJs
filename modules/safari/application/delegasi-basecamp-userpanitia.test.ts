@@ -33,13 +33,13 @@ function delegasiRepo() {
     listKandidatUserDelegasi: async () => [],
     createDelegasiSafari: async (data) => {
       const row = {
-        id: `dg${++seq}`, titikMukimId: data.titikMukimId, titikDakwahId: data.titikDakwahId, userId: data.userId,
+        id: `dg${++seq}`, titikMukimId: null, titikDakwahId: null, titikMukim: data.titikMukim ?? null, titikDakwah: data.titikDakwah ?? null, userId: data.userId,
         unitId: data.unitId, namaLengkap: data.namaLengkap, noHp: data.noHp, asalPondok: data.asalPondok ?? null,
         status: 'AKTIF', alasanGugur: null, kategoriDelegasi: 'NORMAL', sertifikasiAlQuran: false,
         panitiaSafariDaerahId: data.panitiaSafariDaerahId, createdById: data.createdById, deletedAt: null,
         asalDaerah: data.asalDaerah ?? null, jenisPondok: data.jenisPondok ?? null, himpunanPelajar: data.himpunanPelajar ?? null,
         unitPondok: data.unitPondok ?? null, kamar: data.kamar ?? null, dusun: data.dusun ?? null, rtRw: data.rtRw ?? null,
-        desa: data.desa ?? null, kecamatan: data.kecamatan ?? null, kabupatenKota: data.kabupatenKota ?? null,
+        desa: data.desaKelurahan ?? null, kecamatan: data.kecamatan ?? null, kabupatenKota: data.kabupatenKota ?? null,
         namaMediator: data.namaMediator ?? null, createdAt: new Date(), updatedAt: new Date(),
       } as DelegasiSafariRecord
       store.set(row.id, row)
@@ -72,7 +72,7 @@ function delegasiRepo() {
 }
 
 const delegasiInput = {
-  titikMukimId: 'tm1', titikDakwahId: 'td1', userId: 'user-baru',
+  userId: 'user-baru',
   namaLengkap: 'Delegasi Baru', noHp: '0812000000',
 }
 

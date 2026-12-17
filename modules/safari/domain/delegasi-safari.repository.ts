@@ -2,8 +2,10 @@
 
 export interface DelegasiSafariRecord {
   id: string
-  titikMukimId: string
-  titikDakwahId: string
+  titikMukimId: string | null
+  titikDakwahId: string | null
+  titikMukim: string | null
+  titikDakwah: string | null
   userId: string
   unitId: string | null
   namaLengkap: string
@@ -78,8 +80,6 @@ export interface JurnalHarianSafariRecord {
 }
 
 export interface CreateDelegasiData {
-  titikMukimId: string
-  titikDakwahId: string
   userId: string
   namaLengkap: string
   noHp: string
@@ -94,9 +94,11 @@ export interface CreateDelegasiData {
   himpunanPelajar?: string
   unitPondok?: string
   kamar?: string
+  titikMukim?: string
+  titikDakwah?: string
   dusun?: string
   rtRw?: string
-  desa?: string
+  desaKelurahan?: string
   kecamatan?: string
   kabupatenKota?: string
   namaMediator?: string
@@ -115,9 +117,11 @@ export interface UpdateDelegasiData {
   himpunanPelajar?: string
   unitPondok?: string
   kamar?: string
+  titikMukim?: string
+  titikDakwah?: string
   dusun?: string
   rtRw?: string
-  desa?: string
+  desaKelurahan?: string
   kecamatan?: string
   kabupatenKota?: string
   namaMediator?: string

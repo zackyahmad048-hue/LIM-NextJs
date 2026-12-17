@@ -1189,8 +1189,8 @@ model DelegasiSafari {
   updatedAt DateTime @updatedAt
 
   unit            UnitOrganisasi?      @relation(fields: [unitId], references: [id])
-  titikMukim      TitikMukim           @relation(fields: [titikMukimId], references: [id], onDelete: Cascade)
-  titikDakwah     TitikDakwah          @relation(fields: [titikDakwahId], references: [id], onDelete: Cascade)
+  titikMukimRel      TitikMukim?          @relation(fields: [titikMukimId], references: [id], onDelete: Cascade)
+  titikDakwahRel     TitikDakwah?         @relation(fields: [titikDakwahId], references: [id], onDelete: Cascade)
   user            User                 @relation(fields: [userId], references: [id])
   panitiaSafariDaerah PanitiaSafariDaerah? @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
   dibuatOleh      User?                @relation("DelegasiSafariCreator", fields: [createdById], references: [id])
