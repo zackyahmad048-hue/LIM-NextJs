@@ -5,6 +5,7 @@ import { FormField } from '@/components/forms/form-field'
 import { FieldError } from '@/components/forms/action-form'
 import { createDelegasiDenganAkunAction } from '../actions/create-delegasi.action'
 import { UNIT_PONDOK_OPTIONS } from '@/modules/safari/domain/delegasi-safari.schema'
+import { AlamatBerjenjang } from './alamat-berjenjang'
 import type { ActionResult } from '@/types/api'
 
 const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
@@ -20,7 +21,8 @@ type HasilAkunDelegasi = { delegasiId: string; email: string; temporaryPassword:
  * ADR-019 satu langkah: akun User + profil DelegasiSafari dibuat bersamaan.
  * Safari Daerah untuk panitia hanya tampil (diambil dari indeks panitia aktor);
  * pengelola memilih panitia karena bisa mendaftarkan ke panitia mana pun.
- * Kata sandi sementara hanya ada di hasil action ini; tidak pernah dikirim ulang.
+ * Semua kolom profil wajib; alamat diisi lewat cascade wilayah (dengan fallback
+ * input teks). Kata sandi sementara hanya ada di hasil action ini.
  */
 export function DelegasiAkunForm({
   panitiaOptions,
@@ -69,14 +71,14 @@ export function DelegasiAkunForm({
           <input name="noHp" required className={inputClass} />
           <FieldError errors={state.errors} name="noHp" />
         </FormField>
-        <FormField label="Asal daerah (Kota/Kabupaten) (ops.)" name="asalDaerah">
-          <input name="asalDaerah" className={inputClass} />
+        <FormField label="Asal daerah (Kota/Kabupaten)" name="asalDaerah">
+          <input name="asalDaerah" required className={inputClass} />
           <FieldError errors={state.errors} name="asalDaerah" />
         </FormField>
         <FormField label="Jenis pondok" name="jenisPondok">
           <span className="flex items-center gap-4 py-2">
             <label className="inline-flex items-center gap-2">
-              <input name="jenisPondok" type="radio" value="INDUK" className="h-4 w-4" />
+              <input name="jenisPondok" type="radio" value="INDUK" required className="h-4 w-4" />
               Induk
             </label>
             <label className="inline-flex items-center gap-2">
@@ -97,42 +99,31 @@ export function DelegasiAkunForm({
           </select>
           <FieldError errors={state.errors} name="unitPondok" />
         </FormField>
-        <FormField label="Kamar (ops.)" name="kamar">
-          <input name="kamar" className={inputClass} />
+        <FormField label="Kamar" name="kamar">
+          <input name="kamar" required className={inputClass} placeholder="Contoh: A12" />
           <FieldError errors={state.errors} name="kamar" />
         </FormField>
-        <FormField label="Titik Mukim (ops.)" name="titikMukim">
-          <input name="titikMukim" className={inputClass} />
+        <FormField label="Titik mukim" name="titikMukim">
+          <input name="titikMukim" required className={inputClass} />
           <FieldError errors={state.errors} name="titikMukim" />
         </FormField>
-        <FormField label="Titik Dakwah (ops.)" name="titikDakwah">
-          <input name="titikDakwah" className={inputClass} />
+        <FormField label="Titik dakwah" name="titikDakwah">
+          <input name="titikDakwah" required className={inputClass} />
           <FieldError errors={state.errors} name="titikDakwah" />
         </FormField>
-        <FormField label="Dusun (ops.)" name="dusun">
-          <input name="dusun" className={inputClass} />
-          <FieldError errors={state.errors} name="dusun" />
-        </FormField>
-        <FormField label="RT/RW (ops.)" name="rtRw">
-          <input name="rtRw" className={inputClass} />
-          <FieldError errors={state.errors} name="rtRw" />
-        </FormField>
-        <FormField label="Desa/Kelurahan (ops.)" name="desaKelurahan">
-          <input name="desaKelurahan" className={inputClass} />
-          <FieldError errors={state.errors} name="desaKelurahan" />
-        </FormField>
-        <FormField label="Kecamatan (ops.)" name="kecamatan">
-          <input name="kecamatan" className={inputClass} />
-          <FieldError errors={state.errors} name="kecamatan" />
-        </FormField>
-        <FormField label="Kabupaten/Kota (ops.)" name="kabupatenKota">
-          <input name="kabupatenKota" className={inputClass} />
-          <FieldError errors={state.errors} name="kabupatenKota" />
-        </FormField>
-        <FormField label="Nama mediator (ops.)" name="namaMediator">
-          <input name="namaMediator" className={inputClass} />
+        <FormField label="Nama mediator" name="namaMediator">
+          <input name="namaMediator" required className={inputClass} />
           <FieldError errors={state.errors} name="namaMediator" />
         </FormField>
+        <FormField label="Dusun" name="dusun">
+          <input name="dusun" required className={inputClass} />
+          <FieldError errors={state.errors} name="dusun" />
+        </FormField>
+        <FormField label="RT/RW" name="rtRw">
+          <input name="rtRw" required className={inputClass} placeholder="Contoh: RT 02 / RW 05" />
+          <FieldError errors={state.errors} name="rtRw" />
+        </FormField>
+        <AlamatBerjenjang errors={state.errors} />
       </div>
       <button type="submit" disabled={pending} className="mt-4 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50">
         {pending ? 'Menyimpan…' : 'Buat Akun Delegasi'}

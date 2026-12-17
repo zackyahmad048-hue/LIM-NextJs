@@ -74,13 +74,28 @@ function akunRepo(opsi: { gagalkanDelegasi?: boolean; gagalkanAudit?: boolean } 
   return { repo, users, sessions, audits }
 }
 
-const input = {
-  email: 'delegasi@lim.or.id',
+/** Profil delegasi wajib (ADR-019). */
+const profil = {
+  asalDaerah: 'Sidoarjo',
+  jenisPondok: 'INDUK' as const,
+  himpunanPelajar: 'Himpunan Pelajar Surabaya',
+  kamar: 'A1',
   titikMukim: 'Rumah Pak RT',
   titikDakwah: 'Masjid Jami',
+  dusun: 'Dusun 1',
+  rtRw: 'RT 02 / RW 05',
+  desaKelurahan: 'Sukasari',
+  kecamatan: 'Sukasari',
+  kabupatenKota: 'Kota Bandung',
+  namaMediator: 'Bapak Hendra',
+}
+
+const input = {
+  email: 'delegasi@lim.or.id',
   namaLengkap: 'Delegasi Baru',
   noHp: '0812000000',
   panitiaSafariDaerahId: 'pan2',
+  ...profil,
 }
 
 describe('buatDelegasiDenganAkun', () => {

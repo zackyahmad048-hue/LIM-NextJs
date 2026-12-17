@@ -122,8 +122,18 @@ export async function pastikanDelegasi(userId: string) {
         status: 'AKTIF',
         unitId: committee.unitId,
         panitiaSafariDaerahId: committee.id,
+        asalDaerah: 'Sidoarjo',
+        jenisPondok: 'INDUK',
+        himpunanPelajar: 'HIMPUNAN PELAJAR E2E',
+        kamar: 'A1',
         titikMukim: `${PREFIX_E2E} Titik Mukim`,
         titikDakwah: `${PREFIX_E2E} Titik Dakwah`,
+        dusun: 'Dusun 1',
+        rtRw: 'RT 02 / RW 05',
+        desa: 'Sukasari',
+        kecamatan: 'Sukasari',
+        kabupatenKota: 'Kota Bandung',
+        namaMediator: 'Bapak Hendra E2E',
       },
     })
     return { delegasiId: delegasi.id, panitiaId: committee.id, unitId: committee.unitId }
