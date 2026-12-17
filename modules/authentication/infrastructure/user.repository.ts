@@ -34,6 +34,15 @@ export function setUserRoleAndType(email: string, role: Role, accountType: Accou
   })
 }
 
+/** ADR-019: matikan flag wajib ganti sandi setelah sandi berhasil diganti. */
+export function clearMustChangePassword(userId: string) {
+  return prisma.user.update({
+    where: { id: userId },
+    data: { mustChangePassword: false },
+    select: { id: true },
+  })
+}
+
 /** Buat akun organisasi dalam satu transaksi: set role/tipe + tautkan ke unit. */
 export async function createUserWithOrg(email: string, role: Role, accountType: AccountType, unitId: string) {
   return prisma.$transaction(async (tx) => {

@@ -3,11 +3,14 @@ import {
   bersihkanFixtureRun,
   cariUserByEmail,
   dbTersedia,
+  bersihkanTitikFixture,
+  hapusAkunSementara,
   hapusLaporanPeriode,
   hapusJurnalPada,
   lepasTautanPengguna,
   pastikanDelegasi,
   pastikanPanitia,
+  pastikanTitikFixture,
 } from './safari-db'
 
 // E2E Safari (ADR-019 PR-6c-2; standar issue #45): satu file per domain,
@@ -266,5 +269,61 @@ test.describe('Safari Akun Panitia', () => {
     await login(page, absEmail!, absPassword!)
     await page.goto('/dashboard/safari/akun-panitia')
     await expect(page.getByText('Tidak ada akses')).toBeVisible({ timeout: 20_000 })
+  })
+})
+
+test.describe('Safari Wajib Ganti Sandi (ADR-019)', () => {
+  test.use({ baseURL: process.env.PW_BASE_URL || 'http://localhost:3000' })
+  test.setTimeout(180_000)
+
+  const ownerEmail = process.env.E2E_OWNER_EMAIL ?? 'owner@lim.or.id'
+  const ownerPassword = process.env.E2E_OWNER_PASSWORD ?? 'owner123'
+  const emailAkun = `e2e-sandi-${Date.now().toString(36)}@lim.or.id`
+  const namaDelegasi = `e2e-safari-${Date.now().toString(36)} Reset Sandi`
+
+  test.skip(!dbTersedia(), 'Butuh DB uji: E2E_ALLOW_DB_WRITE=1 + DATABASE_URL branch uji')
+
+  test.afterAll(async () => {
+    if (!dbTersedia()) return
+    await hapusAkunSementara(emailAkun)
+    await bersihkanFixtureRun()
+    await bersihkanTitikFixture()
+  })
+
+  test('akun delegasi baru diarahkan ke ganti sandi, lalu bisa login dengan sandi baru', async ({ page }) => {
+    await hapusAkunSementara(emailAkun)
+    const committeeId = (await pastikanPanitia()).id
+    await login(page, ownerEmail, ownerPassword)
+
+    const titik = await pastikanTitikFixture()
+    await page.goto('/dashboard/safari/delegasi')
+    // Form pertama = form akun+delegasi; form lama (akun sudah ada) punya nama field sama.
+    const formAkun = page.locator('form').first()
+    await formAkun.locator('input[name="email"]').fill(emailAkun)
+    await formAkun.locator('input[name="namaLengkap"]').fill(namaDelegasi)
+    await formAkun.locator('input[name="noHp"]').fill('0812e2e0001')
+    await formAkun.locator('select[name="titikMukimId"]').selectOption(titik.mukimId)
+    await formAkun.locator('select[name="titikDakwahId"]').selectOption(titik.dakwahId)
+    await formAkun.locator('select[name="panitiaSafariDaerahId"]').selectOption(committeeId)
+    await page.getByRole('button', { name: 'Buat Akun Delegasi' }).click()
+    const kodeSandi = page.locator('code').first()
+    await expect(kodeSandi).toBeVisible({ timeout: 30_000 })
+    const sandiSementara = (await kodeSandi.textContent()) ?? ''
+
+    // Login sebagai akun delegasi baru: dipaksa ke halaman ganti sandi.
+    await page.context().clearCookies()
+    await login(page, emailAkun, sandiSementara)
+    await expect(page).toHaveURL(/\/dashboard\/ganti-sandi/, { timeout: 30_000 })
+
+    // Ganti sandi -> flag mati -> dashboard bisa dibuka.
+    const sandiBaru = 'SandiBaruE2e123!'
+    await page.locator('input[name="sandiLama"]').fill(sandiSementara)
+    await page.locator('input[name="sandiBaru"]').fill(sandiBaru)
+    await page.locator('input[name="konfirmasi"]').fill(sandiBaru)
+    await page.getByRole('button', { name: 'Ganti Kata Sandi' }).click()
+    await expect(page.getByText('Berhasil disimpan.')).toBeVisible({ timeout: 30_000 })
+
+    await page.goto('/dashboard')
+    await expect(page).not.toHaveURL(/ganti-sandi/, { timeout: 30_000 })
   })
 })

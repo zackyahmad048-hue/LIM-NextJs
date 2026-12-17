@@ -37,3 +37,14 @@ export const createUserSchema = z.object({
 )
 
 export type CreateUserInput = z.infer<typeof createUserSchema>
+
+// ADR-019: halaman wajib ganti sandi (akun delegasi baru / usai reset oleh pengelola).
+export const gantiSandiSchema = z
+  .object({
+    sandiLama: z.string().min(1, 'Sandi lama wajib diisi'),
+    sandiBaru: z.string().min(8, 'Sandi baru minimal 8 karakter').max(128),
+    konfirmasi: z.string().min(1, 'Konfirmasi sandi wajib diisi'),
+  })
+  .refine((v) => v.sandiBaru === v.konfirmasi, { message: 'Konfirmasi tidak sama dengan sandi baru', path: ['konfirmasi'] })
+
+export type GantiSandiInput = z.infer<typeof gantiSandiSchema>

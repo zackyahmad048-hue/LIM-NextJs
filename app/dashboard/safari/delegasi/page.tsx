@@ -13,6 +13,7 @@ import { listTitikMukim } from '@/modules/safari/presentation/queries/list-titik
 import { listTitikDakwah } from '@/modules/safari/presentation/queries/list-titik-dakwah.query'
 import { listKandidatUserDelegasiPage } from '@/modules/safari/presentation/queries/list-kandidat-user-delegasi.query'
 import { DelegasiAkunForm } from '@/modules/safari/presentation/components/delegasi-akun-form'
+import { ResetSandiDelegasiButton } from '@/modules/safari/presentation/components/reset-sandi-delegasi-button'
 import { createDelegasiAction } from '@/modules/safari/presentation/actions/create-delegasi.action'
 import { updateDelegasiAction } from '@/modules/safari/presentation/actions/update-delegasi.action'
 import { softDeleteDelegasiAction } from '@/modules/safari/presentation/actions/soft-delete-delegasi.action'
@@ -212,6 +213,7 @@ export default async function SafariDelegasiPage({
                             fields={{ id: d.id }}
                           />
                         )}
+                        {canManageDelegasi(d) && <ResetSandiDelegasiButton delegasiId={d.id} />}
                         {!canManageDelegasi(d) && <span className="text-xs text-muted-foreground">—</span>}
                       </span>
                     </td>

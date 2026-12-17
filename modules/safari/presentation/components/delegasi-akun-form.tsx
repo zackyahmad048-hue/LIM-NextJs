@@ -40,7 +40,7 @@ export function DelegasiAkunForm({
       {state.error && (
         <p role="alert" className="mb-4 rounded-md bg-destructive/10 p-2 text-sm text-destructive">{state.error}</p>
       )}
-      {hasil && <HasilSandiSekali email={hasil.email} password={hasil.temporaryPassword} />}
+      {hasil && <HasilSandiSekali email={hasil.email} password={hasil.temporaryPassword} judul="Akun delegasi untuk" />}
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="Email akun" name="email">
           <input name="email" type="email" required className={inputClass} />
@@ -85,7 +85,8 @@ export function DelegasiAkunForm({
   )
 }
 
-function HasilSandiSekali({ email, password }: { email: string; password: string }) {
+/** Blok hasil sandi sekali-tampil; dipakai form akun baru dan tombol reset sandi. */
+export function HasilSandiSekali({ email, password, judul }: { email: string; password: string; judul: string }) {
   const [status, setStatus] = useState<'kosong' | 'tersalin' | 'gagal'>('kosong')
 
   const salin = async () => {
@@ -99,7 +100,7 @@ function HasilSandiSekali({ email, password }: { email: string; password: string
 
   return (
     <div role="status" className="mb-4 space-y-2 rounded-md bg-success/10 p-3 text-sm text-success">
-      <p>Akun delegasi untuk {email} berhasil dibuat. Kata sandi sementara:</p>
+      <p>{judul} {email}. Kata sandi sementara:</p>
       <div className="flex flex-wrap items-center gap-2">
         <code className="rounded bg-background px-2 py-1 font-mono text-base text-foreground">{password}</code>
         <button
@@ -113,7 +114,7 @@ function HasilSandiSekali({ email, password }: { email: string; password: string
       </div>
       <p className="text-xs text-success">
         Kata sandi ini tampil sekali dan tidak muncul lagi setelah halaman ditutup. Catat, salin sekarang, lalu bagikan
-        ke delegasi untuk login pertama.
+        ke delegasi untuk login berikutnya.
       </p>
     </div>
   )

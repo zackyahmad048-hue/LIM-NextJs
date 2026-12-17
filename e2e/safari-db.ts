@@ -185,6 +185,57 @@ export async function cariUserByEmail(email: string) {
   return prisma.user.findUnique({ where: { email }, select: { id: true, role: true } })
 }
 
+/**
+ * Hapus akun sementara berasal dari email fixture (akun delegasi buatan E2E).
+ * Session/account ikut cascade; AuditLog.userId menjadi NULL.
+ */
+export async function hapusAkunSementara(email: string) {
+  pastikanBolehNulis()
+  return sebagaiPengelola(async () => {
+    const user = await prisma.user.findUnique({ where: { email }, select: { id: true } })
+    if (!user) return
+    // FK DelegasiSafari.userId RESTRICT: baris delegasi (+ jurnalnya) harus hilang dulu.
+    const delegasi = await prisma.delegasiSafari.findMany({
+      where: { userId: user.id },
+      select: { id: true },
+    })
+    const delegasiIds = delegasi.map((d) => d.id)
+    if (delegasiIds.length > 0) {
+      await prisma.jurnalHarianSafari.deleteMany({ where: { delegasiId: { in: delegasiIds } } })
+      await prisma.delegasiSafari.deleteMany({ where: { id: { in: delegasiIds } } })
+    }
+    await prisma.user.deleteMany({ where: { id: user.id } })
+  })
+}
+
+let titikFixture: { mukimId: string; dakwahId: string } | null = null
+
+/** Titik mukim/dakwah fixture (prefix e2e-safari-) untuk form delegasi; dihapus di afterAll. */
+export async function pastikanTitikFixture() {
+  pastikanBolehNulis()
+  if (titikFixture) return titikFixture
+  return sebagaiPengelola(async () => {
+    const mukim = await prisma.titikMukim.create({
+      data: { nama: `${PREFIX_E2E} Mukim`, alamat: 'Jl. E2E No. 1', provinsi: 'Jawa Timur', kabupaten: 'Surabaya', kecamatan: 'Gubeng', desa: 'Gubeng' },
+    })
+    const dakwah = await prisma.titikDakwah.create({
+      data: { nama: `${PREFIX_E2E} Dakwah`, alamat: 'Jl. E2E No. 1', provinsi: 'Jawa Timur', kabupaten: 'Surabaya', kecamatan: 'Gubeng', desa: 'Gubeng' },
+    })
+    titikFixture = { mukimId: mukim.id, dakwahId: dakwah.id }
+    return titikFixture
+  })
+}
+
+/** Hapus titik fixture yang tersisa (mis. test gagal sebelum delegasi dibuat). */
+export async function bersihkanTitikFixture() {
+  pastikanBolehNulis()
+  if (!titikFixture) return
+  return sebagaiPengelola(async () => {
+    await prisma.titikMukim.deleteMany({ where: { id: titikFixture!.mukimId } })
+    await prisma.titikDakwah.deleteMany({ where: { id: titikFixture!.dakwahId } })
+  })
+}
+
 /** Lepas tautan UserPanitia ke committee fixture (agar spec tautan/lepas bisa dijalankan berulang). */
 export async function lepasTautanPengguna(userId: string) {
   pastikanBolehNulis()
