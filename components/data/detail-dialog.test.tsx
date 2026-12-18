@@ -56,6 +56,13 @@ describe('DetailDialog', () => {
     await act(async () => root.unmount())
   })
 
+  it('tombol tutup bernama "Tutup", bukan "Close"', async () => {
+    const { root } = await mount()
+    const tombolTutup = document.querySelector('[data-slot="dialog-close"]')
+    expect(tombolTutup?.textContent).toBe('Tutup')
+    await act(async () => root.unmount())
+  })
+
   it('tombol tutup memanggil onOpenChange(false)', async () => {
     const { root, onOpenChange } = await mount()
     const tombolTutup = document.querySelector('[data-slot="dialog-close"]') as HTMLButtonElement

@@ -3,11 +3,13 @@
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Separator } from "@/components/ui/separator"
+import { XIcon } from "lucide-react"
 import { cn } from "cn"
 
 export interface DetailDialogMetaItem {
@@ -66,6 +68,9 @@ export function DetailDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        // Tombol bawaan primitif berbahasa Inggris ("Close"); dipakai sendiri
+        // supaya nama tombolnya Indonesia tanpa mengutak-atik components/ui.
+        showCloseButton={false}
         className={cn(
           // Mobile: menempel bawah, lebar penuh, tinggi dibatasi.
           "top-auto bottom-0 left-0 max-h-[90dvh] max-w-none translate-x-0 translate-y-0 overflow-y-auto rounded-t-2xl rounded-b-none p-5",
@@ -77,6 +82,20 @@ export function DetailDialog({
           className,
         )}
       >
+        <DialogClose
+          data-slot="dialog-close"
+          render={
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="absolute top-4 right-4 z-10 bg-secondary"
+            />
+          }
+        >
+          <XIcon />
+          <span className="sr-only">Tutup</span>
+        </DialogClose>
+
         {/* Judul ikut terlihat saat isi digulir (mobile: dialog menempel bawah);
             negatif-margin menutup padding DialogContent supaya rata tepi. */}
         <div className="sticky top-0 -mx-5 -mt-5 flex items-start justify-between gap-3 bg-popover px-5 pt-5 pr-14 pb-3 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6 sm:pb-4">
@@ -104,7 +123,9 @@ export function DetailDialog({
         <div className="space-y-4">{children}</div>
 
         {actions || navigation ? (
-          <div className="space-y-3 border-t pt-4">
+          // Mobile: blok aksi menempel di bawah layar supaya tetap terjangkau
+          // tanpa menggulir sampai ujung isi; di layar lebar kembali mengalir.
+          <div className="sticky bottom-0 -mx-5 -mb-5 space-y-3 border-t bg-popover px-5 pt-4 pb-5 sm:static sm:mx-0 sm:mb-0 sm:bg-transparent sm:px-0 sm:pb-0">
             {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
             {navigation ? (
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
