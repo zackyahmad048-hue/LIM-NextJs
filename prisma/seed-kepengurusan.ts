@@ -1,6 +1,6 @@
 import { KODE_INDEKS, type KodeIndeksRow } from './seed-kepengurusan-data'
 
-type TingkatUnit = KodeIndeksRow['tingkat']
+type TingkatUnit = Exclude<KodeIndeksRow['tingkat'], 'BIDANG_PP'>
 
 export type KepengurusanDb = {
   unitOrganisasi: {
@@ -16,6 +16,13 @@ export type KepengurusanDb = {
     update: (args: {
       where: { levelCode: string }
       data: { parentId: string }
+    }) => Promise<unknown>
+  }
+  bidang: {
+    upsert: (args: {
+      where: { kodeBidang: string }
+      update: { namaBidang: string; urutan: number }
+      create: { kodeBidang: string; namaBidang: string; urutan: number }
     }) => Promise<unknown>
   }
 }
@@ -38,13 +45,24 @@ function topologicalSort<T extends KodeIndeksRow>(rows: T[]): T[] {
 
 export { topologicalSort }
 
-// ADR-018 PR-2: 121 kode kepengurusan -> UnitOrganisasi.
-// ADR-020: 9 kode BIDANG_PP tidak lagi jadi tabel Bidang.
+// ADR-018 PR-2: 121 kode kepengurusan -> UnitOrganisasi, 9 kode BIDANG_PP -> Bidang.
 // Baris PanitiaSafariDaerah TIDAK dibuat dari daftar ini.
-export async function seedKepengurusan(db?: KepengurusanDb): Promise<{ unitCount: number }> {
+export async function seedKepengurusan(db?: KepengurusanDb): Promise<{ unitCount: number; bidangCount: number }> {
   const client = db ?? ((await import('@/lib/prisma')).prisma as unknown as KepengurusanDb)
 
-  const sorted = topologicalSort(KODE_INDEKS)
+  const bidangRows = KODE_INDEKS.filter((r) => r.tingkat === 'BIDANG_PP')
+  for (const [i, row] of bidangRows.entries()) {
+    await client.bidang.upsert({
+      where: { kodeBidang: row.kodeIndeks },
+      update: { namaBidang: row.nama, urutan: i + 1 },
+      create: { kodeBidang: row.kodeIndeks, namaBidang: row.nama, urutan: i + 1 },
+    })
+  }
+
+  const unitRows = KODE_INDEKS.filter((r) => r.tingkat !== 'BIDANG_PP') as Array<
+    Omit<KodeIndeksRow, 'tingkat'> & { tingkat: TingkatUnit }
+  >
+  const sorted = topologicalSort(unitRows)
 
   for (const row of sorted) {
     await client.unitOrganisasi.upsert({
@@ -67,13 +85,13 @@ export async function seedKepengurusan(db?: KepengurusanDb): Promise<{ unitCount
     }
   }
 
-  return { unitCount: KODE_INDEKS.length }
+  return { unitCount: unitRows.length, bidangCount: bidangRows.length }
 }
 
 async function main() {
   const { prisma } = await import('@/lib/prisma')
-  const { unitCount } = await seedKepengurusan(prisma)
-  console.log(`✅ Seed kepengurusan: ${unitCount} unit`)
+  const { unitCount, bidangCount } = await seedKepengurusan(prisma)
+  console.log(`✅ Seed kepengurusan: ${unitCount} unit + ${bidangCount} bidang`)
 }
 
 const isDirectRun = process.argv[1]?.includes('seed-kepengurusan')

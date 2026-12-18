@@ -9,14 +9,15 @@ export interface OwnerDashboardExtras {
   kepengurusan: {
     periodeAktif: string | null
     periodeTahun: string | null
-    akunOrganisasi: number
+    pengurusAktif: number
     unit: number
+    jabatan: number
   }
 }
 
 export async function getOwnerDashboardExtras(): Promise<OwnerDashboardExtras> {
   // Satu transaksi agar tidak membuka 6 koneksi serentak ke Neon.
-  const [pesertaWajibKhidmah, pengajarPesantren, periode, akunOrganisasi, unit] =
+  const [pesertaWajibKhidmah, pengajarPesantren, periode, pengurusAktif, unit, jabatan] =
     await prisma.$transaction(async (tx) =>
       Promise.all([
         tx.guruBantuProfile.count(),
@@ -25,8 +26,9 @@ export async function getOwnerDashboardExtras(): Promise<OwnerDashboardExtras> {
           where: { isActive: true },
           select: { namaPeriode: true, tahunMulai: true, tahunSelesai: true },
         }),
-        tx.organizationalAccount.count(),
+        tx.penugasanStruktural.count({ where: { isActive: true } }),
         tx.unitOrganisasi.count(),
+        tx.jabatan.count(),
       ]),
     )
   return {
@@ -35,8 +37,9 @@ export async function getOwnerDashboardExtras(): Promise<OwnerDashboardExtras> {
     kepengurusan: {
       periodeAktif: periode?.namaPeriode ?? null,
       periodeTahun: periode ? `${periode.tahunMulai}–${periode.tahunSelesai}` : null,
-      akunOrganisasi,
+      pengurusAktif,
       unit,
+      jabatan,
     },
   }
 }

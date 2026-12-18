@@ -4,8 +4,9 @@ const mockTx = {
   guruBantuProfile: { count: vi.fn() },
   penugasanPesantren: { count: vi.fn() },
   periodeKhidmat: { findFirst: vi.fn() },
-  organizationalAccount: { count: vi.fn() },
+  penugasanStruktural: { count: vi.fn() },
   unitOrganisasi: { count: vi.fn() },
+  jabatan: { count: vi.fn() },
 }
 
 vi.mock('@/lib/prisma', () => ({
@@ -25,8 +26,9 @@ describe('getOwnerDashboardExtras', () => {
       tahunMulai: 2025,
       tahunSelesai: 2026,
     })
-    mockTx.organizationalAccount.count.mockResolvedValue(30)
+    mockTx.penugasanStruktural.count.mockResolvedValue(30)
     mockTx.unitOrganisasi.count.mockResolvedValue(9)
+    mockTx.jabatan.count.mockResolvedValue(15)
 
     const { getOwnerDashboardExtras } = await import('./get-owner-dashboard-extras')
     const result = await getOwnerDashboardExtras()
@@ -37,8 +39,9 @@ describe('getOwnerDashboardExtras', () => {
       kepengurusan: {
         periodeAktif: '1447-1448 H',
         periodeTahun: '2025–2026',
-        akunOrganisasi: 30,
+        pengurusAktif: 30,
         unit: 9,
+        jabatan: 15,
       },
     })
   })
@@ -47,8 +50,9 @@ describe('getOwnerDashboardExtras', () => {
     mockTx.guruBantuProfile.count.mockResolvedValue(0)
     mockTx.penugasanPesantren.count.mockResolvedValue(0)
     mockTx.periodeKhidmat.findFirst.mockResolvedValue(null)
-    mockTx.organizationalAccount.count.mockResolvedValue(0)
+    mockTx.penugasanStruktural.count.mockResolvedValue(0)
     mockTx.unitOrganisasi.count.mockResolvedValue(0)
+    mockTx.jabatan.count.mockResolvedValue(0)
 
     const { getOwnerDashboardExtras } = await import('./get-owner-dashboard-extras')
     const result = await getOwnerDashboardExtras()
@@ -56,8 +60,9 @@ describe('getOwnerDashboardExtras', () => {
     expect(result.kepengurusan).toEqual({
       periodeAktif: null,
       periodeTahun: null,
-      akunOrganisasi: 0,
+      pengurusAktif: 0,
       unit: 0,
+      jabatan: 0,
     })
   })
 })

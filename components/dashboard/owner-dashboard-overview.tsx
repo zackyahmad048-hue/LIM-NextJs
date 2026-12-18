@@ -113,11 +113,11 @@ export function OwnerDashboardOverview({
     },
     {
       kicker: "Kepengurusan",
-      title: "Akun organisasi",
+      title: "Pengurus aktif",
       period: extras.kepengurusan.periodeAktif ?? "Belum ada periode aktif",
-      meta: `${extras.kepengurusan.unit} unit`,
-      value: extras.kepengurusan.akunOrganisasi,
-      href: "/dashboard/unit",
+      meta: `${extras.kepengurusan.unit} unit · ${extras.kepengurusan.jabatan} jabatan`,
+      value: extras.kepengurusan.pengurusAktif,
+      href: "/dashboard/penugasan-struktural",
       dot: "bg-violet-500",
     },
   ];

@@ -19,6 +19,8 @@ import {
   Users,
   Building2,
   Calendar,
+  Briefcase,
+  ClipboardList,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -44,6 +46,8 @@ const icons: Record<NavIconKey, LucideIcon> = {
   users: Users,
   unit: Building2,
   periode: Calendar,
+  jabatan: Briefcase,
+  penugasan: ClipboardList,
   pengguna: Users,
   matrix: LayoutGrid,
 };

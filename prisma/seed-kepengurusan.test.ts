@@ -3,8 +3,8 @@ import { KODE_INDEKS } from './seed-kepengurusan-data'
 import { topologicalSort, seedKepengurusan } from './seed-kepengurusan'
 
 describe('KODE_INDEKS (data acuan)', () => {
-  it('berisi 121 entri', () => {
-    expect(KODE_INDEKS).toHaveLength(121)
+  it('berisi 130 entri', () => {
+    expect(KODE_INDEKS).toHaveLength(130)
   })
 
   it('kodeIndeks unik', () => {
@@ -32,10 +32,12 @@ describe('topologicalSort', () => {
   })
 })
 
-describe('seedKepengurusan (ADR-018 PR-2, ADR-020)', () => {
-  it('121 unit, idempoten: dua kali jalan tetap sama', async () => {
+describe('seedKepengurusan (ADR-018 PR-2)', () => {
+  it('121 unit + 9 bidang, idempoten: dua kali jalan tetap sama', async () => {
     type UnitRow = { id: string; levelCode: string; namaUnit: string; tingkat: string; parentId: string | null }
+    type BidangRow = { kodeBidang: string; namaBidang: string; urutan: number }
     const unitStore = new Map<string, UnitRow>()
+    const bidangStore = new Map<string, BidangRow>()
     let seq = 0
     const db = {
       unitOrganisasi: {
@@ -61,20 +63,36 @@ describe('seedKepengurusan (ADR-018 PR-2, ADR-020)', () => {
           return next
         }),
       },
+      bidang: {
+        upsert: vi.fn(async ({ where, update, create }: { where: { kodeBidang: string }; update: { namaBidang: string; urutan: number }; create: { kodeBidang: string; namaBidang: string; urutan: number } }) => {
+          const existing = bidangStore.get(where.kodeBidang)
+          if (existing) {
+            const next = { ...existing, ...update }
+            bidangStore.set(where.kodeBidang, next)
+            return next
+          }
+          bidangStore.set(where.kodeBidang, { ...create })
+          return create
+        }),
+      },
     }
 
     const first = await seedKepengurusan(db)
     const second = await seedKepengurusan(db)
 
-    expect(first).toEqual({ unitCount: 121 })
-    expect(second).toEqual({ unitCount: 121 })
+    expect(first).toEqual({ unitCount: 121, bidangCount: 9 })
+    expect(second).toEqual({ unitCount: 121, bidangCount: 9 })
     expect(unitStore.size).toBe(121)
+    expect(bidangStore.size).toBe(9)
+    // Bidang hanya kode BIDANG_PP, terurut I..IX
+    expect([...bidangStore.values()].map((b) => b.urutan)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9])
     // parentId terisi untuk unit yang punya parentKode
-    const withParent = KODE_INDEKS.filter((r) => r.parentKode).length
+    const unitRows = KODE_INDEKS.filter((r) => r.tingkat !== 'BIDANG_PP')
+    const withParent = unitRows.filter((r) => r.parentKode).length
     const filled = [...unitStore.values()].filter((r) => r.parentId !== null).length
     expect(filled).toBe(withParent)
     // tingkat terisi dari data acuan
-    for (const row of KODE_INDEKS) {
+    for (const row of unitRows) {
       expect(unitStore.get(row.kodeIndeks)?.tingkat).toBe(row.tingkat)
     }
   })

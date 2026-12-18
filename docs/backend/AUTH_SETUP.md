@@ -366,7 +366,71 @@ async function main() {
   })
   console.log('✅ Created PP:', pp.namaUnit)
 
-  // 5. Create PW Jawa Timur (contoh)
+  // 5. Create Bidang-bidang PP
+  const bidangData = [
+    { namaBidang: 'Safari Dakwah Rutinan', kodeBidang: 'PP.I', urutan: 1 },
+    { namaBidang: 'Wajib Khidmah', kodeBidang: 'PP.II', urutan: 2 },
+    { namaBidang: 'Pesantren Ramadan', kodeBidang: 'PP.III', urutan: 3 },
+    { namaBidang: 'Dakwah Digital', kodeBidang: 'PP.IV', urutan: 4 },
+    { namaBidang: 'Daerah Binaan', kodeBidang: 'PP.V', urutan: 5 },
+  ]
+
+  for (const bidang of bidangData) {
+    await prisma.bidang.upsert({
+      where: { kodeBidang: bidang.kodeBidang },
+      update: {},
+      create: bidang,
+    })
+  }
+  console.log('✅ Created 5 bidang')
+
+  // 6. Create Jabatan PP
+  const jabatanPP = [
+    { namaJabatan: 'Ketua', urutanTampilan: 1 },
+    { namaJabatan: 'Wakil Ketua', urutanTampilan: 2 },
+    { namaJabatan: 'Sekretaris', urutanTampilan: 3 },
+    { namaJabatan: 'Bendahara', urutanTampilan: 4 },
+  ]
+
+  for (const jabatan of jabatanPP) {
+    await prisma.jabatan.upsert({
+      where: { unitId_namaJabatan: { unitId: pp.id, namaJabatan: jabatan.namaJabatan } },
+      update: {},
+      create: {
+        unitId: pp.id,
+        namaJabatan: jabatan.namaJabatan,
+        urutanTampilan: jabatan.urutanTampilan,
+      },
+    })
+  }
+  console.log('✅ Created jabatan PP')
+
+  // 7. Assign Owner to PP as Ketua
+  const ketuaJabatan = await prisma.jabatan.findFirst({
+    where: { unitId: pp.id, namaJabatan: 'Ketua' },
+  })
+
+  if (ketuaJabatan) {
+    await prisma.penugasanStruktural.upsert({
+      where: {
+        userId_jabatanId_periodeId: {
+          userId: owner.id,
+          jabatanId: ketuaJabatan.id,
+          periodeId: periode.id,
+        },
+      },
+      update: {},
+      create: {
+        userId: owner.id,
+        jabatanId: ketuaJabatan.id,
+        periodeId: periode.id,
+        isActive: true,
+      },
+    })
+    console.log('✅ Assigned owner as Ketua PP')
+  }
+
+  // 8. Create PW Jawa Timur (contoh)
   const pwJatim = await prisma.unitOrganisasi.upsert({
     where: { levelCode: 'PW.I' },
     update: {},
@@ -379,7 +443,7 @@ async function main() {
   })
   console.log('✅ Created PW Jawa Timur')
 
-  // 6. Create PW User (Organizational Account)
+  // 9. Create PW User (Organizational Account)
   const pwPassword = await hash('pwjatim123', 12)
   const pwUser = await prisma.user.upsert({
     where: { email: 'pw.jatim@lim.or.id' },
@@ -405,7 +469,7 @@ async function main() {
   })
   console.log('✅ Created PW user & linked to unit')
 
-  // 7. Create PC Surabaya (contoh)
+  // 10. Create PC Surabaya (contoh)
   const pcSurabaya = await prisma.unitOrganisasi.upsert({
     where: { levelCode: 'PC.I.1' },
     update: {},
@@ -418,7 +482,7 @@ async function main() {
   })
   console.log('✅ Created PC Surabaya')
 
-  // 8. Create PC User (Organizational Account)
+  // 11. Create PC User (Organizational Account)
   const pcPassword = await hash('pcsurabaya123', 12)
   const pcUser = await prisma.user.upsert({
     where: { email: 'pc.surabaya@lim.or.id' },
@@ -443,7 +507,7 @@ async function main() {
   })
   console.log('✅ Created PC user & linked to unit')
 
-  // 9. Create Falak Config (default Markaz Lirboyo)
+  // 12. Create Falak Config (default Markaz Lirboyo)
   await prisma.falakConfig.upsert({
     where: { id: 'markaz-lirboyo' },
     update: {},
@@ -464,7 +528,7 @@ async function main() {
   })
   console.log('✅ Created Falak config')
 
-  // 10. Create Article Categories
+  // 13. Create Article Categories
   const categories = [
     { nama: 'Berita', slug: 'berita', urutan: 1 },
     { nama: 'Artikel Keagamaan', slug: 'artikel-keagamaan', urutan: 2 },

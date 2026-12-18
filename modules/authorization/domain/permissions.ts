@@ -36,6 +36,7 @@ export type AuthzSubject = {
   organisasiId?: string | null
   unitId?: string | null
   lembagaId?: string | null
+  penugasanStrukturalId?: string | null
   scope?: TenantScope
 }
 
