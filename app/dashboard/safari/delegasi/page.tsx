@@ -8,6 +8,7 @@ import { withModuleGuard, getSession } from '@/lib/auth'
 import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import {
   DELEGASI_PER_HALAMAN,
+  getDelegasiUntukEdit,
   listDelegasiSafariPage,
   parseFilterDelegasi,
   queryStringFilterDelegasi,
@@ -59,13 +60,15 @@ export default async function SafariDelegasiPage({
   const manager = session ? isPanitiaManager(session.user.role) : false
 
   const data = await withModuleGuard('safari', 'read', async () => {
-    const actor = { userId: session!.user.id, isPanitiaManager: manager }
-    const [list, panitiaRows, userPanitia] = await Promise.all([
+    const actor = { userId: session!.user.id, role: session!.user.role, isPanitiaManager: manager }
+    const [list, panitiaRows, userPanitia, editing] = await Promise.all([
       listDelegasiSafariPage(filter),
       listPanitiaSafariDaerah(actor, { status: 'semua' }),
       manager ? Promise.resolve(null) : getUserPanitia(session!.user.id),
+      // Baris yang diedit dibaca langsung dengan id, bukan dicari di halaman yang tampil.
+      editId ? getDelegasiUntukEdit(actor, editId) : Promise.resolve(null),
     ])
-    return { list, panitiaRows, userPanitia }
+    return { list, panitiaRows, userPanitia, editing }
   })
   if (data === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
 
@@ -92,9 +95,14 @@ export default async function SafariDelegasiPage({
     manager || (!!userPanitiaId && d.panitiaSafariDaerahId === userPanitiaId)
 
   const canCreate = manager || !!userPanitiaId
-  const editing = editId ? rows.find((r) => r.id === editId && canManageDelegasi(r)) : undefined
+  const editing = data.editing
   const editDitolak = Boolean(editId) && !editing
 
+  // Tautan masuk/keluar form ubah membawa filter + halaman yang sedang tampil.
+  const qsDaftar = queryStringFilterDelegasi(filter)
+  const tautanDaftar = qsDaftar ? `/dashboard/safari/delegasi?${qsDaftar}` : '/dashboard/safari/delegasi'
+  const tautanUbah = (id: string) =>
+    `/dashboard/safari/delegasi?${queryStringFilterDelegasi(filter, { edit: id })}`
   const tautanHalaman = (page: number) => {
     const qs = queryStringFilterDelegasi(filter, { page })
     return qs ? `/dashboard/safari/delegasi?${qs}` : '/dashboard/safari/delegasi'
@@ -105,15 +113,25 @@ export default async function SafariDelegasiPage({
       <PageHeader title="Safari Ramadan: Delegasi" />
       <section className="max-w-2xl space-y-3">
         {editDitolak ? (
-          <EmptyState title="Tidak ada akses" description="Delegasi tidak ditemukan atau bukan milik panitia Anda." />
+          <EmptyState
+            title="Delegasi tidak ditemukan"
+            description="Data ini sudah tidak ada, atau bukan milik panitia Anda."
+            action={
+              <Link href={tautanDaftar} className="rounded-md border px-3 py-1.5 text-sm hover:bg-muted">
+                Kembali ke daftar
+              </Link>
+            }
+          />
         ) : editing ? (
           <>
             <div className="flex items-center justify-between">
               <h2 className="font-medium">Ubah Delegasi: {editing.namaLengkap}</h2>
-              <Link href="/dashboard/safari/delegasi" className="text-sm text-primary hover:underline">Batal</Link>
+              <Link href={tautanDaftar} className="text-sm text-primary hover:underline">Batal</Link>
             </div>
             <ActionForm action={updateDelegasiAction} submitLabel="Simpan Perubahan">
               <input type="hidden" name="id" value={editing.id} />
+              {/* Setelah simpan, kembali ke daftar dengan filter + halaman yang sama. */}
+              <input type="hidden" name="kembali" value={qsDaftar} />
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormField label="Nama lengkap" name="namaLengkap"><input name="namaLengkap" required defaultValue={editing.namaLengkap} className={inputClass} /></FormField>
                 <FormField label="No HP" name="noHp"><input name="noHp" required defaultValue={editing.noHp} className={inputClass} /></FormField>
@@ -276,7 +294,7 @@ export default async function SafariDelegasiPage({
                       <td className="p-3">
                         {canManageDelegasi(d) ? (
                           <span className="inline-flex flex-wrap items-center gap-2">
-                            <Link href={`/dashboard/safari/delegasi?edit=${d.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Ubah</Link>
+                            <Link href={tautanUbah(d.id)} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Ubah</Link>
                             <ResetSandiDelegasiButton delegasiId={d.id} />
                             <ConfirmActionForm
                               action={softDeleteDelegasiAction}

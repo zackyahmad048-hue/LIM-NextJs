@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
+  getDelegasiSafariUntukEdit,
   softDeleteDelegasiSafari,
   updateDelegasiSafari,
 } from './delegasi-safari'
@@ -25,6 +26,18 @@ function delegasiRepo() {
   const repo: DelegasiRepository = {
     createJurnal: async () => { throw new Error('tidak dipakai') },
     findDelegasiById: async (id) => store.get(id) ?? null,
+    findDelegasiSafariById: async (id) => {
+      const row = store.get(id)
+      if (!row) return null
+      return {
+        ...row,
+        emailAkun: 'd1@lim.or.id',
+        akunNonaktifAt: null,
+        akunDihapusAt: null,
+        panitiaKodeIndeks: 'SD-01',
+        panitiaNama: 'Panitia Satu',
+      }
+    },
     findDelegasiByUser: async () => null,
     createDelegasiDenganAkun: async () => { throw new Error('tidak dipakai') },
     resetSandiDelegasi: async () => { throw new Error('tidak dipakai') },
@@ -101,6 +114,42 @@ describe('updateDelegasiSafari & softDeleteDelegasiSafari', () => {
     const { repo } = delegasiRepo()
     await expect(updateDelegasiSafari(repo, MGR, 'tidak-ada', profil)).rejects.toMatchObject({ code: 'NOT_FOUND' })
     await expect(softDeleteDelegasiSafari(repo, MGR, 'tidak-ada')).rejects.toMatchObject({ code: 'NOT_FOUND' })
+  })
+})
+
+describe('getDelegasiSafariUntukEdit', () => {
+  it('baris di luar halaman yang tampil tetap ditemukan (findById, bukan daftar terpaginasi)', async () => {
+    const { repo, seed } = delegasiRepo()
+    // Daftar terpaginasi sengaja kosong (baris ini ada di halaman/filter lain); findById tetap menemukannya.
+    const target = seed('pan1', 'unit-pc1')
+    const hasil = await getDelegasiSafariUntukEdit(repo, PANITIA, target.id)
+    expect(hasil.id).toBe(target.id)
+    expect(hasil.emailAkun).toBe('d1@lim.or.id')
+    expect(hasil.panitiaKodeIndeks).toBe('SD-01')
+  })
+
+  it('delegasi milik panitia lain -> FORBIDDEN', async () => {
+    const { repo, seed } = delegasiRepo()
+    const target = seed('pan2', 'unit-pc2')
+    await expect(getDelegasiSafariUntukEdit(repo, PANITIA, target.id)).rejects.toMatchObject({ code: 'FORBIDDEN' })
+  })
+
+  it('pengelola boleh mengedit delegasi panitia mana pun', async () => {
+    const { repo, seed } = delegasiRepo()
+    const target = seed('pan2', 'unit-pc2')
+    await expect(getDelegasiSafariUntukEdit(repo, MGR, target.id)).resolves.toMatchObject({ id: target.id })
+  })
+
+  it('id tak dikenal -> NOT_FOUND', async () => {
+    const { repo } = delegasiRepo()
+    await expect(getDelegasiSafariUntukEdit(repo, MGR, 'tidak-ada')).rejects.toMatchObject({ code: 'NOT_FOUND' })
+  })
+
+  it('delegasi soft-deleted -> NOT_FOUND', async () => {
+    const { repo, seed } = delegasiRepo()
+    const target = seed('pan1', 'unit-pc1')
+    await repo.softDeleteDelegasiSafari(target.id, { userId: 'mgr', action: 'DELEGASI_SAFARI_DELETED' })
+    await expect(getDelegasiSafariUntukEdit(repo, MGR, target.id)).rejects.toMatchObject({ code: 'NOT_FOUND' })
   })
 })
 

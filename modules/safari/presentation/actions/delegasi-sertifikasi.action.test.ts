@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { redirect } from 'next/navigation'
 import { updateDelegasiAction } from './update-delegasi.action'
 import { getSession, authorizePage } from '@/lib/auth'
 import { updateDelegasiSafari } from '@/modules/safari/application/delegasi-safari'
@@ -10,6 +11,7 @@ vi.mock('@/lib/auth', () => ({
 }))
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }))
 vi.mock('next/headers', () => ({ headers: vi.fn().mockResolvedValue({ get: () => null }) }))
+vi.mock('next/navigation', () => ({ redirect: vi.fn() }))
 vi.mock('@/modules/safari/application/delegasi-safari', () => ({
   updateDelegasiSafari: vi.fn(),
 }))
@@ -46,6 +48,7 @@ describe('updateDelegasiAction', () => {
     vi.mocked(getSession).mockReset()
     vi.mocked(authorizePage).mockReset()
     vi.mocked(updateDelegasiSafari).mockReset()
+    vi.mocked(redirect).mockReset()
     vi.mocked(getSession).mockResolvedValue({ user: { id: 'owner', role: 'OWNER' } } as never)
     vi.mocked(authorizePage).mockResolvedValue({ allowed: true } as never)
     vi.mocked(updateDelegasiSafari).mockResolvedValue({ id: 'd1' } as never)
@@ -68,5 +71,31 @@ describe('updateDelegasiAction', () => {
     expect(r.success).toBe(false)
     expect(r.errors?.kecamatan).toEqual(['Kecamatan wajib diisi'])
     expect(vi.mocked(updateDelegasiSafari)).not.toHaveBeenCalled()
+  })
+
+  it('sukses -> kembali ke daftar dengan filter + halaman yang sama', async () => {
+    const r = await updateDelegasiAction(formUpdate({ kembali: 'q=ahmad&page=2&status=aktif' }))
+    expect(r.success).toBe(true)
+    expect(vi.mocked(redirect)).toHaveBeenCalledWith('/dashboard/safari/delegasi?q=ahmad&page=2&status=aktif')
+  })
+
+  it('sukses tanpa filter -> kembali ke daftar tanpa query', async () => {
+    await updateDelegasiAction(formUpdate())
+    expect(vi.mocked(redirect)).toHaveBeenCalledWith('/dashboard/safari/delegasi')
+  })
+
+  it('kembali di luar halaman delegasi tidak dipakai (bukan open redirect)', async () => {
+    await updateDelegasiAction(formUpdate({ kembali: 'https://evil.example/x' }))
+    expect(vi.mocked(redirect)).toHaveBeenCalledWith('/dashboard/safari/delegasi')
+  })
+
+  it('gagal validasi -> tidak redirect', async () => {
+    await updateDelegasiAction(formUpdate({ kecamatan: '  ', kembali: 'page=2' }))
+    expect(vi.mocked(redirect)).not.toHaveBeenCalled()
+  })
+
+  it('kembali tidak ikut terkirim ke use case (bukan argumen Prisma)', async () => {
+    await updateDelegasiAction(formUpdate({ kembali: 'page=2' }))
+    expect(vi.mocked(updateDelegasiSafari).mock.calls[0]?.[3]).not.toHaveProperty('kembali')
   })
 })

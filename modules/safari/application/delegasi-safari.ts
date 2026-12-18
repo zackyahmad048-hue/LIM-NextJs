@@ -257,3 +257,21 @@ export async function listDelegasiSafari(
 ): Promise<{ rows: DelegasiSafariListRow[]; total: number }> {
   return repo.listDelegasiSafari(filter)
 }
+
+/**
+ * Satu baris delegasi untuk form ubah, dibaca langsung dengan id (bukan dari daftar
+ * terpaginasi yang sedang tampil) dan hanya bila aktor berhak mengelola: pengelola
+ * semua, panitia hanya delegasi panitianya.
+ */
+export async function getDelegasiSafariUntukEdit(
+  repo: DelegasiRepository,
+  actor: DelegasiActor,
+  id: string,
+): Promise<DelegasiSafariListRow> {
+  const row = await repo.findDelegasiSafariById(id)
+  if (!row || row.deletedAt) {
+    throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
+  }
+  await assertCanManageDelegasi(repo, actor, row)
+  return row
+}

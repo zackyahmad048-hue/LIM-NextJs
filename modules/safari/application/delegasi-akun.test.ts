@@ -25,6 +25,7 @@ function akunRepo(opsi: { gagalkanDelegasi?: boolean; gagalkanAudit?: boolean } 
       id === 'd1'
         ? ({ id, userId: 'user-d1', panitiaSafariDaerahId: 'pan1', deletedAt: null } as DelegasiSafariRecord)
         : null,
+    findDelegasiSafariById: async () => null,
     findDelegasiByUser: async () => null,
     updateDelegasiSafari: async () => { throw new Error('tidak dipakai') },
     softDeleteDelegasiSafari: async () => {},

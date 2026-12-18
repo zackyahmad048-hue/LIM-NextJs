@@ -28,4 +28,27 @@ describe('halaman /dashboard/safari/delegasi', () => {
   it('mobile: tabel bisa digeser horizontal', () => {
     expect(src).toContain('overflow-x-auto')
   })
+
+  describe('form ubah (?edit=)', () => {
+    it('baris yang diedit diambil dengan id lewat query terpisah, bukan dari rows halaman', () => {
+      expect(src).toContain('getDelegasiUntukEdit(actor, editId)')
+      expect(src).not.toContain('rows.find')
+    })
+
+    it('tautan Ubah membawa filter + halaman yang sedang tampil', () => {
+      expect(src).toContain('queryStringFilterDelegasi(filter, { edit: id })')
+      expect(src).toContain('href={tautanUbah(d.id)}')
+      // Tidak lagi membangun ?edit= tanpa filter.
+      expect(src).not.toContain('?edit=${d.id}')
+    })
+
+    it('tombol Batal dan pesan penolakan kembali ke daftar dengan filter yang sama', () => {
+      expect(src).toContain('href={tautanDaftar}')
+      expect(src).toContain('Kembali ke daftar')
+    })
+
+    it('form simpan membawa kembali (filter + halaman) untuk action', () => {
+      expect(src).toContain('name="kembali"')
+    })
+  })
 })

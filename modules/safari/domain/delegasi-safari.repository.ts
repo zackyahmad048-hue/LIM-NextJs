@@ -207,6 +207,8 @@ export interface DelegasiRepository {
   findActiveDelegasiByUserId(userId: string): Promise<DelegasiSafariRecord | null>
   recordAudit(audit: DelegasiAuditDraft & { entityId: string }): Promise<void>
   findDelegasiById(id: string): Promise<DelegasiSafariRecord | null>
+  /** Satu baris dengan email akun + panitia (bentuk baris daftar), untuk form ubah di luar daftar terpaginasi. */
+  findDelegasiSafariById(id: string): Promise<DelegasiSafariListRow | null>
   findDelegasiByUser(userId: string): Promise<DelegasiSafariRecord | null>
   createJurnal(data: CreateJurnalData): Promise<JurnalHarianSafariRecord>
 }

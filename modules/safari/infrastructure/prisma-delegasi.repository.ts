@@ -1,7 +1,7 @@
 import { hashPassword } from 'better-auth/crypto'
 import { prisma } from '@/lib/prisma'
 import { ApiError } from '@/lib/api/errors'
-import type { DelegasiAuditDraft, DelegasiRepository, CreateDelegasiData, UpdateDelegasiData, CreateJurnalData, CreateDelegasiDenganAkunData, HasilAkunDelegasi, DelegasiSafariListFilter, DelegasiSafariListRow } from '@/modules/safari/domain/delegasi-safari.repository'
+import type { DelegasiAuditDraft, DelegasiRepository, CreateDelegasiData, DelegasiSafariRecord, UpdateDelegasiData, CreateJurnalData, CreateDelegasiDenganAkunData, HasilAkunDelegasi, DelegasiSafariListFilter, DelegasiSafariListRow } from '@/modules/safari/domain/delegasi-safari.repository'
 
 const ENTITY = 'DelegasiSafari'
 
@@ -32,6 +32,29 @@ export function konversiDuplikat(error: unknown): ApiError | null {
   if (target.includes('userId')) return new ApiError('CONFLICT', 'Akun sudah menjadi delegasi', 409)
   if (target.includes('email')) return new ApiError('CONFLICT', 'Email sudah terdaftar', 409)
   return null
+}
+
+/** Relasi yang dibutuhkan baris daftar (email akun + identitas panitia) — satu query, tanpa N+1. */
+const INCLUDE_BARIS_DAFTAR = {
+  user: { select: { email: true, nonaktifAt: true, deletedAt: true } },
+  panitiaSafariDaerah: { select: { kodeIndeks: true, nama: true } },
+} as const
+
+type BarisMentahDelegasi = DelegasiSafariRecord & {
+  user: { email: string; nonaktifAt: Date | null; deletedAt: Date | null }
+  panitiaSafariDaerah: { kodeIndeks: string; nama: string } | null
+}
+
+function keBarisDaftar(row: BarisMentahDelegasi): DelegasiSafariListRow {
+  const { user, panitiaSafariDaerah, ...rest } = row
+  return {
+    ...rest,
+    emailAkun: user.email,
+    akunNonaktifAt: user.nonaktifAt,
+    akunDihapusAt: user.deletedAt,
+    panitiaKodeIndeks: panitiaSafariDaerah?.kodeIndeks ?? null,
+    panitiaNama: panitiaSafariDaerah?.nama ?? null,
+  }
 }
 
 function keDataDelegasi(data: CreateDelegasiData) {
@@ -192,24 +215,20 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
         orderBy: [{ namaLengkap: 'asc' }],
         skip: (filter.page - 1) * filter.limit,
         take: filter.limit,
-        include: {
-          user: { select: { email: true, nonaktifAt: true, deletedAt: true } },
-          panitiaSafariDaerah: { select: { kodeIndeks: true, nama: true } },
-        },
+        include: INCLUDE_BARIS_DAFTAR,
       }),
       prisma.delegasiSafari.count({ where }),
     ])
-    return {
-      rows: rawRows.map(({ user, panitiaSafariDaerah, ...row }) => ({
-        ...row,
-        emailAkun: user.email,
-        akunNonaktifAt: user.nonaktifAt,
-        akunDihapusAt: user.deletedAt,
-        panitiaKodeIndeks: panitiaSafariDaerah?.kodeIndeks ?? null,
-        panitiaNama: panitiaSafariDaerah?.nama ?? null,
-      })),
-      total,
-    }
+    return { rows: rawRows.map(keBarisDaftar), total }
+  }
+
+  /** Baris untuk form ubah: dibaca langsung dengan id, di luar daftar terpaginasi (RLS tetap membatasi). */
+  async findDelegasiSafariById(id: string): Promise<DelegasiSafariListRow | null> {
+    const row = await prisma.delegasiSafari.findFirst({
+      where: { id, deletedAt: null },
+      include: INCLUDE_BARIS_DAFTAR,
+    })
+    return row ? keBarisDaftar(row) : null
   }
 
   async findPanitiaIdByUserId(userId: string) {

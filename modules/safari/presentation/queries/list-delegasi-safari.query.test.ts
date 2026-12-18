@@ -6,15 +6,21 @@ vi.mock('@/modules/safari/infrastructure/prisma-delegasi.repository', () => ({
 }))
 vi.mock('@/modules/safari/application/delegasi-safari', () => ({
   listDelegasiSafari: vi.fn(),
+  getDelegasiSafariUntukEdit: vi.fn(),
 }))
 
-import { listDelegasiSafari } from '@/modules/safari/application/delegasi-safari'
+import { ApiError } from '@/lib/api/errors'
+import { getDelegasiSafariUntukEdit, listDelegasiSafari } from '@/modules/safari/application/delegasi-safari'
 import {
   DELEGASI_PER_HALAMAN,
+  getDelegasiUntukEdit,
   listDelegasiSafariPage,
   parseFilterDelegasi,
   queryStringFilterDelegasi,
 } from './list-delegasi-safari.query'
+
+const ACTOR = { userId: 'u1', role: 'PANITIA_SAFARI_DAERAH', isPanitiaManager: false }
+const ROW = { id: 'd1', deletedAt: null, emailAkun: 'd@lim.or.id' } as never
 
 describe('parseFilterDelegasi', () => {
   it('nilai valid diteruskan apa adanya', () => {
@@ -66,6 +72,46 @@ describe('queryStringFilterDelegasi', () => {
     expect(qs).toContain('q=baru')
     expect(qs).toContain('page=3')
     expect(qs).not.toContain('lama')
+  })
+
+  it('edit ikut ditulis bersamaan filter + halaman', () => {
+    const qs = queryStringFilterDelegasi({ q: 'ahmad', page: 2, status: 'aktif' }, { edit: 'd1' })
+    expect(qs).toContain('q=ahmad')
+    expect(qs).toContain('page=2')
+    expect(qs).toContain('status=aktif')
+    expect(qs).toContain('edit=d1')
+  })
+
+  it('tanpa edit, parameter edit tidak muncul (tautan pagination keluar dari form ubah)', () => {
+    const qs = queryStringFilterDelegasi({ page: 2 }, { page: 3 })
+    expect(qs).not.toContain('edit')
+  })
+})
+
+describe('getDelegasiUntukEdit', () => {
+  beforeEach(() => {
+    vi.mocked(getDelegasiSafariUntukEdit).mockReset()
+  })
+
+  it('mengembalikan baris hasil findById', async () => {
+    vi.mocked(getDelegasiSafariUntukEdit).mockResolvedValue(ROW)
+    await expect(getDelegasiUntukEdit(ACTOR, 'd1')).resolves.toBe(ROW)
+    expect(getDelegasiSafariUntukEdit).toHaveBeenCalledWith(expect.anything(), ACTOR, 'd1')
+  })
+
+  it('tidak ditemukan / id tak valid -> null (pesan ramah di halaman)', async () => {
+    vi.mocked(getDelegasiSafariUntukEdit).mockRejectedValue(new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404))
+    await expect(getDelegasiUntukEdit(ACTOR, 'id-tak-ada')).resolves.toBeNull()
+  })
+
+  it('milik panitia lain -> null, bukan melempar', async () => {
+    vi.mocked(getDelegasiSafariUntukEdit).mockRejectedValue(new ApiError('FORBIDDEN', 'x', 403))
+    await expect(getDelegasiUntukEdit(ACTOR, 'd1')).resolves.toBeNull()
+  })
+
+  it('error bukan ApiError tetap dilempar', async () => {
+    vi.mocked(getDelegasiSafariUntukEdit).mockRejectedValue(new Error('DB mati'))
+    await expect(getDelegasiUntukEdit(ACTOR, 'd1')).rejects.toThrow('DB mati')
   })
 })
 
