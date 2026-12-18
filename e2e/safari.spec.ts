@@ -206,17 +206,20 @@ test.describe('Safari Jurnal (Delegasi & Pengelola)', () => {
 
   test('pengelola: tabel isian + roster jurnal tampil dan sel roster membuka jurnal', async ({ page }) => {
     await login(page, ownerEmail!, ownerPassword!)
-    await page.goto('/dashboard/safari/jurnal')
-    await expect(page.getByRole('heading', { name: /Isian Jurnal/i })).toBeVisible({ timeout: 30_000 })
-    await expect(page.getByRole('heading', { name: /Roster Pengisian Jurnal/i })).toBeVisible()
 
-    // Filter tanggal pada URL (query GET).
+    // Tab daftar isian: tabel + filter tanggal pada URL (query GET).
+    await page.goto('/dashboard/safari/jurnal?tab=senarai')
+    await expect(page.getByRole('heading', { name: /Isian Jurnal/i })).toBeVisible({ timeout: 30_000 })
     await page.locator('input[name="dari"]').fill(TANGGAL_JURNAL)
     await page.locator('input[name="sampai"]').fill(TANGGAL_JURNAL)
     await page.getByRole('button', { name: 'Filter' }).click()
     await expect(page).toHaveURL(/dari=2026-02-20/)
+    // Filter tidak boleh melontarkan pengguna keluar dari tabnya.
+    await expect(page).toHaveURL(/tab=senarai/)
 
-    // Sel roster "Sudah" membuka detail jurnal.
+    // Tab roster: sel "Sudah" membuka detail jurnal.
+    await page.goto('/dashboard/safari/jurnal?tab=roster')
+    await expect(page.getByRole('heading', { name: /Roster Pengisian Jurnal/i })).toBeVisible()
     const sudah = page.getByRole('link', { name: 'Sudah' }).first()
     if ((await sudah.count()) === 0) test.skip(true, 'Belum ada jurnal terisi di DB (butuh fixture)')
     await sudah.click()
@@ -262,6 +265,16 @@ test.describe('Safari Navigasi (Delegasi)', () => {
 
     // Delegasi hanya membaca laporan panitianya: tidak ada form isian.
     await expect(page.locator('input[name="periode"]')).toHaveCount(0)
+  })
+
+  // Tab jurnal (PR-2b): beranda delegasi ada di tab Isi, dan tab riwayatnya
+  // tidak menjanjikan "semua" karena RLS membatasi ke baris miliknya.
+  test('beranda delegasi ada di tab Isi dan tab riwayatnya bernama "Riwayat saya"', async ({ page }) => {
+    await login(page, delegasiEmail!, delegasiPassword!)
+    await page.goto('/dashboard/safari/jurnal')
+    await expect(page.getByRole('heading', { name: 'Tambah Jurnal' })).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByRole('link', { name: 'Riwayat saya' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Semua jurnal' })).toHaveCount(0)
   })
 })
 
