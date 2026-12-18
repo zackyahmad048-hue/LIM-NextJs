@@ -7,15 +7,24 @@ import { createJabatanAction } from '@/modules/kepengurusan/presentation/actions
 import { updateJabatanAction } from '@/modules/kepengurusan/presentation/actions/update-jabatan.action'
 import { deleteJabatanAction } from '@/modules/kepengurusan/presentation/actions/delete-jabatan.action'
 import { listJabatan } from '@/modules/kepengurusan/application/jabatan'
+import { labelUnit, listUnitOptions } from '@/modules/kepengurusan/application/unit'
 import { PrismaJabatanRepository } from '@/modules/kepengurusan/infrastructure/prisma-jabatan.repository'
+import { PrismaUnitRepository } from '@/modules/kepengurusan/infrastructure/prisma-unit.repository'
 
 export const instant = false
 
 const repo = new PrismaJabatanRepository()
+const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
 
 export default async function JabatanPage() {
-  const rows = await withModuleGuard('kepengurusan', 'read', () => listJabatan(repo))
-  if (rows === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul kepengurusan." />
+  const hasil = await withModuleGuard('kepengurusan', 'read', async () => ({
+    jabatan: await listJabatan(repo),
+    unit: await listUnitOptions(new PrismaUnitRepository()),
+  }))
+  if (!hasil) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul kepengurusan." />
+
+  const rows = hasil.jabatan
+  const units = hasil.unit
 
   return (
     <div className="space-y-8">
@@ -26,16 +35,21 @@ export default async function JabatanPage() {
         <ActionForm action={createJabatanAction} submitLabel="Buat Jabatan">
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField label="Unit" name="unitId">
-              <input name="unitId" required className="w-full rounded-md border bg-transparent px-3 py-2" />
+              <select name="unitId" required defaultValue="" className={inputClass}>
+                <option value="">— Pilih unit —</option>
+                {units.map((u) => (
+                  <option key={u.id} value={u.id}>{u.label}</option>
+                ))}
+              </select>
             </FormField>
             <FormField label="Bidang (ops.)" name="bidangId">
-              <input name="bidangId" className="w-full rounded-md border bg-transparent px-3 py-2" />
+              <input name="bidangId" className={inputClass} />
             </FormField>
             <FormField label="Nama Jabatan" name="namaJabatan">
-              <input name="namaJabatan" required maxLength={150} className="w-full rounded-md border bg-transparent px-3 py-2" />
+              <input name="namaJabatan" required maxLength={150} className={inputClass} />
             </FormField>
             <FormField label="Urutan Tampilan" name="urutanTampilan">
-              <input name="urutanTampilan" type="number" min={0} defaultValue={0} className="w-full rounded-md border bg-transparent px-3 py-2" />
+              <input name="urutanTampilan" type="number" min={0} defaultValue={0} className={inputClass} />
             </FormField>
           </div>
         </ActionForm>
@@ -51,7 +65,9 @@ export default async function JabatanPage() {
               <div key={j.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
                 <div className="min-w-0">
                   <p className="font-medium">{j.namaJabatan}</p>
-                  <p className="text-xs text-muted-foreground">unit: {j.unitId} · bidang: {j.bidangId ?? '—'} · urutan: {j.urutanTampilan}</p>
+                  <p className="text-xs text-muted-foreground">
+                    unit: {labelUnit(j.unit)} · bidang: {j.bidang?.namaBidang ?? '—'} · urutan: {j.urutanTampilan}
+                  </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <form action={async (fd) => { await updateJabatanAction(fd) }} className="inline">

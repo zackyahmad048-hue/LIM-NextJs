@@ -20,7 +20,7 @@ export const CREATABLE_ROLES = [
   'PONDOK_INTERNAL',
 ] as const
 
-const ORG_ROLES: Role[] = ['PW', 'PC', 'PONDOK_INTERNAL']
+export const ORG_ROLES: Role[] = ['PW', 'PC', 'PONDOK_INTERNAL']
 
 export const createUserSchema = z.object({
   name: z.string().trim().min(1, 'Nama wajib diisi').max(120),
