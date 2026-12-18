@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { DetailDialog } from '@/components/data/detail-dialog'
 import { StatusBadge } from '@/components/data/status-badge'
 import { LaporanStatusActions } from './laporan-status-actions'
+import { formatNilai } from '@/modules/safari/presentation/format-nilai'
 import {
   LAPORAN_SAFARI_FIELDS,
   LAPORAN_SAFARI_JUDUL,
@@ -66,8 +67,10 @@ export function LaporanDetailDialog({
       ? {
           posisi,
           total,
-          onSebelumnya: prevHref ? () => router.push(prevHref) : undefined,
-          onBerikutnya: nextHref ? () => router.push(nextHref) : undefined,
+          // replace, bukan push: menutup/pindah baris tidak menumpuk riwayat, jadi
+          // tombol Kembali browser tidak membuka dialog yang sama berulang.
+          onSebelumnya: prevHref ? () => router.replace(prevHref) : undefined,
+          onBerikutnya: nextHref ? () => router.replace(nextHref) : undefined,
         }
       : undefined
 
@@ -77,7 +80,7 @@ export function LaporanDetailDialog({
     <DetailDialog
       open
       onOpenChange={(isOpen) => {
-        if (!isOpen) router.push(closeHref)
+        if (!isOpen) router.replace(closeHref)
       }}
       title={`Laporan ${jenis}`}
       description={LAPORAN_SAFARI_JUDUL[jenis]}
@@ -95,7 +98,8 @@ export function LaporanDetailDialog({
           {canEdit && editHref ? (
             <Link
               href={editHref}
-              className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/80"
+              // min-h-11 di layar sempit: sentuh 44px; di layar lebar kembali rapat.
+              className="inline-flex min-h-11 items-center rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/80 sm:min-h-0"
             >
               Ubah
             </Link>
@@ -113,17 +117,12 @@ export function LaporanDetailDialog({
       navigation={navigation}
     >
       <dl className="grid gap-3 sm:grid-cols-2">
-        {LAPORAN_SAFARI_FIELDS[jenis].map((field) => {
-          const nilai = row[field.name]
-          const teks =
-            nilai === null || nilai === undefined || nilai === '' ? '—' : String(nilai)
-          return (
-            <div key={field.name} className="space-y-0.5">
-              <dt className="text-xs text-muted-foreground">{field.label}</dt>
-              <dd className="text-sm">{teks}</dd>
-            </div>
-          )
-        })}
+        {LAPORAN_SAFARI_FIELDS[jenis].map((field) => (
+          <div key={field.name} className="space-y-0.5">
+            <dt className="text-xs text-muted-foreground">{field.label}</dt>
+            <dd className="text-sm break-words">{formatNilai(row[field.name])}</dd>
+          </div>
+        ))}
       </dl>
       {terkirim ? (
         <p className="text-xs text-muted-foreground">

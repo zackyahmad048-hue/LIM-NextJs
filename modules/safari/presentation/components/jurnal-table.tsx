@@ -1,6 +1,7 @@
 // modules/safari/presentation/components/jurnal-table.tsx
 // Tabel semua isian jurnal (satu kolom per field rancangan Owner).
-import { JURNAL_SECTIONS, nilaiJurnalField } from '@/modules/safari/domain/jurnal-safari.fields'
+import { JURNAL_SECTIONS } from '@/modules/safari/domain/jurnal-safari.fields'
+import { formatNilaiJurnal } from '@/modules/safari/presentation/format-nilai'
 import type { JurnalListRow } from '@/modules/safari/domain/jurnal-safari.repository'
 
 export function JurnalTable({
@@ -33,7 +34,7 @@ export function JurnalTable({
               <td className="p-3 whitespace-nowrap">{row.delegasiNama}</td>
               {kolom.map((field) => (
                 <td key={field.name} className="p-3 max-w-xs">
-                  {nilaiJurnalField(row as unknown as Record<string, unknown>, field)}
+                  {formatNilaiJurnal(row as unknown as Record<string, unknown>, field)}
                 </td>
               ))}
               {aksi && <td className="p-3">{aksi(row)}</td>}

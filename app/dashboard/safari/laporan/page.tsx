@@ -12,6 +12,7 @@ import { LaporanStatusActions } from '@/modules/safari/presentation/components/l
 import { LaporanDetailDialog } from '@/modules/safari/presentation/components/laporan-detail-dialog'
 import { ApiError } from '@/lib/api/errors'
 import { isJenisLaporanSafari } from '@/modules/safari/domain/laporan-safari.schema'
+import { modeBuka } from '@/modules/safari/presentation/mode-buka'
 import { JENIS_LAPORAN_SAFARI, LAPORAN_SAFARI_JUDUL, type JenisLaporanSafari } from '@/modules/safari/domain/laporan-safari.types'
 export const instant = false
 
@@ -22,6 +23,8 @@ export default async function SafariLaporanPage({
 }) {
   const params = await searchParams
   const jenis: JenisLaporanSafari = params.jenis && isJenisLaporanSafari(params.jenis) ? params.jenis : 'I'
+  // ?edit= dan ?detail= bersama: form ubah yang menang, dialog tidak dibaca.
+  const buka = modeBuka(params)
   const session = await getSession()
   const manager = session ? isPanitiaManager(session.user.role) : false
   const canDelete = session ? isOwner(session.user.role) : false
@@ -33,8 +36,8 @@ export default async function SafariLaporanPage({
       manager ? listPanitiaSafariDaerah(actor, { status: 'aktif' }) : Promise.resolve([]),
       !manager ? getUserPanitia(session!.user.id) : Promise.resolve(null),
       // Dibaca langsung dengan id, bukan dicari di daftar yang tampil.
-      params.detail
-        ? getLaporanSafari(jenis, params.detail).catch((e: unknown) => {
+      buka === 'detail'
+        ? getLaporanSafari(jenis, params.detail!).catch((e: unknown) => {
             if (e instanceof ApiError && e.code === 'NOT_FOUND') return null
             throw e
           })

@@ -4,7 +4,8 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 
 const push = vi.fn()
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }))
+const replace = vi.fn()
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push, replace }) }))
 vi.mock('@/modules/safari/presentation/actions/send-laporan-safari.action', () => ({
   sendLaporanSafariAction: vi.fn(),
 }))
@@ -18,7 +19,7 @@ vi.mock('@/modules/safari/presentation/actions/delete-laporan-safari-sent.action
 import { LaporanDetailDialog } from './laporan-detail-dialog'
 import type { LaporanSafariRow } from '@/modules/safari/domain/laporan-safari.types'
 
-function baris(status: 'DRAFT' | 'DIKIRIM'): LaporanSafariRow {
+function baris(status: 'DRAFT' | 'DIKIRIM', tambahan: Record<string, unknown> = {}): LaporanSafariRow {
   return {
     id: 'l1',
     panitiaSafariDaerahId: 'pan1',
@@ -31,6 +32,7 @@ function baris(status: 'DRAFT' | 'DIKIRIM'): LaporanSafariRow {
     updatedAt: new Date('2026-02-21T00:00:00.000Z'),
     cekKegiatanDelegasi: 'Berjalan sesuai rencana',
     konsumsi: 'Nasi kotak',
+    ...tambahan,
   } as LaporanSafariRow
 }
 
@@ -45,6 +47,7 @@ const DASAR = {
 
 beforeEach(() => {
   push.mockReset()
+  replace.mockReset()
   ;(globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 })
 
@@ -52,12 +55,16 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-async function mount(status: 'DRAFT' | 'DIKIRIM' = 'DRAFT', extra: Record<string, unknown> = {}) {
+async function mount(
+  status: 'DRAFT' | 'DIKIRIM' = 'DRAFT',
+  extra: Record<string, unknown> = {},
+  isian: Record<string, unknown> = {},
+) {
   const container = document.createElement('div')
   document.body.appendChild(container)
   const root: Root = createRoot(container)
   await act(async () => {
-    root.render(<LaporanDetailDialog row={baris(status)} {...DASAR} {...extra} />)
+    root.render(<LaporanDetailDialog row={baris(status, isian)} {...DASAR} {...extra} />)
     await new Promise((resolve) => setTimeout(resolve, 0))
   })
   return { container, root }
@@ -107,17 +114,18 @@ describe('LaporanDetailDialog', () => {
     await act(async () => root.unmount())
   })
 
-  it('menutup dialog navigasi ke href tertutup', async () => {
+  it('menutup dialog memakai replace, bukan push', async () => {
     const { root } = await mount()
     const tombolTutup = document.querySelector('[data-slot="dialog-close"]') as HTMLButtonElement
     await act(async () => {
       tombolTutup.click()
     })
-    expect(push).toHaveBeenCalledWith('/dashboard/safari/laporan?jenis=II')
+    expect(replace).toHaveBeenCalledWith('/dashboard/safari/laporan?jenis=II')
+    expect(push).not.toHaveBeenCalled()
     await act(async () => root.unmount())
   })
 
-  it('navigasi sebelumnya/berikutnya memakai href yang diberikan', async () => {
+  it('navigasi sebelumnya/berikutnya memakai replace dengan href yang diberikan', async () => {
     const { root } = await mount('DRAFT', {
       prevHref: '/dashboard/safari/laporan?jenis=II&detail=l0',
       nextHref: '/dashboard/safari/laporan?jenis=II&detail=l2',
@@ -131,7 +139,21 @@ describe('LaporanDetailDialog', () => {
     await act(async () => {
       tombol[1]!.click()
     })
-    expect(push).toHaveBeenCalledWith('/dashboard/safari/laporan?jenis=II&detail=l2')
+    expect(replace).toHaveBeenCalledWith('/dashboard/safari/laporan?jenis=II&detail=l2')
+    expect(push).not.toHaveBeenCalled()
+    expect(document.body.textContent).toContain('Navigasi mengikuti halaman daftar saat ini.')
+    await act(async () => root.unmount())
+  })
+
+  it('isian tampil terbaca: angka berpemisah id-ID, yang kosong jadi tanda hubung', async () => {
+    const { root } = await mount('DRAFT', { jenis: 'I' }, {
+      jumlahDelegasiWajib: 12345,
+      jumlahDelegasiNonWajib: null,
+      titikMukim: '',
+    })
+    expect(document.body.textContent).toContain('12.345')
+    expect(document.body.textContent).not.toContain('12345')
+    expect(document.body.textContent).not.toContain('null')
     await act(async () => root.unmount())
   })
 })

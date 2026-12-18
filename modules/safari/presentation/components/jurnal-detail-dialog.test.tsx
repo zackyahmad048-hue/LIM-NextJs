@@ -4,7 +4,8 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 
 const push = vi.fn()
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }))
+const replace = vi.fn()
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push, replace }) }))
 vi.mock('@/modules/safari/presentation/actions/delete-jurnal.action', () => ({
   deleteJurnalAction: vi.fn(),
 }))
@@ -34,6 +35,7 @@ const DASAR = {
 
 beforeEach(() => {
   push.mockReset()
+  replace.mockReset()
   ;(globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 })
 
@@ -80,18 +82,19 @@ describe('JurnalDetailDialog', () => {
     await act(async () => root.unmount())
   })
 
-  it('menutup dialog navigasi ke href tertutup sambil membawa filter', async () => {
+  it('menutup dialog memakai replace, bukan push', async () => {
     const { root } = await mount()
     const tombolTutup = document.querySelector('[data-slot="dialog-close"]') as HTMLButtonElement
     expect(tombolTutup).toBeTruthy()
     await act(async () => {
       tombolTutup.click()
     })
-    expect(push).toHaveBeenCalledWith('/dashboard/safari/jurnal?tab=senarai')
+    expect(replace).toHaveBeenCalledWith('/dashboard/safari/jurnal?tab=senarai')
+    expect(push).not.toHaveBeenCalled()
     await act(async () => root.unmount())
   })
 
-  it('navigasi sebelumnya/berikutnya memakai href yang diberikan', async () => {
+  it('navigasi sebelumnya/berikutnya memakai replace dengan href yang diberikan', async () => {
     const { root } = await mount({
       prevHref: '/dashboard/safari/jurnal?jurnal=j0',
       nextHref: '/dashboard/safari/jurnal?jurnal=j2',
@@ -107,8 +110,10 @@ describe('JurnalDetailDialog', () => {
       tombol[0]!.click()
       tombol[1]!.click()
     })
-    expect(push).toHaveBeenCalledWith('/dashboard/safari/jurnal?jurnal=j0')
-    expect(push).toHaveBeenCalledWith('/dashboard/safari/jurnal?jurnal=j2')
+    expect(replace).toHaveBeenCalledWith('/dashboard/safari/jurnal?jurnal=j0')
+    expect(replace).toHaveBeenCalledWith('/dashboard/safari/jurnal?jurnal=j2')
+    expect(push).not.toHaveBeenCalled()
+    expect(document.body.textContent).toContain('Navigasi mengikuti halaman daftar saat ini.')
     await act(async () => root.unmount())
   })
 

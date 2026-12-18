@@ -12,6 +12,7 @@ import {
   type JurnalKunciTambahan,
 } from '@/modules/safari/presentation/queries/list-jurnal-safari.query'
 import { getJurnalDetailSafari } from '@/modules/safari/presentation/queries/get-jurnal-safari.query'
+import { modeBuka } from '@/modules/safari/presentation/mode-buka'
 import { rosterJurnalSafari } from '@/modules/safari/presentation/queries/roster-jurnal-safari.query'
 import { daftarBelumMengisiPage } from '@/modules/safari/presentation/queries/daftar-belum-mengisi.query'
 import { listDelegasiSafariPage } from '@/modules/safari/presentation/queries/list-delegasi-safari.query'
@@ -67,10 +68,13 @@ export default async function SafariJurnalPage({
   const isDelegasi = session?.user.role === 'DELEGASI_SAFARI_DAERAH'
   const filter = parseFilterJurnal(params)
   const rosterRange = rentangRoster(filter.dari, filter.sampai)
+  // ?edit= dan ?jurnal= bersama: form perbaiki yang menang, dialog diabaikan.
+  const buka = modeBuka(params)
   // Form perbaiki dan detail jurnal hidup di tab Isi, apa pun ?tab= yang diminta.
-  const tab = parseTabJurnal(params.tab, isDelegasi, params.edit || params.jurnal ? 'isi' : undefined)
-  // Satu id untuk ?jurnal= (detail) atau ?edit= (form perbaiki).
-  const idTunggal = params.jurnal ?? params.edit
+  const tab = parseTabJurnal(params.tab, isDelegasi, buka === 'tidak' ? undefined : 'isi')
+  // Satu id untuk ?jurnal= (detail) atau ?edit= (form perbaiki); ?edit= didahulukan
+  // supaya baris yang dibuka sama dengan yang ditampilkan form.
+  const idTunggal = params.edit ?? params.jurnal
 
   const data = await withModuleGuard('safari', 'read', async () => {
     const actor = {
@@ -110,7 +114,7 @@ export default async function SafariJurnalPage({
   const totalHalaman = Math.max(1, Math.ceil(data.list.total / filter.limit))
   // Baris yang diperbaiki dibaca langsung dengan id (lihat idTunggal di atas),
   // bukan dicari di `rows` halaman filter yang sedang tampil.
-  const editing = manager && params.edit ? data.detail : undefined
+  const editing = manager && buka === 'ubah' ? data.detail : undefined
   const panitiaById = new Map(data.panitiaRows.map((p) => [p.id, p]))
   const delegasiOptions = (data.delegasiRows?.rows ?? []).map((d) => ({
     id: d.id,
@@ -156,7 +160,7 @@ export default async function SafariJurnalPage({
               isDelegasi={false}
             />
           </>
-        ) : data.detail ? (
+        ) : buka === 'detail' && data.detail ? (
           <JurnalDetailDialog
             row={data.detail}
             canEdit={manager}

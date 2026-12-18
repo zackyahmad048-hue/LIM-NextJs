@@ -7,7 +7,8 @@ import { Button } from '@/components/ui/button'
 import { DetailDialog } from '@/components/data/detail-dialog'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { JurnalDeleteForm } from './jurnal-delete-form'
-import { JURNAL_SECTIONS, nilaiJurnalField } from '@/modules/safari/domain/jurnal-safari.fields'
+import { JURNAL_SECTIONS } from '@/modules/safari/domain/jurnal-safari.fields'
+import { formatNilaiJurnal } from '@/modules/safari/presentation/format-nilai'
 import type { JurnalSafariRecord } from '@/modules/safari/domain/jurnal-safari.repository'
 
 const formatTanggal = new Intl.DateTimeFormat('id-ID', {
@@ -66,8 +67,10 @@ export function JurnalDetailDialog({
       ? {
           posisi,
           total,
-          onSebelumnya: prevHref ? () => router.push(prevHref) : undefined,
-          onBerikutnya: nextHref ? () => router.push(nextHref) : undefined,
+          // replace, bukan push: menutup/pindah baris tidak menumpuk riwayat, jadi
+          // tombol Kembali browser tidak membuka dialog yang sama berulang.
+          onSebelumnya: prevHref ? () => router.replace(prevHref) : undefined,
+          onBerikutnya: nextHref ? () => router.replace(nextHref) : undefined,
         }
       : undefined
 
@@ -75,7 +78,7 @@ export function JurnalDetailDialog({
     <DetailDialog
       open
       onOpenChange={(isOpen) => {
-        if (!isOpen) router.push(closeHref)
+        if (!isOpen) router.replace(closeHref)
       }}
       title={row.delegasiNama ? `Jurnal ${row.delegasiNama}` : 'Jurnal'}
       description={formatTanggal.format(new Date(row.tanggal))}
@@ -90,7 +93,8 @@ export function JurnalDetailDialog({
           {canEdit && editHref ? (
             <Link
               href={editHref}
-              className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/80"
+              // min-h-11 di layar sempit: sentuh 44px; di layar lebar kembali rapat.
+              className="inline-flex min-h-11 items-center rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/80 sm:min-h-0"
             >
               Perbaiki
             </Link>
@@ -119,8 +123,8 @@ export function JurnalDetailDialog({
                 {section.fields.map((field) => (
                   <div key={field.name} className="space-y-0.5">
                     <dt className="text-xs text-muted-foreground">{field.label}</dt>
-                    <dd className="text-sm">
-                      {nilaiJurnalField(row as unknown as Record<string, unknown>, field)}
+                    <dd className="text-sm break-words">
+                      {formatNilaiJurnal(row as unknown as Record<string, unknown>, field)}
                     </dd>
                   </div>
                 ))}
