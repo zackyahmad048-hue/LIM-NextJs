@@ -1,0 +1,64 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+
+beforeEach(() => {
+  ;(globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+})
+
+afterEach(() => {
+  document.body.innerHTML = ''
+})
+
+async function mount(props: Record<string, unknown> = {}) {
+  const { YaTidakField } = await import('./ya-tidak-field')
+  const container = document.createElement('div')
+  document.body.appendChild(container)
+  const root: Root = createRoot(container)
+  await act(async () => {
+    root.render(<YaTidakField name="kultumDilaksanakan" label="Melaksanakan kultum?" {...props} />)
+    await new Promise((resolve) => setTimeout(resolve, 0))
+  })
+  const input = Array.from(container.querySelectorAll('input')) as HTMLInputElement[]
+  return { container, root, input }
+}
+
+describe('YaTidakField', () => {
+  it('merender sepasang pilihan Ya dan Tidak dengan nama field yang sama', async () => {
+    const { container, root, input } = await mount()
+    expect(input).toHaveLength(2)
+    expect(input.map((i) => i.value)).toEqual(['true', 'false'])
+    expect(input.every((i) => i.name === 'kultumDilaksanakan')).toBe(true)
+    expect(container.textContent).toContain('Ya')
+    expect(container.textContent).toContain('Tidak')
+    await act(async () => root.unmount())
+  })
+
+  it('buat baru: tidak ada nilai bawaan tersembunyi', async () => {
+    const { root, input } = await mount()
+    expect(input.some((i) => i.checked)).toBe(false)
+    await act(async () => root.unmount())
+  })
+
+  it('ubah: nilai tersimpan yang terpilih', async () => {
+    const { root, input } = await mount({ value: true })
+    expect(input.find((i) => i.value === 'true')!.checked).toBe(true)
+    expect(input.find((i) => i.value === 'false')!.checked).toBe(false)
+    await act(async () => root.unmount())
+  })
+
+  it('wajib: input membawa atribut required', async () => {
+    const { root, input } = await mount()
+    expect(input.every((i) => i.required)).toBe(true)
+    await act(async () => root.unmount())
+  })
+
+  it('pertanyaan dan bantuan terhubung ke grup pilihan', async () => {
+    const { container, root } = await mount({ help: 'Isi kalau memang dilaksanakan' })
+    const group = container.querySelector('[role="group"]')
+    expect(group?.getAttribute('aria-labelledby')).toBe('kultumDilaksanakan-label')
+    expect(container.textContent).toContain('Isi kalau memang dilaksanakan')
+    await act(async () => root.unmount())
+  })
+})

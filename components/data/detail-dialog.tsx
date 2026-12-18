@@ -1,0 +1,134 @@
+"use client"
+
+import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { Separator } from "@/components/ui/separator"
+import { cn } from "cn"
+
+export interface DetailDialogMetaItem {
+  label: string
+  value: React.ReactNode
+}
+
+export interface DetailDialogNavigation {
+  /** Urutan baris yang sedang dilihat, 1-based. */
+  posisi: number
+  total: number
+  onSebelumnya?: () => void
+  onBerikutnya?: () => void
+}
+
+/**
+ * Kerangka dialog baca-saja untuk satu data (jurnal, laporan, dan sejenisnya).
+ *
+ * Isi, badge status, dan tombol aksi diterima dari pemakai supaya kerangka ini
+ * tidak tahu soal domain. Di layar sempit dialog menempel bawah dan lebar penuh;
+ * di layar lebar jadi dialog tengah. Tutup dengan Escape, tombol X, atau ketuk
+ * di luar; fokus kembali ke pemicu (dikerjakan primitif Base UI Dialog).
+ */
+export function DetailDialog({
+  open,
+  onOpenChange,
+  title,
+  description,
+  status,
+  meta,
+  children,
+  actions,
+  navigation,
+  className,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  title: string
+  /** Satu baris di bawah judul, contoh nama panitia. */
+  description?: string
+  /** Badge status, dirender apa adanya di kanan judul. */
+  status?: React.ReactNode
+  /** Blok info pengirim/waktu, dipisahkan dari isi pakai Separator. */
+  meta?: DetailDialogMetaItem[]
+  children: React.ReactNode
+  /** Tombol aksi sesuai hak aktor. Aksi yang tidak berhak tidak dirender. */
+  actions?: React.ReactNode
+  navigation?: DetailDialogNavigation
+  className?: string
+}) {
+  const bisaSebelumnya = Boolean(navigation && navigation.onSebelumnya && navigation.posisi > 1)
+  const bisaBerikutnya = Boolean(
+    navigation && navigation.onBerikutnya && navigation.posisi < navigation.total,
+  )
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        className={cn(
+          // Mobile: menempel bawah, lebar penuh, tinggi dibatasi.
+          "top-auto bottom-0 left-0 max-h-[90dvh] max-w-none translate-x-0 translate-y-0 overflow-y-auto rounded-t-2xl rounded-b-none p-5",
+          // Tablet ke atas: dialog tengah.
+          "sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-w-2xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:p-6",
+          className,
+        )}
+      >
+        <div className="flex items-start justify-between gap-3 pr-10">
+          <div className="space-y-1">
+            <DialogTitle>{title}</DialogTitle>
+            {description ? <DialogDescription>{description}</DialogDescription> : null}
+          </div>
+          {status ? <div className="shrink-0">{status}</div> : null}
+        </div>
+
+        {meta && meta.length > 0 ? (
+          <>
+            <dl className="grid gap-3 sm:grid-cols-2">
+              {meta.map((item) => (
+                <div key={item.label} className="space-y-0.5">
+                  <dt className="text-xs text-muted-foreground">{item.label}</dt>
+                  <dd className="text-sm">{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <Separator />
+          </>
+        ) : null}
+
+        <div className="space-y-4">{children}</div>
+
+        {actions || navigation ? (
+          <div className="space-y-3 border-t pt-4">
+            {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+            {navigation ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={!bisaSebelumnya}
+                  onClick={navigation.onSebelumnya}
+                >
+                  Sebelumnya
+                </Button>
+                <span className="text-muted-foreground">
+                  {navigation.posisi} dari {navigation.total}
+                </span>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={!bisaBerikutnya}
+                  onClick={navigation.onBerikutnya}
+                >
+                  Berikutnya
+                </Button>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+      </DialogContent>
+    </Dialog>
+  )
+}
