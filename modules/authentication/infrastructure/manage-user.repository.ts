@@ -5,6 +5,14 @@ import { prisma } from '@/lib/prisma'
 import { ApiError } from '@/lib/api/errors'
 import type { AccountType, Role } from '@/generated/client'
 
+function isEmailUniqueViolation(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null || !('code' in error)) return false
+  if ((error as { code?: string }).code !== 'P2002') return false
+  const target = (error as { meta?: { target?: unknown } }).meta?.target
+  const text = Array.isArray(target) ? target.join(',') : String(target ?? '')
+  return text.includes('email')
+}
+
 type AuditDraft = {
   actorId: string
   action: string
@@ -40,22 +48,27 @@ export function getUserForManage(userId: string) {
   })
 }
 
-export function updateUserBasic(
+export async function updateUserBasic(
   actorId: string,
   userId: string,
   data: { name: string; email: string },
   before: { name: string | null; email: string },
 ) {
-  return prisma.$transaction(async (tx) => {
-    const user = await tx.user.update({ where: { id: userId }, data, select: { id: true, name: true, email: true } })
-    await writeAudit(tx, {
-      actorId,
-      action: 'USER_UPDATED',
-      entityId: userId,
-      metadata: { before, after: { name: user.name, email: user.email } },
+  try {
+    return await prisma.$transaction(async (tx) => {
+      const user = await tx.user.update({ where: { id: userId }, data, select: { id: true, name: true, email: true } })
+      await writeAudit(tx, {
+        actorId,
+        action: 'USER_UPDATED',
+        entityId: userId,
+        metadata: { before, after: { name: user.name, email: user.email } },
+      })
+      return user
     })
-    return user
-  })
+  } catch (error) {
+    if (isEmailUniqueViolation(error)) throw new ApiError('CONFLICT', 'Email sudah dipakai akun lain', 409)
+    throw error
+  }
 }
 
 export function updateUserRoleAndUnit(
