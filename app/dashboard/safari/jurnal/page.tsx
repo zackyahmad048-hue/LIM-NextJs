@@ -22,15 +22,42 @@ import { JurnalRoster } from '@/modules/safari/presentation/components/jurnal-ro
 import { JurnalDetail } from '@/modules/safari/presentation/components/jurnal-detail'
 import { ApiError } from '@/lib/api/errors'
 import { hariIniWibUtc } from '@/modules/safari/application/jurnal-safari'
+import {
+  TAB_JURNAL,
+  labelTabJurnal,
+  parseTabJurnal,
+  type TabJurnal,
+} from '@/modules/safari/presentation/jurnal-tabs'
 
 export const instant = false
 
 const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
 
+function TabBar({ tab, isDelegasi }: { tab: TabJurnal; isDelegasi: boolean }) {
+  return (
+    <nav className="flex flex-wrap gap-2 text-sm" aria-label="Bagian jurnal">
+      {TAB_JURNAL.map((k) => (
+        <Link
+          key={k}
+          href={`/dashboard/safari/jurnal?tab=${k}`}
+          aria-current={k === tab ? 'page' : undefined}
+          className={
+            k === tab
+              ? 'rounded-md bg-primary px-3 py-1 text-primary-foreground'
+              : 'rounded-md border px-3 py-1 hover:bg-muted'
+          }
+        >
+          {labelTabJurnal(k, isDelegasi)}
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
 export default async function SafariJurnalPage({
   searchParams,
 }: {
-  searchParams: Promise<JurnalFilterInput & { edit?: string; jurnal?: string }>
+  searchParams: Promise<JurnalFilterInput & { edit?: string; jurnal?: string; tab?: string }>
 }) {
   const params = await searchParams
   const session = await getSession()
@@ -39,6 +66,8 @@ export default async function SafariJurnalPage({
   const isDelegasi = session?.user.role === 'DELEGASI_SAFARI_DAERAH'
   const filter = parseFilterJurnal(params)
   const rosterRange = rentangRoster(filter.dari, filter.sampai)
+  // Form perbaiki dan detail jurnal hidup di tab Isi, apa pun ?tab= yang diminta.
+  const tab = parseTabJurnal(params.tab, isDelegasi, params.edit || params.jurnal ? 'isi' : undefined)
 
   const data = await withModuleGuard('safari', 'read', async () => {
     const actor = {
@@ -85,7 +114,9 @@ export default async function SafariJurnalPage({
   return (
     <div className="space-y-8">
       <PageHeader title="Safari Ramadan: Jurnal Harian" />
+      <TabBar tab={tab} isDelegasi={isDelegasi} />
 
+      {tab === 'isi' ? (
       <section className="max-w-3xl space-y-3">
         {editing ? (
           <>
@@ -114,7 +145,10 @@ export default async function SafariJurnalPage({
           </>
         )}
       </section>
+      ) : null}
 
+      {tab === 'senarai' ? (
+        <>
       {data.belum.length > 0 && (
         <section className="space-y-3">
           <h2 className="font-medium">Belum Mengisi Jurnal Hari Ini ({data.belum.length})</h2>
@@ -129,6 +163,8 @@ export default async function SafariJurnalPage({
       <section className="space-y-3">
         <h2 className="font-medium">Isian Jurnal ({data.list.total})</h2>
         <form method="get" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {/* Tab ikut terkirim supaya filter tidak melontarkan pengguna keluar dari tabnya. */}
+          <input type="hidden" name="tab" value={tab} />
           <label className="text-xs text-muted-foreground">
             Dari tanggal
             <input type="date" name="dari" defaultValue={params.dari ?? ''} className={inputClass} />
@@ -157,7 +193,7 @@ export default async function SafariJurnalPage({
           </label>
           <div className="flex items-end gap-2">
             <button type="submit" className="rounded-md border px-3 py-2 text-sm hover:bg-muted">Filter</button>
-            <Link href="/dashboard/safari/jurnal" className="rounded-md px-3 py-2 text-sm text-primary hover:bg-muted">Reset</Link>
+            <Link href={`/dashboard/safari/jurnal?tab=${tab}`} className="rounded-md px-3 py-2 text-sm text-primary hover:bg-muted">Reset</Link>
           </div>
         </form>
 
@@ -202,7 +238,10 @@ export default async function SafariJurnalPage({
           </nav>
         )}
       </section>
+        </>
+      ) : null}
 
+      {tab === 'roster' ? (
       <section className="space-y-3">
         <h2 className="font-medium">Roster Pengisian Jurnal</h2>
         <p className="text-xs text-muted-foreground">
@@ -214,6 +253,7 @@ export default async function SafariJurnalPage({
           <JurnalRoster rows={data.roster} tanggal={rosterRange.tanggal} />
         )}
       </section>
+      ) : null}
     </div>
   )
 }
