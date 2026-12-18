@@ -33,7 +33,7 @@ export async function createLaporanSidakAction(formData: FormData): Promise<Acti
         accountType: session.user.accountType,
         ipAddress,
       })
-      revalidatePath('/dashboard/safari/sidak', 'page')
+      revalidatePath('/dashboard/safari/delegasi', 'page')
       return { success: true, data: result }
     } catch (error) {
       if (error instanceof ApiError) return { success: false, error: error.message, code: error.code }

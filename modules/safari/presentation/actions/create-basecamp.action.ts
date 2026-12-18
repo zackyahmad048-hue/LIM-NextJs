@@ -36,7 +36,7 @@ export async function createBasecampAction(formData: FormData): Promise<ActionRe
         isPanitiaManager: isPanitiaManager(session.user.role),
         ipAddress,
       }, parsed.data)
-      revalidatePath('/dashboard/safari/basecamp', 'page')
+      revalidatePath('/dashboard/safari/delegasi', 'page')
       return { success: true, data: result }
     } catch (error) {
       if (error instanceof ApiError) return { success: false, error: error.message, code: error.code }

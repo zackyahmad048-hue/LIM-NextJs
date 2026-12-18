@@ -34,7 +34,7 @@ test('Panitia Safari Daerah: OWNER membuat, PC melihat miliknya, PC lain tidak b
 
   // OWNER membuat panitia untuk unit yang dipilih.
   await login(page, ownerEmail!, ownerPassword!)
-  await page.goto('/dashboard/safari/panitia')
+  await page.goto('/dashboard/safari/delegasi?tab=panitia')
   const unitSelect = page.locator('select[name="unitId"]')
   const firstOption = unitSelect.locator('option').nth(1)
   const unitValue = await firstOption.getAttribute('value')
@@ -46,7 +46,7 @@ test('Panitia Safari Daerah: OWNER membuat, PC melihat miliknya, PC lain tidak b
   await unitSelect.selectOption(unitValue!)
   if (shotDir) await page.screenshot({ path: `${shotDir}/owner-form-panitia.png`, fullPage: true })
   const saveResponse = page.waitForResponse(
-    (res) => res.request().method() === 'POST' && res.url().includes('/dashboard/safari/panitia'),
+    (res) => res.request().method() === 'POST' && res.url().includes('/dashboard/safari/delegasi'),
     { timeout: 60_000 },
   )
   await page.getByRole('button', { name: 'Buat Panitia', exact: true }).click()
@@ -59,14 +59,14 @@ test('Panitia Safari Daerah: OWNER membuat, PC melihat miliknya, PC lain tidak b
   const pcCtx = await browser.newContext()
   const pcPage = await pcCtx.newPage()
   await login(pcPage, pcEmail!, pcPassword!)
-  await pcPage.goto('/dashboard/safari/panitia')
+  await pcPage.goto('/dashboard/safari/delegasi?tab=panitia')
   if (shotDir) await pcPage.screenshot({ path: `${shotDir}/pc-daftar-panitia.png`, fullPage: true })
 
   // PC lain tidak melihat panitia tersebut.
   const otherCtx = await browser.newContext()
   const otherPage = await otherCtx.newPage()
   await login(otherPage, pcOtherEmail!, pcOtherPassword!)
-  await otherPage.goto('/dashboard/safari/panitia')
+  await otherPage.goto('/dashboard/safari/delegasi?tab=panitia')
   await expect(otherPage.getByText(kode)).toHaveCount(0)
   if (unitLabel) {
     const otherOptions = otherPage.locator('select[name="unitId"] option', { hasText: unitLabel })

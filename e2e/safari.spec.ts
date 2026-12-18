@@ -73,7 +73,7 @@ test.describe('Safari Ramadan (main)', () => {
     await expect(page.getByRole('heading', { name: /Jurnal Harian/i })).toBeVisible({ timeout: 30_000 })
 
     await page.goto('/dashboard/safari/laporan5')
-    await expect(page).toHaveURL(/\/dashboard\/safari\/?$/, { timeout: 30_000 })
+    await expect(page).toHaveURL(/\/dashboard\/safari\/laporan\?jenis=V$/, { timeout: 30_000 })
   })
 
   test('form delegasi memakai teks titik, bukan select ID', async ({ page }) => {
@@ -88,7 +88,7 @@ test.describe('Safari Ramadan (main)', () => {
   test('halaman sidak terbuka dengan form dan select delegasi', async ({ page }) => {
     // Navigasi pertama memicu kompilasi Turbopack di dev server dingin.
     test.setTimeout(300_000)
-    await page.goto('/dashboard/safari/sidak')
+    await page.goto('/dashboard/safari/delegasi?tab=sidak')
     await expect(page.getByRole('heading', { name: 'Tambah Laporan Sidak' })).toBeVisible({ timeout: 30_000 })
     await expect(page.locator('select[name="delegasiId"]')).toBeAttached()
     await expect(page.locator('input[name="delegasiId"]')).toHaveCount(0)
@@ -266,7 +266,7 @@ test.describe('Safari Akun Panitia', () => {
   test('OWNER bisa tautkan & lepas akun panitia', async ({ page }) => {
     page.on('dialog', (dialog) => dialog.accept())
     await login(page, ownerEmail!, ownerPassword!)
-    await page.goto('/dashboard/safari/akun-panitia')
+    await page.goto('/dashboard/safari/delegasi?tab=akun-panitia')
     await expect(page.getByRole('heading', { name: 'Akun Panitia Safari' })).toBeVisible()
 
     await pilihPanitia(page, committeeFixtureId)
@@ -283,7 +283,7 @@ test.describe('Safari Akun Panitia', () => {
   test('ADMIN_SEKRETARIAT bisa tautkan & lepas akun panitia', async ({ page }) => {
     page.on('dialog', (dialog) => dialog.accept())
     await login(page, adminEmail!, adminPassword!)
-    await page.goto('/dashboard/safari/akun-panitia')
+    await page.goto('/dashboard/safari/delegasi?tab=akun-panitia')
     await expect(page.getByRole('heading', { name: 'Akun Panitia Safari' })).toBeVisible()
 
     await pilihPanitia(page, committeeFixtureId)
@@ -298,7 +298,7 @@ test.describe('Safari Akun Panitia', () => {
 
   test('ADMIN_BIDANG_SAFARI tidak dapat mengelola tautan akun panitia', async ({ page }) => {
     await login(page, absEmail!, absPassword!)
-    await page.goto('/dashboard/safari/akun-panitia')
+    await page.goto('/dashboard/safari/delegasi?tab=akun-panitia')
     await expect(page.getByText('Tidak ada akses')).toBeVisible({ timeout: 20_000 })
   })
 })
