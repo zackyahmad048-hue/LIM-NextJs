@@ -3,11 +3,13 @@
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Separator } from "@/components/ui/separator"
+import { XIcon } from "lucide-react"
 import { cn } from "cn"
 
 export interface DetailDialogMetaItem {
@@ -66,15 +68,37 @@ export function DetailDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        // Tombol bawaan primitif berbahasa Inggris ("Close"); dipakai sendiri
+        // supaya nama tombolnya Indonesia tanpa mengutak-atik components/ui.
+        showCloseButton={false}
         className={cn(
           // Mobile: menempel bawah, lebar penuh, tinggi dibatasi.
           "top-auto bottom-0 left-0 max-h-[90dvh] max-w-none translate-x-0 translate-y-0 overflow-y-auto rounded-t-2xl rounded-b-none p-5",
           // Tablet ke atas: dialog tengah.
           "sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-w-2xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:p-6",
+          // Tiap tombol di dalam dialog (termasuk tombol X) kena 44px di layar
+          // sempit; di layar lebar ukuran bawaannya dipakai lagi.
+          "[&_button]:min-h-11 [&_button]:min-w-11 sm:[&_button]:min-h-8 sm:[&_button]:min-w-8",
           className,
         )}
       >
-        <div className="flex items-start justify-between gap-3 pr-10">
+        <DialogClose
+          data-slot="dialog-close"
+          render={
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="absolute top-4 right-4 z-10 bg-secondary"
+            />
+          }
+        >
+          <XIcon />
+          <span className="sr-only">Tutup</span>
+        </DialogClose>
+
+        {/* Judul ikut terlihat saat isi digulir (mobile: dialog menempel bawah);
+            negatif-margin menutup padding DialogContent supaya rata tepi. */}
+        <div className="sticky top-0 -mx-5 -mt-5 flex items-start justify-between gap-3 bg-popover px-5 pt-5 pr-14 pb-3 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6 sm:pb-4">
           <div className="space-y-1">
             <DialogTitle>{title}</DialogTitle>
             {description ? <DialogDescription>{description}</DialogDescription> : null}
@@ -88,7 +112,7 @@ export function DetailDialog({
               {meta.map((item) => (
                 <div key={item.label} className="space-y-0.5">
                   <dt className="text-xs text-muted-foreground">{item.label}</dt>
-                  <dd className="text-sm">{item.value}</dd>
+                  <dd className="text-sm break-words">{item.value}</dd>
                 </div>
               ))}
             </dl>
@@ -99,7 +123,9 @@ export function DetailDialog({
         <div className="space-y-4">{children}</div>
 
         {actions || navigation ? (
-          <div className="space-y-3 border-t pt-4">
+          // Mobile: blok aksi menempel di bawah layar supaya tetap terjangkau
+          // tanpa menggulir sampai ujung isi; di layar lebar kembali mengalir.
+          <div className="sticky bottom-0 -mx-5 -mb-5 space-y-3 border-t bg-popover px-5 pt-4 pb-5 sm:static sm:mx-0 sm:mb-0 sm:bg-transparent sm:px-0 sm:pb-0">
             {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
             {navigation ? (
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -125,6 +151,11 @@ export function DetailDialog({
                   Berikutnya
                 </Button>
               </div>
+            ) : null}
+            {navigation ? (
+              <p className="text-xs text-muted-foreground">
+                Navigasi mengikuti halaman daftar saat ini.
+              </p>
             ) : null}
           </div>
         ) : null}

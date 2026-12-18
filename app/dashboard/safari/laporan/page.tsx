@@ -4,37 +4,50 @@ import { EmptyState } from '@/components/data/states'
 import { withModuleGuard, getSession } from '@/lib/auth'
 import { isOwner, isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { listLaporanSafari } from '@/modules/safari/presentation/queries/list-laporan-safari.query'
+import { getLaporanSafari } from '@/modules/safari/presentation/queries/get-laporan-safari.query'
 import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
 import { getUserPanitia } from '@/modules/safari/presentation/queries/get-user-panitia.query'
 import { LaporanForm } from '@/modules/safari/presentation/components/laporan-form'
 import { LaporanStatusActions } from '@/modules/safari/presentation/components/laporan-status-actions'
+import { LaporanDetailDialog } from '@/modules/safari/presentation/components/laporan-detail-dialog'
+import { ApiError } from '@/lib/api/errors'
 import { isJenisLaporanSafari } from '@/modules/safari/domain/laporan-safari.schema'
+import { modeBuka } from '@/modules/safari/presentation/mode-buka'
 import { JENIS_LAPORAN_SAFARI, LAPORAN_SAFARI_JUDUL, type JenisLaporanSafari } from '@/modules/safari/domain/laporan-safari.types'
 export const instant = false
 
 export default async function SafariLaporanPage({
   searchParams,
 }: {
-  searchParams: Promise<{ jenis?: string; edit?: string }>
+  searchParams: Promise<{ jenis?: string; edit?: string; detail?: string }>
 }) {
   const params = await searchParams
   const jenis: JenisLaporanSafari = params.jenis && isJenisLaporanSafari(params.jenis) ? params.jenis : 'I'
+  // ?edit= dan ?detail= bersama: form ubah yang menang, dialog tidak dibaca.
+  const buka = modeBuka(params)
   const session = await getSession()
   const manager = session ? isPanitiaManager(session.user.role) : false
   const canDelete = session ? isOwner(session.user.role) : false
 
   const data = await withModuleGuard('safari', 'read', async () => {
     const actor = { userId: session!.user.id, isPanitiaManager: manager }
-    const [list, panitiaRows, userPanitia] = await Promise.all([
+    const [list, panitiaRows, userPanitia, detail] = await Promise.all([
       listLaporanSafari(jenis, { page: 1, limit: 50 }),
       manager ? listPanitiaSafariDaerah(actor, { status: 'aktif' }) : Promise.resolve([]),
       !manager ? getUserPanitia(session!.user.id) : Promise.resolve(null),
+      // Dibaca langsung dengan id, bukan dicari di daftar yang tampil.
+      buka === 'detail'
+        ? getLaporanSafari(jenis, params.detail!).catch((e: unknown) => {
+            if (e instanceof ApiError && e.code === 'NOT_FOUND') return null
+            throw e
+          })
+        : Promise.resolve(null),
     ])
-    return { list, panitiaRows, userPanitia }
+    return { list, panitiaRows, userPanitia, detail }
   })
   if (data === null) return <EmptyState title="Tidak ada akses" description="Role Anda tidak memiliki akses ke modul ini." />
 
-  const { list, panitiaRows, userPanitia } = data
+  const { list, panitiaRows, userPanitia, detail } = data
   const userPanitiaId = userPanitia?.id ?? null
   // Kode committees milik aktor ikut dipetakan supaya kolom tabel tidak menampilkan id mentah.
   const kodePanitia = new Map(panitiaRows.map((p) => [p.id, p.kodeIndeks]))
@@ -48,11 +61,42 @@ export default async function SafariLaporanPage({
   /** Baris milik panitia aktor saja (bukan seluruh unit) boleh diubah/dikirim. */
   const canManageRow = (panitiaId: string) => manager || (!!userPanitiaId && userPanitiaId === panitiaId)
 
+  /** Tautan dalam halaman ini; jenis selalu ikut supaya tidak berpindah tab laporan. */
+  const hrefLaporan = (override: Partial<Record<'jenis' | 'edit' | 'detail', string>> = {}) => {
+    const qs = new URLSearchParams()
+    for (const [key, value] of Object.entries({ jenis, ...override })) {
+      if (value) qs.set(key, value)
+    }
+    return `/dashboard/safari/laporan?${qs.toString()}`
+  }
+
+  // Navigasi sebelumnya/berikutnya mengikuti urutan daftar yang sedang tampil.
+  const urutanDetail = detail ? list.rows.findIndex((r) => r.id === detail.id) : -1
+  const detailSebelumnya = urutanDetail > 0 ? list.rows[urutanDetail - 1] : undefined
+  const detailBerikutnya =
+    urutanDetail >= 0 && urutanDetail < list.rows.length - 1 ? list.rows[urutanDetail + 1] : undefined
+
   const getPanitiaKode = (panitiaId: string) => kodePanitia.get(panitiaId) ?? panitiaId
 
   return (
     <div className="space-y-8">
       <PageHeader title="Safari Ramadan: Laporan" />
+      {detail ? (
+        <LaporanDetailDialog
+          row={detail}
+          jenis={jenis}
+          canEdit={(detail.status === 'DRAFT' || manager) && canManageRow(detail.panitiaSafariDaerahId)}
+          canKirim={detail.status === 'DRAFT' && canManageRow(detail.panitiaSafariDaerahId)}
+          canHapus={canDelete}
+          closeHref={hrefLaporan()}
+          editHref={hrefLaporan({ edit: detail.id })}
+          prevHref={detailSebelumnya ? hrefLaporan({ detail: detailSebelumnya.id }) : undefined}
+          nextHref={detailBerikutnya ? hrefLaporan({ detail: detailBerikutnya.id }) : undefined}
+          posisi={urutanDetail >= 0 ? urutanDetail + 1 : undefined}
+          total={urutanDetail >= 0 ? list.rows.length : undefined}
+          panitiaLabel={getPanitiaKode(detail.panitiaSafariDaerahId)}
+        />
+      ) : null}
       <nav className="flex flex-wrap gap-2 text-sm">
         {JENIS_LAPORAN_SAFARI.map((j) => (
           <Link
@@ -111,8 +155,11 @@ export default async function SafariLaporanPage({
                     <td className="p-3">{new Date(r.updatedAt).toLocaleDateString('id-ID')}</td>
                     <td className="p-3">
                       <span className="inline-flex items-center gap-2">
+                        <Link href={hrefLaporan({ detail: r.id })} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">
+                          Lihat
+                        </Link>
                         {(r.status === 'DRAFT' || manager) && canManageRow(r.panitiaSafariDaerahId) && (
-                          <Link href={`/dashboard/safari/laporan?jenis=${jenis}&edit=${r.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">
+                          <Link href={hrefLaporan({ edit: r.id })} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">
                             Ubah
                           </Link>
                         )}
