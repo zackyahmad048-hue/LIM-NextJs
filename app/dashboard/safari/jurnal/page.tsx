@@ -11,7 +11,7 @@ import {
   type JurnalFilterInput,
   type JurnalKunciTambahan,
 } from '@/modules/safari/presentation/queries/list-jurnal-safari.query'
-import { getJurnalSafari } from '@/modules/safari/presentation/queries/get-jurnal-safari.query'
+import { getJurnalDetailSafari } from '@/modules/safari/presentation/queries/get-jurnal-safari.query'
 import { rosterJurnalSafari } from '@/modules/safari/presentation/queries/roster-jurnal-safari.query'
 import { daftarBelumMengisiPage } from '@/modules/safari/presentation/queries/daftar-belum-mengisi.query'
 import { listDelegasiSafariPage } from '@/modules/safari/presentation/queries/list-delegasi-safari.query'
@@ -20,7 +20,7 @@ import { JurnalForm } from '@/modules/safari/presentation/components/jurnal-form
 import { JurnalDeleteForm } from '@/modules/safari/presentation/components/jurnal-delete-form'
 import { JurnalTable } from '@/modules/safari/presentation/components/jurnal-table'
 import { JurnalRoster } from '@/modules/safari/presentation/components/jurnal-roster'
-import { JurnalDetail } from '@/modules/safari/presentation/components/jurnal-detail'
+import { JurnalDetailDialog } from '@/modules/safari/presentation/components/jurnal-detail-dialog'
 import { ApiError } from '@/lib/api/errors'
 import { hariIniWibUtc } from '@/modules/safari/application/jurnal-safari'
 import {
@@ -96,7 +96,7 @@ export default async function SafariJurnalPage({
       // Dibaca langsung dengan id, bukan dicari di halaman filter yang tampil:
       // baris yang dibuka bisa saja tidak ada di halaman/page filter saat ini.
       idTunggal
-        ? getJurnalSafari(idTunggal).catch((e: unknown) => {
+        ? getJurnalDetailSafari(idTunggal).catch((e: unknown) => {
             if (e instanceof ApiError && e.code === 'NOT_FOUND') return null
             throw e
           })
@@ -127,6 +127,16 @@ export default async function SafariJurnalPage({
     return qs ? `/dashboard/safari/jurnal?${qs}` : '/dashboard/safari/jurnal'
   }
 
+  // Navigasi sebelumnya/berikutnya mengikuti urutan daftar yang sedang tampil.
+  // Baris yang tidak ada di halaman ini (karena filter atau paginasi) tidak
+  // dinavigasi, supaya penghitung tidak menjanjikan baris yang tidak bisa dicapai.
+  const urutanDetail = data.detail ? data.list.rows.findIndex((r) => r.id === data.detail!.id) : -1
+  const detailSebelumnya = urutanDetail > 0 ? data.list.rows[urutanDetail - 1] : undefined
+  const detailBerikutnya =
+    urutanDetail >= 0 && urutanDetail < data.list.rows.length - 1
+      ? data.list.rows[urutanDetail + 1]
+      : undefined
+
   return (
     <div className="space-y-8">
       <PageHeader title="Safari Ramadan: Jurnal Harian" />
@@ -147,7 +157,17 @@ export default async function SafariJurnalPage({
             />
           </>
         ) : data.detail ? (
-          <JurnalDetail row={data.detail} canEdit={manager} />
+          <JurnalDetailDialog
+            row={data.detail}
+            canEdit={manager}
+            canDelete={canDelete}
+            closeHref={hrefJurnal()}
+            editHref={hrefJurnal({ edit: data.detail.id })}
+            prevHref={detailSebelumnya ? hrefJurnal({ jurnal: detailSebelumnya.id }) : undefined}
+            nextHref={detailBerikutnya ? hrefJurnal({ jurnal: detailBerikutnya.id }) : undefined}
+            posisi={urutanDetail >= 0 ? urutanDetail + 1 : undefined}
+            total={urutanDetail >= 0 ? data.list.rows.length : undefined}
+          />
         ) : (
           <>
             <h2 className="font-medium">Tambah Jurnal</h2>
