@@ -69,7 +69,6 @@ model User {
 
   guruBantuProfile            GuruBantuProfile?
   organizationalAccount       OrganizationalAccount?
-  penugasanStruktural         PenugasanStruktural[]
   laporanDibuat               LaporanMingguan[]
   kasusDitangani              EvaluasiKasus[]        @relation("Mediator")
   evaluasiDibuat              EvaluasiInduk[]        @relation("Evaluator")
@@ -176,7 +175,6 @@ model PeriodeKhidmat {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @default(now()) @updatedAt
 
-  penugasanStruktural PenugasanStruktural[]
   letterPeriod        LetterPeriod[]
 
   @@index([isActive])
@@ -196,7 +194,6 @@ model UnitOrganisasi {
 
   parent                UnitOrganisasi?        @relation("UnitOrganisasiHierarchy", fields: [parentId], references: [id])
   children              UnitOrganisasi[]       @relation("UnitOrganisasiHierarchy")
-  jabatan               Jabatan[]
   organizationalAccount OrganizationalAccount?
   lembaga               Lembaga[]
   letters               Letter[]
@@ -223,57 +220,6 @@ model UnitOrganisasi {
   @@index([levelCode])
   @@index([parentId])
   @@index([tingkat])
-}
-
-model Bidang {
-  id         String   @id @default(cuid())
-  namaBidang String
-  kodeBidang String   @unique
-  urutan     Int
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @default(now()) @updatedAt
-
-  jabatan Jabatan[]
-
-  @@index([kodeBidang])
-}
-
-model Jabatan {
-  id             String   @id @default(cuid())
-  unitId         String
-  bidangId       String?
-  namaJabatan    String
-  urutanTampilan Int
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @default(now()) @updatedAt
-
-  unit                UnitOrganisasi        @relation(fields: [unitId], references: [id], onDelete: Cascade)
-  bidang              Bidang?               @relation(fields: [bidangId], references: [id])
-  penugasanStruktural PenugasanStruktural[]
-
-  @@index([unitId])
-  @@index([bidangId])
-}
-
-model PenugasanStruktural {
-  id             String    @id @default(cuid())
-  userId         String
-  jabatanId      String
-  periodeId      String
-  tanggalMulai   DateTime  @default(now())
-  tanggalSelesai DateTime?
-  isActive       Boolean   @default(true)
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @default(now()) @updatedAt
-
-  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  jabatan Jabatan        @relation(fields: [jabatanId], references: [id], onDelete: Cascade)
-  periode PeriodeKhidmat @relation(fields: [periodeId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, jabatanId, periodeId])
-  @@index([userId])
-  @@index([jabatanId])
-  @@index([periodeId])
 }
 
 model OrganizationalAccount {

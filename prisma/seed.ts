@@ -116,8 +116,8 @@ async function main() {
     throw error
   }
 
-  const { unitCount, bidangCount } = await seedKepengurusan()
-  console.log(`✅ Seed kepengurusan (ADR-018 PR-2): ${unitCount} unit + ${bidangCount} bidang`)
+  const { unitCount } = await seedKepengurusan()
+  console.log(`✅ Seed kepengurusan (ADR-018 PR-2): ${unitCount} unit`)
 
   console.log('\n🎉 Seed completed successfully!')
   console.log('\n📋 Test Credentials:')

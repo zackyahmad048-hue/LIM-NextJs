@@ -9,7 +9,7 @@ Kepengurusan safari tingkat cabang/wilayah yang mengoordinasikan seluruh delegas
 _Avoid_: PC/PW BSR (peran teknis)
 
 **Kode Indeks**:
-Kode hierarki kepengurusan (PP, bidang PP, PW, PC) yang menjadi acuan penomoran dan identitas unit di seluruh modul.
+Kode hierarki kepengurusan (PP, PW, PC) yang menjadi acuan penomoran dan identitas unit di seluruh modul.
 _Avoid_: kode surat, levelCode, kode unit
 
 **Delegasi Safari Ramadan**:

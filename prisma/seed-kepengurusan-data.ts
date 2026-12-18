@@ -1,9 +1,9 @@
 // Sumber kebenaran kode indeks hierarki kepengurusan (diberikan Owner).
-// Dipakai seed kepengurusan (121 unit) + bidang PP (9) — ADR-018 PR-2.
+// Dipakai seed kepengurusan (121 unit) — ADR-018 PR-2, ADR-020 (bidang PP dibuang).
 // Tidak mengimpor generated client agar bisa di-typecheck/diuji.
 
 
-export type Tingkat = 'PP' | 'BIDANG_PP' | 'PW' | 'PC'
+export type Tingkat = 'PP' | 'PW' | 'PC'
 
 export interface KodeIndeksRow {
   kodeIndeks: string
@@ -11,18 +11,6 @@ export interface KodeIndeksRow {
   tingkat: Tingkat
   parentKode?: string
 }
-
-const BIDANG_PP: Array<[string, string]> = [
-  ['PP.I', 'Bidang Safari Dakwah Rutinan'],
-  ['PP.II', 'Bidang Penelitian dan Pengembangan'],
-  ['PP.III', 'Bidang Safari Ramadan'],
-  ['PP.IV', 'Bidang Pesantren Ramadan'],
-  ['PP.V', 'Bidang Dakwah Digital'],
-  ['PP.VI', 'Bidang Wajib Khidmah'],
-  ['PP.VII', 'Bidang Pemberdayaan Ekonomi'],
-  ['PP.VIII', 'Bidang Pendidikan dan Kaderisasi'],
-  ['PP.IX', 'Bidang Kajian Karya Ilmiah'],
-]
 
 const PW: Array<[string, string]> = [
   ['PW.I', 'Jawa Timur'],
@@ -192,13 +180,6 @@ const PC: Array<{ parent: string; items: Array<[string, string]> }> = [
   },
 ]
 
-const bidangRows: KodeIndeksRow[] = BIDANG_PP.map(([kodeIndeks, nama]) => ({
-  kodeIndeks,
-  nama,
-  tingkat: 'BIDANG_PP',
-  parentKode: 'PP',
-}))
-
 const pwRows: KodeIndeksRow[] = PW.map(([kodeIndeks, nama]) => ({
   kodeIndeks,
   nama,
@@ -217,7 +198,6 @@ const pcRows: KodeIndeksRow[] = PC.flatMap(({ parent, items }) =>
 
 export const KODE_INDEKS: KodeIndeksRow[] = [
   { kodeIndeks: 'PP', nama: 'Pengurus Pusat', tingkat: 'PP' },
-  ...bidangRows,
   ...pwRows,
   ...pcRows,
 ]
