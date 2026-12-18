@@ -1,7 +1,7 @@
 import { hashPassword } from 'better-auth/crypto'
 import { prisma } from '@/lib/prisma'
 import { ApiError } from '@/lib/api/errors'
-import type { DelegasiAuditDraft, DelegasiRepository, CreateDelegasiData, UpdateDelegasiData, CreateJurnalData, CreateDelegasiDenganAkunData, HasilAkunDelegasi } from '@/modules/safari/domain/delegasi-safari.repository'
+import type { DelegasiAuditDraft, DelegasiRepository, CreateDelegasiData, UpdateDelegasiData, CreateJurnalData, CreateDelegasiDenganAkunData, HasilAkunDelegasi, DelegasiSafariListFilter, DelegasiSafariListRow } from '@/modules/safari/domain/delegasi-safari.repository'
 
 const ENTITY = 'DelegasiSafari'
 
@@ -63,24 +63,6 @@ function keDataDelegasi(data: CreateDelegasiData) {
 }
 
 export class PrismaDelegasiRepository implements DelegasiRepository {
-  async createDelegasi(data: CreateDelegasiData) {
-    return prisma.delegasiSafari.create({ data: keDataDelegasi(data) })
-  }
-
-  async createDelegasiSafari(data: CreateDelegasiData, audit: DelegasiAuditDraft) {
-    try {
-      return await prisma.$transaction(async (tx) => {
-        const created = await tx.delegasiSafari.create({ data: keDataDelegasi(data) })
-        await writeAudit(tx as unknown as typeof prisma, { ...audit, entityId: created.id })
-        return created
-      })
-    } catch (error) {
-      const konflik = konversiDuplikat(error)
-      if (konflik) throw konflik
-      throw error
-    }
-  }
-
   /**
    * ADR-019: satu transaksi — User (role dipaksa server) + account credential
    * (hash via hasher Better Auth) + delegasi + audit.
@@ -147,22 +129,6 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
     })
   }
 
-  /** Kandidat akun delegasi: berrole DELEGASI_SAFARI_DAERAH, aktif, belum punya delegasi aktif. */
-  async listKandidatUserDelegasi() {
-    const users = await prisma.user.findMany({
-      where: { role: 'DELEGASI_SAFARI_DAERAH', deletedAt: null },
-      select: { id: true, name: true, email: true },
-      orderBy: [{ name: 'asc' }],
-    })
-    if (users.length === 0) return []
-    const terpakai = await prisma.delegasiSafari.findMany({
-      where: { deletedAt: null, userId: { in: users.map((u) => u.id) } },
-      select: { userId: true },
-    })
-    const dipakai = new Set(terpakai.map((t) => t.userId))
-    return users.filter((u) => !dipakai.has(u.id))
-  }
-
   async updateDelegasiSafari(id: string, data: UpdateDelegasiData, audit: DelegasiAuditDraft) {
     const { desaKelurahan, ...rest } = data
     return prisma.$transaction(async (tx) => {
@@ -192,20 +158,58 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
     })
   }
 
-  async listDelegasiSafari(filter: { panitiaSafariDaerahId?: string; status?: string; page: number; limit: number }) {
+  async listDelegasiSafari(filter: DelegasiSafariListFilter): Promise<{ rows: DelegasiSafariListRow[]; total: number }> {
+    const and: Record<string, unknown>[] = []
     const where: Record<string, unknown> = { deletedAt: null }
     if (filter.panitiaSafariDaerahId) where.panitiaSafariDaerahId = filter.panitiaSafariDaerahId
-    if (filter.status) where.status = filter.status
-    const [rows, total] = await Promise.all([
+    if (filter.jenisPondok) where.jenisPondok = filter.jenisPondok
+    const q = filter.q?.trim()
+    if (q) {
+      and.push({
+        OR: [
+          { namaLengkap: { contains: q, mode: 'insensitive' } },
+          { noHp: { contains: q, mode: 'insensitive' } },
+          { user: { email: { contains: q, mode: 'insensitive' } } },
+        ],
+      })
+    }
+    if (filter.status === 'aktif') {
+      and.push({ status: 'AKTIF', user: { nonaktifAt: null, deletedAt: null } })
+    } else if (filter.status === 'nonaktif') {
+      and.push({
+        OR: [
+          { status: { not: 'AKTIF' } },
+          { user: { nonaktifAt: { not: null } } },
+          { user: { deletedAt: { not: null } } },
+        ],
+      })
+    }
+    if (and.length > 0) where.AND = and
+
+    const [rawRows, total] = await Promise.all([
       prisma.delegasiSafari.findMany({
         where,
         orderBy: [{ namaLengkap: 'asc' }],
         skip: (filter.page - 1) * filter.limit,
         take: filter.limit,
+        include: {
+          user: { select: { email: true, nonaktifAt: true, deletedAt: true } },
+          panitiaSafariDaerah: { select: { kodeIndeks: true, nama: true } },
+        },
       }),
       prisma.delegasiSafari.count({ where }),
     ])
-    return { rows, total }
+    return {
+      rows: rawRows.map(({ user, panitiaSafariDaerah, ...row }) => ({
+        ...row,
+        emailAkun: user.email,
+        akunNonaktifAt: user.nonaktifAt,
+        akunDihapusAt: user.deletedAt,
+        panitiaKodeIndeks: panitiaSafariDaerah?.kodeIndeks ?? null,
+        panitiaNama: panitiaSafariDaerah?.nama ?? null,
+      })),
+      total,
+    }
   }
 
   async findPanitiaIdByUserId(userId: string) {

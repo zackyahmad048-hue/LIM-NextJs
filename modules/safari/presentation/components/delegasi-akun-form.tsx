@@ -47,19 +47,21 @@ export function DelegasiAkunForm({
       {hasil && <HasilSandiSekali email={hasil.email} password={hasil.temporaryPassword} judul="Akun delegasi untuk" />}
       <div className="grid gap-4 sm:grid-cols-2">
         {panitiaOptions ? (
-          <FormField label="Safari Daerah (Wilayah/Cabang)" name="panitiaSafariDaerahId">
+          <FormField label="Panitia Safari Daerah" name="panitiaSafariDaerahId">
             <select name="panitiaSafariDaerahId" required defaultValue="" className={inputClass}>
-              <option value="" disabled>Pilih Safari Daerah</option>
+              <option value="" disabled>Pilih panitia</option>
               {panitiaOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
             </select>
             <FieldError errors={state.errors} name="panitiaSafariDaerahId" />
           </FormField>
-        ) : panitiaLabel ? (
-          <FormField label="Safari Daerah (Wilayah/Cabang)" name="panitiaLabel">
-            <p className="w-full rounded-md border bg-muted/50 px-3 py-2">{panitiaLabel}</p>
+        ) : (
+          <FormField label="Panitia Safari Daerah" name="panitiaLabel">
+            <p className="w-full rounded-md border bg-muted/50 px-3 py-2">
+              {panitiaLabel ?? 'Otomatis sesuai akun panitia Anda'}
+            </p>
           </FormField>
-        ) : null}
-        <FormField label="Email akun" name="email">
+        )}
+        <FormField label="Email untuk login" name="email">
           <input name="email" type="email" required className={inputClass} />
           <FieldError errors={state.errors} name="email" />
         </FormField>
@@ -88,11 +90,11 @@ export function DelegasiAkunForm({
           </span>
           <FieldError errors={state.errors} name="jenisPondok" />
         </FormField>
-        <FormField label="Himpunan pelajar (wajib bila induk)" name="himpunanPelajar">
+        <FormField label="Himpunan pelajar (wajib diisi jika pondok induk)" name="himpunanPelajar">
           <input name="himpunanPelajar" className={inputClass} />
           <FieldError errors={state.errors} name="himpunanPelajar" />
         </FormField>
-        <FormField label="Unit pondok (wajib bila unit)" name="unitPondok">
+        <FormField label="Unit pondok (wajib diisi jika pondok unit)" name="unitPondok">
           <select name="unitPondok" defaultValue="" className={inputClass}>
             <option value="">Pilih unit pondok</option>
             {UNIT_PONDOK_OPTIONS.map((u) => <option key={u} value={u}>{u}</option>)}

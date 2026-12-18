@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createDelegasiSchema, updateDelegasiSchema, UNIT_PONDOK_OPTIONS } from './delegasi-safari.schema'
+import { createDelegasiDenganAkunSchema, updateDelegasiSchema, UNIT_PONDOK_OPTIONS } from './delegasi-safari.schema'
 
 /** Profil delegasi versi lengkap (semua kolom wajib terisi). */
 const profilLengkap = {
@@ -19,7 +19,7 @@ const profilLengkap = {
 }
 
 const dasar = {
-  userId: 'u1',
+  email: 'delegasi@lim.or.id',
   noHp: '08123456789',
   ...profilLengkap,
 }
@@ -42,13 +42,13 @@ const WAJIB = [
 
 describe('createDelegasiSchema profil wajib', () => {
   it('profil lengkap diterima', () => {
-    const parsed = createDelegasiSchema.safeParse(dasar)
+    const parsed = createDelegasiDenganAkunSchema.safeParse(dasar)
     expect(parsed.success).toBe(true)
   })
 
   it('setiap kolom wajib ditolak per field saat kosong', () => {
     for (const [field, pesan] of WAJIB) {
-      const parsed = createDelegasiSchema.safeParse({ ...dasar, [field]: '   ' })
+      const parsed = createDelegasiDenganAkunSchema.safeParse({ ...dasar, [field]: '   ' })
       expect(parsed.success, `${field} harus ditolak`).toBe(false)
       if (!parsed.success) {
         expect(parsed.error.flatten().fieldErrors[field]?.[0], field).toBe(pesan)
@@ -60,7 +60,7 @@ describe('createDelegasiSchema profil wajib', () => {
     for (const [field] of WAJIB) {
       const tanpa = { ...dasar } as Record<string, unknown>
       delete tanpa[field]
-      const parsed = createDelegasiSchema.safeParse(tanpa)
+      const parsed = createDelegasiDenganAkunSchema.safeParse(tanpa)
       expect(parsed.success, `${field} wajib ada`).toBe(false)
       if (!parsed.success) {
         expect(parsed.error.flatten().fieldErrors[field]?.[0], field).toBeTruthy()
@@ -69,7 +69,7 @@ describe('createDelegasiSchema profil wajib', () => {
   })
 
   it('nilai kosong pada select opsional dianggap tidak diisi', () => {
-    const parsed = createDelegasiSchema.safeParse({
+    const parsed = createDelegasiDenganAkunSchema.safeParse({
       ...dasar,
       panitiaSafariDaerahId: '',
       kategoriDelegasi: '',
@@ -85,21 +85,21 @@ describe('createDelegasiSchema profil wajib', () => {
   })
 
   it('nilai enum tidak valid tetap ditolak', () => {
-    expect(createDelegasiSchema.safeParse({ ...dasar, jenisPondok: 'LAIN' }).success).toBe(false)
-    expect(createDelegasiSchema.safeParse({ ...dasar, kategoriDelegasi: 'BUKAN' }).success).toBe(false)
+    expect(createDelegasiDenganAkunSchema.safeParse({ ...dasar, jenisPondok: 'LAIN' }).success).toBe(false)
+    expect(createDelegasiDenganAkunSchema.safeParse({ ...dasar, kategoriDelegasi: 'BUKAN' }).success).toBe(false)
   })
 
   it('id panitia tidak valid ditolak', () => {
-    expect(createDelegasiSchema.safeParse({ ...dasar, panitiaSafariDaerahId: 'bukan-cuid' }).success).toBe(false)
+    expect(createDelegasiDenganAkunSchema.safeParse({ ...dasar, panitiaSafariDaerahId: 'bukan-cuid' }).success).toBe(false)
   })
 
   it('sertifikasi Al-Quran menerima boolean', () => {
-    const parsed = createDelegasiSchema.safeParse({ ...dasar, sertifikasiAlQuran: true })
+    const parsed = createDelegasiDenganAkunSchema.safeParse({ ...dasar, sertifikasiAlQuran: true })
     expect(parsed.success).toBe(true)
   })
 
   it('titik mukim/dakwah adalah teks profil, bukan FK wajib', () => {
-    const parsed = createDelegasiSchema.safeParse({ ...dasar, titikMukim: 'Rumah Pak RT', titikDakwah: 'Masjid Jami' })
+    const parsed = createDelegasiDenganAkunSchema.safeParse({ ...dasar, titikMukim: 'Rumah Pak RT', titikDakwah: 'Masjid Jami' })
     expect(parsed.success).toBe(true)
     if (parsed.success) {
       expect(parsed.data.titikMukim).toBe('Rumah Pak RT')
@@ -110,13 +110,13 @@ describe('createDelegasiSchema profil wajib', () => {
 
 describe('normalisasi profil server', () => {
   it('namaLengkap dinormalisasi kapitalisasi awal tiap kata', () => {
-    const parsed = createDelegasiSchema.safeParse({ ...dasar, namaLengkap: '  aHMAD   fAUZI ramadhan ' })
+    const parsed = createDelegasiDenganAkunSchema.safeParse({ ...dasar, namaLengkap: '  aHMAD   fAUZI ramadhan ' })
     expect(parsed.success).toBe(true)
     if (parsed.success) expect(parsed.data.namaLengkap).toBe('Ahmad Fauzi Ramadhan')
   })
 
   it('himpunanPelajar dan kamar dinormalisasi UPPERCASE', () => {
-    const parsed = createDelegasiSchema.safeParse({
+    const parsed = createDelegasiDenganAkunSchema.safeParse({
       ...dasar, jenisPondok: 'INDUK', himpunanPelajar: 'himpunan pelajar surabaya', kamar: 'a1',
     })
     expect(parsed.success).toBe(true)
@@ -135,19 +135,19 @@ describe('normalisasi profil server', () => {
 
 describe('wajib bersyarat pondok', () => {
   it('INDUK wajib himpunanPelajar', () => {
-    expect(createDelegasiSchema.safeParse({ ...dasar, jenisPondok: 'INDUK', himpunanPelajar: '' }).success).toBe(false)
-    expect(createDelegasiSchema.safeParse({ ...dasar, jenisPondok: 'INDUK', himpunanPelajar: 'HPS' }).success).toBe(true)
+    expect(createDelegasiDenganAkunSchema.safeParse({ ...dasar, jenisPondok: 'INDUK', himpunanPelajar: '' }).success).toBe(false)
+    expect(createDelegasiDenganAkunSchema.safeParse({ ...dasar, jenisPondok: 'INDUK', himpunanPelajar: 'HPS' }).success).toBe(true)
   })
 
   it('UNIT wajib unitPondok dari konstanta domain', () => {
-    expect(createDelegasiSchema.safeParse({ ...dasar, jenisPondok: 'UNIT', unitPondok: '' }).success).toBe(false)
-    expect(createDelegasiSchema.safeParse({ ...dasar, jenisPondok: 'UNIT', unitPondok: 'PPHMC' }).success).toBe(true)
-    expect(createDelegasiSchema.safeParse({ ...dasar, jenisPondok: 'UNIT', unitPondok: 'PP LAIN' }).success).toBe(false)
+    expect(createDelegasiDenganAkunSchema.safeParse({ ...dasar, jenisPondok: 'UNIT', unitPondok: '' }).success).toBe(false)
+    expect(createDelegasiDenganAkunSchema.safeParse({ ...dasar, jenisPondok: 'UNIT', unitPondok: 'PPHMC' }).success).toBe(true)
+    expect(createDelegasiDenganAkunSchema.safeParse({ ...dasar, jenisPondok: 'UNIT', unitPondok: 'PP LAIN' }).success).toBe(false)
   })
 
   it('semua konstanta unit pondok diterima sebagai teks', () => {
     for (const unit of UNIT_PONDOK_OPTIONS) {
-      expect(createDelegasiSchema.safeParse({ ...dasar, jenisPondok: 'UNIT', unitPondok: unit }).success).toBe(true)
+      expect(createDelegasiDenganAkunSchema.safeParse({ ...dasar, jenisPondok: 'UNIT', unitPondok: unit }).success).toBe(true)
     }
   })
 

@@ -11,7 +11,6 @@ vi.mock('@/lib/auth', () => ({
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }))
 vi.mock('next/headers', () => ({ headers: vi.fn().mockResolvedValue({ get: () => null }) }))
 vi.mock('@/modules/safari/application/delegasi-safari', () => ({
-  createDelegasiSafari: vi.fn(),
   buatDelegasiDenganAkun: vi.fn(),
 }))
 vi.mock('@/modules/safari/infrastructure/prisma-delegasi.repository', () => ({

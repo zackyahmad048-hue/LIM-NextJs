@@ -11,9 +11,9 @@ const panitiaRepo = new PrismaPanitiaSafariDaerahRepository()
  * dipetakan. RLS hanya mengizinkan akun membaca tautan miliknya sendiri.
  * `kodeIndeks` null bila baris committees tidak terlihat oleh akun ini (RLS).
  */
-export async function getUserPanitia(userId: string): Promise<{ id: string; kodeIndeks: string | null } | null> {
+export async function getUserPanitia(userId: string): Promise<{ id: string; kodeIndeks: string | null; nama: string | null } | null> {
   const id = await delegasiRepo.findPanitiaIdByUserId(userId)
   if (!id) return null
   const panitia = await panitiaRepo.findById(id)
-  return { id, kodeIndeks: panitia?.kodeIndeks ?? null }
+  return { id, kodeIndeks: panitia?.kodeIndeks ?? null, nama: panitia?.nama ?? null }
 }

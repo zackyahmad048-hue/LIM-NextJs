@@ -20,7 +20,6 @@ function akunRepo(opsi: { gagalkanDelegasi?: boolean; gagalkanAudit?: boolean } 
   const audits: { userId: string; action: string; entityId?: string; metadata?: Record<string, unknown> }[] = []
   let seq = 0
   const repo: DelegasiRepository = {
-    createDelegasi: async () => { throw new Error('tidak dipakai') },
     createJurnal: async () => { throw new Error('tidak dipakai') },
     findDelegasiById: async (id) =>
       id === 'd1'
@@ -30,7 +29,6 @@ function akunRepo(opsi: { gagalkanDelegasi?: boolean; gagalkanAudit?: boolean } 
     updateDelegasiSafari: async () => { throw new Error('tidak dipakai') },
     softDeleteDelegasiSafari: async () => {},
     listDelegasiSafari: async () => ({ rows: [], total: 0 }),
-    listKandidatUserDelegasi: async () => [],
     findPanitiaIdByUserId: async (userId) => (userId === 'panitia-user' ? 'pan1' : null),
     findPanitiaById: async (id) =>
       id === 'pan1' ? { id, unitId: 'unit-pc1', deletedAt: null }
@@ -42,7 +40,6 @@ function akunRepo(opsi: { gagalkanDelegasi?: boolean; gagalkanAudit?: boolean } 
       : null,
     findActiveDelegasiByUserId: async () => null,
     recordAudit: async (audit) => { audits.push(audit) },
-    createDelegasiSafari: async () => { throw new Error('tidak dipakai') },
     createDelegasiDenganAkun: async (data: CreateDelegasiDenganAkunData, audit): Promise<HasilAkunDelegasi> => {
       // Simulasi transaksi: email ganda -> P2002 (dipetakan CONFLICT di repo nyata).
       if (users.has(data.akun.email)) {

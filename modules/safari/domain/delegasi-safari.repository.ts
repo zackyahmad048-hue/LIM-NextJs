@@ -178,15 +178,29 @@ export interface CreateJurnalData {
   kulsubJumlahJamaah?: number
 }
 
+export interface DelegasiSafariListFilter {
+  q?: string
+  panitiaSafariDaerahId?: string
+  jenisPondok?: 'INDUK' | 'UNIT'
+  status?: 'aktif' | 'nonaktif' | 'semua'
+  page: number
+  limit: number
+}
+
+export interface DelegasiSafariListRow extends DelegasiSafariRecord {
+  emailAkun: string
+  akunNonaktifAt: Date | null
+  akunDihapusAt: Date | null
+  panitiaKodeIndeks: string | null
+  panitiaNama: string | null
+}
+
 export interface DelegasiRepository {
-  createDelegasi(data: CreateDelegasiData): Promise<DelegasiSafariRecord>
-  createDelegasiSafari(data: CreateDelegasiData, audit: DelegasiAuditDraft): Promise<DelegasiSafariRecord>
   createDelegasiDenganAkun(data: CreateDelegasiDenganAkunData, audit: DelegasiAuditDraft): Promise<HasilAkunDelegasi>
   resetSandiDelegasi(userId: string, delegasiId: string, password: string, audit: DelegasiAuditDraft): Promise<{ email: string }>
   updateDelegasiSafari(id: string, data: UpdateDelegasiData, audit: DelegasiAuditDraft): Promise<DelegasiSafariRecord>
   softDeleteDelegasiSafari(id: string, audit: DelegasiAuditDraft): Promise<void>
-  listDelegasiSafari(filter: { panitiaSafariDaerahId?: string; status?: string; page: number; limit: number }): Promise<{ rows: DelegasiSafariRecord[]; total: number }>
-  listKandidatUserDelegasi(): Promise<{ id: string; name: string | null; email: string }[]>
+  listDelegasiSafari(filter: DelegasiSafariListFilter): Promise<{ rows: DelegasiSafariListRow[]; total: number }>
   findPanitiaIdByUserId(userId: string): Promise<string | null>
   findPanitiaById(id: string): Promise<{ id: string; unitId: string | null; deletedAt: Date | null } | null>
   findUserById(id: string): Promise<{ id: string; email: string; role: string; deletedAt: Date | null } | null>

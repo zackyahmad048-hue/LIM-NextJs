@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest'
 import {
-  createDelegasiSafari,
   softDeleteDelegasiSafari,
   updateDelegasiSafari,
 } from './delegasi-safari'
@@ -24,34 +23,18 @@ function delegasiRepo() {
   const store = new Map<string, DelegasiSafariRecord>()
   let seq = 0
   const repo: DelegasiRepository = {
-    createDelegasi: async () => { throw new Error('tidak dipakai') },
     createJurnal: async () => { throw new Error('tidak dipakai') },
     findDelegasiById: async (id) => store.get(id) ?? null,
     findDelegasiByUser: async () => null,
     createDelegasiDenganAkun: async () => { throw new Error('tidak dipakai') },
     resetSandiDelegasi: async () => { throw new Error('tidak dipakai') },
-    listKandidatUserDelegasi: async () => [],
-    createDelegasiSafari: async (data) => {
-      const row = {
-        id: `dg${++seq}`, titikMukimId: null, titikDakwahId: null, titikMukim: data.titikMukim ?? null, titikDakwah: data.titikDakwah ?? null, userId: data.userId,
-        unitId: data.unitId, namaLengkap: data.namaLengkap, noHp: data.noHp, asalPondok: data.asalPondok ?? null,
-        status: 'AKTIF', alasanGugur: null, kategoriDelegasi: 'NORMAL', sertifikasiAlQuran: false,
-        panitiaSafariDaerahId: data.panitiaSafariDaerahId, createdById: data.createdById, deletedAt: null,
-        asalDaerah: data.asalDaerah ?? null, jenisPondok: data.jenisPondok ?? null, himpunanPelajar: data.himpunanPelajar ?? null,
-        unitPondok: data.unitPondok ?? null, kamar: data.kamar ?? null, dusun: data.dusun ?? null, rtRw: data.rtRw ?? null,
-        desa: data.desaKelurahan ?? null, kecamatan: data.kecamatan ?? null, kabupatenKota: data.kabupatenKota ?? null,
-        namaMediator: data.namaMediator ?? null, createdAt: new Date(), updatedAt: new Date(),
-      } as DelegasiSafariRecord
-      store.set(row.id, row)
-      return row
-    },
     updateDelegasiSafari: async (id, data) => {
       const row = store.get(id)!
       Object.assign(row, data)
       return row
     },
     softDeleteDelegasiSafari: async (id) => { store.get(id)!.deletedAt = new Date() },
-    listDelegasiSafari: async () => ({ rows: [...store.values()], total: store.size }),
+    listDelegasiSafari: async () => ({ rows: [], total: 0 }),
     findPanitiaIdByUserId: async (userId) => (userId === 'panitia-user' ? 'pan1' : null),
     findPanitiaById: async (id) =>
       id === 'pan1' ? { id, unitId: 'unit-pc1', deletedAt: null }
@@ -59,16 +42,28 @@ function delegasiRepo() {
       : id === 'pan-deleted' ? { id, unitId: 'unit-pc1', deletedAt: new Date() }
       : null,
     findUserById: async (id) => {
-      if (id === 'user-baru' || id === 'user-d1') return { id, email: 'd1@lim.or.id', role: 'DELEGASI_SAFARI_DAERAH', deletedAt: null }
-      if (id === 'user-pw') return { id, email: 'pw@lim.or.id', role: 'PW', deletedAt: null }
-      if (id === 'user-deleted') return { id, email: 'del@lim.or.id', role: 'DELEGASI_SAFARI_DAERAH', deletedAt: new Date() }
+      if (id === 'user-d1') return { id, email: 'd1@lim.or.id', role: 'DELEGASI_SAFARI_DAERAH', deletedAt: null }
       return null
     },
     findActiveDelegasiByUserId: async (userId) =>
       [...store.values()].find((r) => r.userId === userId && !r.deletedAt) ?? null,
     recordAudit: async () => {},
   }
-  return { repo, store }
+  /** Seed baris delegasi aktif (tanpa create use-case, hanya untuk tes update/soft-delete). */
+  function seed(panitiaSafariDaerahId: string, unitId: string | null, userId = 'user-d1') {
+    const row = {
+      id: `dg${++seq}`, titikMukimId: null, titikDakwahId: null, titikMukim: null, titikDakwah: null, userId,
+      unitId, namaLengkap: 'Delegasi', noHp: '0812000000', asalPondok: null,
+      status: 'AKTIF', alasanGugur: null, kategoriDelegasi: 'NORMAL', sertifikasiAlQuran: false,
+      panitiaSafariDaerahId, createdById: 'panitia-user', deletedAt: null,
+      asalDaerah: null, jenisPondok: null, himpunanPelajar: null, unitPondok: null, kamar: null,
+      dusun: null, rtRw: null, desa: null, kecamatan: null, kabupatenKota: null, namaMediator: null,
+      createdAt: new Date(), updatedAt: new Date(),
+    } as DelegasiSafariRecord
+    store.set(row.id, row)
+    return row
+  }
+  return { repo, store, seed }
 }
 
 /** Profil delegasi wajib (ADR-019). */
@@ -88,61 +83,24 @@ const profil = {
   namaMediator: 'Bapak Hendra',
 }
 
-const delegasiInput = {
-  userId: 'user-baru',
-  noHp: '0812000000',
-  ...profil,
-}
-
-describe('createDelegasiSafari', () => {
-  it('panitia: panitiaSafariDaerahId klien diabaikan, unitId dari server', async () => {
-    const { repo } = delegasiRepo()
-    const row = await createDelegasiSafari(repo, PANITIA, { ...delegasiInput, panitiaSafariDaerahId: 'pan2' })
-    expect(row.panitiaSafariDaerahId).toBe('pan1')
-    expect(row.unitId).toBe('unit-pc1')
-    expect(row.createdById).toBe('panitia-user')
-  })
-
-  it('pengelola tanpa panitia ditolak; PW ditolak', async () => {
-    const { repo } = delegasiRepo()
-    await expect(createDelegasiSafari(repo, MGR, delegasiInput)).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
-    await expect(createDelegasiSafari(repo, PW, delegasiInput)).rejects.toMatchObject({ code: 'FORBIDDEN' })
-  })
-
-  it('user tidak ada -> NOT_FOUND; role salah -> VALIDATION_ERROR; user nonaktif -> VALIDATION_ERROR', async () => {
-    const { repo } = delegasiRepo()
-    await expect(createDelegasiSafari(repo, MGR, { ...delegasiInput, userId: 'tidak-ada', panitiaSafariDaerahId: 'pan1' }))
-      .rejects.toMatchObject({ code: 'NOT_FOUND' })
-    await expect(createDelegasiSafari(repo, MGR, { ...delegasiInput, userId: 'user-pw', panitiaSafariDaerahId: 'pan1' }))
-      .rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
-    await expect(createDelegasiSafari(repo, MGR, { ...delegasiInput, userId: 'user-deleted', panitiaSafariDaerahId: 'pan1' }))
-      .rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
-  })
-
-  it('satu user satu delegasi aktif: kedua -> CONFLICT', async () => {
-    const { repo } = delegasiRepo()
-    await createDelegasiSafari(repo, MGR, { ...delegasiInput, panitiaSafariDaerahId: 'pan1' })
-    await expect(createDelegasiSafari(repo, MGR, { ...delegasiInput, panitiaSafariDaerahId: 'pan2' }))
-      .rejects.toMatchObject({ code: 'CONFLICT' })
-  })
-
-  it('panitia soft-deleted ditolak (create)', async () => {
-    const { repo } = delegasiRepo()
-    await expect(createDelegasiSafari(repo, MGR, { ...delegasiInput, panitiaSafariDaerahId: 'pan-deleted' }))
-      .rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
-  })
-
+describe('updateDelegasiSafari & softDeleteDelegasiSafari', () => {
   it('pindah panitia hanya pengelola; soft-delete oleh panitia pemilik', async () => {
-    const { repo } = delegasiRepo()
-    const row = await createDelegasiSafari(repo, PANITIA, delegasiInput)
+    const { repo, seed } = delegasiRepo()
+    const row = seed('pan1', 'unit-pc1')
     await expect(updateDelegasiSafari(repo, PANITIA, row.id, { ...profil, panitiaSafariDaerahId: 'pan2' }))
       .rejects.toMatchObject({ code: 'FORBIDDEN' })
     await expect(updateDelegasiSafari(repo, MGR, row.id, { ...profil, panitiaSafariDaerahId: 'pan2' }))
       .resolves.toMatchObject({ panitiaSafariDaerahId: 'pan2', unitId: 'unit-pc2' })
     await expect(updateDelegasiSafari(repo, MGR, row.id, { ...profil, panitiaSafariDaerahId: 'pan-deleted' }))
       .rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
-    const row2 = await createDelegasiSafari(repo, PANITIA, { ...delegasiInput, userId: 'user-d1' })
+    const row2 = seed('pan1', 'unit-pc1')
     await expect(softDeleteDelegasiSafari(repo, PANITIA, row2.id)).resolves.toEqual({ id: row2.id })
+  })
+
+  it('delegasi tidak ada -> NOT_FOUND', async () => {
+    const { repo } = delegasiRepo()
+    await expect(updateDelegasiSafari(repo, MGR, 'tidak-ada', profil)).rejects.toMatchObject({ code: 'NOT_FOUND' })
+    await expect(softDeleteDelegasiSafari(repo, MGR, 'tidak-ada')).rejects.toMatchObject({ code: 'NOT_FOUND' })
   })
 })
 
