@@ -9,6 +9,7 @@ import {
   queryStringJurnal,
   rentangRoster,
   type JurnalFilterInput,
+  type JurnalKunciTambahan,
 } from '@/modules/safari/presentation/queries/list-jurnal-safari.query'
 import { getJurnalSafari } from '@/modules/safari/presentation/queries/get-jurnal-safari.query'
 import { rosterJurnalSafari } from '@/modules/safari/presentation/queries/roster-jurnal-safari.query'
@@ -57,7 +58,7 @@ function TabBar({ tab, isDelegasi }: { tab: TabJurnal; isDelegasi: boolean }) {
 export default async function SafariJurnalPage({
   searchParams,
 }: {
-  searchParams: Promise<JurnalFilterInput & { edit?: string; jurnal?: string; tab?: string }>
+  searchParams: Promise<JurnalFilterInput & JurnalKunciTambahan>
 }) {
   const params = await searchParams
   const session = await getSession()
@@ -68,6 +69,8 @@ export default async function SafariJurnalPage({
   const rosterRange = rentangRoster(filter.dari, filter.sampai)
   // Form perbaiki dan detail jurnal hidup di tab Isi, apa pun ?tab= yang diminta.
   const tab = parseTabJurnal(params.tab, isDelegasi, params.edit || params.jurnal ? 'isi' : undefined)
+  // Satu id untuk ?jurnal= (detail) atau ?edit= (form perbaiki).
+  const idTunggal = params.jurnal ?? params.edit
 
   const data = await withModuleGuard('safari', 'read', async () => {
     const actor = {
@@ -90,8 +93,10 @@ export default async function SafariJurnalPage({
         delegasiId: filter.delegasiId,
         panitiaSafariDaerahId: filter.panitiaSafariDaerahId,
       }),
-      params.jurnal
-        ? getJurnalSafari(params.jurnal).catch((e: unknown) => {
+      // Dibaca langsung dengan id, bukan dicari di halaman filter yang tampil:
+      // baris yang dibuka bisa saja tidak ada di halaman/page filter saat ini.
+      idTunggal
+        ? getJurnalSafari(idTunggal).catch((e: unknown) => {
             if (e instanceof ApiError && e.code === 'NOT_FOUND') return null
             throw e
           })
@@ -103,13 +108,24 @@ export default async function SafariJurnalPage({
 
   const rows = data.list.rows
   const totalHalaman = Math.max(1, Math.ceil(data.list.total / filter.limit))
-  const editing = manager && params.edit ? rows.find((r) => r.id === params.edit) : undefined
+  // Baris yang diperbaiki dibaca langsung dengan id (lihat idTunggal di atas),
+  // bukan dicari di `rows` halaman filter yang sedang tampil.
+  const editing = manager && params.edit ? data.detail : undefined
   const panitiaById = new Map(data.panitiaRows.map((p) => [p.id, p]))
   const delegasiOptions = (data.delegasiRows?.rows ?? []).map((d) => ({
     id: d.id,
     label: `${d.namaLengkap} — ${d.panitiaSafariDaerahId ? (panitiaById.get(d.panitiaSafariDaerahId)?.kodeIndeks ?? 'tanpa panitia') : 'tanpa panitia'}`,
   }))
   const pilihanPanitia = data.panitiaRows.map((p) => ({ id: p.id, label: `${p.kodeIndeks} — ${p.nama}` }))
+  // Tautan tabel dan Batal membawa filter + tab yang sedang tampil, tanpa
+  // ?edit= / ?jurnal= supaya tidak langsung membuka form lagi.
+  const paramsTautan = { ...params }
+  delete paramsTautan.edit
+  delete paramsTautan.jurnal
+  const hrefJurnal = (override: Partial<JurnalKunciTambahan> = {}) => {
+    const qs = queryStringJurnal(paramsTautan, override)
+    return qs ? `/dashboard/safari/jurnal?${qs}` : '/dashboard/safari/jurnal'
+  }
 
   return (
     <div className="space-y-8">
@@ -122,7 +138,7 @@ export default async function SafariJurnalPage({
           <>
             <div className="flex items-center justify-between">
               <h2 className="font-medium">Perbaiki Jurnal ({new Date(editing.tanggal).toLocaleDateString('id-ID')})</h2>
-              <Link href="/dashboard/safari/jurnal" className="text-sm text-primary hover:underline">Batal</Link>
+              <Link href={hrefJurnal()} className="text-sm text-primary hover:underline">Batal</Link>
             </div>
             <JurnalForm
               mode="edit"
@@ -202,9 +218,9 @@ export default async function SafariJurnalPage({
             rows={rows}
             aksi={(row) => (
               <span className="inline-flex items-center gap-2">
-                <Link href={`/dashboard/safari/jurnal?jurnal=${row.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Lihat</Link>
+                <Link href={hrefJurnal({ jurnal: row.id })} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Lihat</Link>
                 {manager && (
-                  <Link href={`/dashboard/safari/jurnal?edit=${row.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Perbaiki</Link>
+                  <Link href={hrefJurnal({ edit: row.id })} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Perbaiki</Link>
                 )}
                 {canDelete && <JurnalDeleteForm jurnalId={row.id} />}
               </span>

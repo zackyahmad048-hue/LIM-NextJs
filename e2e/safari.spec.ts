@@ -228,13 +228,17 @@ test.describe('Safari Jurnal (Delegasi & Pengelola)', () => {
 
   test('pengelola: dapat membuka form perbaiki jurnal', async ({ page }) => {
     await login(page, ownerEmail!, ownerPassword!)
-    await page.goto('/dashboard/safari/jurnal')
+    await page.goto('/dashboard/safari/jurnal?tab=senarai')
     await expect(page.getByRole('heading', { name: 'Safari Ramadan: Jurnal Harian' })).toBeVisible()
 
     const editLink = page.getByRole('link', { name: 'Perbaiki' }).first()
     if ((await editLink.count()) === 0) test.skip(true, 'Belum ada jurnal di DB (butuh fixture)')
+    // Link Perbaiki membawa filter + tab, tidak hanya id; tanpa itu daftar reset
+    // ke halaman 1 dan baris yang diklik bisa tidak ada di halaman itu.
+    await expect(editLink).toHaveAttribute('href', /tab=senarai/)
     await editLink.click()
     await expect(page.getByRole('button', { name: 'Simpan Perbaikan' })).toBeVisible({ timeout: 20_000 })
+    await expect(page).toHaveURL(/edit=/)
   })
 })
 
