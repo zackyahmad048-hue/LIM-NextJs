@@ -70,25 +70,22 @@ function buildCards(actor: DashboardActor, counts: SafariCounts): SafariDashboar
 
   const cards: Record<string, SafariDashboardCard[]> = {
     ADMIN_BIDANG_SAFARI: [
-      { title: "Total Daerah", value: totalTitikMukim, icon: "MapPinned", href: "/dashboard/safari/titik-mukim", description: "Titik mukim & dakwah" },
+      { title: "Total Daerah", value: totalTitikMukim, icon: "MapPinned", href: "/dashboard/safari", description: "Titik mukim & dakwah" },
       { title: "Delegasi", value: totalDelegasi, icon: "Users", href: "/dashboard/safari/delegasi", description: "Delegasi aktif" },
-      { title: "Titik Dakwah", value: totalTitikDakwah, icon: "Building2", href: "/dashboard/safari/titik-dakwah", description: "Masjid & mushola" },
+      { title: "Titik Dakwah", value: totalTitikDakwah, icon: "Building2", href: "/dashboard/safari", description: "Masjid & mushola" },
     ],
     PANITIA_SAFARI_DAERAH: [
       { title: "Delegasi", value: totalDelegasi, icon: "Users", href: "/dashboard/safari/delegasi", description: "Delegasi daerah" },
-      { title: "Titik (Mukim & Dakwah)", value: totalTitikMukim + totalTitikDakwah, icon: "MapPinned", href: "/dashboard/safari/titik-mukim", description: "Lokasi di wilayah" },
+      { title: "Titik (Mukim & Dakwah)", value: totalTitikMukim + totalTitikDakwah, icon: "MapPinned", href: "/dashboard/safari", description: "Lokasi di wilayah" },
     ],
     PC: [
-      { title: "Titik di Wilayah", value: totalTitikMukim + totalTitikDakwah, icon: "MapPinned", href: "/dashboard/safari/titik-mukim", description: "Titik mukim & dakwah" },
-      { title: "Anggaran", value: 0, icon: "CreditCard", href: "/dashboard/safari/anggaran", description: "Pengajuan & realisasi" },
+      { title: "Titik di Wilayah", value: totalTitikMukim + totalTitikDakwah, icon: "MapPinned", href: "/dashboard/safari", description: "Titik mukim & dakwah" },
     ],
     PW: [
-      { title: "Titik di Wilayah", value: totalTitikMukim + totalTitikDakwah, icon: "MapPinned", href: "/dashboard/safari/titik-mukim", description: "Titik mukim & dakwah" },
-      { title: "Setujui Anggaran", value: 0, icon: "CheckCircle", href: "/dashboard/safari/anggaran", description: "Persetujuan dana" },
+      { title: "Titik di Wilayah", value: totalTitikMukim + totalTitikDakwah, icon: "MapPinned", href: "/dashboard/safari", description: "Titik mukim & dakwah" },
     ],
     DELEGASI_SAFARI_DAERAH: [
-      { title: "Titik Tugas", value: 1, icon: "MapPin", href: "/dashboard/safari/titik-mukim", description: "Mukim & dakwah" },
-      { title: "Mediator", value: 0, icon: "UserCheck", href: "/dashboard/safari/mediator", description: "Penghubung masyarakat" },
+      { title: "Titik Tugas", value: 1, icon: "MapPin", href: "/dashboard/safari/delegasi", description: "Mukim & dakwah" },
       { title: "Jurnal Terisi", value: jurnalToday, icon: "BookOpen", href: "/dashboard/safari/jurnal", description: "Hari ini" },
     ],
   };
@@ -122,14 +119,12 @@ async function getQueue(actor: DashboardActor): Promise<SafariDashboardQueueItem
 
     case "PC": {
       return [
-        { id: "pending-anggaran", title: "Setujui anggaran", status: "pending", link: "/dashboard/safari/anggaran", metadata: { count: "0" } },
         { id: "pending-evaluasi", title: "Evaluasi mingguan", status: "pending", link: "/dashboard/safari/sidak", metadata: { count: "0" } },
       ];
     }
 
     case "PW": {
       return [
-        { id: "pending-anggaran", title: "Setujui anggaran", status: "pending", link: "/dashboard/safari/anggaran", metadata: { count: "0" } },
         { id: "pending-evaluasi", title: "Evaluasi mingguan", status: "pending", link: "/dashboard/safari/sidak", metadata: { count: "0" } },
       ];
     }
@@ -144,7 +139,7 @@ async function getQueue(actor: DashboardActor): Promise<SafariDashboardQueueItem
         return [{ id: "no-delegasi", title: "Tidak memiliki tugas aktif", status: "info", link: "/dashboard/safari/jurnal" }];
       }
 
-      const [jurnalToday, mediatorCount] = await Promise.all([
+      const [jurnalToday] = await Promise.all([
         prisma.jurnalHarianSafari.count({
           where: {
             delegasiId: delegasi.id,
@@ -154,14 +149,10 @@ async function getQueue(actor: DashboardActor): Promise<SafariDashboardQueueItem
             },
           },
         }),
-        prisma.delegasiMediator.count({
-          where: { delegasiId: delegasi.id },
-        }),
       ]);
       return [
         { id: "jurnal-today", title: "Isi jurnal hari ini", status: jurnalToday === 0 ? "pending" : "done", link: "/dashboard/safari/jurnal", metadata: { count: String(jurnalToday) } },
-        { id: "mediator", title: `Mediator: ${mediatorCount} orang`, status: "info", link: "/dashboard/safari/mediator", metadata: { count: String(mediatorCount) } },
-        { id: "titik-tugas", title: "Titik tugas (mukim & dakwah)", status: "info", link: "/dashboard/safari/titik-mukim", metadata: { count: "2" } },
+        { id: "titik-tugas", title: "Titik tugas (mukim & dakwah)", status: "info", link: "/dashboard/safari/delegasi", metadata: { count: "2" } },
       ];
     }
 

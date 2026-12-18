@@ -8,7 +8,6 @@ import { withModuleGuard } from '@/lib/auth'
 import { listKonten } from '@/modules/dakwah-digital/presentation/queries/list-konten.query'
 import { uploadKontenAction } from '@/modules/dakwah-digital/presentation/actions/upload-konten.action'
 import { approveKontenAction, publishKontenAction } from '@/modules/dakwah-digital/presentation/actions/approve-konten.action'
-import { registerEventAction } from '@/modules/dakwah-digital/presentation/actions/register-event.action'
 
 const kontenVariant: Record<string, 'neutral' | 'info' | 'success' | 'warning' | 'danger'> = {
   DRAFT: 'neutral',
@@ -44,17 +43,9 @@ export default async function DakwahKontenPage() {
           <FormField label="Deskripsi" name="deskripsi"><textarea name="deskripsi" required rows={3} className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
         </ActionForm>
       </section>
-      <section className="max-w-2xl space-y-3">
-        <h2 className="font-medium">Daftar Event (publik)</h2>
-        <ActionForm action={registerEventAction} submitLabel="Daftar">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <FormField label="Konten ID" name="kontenId"><input name="kontenId" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="Nama peserta" name="namaPeserta"><input name="namaPeserta" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="Email" name="email"><input name="email" type="email" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="No HP" name="noHp"><input name="noHp" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="Asal instansi (ops.)" name="asalInstansi"><input name="asalInstansi" className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-          </div>
-        </ActionForm>
+      <section className="max-w-2xl space-y-2">
+        <h2 className="font-medium">Event dan pendaftar</h2>
+        <p className="text-sm text-muted-foreground">Kelola pendaftaran di halaman <a className="underline" href="/dashboard/dakwah/event">Event dan pendaftar</a>.</p>
       </section>
       <section className="space-y-3">
         <h2 className="font-medium">Daftar Konten</h2>

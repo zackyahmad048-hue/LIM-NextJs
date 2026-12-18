@@ -63,6 +63,11 @@ export const auth = betterAuth({
         defaultValue: false,
         input: false,
       },
+      nonaktifAt: {
+        type: 'date',
+        required: false,
+        input: false,
+      },
     },
   },
 
@@ -78,6 +83,20 @@ export const auth = betterAuth({
     // shortcut: belum ada SMTP — tautan reset dicetak ke log server; pasang provider email (mis. Resend) untuk produksi
     sendResetPassword: async ({ user, url }) => {
       console.info(`[auth] Tautan reset password untuk ${user.email}: ${url}`)
+    },
+  },
+
+  databaseHooks: {
+    session: {
+      create: {
+        before: async (session) => {
+          const user = await prisma.user.findUnique({
+            where: { id: session.userId },
+            select: { nonaktifAt: true, deletedAt: true },
+          })
+          if (!user || user.deletedAt || user.nonaktifAt) return false
+        },
+      },
     },
   },
 
@@ -115,7 +134,13 @@ export const getSession = cache(async (): Promise<LIMSession | null> => {
   const session = await auth.api.getSession({
     headers: headersList,
   })
+  if (!session?.user?.id) return session as LIMSession | null
 
+  const status = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { deletedAt: true, nonaktifAt: true },
+  })
+  if (!status || status.deletedAt || status.nonaktifAt) return null
   return session as LIMSession | null
 })
 

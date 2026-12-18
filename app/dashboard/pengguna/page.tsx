@@ -6,9 +6,11 @@ import { getSession, runWithSessionTenant } from '@/lib/auth'
 import { formatRoleLabel } from '@/components/layout/nav-config'
 import { listUsers } from '@/modules/authentication/application/list-users'
 import { listOpsiBuatAkun } from '@/modules/authentication/application/opsi-buat-akun'
-import { FormBuatAkun } from '@/modules/authentication/presentation/components/form-buat-akun'
+import { FormBuatAkun, type OpsiPeran } from '@/modules/authentication/presentation/components/form-buat-akun'
+import { KelolaAkunRow } from '@/modules/authentication/presentation/components/kelola-akun-row'
 import { auditOrgAccountsAction } from '@/modules/authentication/presentation/actions/audit-org-accounts.action'
 import type { LIMSession } from '@/types/auth'
+import type { Role } from '@/generated/client'
 
 // Membaca sesi + DB tiap request; navigasi boleh menunggu (Cache Components tidak bisa mem-prerender).
 export const instant = false
@@ -19,7 +21,13 @@ export default async function PenggunaPage() {
   if (!session || session.user.role !== 'OWNER') redirect('/dashboard')
 
   const users = await runWithSessionTenant(session, () => listUsers())
-  const opsiPeran = await runWithSessionTenant(session, () => listOpsiBuatAkun())
+  const daftarOpsi = await runWithSessionTenant(session, () => listOpsiBuatAkun())
+  const opsiPeran: OpsiPeran[] = daftarOpsi.map((p) => ({
+    value: p.value,
+    label: formatRoleLabel(p.value),
+    butuhUnit: p.butuhUnit,
+    opsiUnit: p.opsiUnit,
+  }))
   const audit = await auditOrgAccountsAction()
   const orphans = audit.data ?? []
 
@@ -29,14 +37,7 @@ export default async function PenggunaPage() {
 
       <section className="max-w-2xl space-y-3">
         <h2 className="font-medium">Buat Akun</h2>
-        <FormBuatAkun
-          peran={opsiPeran.map((p) => ({
-            value: p.value,
-            label: formatRoleLabel(p.value),
-            butuhUnit: p.butuhUnit,
-            opsiUnit: p.opsiUnit,
-          }))}
-        />
+        <FormBuatAkun peran={opsiPeran} />
       </section>
 
       <section className="space-y-3">
@@ -51,11 +52,24 @@ export default async function PenggunaPage() {
                   <p className="truncate font-medium">{user.name || '—'}</p>
                   <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-end gap-2">
                   <Badge variant="secondary">{formatRoleLabel(user.role)}</Badge>
+                  {user.nonaktifAt && <Badge variant="outline">Nonaktif</Badge>}
                   <span className="text-xs text-muted-foreground">
                     {user.accountType === 'ORGANIZATIONAL' ? 'Organisasi' : 'Personal'}
                   </span>
+                  <KelolaAkunRow
+                    user={{
+                      id: user.id,
+                      name: user.name,
+                      email: user.email,
+                      role: user.role,
+                      nonaktifAt: user.nonaktifAt,
+                      unitId: user.organizationalAccount?.unitId ?? null,
+                    }}
+                    opsiPeran={opsiPeran}
+                    isSelf={user.id === session.user.id}
+                  />
                 </div>
               </li>
             ))}
@@ -74,7 +88,7 @@ export default async function PenggunaPage() {
               <li key={u.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
                 <div className="min-w-0">
                   <p className="font-medium truncate">{u.name || '—'}</p>
-                  <p className="text-xs text-muted-foreground truncate">{u.email} · {u.role}</p>
+                  <p className="text-xs text-muted-foreground truncate">{u.email} · {formatRoleLabel(u.role as Role)}</p>
                 </div>
                 <span className="text-xs text-muted-foreground">{u.createdAt.toLocaleDateString('id-ID')}</span>
               </li>

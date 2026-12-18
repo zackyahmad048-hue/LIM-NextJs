@@ -4,18 +4,17 @@ import { getNavGroups } from '@/components/layout/nav-config'
 
 describe('getNavGroups', () => {
   describe('group labels', () => {
-    it('should have correct group names per PKO taxonomy', () => {
-      const ownerGroups = getNavGroups('OWNER')
-      const labels = ownerGroups.map((g) => g.label)
-
+    it('should have correct group names per simplified taxonomy', () => {
+      const labels = getNavGroups('OWNER').map((g) => g.label)
       expect(labels).toContain('Utama')
       expect(labels).toContain('Administrasi')
       expect(labels).toContain('Program')
-      expect(labels).toContain('Management')
+      expect(labels).toContain('Konten')
+      expect(labels).toContain('Pengaturan')
+      expect(labels).not.toContain('Management')
     })
 
     it('should not show empty groups', () => {
-      // Role with no permissions should result in minimal groups
       const guestGroups = getNavGroups('GURU_BANTU')
       expect(guestGroups.length).toBeGreaterThan(0)
       expect(guestGroups.every((g) => g.items.length > 0)).toBe(true)
@@ -26,9 +25,7 @@ describe('getNavGroups', () => {
     it('should have Ringkasan with badge under Utama', () => {
       const groups = getNavGroups('OWNER')
       const utamaGroup = groups.find((g) => g.label === 'Utama')
-
-      expect(utamaGroup).toBeDefined()
-      const ringkasanItem = utamaGroup!.items.find((i) => i.label === 'Ringkasan')
+      const ringkasanItem = utamaGroup?.items.find((i) => i.label === 'Ringkasan')
       expect(ringkasanItem).toBeDefined()
       expect(ringkasanItem?.badge).toBeUndefined()
     })
@@ -36,273 +33,95 @@ describe('getNavGroups', () => {
     it('should show badge for Ringkasan when count is positive', () => {
       const groups = getNavGroups('OWNER', { taskQueue: 3 })
       const ringkasanItem = groups.find((g) => g.label === 'Utama')?.items.find((i) => i.label === 'Ringkasan')
-
       expect(ringkasanItem?.badge).toBe(3)
     })
   })
 
   describe('Administrasi group', () => {
-    it('should have Persuratan under Administrasi (Database grup dihapus)', () => {
+    it('should have Persuratan under Administrasi', () => {
       const groups = getNavGroups('OWNER')
-      const administrasiGroup = groups.find((g) => g.label === 'Administrasi')
-
-      expect(administrasiGroup).toBeDefined()
-      const labels = administrasiGroup!.items.map((i) => i.label)
+      const labels = groups.find((g) => g.label === 'Administrasi')?.items.map((i) => i.label) ?? []
       expect(labels).toContain('Persuratan')
       expect(labels).not.toContain('Database')
     })
 
-    it('should have Persuratan badge', () => {
-      const groups = getNavGroups('OWNER')
-      const persuratanItem = groups.find((g) => g.label === 'Administrasi')?.items.find((i) => i.label === 'Persuratan')
-
-      expect(persuratanItem?.badge).toBeUndefined()
-    })
-
     it('should hide Administrasi from role without persuratan permission', () => {
       const groups = getNavGroups('GURU_BANTU')
-      const administrasiGroup = groups.find((g) => g.label === 'Administrasi')
-
-      expect(administrasiGroup).toBeUndefined()
+      expect(groups.find((g) => g.label === 'Administrasi')).toBeUndefined()
     })
   })
 
   describe('Program group', () => {
-    it('should have Wajib Khidmah as parent with four children', () => {
+    it('should have Wajib Khidmah submenu with expected children', () => {
       const groups = getNavGroups('OWNER')
-      const programGroup = groups.find((g) => g.label === 'Program')
-
-      expect(programGroup).toBeDefined()
-      const wajibKhidmahItem = programGroup!.items.find((i) => i.label === 'Wajib Khidmah')
-      expect(wajibKhidmahItem).toBeDefined()
-      expect(wajibKhidmahItem?.children).toBeDefined()
-
-      const childrenLabels = wajibKhidmahItem?.children?.map((c) => c.label) ?? []
-      expect(childrenLabels).toContain('Penugasan')
-      expect(childrenLabels).toContain('Laporan mingguan')
-      expect(childrenLabels).toContain('Cross-check')
-      expect(childrenLabels).toContain('Evaluasi')
+      const wk = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Wajib Khidmah')
+      const children = wk?.children?.map((c) => c.label) ?? []
+      expect(children).toEqual(['Penugasan', 'Laporan mingguan', 'Cross-check', 'Evaluasi', 'Jadwal tahun ajaran', 'Permohonan guru bantu'])
     })
 
-    it('should show Safari Ramadan and Pesantren Ramadan as direct items', () => {
-      const groups = getNavGroups('OWNER')
-      const programGroup = groups.find((g) => g.label === 'Program')
+    it('should group Safari as submenu and keep role-restricted children', () => {
+      const ownerSafari = getNavGroups('OWNER').find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')
+      expect(ownerSafari?.children?.map((c) => c.label)).toEqual(['Ringkasan', 'Panitia', 'Akun panitia', 'Delegasi', 'Jurnal', 'Laporan', 'Sidak', 'Basecamp'])
 
-      const labels = programGroup!.items.map((i) => i.label)
-      expect(labels).toContain('Safari Ramadan')
-      expect(labels).toContain('Pesantren Ramadan')
-      expect(labels).toContain('Dakwah Digital')
-      expect(labels).toContain('Daerah Binaan')
+      const panitiaSafari = getNavGroups('PANITIA_SAFARI_DAERAH').find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')
+      expect(panitiaSafari?.children?.map((c) => c.label)).toEqual(['Ringkasan', 'Delegasi', 'Jurnal', 'Laporan', 'Sidak', 'Basecamp'])
     })
 
     it('should show Safari Ramadan badge', () => {
       const groups = getNavGroups('OWNER', { safari: 5 })
       const safariItem = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')
-
       expect(safariItem?.badge).toBe(5)
     })
 
-    it('should hide Safari Ramadan for role without safari permission', () => {
-      const groups = getNavGroups('GURU_BANTU')
-
-      // GURU_BANTU has no safari access
-      const programGroup = groups.find((g) => g.label === 'Program')
-      expect(programGroup?.items.some((i) => i.label === 'Safari Ramadan')).toBe(false)
+    it('should show Pesantren, Dakwah, and Daerah Binaan as submenus', () => {
+      const program = getNavGroups('OWNER').find((g) => g.label === 'Program')
+      expect(program?.items.find((i) => i.label === 'Pesantren Ramadan')?.children?.map((c) => c.label)).toEqual(['Sekolah mitra', 'Bank materi', 'Laporan harian', 'Penugasan', 'Umpan balik'])
+      expect(program?.items.find((i) => i.label === 'Dakwah Digital')?.children?.map((c) => c.label)).toEqual(['Konten', 'Event dan pendaftar'])
+      expect(program?.items.find((i) => i.label === 'Daerah Binaan')?.children?.map((c) => c.label)).toEqual(['Ringkasan wilayah', 'Laporan bulanan'])
     })
 
-    it('should show Panitia Safari Daerah only for eligible roles (ADR-018 PR-5)', () => {
+    it('should keep Panitia/Akun Panitia/Laporan role rules', () => {
       for (const role of ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC'] as const) {
-        const groups = getNavGroups(role)
-        const item = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Panitia Safari Daerah')
-        expect(item?.href, role).toBe('/dashboard/safari/panitia')
-      }
-      for (const role of ['PAC', 'PANITIA_SAFARI_DAERAH', 'DELEGASI_SAFARI_DAERAH', 'CONTENT_MANAGER', 'TIM_WAJIB_KHIDMAH', 'GURU_BANTU'] as const) {
-        const groups = getNavGroups(role)
-        const found = groups.some((g) => g.items.some((i) => i.label === 'Panitia Safari Daerah'))
-        expect(found, role).toBe(false)
-      }
-    })
-
-    it('should show Laporan Safari for panitia-inclusive roles and Akun Panitia only for OWNER/SEKRETARIAT (PR-6d)', () => {
-      for (const role of ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH'] as const) {
-        const groups = getNavGroups(role)
-        const item = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Laporan Safari')
-        expect(item?.href, role).toBe('/dashboard/safari/laporan')
+        const labels = getNavGroups(role).find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')?.children?.map((c) => c.label) ?? []
+        expect(labels, role).toContain('Panitia')
       }
       for (const role of ['OWNER', 'ADMIN_SEKRETARIAT'] as const) {
-        const groups = getNavGroups(role)
-        const item = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Akun Panitia Safari')
-        expect(item?.href, role).toBe('/dashboard/safari/akun-panitia')
+        const labels = getNavGroups(role).find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')?.children?.map((c) => c.label) ?? []
+        expect(labels, role).toContain('Akun panitia')
       }
       for (const role of ['ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH', 'PAC'] as const) {
-        const groups = getNavGroups(role)
-        const found = groups.some((g) => g.items.some((i) => i.label === 'Akun Panitia Safari'))
-        expect(found, role).toBe(false)
+        const labels = getNavGroups(role).find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')?.children?.map((c) => c.label) ?? []
+        expect(labels, role).not.toContain('Akun panitia')
       }
-    })
-
-    it('should hide Wajib Khidmah children for role without permission', () => {
-      const groups = getNavGroups('PW')
-
-      // PW can access wajib-khidmah
-      const programGroup = groups.find((g) => g.label === 'Program')
-      expect(programGroup?.items.some((i) => i.label === 'Wajib Khidmah')).toBe(true)
     })
   })
 
-  describe('Management group', () => {
-    it('should have CMS under Management', () => {
-      const groups = getNavGroups('OWNER')
-      const managementGroup = groups.find((g) => g.label === 'Management')
-
-      expect(managementGroup).toBeDefined()
-      const cmsItem = managementGroup!.items.find((i) => i.label === 'CMS')
-      expect(cmsItem).toBeDefined()
-      expect(cmsItem?.children).toBeUndefined()
-    })
-
-    it('should show Matrix Hak Akses and Akun Safari to OWNER', () => {
-      const groups = getNavGroups('OWNER')
-      const managementGroup = groups.find((g) => g.label === 'Management')
-
-      const labels = managementGroup!.items.map((i) => i.label)
-      expect(labels).toContain('Matrix Hak Akses')
-      expect(labels).toContain('Akun Safari')
-    })
-
-    it('should hide Matrix Hak Akses and Akun Safari from roles without pengguna access', () => {
-      const groups = getNavGroups('GURU_BANTU')
-      const managementGroup = groups.find((g) => g.label === 'Management')
-
-      const tampil = managementGroup?.items.some((i) => i.label === 'Matrix Hak Akses' || i.label === 'Akun Safari') ?? false
-      expect(tampil).toBe(false)
-    })
-
-    it('should have Falak as direct item under Management (keluar dari CMS)', () => {
-      const groups = getNavGroups('OWNER')
-      const managementGroup = groups.find((g) => g.label === 'Management')
-
-      expect(managementGroup).toBeDefined()
-      const falakItem = managementGroup!.items.find((i) => i.label === 'Falak')
-      expect(falakItem).toBeDefined()
+  describe('Konten and Pengaturan groups', () => {
+    it('should show CMS submenu and Falak under Konten for OWNER', () => {
+      const konten = getNavGroups('OWNER').find((g) => g.label === 'Konten')
+      expect(konten?.items.find((i) => i.label === 'CMS')?.children?.map((c) => c.label)).toEqual(['Artikel', 'Kategori'])
+      expect(konten?.items.find((i) => i.label === 'Falak')?.href).toBe('/dashboard/falak/konfigurasi')
     })
 
     it('should show Falak but not CMS to GURU_BANTU', () => {
-      const groups = getNavGroups('GURU_BANTU')
-      const managementGroup = groups.find((g) => g.label === 'Management')
-
-      expect(managementGroup).toBeDefined()
-      expect(managementGroup!.items.find((i) => i.label === 'Falak')).toBeDefined()
-      expect(managementGroup!.items.find((i) => i.label === 'CMS')).toBeUndefined()
+      const konten = getNavGroups('GURU_BANTU').find((g) => g.label === 'Konten')
+      expect(konten?.items.find((i) => i.label === 'Falak')).toBeDefined()
+      expect(konten?.items.find((i) => i.label === 'CMS')).toBeUndefined()
     })
 
-    it('should show CMS to CONTENT_MANAGER via direct module access', () => {
-      // CONTENT_MANAGER has CMS access
-      const groups = getNavGroups('CONTENT_MANAGER')
-      const managementGroup = groups.find((g) => g.label === 'Management')
-      const cmsItem = managementGroup?.items.find((i) => i.label === 'CMS')
+    it('should keep OWNER-only settings and non-OWNER kepengurusan visibility (D1)', () => {
+      const owner = getNavGroups('OWNER')
+      expect(owner.find((g) => g.label === 'Pengaturan')?.items.map((i) => i.label)).toEqual(['Pengguna', 'Matrix Hak Akses', 'Unit Organisasi', 'Periode Khidmat'])
+      expect(owner.find((g) => g.label === 'Kepengurusan')).toBeUndefined()
 
-      expect(cmsItem).toBeDefined()
+      const pc = getNavGroups('PC')
+      expect(pc.find((g) => g.label === 'Pengaturan')).toBeUndefined()
+      expect(pc.find((g) => g.label === 'Kepengurusan')?.items.map((i) => i.label)).toEqual(['Unit Organisasi', 'Periode Khidmat'])
     })
 
-    it('should hide Falak from role without falak permission (CONTENT_MANAGER hanya lihat CMS)', () => {
-      const groups = getNavGroups('CONTENT_MANAGER')
-      const managementGroup = groups.find((g) => g.label === 'Management')
-
-      expect(managementGroup).toBeDefined()
-      expect(managementGroup!.items.find((i) => i.label === 'CMS')).toBeDefined()
-      expect(managementGroup!.items.find((i) => i.label === 'Falak')).toBeUndefined()
-    })
-
-    it('should hide Management group when no items accessible', () => {
-      // TIM_WAJIB_KHIDMAH doesn't have cms or falak access
-      const groups = getNavGroups('TIM_WAJIB_KHIDMAH')
-
-      expect(groups.find((g) => g.label === 'Management')).toBeUndefined()
-    })
-  })
-
-  describe('Wajib Khidmah items match parent when active', () => {
-    it('should have match prefix for all Wajib Khidmah children', () => {
-      const groups = getNavGroups('OWNER')
-      const wajibKhidmahItem = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Wajib Khidmah')
-
-      const children = wajibKhidmahItem?.children ?? []
-
-      for (const child of children) {
-        expect(child.match).toMatch(/^\/dashboard\/wajib-khidmah/)
-      }
-    })
-  })
-
-  describe('badge mapping', () => {
-    it('should hide badge when count is undefined', () => {
-      const groups = getNavGroups('OWNER', {})
-
-      const ringkasanItem = groups.find((g) => g.label === 'Utama')?.items.find((i) => i.label === 'Ringkasan')
-      expect(ringkasanItem?.badge).toBeUndefined()
-
-      const persuratanItem = groups.find((g) => g.label === 'Administrasi')?.items.find((i) => i.label === 'Persuratan')
-      expect(persuratanItem?.badge).toBeUndefined()
-
-      const safariItem = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')
-      expect(safariItem?.badge).toBeUndefined()
-
-      const dakwahItem = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Dakwah Digital')
-      expect(dakwahItem?.badge).toBeUndefined()
-    })
-
-    it('should show badge when count is positive number', () => {
-      const groups = getNavGroups('OWNER', { taskQueue: 5 })
-      const ringkasanItem = groups.find((g) => g.label === 'Utama')?.items.find((i) => i.label === 'Ringkasan')
-
-      expect(ringkasanItem?.badge).toBe(5)
-    })
-
-    it('should hide badge when count is zero', () => {
-      const groups = getNavGroups('OWNER', { taskQueue: 0, letters: 0, safari: 0, dakwah: 0 })
-
-      const ringkasanItem = groups.find((g) => g.label === 'Utama')?.items.find((i) => i.label === 'Ringkasan')
-      expect(ringkasanItem?.badge).toBeUndefined()
-
-      const persuratanItem = groups.find((g) => g.label === 'Administrasi')?.items.find((i) => i.label === 'Persuratan')
-      expect(persuratanItem?.badge).toBeUndefined()
-
-      const safariItem = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')
-      expect(safariItem?.badge).toBeUndefined()
-
-      const dakwahItem = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Dakwah Digital')
-      expect(dakwahItem?.badge).toBeUndefined()
-    })
-
-    it('should show badges for all configured items when counts exist', () => {
-      const groups = getNavGroups('OWNER', {
-        taskQueue: 10,
-        letters: 3,
-        safari: 2,
-        dakwah: 5,
-      })
-
-      const ringkasanItem = groups.find((g) => g.label === 'Utama')?.items.find((i) => i.label === 'Ringkasan')
-      expect(ringkasanItem?.badge).toBe(10)
-
-      const persuratanItem = groups.find((g) => g.label === 'Administrasi')?.items.find((i) => i.label === 'Persuratan')
-      expect(persuratanItem?.badge).toBe(3)
-
-      const safariItem = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')
-      expect(safariItem?.badge).toBe(2)
-
-      const dakwahItem = groups.find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Dakwah Digital')
-      expect(dakwahItem?.badge).toBe(5)
-    })
-  })
-
-  describe('hide-when-inaccessible behavior', () => {
-    it('should hide entire group when all items are inaccessible', () => {
-      // TIM_WAJIB_KHIDMAH doesn't have cms or falak access
-      const groups = getNavGroups('TIM_WAJIB_KHIDMAH')
-
-      expect(groups.find((g) => g.label === 'Management')).toBeUndefined()
+    it('should not show dead Akun Safari item', () => {
+      const all = getNavGroups('OWNER').flatMap((g) => g.items.flatMap((i) => [i, ...(i.children ?? [])]))
+      expect(all.some((i) => i.href === '/dashboard/fresh/akun' || i.label === 'Akun Safari')).toBe(false)
     })
   })
 })

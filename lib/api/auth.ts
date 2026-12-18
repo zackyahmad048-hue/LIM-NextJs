@@ -51,11 +51,18 @@ export async function authenticateRequest(request: Request): Promise<ApiPrincipa
   // 1) Try cookie/session auth
   const session = await auth.api.getSession({ headers: request.headers })
   if (session?.user) {
-    const subject = await loadSubject(session.user as { id: string; role?: string; accountType?: string })
+    const row = await prisma.user.findUnique({
+      where: { id: (session.user as { id: string }).id },
+      select: { id: true, role: true, accountType: true, deletedAt: true, nonaktifAt: true, mustChangePassword: true },
+    })
+    if (!row || row.deletedAt || row.nonaktifAt) {
+      throw new ApiError('UNAUTHORIZED', 'Akun tidak aktif', 401)
+    }
+    const subject = await loadSubject(row)
     return {
       subject,
       method: 'session',
-      mustChangePassword: (session.user as { mustChangePassword?: boolean }).mustChangePassword ?? false,
+      mustChangePassword: row.mustChangePassword ?? false,
     }
   }
 
@@ -76,10 +83,10 @@ export async function authenticateRequest(request: Request): Promise<ApiPrincipa
 
   const user = await prisma.user.findUnique({
     where: { id: referenceId },
-    select: { id: true, role: true, accountType: true },
+    select: { id: true, role: true, accountType: true, deletedAt: true, nonaktifAt: true },
   })
-  if (!user) {
-    throw new ApiError('UNAUTHORIZED', 'Pemilik API key tidak ditemukan', 401)
+  if (!user || user.deletedAt || user.nonaktifAt) {
+    throw new ApiError('UNAUTHORIZED', 'Pemilik API key tidak aktif', 401)
   }
 
   const subject = await loadSubject(user)
