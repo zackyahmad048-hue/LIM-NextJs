@@ -19,6 +19,16 @@ export interface JurnalFilterInput {
   page?: string
 }
 
+/**
+ * Kunci URL yang bukan bagian filter tapi harus ikut dibawa tautan di halaman
+ * jurnal: tab yang sedang tampil, dan id jurnal yang dibuka (detail / perbaiki).
+ */
+export interface JurnalKunciTambahan {
+  tab?: string
+  edit?: string
+  jurnal?: string
+}
+
 export interface JurnalFilter {
   dari?: Date
   sampai?: Date
@@ -66,7 +76,10 @@ export function rentangRoster(dari?: Date, sampai?: Date): { dari: Date; sampai:
 }
 
 /** Link paginasi/filter: parameter lama dipertahankan, yang ditimpa diganti. */
-export function queryStringJurnal(params: JurnalFilterInput, override: Partial<JurnalFilterInput> = {}): string {
+export function queryStringJurnal(
+  params: JurnalFilterInput & JurnalKunciTambahan,
+  override: Partial<JurnalFilterInput & JurnalKunciTambahan> = {},
+): string {
   const merged = { ...params, ...override }
   const search = new URLSearchParams()
   for (const [key, value] of Object.entries(merged)) {

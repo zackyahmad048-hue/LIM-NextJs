@@ -27,6 +27,30 @@ describe('queryStringJurnal', () => {
     expect(qs).toContain('page=3')
     expect(qs).not.toContain('page=2')
   })
+
+  it('kunci non-filter (tab, edit, jurnal) ikut dibawa', () => {
+    const qs = queryStringJurnal(
+      { dari: '2026-02-20', tab: 'senarai', delegasi: 'd1' },
+      { edit: 'j9' },
+    )
+    expect(qs).toContain('dari=2026-02-20')
+    expect(qs).toContain('tab=senarai')
+    expect(qs).toContain('delegasi=d1')
+    expect(qs).toContain('edit=j9')
+  })
+
+  it('override menimpa kunci non-filter yang sudah ada', () => {
+    const qs = queryStringJurnal({ jurnal: 'lama', tab: 'roster' }, { edit: 'baru' })
+    expect(qs).toContain('jurnal=lama')
+    expect(qs).toContain('edit=baru')
+    expect(qs).toContain('tab=roster')
+  })
+
+  it('nilai kosong tidak ditulis', () => {
+    const qs = queryStringJurnal({ dari: '2026-02-20', edit: '' })
+    expect(qs).toContain('dari=2026-02-20')
+    expect(qs).not.toContain('edit')
+  })
 })
 
 describe('rentangRoster', () => {
