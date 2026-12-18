@@ -2,9 +2,9 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
-const src = readFileSync(path.join(__dirname, 'page.tsx'), 'utf8')
+const src = readFileSync(path.join(__dirname, 'delegasi-panel.tsx'), 'utf8')
 
-describe('halaman /dashboard/safari/delegasi', () => {
+describe('panel delegasi (tab di hub /dashboard/safari/delegasi)', () => {
   it('hanya satu form tambah delegasi (DelegasiAkunForm) dipakai', () => {
     const occurrences = src.match(/<DelegasiAkunForm/g) ?? []
     expect(occurrences).toHaveLength(1)

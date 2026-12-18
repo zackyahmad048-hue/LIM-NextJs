@@ -109,7 +109,7 @@ async function getQueue(actor: DashboardActor): Promise<SafariDashboardQueueItem
         },
       });
       return [
-        { id: "posko-pending", title: "Persetujuan posko", status: "pending", link: "/dashboard/safari/basecamp", metadata: { count: String(poskoPending) } },
+        { id: "posko-pending", title: "Persetujuan posko", status: "pending", link: "/dashboard/safari/delegasi?tab=basecamp", metadata: { count: String(poskoPending) } },
       ];
     }
 
@@ -119,13 +119,13 @@ async function getQueue(actor: DashboardActor): Promise<SafariDashboardQueueItem
 
     case "PC": {
       return [
-        { id: "pending-evaluasi", title: "Evaluasi mingguan", status: "pending", link: "/dashboard/safari/sidak", metadata: { count: "0" } },
+        { id: "pending-evaluasi", title: "Evaluasi mingguan", status: "pending", link: "/dashboard/safari/delegasi?tab=sidak", metadata: { count: "0" } },
       ];
     }
 
     case "PW": {
       return [
-        { id: "pending-evaluasi", title: "Evaluasi mingguan", status: "pending", link: "/dashboard/safari/sidak", metadata: { count: "0" } },
+        { id: "pending-evaluasi", title: "Evaluasi mingguan", status: "pending", link: "/dashboard/safari/delegasi?tab=sidak", metadata: { count: "0" } },
       ];
     }
 

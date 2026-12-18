@@ -61,10 +61,38 @@ describe('getNavGroups', () => {
 
     it('should group Safari as submenu and keep role-restricted children', () => {
       const ownerSafari = getNavGroups('OWNER').find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')
-      expect(ownerSafari?.children?.map((c) => c.label)).toEqual(['Ringkasan', 'Panitia', 'Akun panitia', 'Delegasi', 'Jurnal', 'Laporan', 'Sidak', 'Basecamp'])
+      expect(ownerSafari?.children?.map((c) => c.label)).toEqual(['Ringkasan', 'Jurnal', 'Laporan', 'Delegasi & Panitia'])
 
       const panitiaSafari = getNavGroups('PANITIA_SAFARI_DAERAH').find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')
-      expect(panitiaSafari?.children?.map((c) => c.label)).toEqual(['Ringkasan', 'Delegasi', 'Jurnal', 'Laporan', 'Sidak', 'Basecamp'])
+      expect(panitiaSafari?.children?.map((c) => c.label)).toEqual(['Ringkasan', 'Jurnal', 'Laporan', 'Delegasi & Panitia'])
+    })
+
+    it('should not exceed 4 Safari menus for any role', () => {
+      const roles = ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH', 'DELEGASI_SAFARI_DAERAH'] as const
+      for (const role of roles) {
+        const labels = getNavGroups(role).find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')?.children?.map((c) => c.label) ?? []
+        expect(labels.length, role).toBeLessThanOrEqual(4)
+      }
+    })
+
+    it('should hide dead Safari menus per role', () => {
+      const labelsFor = (role: Parameters<typeof getNavGroups>[0]) =>
+        getNavGroups(role).find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')?.children?.map((c) => c.label) ?? []
+      // Panitia dan delegasi tidak bisa membaca laporan sidak; menunya tidak ditampilkan.
+      expect(labelsFor('PANITIA_SAFARI_DAERAH')).not.toContain('Sidak')
+      expect(labelsFor('DELEGASI_SAFARI_DAERAH')).not.toContain('Sidak')
+      // Sub-menu lama sudah jadi tab di hub, bukan menu terpisah.
+      for (const role of ['OWNER', 'ADMIN_SEKRETARIAT', 'PW'] as const) {
+        expect(labelsFor(role)).not.toContain('Panitia')
+        expect(labelsFor(role)).not.toContain('Basecamp')
+        expect(labelsFor(role)).not.toContain('Sidak')
+      }
+      // Hanya OWNER dan ADMIN_SEKRETARIAT yang masih punya entri Akun panitia (di dalam hub).
+      expect(labelsFor('OWNER')).not.toContain('Akun panitia')
+      // Delegasi berandanya Jurnal: Ringkasan disembunyikan, menu hub bernama "Data saya".
+      expect(labelsFor('DELEGASI_SAFARI_DAERAH')).not.toContain('Ringkasan')
+      expect(labelsFor('DELEGASI_SAFARI_DAERAH')).toContain('Data saya')
+      expect(labelsFor('OWNER')).toContain('Delegasi & Panitia')
     })
 
     it('should show Safari Ramadan badge', () => {
@@ -80,19 +108,14 @@ describe('getNavGroups', () => {
       expect(program?.items.find((i) => i.label === 'Daerah Binaan')?.children?.map((c) => c.label)).toEqual(['Ringkasan wilayah', 'Laporan bulanan'])
     })
 
-    it('should keep Panitia/Akun Panitia/Laporan role rules', () => {
-      for (const role of ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC'] as const) {
-        const labels = getNavGroups(role).find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')?.children?.map((c) => c.label) ?? []
-        expect(labels, role).toContain('Panitia')
+    it('should keep Laporan role rules and surface it to delegasi (read only)', () => {
+      const labelsFor = (role: Parameters<typeof getNavGroups>[0]) =>
+        getNavGroups(role).find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')?.children?.map((c) => c.label) ?? []
+      for (const role of ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH', 'DELEGASI_SAFARI_DAERAH'] as const) {
+        expect(labelsFor(role), role).toContain('Laporan')
       }
-      for (const role of ['OWNER', 'ADMIN_SEKRETARIAT'] as const) {
-        const labels = getNavGroups(role).find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')?.children?.map((c) => c.label) ?? []
-        expect(labels, role).toContain('Akun panitia')
-      }
-      for (const role of ['ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH', 'PAC'] as const) {
-        const labels = getNavGroups(role).find((g) => g.label === 'Program')?.items.find((i) => i.label === 'Safari Ramadan')?.children?.map((c) => c.label) ?? []
-        expect(labels, role).not.toContain('Akun panitia')
-      }
+      // Di luar Safari, menu tidak boleh berubah.
+      expect(labelsFor('PAC')).toEqual([])
     })
   })
 
