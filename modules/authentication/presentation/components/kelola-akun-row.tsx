@@ -166,6 +166,9 @@ export function KelolaAkunRow({ user, opsiPeran, isSelf }: Props) {
                   ? 'Akun dapat login kembali setelah diaktifkan.'
                   : 'Akun tidak bisa login, sesi dicabut, dan API key dinonaktifkan. Data historis tetap tersimpan.'}
               </p>
+              {user.nonaktifAt && (
+                <p className="text-sm text-muted-foreground">API key lama tetap mati; buat ulang bila perlu.</p>
+              )}
               <DialogFooter>
                 <Button type="button" variant="outline" onClick={() => setMode(null)} disabled={pending}>Batal</Button>
                 <Button type="submit" disabled={pending}>{user.nonaktifAt ? 'Aktifkan' : 'Nonaktifkan'}</Button>

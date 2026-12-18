@@ -12,6 +12,7 @@ const repo = vi.hoisted(() => ({
 
 vi.mock('../infrastructure/manage-user.repository', () => repo)
 
+import { updateUserSchema } from '../domain/manage-user.schema'
 import {
   deactivateUser,
   resetUserPassword,
@@ -85,6 +86,11 @@ describe('manajemen akun OWNER', () => {
     await expect(softDeleteUser(ownerId, 'OWNER', { ...input, reason: 'alasan yang cukup panjang' }))
       .rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
     expect(repo.softDeleteUser).not.toHaveBeenCalled()
+  })
+
+  it('updateUserSchema menormalkan email (trim + lowercase)', () => {
+    const parsed = updateUserSchema.parse({ userId: 'clx0000000000000000000001', name: 'Ahmad', email: '  Ahmad@Contoh.TEST  ' })
+    expect(parsed.email).toBe('ahmad@contoh.test')
   })
 
   it('menolak hapus bila akun masih terkait data aktif', async () => {
