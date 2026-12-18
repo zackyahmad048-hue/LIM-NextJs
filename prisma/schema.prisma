@@ -62,6 +62,7 @@ model User {
   twoFactorEnabled Boolean     @default(false)
   createdAt        DateTime    @default(now())
   updatedAt        DateTime    @updatedAt
+  nonaktifAt       DateTime?
   deletedAt        DateTime?
   sessions         Session[]
   accounts         Account[]

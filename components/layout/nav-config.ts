@@ -82,110 +82,113 @@ const navDefinition: NavGroupDefinition[] = [
     items: [
       {
         label: 'Wajib Khidmah',
+        icon: 'wajib-khidmah',
         module: 'wajib-khidmah',
         children: [
-          {
-            href: '/dashboard/wajib-khidmah/penugasan',
-            label: 'Penugasan',
-            icon: 'wajib-khidmah',
-            match: '/dashboard/wajib-khidmah',
-            module: 'wajib-khidmah',
-          },
-          {
-            href: '/dashboard/wajib-khidmah/laporan',
-            label: 'Laporan mingguan',
-            icon: 'wajib-khidmah',
-            match: '/dashboard/wajib-khidmah/laporan',
-            module: 'wajib-khidmah',
-          },
-          {
-            href: '/dashboard/wajib-khidmah/cross-check',
-            label: 'Cross-check',
-            icon: 'wajib-khidmah',
-            match: '/dashboard/wajib-khidmah/cross-check',
-            module: 'wajib-khidmah',
-          },
-          {
-            href: '/dashboard/wajib-khidmah/evaluasi',
-            label: 'Evaluasi',
-            icon: 'wajib-khidmah',
-            match: '/dashboard/wajib-khidmah/evaluasi',
-            module: 'wajib-khidmah',
-          },
-          {
-            href: '/dashboard/wajib-khidmah/jadwal',
-            label: 'Jadwal tahun ajaran',
-            icon: 'wajib-khidmah',
-            match: '/dashboard/wajib-khidmah/jadwal',
-            module: 'wajib-khidmah',
-          },
+          { href: '/dashboard/wajib-khidmah/penugasan', label: 'Penugasan', icon: 'wajib-khidmah', match: '/dashboard/wajib-khidmah/penugasan', module: 'wajib-khidmah' },
+          { href: '/dashboard/wajib-khidmah/laporan', label: 'Laporan mingguan', icon: 'wajib-khidmah', match: '/dashboard/wajib-khidmah/laporan', module: 'wajib-khidmah' },
+          { href: '/dashboard/wajib-khidmah/cross-check', label: 'Cross-check', icon: 'wajib-khidmah', match: '/dashboard/wajib-khidmah/cross-check', module: 'wajib-khidmah' },
+          { href: '/dashboard/wajib-khidmah/evaluasi', label: 'Evaluasi', icon: 'wajib-khidmah', match: '/dashboard/wajib-khidmah/evaluasi', module: 'wajib-khidmah' },
+          { href: '/dashboard/wajib-khidmah/jadwal', label: 'Jadwal tahun ajaran', icon: 'wajib-khidmah', match: '/dashboard/wajib-khidmah/jadwal', module: 'wajib-khidmah' },
+          { href: '/dashboard/wajib-khidmah/permohonan', label: 'Permohonan guru bantu', icon: 'wajib-khidmah', match: '/dashboard/wajib-khidmah/permohonan', module: 'wajib-khidmah' },
         ],
       },
       {
-        href: '/dashboard/safari',
         label: 'Safari Ramadan',
         icon: 'safari',
-        match: '/dashboard/safari',
         module: 'safari',
         badge: 'safari',
+        children: [
+          { href: '/dashboard/safari', label: 'Ringkasan', icon: 'safari', match: '/dashboard/safari', exact: true, module: 'safari' },
+          {
+            href: '/dashboard/safari/panitia',
+            label: 'Panitia',
+            icon: 'safari',
+            match: '/dashboard/safari/panitia',
+            roles: ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC'],
+          },
+          {
+            href: '/dashboard/safari/akun-panitia',
+            label: 'Akun panitia',
+            icon: 'safari',
+            match: '/dashboard/safari/akun-panitia',
+            roles: ['OWNER', 'ADMIN_SEKRETARIAT'],
+          },
+          { href: '/dashboard/safari/delegasi', label: 'Delegasi', icon: 'safari', match: '/dashboard/safari/delegasi', module: 'safari' },
+          { href: '/dashboard/safari/jurnal', label: 'Jurnal', icon: 'safari', match: '/dashboard/safari/jurnal', module: 'safari' },
+          {
+            href: '/dashboard/safari/laporan',
+            label: 'Laporan',
+            icon: 'safari',
+            match: '/dashboard/safari/laporan',
+            roles: ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH'],
+          },
+          { href: '/dashboard/safari/sidak', label: 'Sidak', icon: 'safari', match: '/dashboard/safari/sidak', module: 'safari' },
+          { href: '/dashboard/safari/basecamp', label: 'Basecamp', icon: 'safari', match: '/dashboard/safari/basecamp', module: 'safari' },
+        ],
       },
       {
-        // Tanpa `module`: daftar canAccessModule('safari') lebih sempit dari
-        // otorisasi halaman panitia (ADMIN_SEKRETARIAT pengelola di matriks
-        // authorization, tetapi tidak ada di daftar modul lama).
-        href: '/dashboard/safari/panitia',
-        label: 'Panitia Safari Daerah',
-        icon: 'safari',
-        match: '/dashboard/safari/panitia',
-        roles: ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC'],
-      },
-      {
-        href: '/dashboard/safari/laporan',
-        label: 'Laporan Safari',
-        icon: 'safari',
-        match: '/dashboard/safari/laporan',
-        roles: ['OWNER', 'ADMIN_SEKRETARIAT', 'ADMIN_BIDANG_SAFARI', 'PW', 'PC', 'PANITIA_SAFARI_DAERAH'],
-      },
-      {
-        href: '/dashboard/safari/akun-panitia',
-        label: 'Akun Panitia Safari',
-        icon: 'safari',
-        match: '/dashboard/safari/akun-panitia',
-        roles: ['OWNER', 'ADMIN_SEKRETARIAT'],
-      },
-      {
-        href: '/dashboard/pesantren/sekolah-mitra',
         label: 'Pesantren Ramadan',
         icon: 'pesantren',
-        match: '/dashboard/pesantren',
         module: 'pesantren-ramadan',
+        children: [
+          { href: '/dashboard/pesantren/sekolah-mitra', label: 'Sekolah mitra', icon: 'pesantren', match: '/dashboard/pesantren/sekolah-mitra', module: 'pesantren-ramadan' },
+          { href: '/dashboard/pesantren/bank-materi', label: 'Bank materi', icon: 'pesantren', match: '/dashboard/pesantren/bank-materi', module: 'pesantren-ramadan' },
+          { href: '/dashboard/pesantren/laporan', label: 'Laporan harian', icon: 'pesantren', match: '/dashboard/pesantren/laporan', module: 'pesantren-ramadan' },
+          { href: '/dashboard/pesantren/penugasan', label: 'Penugasan', icon: 'pesantren', match: '/dashboard/pesantren/penugasan', module: 'pesantren-ramadan' },
+          { href: '/dashboard/pesantren/umpan-balik', label: 'Umpan balik', icon: 'pesantren', match: '/dashboard/pesantren/umpan-balik', module: 'pesantren-ramadan' },
+        ],
       },
       {
-        href: '/dashboard/dakwah/konten',
         label: 'Dakwah Digital',
         icon: 'dakwah',
-        match: '/dashboard/dakwah',
         module: 'dakwah-digital',
         badge: 'dakwah',
+        children: [
+          { href: '/dashboard/dakwah/konten', label: 'Konten', icon: 'dakwah', match: '/dashboard/dakwah/konten', module: 'dakwah-digital' },
+          { href: '/dashboard/dakwah/event', label: 'Event dan pendaftar', icon: 'dakwah', match: '/dashboard/dakwah/event', module: 'dakwah-digital' },
+        ],
       },
       {
-        href: '/dashboard/daerah-binaan',
         label: 'Daerah Binaan',
         icon: 'daerah-binaan',
         module: 'daerah-binaan',
+        children: [
+          { href: '/dashboard/daerah-binaan', label: 'Ringkasan wilayah', icon: 'daerah-binaan', match: '/dashboard/daerah-binaan', exact: true, module: 'daerah-binaan' },
+          { href: '/dashboard/daerah-binaan/laporan', label: 'Laporan bulanan', icon: 'daerah-binaan', match: '/dashboard/daerah-binaan/laporan', module: 'daerah-binaan' },
+        ],
       },
     ],
   },
   {
-    label: 'Management',
+    label: 'Konten',
     items: [
-      { href: '/dashboard/matrix', label: 'Matrix Hak Akses', icon: 'matrix', match: '/dashboard/matrix', module: 'pengguna' },
-      { href: '/dashboard/fresh/akun', label: 'Akun Safari', icon: 'pengguna', match: '/dashboard/fresh/akun', module: 'pengguna' },
-      { href: '/dashboard/cms/artikel', label: 'CMS', icon: 'cms', match: '/dashboard/cms', module: 'cms' },
+      {
+        label: 'CMS',
+        icon: 'cms',
+        module: 'cms',
+        children: [
+          { href: '/dashboard/cms/artikel', label: 'Artikel', icon: 'cms', match: '/dashboard/cms/artikel', module: 'cms' },
+          { href: '/dashboard/cms/kategori', label: 'Kategori', icon: 'cms', match: '/dashboard/cms/kategori', module: 'cms' },
+        ],
+      },
       { href: '/dashboard/falak/konfigurasi', label: 'Falak', icon: 'falak', match: '/dashboard/falak', module: 'falak' },
-      { href: '/dashboard/unit', label: 'Unit Organisasi', icon: 'unit', match: '/dashboard/unit', module: 'kepengurusan' },
-      { href: '/dashboard/periode', label: 'Periode Khidmat', icon: 'periode', match: '/dashboard/periode', module: 'kepengurusan' },
+    ],
+  },
+  {
+    label: 'Pengaturan',
+    items: [
       { href: '/dashboard/pengguna', label: 'Pengguna', icon: 'users', match: '/dashboard/pengguna', module: 'pengguna' },
+      { href: '/dashboard/matrix', label: 'Matrix Hak Akses', icon: 'matrix', match: '/dashboard/matrix', module: 'pengguna' },
+      { href: '/dashboard/unit', label: 'Unit Organisasi', icon: 'unit', match: '/dashboard/unit', module: 'kepengurusan', roles: ['OWNER'] },
+      { href: '/dashboard/periode', label: 'Periode Khidmat', icon: 'periode', match: '/dashboard/periode', module: 'kepengurusan', roles: ['OWNER'] },
+    ],
+  },
+  {
+    label: 'Kepengurusan',
+    items: [
+      { href: '/dashboard/unit', label: 'Unit Organisasi', icon: 'unit', match: '/dashboard/unit', module: 'kepengurusan', roles: ['ADMIN_SEKRETARIAT', 'PW', 'PC', 'PAC'] },
+      { href: '/dashboard/periode', label: 'Periode Khidmat', icon: 'periode', match: '/dashboard/periode', module: 'kepengurusan', roles: ['ADMIN_SEKRETARIAT', 'PW', 'PC', 'PAC'] },
     ],
   },
 ]
@@ -206,7 +209,7 @@ function resolveItem(item: NavItemDefinition, role: Role, badgeCounts?: Dashboar
       .map((child) => resolveItem(child, role, badgeCounts))
       .filter((child): child is NavItem => child !== null)
 
-    const parentAllowed = !item.module || canAccessModule(role, item.module)
+    const parentAllowed = (!item.roles || item.roles.includes(role)) && (!item.module || canAccessModule(role, item.module))
     if (resolvedChildren.length === 0 && !parentAllowed) return null
 
     if (resolvedChildren.length > 0) {
@@ -265,6 +268,12 @@ export function getNavGroups(role: Role, badgeCounts?: DashboardBadgeCounts): Na
 }
 
 export function getAccountNavGroups(role: Role): NavGroup[] {
+  return resolveGroups([securityDefinition], role)
+}
+
+// Grup konfigurasi keamanan — saat ini kosong (MFA dihapus). Dipertahankan agar
+// tidak perlu mengubah pemanggil bila fitur keamanan lain ditambahkan nanti.
+export function getSecurityGroups(role: Role): NavGroup[] {
   return resolveGroups([securityDefinition], role)
 }
 

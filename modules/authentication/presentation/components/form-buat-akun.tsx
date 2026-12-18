@@ -159,6 +159,7 @@ export function FormBuatAkun({ peran }: { peran: OpsiPeran[] }) {
         )}
       </div>
 
+      <p className="text-xs text-muted-foreground">Akun panitia Safari dibuat di sini lalu ditautkan di modul Safari; akun delegasi dibuat dari modul Safari.</p>
       <button
         type="submit"
         disabled={pending}

@@ -5,7 +5,6 @@ import { FormField } from '@/components/forms/form-field'
 import { withModuleGuard } from '@/lib/auth'
 import { listArticles, listArticleCategories } from '@/modules/cms/presentation/queries/list-articles.query'
 import { createArticleAction } from '@/modules/cms/presentation/actions/create-article.action'
-import { createCategoryAction } from '@/modules/cms/presentation/actions/create-category.action'
 
 // Membaca sesi/DB tiap request; navigasi boleh menunggu (Cache Components tidak bisa mem-prerender).
 export const instant = false
@@ -37,15 +36,9 @@ export default async function CmsArtikelPage() {
           <FormField label="Konten" name="content"><textarea name="content" required rows={6} className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
         </ActionForm>
       </section>
-      <section className="max-w-2xl space-y-3">
-        <h2 className="font-medium">Kategori Baru</h2>
-        <ActionForm action={createCategoryAction} submitLabel="Simpan Kategori">
-          <div className="grid gap-4 sm:grid-cols-3">
-            <FormField label="Nama" name="nama"><input name="nama" required className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="Slug" name="slug"><input name="slug" required pattern="[a-z0-9-]+" className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-            <FormField label="Urutan" name="urutan"><input name="urutan" type="number" min={0} defaultValue={0} className="w-full rounded-md border bg-transparent px-3 py-2" /></FormField>
-          </div>
-        </ActionForm>
+      <section className="max-w-2xl space-y-2">
+        <h2 className="font-medium">Kategori</h2>
+        <p className="text-sm text-muted-foreground">Kelola kategori di halaman <a className="underline" href="/dashboard/cms/kategori">Kategori CMS</a>.</p>
       </section>
       <section className="space-y-3">
         <h2 className="font-medium">Daftar Artikel</h2>

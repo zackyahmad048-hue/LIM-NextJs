@@ -27,6 +27,11 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl)
   }
 
+  const nonaktifAt = (session.user as { nonaktifAt?: Date | string | null }).nonaktifAt
+  if (nonaktifAt) {
+    return NextResponse.redirect(new URL('/login?error=akun_nonaktif', request.url))
+  }
+
   // ADR-019: akun dengan flag wajib ganti sandi hanya boleh ke halaman ganti sandi.
   const wajibGanti = (session.user as { mustChangePassword?: boolean }).mustChangePassword
   if (wajibGanti && pathname !== '/dashboard/ganti-sandi') {

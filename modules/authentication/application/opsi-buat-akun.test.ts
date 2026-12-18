@@ -25,6 +25,15 @@ describe('listOpsiBuatAkun', () => {
     expect(opsi.map((o) => o.value)).not.toContain('PONDOK_INTERNAL')
   })
 
+  it('panitia dibuat di Pengguna, delegasi tetap di modul Safari', async () => {
+    listMock.mockResolvedValue(units)
+
+    const opsi = await listOpsiBuatAkun()
+
+    expect(opsi.map((o) => o.value)).toContain('PANITIA_SAFARI_DAERAH')
+    expect(opsi.map((o) => o.value)).not.toContain('DELEGASI_SAFARI_DAERAH')
+  })
+
   it('peran PW hanya mendapat unit tingkat PW', async () => {
     listMock.mockResolvedValue(units)
 

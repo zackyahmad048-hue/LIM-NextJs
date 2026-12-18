@@ -13,6 +13,17 @@ export function findUserById(id: string) {
   return prisma.user.findUnique({ where: { id }, select: { id: true, name: true, email: true, role: true, accountType: true } })
 }
 
+export type UserListRow = {
+  id: string
+  name: string | null
+  email: string
+  role: Role
+  accountType: AccountType
+  createdAt: Date
+  nonaktifAt: Date | null
+  organizationalAccount: { unitId: string } | null
+}
+
 export function listUsers() {
   return prisma.user.findMany({
     where: { deletedAt: null },
@@ -24,6 +35,8 @@ export function listUsers() {
       role: true,
       accountType: true,
       createdAt: true,
+      nonaktifAt: true,
+      organizationalAccount: { select: { unitId: true } },
     },
   })
 }

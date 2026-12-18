@@ -6,13 +6,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Old TitikSafari route was split into titik-mukim + titik-dakwah.
-      { source: '/dashboard/safari/titik/:path*', destination: '/dashboard/safari', permanent: false },
+      { source: '/dashboard/safari/titik/:path*', destination: '/dashboard/safari', permanent: true },
       // Fresh-start dipensiunkan (ADR-018 PR-6): route kanonis di /dashboard/safari/*.
-      { source: '/dashboard/fresh/jurnal', destination: '/dashboard/safari/jurnal', permanent: false },
-      { source: '/dashboard/fresh/laporan', destination: '/dashboard/safari/laporan5', permanent: false },
-      { source: '/dashboard/fresh/laporan/:path*', destination: '/dashboard/safari/laporan5', permanent: false },
-      { source: '/dashboard/fresh/akun/:path*', destination: '/dashboard/safari/panitia', permanent: false },
-      { source: '/dashboard/fresh/:path*', destination: '/dashboard/safari', permanent: false },
+      { source: '/dashboard/fresh/jurnal', destination: '/dashboard/safari/jurnal', permanent: true },
+      { source: '/dashboard/fresh/laporan', destination: '/dashboard/safari/laporan', permanent: true },
+      { source: '/dashboard/fresh/laporan/:path*', destination: '/dashboard/safari/laporan', permanent: true },
+      { source: '/dashboard/fresh/akun/:path*', destination: '/dashboard/pengguna', permanent: true },
+      { source: '/dashboard/fresh/:path*', destination: '/dashboard/safari', permanent: true },
     ]
   },
   images: {
