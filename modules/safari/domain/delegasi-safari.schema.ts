@@ -83,12 +83,6 @@ const wajibIsiPondok = (val: { jenisPondok?: 'INDUK' | 'UNIT'; himpunanPelajar?:
   }
 }
 
-export const createDelegasiSchema = dasarDelegasi
-  .extend({ userId: z.string().trim().min(1, 'User wajib dipilih') })
-  .superRefine(wajibIsiPondok)
-
-export type CreateDelegasiInput = z.infer<typeof createDelegasiSchema>
-
 // ADR-019: satu langkah — akun User + DelegasiSafari dibuat bersamaan.
 export const createDelegasiDenganAkunSchema = dasarDelegasi
   .extend({ email: z.string().trim().toLowerCase().pipe(z.email('Format email tidak valid')) })

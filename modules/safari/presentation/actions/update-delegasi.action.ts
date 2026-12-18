@@ -3,6 +3,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
+import { redirect } from 'next/navigation'
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { updateDelegasiSchema } from '@/modules/safari/domain/delegasi-safari.schema'
@@ -18,8 +19,19 @@ const repo = new PrismaDelegasiRepository()
 
 const schema = z.object({ id: z.string().min(1) }).and(updateDelegasiSchema)
 
+const HALAMAN_DELEGASI = '/dashboard/safari/delegasi'
+
+/** Query string relatif (hasil `queryStringFilterDelegasi`); dibatasi agar tidak jadi open redirect. */
+function sanitasiKembali(value: unknown): string {
+  const teks = typeof value === 'string' ? value : ''
+  return /^[A-Za-z0-9=&_.%-]*$/.test(teks) ? teks : ''
+}
+
 export async function updateDelegasiAction(formData: FormData): Promise<ActionResult<DelegasiSafariRecord>> {
   const raw = Object.fromEntries(formData)
+  const kembali = sanitasiKembali(raw.kembali)
+  // `kembali` bukan bagian skema update; dibuang agar tidak ikut menjadi data Prisma.
+  delete raw.kembali
   const parsed = schema.safeParse({
     ...raw,
     // Checkbox memakai hidden "false" + checkbox "true"; absen = tidak diubah.
@@ -37,7 +49,7 @@ export async function updateDelegasiAction(formData: FormData): Promise<ActionRe
     return { success: false, error: 'Forbidden: Anda tidak memiliki izin untuk modul safari.', code: 'FORBIDDEN' }
   }
 
-  return runWithSessionTenant(session, async () => {
+  const hasil = await runWithSessionTenant(session, async () => {
     try {
       const h = await headers()
       const ipAddress = h.get('x-forwarded-for')?.split(',')[0]?.trim() || undefined
@@ -48,7 +60,7 @@ export async function updateDelegasiAction(formData: FormData): Promise<ActionRe
         isPanitiaManager: isPanitiaManager(session.user.role),
         ipAddress,
       }, id, fields)
-      revalidatePath('/dashboard/safari/delegasi', 'page')
+      revalidatePath(HALAMAN_DELEGASI, 'page')
       return { success: true, data: result }
     } catch (error) {
       if (error instanceof ApiError) return { success: false, error: error.message, code: error.code }
@@ -56,4 +68,8 @@ export async function updateDelegasiAction(formData: FormData): Promise<ActionRe
       return { success: false, error: 'Gagal mengubah delegasi', code: 'INTERNAL_ERROR' }
     }
   })
+  // Kembali ke daftar dengan filter + halaman yang sama, bukan tertahan di form ubah.
+  // Redirect di luar try/catch agar NEXT_REDIRECT tidak tertelan handler error.
+  if (hasil.success) redirect(`${HALAMAN_DELEGASI}${kembali ? `?${kembali}` : ''}`)
+  return hasil
 }

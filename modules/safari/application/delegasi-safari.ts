@@ -7,11 +7,12 @@ import { ApiError } from '@/lib/api/errors'
 import type {
   DelegasiAuditDraft,
   DelegasiRepository,
+  DelegasiSafariListFilter,
+  DelegasiSafariListRow,
   DelegasiSafariRecord,
   HasilAkunDelegasi,
 } from '@/modules/safari/domain/delegasi-safari.repository'
 import type {
-  CreateDelegasiInput,
   CreateDelegasiDenganAkunInput,
   UpdateDelegasiInput,
 } from '@/modules/safari/domain/delegasi-safari.schema'
@@ -102,43 +103,6 @@ async function assertCanManageDelegasi(
     })
     throw new ApiError('FORBIDDEN', 'Anda hanya dapat mengelola delegasi panitia Anda', 403)
   }
-}
-
-export async function createDelegasiSafari(
-  repo: DelegasiRepository,
-  actor: DelegasiActor,
-  input: CreateDelegasiInput,
-): Promise<DelegasiSafariRecord> {
-  const targetUser = await repo.findUserById(input.userId)
-  if (!targetUser) {
-    throw new ApiError('NOT_FOUND', 'User tidak ditemukan', 404)
-  }
-  if (targetUser.deletedAt) {
-    throw new ApiError('VALIDATION_ERROR', 'User sudah tidak aktif', 422)
-  }
-  if (targetUser.role !== 'DELEGASI_SAFARI_DAERAH') {
-    throw new ApiError('VALIDATION_ERROR', 'User harus berrole DELEGASI_SAFARI_DAERAH', 422)
-  }
-  const existingDelegasi = await repo.findActiveDelegasiByUserId(input.userId)
-  if (existingDelegasi) {
-    throw new ApiError('CONFLICT', 'Akun sudah menjadi delegasi', 409)
-  }
-
-  const panitia = await resolvePanitia(repo, actor, input.panitiaSafariDaerahId)
-  const { panitiaSafariDaerahId: _client, ...rest } = input
-  void _client
-  return repo.createDelegasiSafari(
-    {
-      ...rest,
-      panitiaSafariDaerahId: panitia.id,
-      unitId: panitia.unitId,
-      createdById: actor.userId,
-    },
-    auditFor(actor, 'DELEGASI_SAFARI_CREATED', {
-      panitiaSafariDaerahId: panitia.id,
-      userId: input.userId,
-    }),
-  )
 }
 
 /** Kata sandi sementara acak (>=8 karakter, base64url); hanya ditampilkan sekali oleh action. */
@@ -289,11 +253,25 @@ export async function getDelegasiSafari(
 
 export async function listDelegasiSafari(
   repo: DelegasiRepository,
-  filter: { panitiaSafariDaerahId?: string; status?: string; page: number; limit: number },
-): Promise<{ rows: DelegasiSafariRecord[]; total: number }> {
+  filter: DelegasiSafariListFilter,
+): Promise<{ rows: DelegasiSafariListRow[]; total: number }> {
   return repo.listDelegasiSafari(filter)
 }
 
-export async function listKandidatUserDelegasi(repo: DelegasiRepository) {
-  return repo.listKandidatUserDelegasi()
+/**
+ * Satu baris delegasi untuk form ubah, dibaca langsung dengan id (bukan dari daftar
+ * terpaginasi yang sedang tampil) dan hanya bila aktor berhak mengelola: pengelola
+ * semua, panitia hanya delegasi panitianya.
+ */
+export async function getDelegasiSafariUntukEdit(
+  repo: DelegasiRepository,
+  actor: DelegasiActor,
+  id: string,
+): Promise<DelegasiSafariListRow> {
+  const row = await repo.findDelegasiSafariById(id)
+  if (!row || row.deletedAt) {
+    throw new ApiError('NOT_FOUND', 'Delegasi tidak ditemukan', 404)
+  }
+  await assertCanManageDelegasi(repo, actor, row)
+  return row
 }
