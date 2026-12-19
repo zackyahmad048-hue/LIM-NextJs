@@ -17,11 +17,11 @@ import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/l
 import { getUserPanitia } from '@/modules/safari/presentation/queries/get-user-panitia.query'
 import { DelegasiAkunForm } from '@/modules/safari/presentation/components/delegasi-akun-form'
 import { AlamatBerjenjang } from '@/modules/safari/presentation/components/alamat-berjenjang'
-import { YaTidakState } from '@/modules/safari/presentation/components/ya-tidak-state'
+import { KelasBagianFields, PondokFields } from '@/modules/safari/presentation/components/delegasi-profil-fields'
 import { ResetSandiDelegasiButton } from '@/modules/safari/presentation/components/reset-sandi-delegasi-button'
 import { updateDelegasiAction } from '@/modules/safari/presentation/actions/update-delegasi.action'
 import { softDeleteDelegasiAction } from '@/modules/safari/presentation/actions/soft-delete-delegasi.action'
-import { UNIT_PONDOK_OPTIONS } from '@/modules/safari/domain/delegasi-safari.schema'
+import { KELAS_DELEGASI_OPTIONS, labelKategoriDelegasi } from '@/modules/safari/domain/delegasi-safari.schema'
 import { statusAkunDelegasi } from '@/modules/safari/domain/delegasi-safari.status'
 import type { DelegasiSafariListRow } from '@/modules/safari/domain/delegasi-safari.repository'
 
@@ -134,51 +134,24 @@ export default async function SafariDelegasiPage({
               <p className="mb-4 text-xs text-muted-foreground">{LEGEND_WAJIB}</p>
               <FormSection title="Data delegasi" help="Identitas, pondok, dan tempat dakwah delegasi.">
               <div className="grid gap-4 sm:grid-cols-2">
-                <FormField label="Nama lengkap" name="namaLengkap" required><input name="namaLengkap" required defaultValue={editing.namaLengkap} className={inputClass} /></FormField>
-                <FormField label="No HP" name="noHp" required><input name="noHp" required defaultValue={editing.noHp} className={inputClass} /></FormField>
-                <FormField label="Asal daerah (kota/kabupaten)" name="asalDaerah" required><input name="asalDaerah" required defaultValue={editing.asalDaerah ?? ''} className={inputClass} /></FormField>
-                <FormField label="Asal pondok" name="asalPondok"><input name="asalPondok" defaultValue={editing.asalPondok ?? ''} className={inputClass} /></FormField>
                 {manager && (
-                  <FormField label="Panitia" name="panitiaSafariDaerahId">
+                  <FormField label="Panitia Safari Daerah" name="panitiaSafariDaerahId">
                     <select name="panitiaSafariDaerahId" defaultValue={editing.panitiaSafariDaerahId ?? ''} className={inputClass}>
                       <option value="">Tetap</option>
                       {opsiPanitia.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
                     </select>
                   </FormField>
                 )}
-                <FormField label="Jenis pondok" name="jenisPondok" required>
-                  <select name="jenisPondok" required defaultValue={editing.jenisPondok ?? ''} className={inputClass}>
-                    <option value="">Pilih</option>
-                    <option value="INDUK">Induk</option>
-                    <option value="UNIT">Unit</option>
-                  </select>
-                </FormField>
-                <FormField label="Himpunan pelajar (wajib diisi jika pondok induk)" name="himpunanPelajar">
-                  <input name="himpunanPelajar" defaultValue={editing.himpunanPelajar ?? ''} className={inputClass} />
-                </FormField>
-                <FormField label="Unit pondok (wajib diisi jika pondok unit)" name="unitPondok">
-                  <select name="unitPondok" defaultValue={editing.unitPondok ?? ''} className={inputClass}>
-                    <option value="">Pilih unit pondok</option>
-                    {UNIT_PONDOK_OPTIONS.map((u) => <option key={u} value={u}>{u}</option>)}
-                  </select>
-                </FormField>
-                <FormField label="Kategori" name="kategoriDelegasi">
-                  <select name="kategoriDelegasi" defaultValue={editing.kategoriDelegasi ?? ''} className={inputClass}>
-                    <option value="">Pilih kategori</option>
-                    <option value="WAJIB">Wajib</option>
-                    <option value="NORMAL">Normal</option>
-                    <option value="QODLO">Qodlo</option>
-                  </select>
-                </FormField>
-                <YaTidakState
-                  name="sertifikasiAlQuran"
-                  label="Sertifikasi Al-Quran"
-                  defaultValue={editing.sertifikasiAlQuran}
-                />
+                <FormField label="Nama lengkap" name="namaLengkap" required><input name="namaLengkap" required defaultValue={editing.namaLengkap} className={inputClass} /></FormField>
+                <FormField label="Asal daerah (kota/kabupaten)" name="asalDaerah" required><input name="asalDaerah" required defaultValue={editing.asalDaerah ?? ''} className={inputClass} /></FormField>
+                <PondokFields defaultJenis={editing.jenisPondok} defaultHimpunan={editing.himpunanPelajar ?? ''} defaultUnit={editing.unitPondok ?? ''} />
                 <FormField label="Kamar" name="kamar" required><input name="kamar" required defaultValue={editing.kamar ?? ''} className={inputClass} placeholder="Contoh: A12" /></FormField>
+                <KelasBagianFields defaultKelas={editing.kelas} defaultBagian={editing.bagian} />
+                <FormField label="Status" name="statusDelegasi">
+                  <p className="w-full rounded-md border bg-muted/50 px-3 py-2">{labelKategoriDelegasi(editing.kategoriDelegasi)}</p>
+                </FormField>
                 <FormField label="Titik mukim" name="titikMukim" required><input name="titikMukim" required defaultValue={editing.titikMukim ?? ''} className={inputClass} /></FormField>
                 <FormField label="Titik dakwah" name="titikDakwah" required><input name="titikDakwah" required defaultValue={editing.titikDakwah ?? ''} className={inputClass} /></FormField>
-                <FormField label="Nama mediator" name="namaMediator" required><input name="namaMediator" required defaultValue={editing.namaMediator ?? ''} className={inputClass} /></FormField>
                 <FormField label="Dusun" name="dusun" required><input name="dusun" required defaultValue={editing.dusun ?? ''} className={inputClass} /></FormField>
                 <FormField label="RT/RW" name="rtRw" required><input name="rtRw" required defaultValue={editing.rtRw ?? ''} className={inputClass} placeholder="Contoh: RT 02 / RW 05" /></FormField>
                 <AlamatBerjenjang
@@ -186,6 +159,8 @@ export default async function SafariDelegasiPage({
                   defaultKecamatan={editing.kecamatan ?? ''}
                   defaultDesaKelurahan={editing.desa ?? ''}
                 />
+                <FormField label="Nama mediator" name="namaMediator" required><input name="namaMediator" required defaultValue={editing.namaMediator ?? ''} className={inputClass} /></FormField>
+                <FormField label="No HP" name="noHp" required><input name="noHp" required defaultValue={editing.noHp} className={inputClass} /></FormField>
               </div>
               </FormSection>
             </ActionForm>
@@ -234,9 +209,29 @@ export default async function SafariDelegasiPage({
             </select>
           </label>
           <label className="space-y-1 text-sm">
-            <span className="block">Status</span>
+            <span className="block">Kelas</span>
+            <select name="kelas" defaultValue={filter.kelas ?? ''} className={inputClass}>
+              <option value="">Semua kelas</option>
+              {KELAS_DELEGASI_OPTIONS.map((k) => (
+                <option key={k} value={k}>
+                  {k}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="space-y-1 text-sm">
+            <span className="block">Status delegasi</span>
+            <select name="kategori" defaultValue={filter.kategori ?? ''} className={inputClass}>
+              <option value="">Semua status delegasi</option>
+              <option value="WAJIB">Wajib</option>
+              <option value="NORMAL">Non-Wajib</option>
+              <option value="QODLO">Qodlo</option>
+            </select>
+          </label>
+          <label className="space-y-1 text-sm">
+            <span className="block">Status akun</span>
             <select name="status" defaultValue={filter.status} className={inputClass}>
-              <option value="semua">Semua status</option>
+              <option value="semua">Semua status akun</option>
               <option value="aktif">Aktif</option>
               <option value="nonaktif">Nonaktif</option>
             </select>
@@ -265,6 +260,9 @@ export default async function SafariDelegasiPage({
                   <th className="p-3">Asal daerah</th>
                   <th className="p-3">Jenis pondok</th>
                   <th className="p-3">Kamar</th>
+                  <th className="p-3">Kelas</th>
+                  <th className="p-3">Bagian</th>
+                  <th className="p-3">Status</th>
                   <th className="p-3">Status akun</th>
                   <th className="p-3">Dibuat pada</th>
                   <th className="p-3">Aksi</th>
@@ -282,6 +280,9 @@ export default async function SafariDelegasiPage({
                       <td className="p-3">{d.asalDaerah ?? '—'}</td>
                       <td className="p-3">{labelJenisPondok(d)}</td>
                       <td className="p-3">{d.kamar ?? '—'}</td>
+                      <td className="p-3">{d.kelas ?? '—'}</td>
+                      <td className="p-3">{d.bagian ?? '—'}</td>
+                      <td className="p-3">{labelKategoriDelegasi(d.kategoriDelegasi)}</td>
                       <td className="p-3">
                         <span
                           className={

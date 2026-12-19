@@ -6,7 +6,7 @@ import { FormSection, LEGEND_WAJIB } from '@/components/forms/form-section'
 import { Separator } from '@/components/ui/separator'
 import { FieldError } from '@/components/forms/action-form'
 import { createDelegasiDenganAkunAction } from '../actions/create-delegasi.action'
-import { UNIT_PONDOK_OPTIONS } from '@/modules/safari/domain/delegasi-safari.schema'
+import { KelasBagianFields, PondokFields } from './delegasi-profil-fields'
 import { AlamatBerjenjang } from './alamat-berjenjang'
 import type { ActionResult } from '@/types/api'
 
@@ -79,42 +79,16 @@ export function DelegasiAkunForm({
           <input name="namaLengkap" required className={inputClass} />
           <FieldError errors={state.errors} name="namaLengkap" />
         </FormField>
-        <FormField label="No HP" name="noHp" required>
-          <input name="noHp" required className={inputClass} />
-          <FieldError errors={state.errors} name="noHp" />
-        </FormField>
         <FormField label="Asal daerah (Kota/Kabupaten)" name="asalDaerah" required>
           <input name="asalDaerah" required className={inputClass} />
           <FieldError errors={state.errors} name="asalDaerah" />
         </FormField>
-        <FormField label="Jenis pondok" name="jenisPondok">
-          <span className="flex items-center gap-4 py-2">
-            <label className="inline-flex items-center gap-2">
-              <input name="jenisPondok" type="radio" value="INDUK" required className="h-4 w-4" />
-              Induk
-            </label>
-            <label className="inline-flex items-center gap-2">
-              <input name="jenisPondok" type="radio" value="UNIT" className="h-4 w-4" />
-              Unit
-            </label>
-          </span>
-          <FieldError errors={state.errors} name="jenisPondok" />
-        </FormField>
-        <FormField label="Himpunan pelajar (wajib diisi jika pondok induk)" name="himpunanPelajar">
-          <input name="himpunanPelajar" className={inputClass} />
-          <FieldError errors={state.errors} name="himpunanPelajar" />
-        </FormField>
-        <FormField label="Unit pondok (wajib diisi jika pondok unit)" name="unitPondok">
-          <select name="unitPondok" defaultValue="" className={inputClass}>
-            <option value="">Pilih unit pondok</option>
-            {UNIT_PONDOK_OPTIONS.map((u) => <option key={u} value={u}>{u}</option>)}
-          </select>
-          <FieldError errors={state.errors} name="unitPondok" />
-        </FormField>
+        <PondokFields errors={state.errors} />
         <FormField label="Kamar" name="kamar" required>
           <input name="kamar" required className={inputClass} placeholder="Contoh: A12" />
           <FieldError errors={state.errors} name="kamar" />
         </FormField>
+        <KelasBagianFields errors={state.errors} />
         <FormField label="Titik mukim" name="titikMukim" required>
           <input name="titikMukim" required className={inputClass} />
           <FieldError errors={state.errors} name="titikMukim" />
@@ -122,10 +96,6 @@ export function DelegasiAkunForm({
         <FormField label="Titik dakwah" name="titikDakwah" required>
           <input name="titikDakwah" required className={inputClass} />
           <FieldError errors={state.errors} name="titikDakwah" />
-        </FormField>
-        <FormField label="Nama mediator" name="namaMediator" required>
-          <input name="namaMediator" required className={inputClass} />
-          <FieldError errors={state.errors} name="namaMediator" />
         </FormField>
         <FormField label="Dusun" name="dusun" required>
           <input name="dusun" required className={inputClass} />
@@ -136,6 +106,14 @@ export function DelegasiAkunForm({
           <FieldError errors={state.errors} name="rtRw" />
         </FormField>
         <AlamatBerjenjang errors={state.errors} />
+        <FormField label="Nama mediator" name="namaMediator" required>
+          <input name="namaMediator" required className={inputClass} />
+          <FieldError errors={state.errors} name="namaMediator" />
+        </FormField>
+        <FormField label="No HP" name="noHp" required>
+          <input name="noHp" required className={inputClass} />
+          <FieldError errors={state.errors} name="noHp" />
+        </FormField>
       </div>
       </FormSection>
       </div>

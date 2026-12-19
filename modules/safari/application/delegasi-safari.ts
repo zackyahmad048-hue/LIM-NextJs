@@ -12,6 +12,7 @@ import type {
   DelegasiSafariRecord,
   HasilAkunDelegasi,
 } from '@/modules/safari/domain/delegasi-safari.repository'
+import { statusDariKelas } from '@/modules/safari/domain/delegasi-safari.schema'
 import type {
   CreateDelegasiDenganAkunInput,
   UpdateDelegasiInput,
@@ -129,6 +130,8 @@ export async function buatDelegasiDenganAkun(
       akun: { email, nama: profilDelegasi.namaLengkap, password: temporaryPassword },
       delegasi: {
         ...profilDelegasi,
+        // Status dihitung server dari Kelas, bukan isian manual.
+        kategoriDelegasi: statusDariKelas(profilDelegasi.kelas),
         panitiaSafariDaerahId: panitia.id,
         unitId: panitia.unitId,
         createdById: actor.userId,
@@ -207,6 +210,8 @@ export async function updateDelegasiSafari(
     id,
     {
       ...rest,
+      // Status mengikuti Kelas terbaru.
+      kategoriDelegasi: statusDariKelas(rest.kelas),
       ...(panitiaSafariDaerahId ? { panitiaSafariDaerahId } : {}),
       ...(unitId ? { unitId } : {}),
     },

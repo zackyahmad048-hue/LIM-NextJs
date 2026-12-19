@@ -23,6 +23,8 @@ export interface DelegasiSafariRecord {
   himpunanPelajar: string | null
   unitPondok: string | null
   kamar: string | null
+  kelas: string | null
+  bagian: string | null
   dusun: string | null
   rtRw: string | null
   desa: string | null
@@ -94,6 +96,8 @@ export interface CreateDelegasiData {
   himpunanPelajar?: string
   unitPondok?: string
   kamar?: string
+  kelas?: string
+  bagian?: string
   titikMukim?: string
   titikDakwah?: string
   dusun?: string
@@ -117,6 +121,8 @@ export interface UpdateDelegasiData {
   himpunanPelajar?: string
   unitPondok?: string
   kamar?: string
+  kelas?: string
+  bagian?: string
   titikMukim?: string
   titikDakwah?: string
   dusun?: string
@@ -182,6 +188,8 @@ export interface DelegasiSafariListFilter {
   q?: string
   panitiaSafariDaerahId?: string
   jenisPondok?: 'INDUK' | 'UNIT'
+  kelas?: string
+  kategoriDelegasi?: 'WAJIB' | 'NORMAL' | 'QODLO'
   status?: 'aktif' | 'nonaktif' | 'semua'
   page: number
   limit: number

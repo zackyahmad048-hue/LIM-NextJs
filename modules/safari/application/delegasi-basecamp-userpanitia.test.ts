@@ -69,7 +69,7 @@ function delegasiRepo() {
       unitId, namaLengkap: 'Delegasi', noHp: '0812000000', asalPondok: null,
       status: 'AKTIF', alasanGugur: null, kategoriDelegasi: 'NORMAL', sertifikasiAlQuran: false,
       panitiaSafariDaerahId, createdById: 'panitia-user', deletedAt: null,
-      asalDaerah: null, jenisPondok: null, himpunanPelajar: null, unitPondok: null, kamar: null,
+      asalDaerah: null, jenisPondok: null, himpunanPelajar: null, unitPondok: null, kamar: null, kelas: null, bagian: null,
       dusun: null, rtRw: null, desa: null, kecamatan: null, kabupatenKota: null, namaMediator: null,
       createdAt: new Date(), updatedAt: new Date(),
     } as DelegasiSafariRecord
@@ -86,6 +86,7 @@ const profil = {
   jenisPondok: 'INDUK' as const,
   himpunanPelajar: 'Himpunan Pelajar Surabaya',
   kamar: 'A1',
+  kelas: "Ma'had Aly Semester IV" as const,
   titikMukim: 'Rumah Pak RT',
   titikDakwah: 'Masjid Jami',
   dusun: 'Dusun 1',

@@ -1122,6 +1122,8 @@ model DelegasiSafari {
   himpunanPelajar       String?
   unitPondok            String?
   kamar                 String?
+  kelas                 String?
+  bagian                String?
   dusun                 String?
   rtRw                  String?
   desa                  String?
@@ -1157,6 +1159,7 @@ model DelegasiSafari {
   @@index([status])
   @@index([panitiaSafariDaerahId])
   @@index([deletedAt])
+  @@index([kelas])
 }
 
 model JurnalHarianSafari {

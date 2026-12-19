@@ -1,8 +1,6 @@
 // modules/safari/domain/delegasi-safari.schema.ts
 import { z } from 'zod'
-import { cuidOpsional, enumOpsional } from './schema-helpers'
-
-const teksDelegasiOpsional = z.string().trim().max(200).optional().or(z.literal('').transform(() => undefined))
+import { cuidOpsional } from './schema-helpers'
 
 const teksUpperOpsional = z
   .string()
@@ -34,6 +32,42 @@ const unitPondokOpsional = z
   .optional()
   .or(z.literal('').transform(() => undefined))
 
+/** Pilihan Kelas delegasi (disimpan sebagai teks tervalidasi). */
+export const KELAS_DELEGASI_OPTIONS = [
+  "Ma'had Aly Semester II",
+  "Ma'had Aly Semester IV",
+  "Ma'had Aly Semester VI",
+  'III Aliyah',
+  'II Aliyah',
+  'I Aliyah',
+  'III Tsanawiyah',
+  'II Tsanawiyah',
+  'I Tsanawiyah',
+  'Ibtidaiyah',
+  'Lainnya',
+] as const
+
+export type KelasDelegasi = (typeof KELAS_DELEGASI_OPTIONS)[number]
+export type KategoriDelegasi = 'WAJIB' | 'NORMAL' | 'QODLO'
+
+/**
+ * Status delegasi dihitung server dari Kelas (bukan pilihan manual):
+ * Semester IV wajib; Semester VI dan Lainnya qodlo; sisanya non-wajib
+ * (nilai DB tetap NORMAL).
+ */
+export function statusDariKelas(kelas: string | null | undefined): KategoriDelegasi {
+  if (kelas === "Ma'had Aly Semester IV") return 'WAJIB'
+  if (kelas === "Ma'had Aly Semester VI" || kelas === 'Lainnya') return 'QODLO'
+  return 'NORMAL'
+}
+
+/** Label UI status delegasi; NORMAL tampil sebagai "Non-Wajib" di semua tempat. */
+export function labelKategoriDelegasi(kategori: string | null | undefined): string {
+  if (kategori === 'WAJIB') return 'Wajib'
+  if (kategori === 'QODLO') return 'Qodlo'
+  return 'Non-Wajib'
+}
+
 /** ADR-019: teks profil wajib (isi create dan update). */
 const teksWajib = (label: string, maks = 200) =>
   z.string().trim().min(1, `${label} wajib diisi`).max(maks, `${label} maksimal ${maks} karakter`)
@@ -51,7 +85,16 @@ const profilDelegasi = {
     .trim()
     .min(1, 'Kamar wajib diisi')
     .max(200, 'Kamar maksimal 200 karakter')
+    .refine((v) => /\d/.test(v), 'Kamar wajib berisi angka')
     .transform((v) => v.toUpperCase()),
+  kelas: z.enum(KELAS_DELEGASI_OPTIONS, { message: 'Kelas wajib diisi' }),
+  bagian: z
+    .string()
+    .trim()
+    .max(200)
+    .optional()
+    .transform((v) => v || undefined)
+    .optional(),
   titikMukim: teksWajib('Titik mukim'),
   titikDakwah: teksWajib('Titik dakwah'),
   dusun: teksWajib('Dusun'),
@@ -65,21 +108,27 @@ const profilDelegasi = {
 const dasarDelegasi = z.object({
   ...profilDelegasi,
   noHp: z.string().trim().min(5, 'No HP wajib diisi').max(30, 'No HP maksimal 30 karakter'),
-  asalPondok: teksDelegasiOpsional,
   // ADR-019 PR-6c-2: kepemilikan panitia + profil pendaftaran (dari fresh).
   panitiaSafariDaerahId: cuidOpsional,
-  kategoriDelegasi: enumOpsional('WAJIB', 'NORMAL', 'QODLO'),
-  sertifikasiAlQuran: z.boolean().optional(),
   himpunanPelajar: teksUpperOpsional,
   unitPondok: unitPondokOpsional,
 })
 
-const wajibIsiPondok = (val: { jenisPondok?: 'INDUK' | 'UNIT'; himpunanPelajar?: string; unitPondok?: string }, ctx: z.RefinementCtx) => {
+const wajibIsiPondok = (
+  val: { jenisPondok?: 'INDUK' | 'UNIT'; himpunanPelajar?: string; unitPondok?: string },
+  ctx: z.RefinementCtx,
+) => {
   if (val.jenisPondok === 'INDUK' && !val.himpunanPelajar) {
     ctx.addIssue({ code: 'custom', path: ['himpunanPelajar'], message: 'Himpunan pelajar wajib diisi untuk pondok induk' })
   }
+  if (val.jenisPondok === 'INDUK' && val.unitPondok) {
+    ctx.addIssue({ code: 'custom', path: ['unitPondok'], message: 'Unit pondok harus kosong untuk pondok induk' })
+  }
   if (val.jenisPondok === 'UNIT' && !val.unitPondok) {
     ctx.addIssue({ code: 'custom', path: ['unitPondok'], message: 'Unit pondok wajib diisi untuk pondok unit' })
+  }
+  if (val.jenisPondok === 'UNIT' && val.himpunanPelajar) {
+    ctx.addIssue({ code: 'custom', path: ['himpunanPelajar'], message: 'Himpunan pelajar harus kosong untuk pondok unit' })
   }
 }
 
@@ -130,10 +179,7 @@ export const updateDelegasiSchema = z
   .object({
     ...profilDelegasi,
     noHp: z.string().trim().min(5).max(30).optional(),
-    asalPondok: teksDelegasiOpsional,
     panitiaSafariDaerahId: cuidOpsional,
-    kategoriDelegasi: enumOpsional('WAJIB', 'NORMAL', 'QODLO'),
-    sertifikasiAlQuran: z.boolean().optional(),
     himpunanPelajar: teksUpperOpsional,
     unitPondok: unitPondokOpsional,
   })

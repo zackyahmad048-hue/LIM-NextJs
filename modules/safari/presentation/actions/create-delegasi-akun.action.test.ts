@@ -24,6 +24,7 @@ const profil: Record<string, string> = {
   jenisPondok: 'INDUK',
   himpunanPelajar: 'Himpunan Pelajar Surabaya',
   kamar: 'A1',
+  kelas: "Ma'had Aly Semester IV" as const,
   titikMukim: 'Rumah Pak RT',
   titikDakwah: 'Masjid Jami',
   dusun: 'Dusun 1',
