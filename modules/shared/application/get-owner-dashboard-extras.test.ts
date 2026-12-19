@@ -6,6 +6,7 @@ const mockTx = {
   periodeKhidmat: { findFirst: vi.fn() },
   organizationalAccount: { count: vi.fn() },
   unitOrganisasi: { count: vi.fn() },
+  user: { count: vi.fn() },
 }
 
 vi.mock('@/lib/prisma', () => ({
@@ -27,6 +28,7 @@ describe('getOwnerDashboardExtras', () => {
     })
     mockTx.organizationalAccount.count.mockResolvedValue(30)
     mockTx.unitOrganisasi.count.mockResolvedValue(9)
+    mockTx.user.count.mockResolvedValueOnce(5).mockResolvedValueOnce(3)
 
     const { getOwnerDashboardExtras } = await import('./get-owner-dashboard-extras')
     const result = await getOwnerDashboardExtras()
@@ -34,6 +36,8 @@ describe('getOwnerDashboardExtras', () => {
     expect(result).toEqual({
       pesertaWajibKhidmah: 12,
       pengajarPesantren: 7,
+      akunBaru7Hari: 5,
+      akunNonaktif: 3,
       kepengurusan: {
         periodeAktif: '1447-1448 H',
         periodeTahun: '2025–2026',
@@ -49,6 +53,7 @@ describe('getOwnerDashboardExtras', () => {
     mockTx.periodeKhidmat.findFirst.mockResolvedValue(null)
     mockTx.organizationalAccount.count.mockResolvedValue(0)
     mockTx.unitOrganisasi.count.mockResolvedValue(0)
+    mockTx.user.count.mockResolvedValue(0)
 
     const { getOwnerDashboardExtras } = await import('./get-owner-dashboard-extras')
     const result = await getOwnerDashboardExtras()
