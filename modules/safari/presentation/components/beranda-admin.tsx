@@ -25,7 +25,7 @@ export async function BlokKartuAdmin({ actor, session }: BlokProps) {
     { label: 'Panitia Safari Daerah', nilai: `${data.jumlahPanitia} panitia` },
     { label: 'Delegasi aktif', nilai: `${data.delegasiAktif} orang` },
     { label: 'Jurnal hari ini', nilai: `${data.jurnalHariIni} terkirim` },
-    { label: 'Laporan terkirim', nilai: `${data.laporanTerkirim} laporan` },
+    { label: 'Laporan lengkap', nilai: `${data.panitiaLaporanLengkap} dari ${data.jumlahPanitia} panitia` },
   ]
   return (
     <FormSection title="Safari Ramadan hari ini">
@@ -43,7 +43,7 @@ export async function BlokKartuAdmin({ actor, session }: BlokProps) {
 
 export async function BlokPerluPerhatian({ actor, session }: BlokProps) {
   const data = await runWithSessionTenant(session, () => getBerandaAdminSafariPage(actor))
-  const kosong = data.belumMengisiHariIni.length === 0 && data.panitiaBelumKirimLaporan.length === 0
+  const kosong = data.belumMengisiHariIni.length === 0 && data.panitiaBelumLengkap.length === 0
   return (
     <FormSection title="Perlu perhatian">
       {kosong ? (
@@ -62,13 +62,13 @@ export async function BlokPerluPerhatian({ actor, session }: BlokProps) {
               </ul>
             </div>
           )}
-          {data.panitiaBelumKirimLaporan.length > 0 && (
+          {data.panitiaBelumLengkap.length > 0 && (
             <div>
-              <p className="font-medium">Panitia yang laporannya belum terkirim</p>
+              <p className="font-medium">Panitia yang laporannya belum lengkap</p>
               <ul className="mt-1 space-y-1">
-                {data.panitiaBelumKirimLaporan.slice(0, 5).map((p) => (
+                {data.panitiaBelumLengkap.slice(0, 5).map((p) => (
                   <li key={p.id} className="rounded-md border px-3 py-2">
-                    {p.label}
+                    {p.label} — Laporan {p.kurang.join(', ')} belum terkirim
                   </li>
                 ))}
               </ul>

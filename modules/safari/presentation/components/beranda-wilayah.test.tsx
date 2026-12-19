@@ -52,7 +52,7 @@ describe('BerandaWilayah', () => {
       delegasiAktif: 0,
       jurnalHariIni: 0,
       persenJurnalHariIni: 0,
-      panitiaLaporanTerkirim: 0,
+      panitiaLaporanLengkap: 0,
       perluDibantu: [],
     })
     const { container, root } = await mount(<BerandaWilayah actor={AKTOR} session={SESI} gregorian="Jumat" />)
@@ -66,7 +66,7 @@ describe('BerandaWilayah', () => {
       delegasiAktif: 4,
       jurnalHariIni: 4,
       persenJurnalHariIni: 100,
-      panitiaLaporanTerkirim: 2,
+      panitiaLaporanLengkap: 2,
       perluDibantu: [],
     })
     const { container, root } = await mount(<BerandaWilayah actor={AKTOR} session={SESI} gregorian="Jumat" />)

@@ -171,33 +171,56 @@ export interface BerandaWilayahData {
   delegasiAktif: number
   jurnalHariIni: number
   persenJurnalHariIni: number
-  panitiaLaporanTerkirim: number
-  /** Panitia yang perlu dibantu: belum mengisi terbanyak / laporan belum terkirim. */
-  perluDibantu: { panitiaId: string; label: string; belumMengisi: number; laporanTerkirim: boolean }[]
+  /** Panitia yang kelima laporannya (I-V) sudah DIKIRIM semua. */
+  panitiaLaporanLengkap: number
+  perluDibantu: {
+    panitiaId: string
+    label: string
+    belumMengisi: number
+    /** Jenis laporan yang masih kurang (kosong = lengkap). */
+    laporanKurang: JenisLaporanSafari[]
+  }[]
 }
 
 export interface BerandaAdminData {
   jumlahPanitia: number
   delegasiAktif: number
   jurnalHariIni: number
-  laporanTerkirim: number
+  /** Panitia yang kelima laporannya (I-V) sudah DIKIRIM semua. */
+  panitiaLaporanLengkap: number
   belumMengisiHariIni: { delegasiId: string; namaLengkap: string }[]
-  panitiaBelumKirimLaporan: PanitiaScopeRingkas[]
+  panitiaBelumLengkap: (PanitiaScopeRingkas & { kurang: JenisLaporanSafari[] })[]
 }
 
 function kunciTanggal(d: Date): string {
   return normalisasiTanggalUtc(d).toISOString().slice(0, 10)
 }
 
-async function panitiaIdsLaporanTerkirim(
+/**
+ * Jenis laporan yang masih kurang per panitia, dari agregat groupBy repo.
+ * Satu definisi di semua beranda: panitia SELESAI hanya bila I-V semua DIKIRIM.
+ */
+async function laporanKurangPerPanitia(
   laporanRepo: LaporanSafariRepository,
-): Promise<Set<string>> {
-  const lists = await Promise.all(
-    JENIS_LAPORAN_SAFARI.map((jenis) => laporanRepo.list(jenis, { status: 'DIKIRIM', page: 1, limit: 1000 })),
+): Promise<Map<string, JenisLaporanSafari[]>> {
+  const ringkasan = await laporanRepo.ringkasanTerkirimPerPanitia()
+  const terkirim = new Map<string, Set<JenisLaporanSafari>>()
+  for (const r of ringkasan) {
+    if (r.jumlah <= 0) continue
+    const set = terkirim.get(r.panitiaSafariDaerahId) ?? new Set<JenisLaporanSafari>()
+    set.add(r.jenis)
+    terkirim.set(r.panitiaSafariDaerahId, set)
+  }
+  return new Map(
+    [...terkirim.keys()].map((id) => [id, JENIS_LAPORAN_SAFARI.filter((j) => !terkirim.get(id)!.has(j))]),
   )
-  const ids = new Set<string>()
-  for (const l of lists) for (const r of l.rows) ids.add(r.panitiaSafariDaerahId)
-  return ids
+}
+
+function kurangLaporan(
+  kurangMap: Map<string, JenisLaporanSafari[]>,
+  panitiaId: string,
+): JenisLaporanSafari[] {
+  return kurangMap.get(panitiaId) ?? [...JENIS_LAPORAN_SAFARI]
 }
 
 export async function getBerandaWilayah(
@@ -208,9 +231,9 @@ export async function getBerandaWilayah(
 ): Promise<BerandaWilayahData> {
   const hariIni = hariIniWibUtc(instant)
   const kunci = kunciTanggal(hariIni)
-  const [roster, terkirimIds] = await Promise.all([
+  const [roster, kurangMap] = await Promise.all([
     jurnalRepo.listRoster({ dari: hariIni, sampai: hariIni }),
-    panitiaIdsLaporanTerkirim(laporanRepo),
+    laporanKurangPerPanitia(laporanRepo),
   ])
 
   const delegasiAktif = roster.length
@@ -227,9 +250,9 @@ export async function getBerandaWilayah(
       panitiaId: p.id,
       label: p.label,
       belumMengisi: perPanitia.get(p.id) ?? 0,
-      laporanTerkirim: terkirimIds.has(p.id),
+      laporanKurang: kurangLaporan(kurangMap, p.id),
     }))
-    .filter((p) => p.belumMengisi > 0 || !p.laporanTerkirim)
+    .filter((p) => p.belumMengisi > 0 || p.laporanKurang.length > 0)
     .sort((a, b) => b.belumMengisi - a.belumMengisi)
     .slice(0, 5)
 
@@ -238,7 +261,7 @@ export async function getBerandaWilayah(
     delegasiAktif,
     jurnalHariIni,
     persenJurnalHariIni: delegasiAktif === 0 ? 0 : Math.round((jurnalHariIni / delegasiAktif) * 100),
-    panitiaLaporanTerkirim: panitiaScope.filter((p) => terkirimIds.has(p.id)).length,
+    panitiaLaporanLengkap: panitiaScope.filter((p) => kurangLaporan(kurangMap, p.id).length === 0).length,
     perluDibantu,
   }
 }
@@ -251,20 +274,23 @@ export async function getBerandaAdminSafari(
   instant: Date = new Date(),
 ): Promise<BerandaAdminData> {
   const hariIni = hariIniWibUtc(instant)
-  const [aktif, jurnal, belum, terkirimIds, laporanLists] = await Promise.all([
+  const [aktif, jurnal, belum, kurangMap] = await Promise.all([
     delegasiRepo.listDelegasiSafari({ status: 'aktif', page: 1, limit: 1 }),
     jurnalRepo.list({ dari: hariIni, sampai: hariIni, page: 1, limit: 1 }),
     jurnalRepo.listBelumMengisi(hariIni),
-    panitiaIdsLaporanTerkirim(laporanRepo),
-    Promise.all(JENIS_LAPORAN_SAFARI.map((jenis) => laporanRepo.list(jenis, { status: 'DIKIRIM', page: 1, limit: 1 }))),
+    laporanKurangPerPanitia(laporanRepo),
   ])
+
+  const panitiaBelumLengkap = panitiaScope
+    .map((p) => ({ ...p, kurang: kurangLaporan(kurangMap, p.id) }))
+    .filter((p) => p.kurang.length > 0)
 
   return {
     jumlahPanitia: panitiaScope.length,
     delegasiAktif: aktif.total,
     jurnalHariIni: jurnal.total,
-    laporanTerkirim: laporanLists.reduce((n, l) => n + l.total, 0),
+    panitiaLaporanLengkap: panitiaScope.length - panitiaBelumLengkap.length,
     belumMengisiHariIni: belum.map((b) => ({ delegasiId: b.delegasiId, namaLengkap: b.namaLengkap })),
-    panitiaBelumKirimLaporan: panitiaScope.filter((p) => !terkirimIds.has(p.id)),
+    panitiaBelumLengkap,
   }
 }

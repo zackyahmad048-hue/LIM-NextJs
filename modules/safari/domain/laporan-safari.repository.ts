@@ -39,11 +39,20 @@ export interface PanitiaInfo {
   unitId: string | null
 }
 
+/** Agregat laporan terkirim per panitia dan jenis (sumber definisi "laporan lengkap" beranda). */
+export interface LaporanTerkirimPerPanitia {
+  panitiaSafariDaerahId: string
+  jenis: JenisLaporanSafari
+  jumlah: number
+}
+
 export interface LaporanSafariRepository {
   list(
     jenis: JenisLaporanSafari,
     filter: LaporanSafariListFilter,
   ): Promise<{ rows: LaporanSafariRow[]; total: number }>
+  /** Satu agregat groupBy per jenis (tanpa limit): jumlah laporan DIKIRIM per panitia. */
+  ringkasanTerkirimPerPanitia(): Promise<LaporanTerkirimPerPanitia[]>
   findById(jenis: JenisLaporanSafari, id: string): Promise<LaporanSafariRow | null>
   findByPanitiaPeriode(
     jenis: JenisLaporanSafari,

@@ -32,7 +32,7 @@ export async function getOwnerDashboardExtras(): Promise<OwnerDashboardExtras> {
         tx.organizationalAccount.count(),
         tx.unitOrganisasi.count(),
         tx.user.count({ where: { createdAt: { gte: tujuhHariLalu } } }),
-        tx.user.count({ where: { nonaktifAt: { not: null } } }),
+        tx.user.count({ where: { nonaktifAt: { not: null }, deletedAt: null } }),
       ]),
     )
   return {

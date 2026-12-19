@@ -134,11 +134,12 @@ describe('getBerandaWilayah', () => {
           { delegasiId: 'd4', namaLengkap: 'D', panitiaSafariDaerahId: 'pan2', jurnal: {} },
         ]),
       },
+      // pan1 sudah mengirim I, II; III-V masih kurang (sebagian terkirim).
       laporanRepo: {
-        list: vi.fn(async (jenis: string) => ({
-          rows: jenis === 'I' ? [{ panitiaSafariDaerahId: 'pan1' }] : [],
-          total: jenis === 'I' ? 1 : 0,
-        })),
+        ringkasanTerkirimPerPanitia: vi.fn(async () => [
+          { panitiaSafariDaerahId: 'pan1', jenis: 'I', jumlah: 1 },
+          { panitiaSafariDaerahId: 'pan1', jenis: 'II', jumlah: 1 },
+        ]),
       },
     }
   }
@@ -146,9 +147,25 @@ describe('getBerandaWilayah', () => {
   it('persen = jurnal hari ini / delegasi aktif; tertinggal terurut', async () => {
     const { jurnalRepo, laporanRepo } = repoWilayah()
     const hasil = await getBerandaWilayah(jurnalRepo as never, laporanRepo as never, panitiaScope, INSTANT)
-    expect(hasil).toMatchObject({ jumlahPanitia: 2, delegasiAktif: 4, jurnalHariIni: 1, persenJurnalHariIni: 25, panitiaLaporanTerkirim: 1 })
-    expect(hasil.perluDibantu[0]).toMatchObject({ panitiaId: 'pan2', belumMengisi: 2, laporanTerkirim: false })
-    expect(hasil.perluDibantu[1]).toMatchObject({ panitiaId: 'pan1', belumMengisi: 1, laporanTerkirim: true })
+    expect(hasil).toMatchObject({ jumlahPanitia: 2, delegasiAktif: 4, jurnalHariIni: 1, persenJurnalHariIni: 25 })
+    expect(hasil.perluDibantu[0]).toMatchObject({ panitiaId: 'pan2', belumMengisi: 2, laporanKurang: ['I', 'II', 'III', 'IV', 'V'] })
+    expect(hasil.perluDibantu[1]).toMatchObject({ panitiaId: 'pan1', belumMengisi: 1, laporanKurang: ['III', 'IV', 'V'] })
+  })
+
+  it('laporan lengkap = kelima jenis I-V DIKIRIM (sebagian tidak hit)', async () => {
+    const { jurnalRepo, laporanRepo } = repoWilayah()
+    laporanRepo.ringkasanTerkirimPerPanitia.mockResolvedValue([
+      { panitiaSafariDaerahId: 'pan1', jenis: 'I', jumlah: 1 },
+      { panitiaSafariDaerahId: 'pan1', jenis: 'II', jumlah: 1 },
+      { panitiaSafariDaerahId: 'pan1', jenis: 'III', jumlah: 1 },
+      { panitiaSafariDaerahId: 'pan1', jenis: 'IV', jumlah: 1 },
+      { panitiaSafariDaerahId: 'pan1', jenis: 'V', jumlah: 1 },
+    ])
+    const hasil = await getBerandaWilayah(jurnalRepo as never, laporanRepo as never, panitiaScope, INSTANT)
+    expect(hasil.panitiaLaporanLengkap).toBe(1)
+    const pan1 = hasil.perluDibantu.find((p) => p.panitiaId === 'pan1')
+    // Masih masuk daftar karena 1 delegasinya belum mengisi, tapi laporannya tidak lagi kurang.
+    expect(pan1?.laporanKurang).toEqual([])
   })
 
   it('cakupan kosong -> angka nol, bukan error', async () => {
@@ -168,10 +185,13 @@ describe('getBerandaAdminSafari', () => {
     }
     const delegasiRepo = { listDelegasiSafari: vi.fn(async () => ({ rows: [], total: 180 })) }
     const laporanRepo = {
-      list: vi.fn(async (jenis: string) => ({
-        rows: jenis === 'I' ? [{ panitiaSafariDaerahId: 'pan1' }] : [],
-        total: jenis === 'I' ? 4 : 0,
-      })),
+      ringkasanTerkirimPerPanitia: vi.fn(async () => [
+        { panitiaSafariDaerahId: 'pan1', jenis: 'I', jumlah: 4 },
+        { panitiaSafariDaerahId: 'pan1', jenis: 'II', jumlah: 4 },
+        { panitiaSafariDaerahId: 'pan1', jenis: 'III', jumlah: 4 },
+        { panitiaSafariDaerahId: 'pan1', jenis: 'IV', jumlah: 4 },
+        { panitiaSafariDaerahId: 'pan1', jenis: 'V', jumlah: 4 },
+      ]),
     }
     void hariIni
     const hasil = await getBerandaAdminSafari(
@@ -184,8 +204,8 @@ describe('getBerandaAdminSafari', () => {
       ],
       INSTANT,
     )
-    expect(hasil).toMatchObject({ jumlahPanitia: 2, delegasiAktif: 180, jurnalHariIni: 31, laporanTerkirim: 4 })
+    expect(hasil).toMatchObject({ jumlahPanitia: 2, delegasiAktif: 180, jurnalHariIni: 31, panitiaLaporanLengkap: 1 })
     expect(hasil.belumMengisiHariIni).toEqual([{ delegasiId: 'd9', namaLengkap: 'Zaki' }])
-    expect(hasil.panitiaBelumKirimLaporan).toEqual([{ id: 'pan2', label: 'SD-02 — Dua' }])
+    expect(hasil.panitiaBelumLengkap).toEqual([{ id: 'pan2', label: 'SD-02 — Dua', kurang: ['I', 'II', 'III', 'IV', 'V'] }])
   })
 })

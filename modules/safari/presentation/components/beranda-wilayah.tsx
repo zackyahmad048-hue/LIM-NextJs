@@ -46,9 +46,9 @@ async function BlokRingkasan({ actor, session }: BlokProps) {
           </dd>
         </div>
         <div className="rounded-md border px-3 py-2">
-          <dt className="text-muted-foreground">Panitia sudah kirim laporan</dt>
+          <dt className="text-muted-foreground">Laporan lengkap</dt>
           <dd className="text-lg font-semibold">
-            {data.panitiaLaporanTerkirim} dari {data.jumlahPanitia} panitia
+            {data.panitiaLaporanLengkap} dari {data.jumlahPanitia} panitia
           </dd>
         </div>
       </dl>
@@ -69,7 +69,7 @@ async function BlokPanitiaTertinggal({ actor, session }: BlokProps) {
             <li key={p.panitiaId} className="rounded-md border px-3 py-2">
               <span className="font-medium">{p.label}</span>
               {p.belumMengisi > 0 && <span className="text-muted-foreground"> — {p.belumMengisi} delegasi belum mengisi hari ini</span>}
-              {!p.laporanTerkirim && <span className="text-muted-foreground"> — laporan belum terkirim</span>}
+              {p.laporanKurang.length > 0 && (<span className="text-muted-foreground"> — Laporan {p.laporanKurang.join(', ')} belum terkirim</span>)}
             </li>
           ))}
         </ul>
