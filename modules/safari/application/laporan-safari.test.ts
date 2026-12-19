@@ -100,6 +100,7 @@ function fakeRepo(opts: { failAuditOnDeleteSent?: boolean; failDeleteSentCount0?
     findPanitiaIdByUserId: async (userId) => MAPPING[userId] ?? null,
     findPanitiaById: async (id) => PANITIA_BY_ID[id] ?? null,
     recordAudit: async (audit) => { audits.push(audit) },
+    ringkasanTerkirimPerPanitia: async () => [],
   }
   return { repo, audits, table }
 }

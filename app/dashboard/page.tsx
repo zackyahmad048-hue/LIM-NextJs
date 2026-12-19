@@ -4,6 +4,10 @@ import { OwnerDashboardOverview } from "@/components/dashboard/owner-dashboard-o
 import { BERANDA_PER_PERAN } from "@/components/dashboard/beranda-per-peran";
 import { BerandaDelegasi } from "@/modules/safari/presentation/components/beranda-delegasi";
 import { BerandaPanitia } from "@/modules/safari/presentation/components/beranda-panitia";
+import { BerandaWilayah } from "@/modules/safari/presentation/components/beranda-wilayah";
+import { BerandaAdminSafari } from "@/modules/safari/presentation/components/beranda-admin";
+import { BerandaOwner } from "@/modules/safari/presentation/components/beranda-owner";
+import { getModuleActionsForRole } from "@/modules/authorization/domain/matrix";
 import { getSession } from "@/lib/auth";
 import { isPanitiaManager } from "@/modules/authorization/domain/permissions";
 import { canAccessModule } from "@/modules/authentication/domain/permissions";
@@ -106,21 +110,21 @@ export default async function DashboardPage() {
   const role = session.user.role as Role;
   const berandaKey = BERANDA_PER_PERAN[role];
 
-  // Beranda khusus per peran (PR-a: delegasi & panitia). Peran lain memakai
-  // beranda lama di bawah; PR-b mengisi wilayah/admin/owner.
-  if (berandaKey === 'delegasi' || berandaKey === 'panitia') {
+  // Beranda khusus per peran. Peran lain memakai beranda lama di bawah.
+  // Tiap blok di dalam komponen beranda punya Suspense + batas error sendiri.
+  if (berandaKey === 'delegasi' || berandaKey === 'panitia' || berandaKey === 'wilayah' || berandaKey === 'admin-safari') {
     const actor = {
       userId: session.user.id,
       role,
       isPanitiaManager: isPanitiaManager(role),
     };
     const { gregorian } = getCurrentDateInfo();
-    // Tiap blok di dalam komponen beranda punya Suspense + batas error sendiri.
-    return berandaKey === 'delegasi' ? (
-      <BerandaDelegasi actor={actor} session={session} gregorian={gregorian} />
-    ) : (
-      <BerandaPanitia actor={actor} session={session} gregorian={gregorian} />
-    );
+    // Pintasan tambah mengikuti matriks hak yang ada (tanpa aturan baru).
+    const bolehTambah = getModuleActionsForRole(role, 'safari').includes('create');
+    if (berandaKey === 'delegasi') return <BerandaDelegasi actor={actor} session={session} gregorian={gregorian} />;
+    if (berandaKey === 'panitia') return <BerandaPanitia actor={actor} session={session} gregorian={gregorian} />;
+    if (berandaKey === 'wilayah') return <BerandaWilayah actor={actor} session={session} gregorian={gregorian} />;
+    return <BerandaAdminSafari actor={actor} session={session} gregorian={gregorian} bolehTambah={bolehTambah} />;
   }
 
   const visibleCards = moduleCards.filter((item) => canAccessModule(role, item.module));
@@ -149,16 +153,24 @@ export default async function DashboardPage() {
 
   if (role === "OWNER" && dashboard.ownerExtras) {
     return (
-      <OwnerDashboardOverview
-        name={session.user.name ?? session.user.email ?? "Owner"}
-        email={session.user.email ?? "-"}
+      <BerandaOwner
+        actor={{ userId: session.user.id, role, isPanitiaManager: isPanitiaManager(role) }}
+        session={session}
         gregorian={gregorian}
-        hijriLabel={hijriLabel}
-        refreshedAt={refreshedAt}
-        kpis={kpis}
-        taskQueue={taskQueue}
         extras={dashboard.ownerExtras}
-      />
+        bolehTambah={getModuleActionsForRole(role, 'safari').includes('create')}
+      >
+        <OwnerDashboardOverview
+          name={session.user.name ?? session.user.email ?? "Owner"}
+          email={session.user.email ?? "-"}
+          gregorian={gregorian}
+          hijriLabel={hijriLabel}
+          refreshedAt={refreshedAt}
+          kpis={kpis}
+          taskQueue={taskQueue}
+          extras={dashboard.ownerExtras}
+        />
+      </BerandaOwner>
     );
   }
 
