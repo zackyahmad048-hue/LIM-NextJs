@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
@@ -274,21 +274,47 @@ function bacaLipat(): Record<string, boolean> {
 }
 
 function useGroupCollapse() {
-  // Grup dibuka secara bawaan; state hanya berubah saat pengguna melipatnya.
-  // Status lipat disimpan per sesi (sessionStorage); bila storage tidak
-  // tersedia, state tetap hidup di memori.
-  const [terlipat, setTerlipat] = useState<Record<string, boolean>>(bacaLipat);
+  // Render pertama SELALU kosong: render server dan render pertama klien sama,
+  // jadi tidak ada hydration mismatch. Storage baru dibaca setelah mount.
+  const [lipatan, setLipatan] = useState<{
+    terlipat: Record<string, boolean>;
+    inert: Record<string, boolean>;
+    terbaca: boolean;
+  }>({ terlipat: {}, inert: {}, terbaca: false });
+
+  useEffect(() => {
+    const awal = bacaLipat();
+    const inertAwal: Record<string, boolean> = {};
+    for (const [label, lipat] of Object.entries(awal)) {
+      if (lipat) inertAwal[label] = true;
+    }
+    // Pemulihan setelah mount memang harus setState di effect: itu satu-satunya
+    // titik di mana storage klien boleh dibaca tanpa hydration mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLipatan({ terlipat: awal, inert: inertAwal, terbaca: true });
+  }, []);
+
   const toggle = (label: string) =>
-    setTerlipat((prev) => {
-      const next = { ...prev, [label]: !prev[label] };
+    setLipatan((prev) => {
+      const next = { ...prev.terlipat, [label]: !prev.terlipat[label] };
       try {
         window.sessionStorage.setItem(KUNCI_LIPAT, JSON.stringify(next));
       } catch {
         // storage ditolak (mode privat dlsb.): cukup di memori.
       }
-      return next;
+      return { ...prev, terlipat: next };
     });
-  return { terlipat, toggle };
+
+  const tandaiSelesaiAnimasi = (label: string, isCollapsed: boolean) =>
+    setLipatan((prev) => ({ ...prev, inert: { ...prev.inert, [label]: isCollapsed } }));
+
+  return {
+    terlipat: lipatan.terlipat,
+    toggle,
+    terbaca: lipatan.terbaca,
+    inertPanels: lipatan.inert,
+    tandaiSelesaiAnimasi,
+  };
 }
 
 export function SidebarNav({
@@ -301,10 +327,7 @@ export function SidebarNav({
   const reduceMotion = useReducedMotion();
   const isRail = variant === "rail";
   let drawerIndex = 0;
-  const { terlipat, toggle } = useGroupCollapse();
-  // Panel yang baru selesai dilipat baru diberi inert, supaya animasi tinggi
-  // tetap terlihat dan tautan di dalamnya tidak bisa difokus saat tertutup.
-  const [inertPanels, setInertPanels] = useState<Record<string, boolean>>({});
+  const { terlipat, toggle, terbaca, inertPanels, tandaiSelesaiAnimasi } = useGroupCollapse();
 
   return (
     <nav aria-label={label} className="flex flex-col gap-4">
@@ -350,7 +373,9 @@ export function SidebarNav({
             id={panelId}
             initial={false}
             animate={{ height: isCollapsed ? 0 : "auto", opacity: isCollapsed ? 0 : 1 }}
-            transition={reduceMotion
+            // Sebelum storage terbaca, animasi ditahan (durasi 0) supaya
+            // pemulihan lipatan tidak kedip.
+            transition={reduceMotion || !terbaca
               ? { duration: 0 }
               : { duration: 0.22, ease }
             }
@@ -358,9 +383,7 @@ export function SidebarNav({
             // Browser: inert menyusul onAnimationComplete. Reduced motion:
             // tanpa animasi, jadi inert langsung dipasang.
             inert={inertPanels[group.label] || (Boolean(reduceMotion) && isCollapsed) ? true : undefined}
-            onAnimationComplete={() =>
-              setInertPanels((prev) => ({ ...prev, [group.label]: isCollapsed }))
-            }
+            onAnimationComplete={() => tandaiSelesaiAnimasi(group.label, isCollapsed)}
             className="flex flex-col gap-1"
           >
           <ul className="flex flex-col gap-1">

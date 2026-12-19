@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act } from 'react'
-import { createRoot, type Root } from 'react-dom/client'
+import { createRoot, hydrateRoot, type Root } from 'react-dom/client'
+import { renderToStaticMarkup } from 'react-dom/server'
 
 const nav = vi.hoisted(() => ({ pathname: '/dashboard' }))
 vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname, useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }))
@@ -13,6 +14,7 @@ vi.mock('framer-motion', async (importOriginal) => ({
 }))
 
 import { SidebarShell } from './sidebar-shell'
+import { SidebarNav } from './sidebar-nav'
 import type { NavGroup } from './nav-config'
 
 const GROUPS: NavGroup[] = [
@@ -135,6 +137,63 @@ describe('SidebarShell drawer mobile', () => {
     })
     expect(document.getElementById(panelId)?.hasAttribute('inert')).toBe(false)
     await act(async () => root.unmount())
+  })
+
+  it('grup terlipat sejak awal (dipulihkan dari storage) langsung inert tanpa menunggu animasi', async () => {
+    window.sessionStorage.setItem(
+      'lim-sidebar-grup-terlipat',
+      JSON.stringify({ CMS: true }),
+    )
+    const { container, root } = await mount()
+    const trigger = tombolBuka(container)
+    await act(async () => {
+      trigger.click()
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    })
+    const tombolCMS = Array.from(document.querySelectorAll('[data-slot="sheet-content"] button')).find(
+      (b) => b.textContent?.includes('CMS'),
+    ) as HTMLButtonElement
+    const panel = document.getElementById(tombolCMS.getAttribute('aria-controls')!)
+    // onAnimationComplete tidak pernah menyala di jsdom; inert harus datang
+    // dari pemulihan storage, bukan dari animasi.
+    expect(panel?.hasAttribute('inert')).toBe(true)
+    expect(panel?.querySelector('a')?.closest('[inert]')).toBeTruthy()
+    await act(async () => root.unmount())
+    window.sessionStorage.clear()
+  })
+
+  it('hydrasi tanpa peringatan mismatch saat storage berisi lipatan', async () => {
+    window.sessionStorage.setItem(
+      'lim-sidebar-grup-terlipat',
+      JSON.stringify({ CMS: true }),
+    )
+    // Markup "server": storage tidak dibaca saat render, jadi semua grup terbuka.
+    const html = renderToStaticMarkup(<SidebarNav groups={GROUPS} variant="drawer" label="Menu" />)
+    expect(html).toContain('aria-expanded="true"')
+
+    const container = document.createElement('div')
+    container.innerHTML = html
+    document.body.appendChild(container)
+    const kesalahan: unknown[] = []
+    const spy = vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => {
+      kesalahan.push(args)
+    })
+    await act(async () => {
+      hydrateRoot(container, <SidebarNav groups={GROUPS} variant="drawer" label="Menu" />, {
+        onRecoverableError: (e: unknown) => kesalahan.push(e),
+      })
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    })
+    spy.mockRestore()
+    // Tanpa perbaikan (baca storage di inisialisasi useState), React melapor
+    // hydration mismatch di sini.
+    expect(kesalahan).toEqual([])
+    // Setelah hidrasi + effect membaca storage, CMS terlipat.
+    const tombolCMS = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('CMS'),
+    ) as HTMLButtonElement
+    expect(tombolCMS.getAttribute('aria-expanded')).toBe('false')
+    window.sessionStorage.clear()
   })
 
   it('status lipat tersimpan per sesi (sessionStorage) dan grup berisi halaman aktif tetap terbuka', async () => {
