@@ -11,6 +11,7 @@ vi.mock('@/modules/safari/presentation/actions/fix-jurnal.action', () => ({
 }))
 
 import { JurnalForm } from './jurnal-form'
+import { createJurnalAction } from '@/modules/safari/presentation/actions/create-jurnal.action'
 import type { JurnalHarianSafariRecord } from '@/modules/safari/domain/delegasi-safari.repository'
 
 const TERBAIK = {
@@ -22,6 +23,9 @@ const TERBAIK = {
 } as unknown as JurnalHarianSafariRecord
 
 beforeEach(() => {
+  vi.mocked(createJurnalAction).mockReset()
+  // Kasus tertutup hanya terjadi di mobile (<1024px); jsdom melaporkan lebar desktop.
+  window.matchMedia = vi.fn().mockReturnValue({ matches: false, media: '', addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn(), onchange: null, dispatchEvent: vi.fn() }) as typeof window.matchMedia
   ;(globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 })
 
@@ -38,6 +42,14 @@ async function mount(props: Record<string, unknown> = {}) {
     await new Promise((resolve) => setTimeout(resolve, 0))
   })
   return { container, root }
+}
+
+function pemicu(label: string) {
+  return Array.from(document.querySelectorAll('button')).find((b) => b.textContent?.includes(label)) as HTMLButtonElement
+}
+
+function formData() {
+  return new FormData(document.querySelector('form') as HTMLFormElement)
 }
 
 function klik(nama: string, nilai: string) {
@@ -105,6 +117,61 @@ describe('JurnalForm', () => {
     expect(document.body.textContent).toContain('Progres 0 dari 15 terisi')
     klik('kultumDilaksanakan', 'false')
     expect(document.body.textContent).toContain('Progres 1 dari 15 terisi')
+    await act(async () => root.unmount())
+  })
+
+  it('isi sub-seksi B lalu tutup: nilai tetap di DOM dan ikut FormData (keepMounted)', async () => {
+    const { root } = await mount()
+    await act(async () => {
+      pemicu('Imam 5 waktu').click()
+    })
+    klik('imamSubuh', 'true')
+    klik('imamIsya', 'false')
+    await act(async () => {
+      pemicu('Imam 5 waktu').click()
+    })
+    expect(pemicu('Imam 5 waktu').getAttribute('aria-expanded')).toBe('false')
+    const ya = Array.from(document.querySelectorAll('input[name="imamSubuh"]')).find(
+      (i) => (i as HTMLInputElement).value === 'true',
+    ) as HTMLInputElement
+    expect(ya).toBeTruthy()
+    expect(ya.checked).toBe(true)
+    expect(formData().get('imamSubuh')).toBe('true')
+    expect(formData().get('imamIsya')).toBe('false')
+    await act(async () => root.unmount())
+  })
+
+  it('ubah: grup B lengkap yang tertutup tetap mengirim nilai awal', async () => {
+    const lengkap = {
+      ...TERBAIK,
+      imamTarawihDilaksanakan: false,
+      kegiatanPositifLain: '',
+    } as unknown as JurnalHarianSafariRecord
+    const { root } = await mount({ mode: 'edit', initial: lengkap })
+    expect(pemicu('Imam Tarawih').getAttribute('aria-expanded')).toBe('false')
+    expect(formData().get('imamTarawihDilaksanakan')).toBe('false')
+    await act(async () => root.unmount())
+  })
+
+  it('error server di sub-seksi tertutup: item terbuka dan fokus ke field salah', async () => {
+    vi.mocked(createJurnalAction).mockResolvedValue({
+      success: false,
+      error: 'Periksa isian',
+      errors: { imamSubuh: ['Pilih Ya atau Tidak'] },
+    } as never)
+    const { root } = await mount()
+    expect(pemicu('Imam 5 waktu').getAttribute('aria-expanded')).not.toBe('true')
+    // Event submit langsung: klik tombol submit di jsdom ditahan validasi native
+    // pada radio required di panel tertutup, padahal di browser panel hidden
+    // dikecualikan dari constraint validation.
+    const formEl = document.querySelector('form') as HTMLFormElement
+    await act(async () => {
+      formEl.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    expect(pemicu('Imam 5 waktu').getAttribute('aria-expanded')).toBe('true')
+    expect(document.body.textContent).toContain('Pilih Ya atau Tidak')
+    expect((document.activeElement as HTMLElement | null)?.getAttribute('name')).toBe('imamSubuh')
     await act(async () => root.unmount())
   })
 

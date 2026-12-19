@@ -225,7 +225,8 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
                       <span className={`shrink-0 text-xs font-normal ${status.nada}`}>{status.teks}</span>
                     </span>
                   </AccordionTrigger>
-                  <AccordionContent>
+                  {/* keepMounted: panel tertutup tetap di DOM agar Ya/Tidak & teks di dalamnya ikut FormData. */}
+                  <AccordionContent keepMounted>
                     <div className="grid gap-4 sm:grid-cols-2">
                       {g.fields.map((field) => renderField(field, { checkedState, getVal, setJawabanYaTidak, tandaiTerisi, shouldShow, errors }))}
                     </div>
