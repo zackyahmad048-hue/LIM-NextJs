@@ -1,7 +1,8 @@
 // modules/safari/application/get-beranda.ts
-// Beranda per peran Safari (PR-a): agregat untuk delegasi dan panitia.
+// Beranda per peran Safari (PR-a): agregat per blok untuk delegasi dan panitia.
 // Semua hitung di server dari repo; "hari ini" selalu hariIniWibUtc().
-import { ApiError } from '@/lib/api/errors'
+// Akun yang belum terhubung (tidak punya baris delegasi / panitia) BUKAN error:
+// fungsi mengembalikan { terhubung: false } supaya UI menampilkan pesan khusus.
 import { labelKategoriDelegasi } from '@/modules/safari/domain/delegasi-safari.schema'
 import { JENIS_LAPORAN_SAFARI, type JenisLaporanSafari } from '@/modules/safari/domain/laporan-safari.types'
 import { hariIniWibUtc, normalisasiTanggalUtc } from '@/modules/safari/application/jurnal-safari'
@@ -20,39 +21,71 @@ export interface HariTerakhir {
   sudah: boolean
 }
 
-export interface BerandaDelegasi {
-  nama: string
-  panitiaLabel: string | null
-  kelas: string | null
-  bagian: string | null
-  statusLabel: string
-  sudahHariIni: boolean
-  tujuhHari: HariTerakhir[]
-}
+export type BerandaDelegasiProfil =
+  | { terhubung: false }
+  | {
+      terhubung: true
+      nama: string
+      panitiaLabel: string | null
+      kelas: string | null
+      bagian: string | null
+      statusLabel: string
+    }
 
-export interface BerandaPanitia {
-  delegasiAktif: number
-  sudahMengisiHariIni: number
-  belumMengisi: { delegasiId: string; namaLengkap: string }[]
-  laporan: { jenis: JenisLaporanSafari; status: 'belum' | 'draf' | 'terkirim' }[]
-}
+export type BerandaDelegasiJurnal =
+  | { terhubung: false }
+  | { terhubung: true; sudahHariIni: boolean; semuaBelum: boolean; tujuhHari: HariTerakhir[] }
+
+export type BerandaPanitiaRingkasan =
+  | { terhubung: false }
+  | {
+      terhubung: true
+      delegasiAktif: number
+      sudahMengisiHariIni: number
+      belumMengisi: { delegasiId: string; namaLengkap: string }[]
+    }
+
+export type BerandaPanitiaLaporan =
+  | { terhubung: false }
+  | { terhubung: true; laporan: { jenis: JenisLaporanSafari; status: 'belum' | 'draf' | 'terkirim' }[] }
 
 const MS_SEHARI = 86_400_000
 
-export async function getBerandaDelegasi(
+async function delegasiRingkas(jurnalRepo: JurnalSafariRepository, actor: BerandaActor) {
+  const ringkas = await jurnalRepo.findDelegasiByUserId(actor.userId)
+  return ringkas && !ringkas.deletedAt ? ringkas : null
+}
+
+export async function getBerandaDelegasiProfil(
   jurnalRepo: JurnalSafariRepository,
   delegasiRepo: DelegasiRepository,
   actor: BerandaActor,
-  instant: Date = new Date(),
-): Promise<BerandaDelegasi> {
-  const ringkas = await jurnalRepo.findDelegasiByUserId(actor.userId)
-  if (!ringkas || ringkas.deletedAt) {
-    throw new ApiError('NOT_FOUND', 'Data delegasi tidak ditemukan', 404)
-  }
+): Promise<BerandaDelegasiProfil> {
+  const ringkas = await delegasiRingkas(jurnalRepo, actor)
+  if (!ringkas) return { terhubung: false }
   const profil = await delegasiRepo.findDelegasiSafariById(ringkas.id)
-  if (!profil) {
-    throw new ApiError('NOT_FOUND', 'Data delegasi tidak ditemukan', 404)
+  if (!profil) return { terhubung: false }
+
+  const panitiaLabel =
+    [profil.panitiaKodeIndeks, profil.panitiaNama].filter(Boolean).join(' — ') || profil.panitiaNama || null
+
+  return {
+    terhubung: true,
+    nama: profil.namaLengkap,
+    panitiaLabel,
+    kelas: profil.kelas,
+    bagian: profil.bagian,
+    statusLabel: labelKategoriDelegasi(profil.kategoriDelegasi),
   }
+}
+
+export async function getBerandaDelegasiJurnal(
+  jurnalRepo: JurnalSafariRepository,
+  actor: BerandaActor,
+  instant: Date = new Date(),
+): Promise<BerandaDelegasiJurnal> {
+  const ringkas = await delegasiRingkas(jurnalRepo, actor)
+  if (!ringkas) return { terhubung: false }
 
   const hariIni = hariIniWibUtc(instant)
   const dari = new Date(hariIni.getTime() - 6 * MS_SEHARI)
@@ -64,45 +97,55 @@ export async function getBerandaDelegasi(
     return { tanggal, sudah: terisi.has(tanggal.toISOString()) }
   })
 
-  const panitiaLabel =
-    [profil.panitiaKodeIndeks, profil.panitiaNama].filter(Boolean).join(' — ') || profil.panitiaNama || null
-
   return {
-    nama: profil.namaLengkap,
-    panitiaLabel,
-    kelas: profil.kelas,
-    bagian: profil.bagian,
-    statusLabel: labelKategoriDelegasi(profil.kategoriDelegasi),
+    terhubung: true,
     sudahHariIni: terisi.has(hariIni.toISOString()),
+    semuaBelum: tujuhHari.every((h) => !h.sudah),
     tujuhHari,
   }
 }
 
-export async function getBerandaPanitia(
+async function panitiaIdAktor(jurnalRepo: JurnalSafariRepository, actor: BerandaActor): Promise<string | null> {
+  return jurnalRepo.findPanitiaIdByUserId(actor.userId)
+}
+
+export async function getBerandaPanitiaRingkasan(
   jurnalRepo: JurnalSafariRepository,
   delegasiRepo: DelegasiRepository,
-  laporanRepo: LaporanSafariRepository,
   actor: BerandaActor,
   instant: Date = new Date(),
-): Promise<BerandaPanitia> {
-  const panitiaId = await jurnalRepo.findPanitiaIdByUserId(actor.userId)
-  if (!panitiaId) {
-    throw new ApiError('NOT_FOUND', 'Panitia Safari Daerah tidak ditemukan', 404)
-  }
+): Promise<BerandaPanitiaRingkasan> {
+  const panitiaId = await panitiaIdAktor(jurnalRepo, actor)
+  if (!panitiaId) return { terhubung: false }
 
   const hariIni = hariIniWibUtc(instant)
-  const [belum, aktif, ...laporanList] = await Promise.all([
+  const [belum, aktif] = await Promise.all([
     jurnalRepo.listBelumMengisi(hariIni, panitiaId),
     delegasiRepo.listDelegasiSafari({ panitiaSafariDaerahId: panitiaId, status: 'aktif', page: 1, limit: 1 }),
-    ...JENIS_LAPORAN_SAFARI.map((jenis) =>
-      laporanRepo.list(jenis, { panitiaSafariDaerahId: panitiaId, page: 1, limit: 1 }),
-    ),
   ])
 
   return {
+    terhubung: true,
     delegasiAktif: aktif.total,
     sudahMengisiHariIni: Math.max(0, aktif.total - belum.length),
     belumMengisi: belum.map((b) => ({ delegasiId: b.delegasiId, namaLengkap: b.namaLengkap })),
+  }
+}
+
+export async function getBerandaPanitiaLaporan(
+  jurnalRepo: JurnalSafariRepository,
+  laporanRepo: LaporanSafariRepository,
+  actor: BerandaActor,
+): Promise<BerandaPanitiaLaporan> {
+  const panitiaId = await panitiaIdAktor(jurnalRepo, actor)
+  if (!panitiaId) return { terhubung: false }
+
+  const laporanList = await Promise.all(
+    JENIS_LAPORAN_SAFARI.map((jenis) => laporanRepo.list(jenis, { panitiaSafariDaerahId: panitiaId, page: 1, limit: 1 })),
+  )
+
+  return {
+    terhubung: true,
     laporan: JENIS_LAPORAN_SAFARI.map((jenis, i) => {
       const baris = laporanList[i]?.rows[0]
       return {

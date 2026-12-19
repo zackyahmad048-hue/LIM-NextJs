@@ -1,18 +1,35 @@
 // modules/safari/presentation/queries/get-beranda-safari.query.ts
 // Dipanggil dari Server Component di dalam runWithSessionTenant (konteks tenant aktif).
+// Tiap fungsi dibungkus cache() React: blok beranda yang memakai data sama dalam
+// satu request hanya menjalankan query sekali (tanpa N+1).
+import { cache } from 'react'
 import { PrismaDelegasiRepository } from '@/modules/safari/infrastructure/prisma-delegasi.repository'
 import { PrismaJurnalSafariRepository } from '@/modules/safari/infrastructure/prisma-jurnal-safari.repository'
 import { PrismaLaporanSafariRepository } from '@/modules/safari/infrastructure/prisma-laporan-safari.repository'
-import { getBerandaDelegasi, getBerandaPanitia, type BerandaActor } from '@/modules/safari/application/get-beranda'
+import {
+  getBerandaDelegasiJurnal,
+  getBerandaDelegasiProfil,
+  getBerandaPanitiaLaporan,
+  getBerandaPanitiaRingkasan,
+  type BerandaActor,
+} from '@/modules/safari/application/get-beranda'
 
 const jurnalRepo = new PrismaJurnalSafariRepository()
 const delegasiRepo = new PrismaDelegasiRepository()
 const laporanRepo = new PrismaLaporanSafariRepository()
 
-export async function getBerandaDelegasiPage(actor: BerandaActor) {
-  return getBerandaDelegasi(jurnalRepo, delegasiRepo, actor)
-}
+export const getBerandaDelegasiProfilPage = cache(async (actor: BerandaActor) =>
+  getBerandaDelegasiProfil(jurnalRepo, delegasiRepo, actor),
+)
 
-export async function getBerandaPanitiaPage(actor: BerandaActor) {
-  return getBerandaPanitia(jurnalRepo, delegasiRepo, laporanRepo, actor)
-}
+export const getBerandaDelegasiJurnalPage = cache(async (actor: BerandaActor) =>
+  getBerandaDelegasiJurnal(jurnalRepo, actor),
+)
+
+export const getBerandaPanitiaRingkasanPage = cache(async (actor: BerandaActor) =>
+  getBerandaPanitiaRingkasan(jurnalRepo, delegasiRepo, actor),
+)
+
+export const getBerandaPanitiaLaporanPage = cache(async (actor: BerandaActor) =>
+  getBerandaPanitiaLaporan(jurnalRepo, laporanRepo, actor),
+)

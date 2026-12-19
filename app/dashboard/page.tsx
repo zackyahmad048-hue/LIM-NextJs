@@ -1,10 +1,7 @@
 // app/dashboard/page.tsx
-import { Suspense } from "react";
 import { DashboardContent } from "@/components/dashboard/dashboard-content";
 import { OwnerDashboardOverview } from "@/components/dashboard/owner-dashboard-overview";
 import { BERANDA_PER_PERAN } from "@/components/dashboard/beranda-per-peran";
-import { BerandaBlockErrorBoundary } from "@/components/dashboard/beranda-block";
-import { Skeleton } from "@/components/ui/skeleton";
 import { BerandaDelegasi } from "@/modules/safari/presentation/components/beranda-delegasi";
 import { BerandaPanitia } from "@/modules/safari/presentation/components/beranda-panitia";
 import { getSession } from "@/lib/auth";
@@ -118,24 +115,11 @@ export default async function DashboardPage() {
       isPanitiaManager: isPanitiaManager(role),
     };
     const { gregorian } = getCurrentDateInfo();
-    return (
-      <BerandaBlockErrorBoundary>
-        <Suspense
-          fallback={
-            <div className="space-y-4">
-              <Skeleton className="h-8 w-48" />
-              <Skeleton className="h-32 w-full" />
-              <Skeleton className="h-32 w-full" />
-            </div>
-          }
-        >
-          {berandaKey === 'delegasi' ? (
-            <BerandaDelegasi actor={actor} session={session} gregorian={gregorian} />
-          ) : (
-            <BerandaPanitia actor={actor} session={session} gregorian={gregorian} />
-          )}
-        </Suspense>
-      </BerandaBlockErrorBoundary>
+    // Tiap blok di dalam komponen beranda punya Suspense + batas error sendiri.
+    return berandaKey === 'delegasi' ? (
+      <BerandaDelegasi actor={actor} session={session} gregorian={gregorian} />
+    ) : (
+      <BerandaPanitia actor={actor} session={session} gregorian={gregorian} />
     );
   }
 
