@@ -5,6 +5,10 @@
 // diturunkan server dari teks kendala (tidak dikirim form).
 import { z } from 'zod'
 
+// Keputusan D18: pertanyaan ya/tidak yang belum dijawab ditolak server dengan
+// pesan di bawah pertanyaannya, bukan dihitung sebagai "Tidak".
+const yaTidak = z.boolean({ error: 'Pilih Ya atau Tidak' })
+
 const teksOpsional = z.string().trim().max(2000).optional().or(z.literal('').transform(() => undefined))
 
 // Pada skema perbaiki, teks menerima null secara eksplisit (= kosongkan -> NULL);
@@ -16,26 +20,26 @@ const angkaOpsional = z.coerce.number().int().min(0).optional()
 export const jurnalFields = z.object({
   delegasiId: z.string().trim().min(1).optional(),
   tanggal: z.coerce.date(),
-  kultumDilaksanakan: z.boolean(),
+  kultumDilaksanakan: yaTidak,
   kultumIsi: teksOpsional,
-  muasyarohDilaksanakan: z.boolean(),
+  muasyarohDilaksanakan: yaTidak,
   muasyarohCatatan: teksOpsional,
-  imamSubuh: z.boolean(),
-  imamDzuhur: z.boolean(),
-  imamAshar: z.boolean(),
-  imamMaghrib: z.boolean(),
-  imamIsya: z.boolean(),
-  imamTarawihDilaksanakan: z.boolean(),
-  mengajarTpqDilaksanakan: z.boolean(),
+  imamSubuh: yaTidak,
+  imamDzuhur: yaTidak,
+  imamAshar: yaTidak,
+  imamMaghrib: yaTidak,
+  imamIsya: yaTidak,
+  imamTarawihDilaksanakan: yaTidak,
+  mengajarTpqDilaksanakan: yaTidak,
   pelajaranTpq: teksOpsional,
   jumlahSantriTpq: angkaOpsional,
-  ngajiKupingDilaksanakan: z.boolean(),
+  ngajiKupingDilaksanakan: yaTidak,
   ngajiKupingMateri: teksOpsional,
-  kuliahSubuhDilaksanakan: z.boolean(),
+  kuliahSubuhDilaksanakan: yaTidak,
   kulsubIsi: teksOpsional,
-  ziarahMakamDilaksanakan: z.boolean(),
+  ziarahMakamDilaksanakan: yaTidak,
   ziarahCatatan: teksOpsional,
-  baktiSosialDilaksanakan: z.boolean(),
+  baktiSosialDilaksanakan: yaTidak,
   baktiSosialCatatan: teksOpsional,
   kegiatanPositifLain: teksOpsional,
   kendalaCatatan: z.string().trim().min(1, 'Kendala wajib diisi').max(2000),

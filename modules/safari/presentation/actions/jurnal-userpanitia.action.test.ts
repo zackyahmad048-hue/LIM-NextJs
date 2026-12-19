@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { createJurnalAction } from './create-jurnal.action'
 import { deleteJurnalAction } from './delete-jurnal.action'
 import { linkUserPanitiaAction } from './link-user-panitia.action'
+import { FIELD_YA_TIDAK } from './parse-jurnal-fields'
 import { getSession, authorizePage } from '@/lib/auth'
 import { kirimJurnal, hapusJurnal } from '@/modules/safari/application/jurnal-safari'
 import { tautkanAkunKePanitia } from '@/modules/safari/application/user-panitia'
@@ -38,6 +39,8 @@ function jurnalForm() {
   const fd = new FormData()
   fd.append('delegasiId', 'd1')
   fd.append('tanggal', '2026-02-20')
+  // Semua pertanyaan ya/tidak dijawab lebih dulu; D18 menolak yang absen.
+  for (const nama of FIELD_YA_TIDAK) fd.append(nama, 'false')
   fd.append('kultumDilaksanakan', 'on')
   fd.append('kultumIsi', 'Kultum subuh')
   fd.append('kendalaCatatan', '-')
@@ -63,6 +66,18 @@ describe('createJurnalAction', () => {
     vi.mocked(authorizePage).mockResolvedValue({ allowed: false } as never)
     const r = await createJurnalAction(jurnalForm())
     expect(r.code).toBe('FORBIDDEN')
+    expect(vi.mocked(kirimJurnal)).not.toHaveBeenCalled()
+  })
+
+  it('pertanyaan ya/tidak yang belum dijawab -> gagal, error di field itu (D18)', async () => {
+    const fd = new FormData()
+    fd.append('delegasiId', 'd1')
+    fd.append('tanggal', '2026-02-20')
+    fd.append('kendalaCatatan', '-')
+    fd.append('catatanUmum', 'Catatan harian')
+    const r = await createJurnalAction(fd)
+    expect(r.success).toBe(false)
+    expect(r.errors?.imamSubuh).toContain('Pilih Ya atau Tidak')
     expect(vi.mocked(kirimJurnal)).not.toHaveBeenCalled()
   })
 

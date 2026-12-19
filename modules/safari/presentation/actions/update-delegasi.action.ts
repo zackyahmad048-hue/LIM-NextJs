@@ -34,7 +34,7 @@ export async function updateDelegasiAction(formData: FormData): Promise<ActionRe
   delete raw.kembali
   const parsed = schema.safeParse({
     ...raw,
-    // Checkbox memakai hidden "false" + checkbox "true"; absen = tidak diubah.
+    // Radio ya/tidak selalu mengirim "true"/"false"; absen = tidak diubah.
     ...(raw.sertifikasiAlQuran === undefined
       ? {}
       : { sertifikasiAlQuran: raw.sertifikasiAlQuran === 'true' || raw.sertifikasiAlQuran === 'on' }),

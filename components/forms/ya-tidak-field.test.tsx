@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 
@@ -59,6 +59,35 @@ describe('YaTidakField', () => {
     const group = container.querySelector('[role="group"]')
     expect(group?.getAttribute('aria-labelledby')).toBe('kultumDilaksanakan-label')
     expect(container.textContent).toContain('Isi kalau memang dilaksanakan')
+    await act(async () => root.unmount())
+  })
+
+  it('terkendalikan: klik memanggil onValueChange dengan pilihan pengguna', async () => {
+    const onValueChange = vi.fn()
+    const { root, input } = await mount({ onValueChange })
+    const ya = input.find((i) => i.value === 'true')!
+    await act(async () => {
+      ya.click()
+    })
+    expect(onValueChange).toHaveBeenCalledWith(true)
+    await act(async () => root.unmount())
+  })
+
+  it('nilai dari props yang terlihat terpilih, tanpa nilai bawaan tersembunyi', async () => {
+    const kosong = await mount({ value: undefined })
+    expect(kosong.input.some((i) => i.checked)).toBe(false)
+    await act(async () => kosong.root.unmount())
+    document.body.innerHTML = ''
+
+    const tidak = await mount({ value: false })
+    expect(tidak.input.find((i) => i.value === 'false')!.checked).toBe(true)
+    expect(tidak.input.find((i) => i.value === 'true')!.checked).toBe(false)
+    await act(async () => tidak.root.unmount())
+  })
+
+  it('wajib: bintang penanda wajib ikut tampil', async () => {
+    const { container, root } = await mount()
+    expect(container.textContent).toContain('*')
     await act(async () => root.unmount())
   })
 })

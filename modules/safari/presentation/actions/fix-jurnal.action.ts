@@ -7,6 +7,7 @@ import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { isOwner, isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { perbaikiJurnalSchema } from '@/modules/safari/domain/jurnal-safari.schema'
 import { perbaikiJurnal } from '@/modules/safari/application/jurnal-safari'
+import { parseJurnalFields } from './parse-jurnal-fields'
 import { PrismaJurnalSafariRepository } from '@/modules/safari/infrastructure/prisma-jurnal-safari.repository'
 import type { ActionResult } from '@/types/api'
 import type { JurnalHarianSafariRecord } from '@/modules/safari/domain/delegasi-safari.repository'
@@ -18,15 +19,11 @@ const repo = new PrismaJurnalSafariRepository()
 
 const schema = z.object({ id: z.string().min(1) }).and(perbaikiJurnalSchema)
 
-const BOOLEAN_FIELDS = ['kultumDilaksanakan','muasyarohDilaksanakan','imamSubuh','imamDzuhur','imamAshar','imamMaghrib','imamIsya','imamTarawihDilaksanakan','mengajarTpqDilaksanakan','ngajiKupingDilaksanakan','kuliahSubuhDilaksanakan','ziarahMakamDilaksanakan','baktiSosialDilaksanakan']
-const INT_FIELDS = ['jumlahSantriTpq']
-
 export async function fixJurnalAction(formData: FormData): Promise<ActionResult<JurnalHarianSafariRecord>> {
   const raw = Object.fromEntries(formData)
   const parsed = schema.safeParse({
     ...raw,
-    ...Object.fromEntries(BOOLEAN_FIELDS.map((f) => [f, raw[f] === 'on' || raw[f] === 'true'])),
-    ...Object.fromEntries(INT_FIELDS.map((f) => [f, raw[f] ? Number(raw[f]) : undefined])),
+    ...parseJurnalFields(raw),
   })
   if (!parsed.success) return { success: false, errors: parsed.error.flatten().fieldErrors }
 
