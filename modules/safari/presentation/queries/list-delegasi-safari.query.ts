@@ -17,6 +17,8 @@ const filterDelegasiSchema = z.object({
   q: teksFilter,
   panitia: teksFilter,
   jenisPondok: z.enum(['INDUK', 'UNIT']).optional(),
+  kelas: teksFilter,
+  kategori: z.enum(['WAJIB', 'NORMAL', 'QODLO']).optional(),
   status: z.enum(['aktif', 'nonaktif', 'semua']).optional(),
   page: z.coerce.number().int().min(1).optional(),
 })
@@ -25,6 +27,8 @@ export interface DelegasiListFilter {
   q?: string
   panitia?: string
   jenisPondok?: 'INDUK' | 'UNIT'
+  kelas?: string
+  kategori?: 'WAJIB' | 'NORMAL' | 'QODLO'
   status: 'aktif' | 'nonaktif' | 'semua'
   page: number
 }
@@ -42,6 +46,8 @@ export function parseFilterDelegasi(
     q: d.q,
     panitia: d.panitia,
     jenisPondok: d.jenisPondok,
+    kelas: d.kelas,
+    kategori: d.kategori,
     status: d.status ?? 'semua',
     page: d.page ?? 1,
   }
@@ -57,6 +63,8 @@ export function queryStringFilterDelegasi(
   if (merged.q) search.set('q', merged.q)
   if (merged.panitia) search.set('panitia', merged.panitia)
   if (merged.jenisPondok) search.set('jenisPondok', merged.jenisPondok)
+  if (merged.kelas) search.set('kelas', merged.kelas)
+  if (merged.kategori) search.set('kategori', merged.kategori)
   if (merged.status && merged.status !== 'semua') search.set('status', merged.status)
   if (merged.page && merged.page > 1) search.set('page', String(merged.page))
   if (edit) search.set('edit', edit)
@@ -84,6 +92,8 @@ export async function listDelegasiSafariPage(filter: {
   q?: string
   panitia?: string
   jenisPondok?: 'INDUK' | 'UNIT'
+  kelas?: string
+  kategori?: 'WAJIB' | 'NORMAL' | 'QODLO'
   status?: 'aktif' | 'nonaktif' | 'semua'
   page?: number
   limit?: number
@@ -92,6 +102,8 @@ export async function listDelegasiSafariPage(filter: {
     q: filter.q,
     panitiaSafariDaerahId: filter.panitia,
     jenisPondok: filter.jenisPondok,
+    kelas: filter.kelas,
+    kategoriDelegasi: filter.kategori,
     status: filter.status ?? 'semua',
     page: filter.page ?? 1,
     limit: filter.limit ?? DELEGASI_PER_HALAMAN,

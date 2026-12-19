@@ -26,6 +26,7 @@ const profil: Record<string, string> = {
   jenisPondok: 'INDUK',
   himpunanPelajar: 'Himpunan Pelajar Surabaya',
   kamar: 'A1',
+  kelas: "Ma'had Aly Semester IV" as const,
   titikMukim: 'Rumah Pak RT',
   titikDakwah: 'Masjid Jami',
   dusun: 'Dusun 1',
@@ -54,16 +55,11 @@ describe('updateDelegasiAction', () => {
     vi.mocked(updateDelegasiSafari).mockResolvedValue({ id: 'd1' } as never)
   })
 
-  it('checkbox tidak dicentang (hidden false) berarti false', async () => {
-    const r = await updateDelegasiAction(formUpdate({ sertifikasiAlQuran: 'false' }))
-    expect(r.success).toBe(true)
-    expect(vi.mocked(updateDelegasiSafari).mock.calls[0]?.[3]).toMatchObject({ sertifikasiAlQuran: false })
-  })
-
-  it('checkbox tercentang berarti true', async () => {
+  it('kelas diteruskan ke use case; sertifikasi manual tidak lagi diterima', async () => {
     const r = await updateDelegasiAction(formUpdate({ sertifikasiAlQuran: 'true' }))
     expect(r.success).toBe(true)
-    expect(vi.mocked(updateDelegasiSafari).mock.calls[0]?.[3]).toMatchObject({ sertifikasiAlQuran: true })
+    expect(vi.mocked(updateDelegasiSafari).mock.calls[0]?.[3]).toMatchObject({ kelas: "Ma'had Aly Semester IV" })
+    expect(vi.mocked(updateDelegasiSafari).mock.calls[0]?.[3]).not.toHaveProperty('sertifikasiAlQuran')
   })
 
   it('kolom profil wajib kosong ditolak per field', async () => {

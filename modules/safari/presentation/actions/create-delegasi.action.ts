@@ -23,10 +23,7 @@ export async function createDelegasiDenganAkunAction(
   formData: FormData,
 ): Promise<ActionResult<{ delegasiId: string; email: string; temporaryPassword: string }>> {
   const raw = Object.fromEntries(formData)
-  const parsed = createDelegasiDenganAkunSchema.safeParse({
-    ...raw,
-    sertifikasiAlQuran: raw.sertifikasiAlQuran === 'true' || raw.sertifikasiAlQuran === 'on',
-  })
+  const parsed = createDelegasiDenganAkunSchema.safeParse(raw)
   if (!parsed.success) return { success: false, errors: parsed.error.flatten().fieldErrors }
 
   const session = (await getSession()) as LIMSession | null

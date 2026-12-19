@@ -74,6 +74,8 @@ function keDataDelegasi(data: CreateDelegasiData) {
     himpunanPelajar: data.himpunanPelajar,
     unitPondok: data.unitPondok,
     kamar: data.kamar,
+    kelas: data.kelas,
+    bagian: data.bagian,
     titikMukim: data.titikMukim,
     titikDakwah: data.titikDakwah,
     dusun: data.dusun,
@@ -186,6 +188,8 @@ export class PrismaDelegasiRepository implements DelegasiRepository {
     const where: Record<string, unknown> = { deletedAt: null }
     if (filter.panitiaSafariDaerahId) where.panitiaSafariDaerahId = filter.panitiaSafariDaerahId
     if (filter.jenisPondok) where.jenisPondok = filter.jenisPondok
+    if (filter.kelas) where.kelas = filter.kelas
+    if (filter.kategoriDelegasi) where.kategoriDelegasi = filter.kategoriDelegasi
     const q = filter.q?.trim()
     if (q) {
       and.push({

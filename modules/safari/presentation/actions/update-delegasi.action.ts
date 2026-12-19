@@ -32,13 +32,7 @@ export async function updateDelegasiAction(formData: FormData): Promise<ActionRe
   const kembali = sanitasiKembali(raw.kembali)
   // `kembali` bukan bagian skema update; dibuang agar tidak ikut menjadi data Prisma.
   delete raw.kembali
-  const parsed = schema.safeParse({
-    ...raw,
-    // Radio ya/tidak selalu mengirim "true"/"false"; absen = tidak diubah.
-    ...(raw.sertifikasiAlQuran === undefined
-      ? {}
-      : { sertifikasiAlQuran: raw.sertifikasiAlQuran === 'true' || raw.sertifikasiAlQuran === 'on' }),
-  })
+  const parsed = schema.safeParse(raw)
   if (!parsed.success) return { success: false, errors: parsed.error.flatten().fieldErrors }
 
   const session = (await getSession()) as LIMSession | null
