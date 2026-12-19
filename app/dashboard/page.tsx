@@ -1,7 +1,14 @@
 // app/dashboard/page.tsx
+import { Suspense } from "react";
 import { DashboardContent } from "@/components/dashboard/dashboard-content";
 import { OwnerDashboardOverview } from "@/components/dashboard/owner-dashboard-overview";
+import { BERANDA_PER_PERAN } from "@/components/dashboard/beranda-per-peran";
+import { BerandaBlockErrorBoundary } from "@/components/dashboard/beranda-block";
+import { Skeleton } from "@/components/ui/skeleton";
+import { BerandaDelegasi } from "@/modules/safari/presentation/components/beranda-delegasi";
+import { BerandaPanitia } from "@/modules/safari/presentation/components/beranda-panitia";
 import { getSession } from "@/lib/auth";
+import { isPanitiaManager } from "@/modules/authorization/domain/permissions";
 import { canAccessModule } from "@/modules/authentication/domain/permissions";
 import { getDashboardData } from "@/modules/shared/application/get-dashboard-data";
 import { keHijri } from "@/modules/falak/application/kalender-tanggal";
@@ -100,6 +107,38 @@ export default async function DashboardPage() {
     return null; // Never reached, but satisfies TypeScript
   }
   const role = session.user.role as Role;
+  const berandaKey = BERANDA_PER_PERAN[role];
+
+  // Beranda khusus per peran (PR-a: delegasi & panitia). Peran lain memakai
+  // beranda lama di bawah; PR-b mengisi wilayah/admin/owner.
+  if (berandaKey === 'delegasi' || berandaKey === 'panitia') {
+    const actor = {
+      userId: session.user.id,
+      role,
+      isPanitiaManager: isPanitiaManager(role),
+    };
+    const { gregorian } = getCurrentDateInfo();
+    return (
+      <BerandaBlockErrorBoundary>
+        <Suspense
+          fallback={
+            <div className="space-y-4">
+              <Skeleton className="h-8 w-48" />
+              <Skeleton className="h-32 w-full" />
+              <Skeleton className="h-32 w-full" />
+            </div>
+          }
+        >
+          {berandaKey === 'delegasi' ? (
+            <BerandaDelegasi actor={actor} session={session} gregorian={gregorian} />
+          ) : (
+            <BerandaPanitia actor={actor} session={session} gregorian={gregorian} />
+          )}
+        </Suspense>
+      </BerandaBlockErrorBoundary>
+    );
+  }
+
   const visibleCards = moduleCards.filter((item) => canAccessModule(role, item.module));
   const visibleModules = visibleCards.map(({ title, description, href }) => ({
     title,
