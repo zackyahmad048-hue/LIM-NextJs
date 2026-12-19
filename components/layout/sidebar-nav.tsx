@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import {
   BookOpenCheck,
   Compass,
@@ -184,14 +185,7 @@ function RenderNavItemDrawer ({
     <motion.div
       initial={{ opacity: 0, x: reduceMotion ? 0 : 10 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={reduceMotion
-        ? { duration: 0.01 }
-        : {
-            duration: 0.24,
-            delay: 0.03 + itemIndex * 0.03,
-            ease,
-          }
-      }
+      transition={staggerTransition(itemIndex, reduceMotion)}
     >
       <div className="flex items-center">
         <Link
@@ -258,6 +252,23 @@ function RenderNavItemDrawer ({
   );
 }
 
+/**
+ * Transition stagger masuk item (drawer): 30ms per item, 240ms durasi,
+ * hanya transform/opacity. Reduced motion: tanpa animasi (durasi 0).
+ */
+export function staggerTransition(itemIndex: number, reduceMotion: boolean | null) {
+  if (reduceMotion) return { duration: 0 };
+  return { duration: 0.24, delay: 0.03 + itemIndex * 0.03, ease };
+}
+
+function useGroupCollapse() {
+  // Grup dibuka secara bawaan; state hanya berubah saat pengguna melipatnya.
+  const [terlipat, setTerlipat] = useState<Record<string, boolean>>({});
+  const toggle = (label: string) =>
+    setTerlipat((prev) => ({ ...prev, [label]: !prev[label] }));
+  return { terlipat, toggle };
+}
+
 export function SidebarNav({
   groups,
   variant,
@@ -268,19 +279,33 @@ export function SidebarNav({
   const reduceMotion = useReducedMotion();
   const isRail = variant === "rail";
   let drawerIndex = 0;
+  const { terlipat, toggle } = useGroupCollapse();
 
   return (
     <nav aria-label={label} className="flex flex-col gap-4">
-      {groups.map((group, index) => (
+      {groups.map((group, index) => {
+        const panelId = `sidebar-panel-${group.label.replace(/\W+/g, "-").toLowerCase()}`;
+        const isCollapsed = Boolean(terlipat[group.label]);
+        return (
         <div key={group.label} className="flex flex-col gap-1">
-          <p
+          <button
+            type="button"
+            onClick={() => toggle(group.label)}
+            aria-expanded={!isCollapsed}
+            aria-controls={panelId}
             className={cn(
-              "px-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase",
-              isRail && "lg:block",
+              "flex min-h-11 items-center justify-between gap-2 rounded-md px-3 text-left text-xs font-medium tracking-wide text-muted-foreground uppercase outline-none transition-colors hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-sidebar-ring/50 lg:min-h-0",
             )}
           >
             {group.label}
-          </p>
+            <ChevronDown
+              aria-hidden
+              className={cn(
+                "size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
+                isCollapsed && "-rotate-90",
+              )}
+            />
+          </button>
           {isRail && index > 0 && (
             <div
               aria-hidden
@@ -290,6 +315,19 @@ export function SidebarNav({
               )}
             />
           )}
+          <AnimatePresence initial={false}>
+          <motion.div
+            key={panelId}
+            id={panelId}
+            initial={false}
+            animate={{ height: isCollapsed ? 0 : "auto", opacity: isCollapsed ? 0 : 1 }}
+            transition={reduceMotion
+              ? { duration: 0 }
+              : { duration: 0.22, ease }
+            }
+            style={{ overflow: isCollapsed ? "hidden" : undefined }}
+            className="flex flex-col gap-1"
+          >
           <ul className="flex flex-col gap-1">
             {group.items.map((item) => {
               const itemIndex = drawerIndex++;
@@ -333,14 +371,7 @@ export function SidebarNav({
                   key={item.href}
                   initial={{ opacity: 0, x: reduceMotion ? 0 : 10 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={reduceMotion
-                    ? { duration: 0.01 }
-                    : {
-                        duration: 0.24,
-                        delay: 0.03 + itemIndex * 0.03,
-                        ease,
-                      }
-                  }
+                  transition={staggerTransition(itemIndex, reduceMotion)}
                 >
                   <div className="flex items-center">
                     <Link
@@ -390,8 +421,11 @@ export function SidebarNav({
               );
             })}
           </ul>
+          </motion.div>
+          </AnimatePresence>
         </div>
-      ))}
+        );
+      })}
     </nav>
   );
 }

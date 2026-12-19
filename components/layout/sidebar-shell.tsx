@@ -73,14 +73,17 @@ export function SidebarShell({
             <Button
               variant="ghost"
               size="icon"
-              className="size-10 md:hidden"
+              className="size-11 md:hidden"
               aria-label="Buka menu navigasi"
             >
               <Menu className="size-5" />
             </Button>
           }
         />
-        <SheetContent side="left" className="w-72 bg-sidebar text-sidebar-foreground">
+        <SheetContent
+          side="left"
+          className="w-72 bg-sidebar text-sidebar-foreground pl-[max(env(safe-area-inset-left),0px)] pb-[env(safe-area-inset-bottom)]"
+        >
           <SheetHeader className="border-b border-sidebar-border">
             <SheetTitle className="flex items-center gap-3">
               <Image src="/logo_lim.svg" alt="" width={28} height={31} unoptimized />
@@ -129,7 +132,7 @@ export function SidebarShell({
       </Sheet>
 
       {/* Desktop full-height sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col gap-2 overflow-y-auto border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 motion-reduce:transition-none md:sticky md:top-0 md:flex md:h-screen lg:w-72">
+      <aside className="hidden w-64 shrink-0 flex-col gap-2 overflow-y-auto border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 motion-reduce:transition-none md:sticky md:top-0 md:flex md:h-dvh lg:w-72">
         {/* Logo/Header */}
         <Link
           href="/dashboard"
