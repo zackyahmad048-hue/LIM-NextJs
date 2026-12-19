@@ -58,12 +58,10 @@ describe('JurnalDetailDialog', () => {
   it('menampilkan nama delegasi dan isi tiap seksi jurnal', async () => {
     const { root } = await mount()
     expect(document.body.textContent).toContain('Ahmad Fauzi')
-    // Judul seksi datang dari JURNAL_SECTIONS; rename ke "Kegiatan utama /
-    // Kegiatan lain / Kendala dan catatan" (D12) terjadi di PR-4, jadi di sini
-    // masih judul definisi domain yang ada.
-    expect(document.body.textContent).toContain('Kegiatan Prioritas')
-    expect(document.body.textContent).toContain('Penunjang')
-    expect(document.body.textContent).toContain('Lain-lain')
+    // Judul seksi mengikuti JURNAL_SECTIONS (D12, PR-5).
+    expect(document.body.textContent).toContain('Kegiatan utama')
+    expect(document.body.textContent).toContain('Kegiatan lain')
+    expect(document.body.textContent).toContain('Kendala dan catatan')
     expect(document.body.textContent).toContain('Ceramah tiga menit')
     await act(async () => root.unmount())
   })

@@ -24,7 +24,7 @@ export interface JurnalSectionDef {
 
 export const JURNAL_SECTIONS: JurnalSectionDef[] = [
   {
-    title: 'Kegiatan Prioritas',
+    title: 'Kegiatan utama',
     fields: [
       { name: 'kultumDilaksanakan', label: 'Kultum dilaksanakan', type: 'checkbox' },
       { name: 'kultumIsi', label: 'Materi kultum', type: 'textarea', rows: 2, dependsOn: 'kultumDilaksanakan', required: true },
@@ -40,7 +40,7 @@ export const JURNAL_SECTIONS: JurnalSectionDef[] = [
     ],
   },
   {
-    title: 'Penunjang',
+    title: 'Kegiatan lain',
     fields: [
       { name: 'imamSubuh', label: 'Imam Subuh', type: 'checkbox' },
       { name: 'imamDzuhur', label: 'Imam Dzuhur', type: 'checkbox' },
@@ -82,7 +82,7 @@ export const JURNAL_SECTIONS: JurnalSectionDef[] = [
     ],
   },
   {
-    title: 'Lain-lain',
+    title: 'Kendala dan catatan',
     fields: [
       { name: 'kendalaCatatan', label: 'Kendala', type: 'textarea', rows: 2, required: true },
       { name: 'catatanUmum', label: 'Catatan', type: 'textarea', rows: 2, required: true },
