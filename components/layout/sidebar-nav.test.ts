@@ -108,3 +108,21 @@ describe('SidebarNav active state detection', () => {
     })
   })
 })
+describe('staggerTransition', () => {
+  it('delay naik 30ms per item, durasi 240ms, tanpa perubahan layout', async () => {
+    const { staggerTransition } = await import('./sidebar-nav')
+    const nol = staggerTransition(0, false)
+    const satu = staggerTransition(1, false)
+    expect(nol.delay!).toBeLessThan(satu.delay!)
+    expect(satu.delay! - nol.delay!).toBeCloseTo(0.03)
+    expect(nol.duration).toBeCloseTo(0.24)
+    // Hanya transform/opacity: tidak ada properti layout di transition.
+    expect(Object.keys(satu).sort()).toEqual(['delay', 'duration', 'ease'])
+  })
+
+  it('reduced motion: tanpa animasi', async () => {
+    const { staggerTransition } = await import('./sidebar-nav')
+    expect(staggerTransition(3, true)).toEqual({ duration: 0 })
+    expect(staggerTransition(3, null)).not.toEqual({ duration: 0 })
+  })
+})

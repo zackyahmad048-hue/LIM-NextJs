@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import {
   BookOpenCheck,
   Compass,
@@ -184,14 +185,7 @@ function RenderNavItemDrawer ({
     <motion.div
       initial={{ opacity: 0, x: reduceMotion ? 0 : 10 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={reduceMotion
-        ? { duration: 0.01 }
-        : {
-            duration: 0.24,
-            delay: 0.03 + itemIndex * 0.03,
-            ease,
-          }
-      }
+      transition={staggerTransition(itemIndex, reduceMotion)}
     >
       <div className="flex items-center">
         <Link
@@ -258,6 +252,71 @@ function RenderNavItemDrawer ({
   );
 }
 
+/**
+ * Transition stagger masuk item (drawer): 30ms per item, 240ms durasi,
+ * hanya transform/opacity. Reduced motion: tanpa animasi (durasi 0).
+ */
+export function staggerTransition(itemIndex: number, reduceMotion: boolean | null) {
+  if (reduceMotion) return { duration: 0 };
+  return { duration: 0.24, delay: 0.03 + itemIndex * 0.03, ease };
+}
+
+const KUNCI_LIPAT = "lim-sidebar-grup-terlipat";
+
+function bacaLipat(): Record<string, boolean> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.sessionStorage.getItem(KUNCI_LIPAT);
+    return raw ? (JSON.parse(raw) as Record<string, boolean>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function useGroupCollapse() {
+  // Render pertama SELALU kosong: render server dan render pertama klien sama,
+  // jadi tidak ada hydration mismatch. Storage baru dibaca setelah mount.
+  const [lipatan, setLipatan] = useState<{
+    terlipat: Record<string, boolean>;
+    inert: Record<string, boolean>;
+    terbaca: boolean;
+  }>({ terlipat: {}, inert: {}, terbaca: false });
+
+  useEffect(() => {
+    const awal = bacaLipat();
+    const inertAwal: Record<string, boolean> = {};
+    for (const [label, lipat] of Object.entries(awal)) {
+      if (lipat) inertAwal[label] = true;
+    }
+    // Pemulihan setelah mount memang harus setState di effect: itu satu-satunya
+    // titik di mana storage klien boleh dibaca tanpa hydration mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLipatan({ terlipat: awal, inert: inertAwal, terbaca: true });
+  }, []);
+
+  const toggle = (label: string) =>
+    setLipatan((prev) => {
+      const next = { ...prev.terlipat, [label]: !prev.terlipat[label] };
+      try {
+        window.sessionStorage.setItem(KUNCI_LIPAT, JSON.stringify(next));
+      } catch {
+        // storage ditolak (mode privat dlsb.): cukup di memori.
+      }
+      return { ...prev, terlipat: next };
+    });
+
+  const tandaiSelesaiAnimasi = (label: string, isCollapsed: boolean) =>
+    setLipatan((prev) => ({ ...prev, inert: { ...prev.inert, [label]: isCollapsed } }));
+
+  return {
+    terlipat: lipatan.terlipat,
+    toggle,
+    terbaca: lipatan.terbaca,
+    inertPanels: lipatan.inert,
+    tandaiSelesaiAnimasi,
+  };
+}
+
 export function SidebarNav({
   groups,
   variant,
@@ -268,19 +327,39 @@ export function SidebarNav({
   const reduceMotion = useReducedMotion();
   const isRail = variant === "rail";
   let drawerIndex = 0;
+  const { terlipat, toggle, terbaca, inertPanels, tandaiSelesaiAnimasi } = useGroupCollapse();
 
   return (
     <nav aria-label={label} className="flex flex-col gap-4">
-      {groups.map((group, index) => (
+      {groups.map((group, index) => {
+        // ID unik per varian: rail dan drawer dirender berdampingan di DOM.
+        const panelId = `sidebar-panel-${variant}-${group.label.replace(/\W+/g, "-").toLowerCase()}`;
+        // Grup yang memuat halaman aktif selalu terbuka, meski tersimpan terlipat.
+        const grupAktif = group.items.some((item) => isAnyDescendantActive(pathname, item));
+        const isCollapsed = Boolean(terlipat[group.label]) && !grupAktif;
+        return (
         <div key={group.label} className="flex flex-col gap-1">
-          <p
+          <button
+            type="button"
+            onClick={() => toggle(group.label)}
+            aria-expanded={!isCollapsed}
+            aria-controls={panelId}
             className={cn(
-              "px-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase",
+              "relative flex items-center justify-between gap-2 rounded-md px-3 pb-1 pr-8 text-left text-xs font-medium tracking-wide text-muted-foreground uppercase outline-none transition-colors hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
+              // Rail desktop: label grup tetap rapat seperti sebelumnya.
+              isRail ? "min-h-0" : "min-h-11",
               isRail && "lg:block",
             )}
           >
             {group.label}
-          </p>
+            <ChevronDown
+              aria-hidden
+              className={cn(
+                "absolute right-3 size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
+                isCollapsed && "-rotate-90",
+              )}
+            />
+          </button>
           {isRail && index > 0 && (
             <div
               aria-hidden
@@ -290,6 +369,23 @@ export function SidebarNav({
               )}
             />
           )}
+          <motion.div
+            id={panelId}
+            initial={false}
+            animate={{ height: isCollapsed ? 0 : "auto", opacity: isCollapsed ? 0 : 1 }}
+            // Sebelum storage terbaca, animasi ditahan (durasi 0) supaya
+            // pemulihan lipatan tidak kedip.
+            transition={reduceMotion || !terbaca
+              ? { duration: 0 }
+              : { duration: 0.22, ease }
+            }
+            style={{ overflow: isCollapsed ? "hidden" : undefined }}
+            // Browser: inert menyusul onAnimationComplete. Reduced motion:
+            // tanpa animasi, jadi inert langsung dipasang.
+            inert={inertPanels[group.label] || (Boolean(reduceMotion) && isCollapsed) ? true : undefined}
+            onAnimationComplete={() => tandaiSelesaiAnimasi(group.label, isCollapsed)}
+            className="flex flex-col gap-1"
+          >
           <ul className="flex flex-col gap-1">
             {group.items.map((item) => {
               const itemIndex = drawerIndex++;
@@ -333,14 +429,7 @@ export function SidebarNav({
                   key={item.href}
                   initial={{ opacity: 0, x: reduceMotion ? 0 : 10 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={reduceMotion
-                    ? { duration: 0.01 }
-                    : {
-                        duration: 0.24,
-                        delay: 0.03 + itemIndex * 0.03,
-                        ease,
-                      }
-                  }
+                  transition={staggerTransition(itemIndex, reduceMotion)}
                 >
                   <div className="flex items-center">
                     <Link
@@ -390,8 +479,10 @@ export function SidebarNav({
               );
             })}
           </ul>
+          </motion.div>
         </div>
-      ))}
+        );
+      })}
     </nav>
   );
 }
