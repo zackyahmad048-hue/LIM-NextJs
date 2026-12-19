@@ -46959,8 +46959,6 @@ export namespace Prisma {
     himpunanPelajar: string | null
     unitPondok: string | null
     kamar: string | null
-    kelas: string | null
-    bagian: string | null
     dusun: string | null
     rtRw: string | null
     desa: string | null
@@ -46994,8 +46992,6 @@ export namespace Prisma {
     himpunanPelajar: string | null
     unitPondok: string | null
     kamar: string | null
-    kelas: string | null
-    bagian: string | null
     dusun: string | null
     rtRw: string | null
     desa: string | null
@@ -47029,8 +47025,6 @@ export namespace Prisma {
     himpunanPelajar: number
     unitPondok: number
     kamar: number
-    kelas: number
-    bagian: number
     dusun: number
     rtRw: number
     desa: number
@@ -47066,8 +47060,6 @@ export namespace Prisma {
     himpunanPelajar?: true
     unitPondok?: true
     kamar?: true
-    kelas?: true
-    bagian?: true
     dusun?: true
     rtRw?: true
     desa?: true
@@ -47101,8 +47093,6 @@ export namespace Prisma {
     himpunanPelajar?: true
     unitPondok?: true
     kamar?: true
-    kelas?: true
-    bagian?: true
     dusun?: true
     rtRw?: true
     desa?: true
@@ -47136,8 +47126,6 @@ export namespace Prisma {
     himpunanPelajar?: true
     unitPondok?: true
     kamar?: true
-    kelas?: true
-    bagian?: true
     dusun?: true
     rtRw?: true
     desa?: true
@@ -47244,8 +47232,6 @@ export namespace Prisma {
     himpunanPelajar: string | null
     unitPondok: string | null
     kamar: string | null
-    kelas: string | null
-    bagian: string | null
     dusun: string | null
     rtRw: string | null
     desa: string | null
@@ -47296,8 +47282,6 @@ export namespace Prisma {
     himpunanPelajar?: boolean
     unitPondok?: boolean
     kamar?: boolean
-    kelas?: boolean
-    bagian?: boolean
     dusun?: boolean
     rtRw?: boolean
     desa?: boolean
@@ -47342,8 +47326,6 @@ export namespace Prisma {
     himpunanPelajar?: boolean
     unitPondok?: boolean
     kamar?: boolean
-    kelas?: boolean
-    bagian?: boolean
     dusun?: boolean
     rtRw?: boolean
     desa?: boolean
@@ -47383,8 +47365,6 @@ export namespace Prisma {
     himpunanPelajar?: boolean
     unitPondok?: boolean
     kamar?: boolean
-    kelas?: boolean
-    bagian?: boolean
     dusun?: boolean
     rtRw?: boolean
     desa?: boolean
@@ -47424,8 +47404,6 @@ export namespace Prisma {
     himpunanPelajar?: boolean
     unitPondok?: boolean
     kamar?: boolean
-    kelas?: boolean
-    bagian?: boolean
     dusun?: boolean
     rtRw?: boolean
     desa?: boolean
@@ -47438,7 +47416,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type DelegasiSafariOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "titikMukimId" | "titikDakwahId" | "userId" | "unitId" | "namaLengkap" | "noHp" | "asalPondok" | "status" | "alasanGugur" | "kategoriDelegasi" | "sertifikasiAlQuran" | "panitiaSafariDaerahId" | "createdById" | "deletedAt" | "asalDaerah" | "jenisPondok" | "himpunanPelajar" | "unitPondok" | "kamar" | "kelas" | "bagian" | "dusun" | "rtRw" | "desa" | "kecamatan" | "kabupatenKota" | "namaMediator" | "titikMukim" | "titikDakwah" | "createdAt" | "updatedAt", ExtArgs["result"]["delegasiSafari"]>
+  export type DelegasiSafariOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "titikMukimId" | "titikDakwahId" | "userId" | "unitId" | "namaLengkap" | "noHp" | "asalPondok" | "status" | "alasanGugur" | "kategoriDelegasi" | "sertifikasiAlQuran" | "panitiaSafariDaerahId" | "createdById" | "deletedAt" | "asalDaerah" | "jenisPondok" | "himpunanPelajar" | "unitPondok" | "kamar" | "dusun" | "rtRw" | "desa" | "kecamatan" | "kabupatenKota" | "namaMediator" | "titikMukim" | "titikDakwah" | "createdAt" | "updatedAt", ExtArgs["result"]["delegasiSafari"]>
   export type DelegasiSafariInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     unit?: boolean | DelegasiSafari$unitArgs<ExtArgs>
     titikMukimRel?: boolean | DelegasiSafari$titikMukimRelArgs<ExtArgs>
@@ -47504,8 +47482,6 @@ export namespace Prisma {
       himpunanPelajar: string | null
       unitPondok: string | null
       kamar: string | null
-      kelas: string | null
-      bagian: string | null
       dusun: string | null
       rtRw: string | null
       desa: string | null
@@ -47969,8 +47945,6 @@ export namespace Prisma {
     readonly himpunanPelajar: FieldRef<"DelegasiSafari", 'String'>
     readonly unitPondok: FieldRef<"DelegasiSafari", 'String'>
     readonly kamar: FieldRef<"DelegasiSafari", 'String'>
-    readonly kelas: FieldRef<"DelegasiSafari", 'String'>
-    readonly bagian: FieldRef<"DelegasiSafari", 'String'>
     readonly dusun: FieldRef<"DelegasiSafari", 'String'>
     readonly rtRw: FieldRef<"DelegasiSafari", 'String'>
     readonly desa: FieldRef<"DelegasiSafari", 'String'>
@@ -86417,8 +86391,6 @@ export namespace Prisma {
     himpunanPelajar: 'himpunanPelajar',
     unitPondok: 'unitPondok',
     kamar: 'kamar',
-    kelas: 'kelas',
-    bagian: 'bagian',
     dusun: 'dusun',
     rtRw: 'rtRw',
     desa: 'desa',
@@ -90887,8 +90859,6 @@ export namespace Prisma {
     himpunanPelajar?: StringNullableFilter<"DelegasiSafari"> | string | null
     unitPondok?: StringNullableFilter<"DelegasiSafari"> | string | null
     kamar?: StringNullableFilter<"DelegasiSafari"> | string | null
-    kelas?: StringNullableFilter<"DelegasiSafari"> | string | null
-    bagian?: StringNullableFilter<"DelegasiSafari"> | string | null
     dusun?: StringNullableFilter<"DelegasiSafari"> | string | null
     rtRw?: StringNullableFilter<"DelegasiSafari"> | string | null
     desa?: StringNullableFilter<"DelegasiSafari"> | string | null
@@ -90932,8 +90902,6 @@ export namespace Prisma {
     himpunanPelajar?: SortOrderInput | SortOrder
     unitPondok?: SortOrderInput | SortOrder
     kamar?: SortOrderInput | SortOrder
-    kelas?: SortOrderInput | SortOrder
-    bagian?: SortOrderInput | SortOrder
     dusun?: SortOrderInput | SortOrder
     rtRw?: SortOrderInput | SortOrder
     desa?: SortOrderInput | SortOrder
@@ -90982,8 +90950,6 @@ export namespace Prisma {
     himpunanPelajar?: StringNullableFilter<"DelegasiSafari"> | string | null
     unitPondok?: StringNullableFilter<"DelegasiSafari"> | string | null
     kamar?: StringNullableFilter<"DelegasiSafari"> | string | null
-    kelas?: StringNullableFilter<"DelegasiSafari"> | string | null
-    bagian?: StringNullableFilter<"DelegasiSafari"> | string | null
     dusun?: StringNullableFilter<"DelegasiSafari"> | string | null
     rtRw?: StringNullableFilter<"DelegasiSafari"> | string | null
     desa?: StringNullableFilter<"DelegasiSafari"> | string | null
@@ -91027,8 +90993,6 @@ export namespace Prisma {
     himpunanPelajar?: SortOrderInput | SortOrder
     unitPondok?: SortOrderInput | SortOrder
     kamar?: SortOrderInput | SortOrder
-    kelas?: SortOrderInput | SortOrder
-    bagian?: SortOrderInput | SortOrder
     dusun?: SortOrderInput | SortOrder
     rtRw?: SortOrderInput | SortOrder
     desa?: SortOrderInput | SortOrder
@@ -91068,8 +91032,6 @@ export namespace Prisma {
     himpunanPelajar?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
     unitPondok?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
     kamar?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
-    kelas?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
-    bagian?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
     dusun?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
     rtRw?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
     desa?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
@@ -97618,8 +97580,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -97663,8 +97623,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -97696,8 +97654,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97741,8 +97697,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97780,8 +97734,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -97809,8 +97761,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97844,8 +97794,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -104023,8 +103971,6 @@ export namespace Prisma {
     himpunanPelajar?: SortOrder
     unitPondok?: SortOrder
     kamar?: SortOrder
-    kelas?: SortOrder
-    bagian?: SortOrder
     dusun?: SortOrder
     rtRw?: SortOrder
     desa?: SortOrder
@@ -104058,8 +104004,6 @@ export namespace Prisma {
     himpunanPelajar?: SortOrder
     unitPondok?: SortOrder
     kamar?: SortOrder
-    kelas?: SortOrder
-    bagian?: SortOrder
     dusun?: SortOrder
     rtRw?: SortOrder
     desa?: SortOrder
@@ -104093,8 +104037,6 @@ export namespace Prisma {
     himpunanPelajar?: SortOrder
     unitPondok?: SortOrder
     kamar?: SortOrder
-    kelas?: SortOrder
-    bagian?: SortOrder
     dusun?: SortOrder
     rtRw?: SortOrder
     desa?: SortOrder
@@ -114753,8 +114695,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -114796,8 +114736,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -115890,8 +115828,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -115933,8 +115869,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -116858,8 +116792,6 @@ export namespace Prisma {
     himpunanPelajar?: StringNullableFilter<"DelegasiSafari"> | string | null
     unitPondok?: StringNullableFilter<"DelegasiSafari"> | string | null
     kamar?: StringNullableFilter<"DelegasiSafari"> | string | null
-    kelas?: StringNullableFilter<"DelegasiSafari"> | string | null
-    bagian?: StringNullableFilter<"DelegasiSafari"> | string | null
     dusun?: StringNullableFilter<"DelegasiSafari"> | string | null
     rtRw?: StringNullableFilter<"DelegasiSafari"> | string | null
     desa?: StringNullableFilter<"DelegasiSafari"> | string | null
@@ -119063,8 +118995,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -119106,8 +119036,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -130711,8 +130639,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -130754,8 +130680,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -131068,8 +130992,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -131111,8 +131033,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -132503,8 +132423,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -132547,8 +132465,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -132722,8 +132638,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -132766,8 +132680,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -132931,8 +132843,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -132975,8 +132885,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -133150,8 +133058,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -133194,8 +133100,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -135941,8 +135845,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -135985,8 +135887,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -136068,8 +135968,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -136112,8 +136010,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -136737,8 +136633,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -136781,8 +136675,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -136874,8 +136766,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -136918,8 +136808,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -137169,8 +137057,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -137212,8 +137098,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -143598,8 +143482,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -143981,8 +143863,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -144856,8 +144736,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -144899,8 +144777,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -144937,8 +144813,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -146103,8 +145977,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -146146,8 +146018,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -146184,8 +146054,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -146885,8 +146753,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -147770,8 +147636,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -147813,8 +147677,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -147851,8 +147713,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -149698,8 +149558,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -149744,8 +149602,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -149787,8 +149643,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -149825,8 +149679,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -149912,8 +149764,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -149941,8 +149791,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -149984,8 +149832,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -150022,8 +149868,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -150403,8 +150247,6 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
-    kelas?: string | null
-    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -150592,8 +150434,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -150635,8 +150475,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -150673,8 +150511,6 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    kelas?: NullableStringFieldUpdateOperationsInput | string | null
-    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
