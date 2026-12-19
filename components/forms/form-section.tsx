@@ -1,5 +1,8 @@
 import { cn } from "cn"
 
+/** Satu baris legends yang sama di semua form (keputusan D11). */
+export const LEGEND_WAJIB = "Yang bertanda * wajib diisi."
+
 /**
  * Judul seksi form + satu baris bantuan.
  *

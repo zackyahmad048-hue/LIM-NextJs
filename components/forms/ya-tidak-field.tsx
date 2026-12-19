@@ -13,7 +13,9 @@ const OPSI = [
  * terlewat. Nilai yang dikirim "true"/"false" cocok dengan pemetaan action yang
  * sudah ada (`raw[f] === 'on' || raw[f] === 'true'`), jadi action tidak berubah.
  *
- * Menampilkan isian detailed saat "Ya" adalah tugas form pemakai (lihat
+ * Terkendalikan: nilai datang dari state form pemakai, jadi pilihan tidak hilang
+ * saat React Server Action mengembalikan isian setelah validasi gagal.
+ * Menampilkan isian rinciannya saat "Ya" juga tugas form pemakai (lihat
  * `dependsOn` di definisi field), bukan komponen ini.
  */
 export function YaTidakField({
@@ -22,14 +24,16 @@ export function YaTidakField({
   help,
   required = true,
   value,
+  onValueChange,
   className,
 }: {
   name: string
   label: string
   help?: string
   required?: boolean
-  /** Nilai tersimpan saat ubah. `undefined` = buat baru, belum ada yang terpilih. */
+  /** Nilai sekarang. `undefined` = belum ada yang terpilih. */
   value?: boolean
+  onValueChange?: (value: boolean) => void
   className?: string
 }) {
   const labelId = `${name}-label`
@@ -63,9 +67,8 @@ export function YaTidakField({
               name={name}
               value={opsi.value}
               required={required}
-              defaultChecked={
-                value === undefined ? undefined : value === (opsi.value === "true")
-              }
+              checked={value === (opsi.value === "true")}
+              onChange={() => onValueChange?.(opsi.value === "true")}
               className="peer absolute inset-0 z-10 cursor-pointer opacity-0"
             />
             <span

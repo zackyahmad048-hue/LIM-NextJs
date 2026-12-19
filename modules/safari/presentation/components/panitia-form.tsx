@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react'
 import { FormField } from '@/components/forms/form-field'
+import { FormSection, LEGEND_WAJIB } from '@/components/forms/form-section'
 import { FieldError } from '@/components/forms/action-form'
 import { createPanitiaSafariDaerahAction } from '@/modules/safari/presentation/actions/create-panitia-safari-daerah.action'
 import { updatePanitiaSafariDaerahAction } from '@/modules/safari/presentation/actions/update-panitia-safari-daerah.action'
@@ -42,13 +43,15 @@ export function PanitiaForm({
       {state.success && (
         <p role="status" className="mb-4 rounded-md bg-success/10 p-2 text-sm text-success">Berhasil disimpan.</p>
       )}
+      <p className="mb-4 text-xs text-muted-foreground">{LEGEND_WAJIB}</p>
       {isEdit && <input type="hidden" name="id" value={initial.id} />}
+      <FormSection title="Data panitia" help="Nama, kode indeks, dan unit pembina.">
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField label="Nama Panitia" name="nama">
+        <FormField label="Nama Panitia" name="nama" required>
           <input name="nama" required maxLength={150} defaultValue={initial?.nama ?? ''} className={inputClass} />
           <FieldError errors={state.errors} name="nama" />
         </FormField>
-        <FormField label="Kode Indeks" name="kodeIndeks">
+        <FormField label="Kode Indeks" name="kodeIndeks" required>
           <input
             name="kodeIndeks"
             required
@@ -68,7 +71,7 @@ export function PanitiaForm({
             <input value={initial.unitLabel} readOnly aria-readonly className={`${inputClass} bg-muted/50 text-muted-foreground`} />
           </FormField>
         ) : (
-          <FormField label="Unit" name="unitId">
+          <FormField label="Unit" name="unitId" required>
             <select name="unitId" required defaultValue="" className={inputClass}>
               <option value="" disabled>Pilih unit</option>
               {unitOptions.map((u) => (
@@ -81,6 +84,7 @@ export function PanitiaForm({
           </FormField>
         )}
       </div>
+      </FormSection>
       <button
         type="submit"
         disabled={pending}

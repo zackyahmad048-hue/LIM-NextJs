@@ -61,4 +61,27 @@ describe('kirimJurnalSchema (rancangan Owner 17 Des 2026)', () => {
     expect(kirimJurnalSchema.safeParse({ ...base, kendalaCatatan: '   ' }).success).toBe(false)
     expect(kirimJurnalSchema.safeParse({ ...base, catatanUmum: '' }).success).toBe(false)
   })
+
+  it('pertanyaan ya/tidak yang belum dijawab ditolak dengan pesan di field itu (D18)', () => {
+    const tanpaJawaban: Record<string, unknown> = { ...base }
+    delete tanpaJawaban.imamSubuh
+    const hasil = kirimJurnalSchema.safeParse(tanpaJawaban)
+    expect(hasil.success).toBe(false)
+    if (!hasil.success) {
+      expect(hasil.error.flatten().fieldErrors.imamSubuh).toContain('Pilih Ya atau Tidak')
+    }
+  })
+
+  it('semua pertanyaan ya/tidak wajib dijawab, bukan hanya beberapa', () => {
+    for (const nama of [
+      'kultumDilaksanakan',
+      'baktiSosialDilaksanakan',
+      'imamIsya',
+      'ziarahMakamDilaksanakan',
+    ]) {
+      const tanpaJawaban: Record<string, unknown> = { ...base }
+      delete tanpaJawaban[nama]
+      expect(kirimJurnalSchema.safeParse(tanpaJawaban).success, nama).toBe(false)
+    }
+  })
 })

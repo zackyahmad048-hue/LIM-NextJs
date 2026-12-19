@@ -1,8 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { useActionState } from 'react'
 import { FormField } from '@/components/forms/form-field'
+import { FormSection, LEGEND_WAJIB } from '@/components/forms/form-section'
+import { YaTidakField } from '@/components/forms/ya-tidak-field'
+import { Separator } from '@/components/ui/separator'
 import { FieldError } from '@/components/forms/action-form'
 import { createJurnalAction } from '@/modules/safari/presentation/actions/create-jurnal.action'
 import { fixJurnalAction } from '@/modules/safari/presentation/actions/fix-jurnal.action'
@@ -11,7 +14,11 @@ import type { ActionResult } from '@/types/api'
 import type { JurnalHarianSafariRecord } from '@/modules/safari/domain/delegasi-safari.repository'
 
 const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
-const checkClass = 'w-4 h-4'
+
+/** Field ya/tidak jurnal, dari definisi field supaya ikut berubah bila definisi berubah. */
+const FIELD_YA_TIDAK = JURNAL_SECTIONS.flatMap((section) => section.fields).filter(
+  (field) => field.type === 'checkbox',
+)
 
 export interface DelegasiSelectOption {
   id: string
@@ -53,16 +60,11 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
     return Boolean(v)
   }
 
+  // Buat baru sengaja kosong: belum ada pertanyaan yang terjawab, jadi tidak ada
+  // "Tidak" yang tercentang diam-diam (keputusan D1). Saat ubah, nilai tersimpan.
   const [checkedState, setCheckedState] = useState<Record<string, boolean>>(() => {
-    const initialChecked: Record<string, boolean> = {}
-    JURNAL_SECTIONS.forEach((section) => {
-      section.fields.forEach((f) => {
-        if (f.type === 'checkbox') {
-          initialChecked[f.name] = getChecked(f.name)
-        }
-      })
-    })
-    return initialChecked
+    if (!isEdit) return {}
+    return Object.fromEntries(FIELD_YA_TIDAK.map((f) => [f.name, getChecked(f.name)]))
   })
 
   const [state, formAction, pending] = useActionState(
@@ -77,7 +79,7 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
     { success: false } as ActionResult<unknown>,
   )
 
-  const handleCheckboxChange = (name: string, checked: boolean) => {
+  const setJawabanYaTidak = (name: string, checked: boolean) => {
     setCheckedState((prev) => ({ ...prev, [name]: checked }))
   }
 
@@ -94,6 +96,7 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
       {state.success && (
         <p role="status" className="mb-4 rounded-md bg-success/10 p-2 text-sm text-success">Berhasil disimpan.</p>
       )}
+      <p className="mb-4 text-xs text-muted-foreground">{LEGEND_WAJIB}</p>
       {isEdit && initial && <input type="hidden" name="id" value={initial.id} />}
       {!isDelegasi && manager && !isEdit && (
         <FormField label="Delegasi" name="delegasiId">
@@ -114,30 +117,37 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
       )}
 
       <div className="space-y-6">
-        {JURNAL_SECTIONS.map((section) => (
-          <fieldset key={section.title} className="rounded-lg border p-4 space-y-4">
-            <legend className="font-medium text-sm">{section.title}</legend>
+        {JURNAL_SECTIONS.map((section, index) => (
+          <Fragment key={section.title}>
+            {index > 0 ? <Separator /> : null}
+            <FormSection title={section.title}>
             <div className="grid gap-4 sm:grid-cols-2">
               {section.fields.map((field) => {
                 const show = shouldShow(field)
                 if (!show) return null
 
+                if (field.type === 'checkbox') {
+                  return (
+                    <div key={field.name} className="space-y-1">
+                      <YaTidakField
+                        name={field.name}
+                        label={field.label}
+                        value={checkedState[field.name]}
+                        onValueChange={(v) => setJawabanYaTidak(field.name, v)}
+                      />
+                      <FieldError errors={state.errors} name={field.name} />
+                    </div>
+                  )
+                }
+
                 return (
                   <FormField
                     key={field.name}
-                    label={field.required ? `${field.label} (wajib)` : field.label}
+                    label={field.label}
                     name={field.name}
+                    required={field.required}
                   >
-                    {field.type === 'checkbox' ? (
-                      <input
-                        id={field.name}
-                        name={field.name}
-                        type="checkbox"
-                        checked={checkedState[field.name] === true}
-                        onChange={(e) => handleCheckboxChange(field.name, e.target.checked)}
-                        className={checkClass}
-                      />
-                    ) : field.type === 'textarea' ? (
+                    {field.type === 'textarea' ? (
                       <textarea
                         id={field.name}
                         name={field.name}
@@ -170,7 +180,8 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
                 )
               })}
             </div>
-          </fieldset>
+            </FormSection>
+          </Fragment>
         ))}
       </div>
 

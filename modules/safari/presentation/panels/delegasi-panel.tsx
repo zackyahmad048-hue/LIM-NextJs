@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { EmptyState } from '@/components/data/states'
 import { ActionForm } from '@/components/forms/action-form'
 import { FormField } from '@/components/forms/form-field'
+import { FormSection, LEGEND_WAJIB } from '@/components/forms/form-section'
 import { ConfirmActionForm } from '@/components/forms/confirm-action-form'
 import { withModuleGuard, getSession } from '@/lib/auth'
 import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
@@ -16,6 +17,7 @@ import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/l
 import { getUserPanitia } from '@/modules/safari/presentation/queries/get-user-panitia.query'
 import { DelegasiAkunForm } from '@/modules/safari/presentation/components/delegasi-akun-form'
 import { AlamatBerjenjang } from '@/modules/safari/presentation/components/alamat-berjenjang'
+import { YaTidakState } from '@/modules/safari/presentation/components/ya-tidak-state'
 import { ResetSandiDelegasiButton } from '@/modules/safari/presentation/components/reset-sandi-delegasi-button'
 import { updateDelegasiAction } from '@/modules/safari/presentation/actions/update-delegasi.action'
 import { softDeleteDelegasiAction } from '@/modules/safari/presentation/actions/soft-delete-delegasi.action'
@@ -129,10 +131,12 @@ export default async function SafariDelegasiPage({
               <input type="hidden" name="id" value={editing.id} />
               {/* Setelah simpan, kembali ke daftar dengan filter + halaman yang sama. */}
               <input type="hidden" name="kembali" value={qsDaftar} />
+              <p className="mb-4 text-xs text-muted-foreground">{LEGEND_WAJIB}</p>
+              <FormSection title="Data delegasi" help="Identitas, pondok, dan tempat dakwah delegasi.">
               <div className="grid gap-4 sm:grid-cols-2">
-                <FormField label="Nama lengkap" name="namaLengkap"><input name="namaLengkap" required defaultValue={editing.namaLengkap} className={inputClass} /></FormField>
-                <FormField label="No HP" name="noHp"><input name="noHp" required defaultValue={editing.noHp} className={inputClass} /></FormField>
-                <FormField label="Asal daerah (kota/kabupaten)" name="asalDaerah"><input name="asalDaerah" required defaultValue={editing.asalDaerah ?? ''} className={inputClass} /></FormField>
+                <FormField label="Nama lengkap" name="namaLengkap" required><input name="namaLengkap" required defaultValue={editing.namaLengkap} className={inputClass} /></FormField>
+                <FormField label="No HP" name="noHp" required><input name="noHp" required defaultValue={editing.noHp} className={inputClass} /></FormField>
+                <FormField label="Asal daerah (kota/kabupaten)" name="asalDaerah" required><input name="asalDaerah" required defaultValue={editing.asalDaerah ?? ''} className={inputClass} /></FormField>
                 <FormField label="Asal pondok" name="asalPondok"><input name="asalPondok" defaultValue={editing.asalPondok ?? ''} className={inputClass} /></FormField>
                 {manager && (
                   <FormField label="Panitia" name="panitiaSafariDaerahId">
@@ -142,7 +146,7 @@ export default async function SafariDelegasiPage({
                     </select>
                   </FormField>
                 )}
-                <FormField label="Jenis pondok" name="jenisPondok">
+                <FormField label="Jenis pondok" name="jenisPondok" required>
                   <select name="jenisPondok" required defaultValue={editing.jenisPondok ?? ''} className={inputClass}>
                     <option value="">Pilih</option>
                     <option value="INDUK">Induk</option>
@@ -166,22 +170,24 @@ export default async function SafariDelegasiPage({
                     <option value="QODLO">Qodlo</option>
                   </select>
                 </FormField>
-                <FormField label="Sertifikasi Al-Quran" name="sertifikasiAlQuran">
-                  <input type="hidden" name="sertifikasiAlQuran" value="false" />
-                  <input name="sertifikasiAlQuran" type="checkbox" value="true" defaultChecked={editing.sertifikasiAlQuran} className="w-4 h-4" />
-                </FormField>
-                <FormField label="Kamar" name="kamar"><input name="kamar" required defaultValue={editing.kamar ?? ''} className={inputClass} placeholder="Contoh: A12" /></FormField>
-                <FormField label="Titik mukim" name="titikMukim"><input name="titikMukim" required defaultValue={editing.titikMukim ?? ''} className={inputClass} /></FormField>
-                <FormField label="Titik dakwah" name="titikDakwah"><input name="titikDakwah" required defaultValue={editing.titikDakwah ?? ''} className={inputClass} /></FormField>
-                <FormField label="Nama mediator" name="namaMediator"><input name="namaMediator" required defaultValue={editing.namaMediator ?? ''} className={inputClass} /></FormField>
-                <FormField label="Dusun" name="dusun"><input name="dusun" required defaultValue={editing.dusun ?? ''} className={inputClass} /></FormField>
-                <FormField label="RT/RW" name="rtRw"><input name="rtRw" required defaultValue={editing.rtRw ?? ''} className={inputClass} placeholder="Contoh: RT 02 / RW 05" /></FormField>
+                <YaTidakState
+                  name="sertifikasiAlQuran"
+                  label="Sertifikasi Al-Quran"
+                  defaultValue={editing.sertifikasiAlQuran}
+                />
+                <FormField label="Kamar" name="kamar" required><input name="kamar" required defaultValue={editing.kamar ?? ''} className={inputClass} placeholder="Contoh: A12" /></FormField>
+                <FormField label="Titik mukim" name="titikMukim" required><input name="titikMukim" required defaultValue={editing.titikMukim ?? ''} className={inputClass} /></FormField>
+                <FormField label="Titik dakwah" name="titikDakwah" required><input name="titikDakwah" required defaultValue={editing.titikDakwah ?? ''} className={inputClass} /></FormField>
+                <FormField label="Nama mediator" name="namaMediator" required><input name="namaMediator" required defaultValue={editing.namaMediator ?? ''} className={inputClass} /></FormField>
+                <FormField label="Dusun" name="dusun" required><input name="dusun" required defaultValue={editing.dusun ?? ''} className={inputClass} /></FormField>
+                <FormField label="RT/RW" name="rtRw" required><input name="rtRw" required defaultValue={editing.rtRw ?? ''} className={inputClass} placeholder="Contoh: RT 02 / RW 05" /></FormField>
                 <AlamatBerjenjang
                   defaultKabupatenKota={editing.kabupatenKota ?? ''}
                   defaultKecamatan={editing.kecamatan ?? ''}
                   defaultDesaKelurahan={editing.desa ?? ''}
                 />
               </div>
+              </FormSection>
             </ActionForm>
           </>
         ) : canCreate ? (
