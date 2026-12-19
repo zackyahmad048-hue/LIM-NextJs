@@ -91,6 +91,23 @@ describe('JurnalForm', () => {
     await act(async () => root.unmount())
   })
 
+  it('judul seksi A/B/C sesuai D12 dan seksi B punya 8 sub-seksi akordeon', async () => {
+    const { root } = await mount()
+    expect(document.body.textContent).toContain('Kegiatan utama')
+    expect(document.body.textContent).toContain('Kegiatan lain')
+    expect(document.body.textContent).toContain('Kendala dan catatan')
+    expect(document.querySelectorAll('[data-slot="accordion-item"]')).toHaveLength(8)
+    await act(async () => root.unmount())
+  })
+
+  it('progres berubah saat pertanyaan dijawab, tanpa reload', async () => {
+    const { root } = await mount()
+    expect(document.body.textContent).toContain('Progres 0 dari 15 terisi')
+    klik('kultumDilaksanakan', 'false')
+    expect(document.body.textContent).toContain('Progres 1 dari 15 terisi')
+    await act(async () => root.unmount())
+  })
+
   it('ubah: nilai tersimpan yang terpilih dan rinciannya langsung terbuka', async () => {
     const { root } = await mount({ mode: 'edit', initial: TERBAIK })
     const ya = Array.from(document.querySelectorAll('input[name="kultumDilaksanakan"]')).find(
