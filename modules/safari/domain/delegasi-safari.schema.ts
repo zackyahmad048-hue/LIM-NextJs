@@ -34,14 +34,16 @@ const unitPondokOpsional = z
 
 /** Pilihan Kelas delegasi (disimpan sebagai teks tervalidasi). */
 export const KELAS_DELEGASI_OPTIONS = [
-  "Ma'had Aly Semester I",
   "Ma'had Aly Semester II",
-  "Ma'had Aly Semester III",
   "Ma'had Aly Semester IV",
-  "Ma'had Aly Semester V",
   "Ma'had Aly Semester VI",
-  "Ma'had Aly Semester VII",
-  "Ma'had Aly Semester VIII",
+  'III Aliyah',
+  'II Aliyah',
+  'I Aliyah',
+  'III Tsanawiyah',
+  'II Tsanawiyah',
+  'I Tsanawiyah',
+  'Ibtidaiyah',
   'Lainnya',
 ] as const
 

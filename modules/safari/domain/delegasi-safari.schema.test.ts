@@ -184,20 +184,45 @@ describe('updateDelegasiSchema profil wajib', () => {
 describe('revisi profil: kelas, bagian, kamar, status', () => {
   it('statusDariKelas untuk semua pilihan kelas', () => {
     const harap: Record<string, string> = {
-      "Ma'had Aly Semester I": 'NORMAL',
       "Ma'had Aly Semester II": 'NORMAL',
-      "Ma'had Aly Semester III": 'NORMAL',
       "Ma'had Aly Semester IV": 'WAJIB',
-      "Ma'had Aly Semester V": 'NORMAL',
       "Ma'had Aly Semester VI": 'QODLO',
-      "Ma'had Aly Semester VII": 'NORMAL',
-      "Ma'had Aly Semester VIII": 'NORMAL',
+      'III Aliyah': 'NORMAL',
+      'II Aliyah': 'NORMAL',
+      'I Aliyah': 'NORMAL',
+      'III Tsanawiyah': 'NORMAL',
+      'II Tsanawiyah': 'NORMAL',
+      'I Tsanawiyah': 'NORMAL',
+      Ibtidaiyah: 'NORMAL',
       Lainnya: 'QODLO',
     }
-    expect(KELAS_DELEGASI_OPTIONS).toHaveLength(9)
+    expect(KELAS_DELEGASI_OPTIONS).toHaveLength(11)
+    expect(KELAS_DELEGASI_OPTIONS).toEqual([
+      "Ma'had Aly Semester II",
+      "Ma'had Aly Semester IV",
+      "Ma'had Aly Semester VI",
+      'III Aliyah',
+      'II Aliyah',
+      'I Aliyah',
+      'III Tsanawiyah',
+      'II Tsanawiyah',
+      'I Tsanawiyah',
+      'Ibtidaiyah',
+      'Lainnya',
+    ])
     for (const k of KELAS_DELEGASI_OPTIONS) expect(statusDariKelas(k), k).toBe(harap[k])
     expect(statusDariKelas(null)).toBe('NORMAL')
     expect(statusDariKelas(undefined)).toBe('NORMAL')
+  })
+
+  it('kelas di luar daftar 11 pilihan ditolak', () => {
+    for (const k of ["Ma'had Aly Semester I", "Ma'had Aly Semester III", "Ma'had Aly Semester V", "Ma'had Aly Semester VII", "Ma'had Aly Semester VIII", 'BUKAN']) {
+      expect(createDelegasiDenganAkunSchema.safeParse({ ...dasar, kelas: k }).success, k).toBe(false)
+      expect(updateDelegasiSchema.safeParse({ ...profilLengkap, kelas: k }).success, k).toBe(false)
+    }
+    for (const k of KELAS_DELEGASI_OPTIONS) {
+      expect(createDelegasiDenganAkunSchema.safeParse({ ...dasar, kelas: k }).success, k).toBe(true)
+    }
   })
 
   it('label NORMAL tampil Non-Wajib', () => {

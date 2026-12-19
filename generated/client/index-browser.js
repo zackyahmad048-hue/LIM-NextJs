@@ -604,8 +604,6 @@ exports.Prisma.DelegasiSafariScalarFieldEnum = {
   himpunanPelajar: 'himpunanPelajar',
   unitPondok: 'unitPondok',
   kamar: 'kamar',
-  kelas: 'kelas',
-  bagian: 'bagian',
   dusun: 'dusun',
   rtRw: 'rtRw',
   desa: 'desa',
