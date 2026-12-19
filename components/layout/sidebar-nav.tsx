@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import {
   BookOpenCheck,
@@ -261,11 +261,33 @@ export function staggerTransition(itemIndex: number, reduceMotion: boolean | nul
   return { duration: 0.24, delay: 0.03 + itemIndex * 0.03, ease };
 }
 
+const KUNCI_LIPAT = "lim-sidebar-grup-terlipat";
+
+function bacaLipat(): Record<string, boolean> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.sessionStorage.getItem(KUNCI_LIPAT);
+    return raw ? (JSON.parse(raw) as Record<string, boolean>) : {};
+  } catch {
+    return {};
+  }
+}
+
 function useGroupCollapse() {
   // Grup dibuka secara bawaan; state hanya berubah saat pengguna melipatnya.
-  const [terlipat, setTerlipat] = useState<Record<string, boolean>>({});
+  // Status lipat disimpan per sesi (sessionStorage); bila storage tidak
+  // tersedia, state tetap hidup di memori.
+  const [terlipat, setTerlipat] = useState<Record<string, boolean>>(bacaLipat);
   const toggle = (label: string) =>
-    setTerlipat((prev) => ({ ...prev, [label]: !prev[label] }));
+    setTerlipat((prev) => {
+      const next = { ...prev, [label]: !prev[label] };
+      try {
+        window.sessionStorage.setItem(KUNCI_LIPAT, JSON.stringify(next));
+      } catch {
+        // storage ditolak (mode privat dlsb.): cukup di memori.
+      }
+      return next;
+    });
   return { terlipat, toggle };
 }
 
@@ -280,12 +302,18 @@ export function SidebarNav({
   const isRail = variant === "rail";
   let drawerIndex = 0;
   const { terlipat, toggle } = useGroupCollapse();
+  // Panel yang baru selesai dilipat baru diberi inert, supaya animasi tinggi
+  // tetap terlihat dan tautan di dalamnya tidak bisa difokus saat tertutup.
+  const [inertPanels, setInertPanels] = useState<Record<string, boolean>>({});
 
   return (
     <nav aria-label={label} className="flex flex-col gap-4">
       {groups.map((group, index) => {
-        const panelId = `sidebar-panel-${group.label.replace(/\W+/g, "-").toLowerCase()}`;
-        const isCollapsed = Boolean(terlipat[group.label]);
+        // ID unik per varian: rail dan drawer dirender berdampingan di DOM.
+        const panelId = `sidebar-panel-${variant}-${group.label.replace(/\W+/g, "-").toLowerCase()}`;
+        // Grup yang memuat halaman aktif selalu terbuka, meski tersimpan terlipat.
+        const grupAktif = group.items.some((item) => isAnyDescendantActive(pathname, item));
+        const isCollapsed = Boolean(terlipat[group.label]) && !grupAktif;
         return (
         <div key={group.label} className="flex flex-col gap-1">
           <button
@@ -294,14 +322,17 @@ export function SidebarNav({
             aria-expanded={!isCollapsed}
             aria-controls={panelId}
             className={cn(
-              "flex min-h-11 items-center justify-between gap-2 rounded-md px-3 text-left text-xs font-medium tracking-wide text-muted-foreground uppercase outline-none transition-colors hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-sidebar-ring/50 lg:min-h-0",
+              "relative flex items-center justify-between gap-2 rounded-md px-3 pb-1 pr-8 text-left text-xs font-medium tracking-wide text-muted-foreground uppercase outline-none transition-colors hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
+              // Rail desktop: label grup tetap rapat seperti sebelumnya.
+              isRail ? "min-h-0" : "min-h-11",
+              isRail && "lg:block",
             )}
           >
             {group.label}
             <ChevronDown
               aria-hidden
               className={cn(
-                "size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
+                "absolute right-3 size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
                 isCollapsed && "-rotate-90",
               )}
             />
@@ -315,9 +346,7 @@ export function SidebarNav({
               )}
             />
           )}
-          <AnimatePresence initial={false}>
           <motion.div
-            key={panelId}
             id={panelId}
             initial={false}
             animate={{ height: isCollapsed ? 0 : "auto", opacity: isCollapsed ? 0 : 1 }}
@@ -326,6 +355,12 @@ export function SidebarNav({
               : { duration: 0.22, ease }
             }
             style={{ overflow: isCollapsed ? "hidden" : undefined }}
+            // Browser: inert menyusul onAnimationComplete. Reduced motion:
+            // tanpa animasi, jadi inert langsung dipasang.
+            inert={inertPanels[group.label] || (Boolean(reduceMotion) && isCollapsed) ? true : undefined}
+            onAnimationComplete={() =>
+              setInertPanels((prev) => ({ ...prev, [group.label]: isCollapsed }))
+            }
             className="flex flex-col gap-1"
           >
           <ul className="flex flex-col gap-1">
@@ -422,7 +457,6 @@ export function SidebarNav({
             })}
           </ul>
           </motion.div>
-          </AnimatePresence>
         </div>
         );
       })}

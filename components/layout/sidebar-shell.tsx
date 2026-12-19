@@ -82,7 +82,7 @@ export function SidebarShell({
         />
         <SheetContent
           side="left"
-          className="w-72 bg-sidebar text-sidebar-foreground pl-[max(env(safe-area-inset-left),0px)] pb-[env(safe-area-inset-bottom)]"
+          className="w-72 bg-sidebar text-sidebar-foreground pl-[max(env(safe-area-inset-left),0px)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
         >
           <SheetHeader className="border-b border-sidebar-border">
             <SheetTitle className="flex items-center gap-3">

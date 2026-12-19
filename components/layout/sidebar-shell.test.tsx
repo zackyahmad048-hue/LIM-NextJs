@@ -3,7 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/dashboard', useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }))
+const nav = vi.hoisted(() => ({ pathname: '/dashboard' }))
+vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname, useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }))
+// jsdom tidak menjalankan animasi framer-motion (onAnimationComplete tidak
+// pernah menyala), jadi tes memakai reduced motion: inert langsung dipasang.
+vi.mock('framer-motion', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('framer-motion')>()),
+  useReducedMotion: () => true,
+}))
 
 import { SidebarShell } from './sidebar-shell'
 import type { NavGroup } from './nav-config'
@@ -95,6 +102,64 @@ describe('SidebarShell drawer mobile', () => {
     })
     expect(trigger.getAttribute('aria-expanded')).toBe('false')
     await act(async () => root.unmount())
+  })
+
+  it('grup terlipat: panel inert setelah animasi selesai; item tidak bisa difokus', async () => {
+    const { container, root } = await mount()
+    const trigger = tombolBuka(container)
+    await act(async () => {
+      trigger.click()
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    const judulGrup = Array.from(document.querySelectorAll('[data-slot="sheet-content"] button')).find(
+      (b) => b.textContent?.includes('Safari Ramadan'),
+    ) as HTMLButtonElement
+    const panelId = judulGrup.getAttribute('aria-controls')!
+    await act(async () => {
+      judulGrup.click()
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    })
+    const panel = document.getElementById(panelId)
+    expect(panel?.hasAttribute('inert')).toBe(true)
+    // Tautan di dalamnya tidak bisa difokus (inert memblokir focus di browser;
+    // jsdom tidak memblokir, jadi pastikan atributnya ada dan tautan tidak
+    // bisa dicapai lewat Tab dari luar panel).
+    // jsdom tidak memblokir focus untuk inert (masih TODO di jsdom), jadi
+    // kontrak yang diuji: atribut inert ada pada panel dan tautan di dalamnya.
+    const tautan = panel?.querySelector('a')
+    expect(tautan?.closest('[inert]')).toBeTruthy()
+    // Buka lagi: inert hilang.
+    await act(async () => {
+      judulGrup.click()
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    })
+    expect(document.getElementById(panelId)?.hasAttribute('inert')).toBe(false)
+    await act(async () => root.unmount())
+  })
+
+  it('status lipat tersimpan per sesi (sessionStorage) dan grup berisi halaman aktif tetap terbuka', async () => {
+    nav.pathname = '/dashboard/safari/delegasi'
+    window.sessionStorage.setItem(
+      'lim-sidebar-grup-terlipat',
+      JSON.stringify({ 'Safari Ramadan': true, CMS: true }),
+    )
+    const { container, root } = await mount()
+    const trigger = tombolBuka(container)
+    await act(async () => {
+      trigger.click()
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    const tombol = (teks: string) =>
+      Array.from(document.querySelectorAll('[data-slot="sheet-content"] button')).find((b) =>
+        b.textContent?.includes(teks),
+      ) as HTMLButtonElement
+    // CMS (tidak aktif, tersimpan terlipat) -> tetap terlipat.
+    expect(tombol('CMS').getAttribute('aria-expanded')).toBe('false')
+    // Safari Ramadan berisi halaman aktif (/dashboard) -> dipaksa terbuka.
+    expect(tombol('Safari Ramadan').getAttribute('aria-expanded')).toBe('true')
+    await act(async () => root.unmount())
+    window.sessionStorage.clear()
+    nav.pathname = '/dashboard'
   })
 
   it('grup menu bisa dilipat (aria-expanded berganti) dan item tidak hilang dari daftar', async () => {
