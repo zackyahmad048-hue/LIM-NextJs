@@ -16,7 +16,11 @@ export const BERANDA_PER_PERAN: Record<Role, BerandaKey> = {
   ADMIN_BIDANG_PESANTREN_RAMADAN: 'umum',
   PW: 'wilayah',
   PC: 'wilayah',
-  PAC: 'wilayah',
+  // PAC sementara 'umum': konteks tenant-nya masih SELF (resolveTenantScope
+  // belum mengenal PAC) dan policy DelegasiSafari hanya cocokkan unit persis,
+  // jadi agregat wilayah untuk PAC akan kosong/menyesatkan. Butuh perubahan
+  // RLS/tenant tersendiri (di luar PR ini) sebelum PAC masuk 'wilayah'.
+  PAC: 'umum',
   PANITIA_SAFARI_DAERAH: 'panitia',
   DELEGASI_SAFARI_DAERAH: 'delegasi',
   PENGAJAR_PESANTREN_RAMADAN: 'umum',

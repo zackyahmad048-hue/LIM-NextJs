@@ -33,3 +33,19 @@ export const getBerandaPanitiaRingkasanPage = cache(async (actor: BerandaActor) 
 export const getBerandaPanitiaLaporanPage = cache(async (actor: BerandaActor) =>
   getBerandaPanitiaLaporan(jurnalRepo, laporanRepo, actor),
 )
+
+import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
+import { getBerandaAdminSafari, getBerandaWilayah } from '@/modules/safari/application/get-beranda'
+
+async function panitiaScope(actor: BerandaActor) {
+  const rows = await listPanitiaSafariDaerah(actor, { status: 'aktif' })
+  return rows.map((r) => ({ id: r.id, label: `${r.kodeIndeks} — ${r.nama}` }))
+}
+
+export const getBerandaWilayahPage = cache(async (actor: BerandaActor) =>
+  getBerandaWilayah(jurnalRepo, laporanRepo, await panitiaScope(actor)),
+)
+
+export const getBerandaAdminSafariPage = cache(async (actor: BerandaActor) =>
+  getBerandaAdminSafari(jurnalRepo, delegasiRepo, laporanRepo, await panitiaScope(actor)),
+)

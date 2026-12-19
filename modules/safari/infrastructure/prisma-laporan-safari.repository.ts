@@ -29,6 +29,7 @@ interface LaporanDelegate {
   delete(args: Record<string, unknown>): Promise<RowRecord>
   deleteMany(args: Record<string, unknown>): Promise<{ count: number }>
   count(args: Record<string, unknown>): Promise<number>
+  groupBy(args: Record<string, unknown>): Promise<RowRecord[]>
 }
 
 function delegatesOf(client: typeof prisma): Record<JenisLaporanSafari, LaporanDelegate> {
@@ -95,6 +96,24 @@ function fieldData(jenis: JenisLaporanSafari, fields: LaporanFieldValues): Recor
 }
 
 export class PrismaLaporanSafariRepository implements LaporanSafariRepository {
+  async ringkasanTerkirimPerPanitia() {
+    const perJenis = await Promise.all(
+      (Object.keys(delegates) as JenisLaporanSafari[]).map(async (jenis) => {
+        const rows = await delegates[jenis].groupBy({
+          by: ['panitiaSafariDaerahId'],
+          where: { status: 'DIKIRIM', deletedAt: null },
+          _count: { _all: true },
+        })
+        return rows.map((r) => ({
+          panitiaSafariDaerahId: String(r.panitiaSafariDaerahId),
+          jenis,
+          jumlah: Number((r._count as RowRecord)?._all ?? r._count ?? 0),
+        }))
+      }),
+    )
+    return perJenis.flat()
+  }
+
   async list(jenis: JenisLaporanSafari, filter: LaporanSafariListFilter) {
     const where: Record<string, unknown> = { deletedAt: null }
     if (filter.periode) where.periode = filter.periode
