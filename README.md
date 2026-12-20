@@ -135,6 +135,8 @@ cd lim-platform
 bun install
 ```
 
+Setelah bun install jalankan `bun run prisma:generate`.
+
 ### 3. Setup Environment Variables
 
 ```bash
