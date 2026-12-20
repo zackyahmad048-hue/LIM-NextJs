@@ -2,6 +2,8 @@
 
 import { useActionState } from 'react'
 import { deleteJurnalAction } from '@/modules/safari/presentation/actions/delete-jurnal.action'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import type { ActionResult } from '@/types/api'
 
 export function JurnalDeleteForm({ jurnalId }: { jurnalId: string }) {
@@ -14,17 +16,17 @@ export function JurnalDeleteForm({ jurnalId }: { jurnalId: string }) {
     <span className="inline-flex flex-col items-start gap-1">
       <form
         action={formAction}
-        className="inline-flex items-center gap-1"
+        className="inline-flex flex-wrap items-center gap-2"
         onSubmit={(e) => { if (!confirm('Hapus jurnal ini? Tindakan ini tercatat audit.')) e.preventDefault() }}
       >
         <input type="hidden" name="id" value={jurnalId} />
-        <input name="alasan" required minLength={10} placeholder="Alasan (min. 10 karakter)" className="w-44 rounded-md border bg-transparent px-2 py-1 text-xs" />
-        <button type="submit" disabled={pending} className="rounded-md px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50">
+        <Input name="alasan" required minLength={10} placeholder="Alasan (min. 10 karakter)" className="w-44 min-w-[11rem]" aria-label="Alasan hapus jurnal" />
+        <Button type="submit" variant="ghost" disabled={pending} className="text-destructive hover:text-destructive">
           {pending ? 'Menghapus…' : 'Hapus'}
-        </button>
+        </Button>
       </form>
       {state.error && (
-        <span role="alert" className="text-xs font-medium text-destructive">{state.error}</span>
+        <span role="alert" className="text-sm font-medium text-destructive">{state.error}</span>
       )}
     </span>
   )
