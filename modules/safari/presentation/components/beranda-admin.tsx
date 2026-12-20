@@ -32,7 +32,7 @@ export async function BlokKartuAdmin({ actor, session }: BlokProps) {
       <dl className="grid grid-cols-2 gap-3 text-sm">
         {kartu.map((k) => (
           <div key={k.label} className="rounded-md border px-3 py-2">
-            <dt className="text-muted-foreground">{k.label}</dt>
+            <dt className="min-h-10 text-muted-foreground">{k.label}</dt>
             <dd className="text-lg font-semibold">{k.nilai}</dd>
           </div>
         ))}

@@ -39,7 +39,7 @@ export function StatCard({
         reduceMotion ? { duration: 0.01 } : { duration: 0.4, ease, delay: 0.05 }
       }
       className={cn(
-        "rounded-2xl border border-border bg-card p-5 shadow-sm",
+        "rounded-xl border border-border bg-card p-4 shadow-sm",
         className,
       )}
       data-slot="card"
@@ -48,15 +48,15 @@ export function StatCard({
         {Icon ? (
           <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
         ) : null}
-        <p className="text-xs font-medium text-foreground">{title}</p>
+        <p className="min-h-10 text-sm font-medium leading-5 text-foreground">{title}</p>
       </div>
-      <p className="mt-2 text-2xl font-semibold tabular-nums text-foreground">
+      <p className="mt-2 text-xl font-semibold tabular-nums text-foreground">
         {value}
       </p>
       {trendData && trendData.length > 0 ? (
         <SparklineChart data={trendData} color={trendColor} className="mt-2" />
       ) : trend !== undefined ? (
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1 text-sm text-muted-foreground">
           {trend > 0 ? `+${trend}%` : `${trend}%`}
         </p>
       ) : null}

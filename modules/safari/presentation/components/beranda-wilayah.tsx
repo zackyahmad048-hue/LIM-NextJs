@@ -32,21 +32,21 @@ async function BlokRingkasan({ actor, session }: BlokProps) {
     <FormSection title="Ringkasan wilayah">
       <dl className="grid grid-cols-2 gap-3 text-sm">
         <div className="rounded-md border px-3 py-2">
-          <dt className="text-muted-foreground">Panitia Safari Daerah</dt>
+          <dt className="min-h-10 text-muted-foreground">Panitia Safari Daerah</dt>
           <dd className="text-lg font-semibold">{data.jumlahPanitia} panitia</dd>
         </div>
         <div className="rounded-md border px-3 py-2">
-          <dt className="text-muted-foreground">Delegasi aktif</dt>
+          <dt className="min-h-10 text-muted-foreground">Delegasi aktif</dt>
           <dd className="text-lg font-semibold">{data.delegasiAktif} orang</dd>
         </div>
         <div className="rounded-md border px-3 py-2">
-          <dt className="text-muted-foreground">Jurnal terisi hari ini</dt>
+          <dt className="min-h-10 text-muted-foreground">Jurnal terisi hari ini</dt>
           <dd className="text-lg font-semibold">
             {data.jurnalHariIni} dari {data.delegasiAktif} ({data.persenJurnalHariIni}%)
           </dd>
         </div>
         <div className="rounded-md border px-3 py-2">
-          <dt className="text-muted-foreground">Laporan lengkap</dt>
+          <dt className="min-h-10 text-muted-foreground">Laporan lengkap</dt>
           <dd className="text-lg font-semibold">
             {data.panitiaLaporanLengkap} dari {data.jumlahPanitia} panitia
           </dd>

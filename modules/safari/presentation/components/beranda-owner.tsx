@@ -45,11 +45,11 @@ export function BerandaOwner({
       <FormSection title="Akun pengguna">
         <dl className="grid grid-cols-2 gap-3 text-sm">
           <div className="rounded-md border px-3 py-2">
-            <dt className="text-muted-foreground">Akun baru (7 hari terakhir)</dt>
+            <dt className="min-h-10 text-muted-foreground">Akun baru (7 hari terakhir)</dt>
             <dd className="text-lg font-semibold">{extras.akunBaru7Hari} akun</dd>
           </div>
           <div className="rounded-md border px-3 py-2">
-            <dt className="text-muted-foreground">Akun nonaktif</dt>
+            <dt className="min-h-10 text-muted-foreground">Akun nonaktif</dt>
             <dd className="text-lg font-semibold">{extras.akunNonaktif} akun</dd>
           </div>
         </dl>
