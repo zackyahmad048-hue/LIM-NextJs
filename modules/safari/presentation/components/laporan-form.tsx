@@ -5,6 +5,7 @@ import { FormField } from '@/components/forms/form-field'
 import { FormSection, LEGEND_WAJIB } from '@/components/forms/form-section'
 import { Separator } from '@/components/ui/separator'
 import { FieldError } from '@/components/forms/action-form'
+import { FormAlert } from '@/components/forms/form-alert'
 import { StickyActionBar } from '@/components/forms/sticky-action-bar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -39,9 +40,7 @@ export function LaporanForm({
 
   return (
     <form action={formAction}>
-      {state.error && (
-        <p role="alert" className="mb-4 flex items-start gap-1.5 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">{state.error}</p>
-      )}
+      {state.error && <div className="mb-4 rounded-xl bg-destructive/10 p-3"><FormAlert message={state.error} /></div>}
       {state.success && (
         <p role="status" className="mb-4 rounded-xl bg-success/10 p-3 text-sm text-success">Berhasil disimpan.</p>
       )}

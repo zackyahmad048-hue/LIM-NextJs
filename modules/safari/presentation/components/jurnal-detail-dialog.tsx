@@ -89,18 +89,25 @@ export function JurnalDetailDialog({
         { label: 'Terakhir diubah', value: formatWaktu.format(new Date(row.updatedAt)) },
       ]}
       actions={
-        <>
-          {canEdit && editHref ? (
-            <Link
-              href={editHref}
-              // min-h-11 di layar sempit: sentuh 44px; di layar lebar kembali rapat.
-              className="inline-flex min-h-11 items-center rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/80 sm:min-h-0"
-            >
-              Perbaiki
-            </Link>
-          ) : null}
-          {canDelete ? <JurnalDeleteForm jurnalId={row.id} /> : null}
-        </>
+        (canEdit && editHref) || canDelete ? (
+          <div className="space-y-3">
+            {canEdit && editHref ? (
+              <Link
+                href={editHref}
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/80 sm:w-auto"
+              >
+                Perbaiki
+              </Link>
+            ) : null}
+            {canEdit && editHref && canDelete ? <div className="border-t border-border" aria-hidden="true" /> : null}
+            {canDelete ? (
+              <div className="space-y-3 pt-1">
+                <p className="text-sm font-medium text-muted-foreground">Aksi berbahaya</p>
+                <JurnalDeleteForm jurnalId={row.id} />
+              </div>
+            ) : null}
+          </div>
+        ) : null
       }
       navigation={navigation}
     >
@@ -122,7 +129,7 @@ export function JurnalDetailDialog({
               <dl className="grid gap-3 sm:grid-cols-2">
                 {section.fields.map((field) => (
                   <div key={field.name} className="space-y-0.5">
-                    <dt className="text-xs text-muted-foreground">{field.label}</dt>
+                    <dt className="text-sm text-muted-foreground">{field.label}</dt>
                     <dd className="text-sm break-words">
                       {formatNilaiJurnal(row as unknown as Record<string, unknown>, field)}
                     </dd>

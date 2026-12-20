@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act } from 'react'
+import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 
 beforeEach(() => {
@@ -106,6 +106,45 @@ describe('DetailDialog', () => {
   it('tanpa meta, tidak ada blok info pengirim', async () => {
     const { root } = await mount(true, { meta: undefined })
     expect(document.querySelector('dl')).toBeNull()
+    await act(async () => root.unmount())
+  })
+
+  it('footer aksi punya safe-area bottom padding dan tombol tutup 44px', async () => {
+    const { root } = await mount()
+    const close = document.querySelector('[data-slot="dialog-close"]') as HTMLElement
+    expect(close.className).toContain('size-11')
+    const footer = document.querySelector('[data-slot="dialog-content"] .sticky.bottom-0') as HTMLElement
+    expect(footer).toBeTruthy()
+    expect(footer.className).toContain('env(safe-area-inset-bottom)')
+    await act(async () => root.unmount())
+  })
+
+  it('fokus kembali ke pemicu saat dialog ditutup', async () => {
+    const { DetailDialog } = await import('./detail-dialog')
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    const root: Root = createRoot(container)
+    function Harness() {
+      const [open, setOpen] = React.useState(false)
+      return (
+        <>
+          <button type="button" id="pemicu" onClick={() => setOpen(true)}>Buka</button>
+          <DetailDialog open={open} onOpenChange={setOpen} title="Judul">
+            <div>Isi</div>
+          </DetailDialog>
+        </>
+      )
+    }
+    await act(async () => {
+      root.render(<Harness />)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    const pemicu = container.querySelector('#pemicu') as HTMLButtonElement
+    pemicu.focus()
+    await act(async () => { pemicu.click(); await new Promise((r) => setTimeout(r, 0)) })
+    const close = document.querySelector('[data-slot="dialog-close"]') as HTMLButtonElement
+    await act(async () => { close.click(); await new Promise((r) => setTimeout(r, 0)) })
+    expect(document.activeElement).toBe(pemicu)
     await act(async () => root.unmount())
   })
 })
