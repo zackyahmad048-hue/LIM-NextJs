@@ -1,7 +1,7 @@
 'use client'
 
 import { Children } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
 
 const MAX_STEP_MS = 40

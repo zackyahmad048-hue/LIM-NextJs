@@ -5,7 +5,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion, type Variants } from 'framer-motion'
+import { motion, type Variants } from 'motion/react'
 import { Lock, ArrowLeft, ArrowRight, CircleCheck, Loader2, AlertCircle } from 'lucide-react'
 import { toast } from 'sonner'
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, type Variants } from 'framer-motion'
+import { motion, type Variants } from 'motion/react'
 import { cn } from '@/lib/utils'
 
 // Setiap section beranda masuk dengan jeda 500 ms setelah terlihat, lalu isinya muncul bergiliran.

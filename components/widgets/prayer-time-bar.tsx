@@ -5,7 +5,7 @@
 // Logika data memakai helper yang sudah ada di lib/digital-falak dan modules/falak.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { AlertCircle, Loader2, LocateFixed, RefreshCw, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
