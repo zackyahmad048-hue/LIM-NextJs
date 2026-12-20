@@ -12,7 +12,7 @@ Mandatory first source of truth for agents. Read before writing code. If a reque
 - Auth: Better Auth + Prisma adapter, custom RBAC
 - Validation: **Zod on every input** (Server Actions + API routes)
 - Styling: Tailwind **v4** (CSS-first, `app/globals.css`, no `tailwind.config.ts`)
-- UI: shadcn/ui — **do not hand-edit `components/ui/*`**; extend via wrappers
+- UI: shadcn/ui — **do not hand-edit `components/ui/*`**; extend via wrappers. Pengecualian tunggal (ADR-022): `components/ui/button.tsx` & `components/ui/input.tsx` boleh diedit minimal untuk target sentuh mobile 44px, `text-base`, `rounded-xl` (lihat `docs/frontend/UI-MOBILE-STANDAR.md` §6)
 - Tests: Vitest + Playwright
 
 ## Commands
