@@ -4,6 +4,8 @@ import { useActionState } from 'react'
 import { sendLaporanSafariAction } from '@/modules/safari/presentation/actions/send-laporan-safari.action'
 import { deleteLaporanSafariDraftAction } from '@/modules/safari/presentation/actions/delete-laporan-safari-draft.action'
 import { deleteLaporanSafariSentAction } from '@/modules/safari/presentation/actions/delete-laporan-safari-sent.action'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import type { ActionResult } from '@/types/api'
 import type { JenisLaporanSafari } from '@/modules/safari/domain/laporan-safari.types'
 
@@ -32,8 +34,8 @@ export function LaporanStatusActions({
   const error = sendState.error ?? delDraftState.error ?? delSentState.error
 
   return (
-    <span className="inline-flex flex-col items-start gap-1">
-      <span className="inline-flex items-center gap-2">
+    <span className="inline-flex flex-col items-start gap-2">
+      <span className="inline-flex flex-wrap items-center gap-2">
         {status === 'DRAFT' && canKirim && (
           <form
             action={sendAction}
@@ -42,9 +44,9 @@ export function LaporanStatusActions({
           >
             <input type="hidden" name="jenis" value={jenis} />
             <input type="hidden" name="id" value={id} />
-            <button type="submit" disabled={sendPending} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted disabled:opacity-50">
+            <Button type="submit" variant="ghost" disabled={sendPending} className="text-primary">
               {sendPending ? 'Mengirim…' : 'Kirim'}
-            </button>
+            </Button>
           </form>
         )}
         {status === 'DRAFT' && canHapusDraft && (
@@ -55,28 +57,28 @@ export function LaporanStatusActions({
           >
             <input type="hidden" name="jenis" value={jenis} />
             <input type="hidden" name="id" value={id} />
-            <button type="submit" disabled={delDraftPending} className="rounded-md px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50">
+            <Button type="submit" variant="ghost" disabled={delDraftPending} className="text-destructive hover:text-destructive">
               {delDraftPending ? 'Menghapus…' : 'Hapus Draft'}
-            </button>
+            </Button>
           </form>
         )}
       </span>
       {status === 'DIKIRIM' && canHapusTerkirim && (
         <form
           action={delSentAction}
-          className="inline-flex items-center gap-1"
+          className="inline-flex flex-wrap items-center gap-2"
           onSubmit={(e) => { if (!confirm('Hapus laporan TERKIRIM ini? Panitia harus mengisi ulang. Tindakan ini tercatat audit.')) e.preventDefault() }}
         >
           <input type="hidden" name="jenis" value={jenis} />
           <input type="hidden" name="id" value={id} />
-          <input name="alasan" required minLength={10} placeholder="Alasan (min. 10 karakter)" className="w-44 rounded-md border bg-transparent px-2 py-1 text-xs" />
-          <button type="submit" disabled={delSentPending} className="rounded-md px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50">
+          <Input name="alasan" required minLength={10} placeholder="Alasan (min. 10 karakter)" className="w-44 min-w-[11rem]" aria-label="Alasan hapus laporan terkirim" />
+          <Button type="submit" variant="ghost" disabled={delSentPending} className="text-destructive hover:text-destructive">
             {delSentPending ? 'Menghapus…' : 'Hapus Terkirim'}
-          </button>
+          </Button>
         </form>
       )}
       {error && (
-        <span role="alert" className="text-xs font-medium text-destructive">{error}</span>
+        <span role="alert" className="text-sm font-medium text-destructive">{error}</span>
       )}
     </span>
   )

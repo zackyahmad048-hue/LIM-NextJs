@@ -5,12 +5,14 @@ import { FormField } from '@/components/forms/form-field'
 import { FormSection, LEGEND_WAJIB } from '@/components/forms/form-section'
 import { Separator } from '@/components/ui/separator'
 import { FieldError } from '@/components/forms/action-form'
+import { StickyActionBar } from '@/components/forms/sticky-action-bar'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/forms/native-select'
 import { saveLaporanSafariAction } from '@/modules/safari/presentation/actions/save-laporan-safari.action'
 import type { ActionResult } from '@/types/api'
 import type { JenisLaporanSafari, LaporanSafariRow } from '@/modules/safari/domain/laporan-safari.types'
 import { LAPORAN_SAFARI_FIELDS } from '@/modules/safari/domain/laporan-safari.types'
-
-const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
 
 export interface LaporanPanitiaOption {
   id: string
@@ -38,47 +40,47 @@ export function LaporanForm({
   return (
     <form action={formAction}>
       {state.error && (
-        <p role="alert" className="mb-4 rounded-md bg-destructive/10 p-2 text-sm text-destructive">{state.error}</p>
+        <p role="alert" className="mb-4 flex items-start gap-1.5 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">{state.error}</p>
       )}
       {state.success && (
-        <p role="status" className="mb-4 rounded-md bg-success/10 p-2 text-sm text-success">Berhasil disimpan.</p>
+        <p role="status" className="mb-4 rounded-xl bg-success/10 p-3 text-sm text-success">Berhasil disimpan.</p>
       )}
-      <p className="mb-4 text-xs text-muted-foreground">{LEGEND_WAJIB}</p>
+      <p className="mb-4 text-sm text-muted-foreground">{LEGEND_WAJIB}</p>
       <input type="hidden" name="jenis" value={jenis} />
       {terkirim && (
-        <p className="mb-3 rounded-md bg-warning/10 p-2 text-xs text-warning">
+        <p className="mb-3 rounded-xl bg-warning/10 p-3 text-sm text-warning">
           Perbaikan laporan terkirim oleh pengelola. Perubahan dicatat di audit log (before/after).
         </p>
       )}
       <div className="space-y-6">
       <FormSection title="Identitas laporan" help={`Panitia pelapor dan periode laporan ${jenis}.`}>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         {panitiaOptions && (
           <FormField label="Panitia Safari Daerah" name="panitiaSafariDaerahId" required>
-            <select name="panitiaSafariDaerahId" required defaultValue={initial?.panitiaSafariDaerahId ?? ''} className={inputClass}>
+            <NativeSelect id="panitiaSafariDaerahId" name="panitiaSafariDaerahId" required defaultValue={initial?.panitiaSafariDaerahId ?? ''}>
               <option value="" disabled>Pilih panitia</option>
               {panitiaOptions.map((o) => (
                 <option key={o.id} value={o.id}>{o.label}</option>
               ))}
-            </select>
+            </NativeSelect>
             <FieldError errors={state.errors} name="panitiaSafariDaerahId" />
           </FormField>
         )}
         <FormField label="Periode (mis. 1448H)" name="periode" required>
-          <input name="periode" required defaultValue={initial?.periode ?? ''} className={inputClass} />
+          <Input id="periode" name="periode" required defaultValue={initial?.periode ?? ''} autoComplete="off" />
           <FieldError errors={state.errors} name="periode" />
         </FormField>
       </div>
       </FormSection>
       <Separator />
       <FormSection title={`Isian Laporan ${jenis}`} help="Semua isian laporan jenis ini. Boleh disimpan sebagai draft sebelum lengkap.">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         {LAPORAN_SAFARI_FIELDS[jenis].map((field) => (
           <FormField key={field.name} label={field.label} name={field.name}>
             {field.kind === 'number' ? (
-              <input name={field.name} type="number" min={0} defaultValue={initial ? String(initial[field.name] ?? '') : ''} className={inputClass} />
+              <Input id={field.name} name={field.name} type="number" inputMode="numeric" min={0} defaultValue={initial ? String(initial[field.name] ?? '') : ''} />
             ) : (
-              <input name={field.name} defaultValue={initial ? String(initial[field.name] ?? '') : ''} className={inputClass} />
+              <Input id={field.name} name={field.name} defaultValue={initial ? String(initial[field.name] ?? '') : ''} />
             )}
             <FieldError errors={state.errors} name={field.name} />
           </FormField>
@@ -86,9 +88,11 @@ export function LaporanForm({
       </div>
       </FormSection>
       </div>
-      <button type="submit" disabled={pending} className="mt-4 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50">
-        {pending ? 'Menyimpan…' : initial ? (terkirim ? 'Simpan Perubahan' : 'Simpan Perubahan Draft') : 'Simpan Draft'}
-      </button>
+      <StickyActionBar>
+        <Button type="submit" disabled={pending} className="w-full md:w-auto">
+          {pending ? 'Menyimpan…' : initial ? (terkirim ? 'Simpan Perubahan' : 'Simpan Perubahan Draft') : 'Simpan Draft'}
+        </Button>
+      </StickyActionBar>
     </form>
   )
 }

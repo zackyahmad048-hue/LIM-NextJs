@@ -119,7 +119,7 @@ export default async function SafariLaporanPage({
                   Ubah Laporan Periode {editing.periode}
                   {editing.status === 'DIKIRIM' ? ' (terkirim)' : ''}
                 </h3>
-                <Link href={`/dashboard/safari/laporan?jenis=${jenis}`} className="text-sm text-primary hover:underline">Batal</Link>
+                <Link href={`/dashboard/safari/laporan?jenis=${jenis}`} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">Batal</Link>
               </div>
               <LaporanForm
                 jenis={jenis}
@@ -143,7 +143,7 @@ export default async function SafariLaporanPage({
       <section className="space-y-3">
         <h3 className="font-medium">Daftar Laporan {jenis} ({list.total})</h3>
         {list.rows.length === 0 ? <EmptyState title="Belum ada laporan" /> : (
-          <div className="overflow-x-auto rounded-lg border">
+          <div className="overflow-x-auto rounded-xl border">
             <table className="w-full text-sm">
               <thead className="bg-muted/50 text-left"><tr><th className="p-3">Periode</th><th className="p-3">Panitia</th><th className="p-3">Status</th><th className="p-3">Diperbarui</th><th className="p-3">Aksi</th></tr></thead>
               <tbody>
@@ -155,11 +155,11 @@ export default async function SafariLaporanPage({
                     <td className="p-3">{new Date(r.updatedAt).toLocaleDateString('id-ID')}</td>
                     <td className="p-3">
                       <span className="inline-flex items-center gap-2">
-                        <Link href={hrefLaporan({ detail: r.id })} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">
+                        <Link href={hrefLaporan({ detail: r.id })} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">
                           Lihat
                         </Link>
                         {(r.status === 'DRAFT' || manager) && canManageRow(r.panitiaSafariDaerahId) && (
-                          <Link href={hrefLaporan({ edit: r.id })} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">
+                          <Link href={hrefLaporan({ edit: r.id })} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">
                             Ubah
                           </Link>
                         )}

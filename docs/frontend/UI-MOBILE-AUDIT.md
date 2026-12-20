@@ -33,9 +33,9 @@ Catatan: `components/ui/input` sudah `text-base` (16px) di mobile — benar untu
 | 2 | Sidebar (drawer) | Baris submenu 40px, di bawah target | `min-h-10` pada varian rail | samakan `min-h-11` — **selesai PR-C (#116)** |
 | 3 | Beranda semua peran | Tinggi kartu KPI tidak sama dalam satu baris (label 1 vs 2 baris) | label panjang + grid 2 kolom tanpa tinggi minimum | pendekkan label, atau `min-h` seragam per baris — **selesai PR-C (#116)** |
 | 4 | Beranda semua peran | Konten terakhir menempel tepi bawah, tidak ada ruang untuk home indicator | belum ada padding `safe-area-inset-bottom` | padding bawah = `env(safe-area-inset-bottom)` — **selesai PR-C (#116)** |
-| 5 | Form Buat Akun / Delegasi / Jurnal | Tinggi input ±40px, target sentuh < 44px | kelas `px-3 py-2` inline, 177 tempat | satu kelas input bersama `min-h-11` (D1: akun/delegasi/profil/auth selesai; jurnal/laporan D2) |
-| 6 | Form Jurnal | Tombol "Kirim jurnal" menutup field terakhir saat digulir | bar aksi sticky tanpa padding bawah pada form | padding bawah form = tinggi bar + safe-area (D2) |
-| 7 | Form Jurnal | Placeholder tanggal `dd/mm/yyyy` (format Inggris) | `input[type=date]` native, tanpa petunjuk format | label/keterangan format Indonesia (D2) |
+| 5 | Form Buat Akun / Delegasi / Jurnal | Tinggi input ±40px, target sentuh < 44px | kelas `px-3 py-2` inline, 177 tempat | satu kelas input bersama `min-h-11` — **selesai PR-D (D1 akun/delegasi/profil/auth, D2 jurnal/laporan)** |
+| 6 | Form Jurnal | Tombol "Kirim jurnal" menutup field terakhir saat digulir | bar aksi sticky tanpa padding bawah pada form | padding bawah form = tinggi bar + safe-area — **selesai PR-D D2** (`StickyActionBar`) |
+| 7 | Form Jurnal | Placeholder tanggal `dd/mm/yyyy` (format Inggris) | `input[type=date]` native, tanpa petunjuk format | label/keterangan format Indonesia — **selesai PR-D D2** (keterangan format di field tanggal) |
 | 8 | Tabel Delegasi | 4 filter (cari, panitia, jenis pondok, kelas) bertumpuk penuh-lebar, mendorong daftar ±4 layar ke bawah | filter dirender satu kolom tanpa pelipatan di mobile | ringkas jadi baris chip + panel "Filter" |
 | 9 | Tabel Delegasi | Tabel butuh gulir horizontal / kolom terpotong | `<table>` mentah di 15 berkas, di luar `DataTable` | migrasi ke `DataTable` (sudah punya mode kartu < md) |
 | 10 | Dialog detail jurnal | Baris aksi (Perbaiki + input alasan + Hapus) berdesakan; "Hapus" (destruktif) bersebelahan dengan aksi utama | `flex-wrap` satu baris, input alasan ikut sebaris | aksi bertumpuk penuh-lebar; destruktif dipisah |
@@ -50,7 +50,7 @@ Catatan: `components/ui/input` sudah `text-base` (16px) di mobile — benar untu
 |---|---|---|
 | B (komponen bersama + tes) | 5, 6, 10, 11, 12 — kelas input, sticky bar, dialog aksi, safe-area | Selesai (#114) untuk komponen bersama; penerapan form/dialog lanjut di PR-D/E |
 | C (beranda + sidebar) | 1, 2, 3, 4, 14 | Selesai (#116) |
-| D (form) | 5, 6, 7 | D1 selesai (PR ini): form akun/delegasi/profil/auth (kontrol 44px, `NativeSelect`, `FormSection`/`FormField`, `StickyActionBar`, atribut input). D2 menyusul: jurnal/laporan (termasuk temuan 6, 7) |
+| D (form) | 5, 6, 7 | D1 selesai (PR #117): akun/delegasi/profil/auth. D2 selesai (PR ini): jurnal/laporan (StickyActionBar, kontrol 44px, md:grid-cols-2, text-sm, keterangan tanggal). |
 | E (tabel + dialog) | 8, 9, 10, 11, 13 | Belum |
 
 ## Di luar cakupan
