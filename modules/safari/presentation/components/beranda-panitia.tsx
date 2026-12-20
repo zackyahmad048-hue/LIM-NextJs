@@ -43,11 +43,11 @@ async function BlokRingkasan({ actor, session }: BlokProps) {
     <FormSection title="Delegasi hari ini">
       <dl className="grid grid-cols-2 gap-3 text-sm">
         <div className="rounded-md border px-3 py-2">
-          <dt className="text-muted-foreground">Delegasi aktif</dt>
+          <dt className="min-h-10 text-muted-foreground">Delegasi aktif</dt>
           <dd className="text-lg font-semibold">{data.delegasiAktif} orang</dd>
         </div>
         <div className="rounded-md border px-3 py-2">
-          <dt className="text-muted-foreground">Sudah mengisi hari ini</dt>
+          <dt className="min-h-10 text-muted-foreground">Sudah mengisi hari ini</dt>
           <dd className="text-lg font-semibold">
             {data.sudahMengisiHariIni} dari {data.delegasiAktif} orang
           </dd>

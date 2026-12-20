@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Menu, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -19,7 +20,28 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
-import type { NavGroup, Role } from '@/components/layout/nav-config'
+import type { NavGroup, NavItem, Role } from '@/components/layout/nav-config'
+
+// Judul top bar mobile: nama halaman aktif dari menu peran; /dashboard = Beranda.
+export function judulHalamanMobile(pathname: string, groups: NavGroup[]): string {
+  if (pathname === '/dashboard' || pathname === '/dashboard/') return 'Beranda'
+  let judul: string | null = null
+  let panjang = -1
+  const kunjungi = (item: NavItem) => {
+    const aktif = item.exact
+      ? pathname === item.match
+      : pathname === item.match || pathname.startsWith(`${item.match}/`)
+    if (aktif && item.match.length > panjang) {
+      judul = item.label
+      panjang = item.match.length
+    }
+    item.children?.forEach(kunjungi)
+  }
+  for (const group of groups) {
+    for (const item of group.items) kunjungi(item)
+  }
+  return judul ?? 'Dashboard'
+}
 
 interface SidebarShellProps {
   groups: NavGroup[]
@@ -38,6 +60,7 @@ export function SidebarShell({
   userImage,
   role,
 }: SidebarShellProps) {
+  const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchFilter, setSearchFilter] = useState('')
 
@@ -66,70 +89,78 @@ export function SidebarShell({
 
   return (
     <>
-      {/* Mobile hamburger */}
-      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetTrigger
-          render={
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-11 md:hidden"
-              aria-label="Buka menu navigasi"
-            >
-              <Menu className="size-5" />
-            </Button>
-          }
-        />
-        <SheetContent
-          side="left"
-          className="w-72 bg-sidebar text-sidebar-foreground pl-[max(env(safe-area-inset-left),0px)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
-        >
-          <SheetHeader className="border-b border-sidebar-border">
-            <SheetTitle className="flex items-center gap-3">
-              <Image src="/logo_lim.svg" alt="" width={28} height={31} unoptimized />
-              <span className="text-sm font-semibold tracking-tight">LIM Platform</span>
-            </SheetTitle>
-            <SheetDescription className="sr-only">Menu navigasi dashboard</SheetDescription>
-          </SheetHeader>
+      {/* Top bar tipis mobile: hamburger + judul halaman, di luar aliran konten */}
+      <header
+        data-slot="mobile-topbar"
+        className="sticky top-0 z-40 flex h-[calc(3rem+env(safe-area-inset-top))] shrink-0 items-center gap-1 border-b border-border bg-background pl-[max(0.25rem,env(safe-area-inset-left))] pr-4 pt-[env(safe-area-inset-top)] md:hidden"
+      >
+        <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+          <SheetTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-11"
+                aria-label="Buka menu navigasi"
+              >
+                <Menu className="size-5" />
+              </Button>
+            }
+          />
+          <SheetContent
+            side="left"
+            className="w-72 bg-sidebar text-sidebar-foreground pl-[max(env(safe-area-inset-left),0px)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+          >
+            <SheetHeader className="border-b border-sidebar-border">
+              <SheetTitle className="flex items-center gap-3">
+                <Image src="/logo_lim.svg" alt="" width={28} height={31} unoptimized />
+                <span className="text-sm font-semibold tracking-tight">LIM Platform</span>
+              </SheetTitle>
+              <SheetDescription className="sr-only">Menu navigasi dashboard</SheetDescription>
+            </SheetHeader>
 
-          {/* Mobile search filter */}
-          <div className="px-3 pt-3 pb-2">
-            <div className="relative">
-              <Search
-                aria-hidden
-                className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground"
-              />
-              <Input
-                type="search"
-                placeholder="Cari menu..."
-                value={searchFilter}
-                onChange={(e) => setSearchFilter(e.target.value)}
-                className="pl-9 h-9 text-sm"
-                aria-label="Cari menu"
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-3 pb-3">
-            <SidebarNav
-              groups={filteredGroups}
-              onNavigate={closeMobile}
-              variant="drawer"
-              label="Menu dashboard"
-            />
-            {accountGroups.length > 0 && (
-              <div className="border-t border-sidebar-border pt-3 mt-auto">
-                <SidebarNav
-                  groups={accountGroups.filter((g) => g.items.length > 0)}
-                  onNavigate={closeMobile}
-                  variant="drawer"
-                  label="Menu akun"
+            {/* Mobile search filter */}
+            <div className="px-3 pt-3 pb-2">
+              <div className="relative">
+                <Search
+                  aria-hidden
+                  className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground"
+                />
+                <Input
+                  type="search"
+                  placeholder="Cari menu..."
+                  value={searchFilter}
+                  onChange={(e) => setSearchFilter(e.target.value)}
+                  className="pl-9 h-9 text-sm"
+                  aria-label="Cari menu"
                 />
               </div>
-            )}
-          </div>
-        </SheetContent>
-      </Sheet>
+            </div>
+
+            <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-3 pb-3">
+              <SidebarNav
+                groups={filteredGroups}
+                onNavigate={closeMobile}
+                variant="drawer"
+                label="Menu dashboard"
+              />
+              {accountGroups.length > 0 && (
+                <div className="border-t border-sidebar-border pt-3 mt-auto">
+                  <SidebarNav
+                    groups={accountGroups.filter((g) => g.items.length > 0)}
+                    onNavigate={closeMobile}
+                    variant="drawer"
+                    label="Menu akun"
+                  />
+                </div>
+              )}
+            </div>
+          </SheetContent>
+        </Sheet>
+        <p className="truncate text-base font-semibold tracking-tight text-foreground">
+          {judulHalamanMobile(pathname, groups)}
+        </p>
+      </header>
 
       {/* Desktop full-height sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col gap-2 overflow-y-auto border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 motion-reduce:transition-none md:sticky md:top-0 md:flex md:h-dvh lg:w-72">

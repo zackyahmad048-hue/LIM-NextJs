@@ -28,7 +28,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
 
   return (
     <MotionProvider>
-      <div className="relative flex min-h-[100dvh] text-foreground">
+      <div className="relative flex min-h-[100dvh] flex-col text-foreground md:flex-row">
         <a
           href="#konten-utama"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:text-foreground focus:ring-2 focus:ring-ring"
@@ -38,7 +38,10 @@ export default async function DashboardLayout({ children }: { children: ReactNod
         <noscript>{motionFallback}</noscript>
         <Sidebar role={role} user={session.user} badgeCounts={badgeCounts} />
         <div className="flex min-w-0 flex-1 flex-col">
-          <main id="konten-utama" className="flex-1 p-4 md:p-6 lg:p-8">
+          <main
+            id="konten-utama"
+            className="flex-1 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] md:p-6 md:pb-[calc(1.5rem+env(safe-area-inset-bottom))] lg:p-8 lg:pb-[calc(2rem+env(safe-area-inset-bottom))]"
+          >
             <div className="mx-auto w-full max-w-7xl">
               <Breadcrumbs />
               {children}

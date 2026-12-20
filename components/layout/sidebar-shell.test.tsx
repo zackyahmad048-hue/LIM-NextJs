@@ -13,7 +13,7 @@ vi.mock('motion/react', async (importOriginal) => ({
   useReducedMotion: () => true,
 }))
 
-import { SidebarShell } from './sidebar-shell'
+import { SidebarShell, judulHalamanMobile } from './sidebar-shell'
 import { SidebarNav } from './sidebar-nav'
 import type { NavGroup } from './nav-config'
 
@@ -240,5 +240,58 @@ describe('SidebarShell drawer mobile', () => {
     // Item masih ada di DOM (hanya animasi tinggi) supaya pencarian/Tab tidak rusak.
     expect(document.querySelector('[data-slot="sheet-content"] a[href="/dashboard/safari/delegasi"]')).toBeTruthy()
     await act(async () => root.unmount())
+  })
+})
+
+describe('top bar mobile & kelas navigasi', () => {
+  it('top bar mobile memuat hamburger dan judul halaman', async () => {
+    nav.pathname = '/dashboard'
+    const { container, root } = await mount()
+    const header = container.querySelector('[data-slot="mobile-topbar"]')
+    expect(header).toBeTruthy()
+    expect(header?.querySelector('button[aria-label="Buka menu navigasi"]')).toBeTruthy()
+    expect(header?.textContent).toContain('Beranda')
+    await act(async () => root.unmount())
+  })
+
+  it('judul halaman mengikuti menu aktif peran', () => {
+    expect(judulHalamanMobile('/dashboard', GROUPS)).toBe('Beranda')
+    expect(judulHalamanMobile('/dashboard/safari/delegasi', GROUPS)).toBe('Delegasi')
+    expect(judulHalamanMobile('/dashboard/tidak-ada', GROUPS)).toBe('Dashboard')
+  })
+
+  it('item drawer rata kiri dan target sentuh 44px di drawer maupun rail', () => {
+    const groups: NavGroup[] = [
+      {
+        label: 'Safari Ramadan',
+        items: [
+          {
+            href: '/dashboard/safari',
+            label: 'Safari Ramadan',
+            icon: 'safari',
+            match: '/dashboard/safari',
+            exact: false,
+            children: [
+              { href: '/dashboard/safari/jurnal', label: 'Jurnal', icon: 'safari', match: '/dashboard/safari/jurnal', exact: false },
+            ],
+          },
+        ],
+      },
+    ]
+    for (const variant of ['drawer', 'rail'] as const) {
+      const container = document.createElement('div')
+      container.innerHTML = renderToStaticMarkup(<SidebarNav groups={groups} variant={variant} label="Menu" />)
+      document.body.appendChild(container)
+      const links = Array.from(container.querySelectorAll('a'))
+      expect(links.length).toBeGreaterThan(0)
+      for (const link of links) {
+        expect(link.className, variant).toContain('justify-start')
+        expect(link.className, variant).toContain('min-h-11')
+        expect(link.className, variant).not.toContain('justify-between')
+        expect(link.className, variant).not.toContain('min-h-10')
+      }
+      expect(container.querySelector('svg.ml-auto')).toBeTruthy()
+      container.remove()
+    }
   })
 })

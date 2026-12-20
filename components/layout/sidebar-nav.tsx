@@ -100,9 +100,7 @@ function RenderNavItem({
           className={cn(
             "group/nav relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
             "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
-            isRail
-              ? "min-h-10 w-full justify-start"
-              : "min-h-11 w-full justify-between",
+            "min-h-11 w-full justify-start",
             active
               ? "bg-sidebar-accent text-sidebar-accent-foreground"
               : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
@@ -196,7 +194,7 @@ function RenderNavItemDrawer ({
           className={cn(
             "group/nav relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
             "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
-            "min-h-11 w-full justify-between",
+            "min-h-11 w-full justify-start",
             active
               ? "bg-sidebar-accent text-sidebar-accent-foreground"
               : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
@@ -440,9 +438,7 @@ export function SidebarNav({
                       className={cn(
                         "group/nav relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
                         "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
-                        isRail
-                          ? "min-h-10 w-full justify-start"
-                          : "min-h-11 w-full justify-between",
+                        "min-h-11 w-full justify-start",
                         active
                           ? "bg-sidebar-accent text-sidebar-accent-foreground"
                           : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
