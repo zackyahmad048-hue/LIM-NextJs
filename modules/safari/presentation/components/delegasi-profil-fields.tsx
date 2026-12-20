@@ -3,9 +3,9 @@
 import { useState } from 'react'
 import { FormField } from '@/components/forms/form-field'
 import { FieldError } from '@/components/forms/action-form'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/forms/native-select'
 import { KELAS_DELEGASI_OPTIONS, UNIT_PONDOK_OPTIONS } from '@/modules/safari/domain/delegasi-safari.schema'
-
-const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
 
 /**
  * Klaster Pondok: Induk mengaktifkan Himpunan Pelajar dan menonaktifkan
@@ -35,32 +35,33 @@ export function PondokFields({
   return (
     <>
       <FormField label="Pondok" name="jenisPondok" required>
-        <select name="jenisPondok" required value={jenis} onChange={(e) => pilihJenis(e.target.value)} className={inputClass}>
+        <NativeSelect id="jenisPondok" name="jenisPondok" required value={jenis} onChange={(e) => pilihJenis(e.target.value)}>
           <option value="">Pilih pondok</option>
           <option value="INDUK">Induk</option>
           <option value="UNIT">Unit</option>
-        </select>
+        </NativeSelect>
         <FieldError errors={errors} name="jenisPondok" />
       </FormField>
       <FormField label="Himpunan pelajar" name="himpunanPelajar" required={jenis === 'INDUK'}>
-        <input
+        <Input
+          id="himpunanPelajar"
           name="himpunanPelajar"
           value={himpunan}
           onChange={(e) => setHimpunan(e.target.value)}
           disabled={jenis !== 'INDUK'}
           required={jenis === 'INDUK'}
-          className={inputClass}
+          autoComplete="off"
         />
         <FieldError errors={errors} name="himpunanPelajar" />
       </FormField>
       <FormField label="Unit pondok" name="unitPondok" required={jenis === 'UNIT'}>
-        <select
+        <NativeSelect
+          id="unitPondok"
           name="unitPondok"
           value={unit}
           onChange={(e) => setUnit(e.target.value)}
           disabled={jenis !== 'UNIT'}
           required={jenis === 'UNIT'}
-          className={inputClass}
         >
           <option value="">Pilih unit pondok</option>
           {UNIT_PONDOK_OPTIONS.map((u) => (
@@ -68,7 +69,7 @@ export function PondokFields({
               {u}
             </option>
           ))}
-        </select>
+        </NativeSelect>
         <FieldError errors={errors} name="unitPondok" />
       </FormField>
     </>
@@ -99,23 +100,24 @@ export function KelasBagianFields({
   return (
     <>
       <FormField label="Kelas" name="kelas" required>
-        <select name="kelas" required value={kelas} onChange={(e) => pilihKelas(e.target.value)} className={inputClass}>
+        <NativeSelect id="kelas" name="kelas" required value={kelas} onChange={(e) => pilihKelas(e.target.value)}>
           <option value="">Pilih kelas</option>
           {KELAS_DELEGASI_OPTIONS.map((k) => (
             <option key={k} value={k}>
               {k}
             </option>
           ))}
-        </select>
+        </NativeSelect>
         <FieldError errors={errors} name="kelas" />
       </FormField>
       <FormField label="Bagian" name="bagian">
-        <input
+        <Input
+          id="bagian"
           name="bagian"
           value={bagian}
           onChange={(e) => setBagian(e.target.value)}
           disabled={!kelas}
-          className={inputClass}
+          autoComplete="off"
           placeholder={kelas ? 'Opsional' : 'Pilih Kelas dulu'}
         />
         <FieldError errors={errors} name="bagian" />

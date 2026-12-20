@@ -1,9 +1,11 @@
 import Link from 'next/link'
 import { EmptyState } from '@/components/data/states'
-import { ActionForm } from '@/components/forms/action-form'
 import { FormField } from '@/components/forms/form-field'
-import { FormSection, LEGEND_WAJIB } from '@/components/forms/form-section'
 import { ConfirmActionForm } from '@/components/forms/confirm-action-form'
+import { NativeSelect } from '@/components/forms/native-select'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { cn } from '@/lib/utils'
 import { withModuleGuard, getSession } from '@/lib/auth'
 import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import {
@@ -16,17 +18,13 @@ import {
 import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
 import { getUserPanitia } from '@/modules/safari/presentation/queries/get-user-panitia.query'
 import { DelegasiAkunForm } from '@/modules/safari/presentation/components/delegasi-akun-form'
-import { AlamatBerjenjang } from '@/modules/safari/presentation/components/alamat-berjenjang'
-import { KelasBagianFields, PondokFields } from '@/modules/safari/presentation/components/delegasi-profil-fields'
+import { DelegasiEditForm } from '@/modules/safari/presentation/components/delegasi-edit-form'
 import { ResetSandiDelegasiButton } from '@/modules/safari/presentation/components/reset-sandi-delegasi-button'
-import { updateDelegasiAction } from '@/modules/safari/presentation/actions/update-delegasi.action'
 import { softDeleteDelegasiAction } from '@/modules/safari/presentation/actions/soft-delete-delegasi.action'
 import { KELAS_DELEGASI_OPTIONS, labelKategoriDelegasi } from '@/modules/safari/domain/delegasi-safari.schema'
 import { statusAkunDelegasi } from '@/modules/safari/domain/delegasi-safari.status'
 import type { DelegasiSafariListRow } from '@/modules/safari/domain/delegasi-safari.repository'
 
-
-const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
 
 const formatTanggal = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric',
@@ -116,58 +114,24 @@ export default async function SafariDelegasiPage({
             title="Delegasi tidak ditemukan"
             description="Data ini sudah tidak ada, atau bukan milik panitia Anda."
             action={
-              <Link href={tautanDaftar} className="rounded-md border px-3 py-1.5 text-sm hover:bg-muted">
+              <Link href={tautanDaftar} className={buttonVariants({ variant: 'outline' })}>
                 Kembali ke daftar
               </Link>
             }
           />
         ) : editing ? (
           <>
-            <div className="flex items-center justify-between">
-              <h2 className="font-medium">Ubah Delegasi: {editing.namaLengkap}</h2>
-              <Link href={tautanDaftar} className="text-sm text-primary hover:underline">Batal</Link>
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-base font-semibold">Ubah Delegasi: {editing.namaLengkap}</h2>
+              <Link href={tautanDaftar} className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'shrink-0')}>
+                Batal
+              </Link>
             </div>
-            <ActionForm action={updateDelegasiAction} submitLabel="Simpan Perubahan">
-              <input type="hidden" name="id" value={editing.id} />
-              {/* Setelah simpan, kembali ke daftar dengan filter + halaman yang sama. */}
-              <input type="hidden" name="kembali" value={qsDaftar} />
-              <p className="mb-4 text-xs text-muted-foreground">{LEGEND_WAJIB}</p>
-              <FormSection title="Data delegasi" help="Identitas, pondok, dan tempat dakwah delegasi.">
-              <div className="grid gap-4 sm:grid-cols-2">
-                {manager && (
-                  <FormField label="Panitia Safari Daerah" name="panitiaSafariDaerahId">
-                    <select name="panitiaSafariDaerahId" defaultValue={editing.panitiaSafariDaerahId ?? ''} className={inputClass}>
-                      <option value="">Tetap</option>
-                      {opsiPanitia.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-                    </select>
-                  </FormField>
-                )}
-                <FormField label="Nama lengkap" name="namaLengkap" required><input name="namaLengkap" required defaultValue={editing.namaLengkap} className={inputClass} /></FormField>
-                <FormField label="Asal daerah (kota/kabupaten)" name="asalDaerah" required><input name="asalDaerah" required defaultValue={editing.asalDaerah ?? ''} className={inputClass} /></FormField>
-                <PondokFields defaultJenis={editing.jenisPondok} defaultHimpunan={editing.himpunanPelajar ?? ''} defaultUnit={editing.unitPondok ?? ''} />
-                <FormField label="Kamar" name="kamar" required><input name="kamar" required defaultValue={editing.kamar ?? ''} className={inputClass} placeholder="Contoh: A12" /></FormField>
-                <KelasBagianFields defaultKelas={editing.kelas} defaultBagian={editing.bagian} />
-                <FormField label="Status" name="statusDelegasi">
-                  <p className="w-full rounded-md border bg-muted/50 px-3 py-2">{labelKategoriDelegasi(editing.kategoriDelegasi)}</p>
-                </FormField>
-                <FormField label="Titik mukim" name="titikMukim" required><input name="titikMukim" required defaultValue={editing.titikMukim ?? ''} className={inputClass} /></FormField>
-                <FormField label="Titik dakwah" name="titikDakwah" required><input name="titikDakwah" required defaultValue={editing.titikDakwah ?? ''} className={inputClass} /></FormField>
-                <FormField label="Dusun" name="dusun" required><input name="dusun" required defaultValue={editing.dusun ?? ''} className={inputClass} /></FormField>
-                <FormField label="RT/RW" name="rtRw" required><input name="rtRw" required defaultValue={editing.rtRw ?? ''} className={inputClass} placeholder="Contoh: RT 02 / RW 05" /></FormField>
-                <AlamatBerjenjang
-                  defaultKabupatenKota={editing.kabupatenKota ?? ''}
-                  defaultKecamatan={editing.kecamatan ?? ''}
-                  defaultDesaKelurahan={editing.desa ?? ''}
-                />
-                <FormField label="Nama mediator" name="namaMediator" required><input name="namaMediator" required defaultValue={editing.namaMediator ?? ''} className={inputClass} /></FormField>
-                <FormField label="No HP" name="noHp" required><input name="noHp" required defaultValue={editing.noHp} className={inputClass} /></FormField>
-              </div>
-              </FormSection>
-            </ActionForm>
+            <DelegasiEditForm editing={editing} opsiPanitia={opsiPanitia} manager={manager} kembali={qsDaftar} />
           </>
         ) : canCreate ? (
           <>
-            <h2 className="font-medium">Tambah Delegasi + Akun Baru</h2>
+            <h2 className="text-base font-semibold">Tambah Delegasi + Akun Baru</h2>
             <p className="text-sm text-muted-foreground">
               Akun login dan data delegasi dibuat sekaligus. Kata sandi sementara hanya ditampilkan sekali setelah
               disimpan.
@@ -181,66 +145,62 @@ export default async function SafariDelegasiPage({
       </section>
 
       <section className="space-y-4">
-        <h2 className="font-medium">Akun Delegasi Terdaftar ({data.list.total})</h2>
-        <form method="get" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="space-y-1 text-sm">
-            <span className="block">Cari</span>
-            <input
+        <h2 className="text-base font-semibold">Akun Delegasi Terdaftar ({data.list.total})</h2>
+        <form method="get" className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <FormField label="Cari" name="q">
+            <Input
+              id="q"
               name="q"
               type="search"
+              inputMode="search"
               defaultValue={filter.q ?? ''}
               placeholder="Nama, email, atau no HP"
-              className={inputClass}
+              autoComplete="off"
             />
-          </label>
-          <label className="space-y-1 text-sm">
-            <span className="block">Panitia</span>
-            <select name="panitia" defaultValue={filter.panitia ?? ''} className={inputClass}>
+          </FormField>
+          <FormField label="Panitia" name="panitia">
+            <NativeSelect id="panitia" name="panitia" defaultValue={filter.panitia ?? ''}>
               <option value="">Semua panitia</option>
               {opsiPanitia.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-            </select>
-          </label>
-          <label className="space-y-1 text-sm">
-            <span className="block">Jenis pondok</span>
-            <select name="jenisPondok" defaultValue={filter.jenisPondok ?? ''} className={inputClass}>
+            </NativeSelect>
+          </FormField>
+          <FormField label="Jenis pondok" name="jenisPondok">
+            <NativeSelect id="jenisPondok" name="jenisPondok" defaultValue={filter.jenisPondok ?? ''}>
               <option value="">Semua jenis</option>
               <option value="INDUK">Induk</option>
               <option value="UNIT">Unit</option>
-            </select>
-          </label>
-          <label className="space-y-1 text-sm">
-            <span className="block">Kelas</span>
-            <select name="kelas" defaultValue={filter.kelas ?? ''} className={inputClass}>
+            </NativeSelect>
+          </FormField>
+          <FormField label="Kelas" name="kelas">
+            <NativeSelect id="kelas" name="kelas" defaultValue={filter.kelas ?? ''}>
               <option value="">Semua kelas</option>
               {KELAS_DELEGASI_OPTIONS.map((k) => (
                 <option key={k} value={k}>
                   {k}
                 </option>
               ))}
-            </select>
-          </label>
-          <label className="space-y-1 text-sm">
-            <span className="block">Status delegasi</span>
-            <select name="kategori" defaultValue={filter.kategori ?? ''} className={inputClass}>
+            </NativeSelect>
+          </FormField>
+          <FormField label="Status delegasi" name="kategori">
+            <NativeSelect id="kategori" name="kategori" defaultValue={filter.kategori ?? ''}>
               <option value="">Semua status delegasi</option>
               <option value="WAJIB">Wajib</option>
               <option value="NORMAL">Non-Wajib</option>
               <option value="QODLO">Qodlo</option>
-            </select>
-          </label>
-          <label className="space-y-1 text-sm">
-            <span className="block">Status akun</span>
-            <select name="status" defaultValue={filter.status} className={inputClass}>
+            </NativeSelect>
+          </FormField>
+          <FormField label="Status akun" name="status">
+            <NativeSelect id="status" name="status" defaultValue={filter.status}>
               <option value="semua">Semua status akun</option>
               <option value="aktif">Aktif</option>
               <option value="nonaktif">Nonaktif</option>
-            </select>
-          </label>
-          <div className="flex flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-4">
-            <button type="submit" className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">
+            </NativeSelect>
+          </FormField>
+          <div className="flex flex-col gap-2 md:col-span-2 md:flex-row md:items-center lg:col-span-4">
+            <Button type="submit" className="w-full md:w-auto">
               Terapkan
-            </button>
-            <Link href="/dashboard/safari/delegasi" className="rounded-md border px-3 py-2 text-sm hover:bg-muted">
+            </Button>
+            <Link href="/dashboard/safari/delegasi" className={cn(buttonVariants({ variant: 'outline' }), 'w-full md:w-auto')}>
               Reset filter
             </Link>
           </div>
@@ -249,7 +209,7 @@ export default async function SafariDelegasiPage({
         {rows.length === 0 ? (
           <EmptyState title="Belum ada delegasi" description="Belum ada akun delegasi yang cocok dengan filter." />
         ) : (
-          <div className="overflow-x-auto rounded-lg border">
+          <div className="overflow-x-auto rounded-xl border">
             <table className="w-full min-w-[960px] text-sm">
               <thead className="bg-muted/50 text-left">
                 <tr>
@@ -287,8 +247,8 @@ export default async function SafariDelegasiPage({
                         <span
                           className={
                             status === 'aktif'
-                              ? 'rounded-full bg-success/15 px-2 py-0.5 text-xs font-medium text-success'
-                              : 'rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground'
+                              ? 'inline-flex rounded-full bg-success/15 px-2.5 py-0.5 text-sm font-medium text-success'
+                              : 'inline-flex rounded-full bg-muted px-2.5 py-0.5 text-sm font-medium text-muted-foreground'
                           }
                         >
                           {status === 'aktif' ? 'Aktif' : 'Nonaktif'}
@@ -298,18 +258,18 @@ export default async function SafariDelegasiPage({
                       <td className="p-3">
                         {canManageDelegasi(d) ? (
                           <span className="inline-flex flex-wrap items-center gap-2">
-                            <Link href={tautanUbah(d.id)} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Ubah</Link>
+                            <Link href={tautanUbah(d.id)} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">Ubah</Link>
                             <ResetSandiDelegasiButton delegasiId={d.id} />
                             <ConfirmActionForm
                               action={softDeleteDelegasiAction}
                               label="Hapus"
                               confirmMessage="Hapus delegasi ini? Data disembunyikan (soft delete)."
-                              buttonClassName="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50"
+                              buttonClassName="inline-flex min-h-11 items-center rounded-xl border border-transparent bg-transparent px-3 text-sm text-destructive hover:bg-muted disabled:opacity-50"
                               fields={{ id: d.id }}
                             />
                           </span>
                         ) : (
-                          <span className="text-xs text-muted-foreground">—</span>
+                          <span className="text-sm text-muted-foreground">—</span>
                         )}
                       </td>
                     </tr>
@@ -325,17 +285,17 @@ export default async function SafariDelegasiPage({
             <p className="text-muted-foreground">
               Menampilkan {mulai}–{akhir} dari {data.list.total} akun delegasi
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
               {filter.page > 1 ? (
-                <Link href={tautanHalaman(filter.page - 1)} className="rounded-md border px-2 py-1 hover:bg-muted">Sebelumnya</Link>
+                <Link href={tautanHalaman(filter.page - 1)} className="inline-flex min-h-11 items-center rounded-xl border border-border px-3 hover:bg-muted">Sebelumnya</Link>
               ) : (
-                <span className="rounded-md border px-2 py-1 text-muted-foreground">Sebelumnya</span>
+                <span className="inline-flex min-h-11 items-center rounded-xl border border-border px-3 text-muted-foreground">Sebelumnya</span>
               )}
               <span>Halaman {filter.page} dari {totalHalaman}</span>
               {filter.page < totalHalaman ? (
-                <Link href={tautanHalaman(filter.page + 1)} className="rounded-md border px-2 py-1 hover:bg-muted">Berikutnya</Link>
+                <Link href={tautanHalaman(filter.page + 1)} className="inline-flex min-h-11 items-center rounded-xl border border-border px-3 hover:bg-muted">Berikutnya</Link>
               ) : (
-                <span className="rounded-md border px-2 py-1 text-muted-foreground">Berikutnya</span>
+                <span className="inline-flex min-h-11 items-center rounded-xl border border-border px-3 text-muted-foreground">Berikutnya</span>
               )}
             </div>
           </div>

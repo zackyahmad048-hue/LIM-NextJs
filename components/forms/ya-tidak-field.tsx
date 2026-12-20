@@ -6,7 +6,7 @@ const OPSI = [
 ] as const
 
 /**
- * Pertanyaan ya/tidak sebagai sepasang tombol pilihan, pengganti checkbox polos.
+ * Pertanyaan ya/tidak sebagai segmented control, pengganti checkbox polos.
  *
  * Tidak ada nilai bawaan tersembunyi: saat buat baru belum ada yang terpilih, jadi
  * "tidak" yang dikirim pengguna benar-benar pilihannya, bukan checkbox yang
@@ -39,7 +39,7 @@ export function YaTidakField({
   const labelId = `${name}-label`
   return (
     <div className={cn("space-y-2", className)} data-slot="ya-tidak-field">
-      <p className="text-sm" id={labelId}>
+      <p className="text-sm font-medium" id={labelId}>
         {label}
         {required ? (
           <span className="text-destructive" aria-hidden="true">
@@ -48,9 +48,10 @@ export function YaTidakField({
           </span>
         ) : null}
       </p>
-      {help ? <p className="text-xs text-muted-foreground">{help}</p> : null}
+      {help ? <p className="text-sm text-muted-foreground">{help}</p> : null}
       <div
-        className="inline-flex w-full overflow-hidden rounded-md border sm:w-auto"
+        data-slot="segmented-control"
+        className="flex w-full overflow-hidden rounded-xl border border-border"
         role="group"
         aria-labelledby={labelId}
       >
@@ -58,8 +59,8 @@ export function YaTidakField({
           <label
             key={opsi.value}
             className={cn(
-              "relative flex-1 sm:flex-none",
-              index > 0 && "border-l",
+              "relative flex flex-1 cursor-pointer",
+              index > 0 && "border-l border-border",
             )}
           >
             <input
@@ -73,7 +74,7 @@ export function YaTidakField({
             />
             <span
               className={cn(
-                "pointer-events-none flex min-h-11 w-full items-center justify-center px-5 text-sm font-medium transition-colors sm:min-w-24",
+                "pointer-events-none flex min-h-11 w-full items-center justify-center px-4 text-sm font-medium transition-colors",
                 "peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-inset",
                 "peer-checked:bg-primary peer-checked:text-primary-foreground",
               )}

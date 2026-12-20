@@ -1,13 +1,17 @@
 'use client'
 
 import { useEffect, useId, useState } from 'react'
+import { AlertCircle, Loader2 } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/forms/native-select'
+import { FieldError } from '@/components/forms/action-form'
 import { ambilWilayah, type Wilayah } from '../api/wilayah'
 
 /** Mode form: berjenjang (dropdown) atau isian teks bebas. */
 type ModeAlamat = 'memuat' | 'pilih' | 'manual'
 
 const PESAN_GAGAL = 'Daftar wilayah gagal dimuat. Isi nama wilayah manual.'
-const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
 
 /**
  * Alamat delegasi berjenjang: Provinsi (bantu pilih, tidak disimpan) ->
@@ -136,34 +140,34 @@ export function AlamatBerjenjang({
     setMode('pilih')
   }
 
-  const error = (nama: string) => errors?.[nama]?.[0]
 
   return (
-    <div className="space-y-2 sm:col-span-2">
+    <div className="space-y-3 md:col-span-2">
       <p className="text-sm font-medium">Alamat</p>
       {sibuk && (
-        <p role="status" className="text-xs text-muted-foreground">
+        <p role="status" className="flex items-center gap-1.5 text-sm text-muted-foreground">
+          <Loader2 aria-hidden="true" className="size-4 animate-spin" />
           Memuat daftar wilayah…
         </p>
       )}
       {pesan && (
-        <p role="alert" className="text-xs text-destructive">
-          {pesan}
+        <p role="alert" className="flex items-start gap-1.5 text-sm text-destructive">
+          <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          <span>{pesan}</span>
         </p>
       )}
 
       {mode === 'pilih' && (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1">
-            <label htmlFor={`${id}-provinsi`} className="text-sm">
+            <label htmlFor={`${id}-provinsi`} className="block text-sm font-medium">
               Provinsi (bantu pilih, tidak disimpan)
             </label>
-            <select
+            <NativeSelect
               id={`${id}-provinsi`}
               value={provinsiId}
               onChange={(e) => void pilihProvinsi(e.target.value)}
               disabled={sibuk !== null}
-              className={inputClass}
             >
               <option value="">Pilih provinsi</option>
               {daftarProvinsi.map((p) => (
@@ -171,20 +175,19 @@ export function AlamatBerjenjang({
                   {p.name}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </div>
 
           <div className="space-y-1">
-            <label htmlFor={`${id}-kabupaten`} className="text-sm">
+            <label htmlFor={`${id}-kabupaten`} className="block text-sm font-medium">
               Kabupaten/Kota
             </label>
-            <select
+            <NativeSelect
               id={`${id}-kabupaten`}
               name="kabupatenKota"
               value={nilaiKabupaten}
               onChange={(e) => void pilihKabupaten(e.target.value)}
-              disabled={!provinsiId || sibuk === 'kabupaten'}
-              className={inputClass}
+              disabled={!provinsiId || sibuk !== null}
             >
               <option value="">Pilih kabupaten/kota</option>
               {daftarKabupaten.map((k) => (
@@ -192,23 +195,20 @@ export function AlamatBerjenjang({
                   {k.name}
                 </option>
               ))}
-            </select>
-            {error('kabupatenKota') && (
-              <p className="text-xs text-destructive">{error('kabupatenKota')}</p>
-            )}
+            </NativeSelect>
+            <FieldError errors={errors} name="kabupatenKota" />
           </div>
 
           <div className="space-y-1">
-            <label htmlFor={`${id}-kecamatan`} className="text-sm">
+            <label htmlFor={`${id}-kecamatan`} className="block text-sm font-medium">
               Kecamatan
             </label>
-            <select
+            <NativeSelect
               id={`${id}-kecamatan`}
               name="kecamatan"
               value={nilaiKecamatan}
               onChange={(e) => void pilihKecamatan(e.target.value)}
-              disabled={!nilaiKabupaten || sibuk === 'kecamatan'}
-              className={inputClass}
+              disabled={!nilaiKabupaten || sibuk !== null}
             >
               <option value="">Pilih kecamatan</option>
               {daftarKecamatan.map((k) => (
@@ -216,21 +216,20 @@ export function AlamatBerjenjang({
                   {k.name}
                 </option>
               ))}
-            </select>
-            {error('kecamatan') && <p className="text-xs text-destructive">{error('kecamatan')}</p>}
+            </NativeSelect>
+            <FieldError errors={errors} name="kecamatan" />
           </div>
 
           <div className="space-y-1">
-            <label htmlFor={`${id}-desa`} className="text-sm">
+            <label htmlFor={`${id}-desa`} className="block text-sm font-medium">
               Desa/Kelurahan
             </label>
-            <select
+            <NativeSelect
               id={`${id}-desa`}
               name="desaKelurahan"
               value={nilaiDesa}
               onChange={(e) => setNilaiDesa(e.target.value)}
-              disabled={!nilaiKecamatan || sibuk === 'desa'}
-              className={inputClass}
+              disabled={!nilaiKecamatan || sibuk !== null}
             >
               <option value="">Pilih desa/kelurahan</option>
               {daftarDesa.map((d) => (
@@ -238,72 +237,67 @@ export function AlamatBerjenjang({
                   {d.name}
                 </option>
               ))}
-            </select>
-            {error('desaKelurahan') && (
-              <p className="text-xs text-destructive">{error('desaKelurahan')}</p>
-            )}
+            </NativeSelect>
+            <FieldError errors={errors} name="desaKelurahan" />
           </div>
         </div>
       )}
 
       {mode === 'manual' && (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1">
-            <label htmlFor={`${id}-kabupaten-manual`} className="text-sm">
+            <label htmlFor={`${id}-kabupaten-manual`} className="block text-sm font-medium">
               Kabupaten/Kota
             </label>
-            <input
+            <Input
               id={`${id}-kabupaten-manual`}
               name="kabupatenKota"
               value={nilaiKabupaten}
               onChange={(e) => setNilaiKabupaten(e.target.value)}
-              className={inputClass}
+              autoComplete="off"
             />
-            {error('kabupatenKota') && (
-              <p className="text-xs text-destructive">{error('kabupatenKota')}</p>
-            )}
+            <FieldError errors={errors} name="kabupatenKota" />
           </div>
           <div className="space-y-1">
-            <label htmlFor={`${id}-kecamatan-manual`} className="text-sm">
+            <label htmlFor={`${id}-kecamatan-manual`} className="block text-sm font-medium">
               Kecamatan
             </label>
-            <input
+            <Input
               id={`${id}-kecamatan-manual`}
               name="kecamatan"
               value={nilaiKecamatan}
               onChange={(e) => setNilaiKecamatan(e.target.value)}
-              className={inputClass}
+              autoComplete="off"
             />
-            {error('kecamatan') && <p className="text-xs text-destructive">{error('kecamatan')}</p>}
+            <FieldError errors={errors} name="kecamatan" />
           </div>
           <div className="space-y-1">
-            <label htmlFor={`${id}-desa-manual`} className="text-sm">
+            <label htmlFor={`${id}-desa-manual`} className="block text-sm font-medium">
               Desa/Kelurahan
             </label>
-            <input
+            <Input
               id={`${id}-desa-manual`}
               name="desaKelurahan"
               value={nilaiDesa}
               onChange={(e) => setNilaiDesa(e.target.value)}
-              className={inputClass}
+              autoComplete="off"
             />
-            {error('desaKelurahan') && (
-              <p className="text-xs text-destructive">{error('desaKelurahan')}</p>
-            )}
+            <FieldError errors={errors} name="desaKelurahan" />
           </div>
         </div>
       )}
 
-      <div className="flex flex-wrap gap-3 text-sm">
+
+      <div className="flex flex-wrap gap-2">
         {mode === 'pilih' && (
-          <button type="button" onClick={isiManual} className="text-primary hover:underline">
+          <Button type="button" variant="link" onClick={isiManual} className="min-h-11 px-0 text-sm">
             Isi manual
-          </button>
+          </Button>
         )}
         {mode === 'manual' && daftarProvinsi.length > 0 && (
-          <button type="button" onClick={pilihDariDaftar} className="text-primary hover:underline">
+          <Button type="button" variant="link" onClick={pilihDariDaftar} className="min-h-11 px-0 text-sm">
             Pilih dari daftar wilayah
-          </button>
+          </Button>
         )}
       </div>
     </div>

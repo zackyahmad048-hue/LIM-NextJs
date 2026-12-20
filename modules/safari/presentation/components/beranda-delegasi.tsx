@@ -119,7 +119,7 @@ export function BerandaDelegasi({ actor, session, gregorian }: BlokProps & { gre
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold">Beranda</h1>
+        <h1 className="hidden text-xl font-semibold md:block">Beranda</h1>
         <p className="text-sm text-muted-foreground">{gregorian}</p>
       </div>
       <Blok fallback={<Skeleton className="h-32 w-full" />}>

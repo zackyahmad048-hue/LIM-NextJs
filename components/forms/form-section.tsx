@@ -25,8 +25,8 @@ export function FormSection({
   return (
     <section className={cn("space-y-4", className)} data-slot="form-section">
       <div className="space-y-1">
-        <h3 className="text-sm font-medium">{title}</h3>
-        {help ? <p className="text-xs text-muted-foreground">{help}</p> : null}
+        <h3 className="text-base font-semibold">{title}</h3>
+        {help ? <p className="text-sm text-muted-foreground">{help}</p> : null}
       </div>
       {children}
     </section>
