@@ -40,7 +40,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
         <div className="flex min-w-0 flex-1 flex-col">
           <main
             id="konten-utama"
-            className="flex-1 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] md:p-6 md:pb-[calc(1.5rem+env(safe-area-inset-bottom))] lg:p-8 lg:pb-[calc(2rem+env(safe-area-inset-bottom))]"
+            className="flex-1 px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] md:p-6 md:pb-[calc(1.5rem+env(safe-area-inset-bottom))] lg:p-8 lg:pb-[calc(2rem+env(safe-area-inset-bottom))]"
           >
             <div className="mx-auto w-full max-w-7xl">
               <Breadcrumbs />

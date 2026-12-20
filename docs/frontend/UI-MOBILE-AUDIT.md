@@ -75,7 +75,7 @@ Dimigrasi ke `ReuiDataTable` (kartu <md, grid >=md; aksi 44px via `mobileRole:'a
 - `app/dashboard/falak/konfigurasi/page.tsx` (+ `jadwal-table.tsx`)
 
 Sengaja tetap tabel `overflow-x-auto` (matriks lebar) + kolom pertama sticky + indikator gulir:
-- `app/dashboard/matrix/page.tsx` — matriks hak akses berisi form kontrol per role/aksi (bukan daftar baris data sederhana); konversi ke kartu akan memecah struktur form. Sticky+indikator belum ditambah (perlu patch hati-hati, tindak lanjut).
+- `app/dashboard/matrix/page.tsx` — matriks hak akses berisi form kontrol per role/aksi (bukan daftar baris data sederhana); konversi ke kartu akan memecah struktur form. Tetap tabel dengan kolom pertama sticky + indikator gulir; evaluasi kartu/mobile khusus dijadwalkan terpisah jika dibutuhkan.
 - `app/dashboard/wajib-khidmah/laporan/rekap-bulanan.tsx` — rekap kalender bulanan (matriks hari/status/jamaah); sticky kolom pertama + indikator gulir ditambah.
 - `modules/safari/presentation/components/jurnal-roster.tsx` — matriks delegasi×tanggal; sticky kolom pertama + indikator gulir ditambah.
 
