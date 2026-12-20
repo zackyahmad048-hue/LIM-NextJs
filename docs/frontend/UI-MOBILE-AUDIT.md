@@ -29,29 +29,29 @@ Catatan: `components/ui/input` sudah `text-base` (16px) di mobile — benar untu
 
 | # | Halaman | Masalah | Penyebab | Usulan |
 |---|---|---|---|---|
-| 1 | Sidebar (drawer) | Label menu tidak rata kiri; item tanpa anak terdorong ke kanan, grup rata kiri | `justify-between` pada `<Link>` nav yang punya 3 anak (ikon, label, chevron) | `justify-start` + chevron `ml-auto` |
-| 2 | Sidebar (drawer) | Baris submenu 40px, di bawah target | `min-h-10` pada varian rail | samakan `min-h-11` |
-| 3 | Beranda semua peran | Tinggi kartu KPI tidak sama dalam satu baris (label 1 vs 2 baris) | label panjang + grid 2 kolom tanpa tinggi minimum | pendekkan label, atau `min-h` seragam per baris |
-| 4 | Beranda semua peran | Konten terakhir menempel tepi bawah, tidak ada ruang untuk home indicator | belum ada padding `safe-area-inset-bottom` | padding bawah = `env(safe-area-inset-bottom)` |
-| 5 | Form Buat Akun / Delegasi / Jurnal | Tinggi input ±40px, target sentuh < 44px | kelas `px-3 py-2` inline, 177 tempat | satu kelas input bersama `min-h-11` |
-| 6 | Form Jurnal | Tombol "Kirim jurnal" menutup field terakhir saat digulir | bar aksi sticky tanpa padding bawah pada form | padding bawah form = tinggi bar + safe-area |
-| 7 | Form Jurnal | Placeholder tanggal `dd/mm/yyyy` (format Inggris) | `input[type=date]` native, tanpa petunjuk format | label/keterangan format Indonesia |
+| 1 | Sidebar (drawer) | Label menu tidak rata kiri; item tanpa anak terdorong ke kanan, grup rata kiri | `justify-between` pada `<Link>` nav yang punya 3 anak (ikon, label, chevron) | `justify-start` + chevron `ml-auto` — **selesai PR-C (#116)** |
+| 2 | Sidebar (drawer) | Baris submenu 40px, di bawah target | `min-h-10` pada varian rail | samakan `min-h-11` — **selesai PR-C (#116)** |
+| 3 | Beranda semua peran | Tinggi kartu KPI tidak sama dalam satu baris (label 1 vs 2 baris) | label panjang + grid 2 kolom tanpa tinggi minimum | pendekkan label, atau `min-h` seragam per baris — **selesai PR-C (#116)** |
+| 4 | Beranda semua peran | Konten terakhir menempel tepi bawah, tidak ada ruang untuk home indicator | belum ada padding `safe-area-inset-bottom` | padding bawah = `env(safe-area-inset-bottom)` — **selesai PR-C (#116)** |
+| 5 | Form Buat Akun / Delegasi / Jurnal | Tinggi input ±40px, target sentuh < 44px | kelas `px-3 py-2` inline, 177 tempat | satu kelas input bersama `min-h-11` (D1: akun/delegasi/profil/auth selesai; jurnal/laporan D2) |
+| 6 | Form Jurnal | Tombol "Kirim jurnal" menutup field terakhir saat digulir | bar aksi sticky tanpa padding bawah pada form | padding bawah form = tinggi bar + safe-area (D2) |
+| 7 | Form Jurnal | Placeholder tanggal `dd/mm/yyyy` (format Inggris) | `input[type=date]` native, tanpa petunjuk format | label/keterangan format Indonesia (D2) |
 | 8 | Tabel Delegasi | 4 filter (cari, panitia, jenis pondok, kelas) bertumpuk penuh-lebar, mendorong daftar ±4 layar ke bawah | filter dirender satu kolom tanpa pelipatan di mobile | ringkas jadi baris chip + panel "Filter" |
 | 9 | Tabel Delegasi | Tabel butuh gulir horizontal / kolom terpotong | `<table>` mentah di 15 berkas, di luar `DataTable` | migrasi ke `DataTable` (sudah punya mode kartu < md) |
 | 10 | Dialog detail jurnal | Baris aksi (Perbaiki + input alasan + Hapus) berdesakan; "Hapus" (destruktif) bersebelahan dengan aksi utama | `flex-wrap` satu baris, input alasan ikut sebaris | aksi bertumpuk penuh-lebar; destruktif dipisah |
 | 11 | Dialog detail jurnal & laporan | Footer aksi menutupi isi; tidak ada ruang aman bawah | footer `sticky bottom-0` tanpa `safe-area-inset-bottom` | tambah safe-area + `scroll-padding-bottom` |
 | 12 | Dialog detail jurnal & laporan | Label meta 12px | `dt` pakai `text-xs` | naikkan ke 14px |
 | 13 | Semua halaman | Teks 12px dipakai untuk label, badge, keterangan tabel | `text-xs` jadi default "kecil" | naikkan ke 14px sesuai standar |
-| 14 | Semua halaman beranda (360 & 390) | Konten mulai ±60px dari kiri sementara kanan ±15px — kolom tombol hamburger ikut memakan lebar konten | header beranda menaruh hamburger di dalam baris konten, bukan di bar navigasi sendiri | top bar tipis khusus mobile (hamburger + judul halaman), konten dengan padding kiri = kanan 16px |
+| 14 | Semua halaman beranda (360 & 390) | Konten mulai ±60px dari kiri sementara kanan ±15px — kolom tombol hamburger ikut memakan lebar konten | header beranda menaruh hamburger di dalam baris konten, bukan di bar navigasi sendiri | top bar tipis khusus mobile (hamburger + judul halaman), konten dengan padding kiri = kanan 16px — **selesai PR-C (#116)** |
 
 ## Pemetaan ke PR berikutnya
 
-| PR | Temuan |
-|---|---|
-| B (komponen bersama + tes) | 5, 6, 10, 11, 12 — kelas input, sticky bar, dialog aksi, safe-area |
-| C (beranda + sidebar) | 1, 2, 3, 4, 14 |
-| D (form) | 5, 6, 7 |
-| E (tabel + dialog) | 8, 9, 10, 11, 13 |
+| PR | Temuan | Status |
+|---|---|---|
+| B (komponen bersama + tes) | 5, 6, 10, 11, 12 — kelas input, sticky bar, dialog aksi, safe-area | Selesai (#114) untuk komponen bersama; penerapan form/dialog lanjut di PR-D/E |
+| C (beranda + sidebar) | 1, 2, 3, 4, 14 | Selesai (#116) |
+| D (form) | 5, 6, 7 | D1 selesai (PR ini): form akun/delegasi/profil/auth (kontrol 44px, `NativeSelect`, `FormSection`/`FormField`, `StickyActionBar`, atribut input). D2 menyusul: jurnal/laporan (termasuk temuan 6, 7) |
+| E (tabel + dialog) | 8, 9, 10, 11, 13 | Belum |
 
 ## Di luar cakupan
 

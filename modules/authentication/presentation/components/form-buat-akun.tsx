@@ -3,6 +3,10 @@
 
 import { useState, useTransition } from 'react'
 import { FormField } from '@/components/forms/form-field'
+import { LEGEND_WAJIB } from '@/components/forms/form-section'
+import { NativeSelect } from '@/components/forms/native-select'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { createUserAction } from '../actions/create-user.action'
 import type { ActionResult } from '@/types/api'
 
@@ -10,8 +14,6 @@ export type OpsiUnit = { id: string; label: string }
 export type OpsiPeran = { value: string; label: string; butuhUnit: boolean; opsiUnit: OpsiUnit[] }
 
 type Hasil = ActionResult<{ id: string; name: string; email: string; mustChangePassword: boolean }>
-
-const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
 
 export function FormBuatAkun({ peran }: { peran: OpsiPeran[] }) {
   const [hasil, setHasil] = useState<Hasil | null>(null)
@@ -45,58 +47,57 @@ export function FormBuatAkun({ peran }: { peran: OpsiPeran[] }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {hasil?.error && (
-        <p role="alert" className="rounded-md bg-destructive/10 p-2 text-sm text-destructive">
+        <p role="alert" className="rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
           {hasil.error}
         </p>
       )}
       {hasil?.errors && Object.keys(hasil.errors).length > 0 && (
-        <ul
-          role="alert"
-          className="list-disc space-y-1 rounded-md bg-destructive/10 p-2 pl-6 text-sm text-destructive"
-        >
+        <ul role="alert" className="list-disc space-y-1 rounded-xl bg-destructive/10 p-3 pl-7 text-sm text-destructive">
           {Object.values(hasil.errors).flat().map((msg, i) => (
             <li key={i}>{msg}</li>
           ))}
         </ul>
       )}
       {hasil?.success && hasil.data && (
-        <p role="status" className="rounded-md bg-success/10 p-2 text-sm text-success">
+        <p role="status" className="rounded-xl bg-success/10 p-3 text-sm text-success">
           Akun {hasil.data.name} ({hasil.data.email}) berhasil dibuat.
           {hasil.data.mustChangePassword &&
             ' Pengguna akan diminta mengganti sandi saat pertama login.'}
         </p>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <FormField label="Nama" name="name" errors={hasil?.errors}>
-          <input
+      <p className="text-sm text-muted-foreground">{LEGEND_WAJIB}</p>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <FormField label="Nama" name="name" errors={hasil?.errors} required>
+          <Input
             id="name"
             name="name"
             required
             maxLength={120}
+            autoComplete="name"
             value={nama}
             onChange={(e) => setNama(e.target.value)}
-            className={inputClass}
           />
-          <p className="text-xs text-muted-foreground">Nama lengkap orang yang memakai akun ini.</p>
+          <p className="text-sm text-muted-foreground">Nama lengkap orang yang memakai akun ini.</p>
         </FormField>
 
-        <FormField label="Email" name="email" errors={hasil?.errors}>
-          <input
+        <FormField label="Email" name="email" errors={hasil?.errors} required>
+          <Input
             id="email"
             name="email"
             type="email"
+            inputMode="email"
             required
-            autoComplete="off"
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className={inputClass}
           />
-          <p className="text-xs text-muted-foreground">Alamat email untuk masuk ke sistem.</p>
+          <p className="text-sm text-muted-foreground">Alamat email untuk masuk ke sistem.</p>
         </FormField>
 
-        <FormField label="Kata sandi sementara" name="password" errors={hasil?.errors}>
-          <input
+        <FormField label="Kata sandi sementara" name="password" errors={hasil?.errors} required>
+          <Input
             id="password"
             name="password"
             type="password"
@@ -106,15 +107,14 @@ export function FormBuatAkun({ peran }: { peran: OpsiPeran[] }) {
             autoComplete="new-password"
             value={sandi}
             onChange={(e) => setSandi(e.target.value)}
-            className={inputClass}
           />
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Minimal 8 karakter. Sandi ini hanya dipakai sementara.
           </p>
         </FormField>
 
-        <FormField label="Peran" name="role" errors={hasil?.errors}>
-          <select
+        <FormField label="Peran" name="role" errors={hasil?.errors} required>
+          <NativeSelect
             id="role"
             name="role"
             required
@@ -123,7 +123,6 @@ export function FormBuatAkun({ peran }: { peran: OpsiPeran[] }) {
               setPeranTerpilih(e.target.value)
               setUnitTerpilih('')
             }}
-            className={inputClass}
           >
             <option value="">— Pilih peran —</option>
             {peran.map((p) => (
@@ -131,19 +130,18 @@ export function FormBuatAkun({ peran }: { peran: OpsiPeran[] }) {
                 {p.label}
               </option>
             ))}
-          </select>
-          <p className="text-xs text-muted-foreground">Menentukan halaman dan hak akses pengguna.</p>
+          </NativeSelect>
+          <p className="text-sm text-muted-foreground">Menentukan halaman dan hak akses pengguna.</p>
         </FormField>
 
         {peranAktif?.butuhUnit && (
-          <FormField label="Unit" name="unitId" errors={hasil?.errors}>
-            <select
+          <FormField label="Unit" name="unitId" errors={hasil?.errors} required>
+            <NativeSelect
               id="unitId"
               name="unitId"
               required
               value={unitTerpilih}
               onChange={(e) => setUnitTerpilih(e.target.value)}
-              className={inputClass}
             >
               <option value="">— Pilih unit —</option>
               {peranAktif.opsiUnit.map((u) => (
@@ -151,22 +149,18 @@ export function FormBuatAkun({ peran }: { peran: OpsiPeran[] }) {
                   {u.label}
                 </option>
               ))}
-            </select>
-            <p className="text-xs text-muted-foreground">
+            </NativeSelect>
+            <p className="text-sm text-muted-foreground">
               Unit organisasi tempat pengguna ini terdaftar.
             </p>
           </FormField>
         )}
       </div>
 
-      <p className="text-xs text-muted-foreground">Akun panitia Safari dibuat di sini lalu ditautkan di modul Safari; akun delegasi dibuat dari modul Safari.</p>
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50"
-      >
+      <p className="text-sm text-muted-foreground">Akun panitia Safari dibuat di sini lalu ditautkan di modul Safari; akun delegasi dibuat dari modul Safari.</p>
+      <Button type="submit" disabled={pending} className="w-full md:w-auto">
         {pending ? 'Menyimpan…' : 'Buat Akun'}
-      </button>
+      </Button>
     </form>
   )
 }

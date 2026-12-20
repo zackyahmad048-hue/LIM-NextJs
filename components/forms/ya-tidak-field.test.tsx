@@ -90,4 +90,16 @@ describe('YaTidakField', () => {
     expect(container.textContent).toContain('*')
     await act(async () => root.unmount())
   })
+
+  it('segmented control: target sentuh 44px dan lebar penuh', async () => {
+    const { container, root } = await mount()
+    const group = container.querySelector('[data-slot="segmented-control"]')!
+    expect(group.className).toContain('w-full')
+    expect(group.className).toContain('rounded-xl')
+    const targets = Array.from(container.querySelectorAll('label span')).filter((el) =>
+      (el as HTMLElement).className.includes('min-h-11'),
+    )
+    expect(targets.length).toBe(2)
+    await act(async () => root.unmount())
+  })
 })

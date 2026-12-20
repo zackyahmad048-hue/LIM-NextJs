@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
 import { Badge } from '@/components/ui/badge'
+import { FormSection } from '@/components/forms/form-section'
 import { getSession, runWithSessionTenant } from '@/lib/auth'
 import { formatRoleLabel } from '@/components/layout/nav-config'
 import { listUsers } from '@/modules/authentication/application/list-users'
@@ -35,27 +36,26 @@ export default async function PenggunaPage() {
     <div className="space-y-8">
       <PageHeader title="Pengguna" description="Buat akun baru dan lihat akun yang terdaftar." />
 
-      <section className="max-w-2xl space-y-3">
-        <h2 className="font-medium">Buat Akun</h2>
+      <FormSection className="max-w-2xl" title="Buat Akun" help="Akun baru wajib mengganti sandi saat pertama kali masuk.">
         <FormBuatAkun peran={opsiPeran} />
-      </section>
+      </FormSection>
 
       <section className="space-y-3">
-        <h2 className="font-medium">Akun Terdaftar ({users.length})</h2>
+        <h2 className="text-base font-semibold">Akun Terdaftar ({users.length})</h2>
         {users.length === 0 ? (
           <EmptyState title="Belum ada akun" />
         ) : (
-          <ul className="rounded-lg border divide-y text-sm">
+          <ul className="divide-y rounded-xl border text-sm">
             {users.map((user) => (
-              <li key={user.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
+              <li key={user.id} className="flex flex-wrap items-center justify-between gap-2 p-4">
                 <div className="min-w-0">
                   <p className="truncate font-medium">{user.name || '—'}</p>
-                  <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+                  <p className="truncate text-sm text-muted-foreground">{user.email}</p>
                 </div>
                 <div className="flex flex-wrap items-center justify-end gap-2">
                   <Badge variant="secondary">{formatRoleLabel(user.role)}</Badge>
                   {user.nonaktifAt && <Badge variant="outline">Nonaktif</Badge>}
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-sm text-muted-foreground">
                     {user.accountType === 'ORGANIZATIONAL' ? 'Organisasi' : 'Personal'}
                   </span>
                   <KelolaAkunRow
@@ -78,19 +78,19 @@ export default async function PenggunaPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-medium">Audit: Akun Organisasi Tanpa Unit</h2>
+        <h2 className="text-base font-semibold">Audit: Akun Organisasi Tanpa Unit</h2>
         <p className="text-sm text-muted-foreground">Akun dengan tipe Organisasi yang belum terhubung ke unit. Hanya laporan — unit belum ditebak.</p>
         {orphans.length === 0 ? (
           <EmptyState title="Tidak ada akun organisasi tanpa unit" />
         ) : (
-          <ul className="rounded-lg border divide-y text-sm">
+          <ul className="divide-y rounded-xl border text-sm">
             {orphans.map((u) => (
-              <li key={u.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
+              <li key={u.id} className="flex flex-wrap items-center justify-between gap-2 p-4">
                 <div className="min-w-0">
-                  <p className="font-medium truncate">{u.name || '—'}</p>
-                  <p className="text-xs text-muted-foreground truncate">{u.email} · {formatRoleLabel(u.role as Role)}</p>
+                  <p className="truncate font-medium">{u.name || '—'}</p>
+                  <p className="truncate text-sm text-muted-foreground">{u.email} · {formatRoleLabel(u.role as Role)}</p>
                 </div>
-                <span className="text-xs text-muted-foreground">{u.createdAt.toLocaleDateString('id-ID')}</span>
+                <span className="text-sm text-muted-foreground">{u.createdAt.toLocaleDateString('id-ID')}</span>
               </li>
             ))}
           </ul>

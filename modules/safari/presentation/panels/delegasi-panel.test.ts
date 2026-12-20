@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
 const src = readFileSync(path.join(__dirname, 'delegasi-panel.tsx'), 'utf8')
+const srcEditForm = readFileSync(path.join(__dirname, '../components/delegasi-edit-form.tsx'), 'utf8')
 
 describe('panel delegasi (tab di hub /dashboard/safari/delegasi)', () => {
   it('hanya satu form tambah delegasi (DelegasiAkunForm) dipakai', () => {
@@ -48,7 +49,9 @@ describe('panel delegasi (tab di hub /dashboard/safari/delegasi)', () => {
     })
 
     it('form simpan membawa kembali (filter + halaman) untuk action', () => {
-      expect(src).toContain('name="kembali"')
+      // Form ubah hidup di DelegasiEditForm (client) agar error per-field tampil.
+      expect(src).toContain('<DelegasiEditForm editing={editing}')
+      expect(srcEditForm).toContain('name="kembali"')
     })
   })
 })

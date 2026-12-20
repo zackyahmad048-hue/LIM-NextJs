@@ -5,7 +5,6 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { motion, useReducedMotion, type Variants } from 'motion/react'
 import { ArrowLeft, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react'
 import { toast } from 'sonner'
 
@@ -26,32 +25,11 @@ import { authClient } from '@/lib/auth-client'
 
 export default function LoginPage() {
   const router = useRouter()
-  const reduceMotion = useReducedMotion()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [rememberMe, setRememberMe] = useState(true)
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
-
-  const container: Variants = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : 20 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: reduceMotion
-        ? { duration: 0.01 }
-        : { duration: 0.45, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.07, delayChildren: 0.08 },
-    },
-  }
-
-  const item: Variants = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : 10 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: reduceMotion ? { duration: 0.01 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
-    },
-  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -84,33 +62,19 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-svh w-full items-center justify-center overflow-hidden px-4 py-10 sm:px-6">
-      <div aria-hidden="true" className="absolute inset-0 bg-muted" />
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={reduceMotion ? { duration: 0.01 } : { duration: 0.35, ease: 'easeOut' }}
-        className="absolute left-4 top-4 z-10 sm:left-6 sm:top-6"
+    <div className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-muted px-4 py-10 sm:px-6">
+      <Link
+        href="/"
+        aria-label="Kembali ke beranda"
+        className="absolute left-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:left-6 sm:top-6"
       >
-        <Link
-          href="/"
-          aria-label="Kembali ke beranda"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <ArrowLeft aria-hidden="true" className="h-5 w-5" />
-        </Link>
-      </motion.div>
+        <ArrowLeft aria-hidden="true" className="h-5 w-5" />
+      </Link>
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="relative z-10 w-full max-w-[420px]"
-      >
-        <Card className="rounded-2xl border bg-card/70 shadow-lg backdrop-blur-xl dark:border-white/10">
+      <div className="relative z-10 w-full max-w-[420px]">
+        <Card className="rounded-xl border border-border bg-card shadow-sm">
           <CardHeader className="space-y-4 text-center">
-            <motion.div variants={item} className="flex justify-center">
+            <div className="flex justify-center">
               <Image
                 src="/logo_lim.svg"
                 alt="Logo Lembaga Ittihadul Muballighin"
@@ -120,20 +84,20 @@ export default function LoginPage() {
                 unoptimized
                 className="rounded-xl"
               />
-            </motion.div>
-            <motion.div variants={item} className="space-y-1.5">
+            </div>
+            <div className="space-y-1.5">
               <CardTitle className="text-2xl font-semibold tracking-tight text-foreground">
                 Masuk ke Dashboard
               </CardTitle>
               <CardDescription className="text-foreground/80">
                 Masukkan kredensial Anda untuk mengakses sistem LIM Digital.
               </CardDescription>
-            </motion.div>
+            </div>
           </CardHeader>
 
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-5">
-              <motion.div variants={item} className="space-y-2">
+              <div className="space-y-2">
                 <Label htmlFor="email" className="text-sm font-medium text-foreground">
                   Email
                 </Label>
@@ -152,12 +116,12 @@ export default function LoginPage() {
                     disabled={isLoading}
                     autoComplete="email"
                     inputMode="email"
-                    className="h-11 rounded-xl border-border bg-background/70 pl-10 pr-4 transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-muted-foreground focus-visible:bg-background"
+                    className="pl-10 pr-4"
                   />
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div variants={item} className="space-y-2">
+              <div className="space-y-2">
                 <Label htmlFor="password" className="text-sm font-medium text-foreground">
                   Password
                 </Label>
@@ -175,7 +139,7 @@ export default function LoginPage() {
                     required
                     disabled={isLoading}
                     autoComplete="current-password"
-                    className="h-11 rounded-xl border-border bg-background/70 pl-10 pr-12 transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-muted-foreground focus-visible:bg-background"
+                    className="pl-10 pr-12"
                   />
                   <Button
                     type="button"
@@ -184,7 +148,7 @@ export default function LoginPage() {
                     aria-pressed={showPassword}
                     onClick={() => setShowPassword((v) => !v)}
                     disabled={isLoading}
-                    className="absolute inset-y-0 right-0 h-full w-11 rounded-r-xl px-0 text-muted-foreground"
+                    className="absolute inset-y-0 right-0 h-full w-11 rounded-xl px-0 text-muted-foreground"
                   >
                     {showPassword ? (
                       <EyeOff aria-hidden="true" className="h-4 w-4" />
@@ -193,37 +157,38 @@ export default function LoginPage() {
                     )}
                   </Button>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div variants={item} className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <div className="flex items-center gap-2">
                   <Checkbox
                     id="remember-me"
                     checked={rememberMe}
                     onCheckedChange={setRememberMe}
                     disabled={isLoading}
+                    className="size-5"
                   />
                   <Label
                     htmlFor="remember-me"
-                    className="cursor-pointer text-sm font-normal text-foreground/85"
+                    className="flex min-h-11 cursor-pointer items-center text-sm font-normal text-foreground/85"
                   >
                     Ingat saya
                   </Label>
                 </div>
                 <Link
                   href="/lupa-password"
-                  className="rounded-sm text-xs font-medium text-foreground underline decoration-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-11 items-center rounded-sm px-1 text-sm font-medium text-foreground underline decoration-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Lupa password?
                 </Link>
-              </motion.div>
+              </div>
 
-              <motion.div variants={item} className="pt-1">
+              <div className="pt-1">
                 <Button
                   type="submit"
                   size="lg"
                   disabled={isLoading}
-                  className="h-11 w-full rounded-xl text-sm font-semibold"
+                  className="w-full text-sm font-semibold"
                 >
                   {isLoading ? (
                     <>
@@ -234,15 +199,15 @@ export default function LoginPage() {
                     'Masuk'
                   )}
                 </Button>
-              </motion.div>
+              </div>
             </form>
           </CardContent>
         </Card>
 
-        <motion.p variants={item} className="mt-6 text-center text-sm text-muted-foreground">
+        <p className="mt-6 text-center text-sm text-muted-foreground">
           Belum punya akun? Hubungi pengelola LIM untuk dibuatkan akun.
-        </motion.p>
-      </motion.div>
+        </p>
+      </div>
     </div>
   )
 }
