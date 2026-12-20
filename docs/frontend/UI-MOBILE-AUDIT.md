@@ -38,10 +38,10 @@ Catatan: `components/ui/input` sudah `text-base` (16px) di mobile — benar untu
 | 7 | Form Jurnal | Placeholder tanggal `dd/mm/yyyy` (format Inggris) | `input[type=date]` native, tanpa petunjuk format | label/keterangan format Indonesia — **selesai PR-D D2** (keterangan format di field tanggal) |
 | 8 | Tabel Delegasi | 4 filter (cari, panitia, jenis pondok, kelas) bertumpuk penuh-lebar, mendorong daftar ±4 layar ke bawah | filter dirender satu kolom tanpa pelipatan di mobile | ringkas jadi baris chip + panel "Filter" — **selesai PR-E E1** (`FilterBar` bottom-sheet <md + chip aktif/reset, form GET; diterapkan delegasi, panitia, jurnal) |
 | 9 | Tabel Delegasi | Tabel butuh gulir horizontal / kolom terpotong | `<table>` mentah di 15 berkas, di luar `DataTable` | migrasi ke `DataTable` (sudah punya mode kartu < md) — **selesai PR-E E1** (lihat daftar di bawah) |
-| 10 | Dialog detail jurnal | Baris aksi (Perbaiki + input alasan + Hapus) berdesakan; "Hapus" (destruktif) bersebelahan dengan aksi utama | `flex-wrap` satu baris, input alasan ikut sebaris | aksi bertumpuk penuh-lebar; destruktif dipisah |
-| 11 | Dialog detail jurnal & laporan | Footer aksi menutupi isi; tidak ada ruang aman bawah | footer `sticky bottom-0` tanpa `safe-area-inset-bottom` | tambah safe-area + `scroll-padding-bottom` |
-| 12 | Dialog detail jurnal & laporan | Label meta 12px | `dt` pakai `text-xs` | naikkan ke 14px |
-| 13 | Semua halaman | Teks 12px dipakai untuk label, badge, keterangan tabel | `text-xs` jadi default "kecil" | naikkan ke 14px sesuai standar |
+| 10 | Dialog detail jurnal | Baris aksi (Perbaiki + input alasan + Hapus) berdesakan; "Hapus" (destruktif) bersebelahan dengan aksi utama | `flex-wrap` satu baris, input alasan ikut sebaris | aksi bertumpuk penuh-lebar; destruktif dipisah — **selesai PR-E E2** (DetailDialog aksi vertikal; Jurnal/Laporan: utama penuh-lebar atas, hapus terpisah bawah + label alasan + FormAlert) |
+| 11 | Dialog detail jurnal & laporan | Footer aksi menutupi isi; tidak ada ruang aman bawah | footer `sticky bottom-0` tanpa `safe-area-inset-bottom` | tambah safe-area + `scroll-padding-bottom` — **selesai PR-E E2** (footer sticky + `pb safe-area-inset-bottom` + `scroll-pb`) |
+| 12 | Dialog detail jurnal & laporan | Label meta 12px | `dt` pakai `text-xs` | naikkan ke 14px — **selesai PR-E E2** (label meta `text-sm`) |
+| 13 | Semua halaman | Teks 12px dipakai untuk label, badge, keterangan tabel | `text-xs` jadi default "kecil" | naikkan ke 14px sesuai standar — **sebagian PR-E E2** (disapu pada berkas yang disentuh PR ini; lihat hitung sisa di bawah) |
 | 14 | Semua halaman beranda (360 & 390) | Konten mulai ±60px dari kiri sementara kanan ±15px — kolom tombol hamburger ikut memakan lebar konten | header beranda menaruh hamburger di dalam baris konten, bukan di bar navigasi sendiri | top bar tipis khusus mobile (hamburger + judul halaman), konten dengan padding kiri = kanan 16px — **selesai PR-C (#116)** |
 
 ## Pemetaan ke PR berikutnya
@@ -51,7 +51,7 @@ Catatan: `components/ui/input` sudah `text-base` (16px) di mobile — benar untu
 | B (komponen bersama + tes) | 5, 6, 10, 11, 12 — kelas input, sticky bar, dialog aksi, safe-area | Selesai (#114) untuk komponen bersama; penerapan form/dialog lanjut di PR-D/E |
 | C (beranda + sidebar) | 1, 2, 3, 4, 14 | Selesai (#116) |
 | D (form) | 5, 6, 7 | D1 selesai (PR #117): akun/delegasi/profil/auth. D2 selesai (PR ini): jurnal/laporan (StickyActionBar, kontrol 44px, md:grid-cols-2, text-sm, keterangan tanggal). |
-| E (tabel + dialog) | 8, 9, 10, 11, 13 | E1 (tabel+filter) sebagian: 8,9 selesai untuk target E1; E2 (dialog+sisa D2) belum |
+| E (tabel + dialog) | 8, 9, 10, 11, 13 | E1 (tabel+filter) selesai (8,9). E2 (dialog+sisa D2) selesai untuk 10,11,12 dan 13 sebagian pada berkas yang disentuh. |
 
 ## Di luar cakupan
 
@@ -80,3 +80,14 @@ Sengaja tetap tabel `overflow-x-auto` (matriks lebar) + kolom pertama sticky + i
 - `modules/safari/presentation/components/jurnal-roster.tsx` — matriks delegasi×tanggal; sticky kolom pertama + indikator gulir ditambah.
 
 Catatan: `ReuiDataTable` kini mendukung meta `mobileLabel/mobileRole/mobileHidden` (modul-augmentation `DataGridColumnMeta`); kartu pakai `ListStagger` (maks 8, reduced motion). `FilterBar` mendukung `activeCount/activeFilters/resetHref` dan bottom sheet mobile (form GET tetap). Screenshot after PR-E E1 belum diambil di sesi ini.
+
+
+## PR-E E2 — dialog mobile + sisa D2 (progres)
+
+- `DetailDialog`: mobile bottom sheet (penuh-lebar, max-h 90dvh, sudut atas rounded-xl, handle, tombol tutup 44x44, animasi 150-250ms/motion-reduce), footer aksi sticky + safe-area + `scroll-pb`; label meta `text-sm`; fokus/ESC/restore oleh Base UI Dialog.
+- Aksi dialog jurnal/laporan: aksi utama penuh-lebar di atas; destruktif dilipat di balik disclosure "Hapus…" (tertutup default, `aria-expanded`) — label "Aksi berbahaya" + input alasan (min 10) + tombol hapus hanya muncul saat dibuka, sehingga footer tertutup tetap pendek (target <= 25% tinggi layar 640px) dan aksi utama terlihat; konfirmasi/validasi tidak berubah. Penjelasan nav di footer disembunyikan di layar sempit.
+- `JurnalDeleteForm` menerima prop `layout` (pola sama dengan `LaporanStatusActions`): `inline` (daftar kartu/baris — tombol "Hapus" ringkas + lipatan input, tanpa label besar, kartu tidak membengkak) dan `stacked` (footer dialog — disclosure "Hapus…").
+- `FormAlert` bersama (`components/forms/form-alert.tsx`, ikon AlertCircle) dipakai ActionForm, jurnal-form, laporan-form, jurnal/laporan delete actions.
+- `StickyActionBar` tidak lagi pakai `-mx-4` (mencegah meluber/overflow horizontal) — berlaku juga ke form laporan.
+
+Sapu bersih `text-xs`/`text-[10-11px]` (grep `app/ modules/ components/`): **111 (main) → 105 (PR ini)**. Sisa di luar berkas yang disentuh PR ini dijadwalkan terpisah.

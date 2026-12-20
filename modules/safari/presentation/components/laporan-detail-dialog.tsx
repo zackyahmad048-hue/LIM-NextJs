@@ -94,12 +94,11 @@ export function LaporanDetailDialog({
         { label: 'Terakhir diubah', value: formatWaktu.format(new Date(row.updatedAt)) },
       ]}
       actions={
-        <>
+        <div className="space-y-3">
           {canEdit && editHref ? (
             <Link
               href={editHref}
-              // min-h-11 di layar sempit: sentuh 44px; di layar lebar kembali rapat.
-              className="inline-flex min-h-11 items-center rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/80 sm:min-h-0"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/80 sm:w-auto"
             >
               Ubah
             </Link>
@@ -111,25 +110,26 @@ export function LaporanDetailDialog({
             canKirim={canKirim}
             canHapusDraft={canHapus}
             canHapusTerkirim={canHapus}
+            layout="stacked"
           />
-        </>
+        </div>
       }
       navigation={navigation}
     >
       <dl className="grid gap-3 sm:grid-cols-2">
         {LAPORAN_SAFARI_FIELDS[jenis].map((field) => (
           <div key={field.name} className="space-y-0.5">
-            <dt className="text-xs text-muted-foreground">{field.label}</dt>
+            <dt className="text-sm text-muted-foreground">{field.label}</dt>
             <dd className="text-sm break-words">{formatNilai(row[field.name])}</dd>
           </div>
         ))}
       </dl>
       {terkirim ? (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Laporan sudah terkirim. Perubahan setelah terkirim hanya oleh pengelola dan tercatat di audit.
         </p>
       ) : (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Laporan masih draft. Setelah dikirim, panitia tidak dapat mengubahnya lagi.
         </p>
       )}

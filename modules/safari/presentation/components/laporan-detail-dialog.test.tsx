@@ -145,6 +145,25 @@ describe('LaporanDetailDialog', () => {
     await act(async () => root.unmount())
   })
 
+  it('destruktif terlipat di balik disclosure "Hapus…" yang tertutup default', async () => {
+    const { root } = await mount('DRAFT', { canKirim: true, canHapus: true })
+    // Aksi utama (Kirim) tetap terlihat saat footer tertutup.
+    expect(document.body.textContent).toContain('Kirim')
+    // Input alasan / tombol hapus belum ada di DOM sebelum disclosure dibuka.
+    expect(document.querySelector('input[name="alasan"]')).toBeNull()
+    expect(document.body.textContent).not.toContain('Aksi berbahaya')
+    const pemicu = Array.from(document.querySelectorAll('button')).find((b) => b.textContent === 'Hapus…')
+    expect(pemicu).toBeTruthy()
+    expect(pemicu?.getAttribute('aria-expanded')).toBe('false')
+    await act(async () => {
+      pemicu!.click()
+    })
+    expect(pemicu?.getAttribute('aria-expanded')).toBe('true')
+    expect(document.body.textContent).toContain('Aksi berbahaya')
+    expect(document.body.textContent).toContain('Hapus Draft')
+    await act(async () => root.unmount())
+  })
+
   it('isian tampil terbaca: angka berpemisah id-ID, yang kosong jadi tanda hubung', async () => {
     const { root } = await mount('DRAFT', { jenis: 'I' }, {
       jumlahDelegasiWajib: 12345,

@@ -72,23 +72,25 @@ export function DetailDialog({
         // supaya nama tombolnya Indonesia tanpa mengutak-atik components/ui.
         showCloseButton={false}
         className={cn(
-          // Mobile: menempel bawah, lebar penuh, tinggi dibatasi.
-          "top-auto bottom-0 left-0 max-h-[90dvh] max-w-none translate-x-0 translate-y-0 overflow-y-auto rounded-t-2xl rounded-b-none p-5",
+          // Mobile: bottom sheet penuh-lebar, tinggi dibatasi.
+          "top-auto bottom-0 left-0 max-h-[90dvh] max-w-none translate-x-0 translate-y-0 gap-4 overflow-y-auto rounded-t-xl rounded-b-none p-5 scroll-pb-28",
+          "motion-safe:duration-200 motion-reduce:duration-0",
           // Tablet ke atas: dialog tengah.
-          "sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-w-2xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:p-6",
+          "sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-w-2xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:p-6 sm:scroll-pb-6",
           // Tiap tombol di dalam dialog (termasuk tombol X) kena 44px di layar
           // sempit; di layar lebar ukuran bawaannya dipakai lagi.
           "[&_button]:min-h-11 [&_button]:min-w-11 sm:[&_button]:min-h-8 sm:[&_button]:min-w-8",
           className,
         )}
       >
+        <div className="mx-auto -mt-1 mb-1 h-1 w-10 rounded-full bg-muted sm:hidden" aria-hidden="true" />
         <DialogClose
           data-slot="dialog-close"
           render={
             <Button
               variant="ghost"
               size="icon-sm"
-              className="absolute top-4 right-4 z-10 bg-secondary"
+              className="absolute top-4 right-4 z-10 size-11 bg-secondary sm:size-8"
             />
           }
         >
@@ -111,7 +113,7 @@ export function DetailDialog({
             <dl className="grid gap-3 sm:grid-cols-2">
               {meta.map((item) => (
                 <div key={item.label} className="space-y-0.5">
-                  <dt className="text-xs text-muted-foreground">{item.label}</dt>
+                  <dt className="text-sm text-muted-foreground">{item.label}</dt>
                   <dd className="text-sm break-words">{item.value}</dd>
                 </div>
               ))}
@@ -122,41 +124,49 @@ export function DetailDialog({
 
         <div className="space-y-4">{children}</div>
 
-        {actions || navigation ? (
+        {/* Navigasi baris-per-baris hidup di alur konten, BUKAN di dalam footer
+            sticky: baris nav (44px) + aksi utama (44px x2) membuat footer
+            melampaui target <= 25% tinggi layar 640px. Di layar lebar footer
+            statis, jadi urutan visualnya sama dengan sebelumnya. */}
+        {navigation ? (
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={!bisaSebelumnya}
+                onClick={navigation.onSebelumnya}
+              >
+                Sebelumnya
+              </Button>
+              <span className="text-muted-foreground">
+                {navigation.posisi} dari {navigation.total}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={!bisaBerikutnya}
+                onClick={navigation.onBerikutnya}
+              >
+                Berikutnya
+              </Button>
+            </div>
+            {/* Penjelasan nav disembunyikan di layar sempit; baris nav sudah jelas. */}
+            <p className="hidden text-sm text-muted-foreground sm:block">
+              Navigasi mengikuti halaman daftar saat ini.
+            </p>
+          </div>
+        ) : null}
+
+        {actions ? (
           // Mobile: blok aksi menempel di bawah layar supaya tetap terjangkau
           // tanpa menggulir sampai ujung isi; di layar lebar kembali mengalir.
-          <div className="sticky bottom-0 -mx-5 -mb-5 space-y-3 border-t bg-popover px-5 pt-4 pb-5 sm:static sm:mx-0 sm:mb-0 sm:bg-transparent sm:px-0 sm:pb-0">
-            {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
-            {navigation ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={!bisaSebelumnya}
-                  onClick={navigation.onSebelumnya}
-                >
-                  Sebelumnya
-                </Button>
-                <span className="text-muted-foreground">
-                  {navigation.posisi} dari {navigation.total}
-                </span>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={!bisaBerikutnya}
-                  onClick={navigation.onBerikutnya}
-                >
-                  Berikutnya
-                </Button>
-              </div>
-            ) : null}
-            {navigation ? (
-              <p className="text-xs text-muted-foreground">
-                Navigasi mengikuti halaman daftar saat ini.
-              </p>
-            ) : null}
+          // Mobile: rapat (target footer tertutup <= 25% tinggi layar 640px);
+          // layar lebar kembali ke ritme spasi standar.
+          <div className="sticky bottom-0 -mx-5 -mb-5 border-t bg-popover px-5 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:mb-0 sm:bg-transparent sm:px-0 sm:pt-4 sm:pb-0">
+            <div className="flex flex-col gap-2 sm:gap-3">{actions}</div>
           </div>
         ) : null}
       </DialogContent>

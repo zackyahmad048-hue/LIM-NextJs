@@ -141,6 +141,34 @@ describe('JurnalForm', () => {
     await act(async () => root.unmount())
   })
 
+  it('teks di panel tertutup tetap ikut FormData, bukan hanya Ya/Tidak', async () => {
+    const { root } = await mount()
+    await act(async () => {
+      pemicu('Kegiatan positif lain').click()
+    })
+    const textarea = document.querySelector('textarea[name="kegiatanPositifLain"]') as HTMLTextAreaElement
+    expect(textarea).toBeTruthy()
+    act(() => {
+      textarea.value = 'Kegiatan sosial ke panti wreda'
+    })
+    await act(async () => {
+      pemicu('Kegiatan positif lain').click()
+    })
+    expect(pemicu('Kegiatan positif lain').getAttribute('aria-expanded')).toBe('false')
+    expect(formData().get('kegiatanPositifLain')).toBe('Kegiatan sosial ke panti wreda')
+    await act(async () => root.unmount())
+  })
+
+  it('StickyActionBar ada dan tombol kirimnya min-h-11', async () => {
+    const { root } = await mount()
+    const bar = document.querySelector('[data-slot="sticky-action-bar"]')
+    expect(bar).toBeTruthy()
+    const submit = bar?.querySelector('button[type="submit"]')
+    expect(submit).toBeTruthy()
+    expect(submit?.className).toContain('min-h-11')
+    await act(async () => root.unmount())
+  })
+
   it('ubah: grup B lengkap yang tertutup tetap mengirim nilai awal', async () => {
     const lengkap = {
       ...TERBAIK,
