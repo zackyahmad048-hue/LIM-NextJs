@@ -85,7 +85,8 @@ Catatan: `ReuiDataTable` kini mendukung meta `mobileLabel/mobileRole/mobileHidde
 ## PR-E E2 — dialog mobile + sisa D2 (progres)
 
 - `DetailDialog`: mobile bottom sheet (penuh-lebar, max-h 90dvh, sudut atas rounded-xl, handle, tombol tutup 44x44, animasi 150-250ms/motion-reduce), footer aksi sticky + safe-area + `scroll-pb`; label meta `text-sm`; fokus/ESC/restore oleh Base UI Dialog.
-- Aksi dialog jurnal/laporan: aksi utama penuh-lebar di atas; destruktif dipisah bawah (pemisah + label "Aksi berbahaya" + outline destructive + input alasan baris sendiri, min 10, error via `FormAlert`); konfirmasi tetap.
+- Aksi dialog jurnal/laporan: aksi utama penuh-lebar di atas; destruktif dilipat di balik disclosure "Hapus…" (tertutup default, `aria-expanded`) — label "Aksi berbahaya" + input alasan (min 10) + tombol hapus hanya muncul saat dibuka, sehingga footer tertutup tetap pendek (target <= 25% tinggi layar 640px) dan aksi utama terlihat; konfirmasi/validasi tidak berubah. Penjelasan nav di footer disembunyikan di layar sempit.
+- `JurnalDeleteForm` menerima prop `layout` (pola sama dengan `LaporanStatusActions`): `inline` (daftar kartu/baris — tombol "Hapus" ringkas + lipatan input, tanpa label besar, kartu tidak membengkak) dan `stacked` (footer dialog — disclosure "Hapus…").
 - `FormAlert` bersama (`components/forms/form-alert.tsx`, ikon AlertCircle) dipakai ActionForm, jurnal-form, laporan-form, jurnal/laporan delete actions.
 - `StickyActionBar` tidak lagi pakai `-mx-4` (mencegah meluber/overflow horizontal) — berlaku juga ke form laporan.
 

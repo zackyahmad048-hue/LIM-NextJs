@@ -124,41 +124,49 @@ export function DetailDialog({
 
         <div className="space-y-4">{children}</div>
 
-        {actions || navigation ? (
+        {/* Navigasi baris-per-baris hidup di alur konten, BUKAN di dalam footer
+            sticky: baris nav (44px) + aksi utama (44px x2) membuat footer
+            melampaui target <= 25% tinggi layar 640px. Di layar lebar footer
+            statis, jadi urutan visualnya sama dengan sebelumnya. */}
+        {navigation ? (
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={!bisaSebelumnya}
+                onClick={navigation.onSebelumnya}
+              >
+                Sebelumnya
+              </Button>
+              <span className="text-muted-foreground">
+                {navigation.posisi} dari {navigation.total}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={!bisaBerikutnya}
+                onClick={navigation.onBerikutnya}
+              >
+                Berikutnya
+              </Button>
+            </div>
+            {/* Penjelasan nav disembunyikan di layar sempit; baris nav sudah jelas. */}
+            <p className="hidden text-sm text-muted-foreground sm:block">
+              Navigasi mengikuti halaman daftar saat ini.
+            </p>
+          </div>
+        ) : null}
+
+        {actions ? (
           // Mobile: blok aksi menempel di bawah layar supaya tetap terjangkau
           // tanpa menggulir sampai ujung isi; di layar lebar kembali mengalir.
-          <div className="sticky bottom-0 -mx-5 -mb-5 space-y-3 border-t bg-popover px-5 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:mb-0 sm:bg-transparent sm:px-0 sm:pb-0">
-            {actions ? <div className="flex flex-col gap-3">{actions}</div> : null}
-            {navigation ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={!bisaSebelumnya}
-                  onClick={navigation.onSebelumnya}
-                >
-                  Sebelumnya
-                </Button>
-                <span className="text-muted-foreground">
-                  {navigation.posisi} dari {navigation.total}
-                </span>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={!bisaBerikutnya}
-                  onClick={navigation.onBerikutnya}
-                >
-                  Berikutnya
-                </Button>
-              </div>
-            ) : null}
-            {navigation ? (
-              <p className="text-sm text-muted-foreground">
-                Navigasi mengikuti halaman daftar saat ini.
-              </p>
-            ) : null}
+          // Mobile: rapat (target footer tertutup <= 25% tinggi layar 640px);
+          // layar lebar kembali ke ritme spasi standar.
+          <div className="sticky bottom-0 -mx-5 -mb-5 border-t bg-popover px-5 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:mb-0 sm:bg-transparent sm:px-0 sm:pt-4 sm:pb-0">
+            <div className="flex flex-col gap-2 sm:gap-3">{actions}</div>
           </div>
         ) : null}
       </DialogContent>

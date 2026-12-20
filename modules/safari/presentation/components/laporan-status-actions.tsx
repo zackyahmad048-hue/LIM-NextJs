@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useActionState, useState } from 'react'
 import { sendLaporanSafariAction } from '@/modules/safari/presentation/actions/send-laporan-safari.action'
 import { deleteLaporanSafariDraftAction } from '@/modules/safari/presentation/actions/delete-laporan-safari-draft.action'
 import { deleteLaporanSafariSentAction } from '@/modules/safari/presentation/actions/delete-laporan-safari-sent.action'
@@ -36,6 +36,10 @@ export function LaporanStatusActions({
   const [delSentState, delSentAction, delSentPending] = useAction(deleteLaporanSafariSentAction)
   const error = sendState.error ?? delDraftState.error ?? delSentState.error
   const stacked = layout === 'stacked'
+  // Footer dialog: bagian destruktif dilipat di balik disclosure "Hapus…"
+  // (tertutup default) supaya footer pendek dan input alasan hanya muncul
+  // saat dibuka. Hanya mode stacked (dialog); daftar tetap inline.
+  const [bukaHapus, setBukaHapus] = useState(false)
 
   const kirim = status === 'DRAFT' && canKirim ? (
     <form
@@ -136,9 +140,22 @@ export function LaporanStatusActions({
       {kirim && hasDestructive ? <div className="border-t border-border pt-3" aria-hidden="true" /> : null}
       {hasDestructive ? (
         <div className="space-y-3">
-          <p className="text-sm font-medium text-muted-foreground">Aksi berbahaya</p>
-          {hapusDraft}
-          {hapusTerkirim}
+          <Button
+            type="button"
+            variant="outline"
+            aria-expanded={bukaHapus}
+            onClick={() => setBukaHapus((v) => !v)}
+            className="min-h-11 w-full border-destructive text-destructive hover:bg-destructive/10 hover:text-destructive"
+          >
+            Hapus…
+          </Button>
+          {bukaHapus ? (
+            <>
+              <p className="text-sm font-medium text-muted-foreground">Aksi berbahaya</p>
+              {hapusDraft}
+              {hapusTerkirim}
+            </>
+          ) : null}
         </div>
       ) : null}
       {error ? <FormAlert message={error} /> : null}

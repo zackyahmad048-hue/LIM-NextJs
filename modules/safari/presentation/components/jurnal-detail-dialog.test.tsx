@@ -73,10 +73,27 @@ describe('JurnalDetailDialog', () => {
     await act(async () => root.unmount())
   })
 
-  it('pengelola melihat Perbaiki; OWNER melihat form hapus dengan alasan', async () => {
+  it('pengelola melihat Perbaiki; hapus terlipat di balik disclosure "Hapus…" yang tertutup default', async () => {
     const { root } = await mount({ canEdit: true, editHref: '/dashboard/safari/jurnal?edit=j1', canDelete: true })
     expect(document.body.textContent).toContain('Perbaiki')
-    expect(document.querySelector('input[name="alasan"]')).toBeTruthy()
+    // Tertutup default: input alasan dan label "Aksi berbahaya" belum ada di DOM.
+    expect(document.querySelector('input[name="alasan"]')).toBeNull()
+    expect(document.body.textContent).not.toContain('Aksi berbahaya')
+    const pemicu = Array.from(document.querySelectorAll('button')).find((b) => b.textContent === 'Hapus…')
+    expect(pemicu).toBeTruthy()
+    expect(pemicu?.getAttribute('aria-expanded')).toBe('false')
+    await act(async () => {
+      pemicu!.click()
+    })
+    // Dibuka: label + input alasan + tombol hapus muncul.
+    expect(pemicu?.getAttribute('aria-expanded')).toBe('true')
+    expect(document.body.textContent).toContain('Aksi berbahaya')
+    const alasan = document.querySelector('input[name="alasan"]') as HTMLInputElement
+    expect(alasan).toBeTruthy()
+    expect(alasan.required).toBe(true)
+    expect(alasan.minLength).toBe(10)
+    const hapus = Array.from(document.querySelectorAll('button')).find((b) => b.textContent === 'Hapus jurnal')
+    expect(hapus).toBeTruthy()
     await act(async () => root.unmount())
   })
 

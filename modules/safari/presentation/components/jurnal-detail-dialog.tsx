@@ -100,12 +100,9 @@ export function JurnalDetailDialog({
               </Link>
             ) : null}
             {canEdit && editHref && canDelete ? <div className="border-t border-border" aria-hidden="true" /> : null}
-            {canDelete ? (
-              <div className="space-y-3 pt-1">
-                <p className="text-sm font-medium text-muted-foreground">Aksi berbahaya</p>
-                <JurnalDeleteForm jurnalId={row.id} />
-              </div>
-            ) : null}
+            {/* Disclosure "Hapus…" (tertutup default) di dalam form: input alasan
+                hanya muncul saat dibuka, footer tetap pendek. */}
+            {canDelete ? <JurnalDeleteForm jurnalId={row.id} layout="stacked" /> : null}
           </div>
         ) : null
       }
