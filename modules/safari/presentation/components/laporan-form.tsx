@@ -5,6 +5,7 @@ import { FormField } from '@/components/forms/form-field'
 import { FormSection, LEGEND_WAJIB } from '@/components/forms/form-section'
 import { Separator } from '@/components/ui/separator'
 import { FieldError } from '@/components/forms/action-form'
+import { FormAlert } from '@/components/forms/form-alert'
 import { StickyActionBar } from '@/components/forms/sticky-action-bar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -39,18 +40,16 @@ export function LaporanForm({
 
   return (
     <form action={formAction}>
-      {state.error && (
-        <p role="alert" className="mb-4 flex items-start gap-1.5 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">{state.error}</p>
-      )}
-      {state.success && (
-        <p role="status" className="mb-4 rounded-xl bg-success/10 p-3 text-sm text-success">Berhasil disimpan.</p>
-      )}
+      {state.error && <FormAlert tone="error" message={state.error} className="mb-4" />}
+      {state.success && <FormAlert tone="success" message="Berhasil disimpan." className="mb-4" />}
       <p className="mb-4 text-sm text-muted-foreground">{LEGEND_WAJIB}</p>
       <input type="hidden" name="jenis" value={jenis} />
       {terkirim && (
-        <p className="mb-3 rounded-xl bg-warning/10 p-3 text-sm text-warning">
-          Perbaikan laporan terkirim oleh pengelola. Perubahan dicatat di audit log (before/after).
-        </p>
+        <FormAlert
+          tone="warning"
+          message="Perbaikan laporan terkirim oleh pengelola. Perubahan dicatat di audit log (before/after)."
+          className="mb-3"
+        />
       )}
       <div className="space-y-6">
       <FormSection title="Identitas laporan" help={`Panitia pelapor dan periode laporan ${jenis}.`}>

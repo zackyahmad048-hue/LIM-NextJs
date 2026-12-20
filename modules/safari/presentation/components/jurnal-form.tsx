@@ -7,6 +7,7 @@ import { YaTidakField } from '@/components/forms/ya-tidak-field'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Separator } from '@/components/ui/separator'
 import { FieldError } from '@/components/forms/action-form'
+import { FormAlert } from '@/components/forms/form-alert'
 import { StickyActionBar } from '@/components/forms/sticky-action-bar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -166,8 +167,8 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
 
   return (
     <form ref={formRef} action={formAction}>
-      {state.error && <p role="alert" className="mb-4 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">{state.error}</p>}
-      {state.success && <p role="status" className="mb-4 rounded-xl bg-success/10 p-3 text-sm text-success">Berhasil disimpan.</p>}
+      {state.error && <FormAlert tone="error" message={state.error} className="mb-4" />}
+      {state.success && <FormAlert tone="success" message="Berhasil disimpan." className="mb-4" />}
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">{LEGEND_WAJIB}</p>

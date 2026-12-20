@@ -4,6 +4,7 @@ import { useActionState } from 'react'
 import { AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { StickyActionBar } from '@/components/forms/sticky-action-bar'
+import { FormAlert } from '@/components/forms/form-alert'
 import type { ActionResult } from '@/types/api'
 
 export type ActionFn = (formData: FormData) => Promise<ActionResult<unknown>>
@@ -36,12 +37,7 @@ export function ActionForm({
 
   return (
     <form action={formAction} className={className}>
-      {state.error && (
-        <p role="alert" className="mb-4 flex items-start gap-1.5 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
-          <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <span>{state.error}</span>
-        </p>
-      )}
+      {state.error && <FormAlert tone="error" message={state.error} className="mb-4" />}
       {state.errors && Object.keys(state.errors).length > 0 && (
         <ul role="alert" className="mb-4 list-disc space-y-1 rounded-xl bg-destructive/10 p-3 pl-7 text-sm text-destructive">
           {Object.values(state.errors).flat().map((msg, i) => (
@@ -49,7 +45,7 @@ export function ActionForm({
           ))}
         </ul>
       )}
-      {state.success && <p role="status" className="mb-4 rounded-xl bg-success/10 p-3 text-sm text-success">Berhasil disimpan.</p>}
+      {state.success && <FormAlert tone="success" message="Berhasil disimpan." className="mb-4" />}
       {children}
       {sticky ? <StickyActionBar>{tombol}</StickyActionBar> : tombol}
     </form>

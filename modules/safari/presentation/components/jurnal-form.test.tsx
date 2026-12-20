@@ -141,6 +141,16 @@ describe('JurnalForm', () => {
     await act(async () => root.unmount())
   })
 
+  it('sticky action bar hadir dan tombol submit punya target 44px', async () => {
+    const { container, root } = await mount()
+    const bar = container.querySelector('[data-slot="sticky-action-bar"]')
+    expect(bar).toBeTruthy()
+    const submit = Array.from(container.querySelectorAll('button[type="submit"]')).find((b) => b.textContent?.includes('Kirim jurnal')) as HTMLButtonElement
+    expect(submit).toBeTruthy()
+    expect(submit.className).toContain('min-h-11')
+    await act(async () => root.unmount())
+  })
+
   it('ubah: grup B lengkap yang tertutup tetap mengirim nilai awal', async () => {
     const lengkap = {
       ...TERBAIK,
