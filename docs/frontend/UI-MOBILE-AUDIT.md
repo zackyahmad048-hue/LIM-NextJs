@@ -1,0 +1,60 @@
+# Audit UI Mobile — Fondasi (PR-A)
+
+Status: **audit + standar saja**. Tidak ada perubahan kode halaman di PR ini.
+Standar acuan: [`UI-MOBILE-STANDAR.md`](./UI-MOBILE-STANDAR.md).
+
+## Ruang lingkup & metode
+
+- Perangkat uji: **360×640** (Android kecil) dan **390×844** (iPhone 12–15), Chromium headless, viewport tanpa zoom.
+- Data: branch database sekali-pakai (salinan produksi) + fixture sintetis (7 delegasi, jurnal 3 hari, laporan I draf). Baris salinan yang tampil di layar sudah dianonimkan; tidak ada penulisan ke database produksi. Semua screenshot hanya memuat data sintetis (tanpa nama/email/no HP asli).
+- Halaman: beranda 7 peran (Owner, Sekretariat, Bidang Safari, PW, PC, Panitia, Delegasi), sidebar buka/tutup, form Buat Akun, form Delegasi, form Jurnal, tabel Delegasi, dialog detail jurnal & laporan.
+- Bukti: `docs/frontend/screenshots/before/*.png` (30 berkas, semua < 200 KB).
+
+## Angka ringkas
+
+| Ukuran | Hasil | Ambang standar |
+|---|---|---|
+| `text-xs` (12px) | **184** kemunculan | 0 — isi minimal 14px |
+| `text-[10px]` / `text-[11px]` | **3** / **6** kemunculan | 0 |
+| Berkas memuat teks < 14px | **76** berkas (dari `app/`, `modules/`, `components/`) | 0 |
+| `<table>` mentah di luar `components/ui/table` | **17** kemunculan / **15** berkas | 0 — wajib lewat `DataTable` |
+| Kontrol (`input`/`select`/`button`) tanpa penanda tinggi ≥ 40px | **236** | 0 — target 44×44 |
+| `px-3 py-2` (input ±40px) inline | **177** kemunculan | 0 — pakai kelas input bersama |
+| `checkbox`/`radio` tanpa ukuran eksplisit | **9** | 0 |
+| `components/ui/input` & `button` bawaan | `h-9` = **36px** | 44px di mobile |
+
+Catatan: `components/ui/input` sudah `text-base` (16px) di mobile — benar untuk mencegah zoom iOS, tapi tingginya 36px.
+
+## Temuan
+
+| # | Halaman | Masalah | Penyebab | Usulan |
+|---|---|---|---|---|
+| 1 | Sidebar (drawer) | Label menu tidak rata kiri; item tanpa anak terdorong ke kanan, grup rata kiri | `justify-between` pada `<Link>` nav yang punya 3 anak (ikon, label, chevron) | `justify-start` + chevron `ml-auto` |
+| 2 | Sidebar (drawer) | Baris submenu 40px, di bawah target | `min-h-10` pada varian rail | samakan `min-h-11` |
+| 3 | Beranda semua peran | Tinggi kartu KPI tidak sama dalam satu baris (label 1 vs 2 baris) | label panjang + grid 2 kolom tanpa tinggi minimum | pendekkan label, atau `min-h` seragam per baris |
+| 4 | Beranda semua peran | Konten terakhir menempel tepi bawah, tidak ada ruang untuk home indicator | belum ada padding `safe-area-inset-bottom` | padding bawah = `env(safe-area-inset-bottom)` |
+| 5 | Form Buat Akun / Delegasi / Jurnal | Tinggi input ±40px, target sentuh < 44px | kelas `px-3 py-2` inline, 177 tempat | satu kelas input bersama `min-h-11` |
+| 6 | Form Jurnal | Tombol "Kirim jurnal" menutup field terakhir saat digulir | bar aksi sticky tanpa padding bawah pada form | padding bawah form = tinggi bar + safe-area |
+| 7 | Form Jurnal | Placeholder tanggal `dd/mm/yyyy` (format Inggris) | `input[type=date]` native, tanpa petunjuk format | label/keterangan format Indonesia |
+| 8 | Tabel Delegasi | 4 filter (cari, panitia, jenis pondok, kelas) bertumpuk penuh-lebar, mendorong daftar ±4 layar ke bawah | filter dirender satu kolom tanpa pelipatan di mobile | ringkas jadi baris chip + panel "Filter" |
+| 9 | Tabel Delegasi | Tabel butuh gulir horizontal / kolom terpotong | `<table>` mentah di 15 berkas, di luar `DataTable` | migrasi ke `DataTable` (sudah punya mode kartu < md) |
+| 10 | Dialog detail jurnal | Baris aksi (Perbaiki + input alasan + Hapus) berdesakan; "Hapus" (destruktif) bersebelahan dengan aksi utama | `flex-wrap` satu baris, input alasan ikut sebaris | aksi bertumpuk penuh-lebar; destruktif dipisah |
+| 11 | Dialog detail jurnal & laporan | Footer aksi menutupi isi; tidak ada ruang aman bawah | footer `sticky bottom-0` tanpa `safe-area-inset-bottom` | tambah safe-area + `scroll-padding-bottom` |
+| 12 | Dialog detail jurnal & laporan | Label meta 12px | `dt` pakai `text-xs` | naikkan ke 14px |
+| 13 | Semua halaman | Teks 12px dipakai untuk label, badge, keterangan tabel | `text-xs` jadi default "kecil" | naikkan ke 14px sesuai standar |
+| 14 | Semua halaman beranda (360 & 390) | Konten mulai ±60px dari kiri sementara kanan ±15px — kolom tombol hamburger ikut memakan lebar konten | header beranda menaruh hamburger di dalam baris konten, bukan di bar navigasi sendiri | top bar tipis khusus mobile (hamburger + judul halaman), konten dengan padding kiri = kanan 16px |
+
+## Pemetaan ke PR berikutnya
+
+| PR | Temuan |
+|---|---|
+| B (komponen bersama + tes) | 5, 6, 10, 11, 12 — kelas input, sticky bar, dialog aksi, safe-area |
+| C (beranda + sidebar) | 1, 2, 3, 4, 14 |
+| D (form) | 5, 6, 7 |
+| E (tabel + dialog) | 8, 9, 10, 11, 13 |
+
+## Di luar cakupan
+
+- Bubble "N"/"Compiling…" di kiri-bawah adalah indikator dev Next.js, bukan UI aplikasi.
+- Halaman publik (beranda situs, Falak, Permohonan Guru Bantu) hanya dihitung statistik, belum diaudit visual.
+- Orientasi lanskap dan tablet belum diaudit.
