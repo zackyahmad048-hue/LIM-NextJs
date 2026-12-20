@@ -2,7 +2,7 @@
 
 ## 1. Registry pihak ketiga yang ditemukan (terverifikasi via Context7)
 **Motion Primitives** — `/ibelick/motion-primitives` (Context7)
-- Koleksi komponen animasi React dibangun dengan **Motion (framer-motion)** + Tailwind CSS.
+- Koleksi komponen animasi React dibangun dengan **Motion (`motion`)** + Tailwind CSS.
 - Dipasang via CLI-nya sendiri atau via **shadcn CLI dengan URL registry remote** (yang Anda minta).
 - Sumber: https://motion-primitives.com, https://github.com/ibelick/motion-primitives
 
@@ -33,24 +33,24 @@ bunx motion-primitives add <component-name>
 CLI otomatis mendeteksi paket manajer dari lock file.
 
 ## 3. Dependensi yang akan ditambahkan
-Motion Primitives mengandalkan `framer-motion` (sudah terpasang di proyek, ^12) dan Tailwind. Tidak perlu dependensi baru di `package.json` kecuali CLI Motion Primitifs jika dipasang global.
+Motion Primitives mengandalkan `motion` (sudah terpasang di proyek, ^12) dan Tailwind. Tidak perlu dependensi baru di `package.json` kecuali CLI Motion Primitifs jika dipasang global.
 
 ## 4. Status proyek (terverifikasi lokal via filesystem)
 - `components.json`: ada, Tailwind v4, `css: app/globals.css`, `"registries": {}` (belum ada registry pihak ketiga)
 - `app/globals.css`: impor `tailwindcss`, `tw-animate-css`, `shadcn/tailwind.css`; variabel oklch sudah didefinisikan
 - `components/ui/`: 22 komponen shadcn sudah terpasang
 - `lib/utils.ts`: `export { cn } from "cn"` tersedia
-- `framer-motion` ^12 dan `tw-animate-css` ^1.4.0 sudah di `dependencies`
+- `motion` ^12 dan `tw-animate-css` ^1.4.0 sudah di `dependencies`
 
 ## 5. Rekomendasi styling Tailwind (Tenang Modern)
-Gunakan token yang sudah ada di `app/globals.css` (oklch, `--primary`, `--muted`, dsb). Jangan buat `tailwind.config.ts` (dilarang AGENTS.md). Animasi via `framer-motion` (`motion.div`) atau utilitas `animate-*` dari `tw-animate-css`.
+Gunakan token yang sudah ada di `app/globals.css` (oklch, `--primary`, `--muted`, dsb). Jangan buat `tailwind.config.ts` (dilarang AGENTS.md). Animasi via `motion/react` (`motion.div`) atau utilitas `animate-*` dari `tw-animate-css`.
 
 Contoh komponen gabungan (Motion Primitives + shadcn util `cn`):
 
 ```tsx
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { cn } from '@/lib/utils'
 
 export function PanelAnimate({ className, children }: { className?: string; children: React.ReactNode }) {

@@ -144,8 +144,8 @@ Di < `md` filter tidak boleh menumpuk 4 baris penuh di atas daftar. Pakai `Filte
 
 ### 8.2 Motion (motion.dev)
 
-- **Status paket:** `motion` (impor `from "motion/react"`) sudah menggantikan `framer-motion` — dokumentasi resmi motion.dev menyebut "Motion for React (previously Framer Motion)" dengan instalasi `motion` dan impor `motion/react`. Repo masih memakai `framer-motion` ^12 di 27 berkas non-tes. Usulan: **PR migrasi kecil terpisah** — ganti dependency `framer-motion` → `motion` dan impor `"framer-motion"` → `"motion/react"` di 27 berkas, tanpa ubah perilaku; jangan campur dua paket.
-- Semua animasi lewat `components/motion/*` (`Reveal`, `RevealUp`, `SectionReveal`, `Stagger`, `PageFade`, `AnimatedText`, `VerifiedMark`) + `MotionProvider` dengan `reducedMotion="user"`. Tidak ada animasi langsung di halaman/kartu/grafik; impor `framer-motion`/`motion` di luar `components/motion/*` dipindah ke wrapper di PR-B/C/D.
+- **Status paket:** `motion` (impor `from "motion/react"`) sudah menggantikan `framer-motion` — dokumentasi resmi motion.dev menyebut "Motion for React (previously Framer Motion)" dengan instalasi `motion` dan impor `motion/react`. Dependency `framer-motion` ^12 sudah dimigrasi ke `motion` ^12 (`motion/react`) di 33 berkas tanpa ubah perilaku; jangan campur dua paket.
+- Semua animasi lewat `components/motion/*` (`Reveal`, `RevealUp`, `SectionReveal`, `Stagger`, `PageFade`, `AnimatedText`, `VerifiedMark`) + `MotionProvider` dengan `reducedMotion="user"`. Tidak ada animasi langsung di halaman/kartu/grafik; impor `motion/react` di luar `components/motion/*` dipindah ke wrapper di PR-B/C/D.
 - Aturan mobile: durasi **150–250 ms**; hanya `transform`/`opacity` (tanpa animasi `width`/`height`/`top`); stagger **maks 40 ms per item** dan **maks 8 item**; bottom sheet dan drawer memakai spring ringan; hormati `prefers-reduced-motion`.
 - Komponen motion baru yang dibutuhkan di PR-B (tanpa kode):
 
@@ -191,4 +191,4 @@ Nama + props. Yang berstatus "ada" dipakai apa adanya; yang "baru" dibuat di PR-
 - Input: radius **`rounded-xl`** (diselaraskan lewat edit minimal `components/ui/input`, bukan `rounded-3xl` pill).
 - Target 44px: **edit minimal `components/ui/button` & `components/ui/input`**; tanpa wrapper `FieldInput`.
 - Tabel: **ReUI DataGrid untuk semua** melalui `ReuiDataTable` (+ mode kartu < `md`); `DataTable` lama dipensiunkan.
-- Motion: usulkan migrasi terpisah `framer-motion` → `motion` (`motion/react`); semua animasi lewat `components/motion/*`; komponen baru `SheetTransition` dan `ListStagger`.
+- Motion: migrasi terpisah `framer-motion` → `motion` (`motion/react`) selesai; semua animasi lewat `components/motion/*`; komponen baru `SheetTransition` dan `ListStagger`.

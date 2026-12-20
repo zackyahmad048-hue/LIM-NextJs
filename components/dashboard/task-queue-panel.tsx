@@ -1,7 +1,7 @@
 // components/dashboard/task-queue-panel.tsx
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { FileText, BookOpenCheck, Megaphone, MapPinned } from "lucide-react";
 import { Button } from "@/components/ui/button";

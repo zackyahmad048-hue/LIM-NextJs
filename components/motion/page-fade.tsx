@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'motion/react'
 
 // Dipakai di app/(public)/template.tsx: transisi halaman slide dari kanan + overlay awal.
 export function PageFade({ children }: { children: React.ReactNode }) {

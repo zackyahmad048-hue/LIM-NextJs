@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, type Variants } from 'framer-motion'
+import { motion, type Variants } from 'motion/react'
 
 // Satu urutan masuk untuk hero: elemen naik sedikit dan muncul bergiliran, sekali saat halaman dimuat.
 const container: Variants = {

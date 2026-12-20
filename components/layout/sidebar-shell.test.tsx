@@ -6,10 +6,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 
 const nav = vi.hoisted(() => ({ pathname: '/dashboard' }))
 vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname, useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }))
-// jsdom tidak menjalankan animasi framer-motion (onAnimationComplete tidak
+// jsdom tidak menjalankan animasi Motion (onAnimationComplete tidak
 // pernah menyala), jadi tes memakai reduced motion: inert langsung dipasang.
-vi.mock('framer-motion', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('framer-motion')>()),
+vi.mock('motion/react', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('motion/react')>()),
   useReducedMotion: () => true,
 }))
 

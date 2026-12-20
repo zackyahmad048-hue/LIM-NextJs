@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 
 // Tanda centang yang tergambar sekali saat hasil verifikasi muncul — jawaban atas aksi pengguna.
 export function VerifiedMark() {
