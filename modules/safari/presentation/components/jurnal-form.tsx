@@ -7,13 +7,16 @@ import { YaTidakField } from '@/components/forms/ya-tidak-field'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Separator } from '@/components/ui/separator'
 import { FieldError } from '@/components/forms/action-form'
+import { StickyActionBar } from '@/components/forms/sticky-action-bar'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/forms/native-select'
+import { Textarea } from '@/components/ui/textarea'
 import { createJurnalAction } from '@/modules/safari/presentation/actions/create-jurnal.action'
 import { fixJurnalAction } from '@/modules/safari/presentation/actions/fix-jurnal.action'
 import { JURNAL_SECTIONS, type JurnalFieldDef } from '@/modules/safari/domain/jurnal-safari.fields'
 import type { ActionResult } from '@/types/api'
 import type { JurnalHarianSafariRecord } from '@/modules/safari/domain/delegasi-safari.repository'
-
-const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2 min-h-11 sm:min-h-0'
 
 /** Field ya/tidak jurnal, dari definisi field supaya ikut berubah bila definisi berubah. */
 const FIELD_YA_TIDAK = JURNAL_SECTIONS.flatMap((section) => section.fields).filter((field) => field.type === 'checkbox')
@@ -162,13 +165,13 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
   const totalTanyaB = GRUP_B.reduce((n, g) => n + g.fields.filter((f) => f.type === 'checkbox').length, 0)
 
   return (
-    <form ref={formRef} action={formAction} className="pb-24 sm:pb-0">
-      {state.error && <p role="alert" className="mb-4 rounded-md bg-destructive/10 p-2 text-sm text-destructive">{state.error}</p>}
-      {state.success && <p role="status" className="mb-4 rounded-md bg-success/10 p-2 text-sm text-success">Berhasil disimpan.</p>}
+    <form ref={formRef} action={formAction}>
+      {state.error && <p role="alert" className="mb-4 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">{state.error}</p>}
+      {state.success && <p role="status" className="mb-4 rounded-xl bg-success/10 p-3 text-sm text-success">Berhasil disimpan.</p>}
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-muted-foreground">{LEGEND_WAJIB}</p>
-        <p className="text-xs text-muted-foreground" aria-live="polite">
+        <p className="text-sm text-muted-foreground">{LEGEND_WAJIB}</p>
+        <p className="text-sm text-muted-foreground" aria-live="polite">
           Progres {progres.terisi} dari {progres.total} terisi
           {progres.sisaRincian > 0 ? `, ${progres.sisaRincian} rincian belum lengkap` : ''}
         </p>
@@ -181,12 +184,12 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
       {!isDelegasi && manager && !isEdit && (
         <div className="mb-6">
           <FormField label="Delegasi" name="delegasiId" required>
-            <select name="delegasiId" required className={inputClass} defaultValue="">
+            <NativeSelect id="delegasiId" name="delegasiId" required defaultValue="">
               <option value="" disabled>Pilih delegasi</option>
               {delegasiOptions?.map((o) => (
                 <option key={o.id} value={o.id}>{o.label}</option>
               ))}
-            </select>
+            </NativeSelect>
             <FieldError errors={errors} name="delegasiId" />
           </FormField>
         </div>
@@ -194,7 +197,8 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
       {!isEdit && (
         <div className="mb-6">
           <FormField label="Tanggal" name="tanggal" required>
-            <input name="tanggal" type="date" required defaultValue={getVal('tanggal')} className={inputClass} />
+            <Input id="tanggal" name="tanggal" type="date" required defaultValue={getVal('tanggal')} />
+            <p className="text-sm text-muted-foreground">Format tanggal mengikuti perangkat Anda.</p>
             <FieldError errors={errors} name="tanggal" />
           </FormField>
         </div>
@@ -202,7 +206,7 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
 
       <div className="space-y-6">
         <FormSection title="Kegiatan utama">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             {JURNAL_SECTIONS[0].fields.map((field) => renderField(field, { checkedState, getVal, setJawabanYaTidak, tandaiTerisi, shouldShow, errors }))}
           </div>
         </FormSection>
@@ -211,23 +215,23 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
 
         <section className="space-y-3" data-slot="form-section">
           <div className="flex items-baseline justify-between gap-3">
-            <h3 className="text-sm font-medium">Kegiatan lain</h3>
-            <p className="text-xs text-muted-foreground">Ya: {totalYaB}/{totalTanyaB}</p>
+            <h3 className="text-base font-semibold">Kegiatan lain</h3>
+            <p className="text-sm text-muted-foreground">Ya: {totalYaB}/{totalTanyaB}</p>
           </div>
           <Accordion multiple value={bukaB} onValueChange={(v) => setBukaB(v as string[])}>
             {GRUP_B.map((g) => {
               const status = statusGrup(g, checkedState, terisi, errors)
               return (
                 <AccordionItem key={g.id} value={g.id}>
-                  <AccordionTrigger>
+                  <AccordionTrigger className="min-h-11 py-3">
                     <span className="flex min-w-0 flex-1 items-center justify-between gap-3 pr-2">
                       <span>{g.label}</span>
-                      <span className={`shrink-0 text-xs font-normal ${status.nada}`}>{status.teks}</span>
+                      <span className={`shrink-0 text-sm font-normal ${status.nada}`}>{status.teks}</span>
                     </span>
                   </AccordionTrigger>
                   {/* keepMounted: panel tertutup tetap di DOM agar Ya/Tidak & teks di dalamnya ikut FormData. */}
                   <AccordionContent keepMounted>
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid gap-4 md:grid-cols-2">
                       {g.fields.map((field) => renderField(field, { checkedState, getVal, setJawabanYaTidak, tandaiTerisi, shouldShow, errors }))}
                     </div>
                   </AccordionContent>
@@ -246,15 +250,11 @@ export function JurnalForm({ mode, initial, isDelegasi = false, manager = false,
         </FormSection>
       </div>
 
-      <div className="sticky bottom-0 z-10 -mx-4 mt-6 border-t bg-background/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
-        <button
-          type="submit"
-          disabled={pending}
-          className="min-h-11 w-full rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50 sm:w-auto"
-        >
+      <StickyActionBar>
+        <Button type="submit" disabled={pending} className="w-full md:w-auto">
           {pending ? 'Menyimpan…' : isEdit ? 'Simpan Perbaikan' : 'Kirim jurnal'}
-        </button>
-      </div>
+        </Button>
+      </StickyActionBar>
     </form>
   )
 }
@@ -286,33 +286,31 @@ function renderField(field: JurnalFieldDef, ctx: Ctx) {
   return (
     <FormField key={field.name} label={field.label} name={field.name} required={field.required}>
       {field.type === 'textarea' ? (
-        <textarea
+        <Textarea
           id={field.name}
           name={field.name}
           required={field.required}
           defaultValue={ctx.getVal(field.name)}
-          rows={field.rows ?? 2}
-          className={inputClass}
+          rows={Math.max(3, field.rows ?? 3)}
           onChange={(e) => ctx.tandaiTerisi(field.name, e.target.value)}
         />
       ) : field.type === 'number' ? (
-        <input
+        <Input
           id={field.name}
           name={field.name}
           type="number"
+          inputMode="numeric"
           required={field.required}
           min={field.min ?? 0}
           defaultValue={ctx.getVal(field.name)}
-          className={inputClass}
           onChange={(e) => ctx.tandaiTerisi(field.name, e.target.value)}
         />
       ) : (
-        <input
+        <Input
           id={field.name}
           name={field.name}
           required={field.required}
           defaultValue={ctx.getVal(field.name)}
-          className={inputClass}
           onChange={(e) => ctx.tandaiTerisi(field.name, e.target.value)}
         />
       )}

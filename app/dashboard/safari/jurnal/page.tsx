@@ -3,6 +3,10 @@ import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
 import { withModuleGuard, getSession } from '@/lib/auth'
 import { isOwner, isPanitiaManager } from '@/modules/authorization/domain/permissions'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/forms/native-select'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import {
   listJurnalSafari,
   parseFilterJurnal,
@@ -33,7 +37,6 @@ import {
 
 export const instant = false
 
-const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
 
 function TabBar({ tab, isDelegasi }: { tab: TabJurnal; isDelegasi: boolean }) {
   return (
@@ -181,7 +184,7 @@ export default async function SafariJurnalPage({
               manager={manager}
               delegasiOptions={delegasiOptions}
             />
-            <p className="text-xs text-muted-foreground">Jurnal langsung terkirim dan tidak dapat diubah delegasi setelah tersimpan.</p>
+            <p className="text-sm text-muted-foreground">Jurnal langsung terkirim dan tidak dapat diubah delegasi setelah tersimpan.</p>
           </>
         )}
       </section>
@@ -202,38 +205,38 @@ export default async function SafariJurnalPage({
 
       <section className="space-y-3">
         <h2 className="font-medium">Isian Jurnal ({data.list.total})</h2>
-        <form method="get" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <form method="get" className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
           {/* Tab ikut terkirim supaya filter tidak melontarkan pengguna keluar dari tabnya. */}
           <input type="hidden" name="tab" value={tab} />
-          <label className="text-xs text-muted-foreground">
-            Dari tanggal
-            <input type="date" name="dari" defaultValue={params.dari ?? ''} className={inputClass} />
+          <label className="space-y-1.5 text-sm">
+            <span className="block font-medium">Dari tanggal</span>
+            <Input type="date" name="dari" defaultValue={params.dari ?? ''} />
           </label>
-          <label className="text-xs text-muted-foreground">
-            Sampai tanggal
-            <input type="date" name="sampai" defaultValue={params.sampai ?? ''} className={inputClass} />
+          <label className="space-y-1.5 text-sm">
+            <span className="block font-medium">Sampai tanggal</span>
+            <Input type="date" name="sampai" defaultValue={params.sampai ?? ''} />
           </label>
-          <label className="text-xs text-muted-foreground">
-            Delegasi
-            <select name="delegasi" defaultValue={params.delegasi ?? ''} className={inputClass}>
+          <label className="space-y-1.5 text-sm">
+            <span className="block font-medium">Delegasi</span>
+            <NativeSelect name="delegasi" defaultValue={params.delegasi ?? ''}>
               <option value="">Semua delegasi</option>
               {delegasiOptions.map((o) => (
                 <option key={o.id} value={o.id}>{o.label}</option>
               ))}
-            </select>
+            </NativeSelect>
           </label>
-          <label className="text-xs text-muted-foreground">
-            Panitia
-            <select name="panitia" defaultValue={params.panitia ?? ''} className={inputClass}>
+          <label className="space-y-1.5 text-sm">
+            <span className="block font-medium">Panitia</span>
+            <NativeSelect name="panitia" defaultValue={params.panitia ?? ''}>
               <option value="">Semua panitia</option>
               {pilihanPanitia.map((o) => (
                 <option key={o.id} value={o.id}>{o.label}</option>
               ))}
-            </select>
+            </NativeSelect>
           </label>
-          <div className="flex items-end gap-2">
-            <button type="submit" className="rounded-md border px-3 py-2 text-sm hover:bg-muted">Filter</button>
-            <Link href={`/dashboard/safari/jurnal?tab=${tab}`} className="rounded-md px-3 py-2 text-sm text-primary hover:bg-muted">Reset</Link>
+          <div className="flex flex-col gap-2 md:flex-row md:items-end">
+            <Button type="submit" variant="outline" className="w-full md:w-auto">Filter</Button>
+            <Link href={`/dashboard/safari/jurnal?tab=${tab}`} className={cn(buttonVariants({ variant: 'ghost' }), 'w-full md:w-auto')}>Reset</Link>
           </div>
         </form>
 
@@ -242,9 +245,9 @@ export default async function SafariJurnalPage({
             rows={rows}
             aksi={(row) => (
               <span className="inline-flex items-center gap-2">
-                <Link href={hrefJurnal({ jurnal: row.id })} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Lihat</Link>
+                <Link href={hrefJurnal({ jurnal: row.id })} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">Lihat</Link>
                 {manager && (
-                  <Link href={hrefJurnal({ edit: row.id })} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Perbaiki</Link>
+                  <Link href={hrefJurnal({ edit: row.id })} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">Perbaiki</Link>
                 )}
                 {canDelete && <JurnalDeleteForm jurnalId={row.id} />}
               </span>
@@ -284,7 +287,7 @@ export default async function SafariJurnalPage({
       {tab === 'roster' ? (
       <section className="space-y-3">
         <h2 className="font-medium">Roster Pengisian Jurnal</h2>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Kolom = tanggal jurnal Ramadan yang sah. Sel &ldquo;Sudah&rdquo; membuka jurnal.
         </p>
         {data.roster.length === 0 ? (
