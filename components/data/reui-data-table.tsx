@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import {
+  flexRender,
   useTable,
   type ColumnDef,
   type ColumnVisibilityState,
@@ -65,13 +66,36 @@ export function ReuiDataTable<TData extends RowData>({
           <DataGridColumnVisibility table={table} trigger={<Button variant="outline">Kolom</Button>} />
         </div>
 
-        <Card className="overflow-hidden p-0">
+        <Card className="hidden overflow-hidden p-0 md:block">
           <DataGridContainer className="[&_[data-slot=scroll-area-content]]:pb-3">
             <DataGridScrollArea>
               <DataGridTable />
             </DataGridScrollArea>
           </DataGridContainer>
         </Card>
+
+        {/* <md: satu baris = satu kartu, tanpa gulir horizontal (UI-MOBILE-STANDAR §7.4). */}
+        <ul data-slot="reui-data-table-cards" className="space-y-3 md:hidden">
+          {table.getRowModel().rows.map((row) => (
+            <li key={row.id} className="rounded-xl border border-border bg-card p-4 shadow-sm">
+              <dl className="space-y-2">
+                {row.getVisibleCells().map((cell) => {
+                  const header = cell.column.columnDef.header
+                  return (
+                    <div key={cell.id} className="grid grid-cols-3 gap-2">
+                      <dt className="text-sm text-muted-foreground">
+                        {typeof header === 'string' ? header : cell.column.id}
+                      </dt>
+                      <dd className="col-span-2 text-sm break-words">
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </dd>
+                    </div>
+                  )
+                })}
+              </dl>
+            </li>
+          ))}
+        </ul>
 
         <DataGridPagination
           sizes={[10, 20, 50]}
