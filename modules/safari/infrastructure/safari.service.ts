@@ -7,7 +7,6 @@ import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { validasiTanggalRamadanCepat } from '@/modules/safari/domain/ramadan-validation'
 import { createDelegasiBasecampSchema } from '@/modules/safari/domain/delegasi-basecamp.schema'
 import { getTenantContext } from '@/lib/tenant-context'
-import { gabungWilayahScope, type WilayahScope, type WilayahScopeKind } from '@/modules/safari/infrastructure/wilayah-scope'
 
 export type SafariActor = AuthzSubject & { ipAddress?: string; name?: string }
 
@@ -21,38 +20,8 @@ function unitIdOf(actor: SafariActor) {
   return actor.organisasiId ?? getTenantContext()?.unitId ?? undefined
 }
 
-// Scope wilayah untuk PW/PC/PANITIA: provinsi/kabupaten dari titik unit-nya.
-// Digabung sebagai AND (tidak menimpa filter pemanggil); fail-closed bila
-// unit tidak punya titik sama sekali.
-const ROLE_WILAYAH = new Set(['PW', 'PC', 'PANITIA_SAFARI_DAERAH'])
-
-async function wilayahScopeOf(actor: SafariActor): Promise<WilayahScope | null> {
-  const unitId = unitIdOf(actor)
-  if (!ROLE_WILAYAH.has(actor.role) || !unitId) return null
-
-  const [mukimWilayah, dakwahWilayah] = await Promise.all([
-    prisma.titikMukim.findMany({
-      where: { unitId },
-      select: { provinsi: true, kabupaten: true },
-      distinct: ['provinsi', 'kabupaten'],
-    }),
-    prisma.titikDakwah.findMany({
-      where: { unitId },
-      select: { provinsi: true, kabupaten: true },
-      distinct: ['provinsi', 'kabupaten'],
-    }),
-  ])
-
-  return {
-    provinsiList: [...new Set([...mukimWilayah.map(w => w.provinsi), ...dakwahWilayah.map(w => w.provinsi)])],
-    kabupatenList: [...new Set([...mukimWilayah.map(w => w.kabupaten), ...dakwahWilayah.map(w => w.kabupaten)])],
-  }
-}
-
-async function withWilayahScope<T extends object>(actor: SafariActor, where: T, kind: WilayahScopeKind): Promise<T> {
-  const scope = await wilayahScopeOf(actor)
-  return scope ? gabungWilayahScope(where, scope, kind) : where
-}
+// ADR-021: scope provinsi/kabupaten (wilayahScopeOf) dihapus bersama tabel
+// TitikMukim/TitikDakwah. RLS tenant/unit tetap fail-closed di level database.
 
 // ============================================
 // DELEGASI
@@ -64,7 +33,7 @@ export async function listDelegasi(input: { page: number; limit: number; userId?
   if (actor.role === 'DELEGASI_SAFARI_DAERAH') where.userId = actor.userId
 
   // Scope filtering for PW/PC/PANITIA_SAFARI_DAERAH by wilayah
-  const scopedWhere = await withWilayahScope(actor, where, 'delegasi')
+  const scopedWhere = where
 
   const [items, total] = await Promise.all([
     prisma.delegasiSafari.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
@@ -107,7 +76,7 @@ export async function listJurnal(input: { page: number; limit: number; delegasiI
   }
 
   // Scope filtering for PW/PC/PANITIA_SAFARI_DAERAH by wilayah
-  const scopedWhere = await withWilayahScope(actor, where, 'delegasiRelasi')
+  const scopedWhere = where
 
   const [items, total] = await Promise.all([
     prisma.jurnalHarianSafari.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { tanggal: 'desc' } }),
@@ -182,7 +151,7 @@ export async function listLaporanSidak(input: { page: number; limit: number; del
   if (input.delegasiId) where.delegasiId = input.delegasiId
 
   // Scope filtering for PW/PC by wilayah
-  const scopedWhere = await withWilayahScope(actor, where, 'delegasiRelasi')
+  const scopedWhere = where
 
   const [items, total] = await Promise.all([
     prisma.laporanSidak.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
@@ -288,7 +257,7 @@ export async function listBasecamp(input: { page: number; limit: number; provins
   const where: Prisma.BasecampWhereInput = {}
   if (input.provinsi) where.provinsi = { contains: input.provinsi, mode: 'insensitive' }
   if (input.kabupaten) where.kabupaten = { contains: input.kabupaten, mode: 'insensitive' }
-  const scopedWhere = await withWilayahScope(actor, where, 'direct')
+  const scopedWhere = where
   const [items, total] = await Promise.all([
     prisma.basecamp.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
     prisma.basecamp.count({ where: scopedWhere }),

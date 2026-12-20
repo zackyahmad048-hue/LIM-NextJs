@@ -154,16 +154,6 @@ export type MatrixPengaturan = $Result.DefaultSelection<Prisma.$MatrixPengaturan
  */
 export type FlowPengaturan = $Result.DefaultSelection<Prisma.$FlowPengaturanPayload>
 /**
- * Model TitikMukim
- * 
- */
-export type TitikMukim = $Result.DefaultSelection<Prisma.$TitikMukimPayload>
-/**
- * Model TitikDakwah
- * 
- */
-export type TitikDakwah = $Result.DefaultSelection<Prisma.$TitikDakwahPayload>
-/**
  * Model DelegasiSafari
  * 
  */
@@ -203,16 +193,6 @@ export type LaporanSafariIV = $Result.DefaultSelection<Prisma.$LaporanSafariIVPa
  * 
  */
 export type LaporanSafariV = $Result.DefaultSelection<Prisma.$LaporanSafariVPayload>
-/**
- * Model Mediator
- * 
- */
-export type Mediator = $Result.DefaultSelection<Prisma.$MediatorPayload>
-/**
- * Model DelegasiMediator
- * 
- */
-export type DelegasiMediator = $Result.DefaultSelection<Prisma.$DelegasiMediatorPayload>
 /**
  * Model Basecamp
  * 
@@ -628,23 +608,6 @@ export const StatusPenugasanPesantren: {
 export type StatusPenugasanPesantren = (typeof StatusPenugasanPesantren)[keyof typeof StatusPenugasanPesantren]
 
 
-export const JenisMediator: {
-  PENGHUBUNG: 'PENGHUBUNG',
-  PENGANTAR: 'PENGANTAR',
-  PENGELOL: 'PENGELOL'
-};
-
-export type JenisMediator = (typeof JenisMediator)[keyof typeof JenisMediator]
-
-
-export const StatusMediator: {
-  AKTIF: 'AKTIF',
-  TIDAK_AKTIF: 'TIDAK_AKTIF'
-};
-
-export type StatusMediator = (typeof StatusMediator)[keyof typeof StatusMediator]
-
-
 export const StatusBasecamp: {
   AKTIF: 'AKTIF',
   TIDAK_AKTIF: 'TIDAK_AKTIF',
@@ -661,16 +624,6 @@ export const KategoriDelegasi: {
 };
 
 export type KategoriDelegasi = (typeof KategoriDelegasi)[keyof typeof KategoriDelegasi]
-
-
-export const TipeDakwah: {
-  MASJID: 'MASJID',
-  MUSHOLA: 'MUSHOLA',
-  LANGGAR: 'LANGGAR',
-  LAINNYA: 'LAINNYA'
-};
-
-export type TipeDakwah = (typeof TipeDakwah)[keyof typeof TipeDakwah]
 
 
 export const StatusLaporanSafari: {
@@ -871,14 +824,6 @@ export type StatusPenugasanPesantren = $Enums.StatusPenugasanPesantren
 
 export const StatusPenugasanPesantren: typeof $Enums.StatusPenugasanPesantren
 
-export type JenisMediator = $Enums.JenisMediator
-
-export const JenisMediator: typeof $Enums.JenisMediator
-
-export type StatusMediator = $Enums.StatusMediator
-
-export const StatusMediator: typeof $Enums.StatusMediator
-
 export type StatusBasecamp = $Enums.StatusBasecamp
 
 export const StatusBasecamp: typeof $Enums.StatusBasecamp
@@ -886,10 +831,6 @@ export const StatusBasecamp: typeof $Enums.StatusBasecamp
 export type KategoriDelegasi = $Enums.KategoriDelegasi
 
 export const KategoriDelegasi: typeof $Enums.KategoriDelegasi
-
-export type TipeDakwah = $Enums.TipeDakwah
-
-export const TipeDakwah: typeof $Enums.TipeDakwah
 
 export type StatusLaporanSafari = $Enums.StatusLaporanSafari
 
@@ -1326,26 +1267,6 @@ export class PrismaClient<
   get flowPengaturan(): Prisma.FlowPengaturanDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.titikMukim`: Exposes CRUD operations for the **TitikMukim** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more TitikMukims
-    * const titikMukims = await prisma.titikMukim.findMany()
-    * ```
-    */
-  get titikMukim(): Prisma.TitikMukimDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.titikDakwah`: Exposes CRUD operations for the **TitikDakwah** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more TitikDakwahs
-    * const titikDakwahs = await prisma.titikDakwah.findMany()
-    * ```
-    */
-  get titikDakwah(): Prisma.TitikDakwahDelegate<ExtArgs, ClientOptions>;
-
-  /**
    * `prisma.delegasiSafari`: Exposes CRUD operations for the **DelegasiSafari** model.
     * Example usage:
     * ```ts
@@ -1424,26 +1345,6 @@ export class PrismaClient<
     * ```
     */
   get laporanSafariV(): Prisma.LaporanSafariVDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.mediator`: Exposes CRUD operations for the **Mediator** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more Mediators
-    * const mediators = await prisma.mediator.findMany()
-    * ```
-    */
-  get mediator(): Prisma.MediatorDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.delegasiMediator`: Exposes CRUD operations for the **DelegasiMediator** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more DelegasiMediators
-    * const delegasiMediators = await prisma.delegasiMediator.findMany()
-    * ```
-    */
-  get delegasiMediator(): Prisma.DelegasiMediatorDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.basecamp`: Exposes CRUD operations for the **Basecamp** model.
@@ -2133,8 +2034,6 @@ export namespace Prisma {
     AuditLog: 'AuditLog',
     MatrixPengaturan: 'MatrixPengaturan',
     FlowPengaturan: 'FlowPengaturan',
-    TitikMukim: 'TitikMukim',
-    TitikDakwah: 'TitikDakwah',
     DelegasiSafari: 'DelegasiSafari',
     JurnalHarianSafari: 'JurnalHarianSafari',
     LaporanSidak: 'LaporanSidak',
@@ -2143,8 +2042,6 @@ export namespace Prisma {
     LaporanSafariIII: 'LaporanSafariIII',
     LaporanSafariIV: 'LaporanSafariIV',
     LaporanSafariV: 'LaporanSafariV',
-    Mediator: 'Mediator',
-    DelegasiMediator: 'DelegasiMediator',
     Basecamp: 'Basecamp',
     DelegasiBasecamp: 'DelegasiBasecamp',
     PanitiaSafariDaerah: 'PanitiaSafariDaerah',
@@ -2185,7 +2082,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "periodeKhidmat" | "unitOrganisasi" | "organizationalAccount" | "guruBantuProfile" | "riwayatAkademik" | "lembaga" | "penugasan" | "laporanMingguan" | "absensiHarian" | "detailKitab" | "evaluasiKasus" | "evaluasiInduk" | "permohonanGuruBantu" | "letterPeriod" | "letterNumberCounter" | "letter" | "letterLog" | "articleCategory" | "article" | "falakConfig" | "jadwalShalat" | "penetapanAwalBulan" | "auditLog" | "matrixPengaturan" | "flowPengaturan" | "titikMukim" | "titikDakwah" | "delegasiSafari" | "jurnalHarianSafari" | "laporanSidak" | "laporanSafariI" | "laporanSafariII" | "laporanSafariIII" | "laporanSafariIV" | "laporanSafariV" | "mediator" | "delegasiMediator" | "basecamp" | "delegasiBasecamp" | "panitiaSafariDaerah" | "userPanitia" | "sekolahMitra" | "bankMateri" | "pilihanMateriSekolah" | "penugasanPesantren" | "laporanHarianPengajar" | "laporanHarianKoordinator" | "umpanBalikPusat" | "umpanBalikPeserta" | "kontenDakwah" | "pendaftaranEvent" | "daerahBinaan" | "laporanBulananBinaan" | "tahunAjaran" | "riwayatPermohonan" | "riwayatGuruBantu" | "verification" | "apikey" | "twoFactor"
+      modelProps: "user" | "session" | "account" | "periodeKhidmat" | "unitOrganisasi" | "organizationalAccount" | "guruBantuProfile" | "riwayatAkademik" | "lembaga" | "penugasan" | "laporanMingguan" | "absensiHarian" | "detailKitab" | "evaluasiKasus" | "evaluasiInduk" | "permohonanGuruBantu" | "letterPeriod" | "letterNumberCounter" | "letter" | "letterLog" | "articleCategory" | "article" | "falakConfig" | "jadwalShalat" | "penetapanAwalBulan" | "auditLog" | "matrixPengaturan" | "flowPengaturan" | "delegasiSafari" | "jurnalHarianSafari" | "laporanSidak" | "laporanSafariI" | "laporanSafariII" | "laporanSafariIII" | "laporanSafariIV" | "laporanSafariV" | "basecamp" | "delegasiBasecamp" | "panitiaSafariDaerah" | "userPanitia" | "sekolahMitra" | "bankMateri" | "pilihanMateriSekolah" | "penugasanPesantren" | "laporanHarianPengajar" | "laporanHarianKoordinator" | "umpanBalikPusat" | "umpanBalikPeserta" | "kontenDakwah" | "pendaftaranEvent" | "daerahBinaan" | "laporanBulananBinaan" | "tahunAjaran" | "riwayatPermohonan" | "riwayatGuruBantu" | "verification" | "apikey" | "twoFactor"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4261,154 +4158,6 @@ export namespace Prisma {
           }
         }
       }
-      TitikMukim: {
-        payload: Prisma.$TitikMukimPayload<ExtArgs>
-        fields: Prisma.TitikMukimFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.TitikMukimFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikMukimPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.TitikMukimFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikMukimPayload>
-          }
-          findFirst: {
-            args: Prisma.TitikMukimFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikMukimPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.TitikMukimFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikMukimPayload>
-          }
-          findMany: {
-            args: Prisma.TitikMukimFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikMukimPayload>[]
-          }
-          create: {
-            args: Prisma.TitikMukimCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikMukimPayload>
-          }
-          createMany: {
-            args: Prisma.TitikMukimCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.TitikMukimCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikMukimPayload>[]
-          }
-          delete: {
-            args: Prisma.TitikMukimDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikMukimPayload>
-          }
-          update: {
-            args: Prisma.TitikMukimUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikMukimPayload>
-          }
-          deleteMany: {
-            args: Prisma.TitikMukimDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.TitikMukimUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.TitikMukimUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikMukimPayload>[]
-          }
-          upsert: {
-            args: Prisma.TitikMukimUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikMukimPayload>
-          }
-          aggregate: {
-            args: Prisma.TitikMukimAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateTitikMukim>
-          }
-          groupBy: {
-            args: Prisma.TitikMukimGroupByArgs<ExtArgs>
-            result: $Utils.Optional<TitikMukimGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.TitikMukimCountArgs<ExtArgs>
-            result: $Utils.Optional<TitikMukimCountAggregateOutputType> | number
-          }
-        }
-      }
-      TitikDakwah: {
-        payload: Prisma.$TitikDakwahPayload<ExtArgs>
-        fields: Prisma.TitikDakwahFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.TitikDakwahFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikDakwahPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.TitikDakwahFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikDakwahPayload>
-          }
-          findFirst: {
-            args: Prisma.TitikDakwahFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikDakwahPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.TitikDakwahFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikDakwahPayload>
-          }
-          findMany: {
-            args: Prisma.TitikDakwahFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikDakwahPayload>[]
-          }
-          create: {
-            args: Prisma.TitikDakwahCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikDakwahPayload>
-          }
-          createMany: {
-            args: Prisma.TitikDakwahCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.TitikDakwahCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikDakwahPayload>[]
-          }
-          delete: {
-            args: Prisma.TitikDakwahDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikDakwahPayload>
-          }
-          update: {
-            args: Prisma.TitikDakwahUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikDakwahPayload>
-          }
-          deleteMany: {
-            args: Prisma.TitikDakwahDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.TitikDakwahUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.TitikDakwahUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikDakwahPayload>[]
-          }
-          upsert: {
-            args: Prisma.TitikDakwahUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TitikDakwahPayload>
-          }
-          aggregate: {
-            args: Prisma.TitikDakwahAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateTitikDakwah>
-          }
-          groupBy: {
-            args: Prisma.TitikDakwahGroupByArgs<ExtArgs>
-            result: $Utils.Optional<TitikDakwahGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.TitikDakwahCountArgs<ExtArgs>
-            result: $Utils.Optional<TitikDakwahCountAggregateOutputType> | number
-          }
-        }
-      }
       DelegasiSafari: {
         payload: Prisma.$DelegasiSafariPayload<ExtArgs>
         fields: Prisma.DelegasiSafariFieldRefs
@@ -4998,154 +4747,6 @@ export namespace Prisma {
           count: {
             args: Prisma.LaporanSafariVCountArgs<ExtArgs>
             result: $Utils.Optional<LaporanSafariVCountAggregateOutputType> | number
-          }
-        }
-      }
-      Mediator: {
-        payload: Prisma.$MediatorPayload<ExtArgs>
-        fields: Prisma.MediatorFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.MediatorFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$MediatorPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.MediatorFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$MediatorPayload>
-          }
-          findFirst: {
-            args: Prisma.MediatorFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$MediatorPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.MediatorFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$MediatorPayload>
-          }
-          findMany: {
-            args: Prisma.MediatorFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$MediatorPayload>[]
-          }
-          create: {
-            args: Prisma.MediatorCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$MediatorPayload>
-          }
-          createMany: {
-            args: Prisma.MediatorCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.MediatorCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$MediatorPayload>[]
-          }
-          delete: {
-            args: Prisma.MediatorDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$MediatorPayload>
-          }
-          update: {
-            args: Prisma.MediatorUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$MediatorPayload>
-          }
-          deleteMany: {
-            args: Prisma.MediatorDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.MediatorUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.MediatorUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$MediatorPayload>[]
-          }
-          upsert: {
-            args: Prisma.MediatorUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$MediatorPayload>
-          }
-          aggregate: {
-            args: Prisma.MediatorAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateMediator>
-          }
-          groupBy: {
-            args: Prisma.MediatorGroupByArgs<ExtArgs>
-            result: $Utils.Optional<MediatorGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.MediatorCountArgs<ExtArgs>
-            result: $Utils.Optional<MediatorCountAggregateOutputType> | number
-          }
-        }
-      }
-      DelegasiMediator: {
-        payload: Prisma.$DelegasiMediatorPayload<ExtArgs>
-        fields: Prisma.DelegasiMediatorFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.DelegasiMediatorFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DelegasiMediatorPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.DelegasiMediatorFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DelegasiMediatorPayload>
-          }
-          findFirst: {
-            args: Prisma.DelegasiMediatorFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DelegasiMediatorPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.DelegasiMediatorFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DelegasiMediatorPayload>
-          }
-          findMany: {
-            args: Prisma.DelegasiMediatorFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DelegasiMediatorPayload>[]
-          }
-          create: {
-            args: Prisma.DelegasiMediatorCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DelegasiMediatorPayload>
-          }
-          createMany: {
-            args: Prisma.DelegasiMediatorCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.DelegasiMediatorCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DelegasiMediatorPayload>[]
-          }
-          delete: {
-            args: Prisma.DelegasiMediatorDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DelegasiMediatorPayload>
-          }
-          update: {
-            args: Prisma.DelegasiMediatorUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DelegasiMediatorPayload>
-          }
-          deleteMany: {
-            args: Prisma.DelegasiMediatorDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.DelegasiMediatorUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.DelegasiMediatorUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DelegasiMediatorPayload>[]
-          }
-          upsert: {
-            args: Prisma.DelegasiMediatorUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DelegasiMediatorPayload>
-          }
-          aggregate: {
-            args: Prisma.DelegasiMediatorAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateDelegasiMediator>
-          }
-          groupBy: {
-            args: Prisma.DelegasiMediatorGroupByArgs<ExtArgs>
-            result: $Utils.Optional<DelegasiMediatorGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.DelegasiMediatorCountArgs<ExtArgs>
-            result: $Utils.Optional<DelegasiMediatorCountAggregateOutputType> | number
           }
         }
       }
@@ -6901,8 +6502,6 @@ export namespace Prisma {
     auditLog?: AuditLogOmit
     matrixPengaturan?: MatrixPengaturanOmit
     flowPengaturan?: FlowPengaturanOmit
-    titikMukim?: TitikMukimOmit
-    titikDakwah?: TitikDakwahOmit
     delegasiSafari?: DelegasiSafariOmit
     jurnalHarianSafari?: JurnalHarianSafariOmit
     laporanSidak?: LaporanSidakOmit
@@ -6911,8 +6510,6 @@ export namespace Prisma {
     laporanSafariIII?: LaporanSafariIIIOmit
     laporanSafariIV?: LaporanSafariIVOmit
     laporanSafariV?: LaporanSafariVOmit
-    mediator?: MediatorOmit
-    delegasiMediator?: DelegasiMediatorOmit
     basecamp?: BasecampOmit
     delegasiBasecamp?: DelegasiBasecampOmit
     panitiaSafariDaerah?: PanitiaSafariDaerahOmit
@@ -7454,8 +7051,6 @@ export namespace Prisma {
     permohonanGuruBantu: number
     evaluasiKasus: number
     evaluasiInduk: number
-    titikMukim: number
-    titikDakwah: number
     delegasiSafari: number
     sekolahMitra: number
     penugasanPesantren: number
@@ -7479,8 +7074,6 @@ export namespace Prisma {
     permohonanGuruBantu?: boolean | UnitOrganisasiCountOutputTypeCountPermohonanGuruBantuArgs
     evaluasiKasus?: boolean | UnitOrganisasiCountOutputTypeCountEvaluasiKasusArgs
     evaluasiInduk?: boolean | UnitOrganisasiCountOutputTypeCountEvaluasiIndukArgs
-    titikMukim?: boolean | UnitOrganisasiCountOutputTypeCountTitikMukimArgs
-    titikDakwah?: boolean | UnitOrganisasiCountOutputTypeCountTitikDakwahArgs
     delegasiSafari?: boolean | UnitOrganisasiCountOutputTypeCountDelegasiSafariArgs
     sekolahMitra?: boolean | UnitOrganisasiCountOutputTypeCountSekolahMitraArgs
     penugasanPesantren?: boolean | UnitOrganisasiCountOutputTypeCountPenugasanPesantrenArgs
@@ -7560,20 +7153,6 @@ export namespace Prisma {
    */
   export type UnitOrganisasiCountOutputTypeCountEvaluasiIndukArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EvaluasiIndukWhereInput
-  }
-
-  /**
-   * UnitOrganisasiCountOutputType without action
-   */
-  export type UnitOrganisasiCountOutputTypeCountTitikMukimArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: TitikMukimWhereInput
-  }
-
-  /**
-   * UnitOrganisasiCountOutputType without action
-   */
-  export type UnitOrganisasiCountOutputTypeCountTitikDakwahArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: TitikDakwahWhereInput
   }
 
   /**
@@ -8031,91 +7610,18 @@ export namespace Prisma {
 
 
   /**
-   * Count Type TitikMukimCountOutputType
-   */
-
-  export type TitikMukimCountOutputType = {
-    delegasi: number
-    titikDakwah: number
-  }
-
-  export type TitikMukimCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    delegasi?: boolean | TitikMukimCountOutputTypeCountDelegasiArgs
-    titikDakwah?: boolean | TitikMukimCountOutputTypeCountTitikDakwahArgs
-  }
-
-  // Custom InputTypes
-  /**
-   * TitikMukimCountOutputType without action
-   */
-  export type TitikMukimCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukimCountOutputType
-     */
-    select?: TitikMukimCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * TitikMukimCountOutputType without action
-   */
-  export type TitikMukimCountOutputTypeCountDelegasiArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: DelegasiSafariWhereInput
-  }
-
-  /**
-   * TitikMukimCountOutputType without action
-   */
-  export type TitikMukimCountOutputTypeCountTitikDakwahArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: TitikDakwahWhereInput
-  }
-
-
-  /**
-   * Count Type TitikDakwahCountOutputType
-   */
-
-  export type TitikDakwahCountOutputType = {
-    delegasi: number
-  }
-
-  export type TitikDakwahCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    delegasi?: boolean | TitikDakwahCountOutputTypeCountDelegasiArgs
-  }
-
-  // Custom InputTypes
-  /**
-   * TitikDakwahCountOutputType without action
-   */
-  export type TitikDakwahCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwahCountOutputType
-     */
-    select?: TitikDakwahCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * TitikDakwahCountOutputType without action
-   */
-  export type TitikDakwahCountOutputTypeCountDelegasiArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: DelegasiSafariWhereInput
-  }
-
-
-  /**
    * Count Type DelegasiSafariCountOutputType
    */
 
   export type DelegasiSafariCountOutputType = {
     jurnalHarian: number
     laporanSidak: number
-    mediatorLinks: number
     basecampLinks: number
   }
 
   export type DelegasiSafariCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     jurnalHarian?: boolean | DelegasiSafariCountOutputTypeCountJurnalHarianArgs
     laporanSidak?: boolean | DelegasiSafariCountOutputTypeCountLaporanSidakArgs
-    mediatorLinks?: boolean | DelegasiSafariCountOutputTypeCountMediatorLinksArgs
     basecampLinks?: boolean | DelegasiSafariCountOutputTypeCountBasecampLinksArgs
   }
 
@@ -8147,46 +7653,8 @@ export namespace Prisma {
   /**
    * DelegasiSafariCountOutputType without action
    */
-  export type DelegasiSafariCountOutputTypeCountMediatorLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: DelegasiMediatorWhereInput
-  }
-
-  /**
-   * DelegasiSafariCountOutputType without action
-   */
   export type DelegasiSafariCountOutputTypeCountBasecampLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DelegasiBasecampWhereInput
-  }
-
-
-  /**
-   * Count Type MediatorCountOutputType
-   */
-
-  export type MediatorCountOutputType = {
-    delegasi: number
-  }
-
-  export type MediatorCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    delegasi?: boolean | MediatorCountOutputTypeCountDelegasiArgs
-  }
-
-  // Custom InputTypes
-  /**
-   * MediatorCountOutputType without action
-   */
-  export type MediatorCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the MediatorCountOutputType
-     */
-    select?: MediatorCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * MediatorCountOutputType without action
-   */
-  export type MediatorCountOutputTypeCountDelegasiArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: DelegasiMediatorWhereInput
   }
 
 
@@ -14612,8 +14080,6 @@ export namespace Prisma {
     permohonanGuruBantu?: boolean | UnitOrganisasi$permohonanGuruBantuArgs<ExtArgs>
     evaluasiKasus?: boolean | UnitOrganisasi$evaluasiKasusArgs<ExtArgs>
     evaluasiInduk?: boolean | UnitOrganisasi$evaluasiIndukArgs<ExtArgs>
-    titikMukim?: boolean | UnitOrganisasi$titikMukimArgs<ExtArgs>
-    titikDakwah?: boolean | UnitOrganisasi$titikDakwahArgs<ExtArgs>
     delegasiSafari?: boolean | UnitOrganisasi$delegasiSafariArgs<ExtArgs>
     sekolahMitra?: boolean | UnitOrganisasi$sekolahMitraArgs<ExtArgs>
     penugasanPesantren?: boolean | UnitOrganisasi$penugasanPesantrenArgs<ExtArgs>
@@ -14679,8 +14145,6 @@ export namespace Prisma {
     permohonanGuruBantu?: boolean | UnitOrganisasi$permohonanGuruBantuArgs<ExtArgs>
     evaluasiKasus?: boolean | UnitOrganisasi$evaluasiKasusArgs<ExtArgs>
     evaluasiInduk?: boolean | UnitOrganisasi$evaluasiIndukArgs<ExtArgs>
-    titikMukim?: boolean | UnitOrganisasi$titikMukimArgs<ExtArgs>
-    titikDakwah?: boolean | UnitOrganisasi$titikDakwahArgs<ExtArgs>
     delegasiSafari?: boolean | UnitOrganisasi$delegasiSafariArgs<ExtArgs>
     sekolahMitra?: boolean | UnitOrganisasi$sekolahMitraArgs<ExtArgs>
     penugasanPesantren?: boolean | UnitOrganisasi$penugasanPesantrenArgs<ExtArgs>
@@ -14715,8 +14179,6 @@ export namespace Prisma {
       permohonanGuruBantu: Prisma.$PermohonanGuruBantuPayload<ExtArgs>[]
       evaluasiKasus: Prisma.$EvaluasiKasusPayload<ExtArgs>[]
       evaluasiInduk: Prisma.$EvaluasiIndukPayload<ExtArgs>[]
-      titikMukim: Prisma.$TitikMukimPayload<ExtArgs>[]
-      titikDakwah: Prisma.$TitikDakwahPayload<ExtArgs>[]
       delegasiSafari: Prisma.$DelegasiSafariPayload<ExtArgs>[]
       sekolahMitra: Prisma.$SekolahMitraPayload<ExtArgs>[]
       penugasanPesantren: Prisma.$PenugasanPesantrenPayload<ExtArgs>[]
@@ -15144,8 +14606,6 @@ export namespace Prisma {
     permohonanGuruBantu<T extends UnitOrganisasi$permohonanGuruBantuArgs<ExtArgs> = {}>(args?: Subset<T, UnitOrganisasi$permohonanGuruBantuArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermohonanGuruBantuPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     evaluasiKasus<T extends UnitOrganisasi$evaluasiKasusArgs<ExtArgs> = {}>(args?: Subset<T, UnitOrganisasi$evaluasiKasusArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluasiKasusPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     evaluasiInduk<T extends UnitOrganisasi$evaluasiIndukArgs<ExtArgs> = {}>(args?: Subset<T, UnitOrganisasi$evaluasiIndukArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluasiIndukPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    titikMukim<T extends UnitOrganisasi$titikMukimArgs<ExtArgs> = {}>(args?: Subset<T, UnitOrganisasi$titikMukimArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    titikDakwah<T extends UnitOrganisasi$titikDakwahArgs<ExtArgs> = {}>(args?: Subset<T, UnitOrganisasi$titikDakwahArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     delegasiSafari<T extends UnitOrganisasi$delegasiSafariArgs<ExtArgs> = {}>(args?: Subset<T, UnitOrganisasi$delegasiSafariArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DelegasiSafariPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sekolahMitra<T extends UnitOrganisasi$sekolahMitraArgs<ExtArgs> = {}>(args?: Subset<T, UnitOrganisasi$sekolahMitraArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SekolahMitraPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     penugasanPesantren<T extends UnitOrganisasi$penugasanPesantrenArgs<ExtArgs> = {}>(args?: Subset<T, UnitOrganisasi$penugasanPesantrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PenugasanPesantrenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -15819,54 +15279,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EvaluasiIndukScalarFieldEnum | EvaluasiIndukScalarFieldEnum[]
-  }
-
-  /**
-   * UnitOrganisasi.titikMukim
-   */
-  export type UnitOrganisasi$titikMukimArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimInclude<ExtArgs> | null
-    where?: TitikMukimWhereInput
-    orderBy?: TitikMukimOrderByWithRelationInput | TitikMukimOrderByWithRelationInput[]
-    cursor?: TitikMukimWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: TitikMukimScalarFieldEnum | TitikMukimScalarFieldEnum[]
-  }
-
-  /**
-   * UnitOrganisasi.titikDakwah
-   */
-  export type UnitOrganisasi$titikDakwahArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahInclude<ExtArgs> | null
-    where?: TitikDakwahWhereInput
-    orderBy?: TitikDakwahOrderByWithRelationInput | TitikDakwahOrderByWithRelationInput[]
-    cursor?: TitikDakwahWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: TitikDakwahScalarFieldEnum | TitikDakwahScalarFieldEnum[]
   }
 
   /**
@@ -44379,2556 +43791,6 @@ export namespace Prisma {
 
 
   /**
-   * Model TitikMukim
-   */
-
-  export type AggregateTitikMukim = {
-    _count: TitikMukimCountAggregateOutputType | null
-    _avg: TitikMukimAvgAggregateOutputType | null
-    _sum: TitikMukimSumAggregateOutputType | null
-    _min: TitikMukimMinAggregateOutputType | null
-    _max: TitikMukimMaxAggregateOutputType | null
-  }
-
-  export type TitikMukimAvgAggregateOutputType = {
-    kapasitas: number | null
-  }
-
-  export type TitikMukimSumAggregateOutputType = {
-    kapasitas: number | null
-  }
-
-  export type TitikMukimMinAggregateOutputType = {
-    id: string | null
-    unitId: string | null
-    nama: string | null
-    alamat: string | null
-    provinsi: string | null
-    kabupaten: string | null
-    kecamatan: string | null
-    desa: string | null
-    dusun: string | null
-    picNama: string | null
-    picNoHp: string | null
-    kapasitas: number | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type TitikMukimMaxAggregateOutputType = {
-    id: string | null
-    unitId: string | null
-    nama: string | null
-    alamat: string | null
-    provinsi: string | null
-    kabupaten: string | null
-    kecamatan: string | null
-    desa: string | null
-    dusun: string | null
-    picNama: string | null
-    picNoHp: string | null
-    kapasitas: number | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type TitikMukimCountAggregateOutputType = {
-    id: number
-    unitId: number
-    nama: number
-    alamat: number
-    provinsi: number
-    kabupaten: number
-    kecamatan: number
-    desa: number
-    dusun: number
-    picNama: number
-    picNoHp: number
-    kapasitas: number
-    createdAt: number
-    updatedAt: number
-    _all: number
-  }
-
-
-  export type TitikMukimAvgAggregateInputType = {
-    kapasitas?: true
-  }
-
-  export type TitikMukimSumAggregateInputType = {
-    kapasitas?: true
-  }
-
-  export type TitikMukimMinAggregateInputType = {
-    id?: true
-    unitId?: true
-    nama?: true
-    alamat?: true
-    provinsi?: true
-    kabupaten?: true
-    kecamatan?: true
-    desa?: true
-    dusun?: true
-    picNama?: true
-    picNoHp?: true
-    kapasitas?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type TitikMukimMaxAggregateInputType = {
-    id?: true
-    unitId?: true
-    nama?: true
-    alamat?: true
-    provinsi?: true
-    kabupaten?: true
-    kecamatan?: true
-    desa?: true
-    dusun?: true
-    picNama?: true
-    picNoHp?: true
-    kapasitas?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type TitikMukimCountAggregateInputType = {
-    id?: true
-    unitId?: true
-    nama?: true
-    alamat?: true
-    provinsi?: true
-    kabupaten?: true
-    kecamatan?: true
-    desa?: true
-    dusun?: true
-    picNama?: true
-    picNoHp?: true
-    kapasitas?: true
-    createdAt?: true
-    updatedAt?: true
-    _all?: true
-  }
-
-  export type TitikMukimAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which TitikMukim to aggregate.
-     */
-    where?: TitikMukimWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of TitikMukims to fetch.
-     */
-    orderBy?: TitikMukimOrderByWithRelationInput | TitikMukimOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: TitikMukimWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` TitikMukims from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` TitikMukims.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned TitikMukims
-    **/
-    _count?: true | TitikMukimCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: TitikMukimAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: TitikMukimSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: TitikMukimMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: TitikMukimMaxAggregateInputType
-  }
-
-  export type GetTitikMukimAggregateType<T extends TitikMukimAggregateArgs> = {
-        [P in keyof T & keyof AggregateTitikMukim]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateTitikMukim[P]>
-      : GetScalarType<T[P], AggregateTitikMukim[P]>
-  }
-
-
-
-
-  export type TitikMukimGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: TitikMukimWhereInput
-    orderBy?: TitikMukimOrderByWithAggregationInput | TitikMukimOrderByWithAggregationInput[]
-    by: TitikMukimScalarFieldEnum[] | TitikMukimScalarFieldEnum
-    having?: TitikMukimScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: TitikMukimCountAggregateInputType | true
-    _avg?: TitikMukimAvgAggregateInputType
-    _sum?: TitikMukimSumAggregateInputType
-    _min?: TitikMukimMinAggregateInputType
-    _max?: TitikMukimMaxAggregateInputType
-  }
-
-  export type TitikMukimGroupByOutputType = {
-    id: string
-    unitId: string | null
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun: string | null
-    picNama: string | null
-    picNoHp: string | null
-    kapasitas: number
-    createdAt: Date
-    updatedAt: Date
-    _count: TitikMukimCountAggregateOutputType | null
-    _avg: TitikMukimAvgAggregateOutputType | null
-    _sum: TitikMukimSumAggregateOutputType | null
-    _min: TitikMukimMinAggregateOutputType | null
-    _max: TitikMukimMaxAggregateOutputType | null
-  }
-
-  type GetTitikMukimGroupByPayload<T extends TitikMukimGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<TitikMukimGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof TitikMukimGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], TitikMukimGroupByOutputType[P]>
-            : GetScalarType<T[P], TitikMukimGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type TitikMukimSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    unitId?: boolean
-    nama?: boolean
-    alamat?: boolean
-    provinsi?: boolean
-    kabupaten?: boolean
-    kecamatan?: boolean
-    desa?: boolean
-    dusun?: boolean
-    picNama?: boolean
-    picNoHp?: boolean
-    kapasitas?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    unit?: boolean | TitikMukim$unitArgs<ExtArgs>
-    delegasi?: boolean | TitikMukim$delegasiArgs<ExtArgs>
-    titikDakwah?: boolean | TitikMukim$titikDakwahArgs<ExtArgs>
-    _count?: boolean | TitikMukimCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["titikMukim"]>
-
-  export type TitikMukimSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    unitId?: boolean
-    nama?: boolean
-    alamat?: boolean
-    provinsi?: boolean
-    kabupaten?: boolean
-    kecamatan?: boolean
-    desa?: boolean
-    dusun?: boolean
-    picNama?: boolean
-    picNoHp?: boolean
-    kapasitas?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    unit?: boolean | TitikMukim$unitArgs<ExtArgs>
-  }, ExtArgs["result"]["titikMukim"]>
-
-  export type TitikMukimSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    unitId?: boolean
-    nama?: boolean
-    alamat?: boolean
-    provinsi?: boolean
-    kabupaten?: boolean
-    kecamatan?: boolean
-    desa?: boolean
-    dusun?: boolean
-    picNama?: boolean
-    picNoHp?: boolean
-    kapasitas?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    unit?: boolean | TitikMukim$unitArgs<ExtArgs>
-  }, ExtArgs["result"]["titikMukim"]>
-
-  export type TitikMukimSelectScalar = {
-    id?: boolean
-    unitId?: boolean
-    nama?: boolean
-    alamat?: boolean
-    provinsi?: boolean
-    kabupaten?: boolean
-    kecamatan?: boolean
-    desa?: boolean
-    dusun?: boolean
-    picNama?: boolean
-    picNoHp?: boolean
-    kapasitas?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }
-
-  export type TitikMukimOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "unitId" | "nama" | "alamat" | "provinsi" | "kabupaten" | "kecamatan" | "desa" | "dusun" | "picNama" | "picNoHp" | "kapasitas" | "createdAt" | "updatedAt", ExtArgs["result"]["titikMukim"]>
-  export type TitikMukimInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    unit?: boolean | TitikMukim$unitArgs<ExtArgs>
-    delegasi?: boolean | TitikMukim$delegasiArgs<ExtArgs>
-    titikDakwah?: boolean | TitikMukim$titikDakwahArgs<ExtArgs>
-    _count?: boolean | TitikMukimCountOutputTypeDefaultArgs<ExtArgs>
-  }
-  export type TitikMukimIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    unit?: boolean | TitikMukim$unitArgs<ExtArgs>
-  }
-  export type TitikMukimIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    unit?: boolean | TitikMukim$unitArgs<ExtArgs>
-  }
-
-  export type $TitikMukimPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "TitikMukim"
-    objects: {
-      unit: Prisma.$UnitOrganisasiPayload<ExtArgs> | null
-      delegasi: Prisma.$DelegasiSafariPayload<ExtArgs>[]
-      titikDakwah: Prisma.$TitikDakwahPayload<ExtArgs>[]
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      unitId: string | null
-      nama: string
-      alamat: string
-      provinsi: string
-      kabupaten: string
-      kecamatan: string
-      desa: string
-      dusun: string | null
-      picNama: string | null
-      picNoHp: string | null
-      kapasitas: number
-      createdAt: Date
-      updatedAt: Date
-    }, ExtArgs["result"]["titikMukim"]>
-    composites: {}
-  }
-
-  type TitikMukimGetPayload<S extends boolean | null | undefined | TitikMukimDefaultArgs> = $Result.GetResult<Prisma.$TitikMukimPayload, S>
-
-  type TitikMukimCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<TitikMukimFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: TitikMukimCountAggregateInputType | true
-    }
-
-  export interface TitikMukimDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TitikMukim'], meta: { name: 'TitikMukim' } }
-    /**
-     * Find zero or one TitikMukim that matches the filter.
-     * @param {TitikMukimFindUniqueArgs} args - Arguments to find a TitikMukim
-     * @example
-     * // Get one TitikMukim
-     * const titikMukim = await prisma.titikMukim.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends TitikMukimFindUniqueArgs>(args: SelectSubset<T, TitikMukimFindUniqueArgs<ExtArgs>>): Prisma__TitikMukimClient<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one TitikMukim that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {TitikMukimFindUniqueOrThrowArgs} args - Arguments to find a TitikMukim
-     * @example
-     * // Get one TitikMukim
-     * const titikMukim = await prisma.titikMukim.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends TitikMukimFindUniqueOrThrowArgs>(args: SelectSubset<T, TitikMukimFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TitikMukimClient<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first TitikMukim that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikMukimFindFirstArgs} args - Arguments to find a TitikMukim
-     * @example
-     * // Get one TitikMukim
-     * const titikMukim = await prisma.titikMukim.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends TitikMukimFindFirstArgs>(args?: SelectSubset<T, TitikMukimFindFirstArgs<ExtArgs>>): Prisma__TitikMukimClient<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first TitikMukim that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikMukimFindFirstOrThrowArgs} args - Arguments to find a TitikMukim
-     * @example
-     * // Get one TitikMukim
-     * const titikMukim = await prisma.titikMukim.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends TitikMukimFindFirstOrThrowArgs>(args?: SelectSubset<T, TitikMukimFindFirstOrThrowArgs<ExtArgs>>): Prisma__TitikMukimClient<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more TitikMukims that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikMukimFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all TitikMukims
-     * const titikMukims = await prisma.titikMukim.findMany()
-     * 
-     * // Get first 10 TitikMukims
-     * const titikMukims = await prisma.titikMukim.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const titikMukimWithIdOnly = await prisma.titikMukim.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends TitikMukimFindManyArgs>(args?: SelectSubset<T, TitikMukimFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a TitikMukim.
-     * @param {TitikMukimCreateArgs} args - Arguments to create a TitikMukim.
-     * @example
-     * // Create one TitikMukim
-     * const TitikMukim = await prisma.titikMukim.create({
-     *   data: {
-     *     // ... data to create a TitikMukim
-     *   }
-     * })
-     * 
-     */
-    create<T extends TitikMukimCreateArgs>(args: SelectSubset<T, TitikMukimCreateArgs<ExtArgs>>): Prisma__TitikMukimClient<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many TitikMukims.
-     * @param {TitikMukimCreateManyArgs} args - Arguments to create many TitikMukims.
-     * @example
-     * // Create many TitikMukims
-     * const titikMukim = await prisma.titikMukim.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends TitikMukimCreateManyArgs>(args?: SelectSubset<T, TitikMukimCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many TitikMukims and returns the data saved in the database.
-     * @param {TitikMukimCreateManyAndReturnArgs} args - Arguments to create many TitikMukims.
-     * @example
-     * // Create many TitikMukims
-     * const titikMukim = await prisma.titikMukim.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many TitikMukims and only return the `id`
-     * const titikMukimWithIdOnly = await prisma.titikMukim.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends TitikMukimCreateManyAndReturnArgs>(args?: SelectSubset<T, TitikMukimCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a TitikMukim.
-     * @param {TitikMukimDeleteArgs} args - Arguments to delete one TitikMukim.
-     * @example
-     * // Delete one TitikMukim
-     * const TitikMukim = await prisma.titikMukim.delete({
-     *   where: {
-     *     // ... filter to delete one TitikMukim
-     *   }
-     * })
-     * 
-     */
-    delete<T extends TitikMukimDeleteArgs>(args: SelectSubset<T, TitikMukimDeleteArgs<ExtArgs>>): Prisma__TitikMukimClient<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one TitikMukim.
-     * @param {TitikMukimUpdateArgs} args - Arguments to update one TitikMukim.
-     * @example
-     * // Update one TitikMukim
-     * const titikMukim = await prisma.titikMukim.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends TitikMukimUpdateArgs>(args: SelectSubset<T, TitikMukimUpdateArgs<ExtArgs>>): Prisma__TitikMukimClient<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more TitikMukims.
-     * @param {TitikMukimDeleteManyArgs} args - Arguments to filter TitikMukims to delete.
-     * @example
-     * // Delete a few TitikMukims
-     * const { count } = await prisma.titikMukim.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends TitikMukimDeleteManyArgs>(args?: SelectSubset<T, TitikMukimDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more TitikMukims.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikMukimUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many TitikMukims
-     * const titikMukim = await prisma.titikMukim.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends TitikMukimUpdateManyArgs>(args: SelectSubset<T, TitikMukimUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more TitikMukims and returns the data updated in the database.
-     * @param {TitikMukimUpdateManyAndReturnArgs} args - Arguments to update many TitikMukims.
-     * @example
-     * // Update many TitikMukims
-     * const titikMukim = await prisma.titikMukim.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more TitikMukims and only return the `id`
-     * const titikMukimWithIdOnly = await prisma.titikMukim.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends TitikMukimUpdateManyAndReturnArgs>(args: SelectSubset<T, TitikMukimUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one TitikMukim.
-     * @param {TitikMukimUpsertArgs} args - Arguments to update or create a TitikMukim.
-     * @example
-     * // Update or create a TitikMukim
-     * const titikMukim = await prisma.titikMukim.upsert({
-     *   create: {
-     *     // ... data to create a TitikMukim
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the TitikMukim we want to update
-     *   }
-     * })
-     */
-    upsert<T extends TitikMukimUpsertArgs>(args: SelectSubset<T, TitikMukimUpsertArgs<ExtArgs>>): Prisma__TitikMukimClient<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of TitikMukims.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikMukimCountArgs} args - Arguments to filter TitikMukims to count.
-     * @example
-     * // Count the number of TitikMukims
-     * const count = await prisma.titikMukim.count({
-     *   where: {
-     *     // ... the filter for the TitikMukims we want to count
-     *   }
-     * })
-    **/
-    count<T extends TitikMukimCountArgs>(
-      args?: Subset<T, TitikMukimCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], TitikMukimCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a TitikMukim.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikMukimAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends TitikMukimAggregateArgs>(args: Subset<T, TitikMukimAggregateArgs>): Prisma.PrismaPromise<GetTitikMukimAggregateType<T>>
-
-    /**
-     * Group by TitikMukim.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikMukimGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends TitikMukimGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: TitikMukimGroupByArgs['orderBy'] }
-        : { orderBy?: TitikMukimGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, TitikMukimGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTitikMukimGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the TitikMukim model
-   */
-  readonly fields: TitikMukimFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for TitikMukim.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__TitikMukimClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    unit<T extends TitikMukim$unitArgs<ExtArgs> = {}>(args?: Subset<T, TitikMukim$unitArgs<ExtArgs>>): Prisma__UnitOrganisasiClient<$Result.GetResult<Prisma.$UnitOrganisasiPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    delegasi<T extends TitikMukim$delegasiArgs<ExtArgs> = {}>(args?: Subset<T, TitikMukim$delegasiArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DelegasiSafariPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    titikDakwah<T extends TitikMukim$titikDakwahArgs<ExtArgs> = {}>(args?: Subset<T, TitikMukim$titikDakwahArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the TitikMukim model
-   */
-  interface TitikMukimFieldRefs {
-    readonly id: FieldRef<"TitikMukim", 'String'>
-    readonly unitId: FieldRef<"TitikMukim", 'String'>
-    readonly nama: FieldRef<"TitikMukim", 'String'>
-    readonly alamat: FieldRef<"TitikMukim", 'String'>
-    readonly provinsi: FieldRef<"TitikMukim", 'String'>
-    readonly kabupaten: FieldRef<"TitikMukim", 'String'>
-    readonly kecamatan: FieldRef<"TitikMukim", 'String'>
-    readonly desa: FieldRef<"TitikMukim", 'String'>
-    readonly dusun: FieldRef<"TitikMukim", 'String'>
-    readonly picNama: FieldRef<"TitikMukim", 'String'>
-    readonly picNoHp: FieldRef<"TitikMukim", 'String'>
-    readonly kapasitas: FieldRef<"TitikMukim", 'Int'>
-    readonly createdAt: FieldRef<"TitikMukim", 'DateTime'>
-    readonly updatedAt: FieldRef<"TitikMukim", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * TitikMukim findUnique
-   */
-  export type TitikMukimFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimInclude<ExtArgs> | null
-    /**
-     * Filter, which TitikMukim to fetch.
-     */
-    where: TitikMukimWhereUniqueInput
-  }
-
-  /**
-   * TitikMukim findUniqueOrThrow
-   */
-  export type TitikMukimFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimInclude<ExtArgs> | null
-    /**
-     * Filter, which TitikMukim to fetch.
-     */
-    where: TitikMukimWhereUniqueInput
-  }
-
-  /**
-   * TitikMukim findFirst
-   */
-  export type TitikMukimFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimInclude<ExtArgs> | null
-    /**
-     * Filter, which TitikMukim to fetch.
-     */
-    where?: TitikMukimWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of TitikMukims to fetch.
-     */
-    orderBy?: TitikMukimOrderByWithRelationInput | TitikMukimOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for TitikMukims.
-     */
-    cursor?: TitikMukimWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` TitikMukims from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` TitikMukims.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of TitikMukims.
-     */
-    distinct?: TitikMukimScalarFieldEnum | TitikMukimScalarFieldEnum[]
-  }
-
-  /**
-   * TitikMukim findFirstOrThrow
-   */
-  export type TitikMukimFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimInclude<ExtArgs> | null
-    /**
-     * Filter, which TitikMukim to fetch.
-     */
-    where?: TitikMukimWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of TitikMukims to fetch.
-     */
-    orderBy?: TitikMukimOrderByWithRelationInput | TitikMukimOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for TitikMukims.
-     */
-    cursor?: TitikMukimWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` TitikMukims from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` TitikMukims.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of TitikMukims.
-     */
-    distinct?: TitikMukimScalarFieldEnum | TitikMukimScalarFieldEnum[]
-  }
-
-  /**
-   * TitikMukim findMany
-   */
-  export type TitikMukimFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimInclude<ExtArgs> | null
-    /**
-     * Filter, which TitikMukims to fetch.
-     */
-    where?: TitikMukimWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of TitikMukims to fetch.
-     */
-    orderBy?: TitikMukimOrderByWithRelationInput | TitikMukimOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing TitikMukims.
-     */
-    cursor?: TitikMukimWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` TitikMukims from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` TitikMukims.
-     */
-    skip?: number
-    distinct?: TitikMukimScalarFieldEnum | TitikMukimScalarFieldEnum[]
-  }
-
-  /**
-   * TitikMukim create
-   */
-  export type TitikMukimCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimInclude<ExtArgs> | null
-    /**
-     * The data needed to create a TitikMukim.
-     */
-    data: XOR<TitikMukimCreateInput, TitikMukimUncheckedCreateInput>
-  }
-
-  /**
-   * TitikMukim createMany
-   */
-  export type TitikMukimCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many TitikMukims.
-     */
-    data: TitikMukimCreateManyInput | TitikMukimCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * TitikMukim createManyAndReturn
-   */
-  export type TitikMukimCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * The data used to create many TitikMukims.
-     */
-    data: TitikMukimCreateManyInput | TitikMukimCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * TitikMukim update
-   */
-  export type TitikMukimUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimInclude<ExtArgs> | null
-    /**
-     * The data needed to update a TitikMukim.
-     */
-    data: XOR<TitikMukimUpdateInput, TitikMukimUncheckedUpdateInput>
-    /**
-     * Choose, which TitikMukim to update.
-     */
-    where: TitikMukimWhereUniqueInput
-  }
-
-  /**
-   * TitikMukim updateMany
-   */
-  export type TitikMukimUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update TitikMukims.
-     */
-    data: XOR<TitikMukimUpdateManyMutationInput, TitikMukimUncheckedUpdateManyInput>
-    /**
-     * Filter which TitikMukims to update
-     */
-    where?: TitikMukimWhereInput
-    /**
-     * Limit how many TitikMukims to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * TitikMukim updateManyAndReturn
-   */
-  export type TitikMukimUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * The data used to update TitikMukims.
-     */
-    data: XOR<TitikMukimUpdateManyMutationInput, TitikMukimUncheckedUpdateManyInput>
-    /**
-     * Filter which TitikMukims to update
-     */
-    where?: TitikMukimWhereInput
-    /**
-     * Limit how many TitikMukims to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * TitikMukim upsert
-   */
-  export type TitikMukimUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimInclude<ExtArgs> | null
-    /**
-     * The filter to search for the TitikMukim to update in case it exists.
-     */
-    where: TitikMukimWhereUniqueInput
-    /**
-     * In case the TitikMukim found by the `where` argument doesn't exist, create a new TitikMukim with this data.
-     */
-    create: XOR<TitikMukimCreateInput, TitikMukimUncheckedCreateInput>
-    /**
-     * In case the TitikMukim was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<TitikMukimUpdateInput, TitikMukimUncheckedUpdateInput>
-  }
-
-  /**
-   * TitikMukim delete
-   */
-  export type TitikMukimDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimInclude<ExtArgs> | null
-    /**
-     * Filter which TitikMukim to delete.
-     */
-    where: TitikMukimWhereUniqueInput
-  }
-
-  /**
-   * TitikMukim deleteMany
-   */
-  export type TitikMukimDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which TitikMukims to delete
-     */
-    where?: TitikMukimWhereInput
-    /**
-     * Limit how many TitikMukims to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * TitikMukim.unit
-   */
-  export type TitikMukim$unitArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the UnitOrganisasi
-     */
-    select?: UnitOrganisasiSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the UnitOrganisasi
-     */
-    omit?: UnitOrganisasiOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UnitOrganisasiInclude<ExtArgs> | null
-    where?: UnitOrganisasiWhereInput
-  }
-
-  /**
-   * TitikMukim.delegasi
-   */
-  export type TitikMukim$delegasiArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiSafari
-     */
-    select?: DelegasiSafariSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiSafari
-     */
-    omit?: DelegasiSafariOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiSafariInclude<ExtArgs> | null
-    where?: DelegasiSafariWhereInput
-    orderBy?: DelegasiSafariOrderByWithRelationInput | DelegasiSafariOrderByWithRelationInput[]
-    cursor?: DelegasiSafariWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: DelegasiSafariScalarFieldEnum | DelegasiSafariScalarFieldEnum[]
-  }
-
-  /**
-   * TitikMukim.titikDakwah
-   */
-  export type TitikMukim$titikDakwahArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahInclude<ExtArgs> | null
-    where?: TitikDakwahWhereInput
-    orderBy?: TitikDakwahOrderByWithRelationInput | TitikDakwahOrderByWithRelationInput[]
-    cursor?: TitikDakwahWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: TitikDakwahScalarFieldEnum | TitikDakwahScalarFieldEnum[]
-  }
-
-  /**
-   * TitikMukim without action
-   */
-  export type TitikMukimDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model TitikDakwah
-   */
-
-  export type AggregateTitikDakwah = {
-    _count: TitikDakwahCountAggregateOutputType | null
-    _min: TitikDakwahMinAggregateOutputType | null
-    _max: TitikDakwahMaxAggregateOutputType | null
-  }
-
-  export type TitikDakwahMinAggregateOutputType = {
-    id: string | null
-    unitId: string | null
-    nama: string | null
-    alamat: string | null
-    provinsi: string | null
-    kabupaten: string | null
-    kecamatan: string | null
-    desa: string | null
-    dusun: string | null
-    tipeDakwah: $Enums.TipeDakwah | null
-    picNama: string | null
-    picNoHp: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
-    titikMukimId: string | null
-  }
-
-  export type TitikDakwahMaxAggregateOutputType = {
-    id: string | null
-    unitId: string | null
-    nama: string | null
-    alamat: string | null
-    provinsi: string | null
-    kabupaten: string | null
-    kecamatan: string | null
-    desa: string | null
-    dusun: string | null
-    tipeDakwah: $Enums.TipeDakwah | null
-    picNama: string | null
-    picNoHp: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
-    titikMukimId: string | null
-  }
-
-  export type TitikDakwahCountAggregateOutputType = {
-    id: number
-    unitId: number
-    nama: number
-    alamat: number
-    provinsi: number
-    kabupaten: number
-    kecamatan: number
-    desa: number
-    dusun: number
-    tipeDakwah: number
-    picNama: number
-    picNoHp: number
-    createdAt: number
-    updatedAt: number
-    titikMukimId: number
-    _all: number
-  }
-
-
-  export type TitikDakwahMinAggregateInputType = {
-    id?: true
-    unitId?: true
-    nama?: true
-    alamat?: true
-    provinsi?: true
-    kabupaten?: true
-    kecamatan?: true
-    desa?: true
-    dusun?: true
-    tipeDakwah?: true
-    picNama?: true
-    picNoHp?: true
-    createdAt?: true
-    updatedAt?: true
-    titikMukimId?: true
-  }
-
-  export type TitikDakwahMaxAggregateInputType = {
-    id?: true
-    unitId?: true
-    nama?: true
-    alamat?: true
-    provinsi?: true
-    kabupaten?: true
-    kecamatan?: true
-    desa?: true
-    dusun?: true
-    tipeDakwah?: true
-    picNama?: true
-    picNoHp?: true
-    createdAt?: true
-    updatedAt?: true
-    titikMukimId?: true
-  }
-
-  export type TitikDakwahCountAggregateInputType = {
-    id?: true
-    unitId?: true
-    nama?: true
-    alamat?: true
-    provinsi?: true
-    kabupaten?: true
-    kecamatan?: true
-    desa?: true
-    dusun?: true
-    tipeDakwah?: true
-    picNama?: true
-    picNoHp?: true
-    createdAt?: true
-    updatedAt?: true
-    titikMukimId?: true
-    _all?: true
-  }
-
-  export type TitikDakwahAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which TitikDakwah to aggregate.
-     */
-    where?: TitikDakwahWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of TitikDakwahs to fetch.
-     */
-    orderBy?: TitikDakwahOrderByWithRelationInput | TitikDakwahOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: TitikDakwahWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` TitikDakwahs from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` TitikDakwahs.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned TitikDakwahs
-    **/
-    _count?: true | TitikDakwahCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: TitikDakwahMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: TitikDakwahMaxAggregateInputType
-  }
-
-  export type GetTitikDakwahAggregateType<T extends TitikDakwahAggregateArgs> = {
-        [P in keyof T & keyof AggregateTitikDakwah]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateTitikDakwah[P]>
-      : GetScalarType<T[P], AggregateTitikDakwah[P]>
-  }
-
-
-
-
-  export type TitikDakwahGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: TitikDakwahWhereInput
-    orderBy?: TitikDakwahOrderByWithAggregationInput | TitikDakwahOrderByWithAggregationInput[]
-    by: TitikDakwahScalarFieldEnum[] | TitikDakwahScalarFieldEnum
-    having?: TitikDakwahScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: TitikDakwahCountAggregateInputType | true
-    _min?: TitikDakwahMinAggregateInputType
-    _max?: TitikDakwahMaxAggregateInputType
-  }
-
-  export type TitikDakwahGroupByOutputType = {
-    id: string
-    unitId: string | null
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun: string | null
-    tipeDakwah: $Enums.TipeDakwah
-    picNama: string | null
-    picNoHp: string | null
-    createdAt: Date
-    updatedAt: Date
-    titikMukimId: string | null
-    _count: TitikDakwahCountAggregateOutputType | null
-    _min: TitikDakwahMinAggregateOutputType | null
-    _max: TitikDakwahMaxAggregateOutputType | null
-  }
-
-  type GetTitikDakwahGroupByPayload<T extends TitikDakwahGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<TitikDakwahGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof TitikDakwahGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], TitikDakwahGroupByOutputType[P]>
-            : GetScalarType<T[P], TitikDakwahGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type TitikDakwahSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    unitId?: boolean
-    nama?: boolean
-    alamat?: boolean
-    provinsi?: boolean
-    kabupaten?: boolean
-    kecamatan?: boolean
-    desa?: boolean
-    dusun?: boolean
-    tipeDakwah?: boolean
-    picNama?: boolean
-    picNoHp?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    titikMukimId?: boolean
-    unit?: boolean | TitikDakwah$unitArgs<ExtArgs>
-    titikMukim?: boolean | TitikDakwah$titikMukimArgs<ExtArgs>
-    delegasi?: boolean | TitikDakwah$delegasiArgs<ExtArgs>
-    _count?: boolean | TitikDakwahCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["titikDakwah"]>
-
-  export type TitikDakwahSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    unitId?: boolean
-    nama?: boolean
-    alamat?: boolean
-    provinsi?: boolean
-    kabupaten?: boolean
-    kecamatan?: boolean
-    desa?: boolean
-    dusun?: boolean
-    tipeDakwah?: boolean
-    picNama?: boolean
-    picNoHp?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    titikMukimId?: boolean
-    unit?: boolean | TitikDakwah$unitArgs<ExtArgs>
-    titikMukim?: boolean | TitikDakwah$titikMukimArgs<ExtArgs>
-  }, ExtArgs["result"]["titikDakwah"]>
-
-  export type TitikDakwahSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    unitId?: boolean
-    nama?: boolean
-    alamat?: boolean
-    provinsi?: boolean
-    kabupaten?: boolean
-    kecamatan?: boolean
-    desa?: boolean
-    dusun?: boolean
-    tipeDakwah?: boolean
-    picNama?: boolean
-    picNoHp?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    titikMukimId?: boolean
-    unit?: boolean | TitikDakwah$unitArgs<ExtArgs>
-    titikMukim?: boolean | TitikDakwah$titikMukimArgs<ExtArgs>
-  }, ExtArgs["result"]["titikDakwah"]>
-
-  export type TitikDakwahSelectScalar = {
-    id?: boolean
-    unitId?: boolean
-    nama?: boolean
-    alamat?: boolean
-    provinsi?: boolean
-    kabupaten?: boolean
-    kecamatan?: boolean
-    desa?: boolean
-    dusun?: boolean
-    tipeDakwah?: boolean
-    picNama?: boolean
-    picNoHp?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    titikMukimId?: boolean
-  }
-
-  export type TitikDakwahOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "unitId" | "nama" | "alamat" | "provinsi" | "kabupaten" | "kecamatan" | "desa" | "dusun" | "tipeDakwah" | "picNama" | "picNoHp" | "createdAt" | "updatedAt" | "titikMukimId", ExtArgs["result"]["titikDakwah"]>
-  export type TitikDakwahInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    unit?: boolean | TitikDakwah$unitArgs<ExtArgs>
-    titikMukim?: boolean | TitikDakwah$titikMukimArgs<ExtArgs>
-    delegasi?: boolean | TitikDakwah$delegasiArgs<ExtArgs>
-    _count?: boolean | TitikDakwahCountOutputTypeDefaultArgs<ExtArgs>
-  }
-  export type TitikDakwahIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    unit?: boolean | TitikDakwah$unitArgs<ExtArgs>
-    titikMukim?: boolean | TitikDakwah$titikMukimArgs<ExtArgs>
-  }
-  export type TitikDakwahIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    unit?: boolean | TitikDakwah$unitArgs<ExtArgs>
-    titikMukim?: boolean | TitikDakwah$titikMukimArgs<ExtArgs>
-  }
-
-  export type $TitikDakwahPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "TitikDakwah"
-    objects: {
-      unit: Prisma.$UnitOrganisasiPayload<ExtArgs> | null
-      titikMukim: Prisma.$TitikMukimPayload<ExtArgs> | null
-      delegasi: Prisma.$DelegasiSafariPayload<ExtArgs>[]
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      unitId: string | null
-      nama: string
-      alamat: string
-      provinsi: string
-      kabupaten: string
-      kecamatan: string
-      desa: string
-      dusun: string | null
-      tipeDakwah: $Enums.TipeDakwah
-      picNama: string | null
-      picNoHp: string | null
-      createdAt: Date
-      updatedAt: Date
-      titikMukimId: string | null
-    }, ExtArgs["result"]["titikDakwah"]>
-    composites: {}
-  }
-
-  type TitikDakwahGetPayload<S extends boolean | null | undefined | TitikDakwahDefaultArgs> = $Result.GetResult<Prisma.$TitikDakwahPayload, S>
-
-  type TitikDakwahCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<TitikDakwahFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: TitikDakwahCountAggregateInputType | true
-    }
-
-  export interface TitikDakwahDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TitikDakwah'], meta: { name: 'TitikDakwah' } }
-    /**
-     * Find zero or one TitikDakwah that matches the filter.
-     * @param {TitikDakwahFindUniqueArgs} args - Arguments to find a TitikDakwah
-     * @example
-     * // Get one TitikDakwah
-     * const titikDakwah = await prisma.titikDakwah.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends TitikDakwahFindUniqueArgs>(args: SelectSubset<T, TitikDakwahFindUniqueArgs<ExtArgs>>): Prisma__TitikDakwahClient<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one TitikDakwah that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {TitikDakwahFindUniqueOrThrowArgs} args - Arguments to find a TitikDakwah
-     * @example
-     * // Get one TitikDakwah
-     * const titikDakwah = await prisma.titikDakwah.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends TitikDakwahFindUniqueOrThrowArgs>(args: SelectSubset<T, TitikDakwahFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TitikDakwahClient<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first TitikDakwah that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikDakwahFindFirstArgs} args - Arguments to find a TitikDakwah
-     * @example
-     * // Get one TitikDakwah
-     * const titikDakwah = await prisma.titikDakwah.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends TitikDakwahFindFirstArgs>(args?: SelectSubset<T, TitikDakwahFindFirstArgs<ExtArgs>>): Prisma__TitikDakwahClient<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first TitikDakwah that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikDakwahFindFirstOrThrowArgs} args - Arguments to find a TitikDakwah
-     * @example
-     * // Get one TitikDakwah
-     * const titikDakwah = await prisma.titikDakwah.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends TitikDakwahFindFirstOrThrowArgs>(args?: SelectSubset<T, TitikDakwahFindFirstOrThrowArgs<ExtArgs>>): Prisma__TitikDakwahClient<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more TitikDakwahs that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikDakwahFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all TitikDakwahs
-     * const titikDakwahs = await prisma.titikDakwah.findMany()
-     * 
-     * // Get first 10 TitikDakwahs
-     * const titikDakwahs = await prisma.titikDakwah.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const titikDakwahWithIdOnly = await prisma.titikDakwah.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends TitikDakwahFindManyArgs>(args?: SelectSubset<T, TitikDakwahFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a TitikDakwah.
-     * @param {TitikDakwahCreateArgs} args - Arguments to create a TitikDakwah.
-     * @example
-     * // Create one TitikDakwah
-     * const TitikDakwah = await prisma.titikDakwah.create({
-     *   data: {
-     *     // ... data to create a TitikDakwah
-     *   }
-     * })
-     * 
-     */
-    create<T extends TitikDakwahCreateArgs>(args: SelectSubset<T, TitikDakwahCreateArgs<ExtArgs>>): Prisma__TitikDakwahClient<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many TitikDakwahs.
-     * @param {TitikDakwahCreateManyArgs} args - Arguments to create many TitikDakwahs.
-     * @example
-     * // Create many TitikDakwahs
-     * const titikDakwah = await prisma.titikDakwah.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends TitikDakwahCreateManyArgs>(args?: SelectSubset<T, TitikDakwahCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many TitikDakwahs and returns the data saved in the database.
-     * @param {TitikDakwahCreateManyAndReturnArgs} args - Arguments to create many TitikDakwahs.
-     * @example
-     * // Create many TitikDakwahs
-     * const titikDakwah = await prisma.titikDakwah.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many TitikDakwahs and only return the `id`
-     * const titikDakwahWithIdOnly = await prisma.titikDakwah.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends TitikDakwahCreateManyAndReturnArgs>(args?: SelectSubset<T, TitikDakwahCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a TitikDakwah.
-     * @param {TitikDakwahDeleteArgs} args - Arguments to delete one TitikDakwah.
-     * @example
-     * // Delete one TitikDakwah
-     * const TitikDakwah = await prisma.titikDakwah.delete({
-     *   where: {
-     *     // ... filter to delete one TitikDakwah
-     *   }
-     * })
-     * 
-     */
-    delete<T extends TitikDakwahDeleteArgs>(args: SelectSubset<T, TitikDakwahDeleteArgs<ExtArgs>>): Prisma__TitikDakwahClient<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one TitikDakwah.
-     * @param {TitikDakwahUpdateArgs} args - Arguments to update one TitikDakwah.
-     * @example
-     * // Update one TitikDakwah
-     * const titikDakwah = await prisma.titikDakwah.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends TitikDakwahUpdateArgs>(args: SelectSubset<T, TitikDakwahUpdateArgs<ExtArgs>>): Prisma__TitikDakwahClient<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more TitikDakwahs.
-     * @param {TitikDakwahDeleteManyArgs} args - Arguments to filter TitikDakwahs to delete.
-     * @example
-     * // Delete a few TitikDakwahs
-     * const { count } = await prisma.titikDakwah.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends TitikDakwahDeleteManyArgs>(args?: SelectSubset<T, TitikDakwahDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more TitikDakwahs.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikDakwahUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many TitikDakwahs
-     * const titikDakwah = await prisma.titikDakwah.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends TitikDakwahUpdateManyArgs>(args: SelectSubset<T, TitikDakwahUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more TitikDakwahs and returns the data updated in the database.
-     * @param {TitikDakwahUpdateManyAndReturnArgs} args - Arguments to update many TitikDakwahs.
-     * @example
-     * // Update many TitikDakwahs
-     * const titikDakwah = await prisma.titikDakwah.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more TitikDakwahs and only return the `id`
-     * const titikDakwahWithIdOnly = await prisma.titikDakwah.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends TitikDakwahUpdateManyAndReturnArgs>(args: SelectSubset<T, TitikDakwahUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one TitikDakwah.
-     * @param {TitikDakwahUpsertArgs} args - Arguments to update or create a TitikDakwah.
-     * @example
-     * // Update or create a TitikDakwah
-     * const titikDakwah = await prisma.titikDakwah.upsert({
-     *   create: {
-     *     // ... data to create a TitikDakwah
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the TitikDakwah we want to update
-     *   }
-     * })
-     */
-    upsert<T extends TitikDakwahUpsertArgs>(args: SelectSubset<T, TitikDakwahUpsertArgs<ExtArgs>>): Prisma__TitikDakwahClient<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of TitikDakwahs.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikDakwahCountArgs} args - Arguments to filter TitikDakwahs to count.
-     * @example
-     * // Count the number of TitikDakwahs
-     * const count = await prisma.titikDakwah.count({
-     *   where: {
-     *     // ... the filter for the TitikDakwahs we want to count
-     *   }
-     * })
-    **/
-    count<T extends TitikDakwahCountArgs>(
-      args?: Subset<T, TitikDakwahCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], TitikDakwahCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a TitikDakwah.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikDakwahAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends TitikDakwahAggregateArgs>(args: Subset<T, TitikDakwahAggregateArgs>): Prisma.PrismaPromise<GetTitikDakwahAggregateType<T>>
-
-    /**
-     * Group by TitikDakwah.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {TitikDakwahGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends TitikDakwahGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: TitikDakwahGroupByArgs['orderBy'] }
-        : { orderBy?: TitikDakwahGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, TitikDakwahGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTitikDakwahGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the TitikDakwah model
-   */
-  readonly fields: TitikDakwahFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for TitikDakwah.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__TitikDakwahClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    unit<T extends TitikDakwah$unitArgs<ExtArgs> = {}>(args?: Subset<T, TitikDakwah$unitArgs<ExtArgs>>): Prisma__UnitOrganisasiClient<$Result.GetResult<Prisma.$UnitOrganisasiPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    titikMukim<T extends TitikDakwah$titikMukimArgs<ExtArgs> = {}>(args?: Subset<T, TitikDakwah$titikMukimArgs<ExtArgs>>): Prisma__TitikMukimClient<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    delegasi<T extends TitikDakwah$delegasiArgs<ExtArgs> = {}>(args?: Subset<T, TitikDakwah$delegasiArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DelegasiSafariPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the TitikDakwah model
-   */
-  interface TitikDakwahFieldRefs {
-    readonly id: FieldRef<"TitikDakwah", 'String'>
-    readonly unitId: FieldRef<"TitikDakwah", 'String'>
-    readonly nama: FieldRef<"TitikDakwah", 'String'>
-    readonly alamat: FieldRef<"TitikDakwah", 'String'>
-    readonly provinsi: FieldRef<"TitikDakwah", 'String'>
-    readonly kabupaten: FieldRef<"TitikDakwah", 'String'>
-    readonly kecamatan: FieldRef<"TitikDakwah", 'String'>
-    readonly desa: FieldRef<"TitikDakwah", 'String'>
-    readonly dusun: FieldRef<"TitikDakwah", 'String'>
-    readonly tipeDakwah: FieldRef<"TitikDakwah", 'TipeDakwah'>
-    readonly picNama: FieldRef<"TitikDakwah", 'String'>
-    readonly picNoHp: FieldRef<"TitikDakwah", 'String'>
-    readonly createdAt: FieldRef<"TitikDakwah", 'DateTime'>
-    readonly updatedAt: FieldRef<"TitikDakwah", 'DateTime'>
-    readonly titikMukimId: FieldRef<"TitikDakwah", 'String'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * TitikDakwah findUnique
-   */
-  export type TitikDakwahFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahInclude<ExtArgs> | null
-    /**
-     * Filter, which TitikDakwah to fetch.
-     */
-    where: TitikDakwahWhereUniqueInput
-  }
-
-  /**
-   * TitikDakwah findUniqueOrThrow
-   */
-  export type TitikDakwahFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahInclude<ExtArgs> | null
-    /**
-     * Filter, which TitikDakwah to fetch.
-     */
-    where: TitikDakwahWhereUniqueInput
-  }
-
-  /**
-   * TitikDakwah findFirst
-   */
-  export type TitikDakwahFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahInclude<ExtArgs> | null
-    /**
-     * Filter, which TitikDakwah to fetch.
-     */
-    where?: TitikDakwahWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of TitikDakwahs to fetch.
-     */
-    orderBy?: TitikDakwahOrderByWithRelationInput | TitikDakwahOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for TitikDakwahs.
-     */
-    cursor?: TitikDakwahWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` TitikDakwahs from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` TitikDakwahs.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of TitikDakwahs.
-     */
-    distinct?: TitikDakwahScalarFieldEnum | TitikDakwahScalarFieldEnum[]
-  }
-
-  /**
-   * TitikDakwah findFirstOrThrow
-   */
-  export type TitikDakwahFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahInclude<ExtArgs> | null
-    /**
-     * Filter, which TitikDakwah to fetch.
-     */
-    where?: TitikDakwahWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of TitikDakwahs to fetch.
-     */
-    orderBy?: TitikDakwahOrderByWithRelationInput | TitikDakwahOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for TitikDakwahs.
-     */
-    cursor?: TitikDakwahWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` TitikDakwahs from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` TitikDakwahs.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of TitikDakwahs.
-     */
-    distinct?: TitikDakwahScalarFieldEnum | TitikDakwahScalarFieldEnum[]
-  }
-
-  /**
-   * TitikDakwah findMany
-   */
-  export type TitikDakwahFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahInclude<ExtArgs> | null
-    /**
-     * Filter, which TitikDakwahs to fetch.
-     */
-    where?: TitikDakwahWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of TitikDakwahs to fetch.
-     */
-    orderBy?: TitikDakwahOrderByWithRelationInput | TitikDakwahOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing TitikDakwahs.
-     */
-    cursor?: TitikDakwahWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` TitikDakwahs from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` TitikDakwahs.
-     */
-    skip?: number
-    distinct?: TitikDakwahScalarFieldEnum | TitikDakwahScalarFieldEnum[]
-  }
-
-  /**
-   * TitikDakwah create
-   */
-  export type TitikDakwahCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahInclude<ExtArgs> | null
-    /**
-     * The data needed to create a TitikDakwah.
-     */
-    data: XOR<TitikDakwahCreateInput, TitikDakwahUncheckedCreateInput>
-  }
-
-  /**
-   * TitikDakwah createMany
-   */
-  export type TitikDakwahCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many TitikDakwahs.
-     */
-    data: TitikDakwahCreateManyInput | TitikDakwahCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * TitikDakwah createManyAndReturn
-   */
-  export type TitikDakwahCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * The data used to create many TitikDakwahs.
-     */
-    data: TitikDakwahCreateManyInput | TitikDakwahCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * TitikDakwah update
-   */
-  export type TitikDakwahUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahInclude<ExtArgs> | null
-    /**
-     * The data needed to update a TitikDakwah.
-     */
-    data: XOR<TitikDakwahUpdateInput, TitikDakwahUncheckedUpdateInput>
-    /**
-     * Choose, which TitikDakwah to update.
-     */
-    where: TitikDakwahWhereUniqueInput
-  }
-
-  /**
-   * TitikDakwah updateMany
-   */
-  export type TitikDakwahUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update TitikDakwahs.
-     */
-    data: XOR<TitikDakwahUpdateManyMutationInput, TitikDakwahUncheckedUpdateManyInput>
-    /**
-     * Filter which TitikDakwahs to update
-     */
-    where?: TitikDakwahWhereInput
-    /**
-     * Limit how many TitikDakwahs to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * TitikDakwah updateManyAndReturn
-   */
-  export type TitikDakwahUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * The data used to update TitikDakwahs.
-     */
-    data: XOR<TitikDakwahUpdateManyMutationInput, TitikDakwahUncheckedUpdateManyInput>
-    /**
-     * Filter which TitikDakwahs to update
-     */
-    where?: TitikDakwahWhereInput
-    /**
-     * Limit how many TitikDakwahs to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * TitikDakwah upsert
-   */
-  export type TitikDakwahUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahInclude<ExtArgs> | null
-    /**
-     * The filter to search for the TitikDakwah to update in case it exists.
-     */
-    where: TitikDakwahWhereUniqueInput
-    /**
-     * In case the TitikDakwah found by the `where` argument doesn't exist, create a new TitikDakwah with this data.
-     */
-    create: XOR<TitikDakwahCreateInput, TitikDakwahUncheckedCreateInput>
-    /**
-     * In case the TitikDakwah was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<TitikDakwahUpdateInput, TitikDakwahUncheckedUpdateInput>
-  }
-
-  /**
-   * TitikDakwah delete
-   */
-  export type TitikDakwahDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahInclude<ExtArgs> | null
-    /**
-     * Filter which TitikDakwah to delete.
-     */
-    where: TitikDakwahWhereUniqueInput
-  }
-
-  /**
-   * TitikDakwah deleteMany
-   */
-  export type TitikDakwahDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which TitikDakwahs to delete
-     */
-    where?: TitikDakwahWhereInput
-    /**
-     * Limit how many TitikDakwahs to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * TitikDakwah.unit
-   */
-  export type TitikDakwah$unitArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the UnitOrganisasi
-     */
-    select?: UnitOrganisasiSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the UnitOrganisasi
-     */
-    omit?: UnitOrganisasiOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UnitOrganisasiInclude<ExtArgs> | null
-    where?: UnitOrganisasiWhereInput
-  }
-
-  /**
-   * TitikDakwah.titikMukim
-   */
-  export type TitikDakwah$titikMukimArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimInclude<ExtArgs> | null
-    where?: TitikMukimWhereInput
-  }
-
-  /**
-   * TitikDakwah.delegasi
-   */
-  export type TitikDakwah$delegasiArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiSafari
-     */
-    select?: DelegasiSafariSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiSafari
-     */
-    omit?: DelegasiSafariOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiSafariInclude<ExtArgs> | null
-    where?: DelegasiSafariWhereInput
-    orderBy?: DelegasiSafariOrderByWithRelationInput | DelegasiSafariOrderByWithRelationInput[]
-    cursor?: DelegasiSafariWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: DelegasiSafariScalarFieldEnum | DelegasiSafariScalarFieldEnum[]
-  }
-
-  /**
-   * TitikDakwah without action
-   */
-  export type TitikDakwahDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahInclude<ExtArgs> | null
-  }
-
-
-  /**
    * Model DelegasiSafari
    */
 
@@ -46940,8 +43802,6 @@ export namespace Prisma {
 
   export type DelegasiSafariMinAggregateOutputType = {
     id: string | null
-    titikMukimId: string | null
-    titikDakwahId: string | null
     userId: string | null
     unitId: string | null
     namaLengkap: string | null
@@ -46959,6 +43819,8 @@ export namespace Prisma {
     himpunanPelajar: string | null
     unitPondok: string | null
     kamar: string | null
+    kelas: string | null
+    bagian: string | null
     dusun: string | null
     rtRw: string | null
     desa: string | null
@@ -46973,8 +43835,6 @@ export namespace Prisma {
 
   export type DelegasiSafariMaxAggregateOutputType = {
     id: string | null
-    titikMukimId: string | null
-    titikDakwahId: string | null
     userId: string | null
     unitId: string | null
     namaLengkap: string | null
@@ -46992,6 +43852,8 @@ export namespace Prisma {
     himpunanPelajar: string | null
     unitPondok: string | null
     kamar: string | null
+    kelas: string | null
+    bagian: string | null
     dusun: string | null
     rtRw: string | null
     desa: string | null
@@ -47006,8 +43868,6 @@ export namespace Prisma {
 
   export type DelegasiSafariCountAggregateOutputType = {
     id: number
-    titikMukimId: number
-    titikDakwahId: number
     userId: number
     unitId: number
     namaLengkap: number
@@ -47025,6 +43885,8 @@ export namespace Prisma {
     himpunanPelajar: number
     unitPondok: number
     kamar: number
+    kelas: number
+    bagian: number
     dusun: number
     rtRw: number
     desa: number
@@ -47041,8 +43903,6 @@ export namespace Prisma {
 
   export type DelegasiSafariMinAggregateInputType = {
     id?: true
-    titikMukimId?: true
-    titikDakwahId?: true
     userId?: true
     unitId?: true
     namaLengkap?: true
@@ -47060,6 +43920,8 @@ export namespace Prisma {
     himpunanPelajar?: true
     unitPondok?: true
     kamar?: true
+    kelas?: true
+    bagian?: true
     dusun?: true
     rtRw?: true
     desa?: true
@@ -47074,8 +43936,6 @@ export namespace Prisma {
 
   export type DelegasiSafariMaxAggregateInputType = {
     id?: true
-    titikMukimId?: true
-    titikDakwahId?: true
     userId?: true
     unitId?: true
     namaLengkap?: true
@@ -47093,6 +43953,8 @@ export namespace Prisma {
     himpunanPelajar?: true
     unitPondok?: true
     kamar?: true
+    kelas?: true
+    bagian?: true
     dusun?: true
     rtRw?: true
     desa?: true
@@ -47107,8 +43969,6 @@ export namespace Prisma {
 
   export type DelegasiSafariCountAggregateInputType = {
     id?: true
-    titikMukimId?: true
-    titikDakwahId?: true
     userId?: true
     unitId?: true
     namaLengkap?: true
@@ -47126,6 +43986,8 @@ export namespace Prisma {
     himpunanPelajar?: true
     unitPondok?: true
     kamar?: true
+    kelas?: true
+    bagian?: true
     dusun?: true
     rtRw?: true
     desa?: true
@@ -47213,8 +44075,6 @@ export namespace Prisma {
 
   export type DelegasiSafariGroupByOutputType = {
     id: string
-    titikMukimId: string | null
-    titikDakwahId: string | null
     userId: string
     unitId: string | null
     namaLengkap: string
@@ -47232,6 +44092,8 @@ export namespace Prisma {
     himpunanPelajar: string | null
     unitPondok: string | null
     kamar: string | null
+    kelas: string | null
+    bagian: string | null
     dusun: string | null
     rtRw: string | null
     desa: string | null
@@ -47263,8 +44125,6 @@ export namespace Prisma {
 
   export type DelegasiSafariSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    titikMukimId?: boolean
-    titikDakwahId?: boolean
     userId?: boolean
     unitId?: boolean
     namaLengkap?: boolean
@@ -47282,6 +44142,8 @@ export namespace Prisma {
     himpunanPelajar?: boolean
     unitPondok?: boolean
     kamar?: boolean
+    kelas?: boolean
+    bagian?: boolean
     dusun?: boolean
     rtRw?: boolean
     desa?: boolean
@@ -47293,22 +44155,17 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     unit?: boolean | DelegasiSafari$unitArgs<ExtArgs>
-    titikMukimRel?: boolean | DelegasiSafari$titikMukimRelArgs<ExtArgs>
-    titikDakwahRel?: boolean | DelegasiSafari$titikDakwahRelArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     panitiaSafariDaerah?: boolean | DelegasiSafari$panitiaSafariDaerahArgs<ExtArgs>
     dibuatOleh?: boolean | DelegasiSafari$dibuatOlehArgs<ExtArgs>
     jurnalHarian?: boolean | DelegasiSafari$jurnalHarianArgs<ExtArgs>
     laporanSidak?: boolean | DelegasiSafari$laporanSidakArgs<ExtArgs>
-    mediatorLinks?: boolean | DelegasiSafari$mediatorLinksArgs<ExtArgs>
     basecampLinks?: boolean | DelegasiSafari$basecampLinksArgs<ExtArgs>
     _count?: boolean | DelegasiSafariCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["delegasiSafari"]>
 
   export type DelegasiSafariSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    titikMukimId?: boolean
-    titikDakwahId?: boolean
     userId?: boolean
     unitId?: boolean
     namaLengkap?: boolean
@@ -47326,6 +44183,8 @@ export namespace Prisma {
     himpunanPelajar?: boolean
     unitPondok?: boolean
     kamar?: boolean
+    kelas?: boolean
+    bagian?: boolean
     dusun?: boolean
     rtRw?: boolean
     desa?: boolean
@@ -47337,8 +44196,6 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     unit?: boolean | DelegasiSafari$unitArgs<ExtArgs>
-    titikMukimRel?: boolean | DelegasiSafari$titikMukimRelArgs<ExtArgs>
-    titikDakwahRel?: boolean | DelegasiSafari$titikDakwahRelArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     panitiaSafariDaerah?: boolean | DelegasiSafari$panitiaSafariDaerahArgs<ExtArgs>
     dibuatOleh?: boolean | DelegasiSafari$dibuatOlehArgs<ExtArgs>
@@ -47346,8 +44203,6 @@ export namespace Prisma {
 
   export type DelegasiSafariSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    titikMukimId?: boolean
-    titikDakwahId?: boolean
     userId?: boolean
     unitId?: boolean
     namaLengkap?: boolean
@@ -47365,6 +44220,8 @@ export namespace Prisma {
     himpunanPelajar?: boolean
     unitPondok?: boolean
     kamar?: boolean
+    kelas?: boolean
+    bagian?: boolean
     dusun?: boolean
     rtRw?: boolean
     desa?: boolean
@@ -47376,8 +44233,6 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     unit?: boolean | DelegasiSafari$unitArgs<ExtArgs>
-    titikMukimRel?: boolean | DelegasiSafari$titikMukimRelArgs<ExtArgs>
-    titikDakwahRel?: boolean | DelegasiSafari$titikDakwahRelArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     panitiaSafariDaerah?: boolean | DelegasiSafari$panitiaSafariDaerahArgs<ExtArgs>
     dibuatOleh?: boolean | DelegasiSafari$dibuatOlehArgs<ExtArgs>
@@ -47385,8 +44240,6 @@ export namespace Prisma {
 
   export type DelegasiSafariSelectScalar = {
     id?: boolean
-    titikMukimId?: boolean
-    titikDakwahId?: boolean
     userId?: boolean
     unitId?: boolean
     namaLengkap?: boolean
@@ -47404,6 +44257,8 @@ export namespace Prisma {
     himpunanPelajar?: boolean
     unitPondok?: boolean
     kamar?: boolean
+    kelas?: boolean
+    bagian?: boolean
     dusun?: boolean
     rtRw?: boolean
     desa?: boolean
@@ -47416,32 +44271,25 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type DelegasiSafariOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "titikMukimId" | "titikDakwahId" | "userId" | "unitId" | "namaLengkap" | "noHp" | "asalPondok" | "status" | "alasanGugur" | "kategoriDelegasi" | "sertifikasiAlQuran" | "panitiaSafariDaerahId" | "createdById" | "deletedAt" | "asalDaerah" | "jenisPondok" | "himpunanPelajar" | "unitPondok" | "kamar" | "dusun" | "rtRw" | "desa" | "kecamatan" | "kabupatenKota" | "namaMediator" | "titikMukim" | "titikDakwah" | "createdAt" | "updatedAt", ExtArgs["result"]["delegasiSafari"]>
+  export type DelegasiSafariOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "unitId" | "namaLengkap" | "noHp" | "asalPondok" | "status" | "alasanGugur" | "kategoriDelegasi" | "sertifikasiAlQuran" | "panitiaSafariDaerahId" | "createdById" | "deletedAt" | "asalDaerah" | "jenisPondok" | "himpunanPelajar" | "unitPondok" | "kamar" | "kelas" | "bagian" | "dusun" | "rtRw" | "desa" | "kecamatan" | "kabupatenKota" | "namaMediator" | "titikMukim" | "titikDakwah" | "createdAt" | "updatedAt", ExtArgs["result"]["delegasiSafari"]>
   export type DelegasiSafariInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     unit?: boolean | DelegasiSafari$unitArgs<ExtArgs>
-    titikMukimRel?: boolean | DelegasiSafari$titikMukimRelArgs<ExtArgs>
-    titikDakwahRel?: boolean | DelegasiSafari$titikDakwahRelArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     panitiaSafariDaerah?: boolean | DelegasiSafari$panitiaSafariDaerahArgs<ExtArgs>
     dibuatOleh?: boolean | DelegasiSafari$dibuatOlehArgs<ExtArgs>
     jurnalHarian?: boolean | DelegasiSafari$jurnalHarianArgs<ExtArgs>
     laporanSidak?: boolean | DelegasiSafari$laporanSidakArgs<ExtArgs>
-    mediatorLinks?: boolean | DelegasiSafari$mediatorLinksArgs<ExtArgs>
     basecampLinks?: boolean | DelegasiSafari$basecampLinksArgs<ExtArgs>
     _count?: boolean | DelegasiSafariCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type DelegasiSafariIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     unit?: boolean | DelegasiSafari$unitArgs<ExtArgs>
-    titikMukimRel?: boolean | DelegasiSafari$titikMukimRelArgs<ExtArgs>
-    titikDakwahRel?: boolean | DelegasiSafari$titikDakwahRelArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     panitiaSafariDaerah?: boolean | DelegasiSafari$panitiaSafariDaerahArgs<ExtArgs>
     dibuatOleh?: boolean | DelegasiSafari$dibuatOlehArgs<ExtArgs>
   }
   export type DelegasiSafariIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     unit?: boolean | DelegasiSafari$unitArgs<ExtArgs>
-    titikMukimRel?: boolean | DelegasiSafari$titikMukimRelArgs<ExtArgs>
-    titikDakwahRel?: boolean | DelegasiSafari$titikDakwahRelArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     panitiaSafariDaerah?: boolean | DelegasiSafari$panitiaSafariDaerahArgs<ExtArgs>
     dibuatOleh?: boolean | DelegasiSafari$dibuatOlehArgs<ExtArgs>
@@ -47451,20 +44299,15 @@ export namespace Prisma {
     name: "DelegasiSafari"
     objects: {
       unit: Prisma.$UnitOrganisasiPayload<ExtArgs> | null
-      titikMukimRel: Prisma.$TitikMukimPayload<ExtArgs> | null
-      titikDakwahRel: Prisma.$TitikDakwahPayload<ExtArgs> | null
       user: Prisma.$UserPayload<ExtArgs>
       panitiaSafariDaerah: Prisma.$PanitiaSafariDaerahPayload<ExtArgs> | null
       dibuatOleh: Prisma.$UserPayload<ExtArgs> | null
       jurnalHarian: Prisma.$JurnalHarianSafariPayload<ExtArgs>[]
       laporanSidak: Prisma.$LaporanSidakPayload<ExtArgs>[]
-      mediatorLinks: Prisma.$DelegasiMediatorPayload<ExtArgs>[]
       basecampLinks: Prisma.$DelegasiBasecampPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      titikMukimId: string | null
-      titikDakwahId: string | null
       userId: string
       unitId: string | null
       namaLengkap: string
@@ -47482,6 +44325,8 @@ export namespace Prisma {
       himpunanPelajar: string | null
       unitPondok: string | null
       kamar: string | null
+      kelas: string | null
+      bagian: string | null
       dusun: string | null
       rtRw: string | null
       desa: string | null
@@ -47887,14 +44732,11 @@ export namespace Prisma {
   export interface Prisma__DelegasiSafariClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     unit<T extends DelegasiSafari$unitArgs<ExtArgs> = {}>(args?: Subset<T, DelegasiSafari$unitArgs<ExtArgs>>): Prisma__UnitOrganisasiClient<$Result.GetResult<Prisma.$UnitOrganisasiPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    titikMukimRel<T extends DelegasiSafari$titikMukimRelArgs<ExtArgs> = {}>(args?: Subset<T, DelegasiSafari$titikMukimRelArgs<ExtArgs>>): Prisma__TitikMukimClient<$Result.GetResult<Prisma.$TitikMukimPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    titikDakwahRel<T extends DelegasiSafari$titikDakwahRelArgs<ExtArgs> = {}>(args?: Subset<T, DelegasiSafari$titikDakwahRelArgs<ExtArgs>>): Prisma__TitikDakwahClient<$Result.GetResult<Prisma.$TitikDakwahPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     panitiaSafariDaerah<T extends DelegasiSafari$panitiaSafariDaerahArgs<ExtArgs> = {}>(args?: Subset<T, DelegasiSafari$panitiaSafariDaerahArgs<ExtArgs>>): Prisma__PanitiaSafariDaerahClient<$Result.GetResult<Prisma.$PanitiaSafariDaerahPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     dibuatOleh<T extends DelegasiSafari$dibuatOlehArgs<ExtArgs> = {}>(args?: Subset<T, DelegasiSafari$dibuatOlehArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     jurnalHarian<T extends DelegasiSafari$jurnalHarianArgs<ExtArgs> = {}>(args?: Subset<T, DelegasiSafari$jurnalHarianArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JurnalHarianSafariPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     laporanSidak<T extends DelegasiSafari$laporanSidakArgs<ExtArgs> = {}>(args?: Subset<T, DelegasiSafari$laporanSidakArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LaporanSidakPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    mediatorLinks<T extends DelegasiSafari$mediatorLinksArgs<ExtArgs> = {}>(args?: Subset<T, DelegasiSafari$mediatorLinksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DelegasiMediatorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     basecampLinks<T extends DelegasiSafari$basecampLinksArgs<ExtArgs> = {}>(args?: Subset<T, DelegasiSafari$basecampLinksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DelegasiBasecampPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -47926,8 +44768,6 @@ export namespace Prisma {
    */
   interface DelegasiSafariFieldRefs {
     readonly id: FieldRef<"DelegasiSafari", 'String'>
-    readonly titikMukimId: FieldRef<"DelegasiSafari", 'String'>
-    readonly titikDakwahId: FieldRef<"DelegasiSafari", 'String'>
     readonly userId: FieldRef<"DelegasiSafari", 'String'>
     readonly unitId: FieldRef<"DelegasiSafari", 'String'>
     readonly namaLengkap: FieldRef<"DelegasiSafari", 'String'>
@@ -47945,6 +44785,8 @@ export namespace Prisma {
     readonly himpunanPelajar: FieldRef<"DelegasiSafari", 'String'>
     readonly unitPondok: FieldRef<"DelegasiSafari", 'String'>
     readonly kamar: FieldRef<"DelegasiSafari", 'String'>
+    readonly kelas: FieldRef<"DelegasiSafari", 'String'>
+    readonly bagian: FieldRef<"DelegasiSafari", 'String'>
     readonly dusun: FieldRef<"DelegasiSafari", 'String'>
     readonly rtRw: FieldRef<"DelegasiSafari", 'String'>
     readonly desa: FieldRef<"DelegasiSafari", 'String'>
@@ -48370,44 +45212,6 @@ export namespace Prisma {
   }
 
   /**
-   * DelegasiSafari.titikMukimRel
-   */
-  export type DelegasiSafari$titikMukimRelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikMukim
-     */
-    select?: TitikMukimSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikMukim
-     */
-    omit?: TitikMukimOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikMukimInclude<ExtArgs> | null
-    where?: TitikMukimWhereInput
-  }
-
-  /**
-   * DelegasiSafari.titikDakwahRel
-   */
-  export type DelegasiSafari$titikDakwahRelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the TitikDakwah
-     */
-    select?: TitikDakwahSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the TitikDakwah
-     */
-    omit?: TitikDakwahOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: TitikDakwahInclude<ExtArgs> | null
-    where?: TitikDakwahWhereInput
-  }
-
-  /**
    * DelegasiSafari.panitiaSafariDaerah
    */
   export type DelegasiSafari$panitiaSafariDaerahArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -48491,30 +45295,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LaporanSidakScalarFieldEnum | LaporanSidakScalarFieldEnum[]
-  }
-
-  /**
-   * DelegasiSafari.mediatorLinks
-   */
-  export type DelegasiSafari$mediatorLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorInclude<ExtArgs> | null
-    where?: DelegasiMediatorWhereInput
-    orderBy?: DelegasiMediatorOrderByWithRelationInput | DelegasiMediatorOrderByWithRelationInput[]
-    cursor?: DelegasiMediatorWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: DelegasiMediatorScalarFieldEnum | DelegasiMediatorScalarFieldEnum[]
   }
 
   /**
@@ -57349,2246 +54129,6 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: LaporanSafariVInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model Mediator
-   */
-
-  export type AggregateMediator = {
-    _count: MediatorCountAggregateOutputType | null
-    _min: MediatorMinAggregateOutputType | null
-    _max: MediatorMaxAggregateOutputType | null
-  }
-
-  export type MediatorMinAggregateOutputType = {
-    id: string | null
-    nama: string | null
-    noHp: string | null
-    email: string | null
-    alamat: string | null
-    kecamatan: string | null
-    kabupaten: string | null
-    provinsi: string | null
-    peran: $Enums.JenisMediator | null
-    status: $Enums.StatusMediator | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type MediatorMaxAggregateOutputType = {
-    id: string | null
-    nama: string | null
-    noHp: string | null
-    email: string | null
-    alamat: string | null
-    kecamatan: string | null
-    kabupaten: string | null
-    provinsi: string | null
-    peran: $Enums.JenisMediator | null
-    status: $Enums.StatusMediator | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type MediatorCountAggregateOutputType = {
-    id: number
-    nama: number
-    noHp: number
-    email: number
-    alamat: number
-    kecamatan: number
-    kabupaten: number
-    provinsi: number
-    peran: number
-    status: number
-    createdAt: number
-    updatedAt: number
-    _all: number
-  }
-
-
-  export type MediatorMinAggregateInputType = {
-    id?: true
-    nama?: true
-    noHp?: true
-    email?: true
-    alamat?: true
-    kecamatan?: true
-    kabupaten?: true
-    provinsi?: true
-    peran?: true
-    status?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type MediatorMaxAggregateInputType = {
-    id?: true
-    nama?: true
-    noHp?: true
-    email?: true
-    alamat?: true
-    kecamatan?: true
-    kabupaten?: true
-    provinsi?: true
-    peran?: true
-    status?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type MediatorCountAggregateInputType = {
-    id?: true
-    nama?: true
-    noHp?: true
-    email?: true
-    alamat?: true
-    kecamatan?: true
-    kabupaten?: true
-    provinsi?: true
-    peran?: true
-    status?: true
-    createdAt?: true
-    updatedAt?: true
-    _all?: true
-  }
-
-  export type MediatorAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which Mediator to aggregate.
-     */
-    where?: MediatorWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Mediators to fetch.
-     */
-    orderBy?: MediatorOrderByWithRelationInput | MediatorOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: MediatorWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Mediators from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Mediators.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned Mediators
-    **/
-    _count?: true | MediatorCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: MediatorMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: MediatorMaxAggregateInputType
-  }
-
-  export type GetMediatorAggregateType<T extends MediatorAggregateArgs> = {
-        [P in keyof T & keyof AggregateMediator]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateMediator[P]>
-      : GetScalarType<T[P], AggregateMediator[P]>
-  }
-
-
-
-
-  export type MediatorGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: MediatorWhereInput
-    orderBy?: MediatorOrderByWithAggregationInput | MediatorOrderByWithAggregationInput[]
-    by: MediatorScalarFieldEnum[] | MediatorScalarFieldEnum
-    having?: MediatorScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: MediatorCountAggregateInputType | true
-    _min?: MediatorMinAggregateInputType
-    _max?: MediatorMaxAggregateInputType
-  }
-
-  export type MediatorGroupByOutputType = {
-    id: string
-    nama: string
-    noHp: string
-    email: string | null
-    alamat: string | null
-    kecamatan: string
-    kabupaten: string
-    provinsi: string
-    peran: $Enums.JenisMediator
-    status: $Enums.StatusMediator
-    createdAt: Date
-    updatedAt: Date
-    _count: MediatorCountAggregateOutputType | null
-    _min: MediatorMinAggregateOutputType | null
-    _max: MediatorMaxAggregateOutputType | null
-  }
-
-  type GetMediatorGroupByPayload<T extends MediatorGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<MediatorGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof MediatorGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], MediatorGroupByOutputType[P]>
-            : GetScalarType<T[P], MediatorGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type MediatorSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    nama?: boolean
-    noHp?: boolean
-    email?: boolean
-    alamat?: boolean
-    kecamatan?: boolean
-    kabupaten?: boolean
-    provinsi?: boolean
-    peran?: boolean
-    status?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    delegasi?: boolean | Mediator$delegasiArgs<ExtArgs>
-    _count?: boolean | MediatorCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["mediator"]>
-
-  export type MediatorSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    nama?: boolean
-    noHp?: boolean
-    email?: boolean
-    alamat?: boolean
-    kecamatan?: boolean
-    kabupaten?: boolean
-    provinsi?: boolean
-    peran?: boolean
-    status?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }, ExtArgs["result"]["mediator"]>
-
-  export type MediatorSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    nama?: boolean
-    noHp?: boolean
-    email?: boolean
-    alamat?: boolean
-    kecamatan?: boolean
-    kabupaten?: boolean
-    provinsi?: boolean
-    peran?: boolean
-    status?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }, ExtArgs["result"]["mediator"]>
-
-  export type MediatorSelectScalar = {
-    id?: boolean
-    nama?: boolean
-    noHp?: boolean
-    email?: boolean
-    alamat?: boolean
-    kecamatan?: boolean
-    kabupaten?: boolean
-    provinsi?: boolean
-    peran?: boolean
-    status?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }
-
-  export type MediatorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nama" | "noHp" | "email" | "alamat" | "kecamatan" | "kabupaten" | "provinsi" | "peran" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["mediator"]>
-  export type MediatorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    delegasi?: boolean | Mediator$delegasiArgs<ExtArgs>
-    _count?: boolean | MediatorCountOutputTypeDefaultArgs<ExtArgs>
-  }
-  export type MediatorIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type MediatorIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-
-  export type $MediatorPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "Mediator"
-    objects: {
-      delegasi: Prisma.$DelegasiMediatorPayload<ExtArgs>[]
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      nama: string
-      noHp: string
-      email: string | null
-      alamat: string | null
-      kecamatan: string
-      kabupaten: string
-      provinsi: string
-      peran: $Enums.JenisMediator
-      status: $Enums.StatusMediator
-      createdAt: Date
-      updatedAt: Date
-    }, ExtArgs["result"]["mediator"]>
-    composites: {}
-  }
-
-  type MediatorGetPayload<S extends boolean | null | undefined | MediatorDefaultArgs> = $Result.GetResult<Prisma.$MediatorPayload, S>
-
-  type MediatorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<MediatorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: MediatorCountAggregateInputType | true
-    }
-
-  export interface MediatorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Mediator'], meta: { name: 'Mediator' } }
-    /**
-     * Find zero or one Mediator that matches the filter.
-     * @param {MediatorFindUniqueArgs} args - Arguments to find a Mediator
-     * @example
-     * // Get one Mediator
-     * const mediator = await prisma.mediator.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends MediatorFindUniqueArgs>(args: SelectSubset<T, MediatorFindUniqueArgs<ExtArgs>>): Prisma__MediatorClient<$Result.GetResult<Prisma.$MediatorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one Mediator that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {MediatorFindUniqueOrThrowArgs} args - Arguments to find a Mediator
-     * @example
-     * // Get one Mediator
-     * const mediator = await prisma.mediator.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends MediatorFindUniqueOrThrowArgs>(args: SelectSubset<T, MediatorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MediatorClient<$Result.GetResult<Prisma.$MediatorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Mediator that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {MediatorFindFirstArgs} args - Arguments to find a Mediator
-     * @example
-     * // Get one Mediator
-     * const mediator = await prisma.mediator.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends MediatorFindFirstArgs>(args?: SelectSubset<T, MediatorFindFirstArgs<ExtArgs>>): Prisma__MediatorClient<$Result.GetResult<Prisma.$MediatorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Mediator that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {MediatorFindFirstOrThrowArgs} args - Arguments to find a Mediator
-     * @example
-     * // Get one Mediator
-     * const mediator = await prisma.mediator.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends MediatorFindFirstOrThrowArgs>(args?: SelectSubset<T, MediatorFindFirstOrThrowArgs<ExtArgs>>): Prisma__MediatorClient<$Result.GetResult<Prisma.$MediatorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more Mediators that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {MediatorFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all Mediators
-     * const mediators = await prisma.mediator.findMany()
-     * 
-     * // Get first 10 Mediators
-     * const mediators = await prisma.mediator.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const mediatorWithIdOnly = await prisma.mediator.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends MediatorFindManyArgs>(args?: SelectSubset<T, MediatorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MediatorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a Mediator.
-     * @param {MediatorCreateArgs} args - Arguments to create a Mediator.
-     * @example
-     * // Create one Mediator
-     * const Mediator = await prisma.mediator.create({
-     *   data: {
-     *     // ... data to create a Mediator
-     *   }
-     * })
-     * 
-     */
-    create<T extends MediatorCreateArgs>(args: SelectSubset<T, MediatorCreateArgs<ExtArgs>>): Prisma__MediatorClient<$Result.GetResult<Prisma.$MediatorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many Mediators.
-     * @param {MediatorCreateManyArgs} args - Arguments to create many Mediators.
-     * @example
-     * // Create many Mediators
-     * const mediator = await prisma.mediator.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends MediatorCreateManyArgs>(args?: SelectSubset<T, MediatorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many Mediators and returns the data saved in the database.
-     * @param {MediatorCreateManyAndReturnArgs} args - Arguments to create many Mediators.
-     * @example
-     * // Create many Mediators
-     * const mediator = await prisma.mediator.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many Mediators and only return the `id`
-     * const mediatorWithIdOnly = await prisma.mediator.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends MediatorCreateManyAndReturnArgs>(args?: SelectSubset<T, MediatorCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MediatorPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a Mediator.
-     * @param {MediatorDeleteArgs} args - Arguments to delete one Mediator.
-     * @example
-     * // Delete one Mediator
-     * const Mediator = await prisma.mediator.delete({
-     *   where: {
-     *     // ... filter to delete one Mediator
-     *   }
-     * })
-     * 
-     */
-    delete<T extends MediatorDeleteArgs>(args: SelectSubset<T, MediatorDeleteArgs<ExtArgs>>): Prisma__MediatorClient<$Result.GetResult<Prisma.$MediatorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one Mediator.
-     * @param {MediatorUpdateArgs} args - Arguments to update one Mediator.
-     * @example
-     * // Update one Mediator
-     * const mediator = await prisma.mediator.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends MediatorUpdateArgs>(args: SelectSubset<T, MediatorUpdateArgs<ExtArgs>>): Prisma__MediatorClient<$Result.GetResult<Prisma.$MediatorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more Mediators.
-     * @param {MediatorDeleteManyArgs} args - Arguments to filter Mediators to delete.
-     * @example
-     * // Delete a few Mediators
-     * const { count } = await prisma.mediator.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends MediatorDeleteManyArgs>(args?: SelectSubset<T, MediatorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Mediators.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {MediatorUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many Mediators
-     * const mediator = await prisma.mediator.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends MediatorUpdateManyArgs>(args: SelectSubset<T, MediatorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Mediators and returns the data updated in the database.
-     * @param {MediatorUpdateManyAndReturnArgs} args - Arguments to update many Mediators.
-     * @example
-     * // Update many Mediators
-     * const mediator = await prisma.mediator.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more Mediators and only return the `id`
-     * const mediatorWithIdOnly = await prisma.mediator.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends MediatorUpdateManyAndReturnArgs>(args: SelectSubset<T, MediatorUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MediatorPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one Mediator.
-     * @param {MediatorUpsertArgs} args - Arguments to update or create a Mediator.
-     * @example
-     * // Update or create a Mediator
-     * const mediator = await prisma.mediator.upsert({
-     *   create: {
-     *     // ... data to create a Mediator
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the Mediator we want to update
-     *   }
-     * })
-     */
-    upsert<T extends MediatorUpsertArgs>(args: SelectSubset<T, MediatorUpsertArgs<ExtArgs>>): Prisma__MediatorClient<$Result.GetResult<Prisma.$MediatorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of Mediators.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {MediatorCountArgs} args - Arguments to filter Mediators to count.
-     * @example
-     * // Count the number of Mediators
-     * const count = await prisma.mediator.count({
-     *   where: {
-     *     // ... the filter for the Mediators we want to count
-     *   }
-     * })
-    **/
-    count<T extends MediatorCountArgs>(
-      args?: Subset<T, MediatorCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], MediatorCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a Mediator.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {MediatorAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends MediatorAggregateArgs>(args: Subset<T, MediatorAggregateArgs>): Prisma.PrismaPromise<GetMediatorAggregateType<T>>
-
-    /**
-     * Group by Mediator.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {MediatorGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends MediatorGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: MediatorGroupByArgs['orderBy'] }
-        : { orderBy?: MediatorGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, MediatorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMediatorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the Mediator model
-   */
-  readonly fields: MediatorFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for Mediator.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__MediatorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    delegasi<T extends Mediator$delegasiArgs<ExtArgs> = {}>(args?: Subset<T, Mediator$delegasiArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DelegasiMediatorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the Mediator model
-   */
-  interface MediatorFieldRefs {
-    readonly id: FieldRef<"Mediator", 'String'>
-    readonly nama: FieldRef<"Mediator", 'String'>
-    readonly noHp: FieldRef<"Mediator", 'String'>
-    readonly email: FieldRef<"Mediator", 'String'>
-    readonly alamat: FieldRef<"Mediator", 'String'>
-    readonly kecamatan: FieldRef<"Mediator", 'String'>
-    readonly kabupaten: FieldRef<"Mediator", 'String'>
-    readonly provinsi: FieldRef<"Mediator", 'String'>
-    readonly peran: FieldRef<"Mediator", 'JenisMediator'>
-    readonly status: FieldRef<"Mediator", 'StatusMediator'>
-    readonly createdAt: FieldRef<"Mediator", 'DateTime'>
-    readonly updatedAt: FieldRef<"Mediator", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * Mediator findUnique
-   */
-  export type MediatorFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Mediator
-     */
-    select?: MediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Mediator
-     */
-    omit?: MediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: MediatorInclude<ExtArgs> | null
-    /**
-     * Filter, which Mediator to fetch.
-     */
-    where: MediatorWhereUniqueInput
-  }
-
-  /**
-   * Mediator findUniqueOrThrow
-   */
-  export type MediatorFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Mediator
-     */
-    select?: MediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Mediator
-     */
-    omit?: MediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: MediatorInclude<ExtArgs> | null
-    /**
-     * Filter, which Mediator to fetch.
-     */
-    where: MediatorWhereUniqueInput
-  }
-
-  /**
-   * Mediator findFirst
-   */
-  export type MediatorFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Mediator
-     */
-    select?: MediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Mediator
-     */
-    omit?: MediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: MediatorInclude<ExtArgs> | null
-    /**
-     * Filter, which Mediator to fetch.
-     */
-    where?: MediatorWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Mediators to fetch.
-     */
-    orderBy?: MediatorOrderByWithRelationInput | MediatorOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for Mediators.
-     */
-    cursor?: MediatorWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Mediators from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Mediators.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Mediators.
-     */
-    distinct?: MediatorScalarFieldEnum | MediatorScalarFieldEnum[]
-  }
-
-  /**
-   * Mediator findFirstOrThrow
-   */
-  export type MediatorFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Mediator
-     */
-    select?: MediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Mediator
-     */
-    omit?: MediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: MediatorInclude<ExtArgs> | null
-    /**
-     * Filter, which Mediator to fetch.
-     */
-    where?: MediatorWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Mediators to fetch.
-     */
-    orderBy?: MediatorOrderByWithRelationInput | MediatorOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for Mediators.
-     */
-    cursor?: MediatorWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Mediators from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Mediators.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Mediators.
-     */
-    distinct?: MediatorScalarFieldEnum | MediatorScalarFieldEnum[]
-  }
-
-  /**
-   * Mediator findMany
-   */
-  export type MediatorFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Mediator
-     */
-    select?: MediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Mediator
-     */
-    omit?: MediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: MediatorInclude<ExtArgs> | null
-    /**
-     * Filter, which Mediators to fetch.
-     */
-    where?: MediatorWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Mediators to fetch.
-     */
-    orderBy?: MediatorOrderByWithRelationInput | MediatorOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing Mediators.
-     */
-    cursor?: MediatorWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Mediators from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Mediators.
-     */
-    skip?: number
-    distinct?: MediatorScalarFieldEnum | MediatorScalarFieldEnum[]
-  }
-
-  /**
-   * Mediator create
-   */
-  export type MediatorCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Mediator
-     */
-    select?: MediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Mediator
-     */
-    omit?: MediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: MediatorInclude<ExtArgs> | null
-    /**
-     * The data needed to create a Mediator.
-     */
-    data: XOR<MediatorCreateInput, MediatorUncheckedCreateInput>
-  }
-
-  /**
-   * Mediator createMany
-   */
-  export type MediatorCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many Mediators.
-     */
-    data: MediatorCreateManyInput | MediatorCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * Mediator createManyAndReturn
-   */
-  export type MediatorCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Mediator
-     */
-    select?: MediatorSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Mediator
-     */
-    omit?: MediatorOmit<ExtArgs> | null
-    /**
-     * The data used to create many Mediators.
-     */
-    data: MediatorCreateManyInput | MediatorCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * Mediator update
-   */
-  export type MediatorUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Mediator
-     */
-    select?: MediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Mediator
-     */
-    omit?: MediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: MediatorInclude<ExtArgs> | null
-    /**
-     * The data needed to update a Mediator.
-     */
-    data: XOR<MediatorUpdateInput, MediatorUncheckedUpdateInput>
-    /**
-     * Choose, which Mediator to update.
-     */
-    where: MediatorWhereUniqueInput
-  }
-
-  /**
-   * Mediator updateMany
-   */
-  export type MediatorUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update Mediators.
-     */
-    data: XOR<MediatorUpdateManyMutationInput, MediatorUncheckedUpdateManyInput>
-    /**
-     * Filter which Mediators to update
-     */
-    where?: MediatorWhereInput
-    /**
-     * Limit how many Mediators to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * Mediator updateManyAndReturn
-   */
-  export type MediatorUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Mediator
-     */
-    select?: MediatorSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Mediator
-     */
-    omit?: MediatorOmit<ExtArgs> | null
-    /**
-     * The data used to update Mediators.
-     */
-    data: XOR<MediatorUpdateManyMutationInput, MediatorUncheckedUpdateManyInput>
-    /**
-     * Filter which Mediators to update
-     */
-    where?: MediatorWhereInput
-    /**
-     * Limit how many Mediators to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * Mediator upsert
-   */
-  export type MediatorUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Mediator
-     */
-    select?: MediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Mediator
-     */
-    omit?: MediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: MediatorInclude<ExtArgs> | null
-    /**
-     * The filter to search for the Mediator to update in case it exists.
-     */
-    where: MediatorWhereUniqueInput
-    /**
-     * In case the Mediator found by the `where` argument doesn't exist, create a new Mediator with this data.
-     */
-    create: XOR<MediatorCreateInput, MediatorUncheckedCreateInput>
-    /**
-     * In case the Mediator was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<MediatorUpdateInput, MediatorUncheckedUpdateInput>
-  }
-
-  /**
-   * Mediator delete
-   */
-  export type MediatorDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Mediator
-     */
-    select?: MediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Mediator
-     */
-    omit?: MediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: MediatorInclude<ExtArgs> | null
-    /**
-     * Filter which Mediator to delete.
-     */
-    where: MediatorWhereUniqueInput
-  }
-
-  /**
-   * Mediator deleteMany
-   */
-  export type MediatorDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which Mediators to delete
-     */
-    where?: MediatorWhereInput
-    /**
-     * Limit how many Mediators to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * Mediator.delegasi
-   */
-  export type Mediator$delegasiArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorInclude<ExtArgs> | null
-    where?: DelegasiMediatorWhereInput
-    orderBy?: DelegasiMediatorOrderByWithRelationInput | DelegasiMediatorOrderByWithRelationInput[]
-    cursor?: DelegasiMediatorWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: DelegasiMediatorScalarFieldEnum | DelegasiMediatorScalarFieldEnum[]
-  }
-
-  /**
-   * Mediator without action
-   */
-  export type MediatorDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Mediator
-     */
-    select?: MediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Mediator
-     */
-    omit?: MediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: MediatorInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model DelegasiMediator
-   */
-
-  export type AggregateDelegasiMediator = {
-    _count: DelegasiMediatorCountAggregateOutputType | null
-    _min: DelegasiMediatorMinAggregateOutputType | null
-    _max: DelegasiMediatorMaxAggregateOutputType | null
-  }
-
-  export type DelegasiMediatorMinAggregateOutputType = {
-    id: string | null
-    delegasiId: string | null
-    mediatorId: string | null
-    tanggal: Date | null
-    aktivitas: string | null
-    createdAt: Date | null
-  }
-
-  export type DelegasiMediatorMaxAggregateOutputType = {
-    id: string | null
-    delegasiId: string | null
-    mediatorId: string | null
-    tanggal: Date | null
-    aktivitas: string | null
-    createdAt: Date | null
-  }
-
-  export type DelegasiMediatorCountAggregateOutputType = {
-    id: number
-    delegasiId: number
-    mediatorId: number
-    tanggal: number
-    aktivitas: number
-    createdAt: number
-    _all: number
-  }
-
-
-  export type DelegasiMediatorMinAggregateInputType = {
-    id?: true
-    delegasiId?: true
-    mediatorId?: true
-    tanggal?: true
-    aktivitas?: true
-    createdAt?: true
-  }
-
-  export type DelegasiMediatorMaxAggregateInputType = {
-    id?: true
-    delegasiId?: true
-    mediatorId?: true
-    tanggal?: true
-    aktivitas?: true
-    createdAt?: true
-  }
-
-  export type DelegasiMediatorCountAggregateInputType = {
-    id?: true
-    delegasiId?: true
-    mediatorId?: true
-    tanggal?: true
-    aktivitas?: true
-    createdAt?: true
-    _all?: true
-  }
-
-  export type DelegasiMediatorAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which DelegasiMediator to aggregate.
-     */
-    where?: DelegasiMediatorWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of DelegasiMediators to fetch.
-     */
-    orderBy?: DelegasiMediatorOrderByWithRelationInput | DelegasiMediatorOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: DelegasiMediatorWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` DelegasiMediators from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` DelegasiMediators.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned DelegasiMediators
-    **/
-    _count?: true | DelegasiMediatorCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: DelegasiMediatorMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: DelegasiMediatorMaxAggregateInputType
-  }
-
-  export type GetDelegasiMediatorAggregateType<T extends DelegasiMediatorAggregateArgs> = {
-        [P in keyof T & keyof AggregateDelegasiMediator]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateDelegasiMediator[P]>
-      : GetScalarType<T[P], AggregateDelegasiMediator[P]>
-  }
-
-
-
-
-  export type DelegasiMediatorGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: DelegasiMediatorWhereInput
-    orderBy?: DelegasiMediatorOrderByWithAggregationInput | DelegasiMediatorOrderByWithAggregationInput[]
-    by: DelegasiMediatorScalarFieldEnum[] | DelegasiMediatorScalarFieldEnum
-    having?: DelegasiMediatorScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: DelegasiMediatorCountAggregateInputType | true
-    _min?: DelegasiMediatorMinAggregateInputType
-    _max?: DelegasiMediatorMaxAggregateInputType
-  }
-
-  export type DelegasiMediatorGroupByOutputType = {
-    id: string
-    delegasiId: string
-    mediatorId: string
-    tanggal: Date
-    aktivitas: string | null
-    createdAt: Date
-    _count: DelegasiMediatorCountAggregateOutputType | null
-    _min: DelegasiMediatorMinAggregateOutputType | null
-    _max: DelegasiMediatorMaxAggregateOutputType | null
-  }
-
-  type GetDelegasiMediatorGroupByPayload<T extends DelegasiMediatorGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<DelegasiMediatorGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof DelegasiMediatorGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], DelegasiMediatorGroupByOutputType[P]>
-            : GetScalarType<T[P], DelegasiMediatorGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type DelegasiMediatorSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    delegasiId?: boolean
-    mediatorId?: boolean
-    tanggal?: boolean
-    aktivitas?: boolean
-    createdAt?: boolean
-    delegasi?: boolean | DelegasiSafariDefaultArgs<ExtArgs>
-    mediator?: boolean | MediatorDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["delegasiMediator"]>
-
-  export type DelegasiMediatorSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    delegasiId?: boolean
-    mediatorId?: boolean
-    tanggal?: boolean
-    aktivitas?: boolean
-    createdAt?: boolean
-    delegasi?: boolean | DelegasiSafariDefaultArgs<ExtArgs>
-    mediator?: boolean | MediatorDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["delegasiMediator"]>
-
-  export type DelegasiMediatorSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    delegasiId?: boolean
-    mediatorId?: boolean
-    tanggal?: boolean
-    aktivitas?: boolean
-    createdAt?: boolean
-    delegasi?: boolean | DelegasiSafariDefaultArgs<ExtArgs>
-    mediator?: boolean | MediatorDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["delegasiMediator"]>
-
-  export type DelegasiMediatorSelectScalar = {
-    id?: boolean
-    delegasiId?: boolean
-    mediatorId?: boolean
-    tanggal?: boolean
-    aktivitas?: boolean
-    createdAt?: boolean
-  }
-
-  export type DelegasiMediatorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "delegasiId" | "mediatorId" | "tanggal" | "aktivitas" | "createdAt", ExtArgs["result"]["delegasiMediator"]>
-  export type DelegasiMediatorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    delegasi?: boolean | DelegasiSafariDefaultArgs<ExtArgs>
-    mediator?: boolean | MediatorDefaultArgs<ExtArgs>
-  }
-  export type DelegasiMediatorIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    delegasi?: boolean | DelegasiSafariDefaultArgs<ExtArgs>
-    mediator?: boolean | MediatorDefaultArgs<ExtArgs>
-  }
-  export type DelegasiMediatorIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    delegasi?: boolean | DelegasiSafariDefaultArgs<ExtArgs>
-    mediator?: boolean | MediatorDefaultArgs<ExtArgs>
-  }
-
-  export type $DelegasiMediatorPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "DelegasiMediator"
-    objects: {
-      delegasi: Prisma.$DelegasiSafariPayload<ExtArgs>
-      mediator: Prisma.$MediatorPayload<ExtArgs>
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      delegasiId: string
-      mediatorId: string
-      tanggal: Date
-      aktivitas: string | null
-      createdAt: Date
-    }, ExtArgs["result"]["delegasiMediator"]>
-    composites: {}
-  }
-
-  type DelegasiMediatorGetPayload<S extends boolean | null | undefined | DelegasiMediatorDefaultArgs> = $Result.GetResult<Prisma.$DelegasiMediatorPayload, S>
-
-  type DelegasiMediatorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<DelegasiMediatorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: DelegasiMediatorCountAggregateInputType | true
-    }
-
-  export interface DelegasiMediatorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DelegasiMediator'], meta: { name: 'DelegasiMediator' } }
-    /**
-     * Find zero or one DelegasiMediator that matches the filter.
-     * @param {DelegasiMediatorFindUniqueArgs} args - Arguments to find a DelegasiMediator
-     * @example
-     * // Get one DelegasiMediator
-     * const delegasiMediator = await prisma.delegasiMediator.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends DelegasiMediatorFindUniqueArgs>(args: SelectSubset<T, DelegasiMediatorFindUniqueArgs<ExtArgs>>): Prisma__DelegasiMediatorClient<$Result.GetResult<Prisma.$DelegasiMediatorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one DelegasiMediator that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {DelegasiMediatorFindUniqueOrThrowArgs} args - Arguments to find a DelegasiMediator
-     * @example
-     * // Get one DelegasiMediator
-     * const delegasiMediator = await prisma.delegasiMediator.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends DelegasiMediatorFindUniqueOrThrowArgs>(args: SelectSubset<T, DelegasiMediatorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DelegasiMediatorClient<$Result.GetResult<Prisma.$DelegasiMediatorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first DelegasiMediator that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DelegasiMediatorFindFirstArgs} args - Arguments to find a DelegasiMediator
-     * @example
-     * // Get one DelegasiMediator
-     * const delegasiMediator = await prisma.delegasiMediator.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends DelegasiMediatorFindFirstArgs>(args?: SelectSubset<T, DelegasiMediatorFindFirstArgs<ExtArgs>>): Prisma__DelegasiMediatorClient<$Result.GetResult<Prisma.$DelegasiMediatorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first DelegasiMediator that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DelegasiMediatorFindFirstOrThrowArgs} args - Arguments to find a DelegasiMediator
-     * @example
-     * // Get one DelegasiMediator
-     * const delegasiMediator = await prisma.delegasiMediator.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends DelegasiMediatorFindFirstOrThrowArgs>(args?: SelectSubset<T, DelegasiMediatorFindFirstOrThrowArgs<ExtArgs>>): Prisma__DelegasiMediatorClient<$Result.GetResult<Prisma.$DelegasiMediatorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more DelegasiMediators that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DelegasiMediatorFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all DelegasiMediators
-     * const delegasiMediators = await prisma.delegasiMediator.findMany()
-     * 
-     * // Get first 10 DelegasiMediators
-     * const delegasiMediators = await prisma.delegasiMediator.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const delegasiMediatorWithIdOnly = await prisma.delegasiMediator.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends DelegasiMediatorFindManyArgs>(args?: SelectSubset<T, DelegasiMediatorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DelegasiMediatorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a DelegasiMediator.
-     * @param {DelegasiMediatorCreateArgs} args - Arguments to create a DelegasiMediator.
-     * @example
-     * // Create one DelegasiMediator
-     * const DelegasiMediator = await prisma.delegasiMediator.create({
-     *   data: {
-     *     // ... data to create a DelegasiMediator
-     *   }
-     * })
-     * 
-     */
-    create<T extends DelegasiMediatorCreateArgs>(args: SelectSubset<T, DelegasiMediatorCreateArgs<ExtArgs>>): Prisma__DelegasiMediatorClient<$Result.GetResult<Prisma.$DelegasiMediatorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many DelegasiMediators.
-     * @param {DelegasiMediatorCreateManyArgs} args - Arguments to create many DelegasiMediators.
-     * @example
-     * // Create many DelegasiMediators
-     * const delegasiMediator = await prisma.delegasiMediator.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends DelegasiMediatorCreateManyArgs>(args?: SelectSubset<T, DelegasiMediatorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many DelegasiMediators and returns the data saved in the database.
-     * @param {DelegasiMediatorCreateManyAndReturnArgs} args - Arguments to create many DelegasiMediators.
-     * @example
-     * // Create many DelegasiMediators
-     * const delegasiMediator = await prisma.delegasiMediator.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many DelegasiMediators and only return the `id`
-     * const delegasiMediatorWithIdOnly = await prisma.delegasiMediator.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends DelegasiMediatorCreateManyAndReturnArgs>(args?: SelectSubset<T, DelegasiMediatorCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DelegasiMediatorPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a DelegasiMediator.
-     * @param {DelegasiMediatorDeleteArgs} args - Arguments to delete one DelegasiMediator.
-     * @example
-     * // Delete one DelegasiMediator
-     * const DelegasiMediator = await prisma.delegasiMediator.delete({
-     *   where: {
-     *     // ... filter to delete one DelegasiMediator
-     *   }
-     * })
-     * 
-     */
-    delete<T extends DelegasiMediatorDeleteArgs>(args: SelectSubset<T, DelegasiMediatorDeleteArgs<ExtArgs>>): Prisma__DelegasiMediatorClient<$Result.GetResult<Prisma.$DelegasiMediatorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one DelegasiMediator.
-     * @param {DelegasiMediatorUpdateArgs} args - Arguments to update one DelegasiMediator.
-     * @example
-     * // Update one DelegasiMediator
-     * const delegasiMediator = await prisma.delegasiMediator.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends DelegasiMediatorUpdateArgs>(args: SelectSubset<T, DelegasiMediatorUpdateArgs<ExtArgs>>): Prisma__DelegasiMediatorClient<$Result.GetResult<Prisma.$DelegasiMediatorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more DelegasiMediators.
-     * @param {DelegasiMediatorDeleteManyArgs} args - Arguments to filter DelegasiMediators to delete.
-     * @example
-     * // Delete a few DelegasiMediators
-     * const { count } = await prisma.delegasiMediator.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends DelegasiMediatorDeleteManyArgs>(args?: SelectSubset<T, DelegasiMediatorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more DelegasiMediators.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DelegasiMediatorUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many DelegasiMediators
-     * const delegasiMediator = await prisma.delegasiMediator.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends DelegasiMediatorUpdateManyArgs>(args: SelectSubset<T, DelegasiMediatorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more DelegasiMediators and returns the data updated in the database.
-     * @param {DelegasiMediatorUpdateManyAndReturnArgs} args - Arguments to update many DelegasiMediators.
-     * @example
-     * // Update many DelegasiMediators
-     * const delegasiMediator = await prisma.delegasiMediator.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more DelegasiMediators and only return the `id`
-     * const delegasiMediatorWithIdOnly = await prisma.delegasiMediator.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends DelegasiMediatorUpdateManyAndReturnArgs>(args: SelectSubset<T, DelegasiMediatorUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DelegasiMediatorPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one DelegasiMediator.
-     * @param {DelegasiMediatorUpsertArgs} args - Arguments to update or create a DelegasiMediator.
-     * @example
-     * // Update or create a DelegasiMediator
-     * const delegasiMediator = await prisma.delegasiMediator.upsert({
-     *   create: {
-     *     // ... data to create a DelegasiMediator
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the DelegasiMediator we want to update
-     *   }
-     * })
-     */
-    upsert<T extends DelegasiMediatorUpsertArgs>(args: SelectSubset<T, DelegasiMediatorUpsertArgs<ExtArgs>>): Prisma__DelegasiMediatorClient<$Result.GetResult<Prisma.$DelegasiMediatorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of DelegasiMediators.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DelegasiMediatorCountArgs} args - Arguments to filter DelegasiMediators to count.
-     * @example
-     * // Count the number of DelegasiMediators
-     * const count = await prisma.delegasiMediator.count({
-     *   where: {
-     *     // ... the filter for the DelegasiMediators we want to count
-     *   }
-     * })
-    **/
-    count<T extends DelegasiMediatorCountArgs>(
-      args?: Subset<T, DelegasiMediatorCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], DelegasiMediatorCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a DelegasiMediator.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DelegasiMediatorAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends DelegasiMediatorAggregateArgs>(args: Subset<T, DelegasiMediatorAggregateArgs>): Prisma.PrismaPromise<GetDelegasiMediatorAggregateType<T>>
-
-    /**
-     * Group by DelegasiMediator.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DelegasiMediatorGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends DelegasiMediatorGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: DelegasiMediatorGroupByArgs['orderBy'] }
-        : { orderBy?: DelegasiMediatorGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, DelegasiMediatorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDelegasiMediatorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the DelegasiMediator model
-   */
-  readonly fields: DelegasiMediatorFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for DelegasiMediator.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__DelegasiMediatorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    delegasi<T extends DelegasiSafariDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DelegasiSafariDefaultArgs<ExtArgs>>): Prisma__DelegasiSafariClient<$Result.GetResult<Prisma.$DelegasiSafariPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    mediator<T extends MediatorDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MediatorDefaultArgs<ExtArgs>>): Prisma__MediatorClient<$Result.GetResult<Prisma.$MediatorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the DelegasiMediator model
-   */
-  interface DelegasiMediatorFieldRefs {
-    readonly id: FieldRef<"DelegasiMediator", 'String'>
-    readonly delegasiId: FieldRef<"DelegasiMediator", 'String'>
-    readonly mediatorId: FieldRef<"DelegasiMediator", 'String'>
-    readonly tanggal: FieldRef<"DelegasiMediator", 'DateTime'>
-    readonly aktivitas: FieldRef<"DelegasiMediator", 'String'>
-    readonly createdAt: FieldRef<"DelegasiMediator", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * DelegasiMediator findUnique
-   */
-  export type DelegasiMediatorFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorInclude<ExtArgs> | null
-    /**
-     * Filter, which DelegasiMediator to fetch.
-     */
-    where: DelegasiMediatorWhereUniqueInput
-  }
-
-  /**
-   * DelegasiMediator findUniqueOrThrow
-   */
-  export type DelegasiMediatorFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorInclude<ExtArgs> | null
-    /**
-     * Filter, which DelegasiMediator to fetch.
-     */
-    where: DelegasiMediatorWhereUniqueInput
-  }
-
-  /**
-   * DelegasiMediator findFirst
-   */
-  export type DelegasiMediatorFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorInclude<ExtArgs> | null
-    /**
-     * Filter, which DelegasiMediator to fetch.
-     */
-    where?: DelegasiMediatorWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of DelegasiMediators to fetch.
-     */
-    orderBy?: DelegasiMediatorOrderByWithRelationInput | DelegasiMediatorOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for DelegasiMediators.
-     */
-    cursor?: DelegasiMediatorWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` DelegasiMediators from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` DelegasiMediators.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of DelegasiMediators.
-     */
-    distinct?: DelegasiMediatorScalarFieldEnum | DelegasiMediatorScalarFieldEnum[]
-  }
-
-  /**
-   * DelegasiMediator findFirstOrThrow
-   */
-  export type DelegasiMediatorFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorInclude<ExtArgs> | null
-    /**
-     * Filter, which DelegasiMediator to fetch.
-     */
-    where?: DelegasiMediatorWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of DelegasiMediators to fetch.
-     */
-    orderBy?: DelegasiMediatorOrderByWithRelationInput | DelegasiMediatorOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for DelegasiMediators.
-     */
-    cursor?: DelegasiMediatorWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` DelegasiMediators from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` DelegasiMediators.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of DelegasiMediators.
-     */
-    distinct?: DelegasiMediatorScalarFieldEnum | DelegasiMediatorScalarFieldEnum[]
-  }
-
-  /**
-   * DelegasiMediator findMany
-   */
-  export type DelegasiMediatorFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorInclude<ExtArgs> | null
-    /**
-     * Filter, which DelegasiMediators to fetch.
-     */
-    where?: DelegasiMediatorWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of DelegasiMediators to fetch.
-     */
-    orderBy?: DelegasiMediatorOrderByWithRelationInput | DelegasiMediatorOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing DelegasiMediators.
-     */
-    cursor?: DelegasiMediatorWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` DelegasiMediators from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` DelegasiMediators.
-     */
-    skip?: number
-    distinct?: DelegasiMediatorScalarFieldEnum | DelegasiMediatorScalarFieldEnum[]
-  }
-
-  /**
-   * DelegasiMediator create
-   */
-  export type DelegasiMediatorCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorInclude<ExtArgs> | null
-    /**
-     * The data needed to create a DelegasiMediator.
-     */
-    data: XOR<DelegasiMediatorCreateInput, DelegasiMediatorUncheckedCreateInput>
-  }
-
-  /**
-   * DelegasiMediator createMany
-   */
-  export type DelegasiMediatorCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many DelegasiMediators.
-     */
-    data: DelegasiMediatorCreateManyInput | DelegasiMediatorCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * DelegasiMediator createManyAndReturn
-   */
-  export type DelegasiMediatorCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * The data used to create many DelegasiMediators.
-     */
-    data: DelegasiMediatorCreateManyInput | DelegasiMediatorCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * DelegasiMediator update
-   */
-  export type DelegasiMediatorUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorInclude<ExtArgs> | null
-    /**
-     * The data needed to update a DelegasiMediator.
-     */
-    data: XOR<DelegasiMediatorUpdateInput, DelegasiMediatorUncheckedUpdateInput>
-    /**
-     * Choose, which DelegasiMediator to update.
-     */
-    where: DelegasiMediatorWhereUniqueInput
-  }
-
-  /**
-   * DelegasiMediator updateMany
-   */
-  export type DelegasiMediatorUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update DelegasiMediators.
-     */
-    data: XOR<DelegasiMediatorUpdateManyMutationInput, DelegasiMediatorUncheckedUpdateManyInput>
-    /**
-     * Filter which DelegasiMediators to update
-     */
-    where?: DelegasiMediatorWhereInput
-    /**
-     * Limit how many DelegasiMediators to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * DelegasiMediator updateManyAndReturn
-   */
-  export type DelegasiMediatorUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * The data used to update DelegasiMediators.
-     */
-    data: XOR<DelegasiMediatorUpdateManyMutationInput, DelegasiMediatorUncheckedUpdateManyInput>
-    /**
-     * Filter which DelegasiMediators to update
-     */
-    where?: DelegasiMediatorWhereInput
-    /**
-     * Limit how many DelegasiMediators to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * DelegasiMediator upsert
-   */
-  export type DelegasiMediatorUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorInclude<ExtArgs> | null
-    /**
-     * The filter to search for the DelegasiMediator to update in case it exists.
-     */
-    where: DelegasiMediatorWhereUniqueInput
-    /**
-     * In case the DelegasiMediator found by the `where` argument doesn't exist, create a new DelegasiMediator with this data.
-     */
-    create: XOR<DelegasiMediatorCreateInput, DelegasiMediatorUncheckedCreateInput>
-    /**
-     * In case the DelegasiMediator was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<DelegasiMediatorUpdateInput, DelegasiMediatorUncheckedUpdateInput>
-  }
-
-  /**
-   * DelegasiMediator delete
-   */
-  export type DelegasiMediatorDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorInclude<ExtArgs> | null
-    /**
-     * Filter which DelegasiMediator to delete.
-     */
-    where: DelegasiMediatorWhereUniqueInput
-  }
-
-  /**
-   * DelegasiMediator deleteMany
-   */
-  export type DelegasiMediatorDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which DelegasiMediators to delete
-     */
-    where?: DelegasiMediatorWhereInput
-    /**
-     * Limit how many DelegasiMediators to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * DelegasiMediator without action
-   */
-  export type DelegasiMediatorDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DelegasiMediator
-     */
-    select?: DelegasiMediatorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DelegasiMediator
-     */
-    omit?: DelegasiMediatorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DelegasiMediatorInclude<ExtArgs> | null
   }
 
 
@@ -86329,51 +80869,8 @@ export namespace Prisma {
   export type FlowPengaturanScalarFieldEnum = (typeof FlowPengaturanScalarFieldEnum)[keyof typeof FlowPengaturanScalarFieldEnum]
 
 
-  export const TitikMukimScalarFieldEnum: {
-    id: 'id',
-    unitId: 'unitId',
-    nama: 'nama',
-    alamat: 'alamat',
-    provinsi: 'provinsi',
-    kabupaten: 'kabupaten',
-    kecamatan: 'kecamatan',
-    desa: 'desa',
-    dusun: 'dusun',
-    picNama: 'picNama',
-    picNoHp: 'picNoHp',
-    kapasitas: 'kapasitas',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
-  };
-
-  export type TitikMukimScalarFieldEnum = (typeof TitikMukimScalarFieldEnum)[keyof typeof TitikMukimScalarFieldEnum]
-
-
-  export const TitikDakwahScalarFieldEnum: {
-    id: 'id',
-    unitId: 'unitId',
-    nama: 'nama',
-    alamat: 'alamat',
-    provinsi: 'provinsi',
-    kabupaten: 'kabupaten',
-    kecamatan: 'kecamatan',
-    desa: 'desa',
-    dusun: 'dusun',
-    tipeDakwah: 'tipeDakwah',
-    picNama: 'picNama',
-    picNoHp: 'picNoHp',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt',
-    titikMukimId: 'titikMukimId'
-  };
-
-  export type TitikDakwahScalarFieldEnum = (typeof TitikDakwahScalarFieldEnum)[keyof typeof TitikDakwahScalarFieldEnum]
-
-
   export const DelegasiSafariScalarFieldEnum: {
     id: 'id',
-    titikMukimId: 'titikMukimId',
-    titikDakwahId: 'titikDakwahId',
     userId: 'userId',
     unitId: 'unitId',
     namaLengkap: 'namaLengkap',
@@ -86391,6 +80888,8 @@ export namespace Prisma {
     himpunanPelajar: 'himpunanPelajar',
     unitPondok: 'unitPondok',
     kamar: 'kamar',
+    kelas: 'kelas',
+    bagian: 'bagian',
     dusun: 'dusun',
     rtRw: 'rtRw',
     desa: 'desa',
@@ -86565,36 +81064,6 @@ export namespace Prisma {
   };
 
   export type LaporanSafariVScalarFieldEnum = (typeof LaporanSafariVScalarFieldEnum)[keyof typeof LaporanSafariVScalarFieldEnum]
-
-
-  export const MediatorScalarFieldEnum: {
-    id: 'id',
-    nama: 'nama',
-    noHp: 'noHp',
-    email: 'email',
-    alamat: 'alamat',
-    kecamatan: 'kecamatan',
-    kabupaten: 'kabupaten',
-    provinsi: 'provinsi',
-    peran: 'peran',
-    status: 'status',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
-  };
-
-  export type MediatorScalarFieldEnum = (typeof MediatorScalarFieldEnum)[keyof typeof MediatorScalarFieldEnum]
-
-
-  export const DelegasiMediatorScalarFieldEnum: {
-    id: 'id',
-    delegasiId: 'delegasiId',
-    mediatorId: 'mediatorId',
-    tanggal: 'tanggal',
-    aktivitas: 'aktivitas',
-    createdAt: 'createdAt'
-  };
-
-  export type DelegasiMediatorScalarFieldEnum = (typeof DelegasiMediatorScalarFieldEnum)[keyof typeof DelegasiMediatorScalarFieldEnum]
 
 
   export const BasecampScalarFieldEnum: {
@@ -87429,20 +81898,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'TipeDakwah'
-   */
-  export type EnumTipeDakwahFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipeDakwah'>
-    
-
-
-  /**
-   * Reference to a field of type 'TipeDakwah[]'
-   */
-  export type ListEnumTipeDakwahFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipeDakwah[]'>
-    
-
-
-  /**
    * Reference to a field of type 'StatusDelegasiSafari'
    */
   export type EnumStatusDelegasiSafariFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusDelegasiSafari'>
@@ -87495,34 +81950,6 @@ export namespace Prisma {
    * Reference to a field of type 'StatusLaporanSafari[]'
    */
   export type ListEnumStatusLaporanSafariFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusLaporanSafari[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'JenisMediator'
-   */
-  export type EnumJenisMediatorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JenisMediator'>
-    
-
-
-  /**
-   * Reference to a field of type 'JenisMediator[]'
-   */
-  export type ListEnumJenisMediatorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JenisMediator[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'StatusMediator'
-   */
-  export type EnumStatusMediatorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusMediator'>
-    
-
-
-  /**
-   * Reference to a field of type 'StatusMediator[]'
-   */
-  export type ListEnumStatusMediatorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusMediator[]'>
     
 
 
@@ -88169,8 +82596,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuListRelationFilter
     evaluasiKasus?: EvaluasiKasusListRelationFilter
     evaluasiInduk?: EvaluasiIndukListRelationFilter
-    titikMukim?: TitikMukimListRelationFilter
-    titikDakwah?: TitikDakwahListRelationFilter
     delegasiSafari?: DelegasiSafariListRelationFilter
     sekolahMitra?: SekolahMitraListRelationFilter
     penugasanPesantren?: PenugasanPesantrenListRelationFilter
@@ -88205,8 +82630,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuOrderByRelationAggregateInput
     evaluasiKasus?: EvaluasiKasusOrderByRelationAggregateInput
     evaluasiInduk?: EvaluasiIndukOrderByRelationAggregateInput
-    titikMukim?: TitikMukimOrderByRelationAggregateInput
-    titikDakwah?: TitikDakwahOrderByRelationAggregateInput
     delegasiSafari?: DelegasiSafariOrderByRelationAggregateInput
     sekolahMitra?: SekolahMitraOrderByRelationAggregateInput
     penugasanPesantren?: PenugasanPesantrenOrderByRelationAggregateInput
@@ -88244,8 +82667,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuListRelationFilter
     evaluasiKasus?: EvaluasiKasusListRelationFilter
     evaluasiInduk?: EvaluasiIndukListRelationFilter
-    titikMukim?: TitikMukimListRelationFilter
-    titikDakwah?: TitikDakwahListRelationFilter
     delegasiSafari?: DelegasiSafariListRelationFilter
     sekolahMitra?: SekolahMitraListRelationFilter
     penugasanPesantren?: PenugasanPesantrenListRelationFilter
@@ -90616,232 +85037,11 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"FlowPengaturan"> | Date | string
   }
 
-  export type TitikMukimWhereInput = {
-    AND?: TitikMukimWhereInput | TitikMukimWhereInput[]
-    OR?: TitikMukimWhereInput[]
-    NOT?: TitikMukimWhereInput | TitikMukimWhereInput[]
-    id?: StringFilter<"TitikMukim"> | string
-    unitId?: StringNullableFilter<"TitikMukim"> | string | null
-    nama?: StringFilter<"TitikMukim"> | string
-    alamat?: StringFilter<"TitikMukim"> | string
-    provinsi?: StringFilter<"TitikMukim"> | string
-    kabupaten?: StringFilter<"TitikMukim"> | string
-    kecamatan?: StringFilter<"TitikMukim"> | string
-    desa?: StringFilter<"TitikMukim"> | string
-    dusun?: StringNullableFilter<"TitikMukim"> | string | null
-    picNama?: StringNullableFilter<"TitikMukim"> | string | null
-    picNoHp?: StringNullableFilter<"TitikMukim"> | string | null
-    kapasitas?: IntFilter<"TitikMukim"> | number
-    createdAt?: DateTimeFilter<"TitikMukim"> | Date | string
-    updatedAt?: DateTimeFilter<"TitikMukim"> | Date | string
-    unit?: XOR<UnitOrganisasiNullableScalarRelationFilter, UnitOrganisasiWhereInput> | null
-    delegasi?: DelegasiSafariListRelationFilter
-    titikDakwah?: TitikDakwahListRelationFilter
-  }
-
-  export type TitikMukimOrderByWithRelationInput = {
-    id?: SortOrder
-    unitId?: SortOrderInput | SortOrder
-    nama?: SortOrder
-    alamat?: SortOrder
-    provinsi?: SortOrder
-    kabupaten?: SortOrder
-    kecamatan?: SortOrder
-    desa?: SortOrder
-    dusun?: SortOrderInput | SortOrder
-    picNama?: SortOrderInput | SortOrder
-    picNoHp?: SortOrderInput | SortOrder
-    kapasitas?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    unit?: UnitOrganisasiOrderByWithRelationInput
-    delegasi?: DelegasiSafariOrderByRelationAggregateInput
-    titikDakwah?: TitikDakwahOrderByRelationAggregateInput
-  }
-
-  export type TitikMukimWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    AND?: TitikMukimWhereInput | TitikMukimWhereInput[]
-    OR?: TitikMukimWhereInput[]
-    NOT?: TitikMukimWhereInput | TitikMukimWhereInput[]
-    unitId?: StringNullableFilter<"TitikMukim"> | string | null
-    nama?: StringFilter<"TitikMukim"> | string
-    alamat?: StringFilter<"TitikMukim"> | string
-    provinsi?: StringFilter<"TitikMukim"> | string
-    kabupaten?: StringFilter<"TitikMukim"> | string
-    kecamatan?: StringFilter<"TitikMukim"> | string
-    desa?: StringFilter<"TitikMukim"> | string
-    dusun?: StringNullableFilter<"TitikMukim"> | string | null
-    picNama?: StringNullableFilter<"TitikMukim"> | string | null
-    picNoHp?: StringNullableFilter<"TitikMukim"> | string | null
-    kapasitas?: IntFilter<"TitikMukim"> | number
-    createdAt?: DateTimeFilter<"TitikMukim"> | Date | string
-    updatedAt?: DateTimeFilter<"TitikMukim"> | Date | string
-    unit?: XOR<UnitOrganisasiNullableScalarRelationFilter, UnitOrganisasiWhereInput> | null
-    delegasi?: DelegasiSafariListRelationFilter
-    titikDakwah?: TitikDakwahListRelationFilter
-  }, "id">
-
-  export type TitikMukimOrderByWithAggregationInput = {
-    id?: SortOrder
-    unitId?: SortOrderInput | SortOrder
-    nama?: SortOrder
-    alamat?: SortOrder
-    provinsi?: SortOrder
-    kabupaten?: SortOrder
-    kecamatan?: SortOrder
-    desa?: SortOrder
-    dusun?: SortOrderInput | SortOrder
-    picNama?: SortOrderInput | SortOrder
-    picNoHp?: SortOrderInput | SortOrder
-    kapasitas?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    _count?: TitikMukimCountOrderByAggregateInput
-    _avg?: TitikMukimAvgOrderByAggregateInput
-    _max?: TitikMukimMaxOrderByAggregateInput
-    _min?: TitikMukimMinOrderByAggregateInput
-    _sum?: TitikMukimSumOrderByAggregateInput
-  }
-
-  export type TitikMukimScalarWhereWithAggregatesInput = {
-    AND?: TitikMukimScalarWhereWithAggregatesInput | TitikMukimScalarWhereWithAggregatesInput[]
-    OR?: TitikMukimScalarWhereWithAggregatesInput[]
-    NOT?: TitikMukimScalarWhereWithAggregatesInput | TitikMukimScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"TitikMukim"> | string
-    unitId?: StringNullableWithAggregatesFilter<"TitikMukim"> | string | null
-    nama?: StringWithAggregatesFilter<"TitikMukim"> | string
-    alamat?: StringWithAggregatesFilter<"TitikMukim"> | string
-    provinsi?: StringWithAggregatesFilter<"TitikMukim"> | string
-    kabupaten?: StringWithAggregatesFilter<"TitikMukim"> | string
-    kecamatan?: StringWithAggregatesFilter<"TitikMukim"> | string
-    desa?: StringWithAggregatesFilter<"TitikMukim"> | string
-    dusun?: StringNullableWithAggregatesFilter<"TitikMukim"> | string | null
-    picNama?: StringNullableWithAggregatesFilter<"TitikMukim"> | string | null
-    picNoHp?: StringNullableWithAggregatesFilter<"TitikMukim"> | string | null
-    kapasitas?: IntWithAggregatesFilter<"TitikMukim"> | number
-    createdAt?: DateTimeWithAggregatesFilter<"TitikMukim"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"TitikMukim"> | Date | string
-  }
-
-  export type TitikDakwahWhereInput = {
-    AND?: TitikDakwahWhereInput | TitikDakwahWhereInput[]
-    OR?: TitikDakwahWhereInput[]
-    NOT?: TitikDakwahWhereInput | TitikDakwahWhereInput[]
-    id?: StringFilter<"TitikDakwah"> | string
-    unitId?: StringNullableFilter<"TitikDakwah"> | string | null
-    nama?: StringFilter<"TitikDakwah"> | string
-    alamat?: StringFilter<"TitikDakwah"> | string
-    provinsi?: StringFilter<"TitikDakwah"> | string
-    kabupaten?: StringFilter<"TitikDakwah"> | string
-    kecamatan?: StringFilter<"TitikDakwah"> | string
-    desa?: StringFilter<"TitikDakwah"> | string
-    dusun?: StringNullableFilter<"TitikDakwah"> | string | null
-    tipeDakwah?: EnumTipeDakwahFilter<"TitikDakwah"> | $Enums.TipeDakwah
-    picNama?: StringNullableFilter<"TitikDakwah"> | string | null
-    picNoHp?: StringNullableFilter<"TitikDakwah"> | string | null
-    createdAt?: DateTimeFilter<"TitikDakwah"> | Date | string
-    updatedAt?: DateTimeFilter<"TitikDakwah"> | Date | string
-    titikMukimId?: StringNullableFilter<"TitikDakwah"> | string | null
-    unit?: XOR<UnitOrganisasiNullableScalarRelationFilter, UnitOrganisasiWhereInput> | null
-    titikMukim?: XOR<TitikMukimNullableScalarRelationFilter, TitikMukimWhereInput> | null
-    delegasi?: DelegasiSafariListRelationFilter
-  }
-
-  export type TitikDakwahOrderByWithRelationInput = {
-    id?: SortOrder
-    unitId?: SortOrderInput | SortOrder
-    nama?: SortOrder
-    alamat?: SortOrder
-    provinsi?: SortOrder
-    kabupaten?: SortOrder
-    kecamatan?: SortOrder
-    desa?: SortOrder
-    dusun?: SortOrderInput | SortOrder
-    tipeDakwah?: SortOrder
-    picNama?: SortOrderInput | SortOrder
-    picNoHp?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    titikMukimId?: SortOrderInput | SortOrder
-    unit?: UnitOrganisasiOrderByWithRelationInput
-    titikMukim?: TitikMukimOrderByWithRelationInput
-    delegasi?: DelegasiSafariOrderByRelationAggregateInput
-  }
-
-  export type TitikDakwahWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    AND?: TitikDakwahWhereInput | TitikDakwahWhereInput[]
-    OR?: TitikDakwahWhereInput[]
-    NOT?: TitikDakwahWhereInput | TitikDakwahWhereInput[]
-    unitId?: StringNullableFilter<"TitikDakwah"> | string | null
-    nama?: StringFilter<"TitikDakwah"> | string
-    alamat?: StringFilter<"TitikDakwah"> | string
-    provinsi?: StringFilter<"TitikDakwah"> | string
-    kabupaten?: StringFilter<"TitikDakwah"> | string
-    kecamatan?: StringFilter<"TitikDakwah"> | string
-    desa?: StringFilter<"TitikDakwah"> | string
-    dusun?: StringNullableFilter<"TitikDakwah"> | string | null
-    tipeDakwah?: EnumTipeDakwahFilter<"TitikDakwah"> | $Enums.TipeDakwah
-    picNama?: StringNullableFilter<"TitikDakwah"> | string | null
-    picNoHp?: StringNullableFilter<"TitikDakwah"> | string | null
-    createdAt?: DateTimeFilter<"TitikDakwah"> | Date | string
-    updatedAt?: DateTimeFilter<"TitikDakwah"> | Date | string
-    titikMukimId?: StringNullableFilter<"TitikDakwah"> | string | null
-    unit?: XOR<UnitOrganisasiNullableScalarRelationFilter, UnitOrganisasiWhereInput> | null
-    titikMukim?: XOR<TitikMukimNullableScalarRelationFilter, TitikMukimWhereInput> | null
-    delegasi?: DelegasiSafariListRelationFilter
-  }, "id">
-
-  export type TitikDakwahOrderByWithAggregationInput = {
-    id?: SortOrder
-    unitId?: SortOrderInput | SortOrder
-    nama?: SortOrder
-    alamat?: SortOrder
-    provinsi?: SortOrder
-    kabupaten?: SortOrder
-    kecamatan?: SortOrder
-    desa?: SortOrder
-    dusun?: SortOrderInput | SortOrder
-    tipeDakwah?: SortOrder
-    picNama?: SortOrderInput | SortOrder
-    picNoHp?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    titikMukimId?: SortOrderInput | SortOrder
-    _count?: TitikDakwahCountOrderByAggregateInput
-    _max?: TitikDakwahMaxOrderByAggregateInput
-    _min?: TitikDakwahMinOrderByAggregateInput
-  }
-
-  export type TitikDakwahScalarWhereWithAggregatesInput = {
-    AND?: TitikDakwahScalarWhereWithAggregatesInput | TitikDakwahScalarWhereWithAggregatesInput[]
-    OR?: TitikDakwahScalarWhereWithAggregatesInput[]
-    NOT?: TitikDakwahScalarWhereWithAggregatesInput | TitikDakwahScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"TitikDakwah"> | string
-    unitId?: StringNullableWithAggregatesFilter<"TitikDakwah"> | string | null
-    nama?: StringWithAggregatesFilter<"TitikDakwah"> | string
-    alamat?: StringWithAggregatesFilter<"TitikDakwah"> | string
-    provinsi?: StringWithAggregatesFilter<"TitikDakwah"> | string
-    kabupaten?: StringWithAggregatesFilter<"TitikDakwah"> | string
-    kecamatan?: StringWithAggregatesFilter<"TitikDakwah"> | string
-    desa?: StringWithAggregatesFilter<"TitikDakwah"> | string
-    dusun?: StringNullableWithAggregatesFilter<"TitikDakwah"> | string | null
-    tipeDakwah?: EnumTipeDakwahWithAggregatesFilter<"TitikDakwah"> | $Enums.TipeDakwah
-    picNama?: StringNullableWithAggregatesFilter<"TitikDakwah"> | string | null
-    picNoHp?: StringNullableWithAggregatesFilter<"TitikDakwah"> | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"TitikDakwah"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"TitikDakwah"> | Date | string
-    titikMukimId?: StringNullableWithAggregatesFilter<"TitikDakwah"> | string | null
-  }
-
   export type DelegasiSafariWhereInput = {
     AND?: DelegasiSafariWhereInput | DelegasiSafariWhereInput[]
     OR?: DelegasiSafariWhereInput[]
     NOT?: DelegasiSafariWhereInput | DelegasiSafariWhereInput[]
     id?: StringFilter<"DelegasiSafari"> | string
-    titikMukimId?: StringNullableFilter<"DelegasiSafari"> | string | null
-    titikDakwahId?: StringNullableFilter<"DelegasiSafari"> | string | null
     userId?: StringFilter<"DelegasiSafari"> | string
     unitId?: StringNullableFilter<"DelegasiSafari"> | string | null
     namaLengkap?: StringFilter<"DelegasiSafari"> | string
@@ -90859,6 +85059,8 @@ export namespace Prisma {
     himpunanPelajar?: StringNullableFilter<"DelegasiSafari"> | string | null
     unitPondok?: StringNullableFilter<"DelegasiSafari"> | string | null
     kamar?: StringNullableFilter<"DelegasiSafari"> | string | null
+    kelas?: StringNullableFilter<"DelegasiSafari"> | string | null
+    bagian?: StringNullableFilter<"DelegasiSafari"> | string | null
     dusun?: StringNullableFilter<"DelegasiSafari"> | string | null
     rtRw?: StringNullableFilter<"DelegasiSafari"> | string | null
     desa?: StringNullableFilter<"DelegasiSafari"> | string | null
@@ -90870,21 +85072,16 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"DelegasiSafari"> | Date | string
     updatedAt?: DateTimeFilter<"DelegasiSafari"> | Date | string
     unit?: XOR<UnitOrganisasiNullableScalarRelationFilter, UnitOrganisasiWhereInput> | null
-    titikMukimRel?: XOR<TitikMukimNullableScalarRelationFilter, TitikMukimWhereInput> | null
-    titikDakwahRel?: XOR<TitikDakwahNullableScalarRelationFilter, TitikDakwahWhereInput> | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahNullableScalarRelationFilter, PanitiaSafariDaerahWhereInput> | null
     dibuatOleh?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     jurnalHarian?: JurnalHarianSafariListRelationFilter
     laporanSidak?: LaporanSidakListRelationFilter
-    mediatorLinks?: DelegasiMediatorListRelationFilter
     basecampLinks?: DelegasiBasecampListRelationFilter
   }
 
   export type DelegasiSafariOrderByWithRelationInput = {
     id?: SortOrder
-    titikMukimId?: SortOrderInput | SortOrder
-    titikDakwahId?: SortOrderInput | SortOrder
     userId?: SortOrder
     unitId?: SortOrderInput | SortOrder
     namaLengkap?: SortOrder
@@ -90902,6 +85099,8 @@ export namespace Prisma {
     himpunanPelajar?: SortOrderInput | SortOrder
     unitPondok?: SortOrderInput | SortOrder
     kamar?: SortOrderInput | SortOrder
+    kelas?: SortOrderInput | SortOrder
+    bagian?: SortOrderInput | SortOrder
     dusun?: SortOrderInput | SortOrder
     rtRw?: SortOrderInput | SortOrder
     desa?: SortOrderInput | SortOrder
@@ -90913,26 +85112,19 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     unit?: UnitOrganisasiOrderByWithRelationInput
-    titikMukimRel?: TitikMukimOrderByWithRelationInput
-    titikDakwahRel?: TitikDakwahOrderByWithRelationInput
     user?: UserOrderByWithRelationInput
     panitiaSafariDaerah?: PanitiaSafariDaerahOrderByWithRelationInput
     dibuatOleh?: UserOrderByWithRelationInput
     jurnalHarian?: JurnalHarianSafariOrderByRelationAggregateInput
     laporanSidak?: LaporanSidakOrderByRelationAggregateInput
-    mediatorLinks?: DelegasiMediatorOrderByRelationAggregateInput
     basecampLinks?: DelegasiBasecampOrderByRelationAggregateInput
   }
 
   export type DelegasiSafariWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    titikMukimId_userId?: DelegasiSafariTitikMukimIdUserIdCompoundUniqueInput
-    titikDakwahId_userId?: DelegasiSafariTitikDakwahIdUserIdCompoundUniqueInput
     AND?: DelegasiSafariWhereInput | DelegasiSafariWhereInput[]
     OR?: DelegasiSafariWhereInput[]
     NOT?: DelegasiSafariWhereInput | DelegasiSafariWhereInput[]
-    titikMukimId?: StringNullableFilter<"DelegasiSafari"> | string | null
-    titikDakwahId?: StringNullableFilter<"DelegasiSafari"> | string | null
     userId?: StringFilter<"DelegasiSafari"> | string
     unitId?: StringNullableFilter<"DelegasiSafari"> | string | null
     namaLengkap?: StringFilter<"DelegasiSafari"> | string
@@ -90950,6 +85142,8 @@ export namespace Prisma {
     himpunanPelajar?: StringNullableFilter<"DelegasiSafari"> | string | null
     unitPondok?: StringNullableFilter<"DelegasiSafari"> | string | null
     kamar?: StringNullableFilter<"DelegasiSafari"> | string | null
+    kelas?: StringNullableFilter<"DelegasiSafari"> | string | null
+    bagian?: StringNullableFilter<"DelegasiSafari"> | string | null
     dusun?: StringNullableFilter<"DelegasiSafari"> | string | null
     rtRw?: StringNullableFilter<"DelegasiSafari"> | string | null
     desa?: StringNullableFilter<"DelegasiSafari"> | string | null
@@ -90961,21 +85155,16 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"DelegasiSafari"> | Date | string
     updatedAt?: DateTimeFilter<"DelegasiSafari"> | Date | string
     unit?: XOR<UnitOrganisasiNullableScalarRelationFilter, UnitOrganisasiWhereInput> | null
-    titikMukimRel?: XOR<TitikMukimNullableScalarRelationFilter, TitikMukimWhereInput> | null
-    titikDakwahRel?: XOR<TitikDakwahNullableScalarRelationFilter, TitikDakwahWhereInput> | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     panitiaSafariDaerah?: XOR<PanitiaSafariDaerahNullableScalarRelationFilter, PanitiaSafariDaerahWhereInput> | null
     dibuatOleh?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     jurnalHarian?: JurnalHarianSafariListRelationFilter
     laporanSidak?: LaporanSidakListRelationFilter
-    mediatorLinks?: DelegasiMediatorListRelationFilter
     basecampLinks?: DelegasiBasecampListRelationFilter
-  }, "id" | "titikMukimId_userId" | "titikDakwahId_userId">
+  }, "id">
 
   export type DelegasiSafariOrderByWithAggregationInput = {
     id?: SortOrder
-    titikMukimId?: SortOrderInput | SortOrder
-    titikDakwahId?: SortOrderInput | SortOrder
     userId?: SortOrder
     unitId?: SortOrderInput | SortOrder
     namaLengkap?: SortOrder
@@ -90993,6 +85182,8 @@ export namespace Prisma {
     himpunanPelajar?: SortOrderInput | SortOrder
     unitPondok?: SortOrderInput | SortOrder
     kamar?: SortOrderInput | SortOrder
+    kelas?: SortOrderInput | SortOrder
+    bagian?: SortOrderInput | SortOrder
     dusun?: SortOrderInput | SortOrder
     rtRw?: SortOrderInput | SortOrder
     desa?: SortOrderInput | SortOrder
@@ -91013,8 +85204,6 @@ export namespace Prisma {
     OR?: DelegasiSafariScalarWhereWithAggregatesInput[]
     NOT?: DelegasiSafariScalarWhereWithAggregatesInput | DelegasiSafariScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"DelegasiSafari"> | string
-    titikMukimId?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
-    titikDakwahId?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
     userId?: StringWithAggregatesFilter<"DelegasiSafari"> | string
     unitId?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
     namaLengkap?: StringWithAggregatesFilter<"DelegasiSafari"> | string
@@ -91032,6 +85221,8 @@ export namespace Prisma {
     himpunanPelajar?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
     unitPondok?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
     kamar?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
+    kelas?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
+    bagian?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
     dusun?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
     rtRw?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
     desa?: StringNullableWithAggregatesFilter<"DelegasiSafari"> | string | null
@@ -91893,160 +86084,6 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableWithAggregatesFilter<"LaporanSafariV"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"LaporanSafariV"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"LaporanSafariV"> | Date | string
-  }
-
-  export type MediatorWhereInput = {
-    AND?: MediatorWhereInput | MediatorWhereInput[]
-    OR?: MediatorWhereInput[]
-    NOT?: MediatorWhereInput | MediatorWhereInput[]
-    id?: StringFilter<"Mediator"> | string
-    nama?: StringFilter<"Mediator"> | string
-    noHp?: StringFilter<"Mediator"> | string
-    email?: StringNullableFilter<"Mediator"> | string | null
-    alamat?: StringNullableFilter<"Mediator"> | string | null
-    kecamatan?: StringFilter<"Mediator"> | string
-    kabupaten?: StringFilter<"Mediator"> | string
-    provinsi?: StringFilter<"Mediator"> | string
-    peran?: EnumJenisMediatorFilter<"Mediator"> | $Enums.JenisMediator
-    status?: EnumStatusMediatorFilter<"Mediator"> | $Enums.StatusMediator
-    createdAt?: DateTimeFilter<"Mediator"> | Date | string
-    updatedAt?: DateTimeFilter<"Mediator"> | Date | string
-    delegasi?: DelegasiMediatorListRelationFilter
-  }
-
-  export type MediatorOrderByWithRelationInput = {
-    id?: SortOrder
-    nama?: SortOrder
-    noHp?: SortOrder
-    email?: SortOrderInput | SortOrder
-    alamat?: SortOrderInput | SortOrder
-    kecamatan?: SortOrder
-    kabupaten?: SortOrder
-    provinsi?: SortOrder
-    peran?: SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    delegasi?: DelegasiMediatorOrderByRelationAggregateInput
-  }
-
-  export type MediatorWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    AND?: MediatorWhereInput | MediatorWhereInput[]
-    OR?: MediatorWhereInput[]
-    NOT?: MediatorWhereInput | MediatorWhereInput[]
-    nama?: StringFilter<"Mediator"> | string
-    noHp?: StringFilter<"Mediator"> | string
-    email?: StringNullableFilter<"Mediator"> | string | null
-    alamat?: StringNullableFilter<"Mediator"> | string | null
-    kecamatan?: StringFilter<"Mediator"> | string
-    kabupaten?: StringFilter<"Mediator"> | string
-    provinsi?: StringFilter<"Mediator"> | string
-    peran?: EnumJenisMediatorFilter<"Mediator"> | $Enums.JenisMediator
-    status?: EnumStatusMediatorFilter<"Mediator"> | $Enums.StatusMediator
-    createdAt?: DateTimeFilter<"Mediator"> | Date | string
-    updatedAt?: DateTimeFilter<"Mediator"> | Date | string
-    delegasi?: DelegasiMediatorListRelationFilter
-  }, "id">
-
-  export type MediatorOrderByWithAggregationInput = {
-    id?: SortOrder
-    nama?: SortOrder
-    noHp?: SortOrder
-    email?: SortOrderInput | SortOrder
-    alamat?: SortOrderInput | SortOrder
-    kecamatan?: SortOrder
-    kabupaten?: SortOrder
-    provinsi?: SortOrder
-    peran?: SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    _count?: MediatorCountOrderByAggregateInput
-    _max?: MediatorMaxOrderByAggregateInput
-    _min?: MediatorMinOrderByAggregateInput
-  }
-
-  export type MediatorScalarWhereWithAggregatesInput = {
-    AND?: MediatorScalarWhereWithAggregatesInput | MediatorScalarWhereWithAggregatesInput[]
-    OR?: MediatorScalarWhereWithAggregatesInput[]
-    NOT?: MediatorScalarWhereWithAggregatesInput | MediatorScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Mediator"> | string
-    nama?: StringWithAggregatesFilter<"Mediator"> | string
-    noHp?: StringWithAggregatesFilter<"Mediator"> | string
-    email?: StringNullableWithAggregatesFilter<"Mediator"> | string | null
-    alamat?: StringNullableWithAggregatesFilter<"Mediator"> | string | null
-    kecamatan?: StringWithAggregatesFilter<"Mediator"> | string
-    kabupaten?: StringWithAggregatesFilter<"Mediator"> | string
-    provinsi?: StringWithAggregatesFilter<"Mediator"> | string
-    peran?: EnumJenisMediatorWithAggregatesFilter<"Mediator"> | $Enums.JenisMediator
-    status?: EnumStatusMediatorWithAggregatesFilter<"Mediator"> | $Enums.StatusMediator
-    createdAt?: DateTimeWithAggregatesFilter<"Mediator"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"Mediator"> | Date | string
-  }
-
-  export type DelegasiMediatorWhereInput = {
-    AND?: DelegasiMediatorWhereInput | DelegasiMediatorWhereInput[]
-    OR?: DelegasiMediatorWhereInput[]
-    NOT?: DelegasiMediatorWhereInput | DelegasiMediatorWhereInput[]
-    id?: StringFilter<"DelegasiMediator"> | string
-    delegasiId?: StringFilter<"DelegasiMediator"> | string
-    mediatorId?: StringFilter<"DelegasiMediator"> | string
-    tanggal?: DateTimeFilter<"DelegasiMediator"> | Date | string
-    aktivitas?: StringNullableFilter<"DelegasiMediator"> | string | null
-    createdAt?: DateTimeFilter<"DelegasiMediator"> | Date | string
-    delegasi?: XOR<DelegasiSafariScalarRelationFilter, DelegasiSafariWhereInput>
-    mediator?: XOR<MediatorScalarRelationFilter, MediatorWhereInput>
-  }
-
-  export type DelegasiMediatorOrderByWithRelationInput = {
-    id?: SortOrder
-    delegasiId?: SortOrder
-    mediatorId?: SortOrder
-    tanggal?: SortOrder
-    aktivitas?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    delegasi?: DelegasiSafariOrderByWithRelationInput
-    mediator?: MediatorOrderByWithRelationInput
-  }
-
-  export type DelegasiMediatorWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    delegasiId_mediatorId_tanggal?: DelegasiMediatorDelegasiIdMediatorIdTanggalCompoundUniqueInput
-    AND?: DelegasiMediatorWhereInput | DelegasiMediatorWhereInput[]
-    OR?: DelegasiMediatorWhereInput[]
-    NOT?: DelegasiMediatorWhereInput | DelegasiMediatorWhereInput[]
-    delegasiId?: StringFilter<"DelegasiMediator"> | string
-    mediatorId?: StringFilter<"DelegasiMediator"> | string
-    tanggal?: DateTimeFilter<"DelegasiMediator"> | Date | string
-    aktivitas?: StringNullableFilter<"DelegasiMediator"> | string | null
-    createdAt?: DateTimeFilter<"DelegasiMediator"> | Date | string
-    delegasi?: XOR<DelegasiSafariScalarRelationFilter, DelegasiSafariWhereInput>
-    mediator?: XOR<MediatorScalarRelationFilter, MediatorWhereInput>
-  }, "id" | "delegasiId_mediatorId_tanggal">
-
-  export type DelegasiMediatorOrderByWithAggregationInput = {
-    id?: SortOrder
-    delegasiId?: SortOrder
-    mediatorId?: SortOrder
-    tanggal?: SortOrder
-    aktivitas?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    _count?: DelegasiMediatorCountOrderByAggregateInput
-    _max?: DelegasiMediatorMaxOrderByAggregateInput
-    _min?: DelegasiMediatorMinOrderByAggregateInput
-  }
-
-  export type DelegasiMediatorScalarWhereWithAggregatesInput = {
-    AND?: DelegasiMediatorScalarWhereWithAggregatesInput | DelegasiMediatorScalarWhereWithAggregatesInput[]
-    OR?: DelegasiMediatorScalarWhereWithAggregatesInput[]
-    NOT?: DelegasiMediatorScalarWhereWithAggregatesInput | DelegasiMediatorScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"DelegasiMediator"> | string
-    delegasiId?: StringWithAggregatesFilter<"DelegasiMediator"> | string
-    mediatorId?: StringWithAggregatesFilter<"DelegasiMediator"> | string
-    tanggal?: DateTimeWithAggregatesFilter<"DelegasiMediator"> | Date | string
-    aktivitas?: StringNullableWithAggregatesFilter<"DelegasiMediator"> | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"DelegasiMediator"> | Date | string
   }
 
   export type BasecampWhereInput = {
@@ -94591,8 +88628,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -94626,8 +88661,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -94661,8 +88694,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -94696,8 +88727,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -97311,260 +91340,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type TitikMukimCreateInput = {
-    id?: string
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    picNama?: string | null
-    picNoHp?: string | null
-    kapasitas?: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    unit?: UnitOrganisasiCreateNestedOneWithoutTitikMukimInput
-    delegasi?: DelegasiSafariCreateNestedManyWithoutTitikMukimRelInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutTitikMukimInput
-  }
-
-  export type TitikMukimUncheckedCreateInput = {
-    id?: string
-    unitId?: string | null
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    picNama?: string | null
-    picNoHp?: string | null
-    kapasitas?: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    delegasi?: DelegasiSafariUncheckedCreateNestedManyWithoutTitikMukimRelInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutTitikMukimInput
-  }
-
-  export type TitikMukimUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    kapasitas?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    unit?: UnitOrganisasiUpdateOneWithoutTitikMukimNestedInput
-    delegasi?: DelegasiSafariUpdateManyWithoutTitikMukimRelNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutTitikMukimNestedInput
-  }
-
-  export type TitikMukimUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    kapasitas?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    delegasi?: DelegasiSafariUncheckedUpdateManyWithoutTitikMukimRelNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutTitikMukimNestedInput
-  }
-
-  export type TitikMukimCreateManyInput = {
-    id?: string
-    unitId?: string | null
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    picNama?: string | null
-    picNoHp?: string | null
-    kapasitas?: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type TitikMukimUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    kapasitas?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type TitikMukimUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    kapasitas?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type TitikDakwahCreateInput = {
-    id?: string
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    tipeDakwah?: $Enums.TipeDakwah
-    picNama?: string | null
-    picNoHp?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    unit?: UnitOrganisasiCreateNestedOneWithoutTitikDakwahInput
-    titikMukim?: TitikMukimCreateNestedOneWithoutTitikDakwahInput
-    delegasi?: DelegasiSafariCreateNestedManyWithoutTitikDakwahRelInput
-  }
-
-  export type TitikDakwahUncheckedCreateInput = {
-    id?: string
-    unitId?: string | null
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    tipeDakwah?: $Enums.TipeDakwah
-    picNama?: string | null
-    picNoHp?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    titikMukimId?: string | null
-    delegasi?: DelegasiSafariUncheckedCreateNestedManyWithoutTitikDakwahRelInput
-  }
-
-  export type TitikDakwahUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    tipeDakwah?: EnumTipeDakwahFieldUpdateOperationsInput | $Enums.TipeDakwah
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    unit?: UnitOrganisasiUpdateOneWithoutTitikDakwahNestedInput
-    titikMukim?: TitikMukimUpdateOneWithoutTitikDakwahNestedInput
-    delegasi?: DelegasiSafariUpdateManyWithoutTitikDakwahRelNestedInput
-  }
-
-  export type TitikDakwahUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    tipeDakwah?: EnumTipeDakwahFieldUpdateOperationsInput | $Enums.TipeDakwah
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    delegasi?: DelegasiSafariUncheckedUpdateManyWithoutTitikDakwahRelNestedInput
-  }
-
-  export type TitikDakwahCreateManyInput = {
-    id?: string
-    unitId?: string | null
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    tipeDakwah?: $Enums.TipeDakwah
-    picNama?: string | null
-    picNoHp?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    titikMukimId?: string | null
-  }
-
-  export type TitikDakwahUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    tipeDakwah?: EnumTipeDakwahFieldUpdateOperationsInput | $Enums.TipeDakwah
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type TitikDakwahUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    tipeDakwah?: EnumTipeDakwahFieldUpdateOperationsInput | $Enums.TipeDakwah
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
   export type DelegasiSafariCreateInput = {
     id?: string
     namaLengkap: string
@@ -97580,6 +91355,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -97591,21 +91368,16 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     unit?: UnitOrganisasiCreateNestedOneWithoutDelegasiSafariInput
-    titikMukimRel?: TitikMukimCreateNestedOneWithoutDelegasiInput
-    titikDakwahRel?: TitikDakwahCreateNestedOneWithoutDelegasiInput
     user: UserCreateNestedOneWithoutDelegasiSafariInput
     panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedOneWithoutDelegasiSafariInput
     dibuatOleh?: UserCreateNestedOneWithoutDelegasiSafariDibuatInput
     jurnalHarian?: JurnalHarianSafariCreateNestedManyWithoutDelegasiInput
     laporanSidak?: LaporanSidakCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampCreateNestedManyWithoutDelegasiInput
   }
 
   export type DelegasiSafariUncheckedCreateInput = {
     id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
     userId: string
     unitId?: string | null
     namaLengkap: string
@@ -97623,6 +91395,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -97635,7 +91409,6 @@ export namespace Prisma {
     updatedAt?: Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedCreateNestedManyWithoutDelegasiInput
     laporanSidak?: LaporanSidakUncheckedCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorUncheckedCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampUncheckedCreateNestedManyWithoutDelegasiInput
   }
 
@@ -97654,6 +91427,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97665,21 +91440,16 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     unit?: UnitOrganisasiUpdateOneWithoutDelegasiSafariNestedInput
-    titikMukimRel?: TitikMukimUpdateOneWithoutDelegasiNestedInput
-    titikDakwahRel?: TitikDakwahUpdateOneWithoutDelegasiNestedInput
     user?: UserUpdateOneRequiredWithoutDelegasiSafariNestedInput
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneWithoutDelegasiSafariNestedInput
     dibuatOleh?: UserUpdateOneWithoutDelegasiSafariDibuatNestedInput
     jurnalHarian?: JurnalHarianSafariUpdateManyWithoutDelegasiNestedInput
     laporanSidak?: LaporanSidakUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUpdateManyWithoutDelegasiNestedInput
   }
 
   export type DelegasiSafariUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: StringFieldUpdateOperationsInput | string
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     namaLengkap?: StringFieldUpdateOperationsInput | string
@@ -97697,6 +91467,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97709,14 +91481,11 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedUpdateManyWithoutDelegasiNestedInput
     laporanSidak?: LaporanSidakUncheckedUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUncheckedUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUncheckedUpdateManyWithoutDelegasiNestedInput
   }
 
   export type DelegasiSafariCreateManyInput = {
     id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
     userId: string
     unitId?: string | null
     namaLengkap: string
@@ -97734,6 +91503,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -97761,6 +91532,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97775,8 +91548,6 @@ export namespace Prisma {
 
   export type DelegasiSafariUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: StringFieldUpdateOperationsInput | string
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     namaLengkap?: StringFieldUpdateOperationsInput | string
@@ -97794,6 +91565,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -98765,176 +92538,6 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type MediatorCreateInput = {
-    id?: string
-    nama: string
-    noHp: string
-    email?: string | null
-    alamat?: string | null
-    kecamatan: string
-    kabupaten: string
-    provinsi: string
-    peran?: $Enums.JenisMediator
-    status?: $Enums.StatusMediator
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    delegasi?: DelegasiMediatorCreateNestedManyWithoutMediatorInput
-  }
-
-  export type MediatorUncheckedCreateInput = {
-    id?: string
-    nama: string
-    noHp: string
-    email?: string | null
-    alamat?: string | null
-    kecamatan: string
-    kabupaten: string
-    provinsi: string
-    peran?: $Enums.JenisMediator
-    status?: $Enums.StatusMediator
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    delegasi?: DelegasiMediatorUncheckedCreateNestedManyWithoutMediatorInput
-  }
-
-  export type MediatorUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    alamat?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    peran?: EnumJenisMediatorFieldUpdateOperationsInput | $Enums.JenisMediator
-    status?: EnumStatusMediatorFieldUpdateOperationsInput | $Enums.StatusMediator
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    delegasi?: DelegasiMediatorUpdateManyWithoutMediatorNestedInput
-  }
-
-  export type MediatorUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    alamat?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    peran?: EnumJenisMediatorFieldUpdateOperationsInput | $Enums.JenisMediator
-    status?: EnumStatusMediatorFieldUpdateOperationsInput | $Enums.StatusMediator
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    delegasi?: DelegasiMediatorUncheckedUpdateManyWithoutMediatorNestedInput
-  }
-
-  export type MediatorCreateManyInput = {
-    id?: string
-    nama: string
-    noHp: string
-    email?: string | null
-    alamat?: string | null
-    kecamatan: string
-    kabupaten: string
-    provinsi: string
-    peran?: $Enums.JenisMediator
-    status?: $Enums.StatusMediator
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type MediatorUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    alamat?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    peran?: EnumJenisMediatorFieldUpdateOperationsInput | $Enums.JenisMediator
-    status?: EnumStatusMediatorFieldUpdateOperationsInput | $Enums.StatusMediator
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type MediatorUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    alamat?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    peran?: EnumJenisMediatorFieldUpdateOperationsInput | $Enums.JenisMediator
-    status?: EnumStatusMediatorFieldUpdateOperationsInput | $Enums.StatusMediator
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type DelegasiMediatorCreateInput = {
-    id?: string
-    tanggal: Date | string
-    aktivitas?: string | null
-    createdAt?: Date | string
-    delegasi: DelegasiSafariCreateNestedOneWithoutMediatorLinksInput
-    mediator: MediatorCreateNestedOneWithoutDelegasiInput
-  }
-
-  export type DelegasiMediatorUncheckedCreateInput = {
-    id?: string
-    delegasiId: string
-    mediatorId: string
-    tanggal: Date | string
-    aktivitas?: string | null
-    createdAt?: Date | string
-  }
-
-  export type DelegasiMediatorUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    aktivitas?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    delegasi?: DelegasiSafariUpdateOneRequiredWithoutMediatorLinksNestedInput
-    mediator?: MediatorUpdateOneRequiredWithoutDelegasiNestedInput
-  }
-
-  export type DelegasiMediatorUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    delegasiId?: StringFieldUpdateOperationsInput | string
-    mediatorId?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    aktivitas?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type DelegasiMediatorCreateManyInput = {
-    id?: string
-    delegasiId: string
-    mediatorId: string
-    tanggal: Date | string
-    aktivitas?: string | null
-    createdAt?: Date | string
-  }
-
-  export type DelegasiMediatorUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    aktivitas?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type DelegasiMediatorUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    delegasiId?: StringFieldUpdateOperationsInput | string
-    mediatorId?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    aktivitas?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type BasecampCreateInput = {
@@ -101796,18 +95399,6 @@ export namespace Prisma {
     none?: UnitOrganisasiWhereInput
   }
 
-  export type TitikMukimListRelationFilter = {
-    every?: TitikMukimWhereInput
-    some?: TitikMukimWhereInput
-    none?: TitikMukimWhereInput
-  }
-
-  export type TitikDakwahListRelationFilter = {
-    every?: TitikDakwahWhereInput
-    some?: TitikDakwahWhereInput
-    none?: TitikDakwahWhereInput
-  }
-
   export type SekolahMitraListRelationFilter = {
     every?: SekolahMitraWhereInput
     some?: SekolahMitraWhereInput
@@ -101821,14 +95412,6 @@ export namespace Prisma {
   }
 
   export type UnitOrganisasiOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type TitikMukimOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type TitikDakwahOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -103754,141 +97337,6 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
-  export type TitikMukimCountOrderByAggregateInput = {
-    id?: SortOrder
-    unitId?: SortOrder
-    nama?: SortOrder
-    alamat?: SortOrder
-    provinsi?: SortOrder
-    kabupaten?: SortOrder
-    kecamatan?: SortOrder
-    desa?: SortOrder
-    dusun?: SortOrder
-    picNama?: SortOrder
-    picNoHp?: SortOrder
-    kapasitas?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type TitikMukimAvgOrderByAggregateInput = {
-    kapasitas?: SortOrder
-  }
-
-  export type TitikMukimMaxOrderByAggregateInput = {
-    id?: SortOrder
-    unitId?: SortOrder
-    nama?: SortOrder
-    alamat?: SortOrder
-    provinsi?: SortOrder
-    kabupaten?: SortOrder
-    kecamatan?: SortOrder
-    desa?: SortOrder
-    dusun?: SortOrder
-    picNama?: SortOrder
-    picNoHp?: SortOrder
-    kapasitas?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type TitikMukimMinOrderByAggregateInput = {
-    id?: SortOrder
-    unitId?: SortOrder
-    nama?: SortOrder
-    alamat?: SortOrder
-    provinsi?: SortOrder
-    kabupaten?: SortOrder
-    kecamatan?: SortOrder
-    desa?: SortOrder
-    dusun?: SortOrder
-    picNama?: SortOrder
-    picNoHp?: SortOrder
-    kapasitas?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type TitikMukimSumOrderByAggregateInput = {
-    kapasitas?: SortOrder
-  }
-
-  export type EnumTipeDakwahFilter<$PrismaModel = never> = {
-    equals?: $Enums.TipeDakwah | EnumTipeDakwahFieldRefInput<$PrismaModel>
-    in?: $Enums.TipeDakwah[] | ListEnumTipeDakwahFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TipeDakwah[] | ListEnumTipeDakwahFieldRefInput<$PrismaModel>
-    not?: NestedEnumTipeDakwahFilter<$PrismaModel> | $Enums.TipeDakwah
-  }
-
-  export type TitikMukimNullableScalarRelationFilter = {
-    is?: TitikMukimWhereInput | null
-    isNot?: TitikMukimWhereInput | null
-  }
-
-  export type TitikDakwahCountOrderByAggregateInput = {
-    id?: SortOrder
-    unitId?: SortOrder
-    nama?: SortOrder
-    alamat?: SortOrder
-    provinsi?: SortOrder
-    kabupaten?: SortOrder
-    kecamatan?: SortOrder
-    desa?: SortOrder
-    dusun?: SortOrder
-    tipeDakwah?: SortOrder
-    picNama?: SortOrder
-    picNoHp?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    titikMukimId?: SortOrder
-  }
-
-  export type TitikDakwahMaxOrderByAggregateInput = {
-    id?: SortOrder
-    unitId?: SortOrder
-    nama?: SortOrder
-    alamat?: SortOrder
-    provinsi?: SortOrder
-    kabupaten?: SortOrder
-    kecamatan?: SortOrder
-    desa?: SortOrder
-    dusun?: SortOrder
-    tipeDakwah?: SortOrder
-    picNama?: SortOrder
-    picNoHp?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    titikMukimId?: SortOrder
-  }
-
-  export type TitikDakwahMinOrderByAggregateInput = {
-    id?: SortOrder
-    unitId?: SortOrder
-    nama?: SortOrder
-    alamat?: SortOrder
-    provinsi?: SortOrder
-    kabupaten?: SortOrder
-    kecamatan?: SortOrder
-    desa?: SortOrder
-    dusun?: SortOrder
-    tipeDakwah?: SortOrder
-    picNama?: SortOrder
-    picNoHp?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    titikMukimId?: SortOrder
-  }
-
-  export type EnumTipeDakwahWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.TipeDakwah | EnumTipeDakwahFieldRefInput<$PrismaModel>
-    in?: $Enums.TipeDakwah[] | ListEnumTipeDakwahFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TipeDakwah[] | ListEnumTipeDakwahFieldRefInput<$PrismaModel>
-    not?: NestedEnumTipeDakwahWithAggregatesFilter<$PrismaModel> | $Enums.TipeDakwah
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumTipeDakwahFilter<$PrismaModel>
-    _max?: NestedEnumTipeDakwahFilter<$PrismaModel>
-  }
-
   export type EnumStatusDelegasiSafariFilter<$PrismaModel = never> = {
     equals?: $Enums.StatusDelegasiSafari | EnumStatusDelegasiSafariFieldRefInput<$PrismaModel>
     in?: $Enums.StatusDelegasiSafari[] | ListEnumStatusDelegasiSafariFieldRefInput<$PrismaModel>
@@ -103910,20 +97358,9 @@ export namespace Prisma {
     not?: NestedEnumJenisPondokNullableFilter<$PrismaModel> | $Enums.JenisPondok | null
   }
 
-  export type TitikDakwahNullableScalarRelationFilter = {
-    is?: TitikDakwahWhereInput | null
-    isNot?: TitikDakwahWhereInput | null
-  }
-
   export type PanitiaSafariDaerahNullableScalarRelationFilter = {
     is?: PanitiaSafariDaerahWhereInput | null
     isNot?: PanitiaSafariDaerahWhereInput | null
-  }
-
-  export type DelegasiMediatorListRelationFilter = {
-    every?: DelegasiMediatorWhereInput
-    some?: DelegasiMediatorWhereInput
-    none?: DelegasiMediatorWhereInput
   }
 
   export type DelegasiBasecampListRelationFilter = {
@@ -103932,28 +97369,12 @@ export namespace Prisma {
     none?: DelegasiBasecampWhereInput
   }
 
-  export type DelegasiMediatorOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
   export type DelegasiBasecampOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
-  export type DelegasiSafariTitikMukimIdUserIdCompoundUniqueInput = {
-    titikMukimId: string
-    userId: string
-  }
-
-  export type DelegasiSafariTitikDakwahIdUserIdCompoundUniqueInput = {
-    titikDakwahId: string
-    userId: string
-  }
-
   export type DelegasiSafariCountOrderByAggregateInput = {
     id?: SortOrder
-    titikMukimId?: SortOrder
-    titikDakwahId?: SortOrder
     userId?: SortOrder
     unitId?: SortOrder
     namaLengkap?: SortOrder
@@ -103971,6 +97392,8 @@ export namespace Prisma {
     himpunanPelajar?: SortOrder
     unitPondok?: SortOrder
     kamar?: SortOrder
+    kelas?: SortOrder
+    bagian?: SortOrder
     dusun?: SortOrder
     rtRw?: SortOrder
     desa?: SortOrder
@@ -103985,8 +97408,6 @@ export namespace Prisma {
 
   export type DelegasiSafariMaxOrderByAggregateInput = {
     id?: SortOrder
-    titikMukimId?: SortOrder
-    titikDakwahId?: SortOrder
     userId?: SortOrder
     unitId?: SortOrder
     namaLengkap?: SortOrder
@@ -104004,6 +97425,8 @@ export namespace Prisma {
     himpunanPelajar?: SortOrder
     unitPondok?: SortOrder
     kamar?: SortOrder
+    kelas?: SortOrder
+    bagian?: SortOrder
     dusun?: SortOrder
     rtRw?: SortOrder
     desa?: SortOrder
@@ -104018,8 +97441,6 @@ export namespace Prisma {
 
   export type DelegasiSafariMinOrderByAggregateInput = {
     id?: SortOrder
-    titikMukimId?: SortOrder
-    titikDakwahId?: SortOrder
     userId?: SortOrder
     unitId?: SortOrder
     namaLengkap?: SortOrder
@@ -104037,6 +97458,8 @@ export namespace Prisma {
     himpunanPelajar?: SortOrder
     unitPondok?: SortOrder
     kamar?: SortOrder
+    kelas?: SortOrder
+    bagian?: SortOrder
     dusun?: SortOrder
     rtRw?: SortOrder
     desa?: SortOrder
@@ -104578,123 +98001,6 @@ export namespace Prisma {
     deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-  }
-
-  export type EnumJenisMediatorFilter<$PrismaModel = never> = {
-    equals?: $Enums.JenisMediator | EnumJenisMediatorFieldRefInput<$PrismaModel>
-    in?: $Enums.JenisMediator[] | ListEnumJenisMediatorFieldRefInput<$PrismaModel>
-    notIn?: $Enums.JenisMediator[] | ListEnumJenisMediatorFieldRefInput<$PrismaModel>
-    not?: NestedEnumJenisMediatorFilter<$PrismaModel> | $Enums.JenisMediator
-  }
-
-  export type EnumStatusMediatorFilter<$PrismaModel = never> = {
-    equals?: $Enums.StatusMediator | EnumStatusMediatorFieldRefInput<$PrismaModel>
-    in?: $Enums.StatusMediator[] | ListEnumStatusMediatorFieldRefInput<$PrismaModel>
-    notIn?: $Enums.StatusMediator[] | ListEnumStatusMediatorFieldRefInput<$PrismaModel>
-    not?: NestedEnumStatusMediatorFilter<$PrismaModel> | $Enums.StatusMediator
-  }
-
-  export type MediatorCountOrderByAggregateInput = {
-    id?: SortOrder
-    nama?: SortOrder
-    noHp?: SortOrder
-    email?: SortOrder
-    alamat?: SortOrder
-    kecamatan?: SortOrder
-    kabupaten?: SortOrder
-    provinsi?: SortOrder
-    peran?: SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type MediatorMaxOrderByAggregateInput = {
-    id?: SortOrder
-    nama?: SortOrder
-    noHp?: SortOrder
-    email?: SortOrder
-    alamat?: SortOrder
-    kecamatan?: SortOrder
-    kabupaten?: SortOrder
-    provinsi?: SortOrder
-    peran?: SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type MediatorMinOrderByAggregateInput = {
-    id?: SortOrder
-    nama?: SortOrder
-    noHp?: SortOrder
-    email?: SortOrder
-    alamat?: SortOrder
-    kecamatan?: SortOrder
-    kabupaten?: SortOrder
-    provinsi?: SortOrder
-    peran?: SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type EnumJenisMediatorWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.JenisMediator | EnumJenisMediatorFieldRefInput<$PrismaModel>
-    in?: $Enums.JenisMediator[] | ListEnumJenisMediatorFieldRefInput<$PrismaModel>
-    notIn?: $Enums.JenisMediator[] | ListEnumJenisMediatorFieldRefInput<$PrismaModel>
-    not?: NestedEnumJenisMediatorWithAggregatesFilter<$PrismaModel> | $Enums.JenisMediator
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumJenisMediatorFilter<$PrismaModel>
-    _max?: NestedEnumJenisMediatorFilter<$PrismaModel>
-  }
-
-  export type EnumStatusMediatorWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.StatusMediator | EnumStatusMediatorFieldRefInput<$PrismaModel>
-    in?: $Enums.StatusMediator[] | ListEnumStatusMediatorFieldRefInput<$PrismaModel>
-    notIn?: $Enums.StatusMediator[] | ListEnumStatusMediatorFieldRefInput<$PrismaModel>
-    not?: NestedEnumStatusMediatorWithAggregatesFilter<$PrismaModel> | $Enums.StatusMediator
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumStatusMediatorFilter<$PrismaModel>
-    _max?: NestedEnumStatusMediatorFilter<$PrismaModel>
-  }
-
-  export type MediatorScalarRelationFilter = {
-    is?: MediatorWhereInput
-    isNot?: MediatorWhereInput
-  }
-
-  export type DelegasiMediatorDelegasiIdMediatorIdTanggalCompoundUniqueInput = {
-    delegasiId: string
-    mediatorId: string
-    tanggal: Date | string
-  }
-
-  export type DelegasiMediatorCountOrderByAggregateInput = {
-    id?: SortOrder
-    delegasiId?: SortOrder
-    mediatorId?: SortOrder
-    tanggal?: SortOrder
-    aktivitas?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type DelegasiMediatorMaxOrderByAggregateInput = {
-    id?: SortOrder
-    delegasiId?: SortOrder
-    mediatorId?: SortOrder
-    tanggal?: SortOrder
-    aktivitas?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type DelegasiMediatorMinOrderByAggregateInput = {
-    id?: SortOrder
-    delegasiId?: SortOrder
-    mediatorId?: SortOrder
-    tanggal?: SortOrder
-    aktivitas?: SortOrder
-    createdAt?: SortOrder
   }
 
   export type EnumStatusBasecampFilter<$PrismaModel = never> = {
@@ -108085,20 +101391,6 @@ export namespace Prisma {
     connect?: EvaluasiIndukWhereUniqueInput | EvaluasiIndukWhereUniqueInput[]
   }
 
-  export type TitikMukimCreateNestedManyWithoutUnitInput = {
-    create?: XOR<TitikMukimCreateWithoutUnitInput, TitikMukimUncheckedCreateWithoutUnitInput> | TitikMukimCreateWithoutUnitInput[] | TitikMukimUncheckedCreateWithoutUnitInput[]
-    connectOrCreate?: TitikMukimCreateOrConnectWithoutUnitInput | TitikMukimCreateOrConnectWithoutUnitInput[]
-    createMany?: TitikMukimCreateManyUnitInputEnvelope
-    connect?: TitikMukimWhereUniqueInput | TitikMukimWhereUniqueInput[]
-  }
-
-  export type TitikDakwahCreateNestedManyWithoutUnitInput = {
-    create?: XOR<TitikDakwahCreateWithoutUnitInput, TitikDakwahUncheckedCreateWithoutUnitInput> | TitikDakwahCreateWithoutUnitInput[] | TitikDakwahUncheckedCreateWithoutUnitInput[]
-    connectOrCreate?: TitikDakwahCreateOrConnectWithoutUnitInput | TitikDakwahCreateOrConnectWithoutUnitInput[]
-    createMany?: TitikDakwahCreateManyUnitInputEnvelope
-    connect?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-  }
-
   export type DelegasiSafariCreateNestedManyWithoutUnitInput = {
     create?: XOR<DelegasiSafariCreateWithoutUnitInput, DelegasiSafariUncheckedCreateWithoutUnitInput> | DelegasiSafariCreateWithoutUnitInput[] | DelegasiSafariUncheckedCreateWithoutUnitInput[]
     connectOrCreate?: DelegasiSafariCreateOrConnectWithoutUnitInput | DelegasiSafariCreateOrConnectWithoutUnitInput[]
@@ -108243,20 +101535,6 @@ export namespace Prisma {
     connectOrCreate?: EvaluasiIndukCreateOrConnectWithoutUnitInput | EvaluasiIndukCreateOrConnectWithoutUnitInput[]
     createMany?: EvaluasiIndukCreateManyUnitInputEnvelope
     connect?: EvaluasiIndukWhereUniqueInput | EvaluasiIndukWhereUniqueInput[]
-  }
-
-  export type TitikMukimUncheckedCreateNestedManyWithoutUnitInput = {
-    create?: XOR<TitikMukimCreateWithoutUnitInput, TitikMukimUncheckedCreateWithoutUnitInput> | TitikMukimCreateWithoutUnitInput[] | TitikMukimUncheckedCreateWithoutUnitInput[]
-    connectOrCreate?: TitikMukimCreateOrConnectWithoutUnitInput | TitikMukimCreateOrConnectWithoutUnitInput[]
-    createMany?: TitikMukimCreateManyUnitInputEnvelope
-    connect?: TitikMukimWhereUniqueInput | TitikMukimWhereUniqueInput[]
-  }
-
-  export type TitikDakwahUncheckedCreateNestedManyWithoutUnitInput = {
-    create?: XOR<TitikDakwahCreateWithoutUnitInput, TitikDakwahUncheckedCreateWithoutUnitInput> | TitikDakwahCreateWithoutUnitInput[] | TitikDakwahUncheckedCreateWithoutUnitInput[]
-    connectOrCreate?: TitikDakwahCreateOrConnectWithoutUnitInput | TitikDakwahCreateOrConnectWithoutUnitInput[]
-    createMany?: TitikDakwahCreateManyUnitInputEnvelope
-    connect?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
   }
 
   export type DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput = {
@@ -108477,34 +101755,6 @@ export namespace Prisma {
     update?: EvaluasiIndukUpdateWithWhereUniqueWithoutUnitInput | EvaluasiIndukUpdateWithWhereUniqueWithoutUnitInput[]
     updateMany?: EvaluasiIndukUpdateManyWithWhereWithoutUnitInput | EvaluasiIndukUpdateManyWithWhereWithoutUnitInput[]
     deleteMany?: EvaluasiIndukScalarWhereInput | EvaluasiIndukScalarWhereInput[]
-  }
-
-  export type TitikMukimUpdateManyWithoutUnitNestedInput = {
-    create?: XOR<TitikMukimCreateWithoutUnitInput, TitikMukimUncheckedCreateWithoutUnitInput> | TitikMukimCreateWithoutUnitInput[] | TitikMukimUncheckedCreateWithoutUnitInput[]
-    connectOrCreate?: TitikMukimCreateOrConnectWithoutUnitInput | TitikMukimCreateOrConnectWithoutUnitInput[]
-    upsert?: TitikMukimUpsertWithWhereUniqueWithoutUnitInput | TitikMukimUpsertWithWhereUniqueWithoutUnitInput[]
-    createMany?: TitikMukimCreateManyUnitInputEnvelope
-    set?: TitikMukimWhereUniqueInput | TitikMukimWhereUniqueInput[]
-    disconnect?: TitikMukimWhereUniqueInput | TitikMukimWhereUniqueInput[]
-    delete?: TitikMukimWhereUniqueInput | TitikMukimWhereUniqueInput[]
-    connect?: TitikMukimWhereUniqueInput | TitikMukimWhereUniqueInput[]
-    update?: TitikMukimUpdateWithWhereUniqueWithoutUnitInput | TitikMukimUpdateWithWhereUniqueWithoutUnitInput[]
-    updateMany?: TitikMukimUpdateManyWithWhereWithoutUnitInput | TitikMukimUpdateManyWithWhereWithoutUnitInput[]
-    deleteMany?: TitikMukimScalarWhereInput | TitikMukimScalarWhereInput[]
-  }
-
-  export type TitikDakwahUpdateManyWithoutUnitNestedInput = {
-    create?: XOR<TitikDakwahCreateWithoutUnitInput, TitikDakwahUncheckedCreateWithoutUnitInput> | TitikDakwahCreateWithoutUnitInput[] | TitikDakwahUncheckedCreateWithoutUnitInput[]
-    connectOrCreate?: TitikDakwahCreateOrConnectWithoutUnitInput | TitikDakwahCreateOrConnectWithoutUnitInput[]
-    upsert?: TitikDakwahUpsertWithWhereUniqueWithoutUnitInput | TitikDakwahUpsertWithWhereUniqueWithoutUnitInput[]
-    createMany?: TitikDakwahCreateManyUnitInputEnvelope
-    set?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    disconnect?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    delete?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    connect?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    update?: TitikDakwahUpdateWithWhereUniqueWithoutUnitInput | TitikDakwahUpdateWithWhereUniqueWithoutUnitInput[]
-    updateMany?: TitikDakwahUpdateManyWithWhereWithoutUnitInput | TitikDakwahUpdateManyWithWhereWithoutUnitInput[]
-    deleteMany?: TitikDakwahScalarWhereInput | TitikDakwahScalarWhereInput[]
   }
 
   export type DelegasiSafariUpdateManyWithoutUnitNestedInput = {
@@ -108795,34 +102045,6 @@ export namespace Prisma {
     update?: EvaluasiIndukUpdateWithWhereUniqueWithoutUnitInput | EvaluasiIndukUpdateWithWhereUniqueWithoutUnitInput[]
     updateMany?: EvaluasiIndukUpdateManyWithWhereWithoutUnitInput | EvaluasiIndukUpdateManyWithWhereWithoutUnitInput[]
     deleteMany?: EvaluasiIndukScalarWhereInput | EvaluasiIndukScalarWhereInput[]
-  }
-
-  export type TitikMukimUncheckedUpdateManyWithoutUnitNestedInput = {
-    create?: XOR<TitikMukimCreateWithoutUnitInput, TitikMukimUncheckedCreateWithoutUnitInput> | TitikMukimCreateWithoutUnitInput[] | TitikMukimUncheckedCreateWithoutUnitInput[]
-    connectOrCreate?: TitikMukimCreateOrConnectWithoutUnitInput | TitikMukimCreateOrConnectWithoutUnitInput[]
-    upsert?: TitikMukimUpsertWithWhereUniqueWithoutUnitInput | TitikMukimUpsertWithWhereUniqueWithoutUnitInput[]
-    createMany?: TitikMukimCreateManyUnitInputEnvelope
-    set?: TitikMukimWhereUniqueInput | TitikMukimWhereUniqueInput[]
-    disconnect?: TitikMukimWhereUniqueInput | TitikMukimWhereUniqueInput[]
-    delete?: TitikMukimWhereUniqueInput | TitikMukimWhereUniqueInput[]
-    connect?: TitikMukimWhereUniqueInput | TitikMukimWhereUniqueInput[]
-    update?: TitikMukimUpdateWithWhereUniqueWithoutUnitInput | TitikMukimUpdateWithWhereUniqueWithoutUnitInput[]
-    updateMany?: TitikMukimUpdateManyWithWhereWithoutUnitInput | TitikMukimUpdateManyWithWhereWithoutUnitInput[]
-    deleteMany?: TitikMukimScalarWhereInput | TitikMukimScalarWhereInput[]
-  }
-
-  export type TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput = {
-    create?: XOR<TitikDakwahCreateWithoutUnitInput, TitikDakwahUncheckedCreateWithoutUnitInput> | TitikDakwahCreateWithoutUnitInput[] | TitikDakwahUncheckedCreateWithoutUnitInput[]
-    connectOrCreate?: TitikDakwahCreateOrConnectWithoutUnitInput | TitikDakwahCreateOrConnectWithoutUnitInput[]
-    upsert?: TitikDakwahUpsertWithWhereUniqueWithoutUnitInput | TitikDakwahUpsertWithWhereUniqueWithoutUnitInput[]
-    createMany?: TitikDakwahCreateManyUnitInputEnvelope
-    set?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    disconnect?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    delete?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    connect?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    update?: TitikDakwahUpdateWithWhereUniqueWithoutUnitInput | TitikDakwahUpdateWithWhereUniqueWithoutUnitInput[]
-    updateMany?: TitikDakwahUpdateManyWithWhereWithoutUnitInput | TitikDakwahUpdateManyWithWhereWithoutUnitInput[]
-    deleteMany?: TitikDakwahScalarWhereInput | TitikDakwahScalarWhereInput[]
   }
 
   export type DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput = {
@@ -110698,200 +103920,10 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAuditLogsInput, UserUpdateWithoutAuditLogsInput>, UserUncheckedUpdateWithoutAuditLogsInput>
   }
 
-  export type UnitOrganisasiCreateNestedOneWithoutTitikMukimInput = {
-    create?: XOR<UnitOrganisasiCreateWithoutTitikMukimInput, UnitOrganisasiUncheckedCreateWithoutTitikMukimInput>
-    connectOrCreate?: UnitOrganisasiCreateOrConnectWithoutTitikMukimInput
-    connect?: UnitOrganisasiWhereUniqueInput
-  }
-
-  export type DelegasiSafariCreateNestedManyWithoutTitikMukimRelInput = {
-    create?: XOR<DelegasiSafariCreateWithoutTitikMukimRelInput, DelegasiSafariUncheckedCreateWithoutTitikMukimRelInput> | DelegasiSafariCreateWithoutTitikMukimRelInput[] | DelegasiSafariUncheckedCreateWithoutTitikMukimRelInput[]
-    connectOrCreate?: DelegasiSafariCreateOrConnectWithoutTitikMukimRelInput | DelegasiSafariCreateOrConnectWithoutTitikMukimRelInput[]
-    createMany?: DelegasiSafariCreateManyTitikMukimRelInputEnvelope
-    connect?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-  }
-
-  export type TitikDakwahCreateNestedManyWithoutTitikMukimInput = {
-    create?: XOR<TitikDakwahCreateWithoutTitikMukimInput, TitikDakwahUncheckedCreateWithoutTitikMukimInput> | TitikDakwahCreateWithoutTitikMukimInput[] | TitikDakwahUncheckedCreateWithoutTitikMukimInput[]
-    connectOrCreate?: TitikDakwahCreateOrConnectWithoutTitikMukimInput | TitikDakwahCreateOrConnectWithoutTitikMukimInput[]
-    createMany?: TitikDakwahCreateManyTitikMukimInputEnvelope
-    connect?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-  }
-
-  export type DelegasiSafariUncheckedCreateNestedManyWithoutTitikMukimRelInput = {
-    create?: XOR<DelegasiSafariCreateWithoutTitikMukimRelInput, DelegasiSafariUncheckedCreateWithoutTitikMukimRelInput> | DelegasiSafariCreateWithoutTitikMukimRelInput[] | DelegasiSafariUncheckedCreateWithoutTitikMukimRelInput[]
-    connectOrCreate?: DelegasiSafariCreateOrConnectWithoutTitikMukimRelInput | DelegasiSafariCreateOrConnectWithoutTitikMukimRelInput[]
-    createMany?: DelegasiSafariCreateManyTitikMukimRelInputEnvelope
-    connect?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-  }
-
-  export type TitikDakwahUncheckedCreateNestedManyWithoutTitikMukimInput = {
-    create?: XOR<TitikDakwahCreateWithoutTitikMukimInput, TitikDakwahUncheckedCreateWithoutTitikMukimInput> | TitikDakwahCreateWithoutTitikMukimInput[] | TitikDakwahUncheckedCreateWithoutTitikMukimInput[]
-    connectOrCreate?: TitikDakwahCreateOrConnectWithoutTitikMukimInput | TitikDakwahCreateOrConnectWithoutTitikMukimInput[]
-    createMany?: TitikDakwahCreateManyTitikMukimInputEnvelope
-    connect?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-  }
-
-  export type UnitOrganisasiUpdateOneWithoutTitikMukimNestedInput = {
-    create?: XOR<UnitOrganisasiCreateWithoutTitikMukimInput, UnitOrganisasiUncheckedCreateWithoutTitikMukimInput>
-    connectOrCreate?: UnitOrganisasiCreateOrConnectWithoutTitikMukimInput
-    upsert?: UnitOrganisasiUpsertWithoutTitikMukimInput
-    disconnect?: UnitOrganisasiWhereInput | boolean
-    delete?: UnitOrganisasiWhereInput | boolean
-    connect?: UnitOrganisasiWhereUniqueInput
-    update?: XOR<XOR<UnitOrganisasiUpdateToOneWithWhereWithoutTitikMukimInput, UnitOrganisasiUpdateWithoutTitikMukimInput>, UnitOrganisasiUncheckedUpdateWithoutTitikMukimInput>
-  }
-
-  export type DelegasiSafariUpdateManyWithoutTitikMukimRelNestedInput = {
-    create?: XOR<DelegasiSafariCreateWithoutTitikMukimRelInput, DelegasiSafariUncheckedCreateWithoutTitikMukimRelInput> | DelegasiSafariCreateWithoutTitikMukimRelInput[] | DelegasiSafariUncheckedCreateWithoutTitikMukimRelInput[]
-    connectOrCreate?: DelegasiSafariCreateOrConnectWithoutTitikMukimRelInput | DelegasiSafariCreateOrConnectWithoutTitikMukimRelInput[]
-    upsert?: DelegasiSafariUpsertWithWhereUniqueWithoutTitikMukimRelInput | DelegasiSafariUpsertWithWhereUniqueWithoutTitikMukimRelInput[]
-    createMany?: DelegasiSafariCreateManyTitikMukimRelInputEnvelope
-    set?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    disconnect?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    delete?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    connect?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    update?: DelegasiSafariUpdateWithWhereUniqueWithoutTitikMukimRelInput | DelegasiSafariUpdateWithWhereUniqueWithoutTitikMukimRelInput[]
-    updateMany?: DelegasiSafariUpdateManyWithWhereWithoutTitikMukimRelInput | DelegasiSafariUpdateManyWithWhereWithoutTitikMukimRelInput[]
-    deleteMany?: DelegasiSafariScalarWhereInput | DelegasiSafariScalarWhereInput[]
-  }
-
-  export type TitikDakwahUpdateManyWithoutTitikMukimNestedInput = {
-    create?: XOR<TitikDakwahCreateWithoutTitikMukimInput, TitikDakwahUncheckedCreateWithoutTitikMukimInput> | TitikDakwahCreateWithoutTitikMukimInput[] | TitikDakwahUncheckedCreateWithoutTitikMukimInput[]
-    connectOrCreate?: TitikDakwahCreateOrConnectWithoutTitikMukimInput | TitikDakwahCreateOrConnectWithoutTitikMukimInput[]
-    upsert?: TitikDakwahUpsertWithWhereUniqueWithoutTitikMukimInput | TitikDakwahUpsertWithWhereUniqueWithoutTitikMukimInput[]
-    createMany?: TitikDakwahCreateManyTitikMukimInputEnvelope
-    set?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    disconnect?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    delete?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    connect?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    update?: TitikDakwahUpdateWithWhereUniqueWithoutTitikMukimInput | TitikDakwahUpdateWithWhereUniqueWithoutTitikMukimInput[]
-    updateMany?: TitikDakwahUpdateManyWithWhereWithoutTitikMukimInput | TitikDakwahUpdateManyWithWhereWithoutTitikMukimInput[]
-    deleteMany?: TitikDakwahScalarWhereInput | TitikDakwahScalarWhereInput[]
-  }
-
-  export type DelegasiSafariUncheckedUpdateManyWithoutTitikMukimRelNestedInput = {
-    create?: XOR<DelegasiSafariCreateWithoutTitikMukimRelInput, DelegasiSafariUncheckedCreateWithoutTitikMukimRelInput> | DelegasiSafariCreateWithoutTitikMukimRelInput[] | DelegasiSafariUncheckedCreateWithoutTitikMukimRelInput[]
-    connectOrCreate?: DelegasiSafariCreateOrConnectWithoutTitikMukimRelInput | DelegasiSafariCreateOrConnectWithoutTitikMukimRelInput[]
-    upsert?: DelegasiSafariUpsertWithWhereUniqueWithoutTitikMukimRelInput | DelegasiSafariUpsertWithWhereUniqueWithoutTitikMukimRelInput[]
-    createMany?: DelegasiSafariCreateManyTitikMukimRelInputEnvelope
-    set?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    disconnect?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    delete?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    connect?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    update?: DelegasiSafariUpdateWithWhereUniqueWithoutTitikMukimRelInput | DelegasiSafariUpdateWithWhereUniqueWithoutTitikMukimRelInput[]
-    updateMany?: DelegasiSafariUpdateManyWithWhereWithoutTitikMukimRelInput | DelegasiSafariUpdateManyWithWhereWithoutTitikMukimRelInput[]
-    deleteMany?: DelegasiSafariScalarWhereInput | DelegasiSafariScalarWhereInput[]
-  }
-
-  export type TitikDakwahUncheckedUpdateManyWithoutTitikMukimNestedInput = {
-    create?: XOR<TitikDakwahCreateWithoutTitikMukimInput, TitikDakwahUncheckedCreateWithoutTitikMukimInput> | TitikDakwahCreateWithoutTitikMukimInput[] | TitikDakwahUncheckedCreateWithoutTitikMukimInput[]
-    connectOrCreate?: TitikDakwahCreateOrConnectWithoutTitikMukimInput | TitikDakwahCreateOrConnectWithoutTitikMukimInput[]
-    upsert?: TitikDakwahUpsertWithWhereUniqueWithoutTitikMukimInput | TitikDakwahUpsertWithWhereUniqueWithoutTitikMukimInput[]
-    createMany?: TitikDakwahCreateManyTitikMukimInputEnvelope
-    set?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    disconnect?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    delete?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    connect?: TitikDakwahWhereUniqueInput | TitikDakwahWhereUniqueInput[]
-    update?: TitikDakwahUpdateWithWhereUniqueWithoutTitikMukimInput | TitikDakwahUpdateWithWhereUniqueWithoutTitikMukimInput[]
-    updateMany?: TitikDakwahUpdateManyWithWhereWithoutTitikMukimInput | TitikDakwahUpdateManyWithWhereWithoutTitikMukimInput[]
-    deleteMany?: TitikDakwahScalarWhereInput | TitikDakwahScalarWhereInput[]
-  }
-
-  export type UnitOrganisasiCreateNestedOneWithoutTitikDakwahInput = {
-    create?: XOR<UnitOrganisasiCreateWithoutTitikDakwahInput, UnitOrganisasiUncheckedCreateWithoutTitikDakwahInput>
-    connectOrCreate?: UnitOrganisasiCreateOrConnectWithoutTitikDakwahInput
-    connect?: UnitOrganisasiWhereUniqueInput
-  }
-
-  export type TitikMukimCreateNestedOneWithoutTitikDakwahInput = {
-    create?: XOR<TitikMukimCreateWithoutTitikDakwahInput, TitikMukimUncheckedCreateWithoutTitikDakwahInput>
-    connectOrCreate?: TitikMukimCreateOrConnectWithoutTitikDakwahInput
-    connect?: TitikMukimWhereUniqueInput
-  }
-
-  export type DelegasiSafariCreateNestedManyWithoutTitikDakwahRelInput = {
-    create?: XOR<DelegasiSafariCreateWithoutTitikDakwahRelInput, DelegasiSafariUncheckedCreateWithoutTitikDakwahRelInput> | DelegasiSafariCreateWithoutTitikDakwahRelInput[] | DelegasiSafariUncheckedCreateWithoutTitikDakwahRelInput[]
-    connectOrCreate?: DelegasiSafariCreateOrConnectWithoutTitikDakwahRelInput | DelegasiSafariCreateOrConnectWithoutTitikDakwahRelInput[]
-    createMany?: DelegasiSafariCreateManyTitikDakwahRelInputEnvelope
-    connect?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-  }
-
-  export type DelegasiSafariUncheckedCreateNestedManyWithoutTitikDakwahRelInput = {
-    create?: XOR<DelegasiSafariCreateWithoutTitikDakwahRelInput, DelegasiSafariUncheckedCreateWithoutTitikDakwahRelInput> | DelegasiSafariCreateWithoutTitikDakwahRelInput[] | DelegasiSafariUncheckedCreateWithoutTitikDakwahRelInput[]
-    connectOrCreate?: DelegasiSafariCreateOrConnectWithoutTitikDakwahRelInput | DelegasiSafariCreateOrConnectWithoutTitikDakwahRelInput[]
-    createMany?: DelegasiSafariCreateManyTitikDakwahRelInputEnvelope
-    connect?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-  }
-
-  export type EnumTipeDakwahFieldUpdateOperationsInput = {
-    set?: $Enums.TipeDakwah
-  }
-
-  export type UnitOrganisasiUpdateOneWithoutTitikDakwahNestedInput = {
-    create?: XOR<UnitOrganisasiCreateWithoutTitikDakwahInput, UnitOrganisasiUncheckedCreateWithoutTitikDakwahInput>
-    connectOrCreate?: UnitOrganisasiCreateOrConnectWithoutTitikDakwahInput
-    upsert?: UnitOrganisasiUpsertWithoutTitikDakwahInput
-    disconnect?: UnitOrganisasiWhereInput | boolean
-    delete?: UnitOrganisasiWhereInput | boolean
-    connect?: UnitOrganisasiWhereUniqueInput
-    update?: XOR<XOR<UnitOrganisasiUpdateToOneWithWhereWithoutTitikDakwahInput, UnitOrganisasiUpdateWithoutTitikDakwahInput>, UnitOrganisasiUncheckedUpdateWithoutTitikDakwahInput>
-  }
-
-  export type TitikMukimUpdateOneWithoutTitikDakwahNestedInput = {
-    create?: XOR<TitikMukimCreateWithoutTitikDakwahInput, TitikMukimUncheckedCreateWithoutTitikDakwahInput>
-    connectOrCreate?: TitikMukimCreateOrConnectWithoutTitikDakwahInput
-    upsert?: TitikMukimUpsertWithoutTitikDakwahInput
-    disconnect?: TitikMukimWhereInput | boolean
-    delete?: TitikMukimWhereInput | boolean
-    connect?: TitikMukimWhereUniqueInput
-    update?: XOR<XOR<TitikMukimUpdateToOneWithWhereWithoutTitikDakwahInput, TitikMukimUpdateWithoutTitikDakwahInput>, TitikMukimUncheckedUpdateWithoutTitikDakwahInput>
-  }
-
-  export type DelegasiSafariUpdateManyWithoutTitikDakwahRelNestedInput = {
-    create?: XOR<DelegasiSafariCreateWithoutTitikDakwahRelInput, DelegasiSafariUncheckedCreateWithoutTitikDakwahRelInput> | DelegasiSafariCreateWithoutTitikDakwahRelInput[] | DelegasiSafariUncheckedCreateWithoutTitikDakwahRelInput[]
-    connectOrCreate?: DelegasiSafariCreateOrConnectWithoutTitikDakwahRelInput | DelegasiSafariCreateOrConnectWithoutTitikDakwahRelInput[]
-    upsert?: DelegasiSafariUpsertWithWhereUniqueWithoutTitikDakwahRelInput | DelegasiSafariUpsertWithWhereUniqueWithoutTitikDakwahRelInput[]
-    createMany?: DelegasiSafariCreateManyTitikDakwahRelInputEnvelope
-    set?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    disconnect?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    delete?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    connect?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    update?: DelegasiSafariUpdateWithWhereUniqueWithoutTitikDakwahRelInput | DelegasiSafariUpdateWithWhereUniqueWithoutTitikDakwahRelInput[]
-    updateMany?: DelegasiSafariUpdateManyWithWhereWithoutTitikDakwahRelInput | DelegasiSafariUpdateManyWithWhereWithoutTitikDakwahRelInput[]
-    deleteMany?: DelegasiSafariScalarWhereInput | DelegasiSafariScalarWhereInput[]
-  }
-
-  export type DelegasiSafariUncheckedUpdateManyWithoutTitikDakwahRelNestedInput = {
-    create?: XOR<DelegasiSafariCreateWithoutTitikDakwahRelInput, DelegasiSafariUncheckedCreateWithoutTitikDakwahRelInput> | DelegasiSafariCreateWithoutTitikDakwahRelInput[] | DelegasiSafariUncheckedCreateWithoutTitikDakwahRelInput[]
-    connectOrCreate?: DelegasiSafariCreateOrConnectWithoutTitikDakwahRelInput | DelegasiSafariCreateOrConnectWithoutTitikDakwahRelInput[]
-    upsert?: DelegasiSafariUpsertWithWhereUniqueWithoutTitikDakwahRelInput | DelegasiSafariUpsertWithWhereUniqueWithoutTitikDakwahRelInput[]
-    createMany?: DelegasiSafariCreateManyTitikDakwahRelInputEnvelope
-    set?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    disconnect?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    delete?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    connect?: DelegasiSafariWhereUniqueInput | DelegasiSafariWhereUniqueInput[]
-    update?: DelegasiSafariUpdateWithWhereUniqueWithoutTitikDakwahRelInput | DelegasiSafariUpdateWithWhereUniqueWithoutTitikDakwahRelInput[]
-    updateMany?: DelegasiSafariUpdateManyWithWhereWithoutTitikDakwahRelInput | DelegasiSafariUpdateManyWithWhereWithoutTitikDakwahRelInput[]
-    deleteMany?: DelegasiSafariScalarWhereInput | DelegasiSafariScalarWhereInput[]
-  }
-
   export type UnitOrganisasiCreateNestedOneWithoutDelegasiSafariInput = {
     create?: XOR<UnitOrganisasiCreateWithoutDelegasiSafariInput, UnitOrganisasiUncheckedCreateWithoutDelegasiSafariInput>
     connectOrCreate?: UnitOrganisasiCreateOrConnectWithoutDelegasiSafariInput
     connect?: UnitOrganisasiWhereUniqueInput
-  }
-
-  export type TitikMukimCreateNestedOneWithoutDelegasiInput = {
-    create?: XOR<TitikMukimCreateWithoutDelegasiInput, TitikMukimUncheckedCreateWithoutDelegasiInput>
-    connectOrCreate?: TitikMukimCreateOrConnectWithoutDelegasiInput
-    connect?: TitikMukimWhereUniqueInput
-  }
-
-  export type TitikDakwahCreateNestedOneWithoutDelegasiInput = {
-    create?: XOR<TitikDakwahCreateWithoutDelegasiInput, TitikDakwahUncheckedCreateWithoutDelegasiInput>
-    connectOrCreate?: TitikDakwahCreateOrConnectWithoutDelegasiInput
-    connect?: TitikDakwahWhereUniqueInput
   }
 
   export type UserCreateNestedOneWithoutDelegasiSafariInput = {
@@ -110926,13 +103958,6 @@ export namespace Prisma {
     connect?: LaporanSidakWhereUniqueInput | LaporanSidakWhereUniqueInput[]
   }
 
-  export type DelegasiMediatorCreateNestedManyWithoutDelegasiInput = {
-    create?: XOR<DelegasiMediatorCreateWithoutDelegasiInput, DelegasiMediatorUncheckedCreateWithoutDelegasiInput> | DelegasiMediatorCreateWithoutDelegasiInput[] | DelegasiMediatorUncheckedCreateWithoutDelegasiInput[]
-    connectOrCreate?: DelegasiMediatorCreateOrConnectWithoutDelegasiInput | DelegasiMediatorCreateOrConnectWithoutDelegasiInput[]
-    createMany?: DelegasiMediatorCreateManyDelegasiInputEnvelope
-    connect?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-  }
-
   export type DelegasiBasecampCreateNestedManyWithoutDelegasiInput = {
     create?: XOR<DelegasiBasecampCreateWithoutDelegasiInput, DelegasiBasecampUncheckedCreateWithoutDelegasiInput> | DelegasiBasecampCreateWithoutDelegasiInput[] | DelegasiBasecampUncheckedCreateWithoutDelegasiInput[]
     connectOrCreate?: DelegasiBasecampCreateOrConnectWithoutDelegasiInput | DelegasiBasecampCreateOrConnectWithoutDelegasiInput[]
@@ -110952,13 +103977,6 @@ export namespace Prisma {
     connectOrCreate?: LaporanSidakCreateOrConnectWithoutDelegasiInput | LaporanSidakCreateOrConnectWithoutDelegasiInput[]
     createMany?: LaporanSidakCreateManyDelegasiInputEnvelope
     connect?: LaporanSidakWhereUniqueInput | LaporanSidakWhereUniqueInput[]
-  }
-
-  export type DelegasiMediatorUncheckedCreateNestedManyWithoutDelegasiInput = {
-    create?: XOR<DelegasiMediatorCreateWithoutDelegasiInput, DelegasiMediatorUncheckedCreateWithoutDelegasiInput> | DelegasiMediatorCreateWithoutDelegasiInput[] | DelegasiMediatorUncheckedCreateWithoutDelegasiInput[]
-    connectOrCreate?: DelegasiMediatorCreateOrConnectWithoutDelegasiInput | DelegasiMediatorCreateOrConnectWithoutDelegasiInput[]
-    createMany?: DelegasiMediatorCreateManyDelegasiInputEnvelope
-    connect?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
   }
 
   export type DelegasiBasecampUncheckedCreateNestedManyWithoutDelegasiInput = {
@@ -110988,26 +104006,6 @@ export namespace Prisma {
     delete?: UnitOrganisasiWhereInput | boolean
     connect?: UnitOrganisasiWhereUniqueInput
     update?: XOR<XOR<UnitOrganisasiUpdateToOneWithWhereWithoutDelegasiSafariInput, UnitOrganisasiUpdateWithoutDelegasiSafariInput>, UnitOrganisasiUncheckedUpdateWithoutDelegasiSafariInput>
-  }
-
-  export type TitikMukimUpdateOneWithoutDelegasiNestedInput = {
-    create?: XOR<TitikMukimCreateWithoutDelegasiInput, TitikMukimUncheckedCreateWithoutDelegasiInput>
-    connectOrCreate?: TitikMukimCreateOrConnectWithoutDelegasiInput
-    upsert?: TitikMukimUpsertWithoutDelegasiInput
-    disconnect?: TitikMukimWhereInput | boolean
-    delete?: TitikMukimWhereInput | boolean
-    connect?: TitikMukimWhereUniqueInput
-    update?: XOR<XOR<TitikMukimUpdateToOneWithWhereWithoutDelegasiInput, TitikMukimUpdateWithoutDelegasiInput>, TitikMukimUncheckedUpdateWithoutDelegasiInput>
-  }
-
-  export type TitikDakwahUpdateOneWithoutDelegasiNestedInput = {
-    create?: XOR<TitikDakwahCreateWithoutDelegasiInput, TitikDakwahUncheckedCreateWithoutDelegasiInput>
-    connectOrCreate?: TitikDakwahCreateOrConnectWithoutDelegasiInput
-    upsert?: TitikDakwahUpsertWithoutDelegasiInput
-    disconnect?: TitikDakwahWhereInput | boolean
-    delete?: TitikDakwahWhereInput | boolean
-    connect?: TitikDakwahWhereUniqueInput
-    update?: XOR<XOR<TitikDakwahUpdateToOneWithWhereWithoutDelegasiInput, TitikDakwahUpdateWithoutDelegasiInput>, TitikDakwahUncheckedUpdateWithoutDelegasiInput>
   }
 
   export type UserUpdateOneRequiredWithoutDelegasiSafariNestedInput = {
@@ -111066,20 +104064,6 @@ export namespace Prisma {
     deleteMany?: LaporanSidakScalarWhereInput | LaporanSidakScalarWhereInput[]
   }
 
-  export type DelegasiMediatorUpdateManyWithoutDelegasiNestedInput = {
-    create?: XOR<DelegasiMediatorCreateWithoutDelegasiInput, DelegasiMediatorUncheckedCreateWithoutDelegasiInput> | DelegasiMediatorCreateWithoutDelegasiInput[] | DelegasiMediatorUncheckedCreateWithoutDelegasiInput[]
-    connectOrCreate?: DelegasiMediatorCreateOrConnectWithoutDelegasiInput | DelegasiMediatorCreateOrConnectWithoutDelegasiInput[]
-    upsert?: DelegasiMediatorUpsertWithWhereUniqueWithoutDelegasiInput | DelegasiMediatorUpsertWithWhereUniqueWithoutDelegasiInput[]
-    createMany?: DelegasiMediatorCreateManyDelegasiInputEnvelope
-    set?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    disconnect?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    delete?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    connect?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    update?: DelegasiMediatorUpdateWithWhereUniqueWithoutDelegasiInput | DelegasiMediatorUpdateWithWhereUniqueWithoutDelegasiInput[]
-    updateMany?: DelegasiMediatorUpdateManyWithWhereWithoutDelegasiInput | DelegasiMediatorUpdateManyWithWhereWithoutDelegasiInput[]
-    deleteMany?: DelegasiMediatorScalarWhereInput | DelegasiMediatorScalarWhereInput[]
-  }
-
   export type DelegasiBasecampUpdateManyWithoutDelegasiNestedInput = {
     create?: XOR<DelegasiBasecampCreateWithoutDelegasiInput, DelegasiBasecampUncheckedCreateWithoutDelegasiInput> | DelegasiBasecampCreateWithoutDelegasiInput[] | DelegasiBasecampUncheckedCreateWithoutDelegasiInput[]
     connectOrCreate?: DelegasiBasecampCreateOrConnectWithoutDelegasiInput | DelegasiBasecampCreateOrConnectWithoutDelegasiInput[]
@@ -111120,20 +104104,6 @@ export namespace Prisma {
     update?: LaporanSidakUpdateWithWhereUniqueWithoutDelegasiInput | LaporanSidakUpdateWithWhereUniqueWithoutDelegasiInput[]
     updateMany?: LaporanSidakUpdateManyWithWhereWithoutDelegasiInput | LaporanSidakUpdateManyWithWhereWithoutDelegasiInput[]
     deleteMany?: LaporanSidakScalarWhereInput | LaporanSidakScalarWhereInput[]
-  }
-
-  export type DelegasiMediatorUncheckedUpdateManyWithoutDelegasiNestedInput = {
-    create?: XOR<DelegasiMediatorCreateWithoutDelegasiInput, DelegasiMediatorUncheckedCreateWithoutDelegasiInput> | DelegasiMediatorCreateWithoutDelegasiInput[] | DelegasiMediatorUncheckedCreateWithoutDelegasiInput[]
-    connectOrCreate?: DelegasiMediatorCreateOrConnectWithoutDelegasiInput | DelegasiMediatorCreateOrConnectWithoutDelegasiInput[]
-    upsert?: DelegasiMediatorUpsertWithWhereUniqueWithoutDelegasiInput | DelegasiMediatorUpsertWithWhereUniqueWithoutDelegasiInput[]
-    createMany?: DelegasiMediatorCreateManyDelegasiInputEnvelope
-    set?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    disconnect?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    delete?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    connect?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    update?: DelegasiMediatorUpdateWithWhereUniqueWithoutDelegasiInput | DelegasiMediatorUpdateWithWhereUniqueWithoutDelegasiInput[]
-    updateMany?: DelegasiMediatorUpdateManyWithWhereWithoutDelegasiInput | DelegasiMediatorUpdateManyWithWhereWithoutDelegasiInput[]
-    deleteMany?: DelegasiMediatorScalarWhereInput | DelegasiMediatorScalarWhereInput[]
   }
 
   export type DelegasiBasecampUncheckedUpdateManyWithoutDelegasiNestedInput = {
@@ -111430,84 +104400,6 @@ export namespace Prisma {
     delete?: UnitOrganisasiWhereInput | boolean
     connect?: UnitOrganisasiWhereUniqueInput
     update?: XOR<XOR<UnitOrganisasiUpdateToOneWithWhereWithoutLaporanSafariVInput, UnitOrganisasiUpdateWithoutLaporanSafariVInput>, UnitOrganisasiUncheckedUpdateWithoutLaporanSafariVInput>
-  }
-
-  export type DelegasiMediatorCreateNestedManyWithoutMediatorInput = {
-    create?: XOR<DelegasiMediatorCreateWithoutMediatorInput, DelegasiMediatorUncheckedCreateWithoutMediatorInput> | DelegasiMediatorCreateWithoutMediatorInput[] | DelegasiMediatorUncheckedCreateWithoutMediatorInput[]
-    connectOrCreate?: DelegasiMediatorCreateOrConnectWithoutMediatorInput | DelegasiMediatorCreateOrConnectWithoutMediatorInput[]
-    createMany?: DelegasiMediatorCreateManyMediatorInputEnvelope
-    connect?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-  }
-
-  export type DelegasiMediatorUncheckedCreateNestedManyWithoutMediatorInput = {
-    create?: XOR<DelegasiMediatorCreateWithoutMediatorInput, DelegasiMediatorUncheckedCreateWithoutMediatorInput> | DelegasiMediatorCreateWithoutMediatorInput[] | DelegasiMediatorUncheckedCreateWithoutMediatorInput[]
-    connectOrCreate?: DelegasiMediatorCreateOrConnectWithoutMediatorInput | DelegasiMediatorCreateOrConnectWithoutMediatorInput[]
-    createMany?: DelegasiMediatorCreateManyMediatorInputEnvelope
-    connect?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-  }
-
-  export type EnumJenisMediatorFieldUpdateOperationsInput = {
-    set?: $Enums.JenisMediator
-  }
-
-  export type EnumStatusMediatorFieldUpdateOperationsInput = {
-    set?: $Enums.StatusMediator
-  }
-
-  export type DelegasiMediatorUpdateManyWithoutMediatorNestedInput = {
-    create?: XOR<DelegasiMediatorCreateWithoutMediatorInput, DelegasiMediatorUncheckedCreateWithoutMediatorInput> | DelegasiMediatorCreateWithoutMediatorInput[] | DelegasiMediatorUncheckedCreateWithoutMediatorInput[]
-    connectOrCreate?: DelegasiMediatorCreateOrConnectWithoutMediatorInput | DelegasiMediatorCreateOrConnectWithoutMediatorInput[]
-    upsert?: DelegasiMediatorUpsertWithWhereUniqueWithoutMediatorInput | DelegasiMediatorUpsertWithWhereUniqueWithoutMediatorInput[]
-    createMany?: DelegasiMediatorCreateManyMediatorInputEnvelope
-    set?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    disconnect?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    delete?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    connect?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    update?: DelegasiMediatorUpdateWithWhereUniqueWithoutMediatorInput | DelegasiMediatorUpdateWithWhereUniqueWithoutMediatorInput[]
-    updateMany?: DelegasiMediatorUpdateManyWithWhereWithoutMediatorInput | DelegasiMediatorUpdateManyWithWhereWithoutMediatorInput[]
-    deleteMany?: DelegasiMediatorScalarWhereInput | DelegasiMediatorScalarWhereInput[]
-  }
-
-  export type DelegasiMediatorUncheckedUpdateManyWithoutMediatorNestedInput = {
-    create?: XOR<DelegasiMediatorCreateWithoutMediatorInput, DelegasiMediatorUncheckedCreateWithoutMediatorInput> | DelegasiMediatorCreateWithoutMediatorInput[] | DelegasiMediatorUncheckedCreateWithoutMediatorInput[]
-    connectOrCreate?: DelegasiMediatorCreateOrConnectWithoutMediatorInput | DelegasiMediatorCreateOrConnectWithoutMediatorInput[]
-    upsert?: DelegasiMediatorUpsertWithWhereUniqueWithoutMediatorInput | DelegasiMediatorUpsertWithWhereUniqueWithoutMediatorInput[]
-    createMany?: DelegasiMediatorCreateManyMediatorInputEnvelope
-    set?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    disconnect?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    delete?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    connect?: DelegasiMediatorWhereUniqueInput | DelegasiMediatorWhereUniqueInput[]
-    update?: DelegasiMediatorUpdateWithWhereUniqueWithoutMediatorInput | DelegasiMediatorUpdateWithWhereUniqueWithoutMediatorInput[]
-    updateMany?: DelegasiMediatorUpdateManyWithWhereWithoutMediatorInput | DelegasiMediatorUpdateManyWithWhereWithoutMediatorInput[]
-    deleteMany?: DelegasiMediatorScalarWhereInput | DelegasiMediatorScalarWhereInput[]
-  }
-
-  export type DelegasiSafariCreateNestedOneWithoutMediatorLinksInput = {
-    create?: XOR<DelegasiSafariCreateWithoutMediatorLinksInput, DelegasiSafariUncheckedCreateWithoutMediatorLinksInput>
-    connectOrCreate?: DelegasiSafariCreateOrConnectWithoutMediatorLinksInput
-    connect?: DelegasiSafariWhereUniqueInput
-  }
-
-  export type MediatorCreateNestedOneWithoutDelegasiInput = {
-    create?: XOR<MediatorCreateWithoutDelegasiInput, MediatorUncheckedCreateWithoutDelegasiInput>
-    connectOrCreate?: MediatorCreateOrConnectWithoutDelegasiInput
-    connect?: MediatorWhereUniqueInput
-  }
-
-  export type DelegasiSafariUpdateOneRequiredWithoutMediatorLinksNestedInput = {
-    create?: XOR<DelegasiSafariCreateWithoutMediatorLinksInput, DelegasiSafariUncheckedCreateWithoutMediatorLinksInput>
-    connectOrCreate?: DelegasiSafariCreateOrConnectWithoutMediatorLinksInput
-    upsert?: DelegasiSafariUpsertWithoutMediatorLinksInput
-    connect?: DelegasiSafariWhereUniqueInput
-    update?: XOR<XOR<DelegasiSafariUpdateToOneWithWhereWithoutMediatorLinksInput, DelegasiSafariUpdateWithoutMediatorLinksInput>, DelegasiSafariUncheckedUpdateWithoutMediatorLinksInput>
-  }
-
-  export type MediatorUpdateOneRequiredWithoutDelegasiNestedInput = {
-    create?: XOR<MediatorCreateWithoutDelegasiInput, MediatorUncheckedCreateWithoutDelegasiInput>
-    connectOrCreate?: MediatorCreateOrConnectWithoutDelegasiInput
-    upsert?: MediatorUpsertWithoutDelegasiInput
-    connect?: MediatorWhereUniqueInput
-    update?: XOR<XOR<MediatorUpdateToOneWithWhereWithoutDelegasiInput, MediatorUpdateWithoutDelegasiInput>, MediatorUncheckedUpdateWithoutDelegasiInput>
   }
 
   export type DelegasiBasecampCreateNestedManyWithoutBasecampInput = {
@@ -113718,23 +106610,6 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
-  export type NestedEnumTipeDakwahFilter<$PrismaModel = never> = {
-    equals?: $Enums.TipeDakwah | EnumTipeDakwahFieldRefInput<$PrismaModel>
-    in?: $Enums.TipeDakwah[] | ListEnumTipeDakwahFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TipeDakwah[] | ListEnumTipeDakwahFieldRefInput<$PrismaModel>
-    not?: NestedEnumTipeDakwahFilter<$PrismaModel> | $Enums.TipeDakwah
-  }
-
-  export type NestedEnumTipeDakwahWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.TipeDakwah | EnumTipeDakwahFieldRefInput<$PrismaModel>
-    in?: $Enums.TipeDakwah[] | ListEnumTipeDakwahFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TipeDakwah[] | ListEnumTipeDakwahFieldRefInput<$PrismaModel>
-    not?: NestedEnumTipeDakwahWithAggregatesFilter<$PrismaModel> | $Enums.TipeDakwah
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumTipeDakwahFilter<$PrismaModel>
-    _max?: NestedEnumTipeDakwahFilter<$PrismaModel>
-  }
-
   export type NestedEnumStatusDelegasiSafariFilter<$PrismaModel = never> = {
     equals?: $Enums.StatusDelegasiSafari | EnumStatusDelegasiSafariFieldRefInput<$PrismaModel>
     in?: $Enums.StatusDelegasiSafari[] | ListEnumStatusDelegasiSafariFieldRefInput<$PrismaModel>
@@ -113801,40 +106676,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumStatusLaporanSafariFilter<$PrismaModel>
     _max?: NestedEnumStatusLaporanSafariFilter<$PrismaModel>
-  }
-
-  export type NestedEnumJenisMediatorFilter<$PrismaModel = never> = {
-    equals?: $Enums.JenisMediator | EnumJenisMediatorFieldRefInput<$PrismaModel>
-    in?: $Enums.JenisMediator[] | ListEnumJenisMediatorFieldRefInput<$PrismaModel>
-    notIn?: $Enums.JenisMediator[] | ListEnumJenisMediatorFieldRefInput<$PrismaModel>
-    not?: NestedEnumJenisMediatorFilter<$PrismaModel> | $Enums.JenisMediator
-  }
-
-  export type NestedEnumStatusMediatorFilter<$PrismaModel = never> = {
-    equals?: $Enums.StatusMediator | EnumStatusMediatorFieldRefInput<$PrismaModel>
-    in?: $Enums.StatusMediator[] | ListEnumStatusMediatorFieldRefInput<$PrismaModel>
-    notIn?: $Enums.StatusMediator[] | ListEnumStatusMediatorFieldRefInput<$PrismaModel>
-    not?: NestedEnumStatusMediatorFilter<$PrismaModel> | $Enums.StatusMediator
-  }
-
-  export type NestedEnumJenisMediatorWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.JenisMediator | EnumJenisMediatorFieldRefInput<$PrismaModel>
-    in?: $Enums.JenisMediator[] | ListEnumJenisMediatorFieldRefInput<$PrismaModel>
-    notIn?: $Enums.JenisMediator[] | ListEnumJenisMediatorFieldRefInput<$PrismaModel>
-    not?: NestedEnumJenisMediatorWithAggregatesFilter<$PrismaModel> | $Enums.JenisMediator
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumJenisMediatorFilter<$PrismaModel>
-    _max?: NestedEnumJenisMediatorFilter<$PrismaModel>
-  }
-
-  export type NestedEnumStatusMediatorWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.StatusMediator | EnumStatusMediatorFieldRefInput<$PrismaModel>
-    in?: $Enums.StatusMediator[] | ListEnumStatusMediatorFieldRefInput<$PrismaModel>
-    notIn?: $Enums.StatusMediator[] | ListEnumStatusMediatorFieldRefInput<$PrismaModel>
-    not?: NestedEnumStatusMediatorWithAggregatesFilter<$PrismaModel> | $Enums.StatusMediator
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumStatusMediatorFilter<$PrismaModel>
-    _max?: NestedEnumStatusMediatorFilter<$PrismaModel>
   }
 
   export type NestedEnumStatusBasecampFilter<$PrismaModel = never> = {
@@ -114695,6 +107536,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -114706,20 +107549,15 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     unit?: UnitOrganisasiCreateNestedOneWithoutDelegasiSafariInput
-    titikMukimRel?: TitikMukimCreateNestedOneWithoutDelegasiInput
-    titikDakwahRel?: TitikDakwahCreateNestedOneWithoutDelegasiInput
     panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedOneWithoutDelegasiSafariInput
     dibuatOleh?: UserCreateNestedOneWithoutDelegasiSafariDibuatInput
     jurnalHarian?: JurnalHarianSafariCreateNestedManyWithoutDelegasiInput
     laporanSidak?: LaporanSidakCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampCreateNestedManyWithoutDelegasiInput
   }
 
   export type DelegasiSafariUncheckedCreateWithoutUserInput = {
     id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
     unitId?: string | null
     namaLengkap: string
     noHp: string
@@ -114736,6 +107574,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -114748,7 +107588,6 @@ export namespace Prisma {
     updatedAt?: Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedCreateNestedManyWithoutDelegasiInput
     laporanSidak?: LaporanSidakUncheckedCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorUncheckedCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampUncheckedCreateNestedManyWithoutDelegasiInput
   }
 
@@ -115828,6 +108667,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -115839,20 +108680,15 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     unit?: UnitOrganisasiCreateNestedOneWithoutDelegasiSafariInput
-    titikMukimRel?: TitikMukimCreateNestedOneWithoutDelegasiInput
-    titikDakwahRel?: TitikDakwahCreateNestedOneWithoutDelegasiInput
     user: UserCreateNestedOneWithoutDelegasiSafariInput
     panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedOneWithoutDelegasiSafariInput
     jurnalHarian?: JurnalHarianSafariCreateNestedManyWithoutDelegasiInput
     laporanSidak?: LaporanSidakCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampCreateNestedManyWithoutDelegasiInput
   }
 
   export type DelegasiSafariUncheckedCreateWithoutDibuatOlehInput = {
     id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
     userId: string
     unitId?: string | null
     namaLengkap: string
@@ -115869,6 +108705,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -115881,7 +108719,6 @@ export namespace Prisma {
     updatedAt?: Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedCreateNestedManyWithoutDelegasiInput
     laporanSidak?: LaporanSidakUncheckedCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorUncheckedCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampUncheckedCreateNestedManyWithoutDelegasiInput
   }
 
@@ -116773,8 +109610,6 @@ export namespace Prisma {
     OR?: DelegasiSafariScalarWhereInput[]
     NOT?: DelegasiSafariScalarWhereInput | DelegasiSafariScalarWhereInput[]
     id?: StringFilter<"DelegasiSafari"> | string
-    titikMukimId?: StringNullableFilter<"DelegasiSafari"> | string | null
-    titikDakwahId?: StringNullableFilter<"DelegasiSafari"> | string | null
     userId?: StringFilter<"DelegasiSafari"> | string
     unitId?: StringNullableFilter<"DelegasiSafari"> | string | null
     namaLengkap?: StringFilter<"DelegasiSafari"> | string
@@ -116792,6 +109627,8 @@ export namespace Prisma {
     himpunanPelajar?: StringNullableFilter<"DelegasiSafari"> | string | null
     unitPondok?: StringNullableFilter<"DelegasiSafari"> | string | null
     kamar?: StringNullableFilter<"DelegasiSafari"> | string | null
+    kelas?: StringNullableFilter<"DelegasiSafari"> | string | null
+    bagian?: StringNullableFilter<"DelegasiSafari"> | string | null
     dusun?: StringNullableFilter<"DelegasiSafari"> | string | null
     rtRw?: StringNullableFilter<"DelegasiSafari"> | string | null
     desa?: StringNullableFilter<"DelegasiSafari"> | string | null
@@ -118326,8 +111163,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -118360,8 +111195,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -118399,8 +111232,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -118433,8 +111264,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -118888,98 +111717,6 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type TitikMukimCreateWithoutUnitInput = {
-    id?: string
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    picNama?: string | null
-    picNoHp?: string | null
-    kapasitas?: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    delegasi?: DelegasiSafariCreateNestedManyWithoutTitikMukimRelInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutTitikMukimInput
-  }
-
-  export type TitikMukimUncheckedCreateWithoutUnitInput = {
-    id?: string
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    picNama?: string | null
-    picNoHp?: string | null
-    kapasitas?: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    delegasi?: DelegasiSafariUncheckedCreateNestedManyWithoutTitikMukimRelInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutTitikMukimInput
-  }
-
-  export type TitikMukimCreateOrConnectWithoutUnitInput = {
-    where: TitikMukimWhereUniqueInput
-    create: XOR<TitikMukimCreateWithoutUnitInput, TitikMukimUncheckedCreateWithoutUnitInput>
-  }
-
-  export type TitikMukimCreateManyUnitInputEnvelope = {
-    data: TitikMukimCreateManyUnitInput | TitikMukimCreateManyUnitInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type TitikDakwahCreateWithoutUnitInput = {
-    id?: string
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    tipeDakwah?: $Enums.TipeDakwah
-    picNama?: string | null
-    picNoHp?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    titikMukim?: TitikMukimCreateNestedOneWithoutTitikDakwahInput
-    delegasi?: DelegasiSafariCreateNestedManyWithoutTitikDakwahRelInput
-  }
-
-  export type TitikDakwahUncheckedCreateWithoutUnitInput = {
-    id?: string
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    tipeDakwah?: $Enums.TipeDakwah
-    picNama?: string | null
-    picNoHp?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    titikMukimId?: string | null
-    delegasi?: DelegasiSafariUncheckedCreateNestedManyWithoutTitikDakwahRelInput
-  }
-
-  export type TitikDakwahCreateOrConnectWithoutUnitInput = {
-    where: TitikDakwahWhereUniqueInput
-    create: XOR<TitikDakwahCreateWithoutUnitInput, TitikDakwahUncheckedCreateWithoutUnitInput>
-  }
-
-  export type TitikDakwahCreateManyUnitInputEnvelope = {
-    data: TitikDakwahCreateManyUnitInput | TitikDakwahCreateManyUnitInput[]
-    skipDuplicates?: boolean
-  }
-
   export type DelegasiSafariCreateWithoutUnitInput = {
     id?: string
     namaLengkap: string
@@ -118995,6 +111732,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -119005,21 +111744,16 @@ export namespace Prisma {
     titikDakwah?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    titikMukimRel?: TitikMukimCreateNestedOneWithoutDelegasiInput
-    titikDakwahRel?: TitikDakwahCreateNestedOneWithoutDelegasiInput
     user: UserCreateNestedOneWithoutDelegasiSafariInput
     panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedOneWithoutDelegasiSafariInput
     dibuatOleh?: UserCreateNestedOneWithoutDelegasiSafariDibuatInput
     jurnalHarian?: JurnalHarianSafariCreateNestedManyWithoutDelegasiInput
     laporanSidak?: LaporanSidakCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampCreateNestedManyWithoutDelegasiInput
   }
 
   export type DelegasiSafariUncheckedCreateWithoutUnitInput = {
     id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
     userId: string
     namaLengkap: string
     noHp: string
@@ -119036,6 +111770,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -119048,7 +111784,6 @@ export namespace Prisma {
     updatedAt?: Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedCreateNestedManyWithoutDelegasiInput
     laporanSidak?: LaporanSidakUncheckedCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorUncheckedCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampUncheckedCreateNestedManyWithoutDelegasiInput
   }
 
@@ -119587,8 +112322,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -119621,8 +112354,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -119803,79 +112534,6 @@ export namespace Prisma {
   export type EvaluasiIndukUpdateManyWithWhereWithoutUnitInput = {
     where: EvaluasiIndukScalarWhereInput
     data: XOR<EvaluasiIndukUpdateManyMutationInput, EvaluasiIndukUncheckedUpdateManyWithoutUnitInput>
-  }
-
-  export type TitikMukimUpsertWithWhereUniqueWithoutUnitInput = {
-    where: TitikMukimWhereUniqueInput
-    update: XOR<TitikMukimUpdateWithoutUnitInput, TitikMukimUncheckedUpdateWithoutUnitInput>
-    create: XOR<TitikMukimCreateWithoutUnitInput, TitikMukimUncheckedCreateWithoutUnitInput>
-  }
-
-  export type TitikMukimUpdateWithWhereUniqueWithoutUnitInput = {
-    where: TitikMukimWhereUniqueInput
-    data: XOR<TitikMukimUpdateWithoutUnitInput, TitikMukimUncheckedUpdateWithoutUnitInput>
-  }
-
-  export type TitikMukimUpdateManyWithWhereWithoutUnitInput = {
-    where: TitikMukimScalarWhereInput
-    data: XOR<TitikMukimUpdateManyMutationInput, TitikMukimUncheckedUpdateManyWithoutUnitInput>
-  }
-
-  export type TitikMukimScalarWhereInput = {
-    AND?: TitikMukimScalarWhereInput | TitikMukimScalarWhereInput[]
-    OR?: TitikMukimScalarWhereInput[]
-    NOT?: TitikMukimScalarWhereInput | TitikMukimScalarWhereInput[]
-    id?: StringFilter<"TitikMukim"> | string
-    unitId?: StringNullableFilter<"TitikMukim"> | string | null
-    nama?: StringFilter<"TitikMukim"> | string
-    alamat?: StringFilter<"TitikMukim"> | string
-    provinsi?: StringFilter<"TitikMukim"> | string
-    kabupaten?: StringFilter<"TitikMukim"> | string
-    kecamatan?: StringFilter<"TitikMukim"> | string
-    desa?: StringFilter<"TitikMukim"> | string
-    dusun?: StringNullableFilter<"TitikMukim"> | string | null
-    picNama?: StringNullableFilter<"TitikMukim"> | string | null
-    picNoHp?: StringNullableFilter<"TitikMukim"> | string | null
-    kapasitas?: IntFilter<"TitikMukim"> | number
-    createdAt?: DateTimeFilter<"TitikMukim"> | Date | string
-    updatedAt?: DateTimeFilter<"TitikMukim"> | Date | string
-  }
-
-  export type TitikDakwahUpsertWithWhereUniqueWithoutUnitInput = {
-    where: TitikDakwahWhereUniqueInput
-    update: XOR<TitikDakwahUpdateWithoutUnitInput, TitikDakwahUncheckedUpdateWithoutUnitInput>
-    create: XOR<TitikDakwahCreateWithoutUnitInput, TitikDakwahUncheckedCreateWithoutUnitInput>
-  }
-
-  export type TitikDakwahUpdateWithWhereUniqueWithoutUnitInput = {
-    where: TitikDakwahWhereUniqueInput
-    data: XOR<TitikDakwahUpdateWithoutUnitInput, TitikDakwahUncheckedUpdateWithoutUnitInput>
-  }
-
-  export type TitikDakwahUpdateManyWithWhereWithoutUnitInput = {
-    where: TitikDakwahScalarWhereInput
-    data: XOR<TitikDakwahUpdateManyMutationInput, TitikDakwahUncheckedUpdateManyWithoutUnitInput>
-  }
-
-  export type TitikDakwahScalarWhereInput = {
-    AND?: TitikDakwahScalarWhereInput | TitikDakwahScalarWhereInput[]
-    OR?: TitikDakwahScalarWhereInput[]
-    NOT?: TitikDakwahScalarWhereInput | TitikDakwahScalarWhereInput[]
-    id?: StringFilter<"TitikDakwah"> | string
-    unitId?: StringNullableFilter<"TitikDakwah"> | string | null
-    nama?: StringFilter<"TitikDakwah"> | string
-    alamat?: StringFilter<"TitikDakwah"> | string
-    provinsi?: StringFilter<"TitikDakwah"> | string
-    kabupaten?: StringFilter<"TitikDakwah"> | string
-    kecamatan?: StringFilter<"TitikDakwah"> | string
-    desa?: StringFilter<"TitikDakwah"> | string
-    dusun?: StringNullableFilter<"TitikDakwah"> | string | null
-    tipeDakwah?: EnumTipeDakwahFilter<"TitikDakwah"> | $Enums.TipeDakwah
-    picNama?: StringNullableFilter<"TitikDakwah"> | string | null
-    picNoHp?: StringNullableFilter<"TitikDakwah"> | string | null
-    createdAt?: DateTimeFilter<"TitikDakwah"> | Date | string
-    updatedAt?: DateTimeFilter<"TitikDakwah"> | Date | string
-    titikMukimId?: StringNullableFilter<"TitikDakwah"> | string | null
   }
 
   export type DelegasiSafariUpsertWithWhereUniqueWithoutUnitInput = {
@@ -120246,8 +112904,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -120280,8 +112936,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -120463,8 +113117,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -120497,8 +113149,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -121183,8 +113833,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -121217,8 +113865,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -121965,8 +114611,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -121999,8 +114643,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -122496,8 +115138,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -122530,8 +115170,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -123363,8 +116001,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -123397,8 +116033,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -124164,8 +116798,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -124198,8 +116830,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -124704,8 +117334,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -124738,8 +117366,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -125735,8 +118361,6 @@ export namespace Prisma {
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutUnitInput
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -125769,8 +118393,6 @@ export namespace Prisma {
     laporanMingguan?: LaporanMingguanUncheckedCreateNestedManyWithoutUnitInput
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -125997,8 +118619,6 @@ export namespace Prisma {
     laporanMingguan?: LaporanMingguanUpdateManyWithoutUnitNestedInput
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -126031,8 +118651,6 @@ export namespace Prisma {
     laporanMingguan?: LaporanMingguanUncheckedUpdateManyWithoutUnitNestedInput
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -126255,8 +118873,6 @@ export namespace Prisma {
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutUnitInput
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -126289,8 +118905,6 @@ export namespace Prisma {
     laporanMingguan?: LaporanMingguanUncheckedCreateNestedManyWithoutUnitInput
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -126707,8 +119321,6 @@ export namespace Prisma {
     laporanMingguan?: LaporanMingguanUpdateManyWithoutUnitNestedInput
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -126741,8 +119353,6 @@ export namespace Prisma {
     laporanMingguan?: LaporanMingguanUncheckedUpdateManyWithoutUnitNestedInput
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -127167,8 +119777,6 @@ export namespace Prisma {
     laporanMingguan?: LaporanMingguanCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -127201,8 +119809,6 @@ export namespace Prisma {
     laporanMingguan?: LaporanMingguanUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -127518,8 +120124,6 @@ export namespace Prisma {
     laporanMingguan?: LaporanMingguanUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -127552,8 +120156,6 @@ export namespace Prisma {
     laporanMingguan?: LaporanMingguanUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -128604,8 +121206,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -128638,8 +121238,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -129277,8 +121875,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -129311,8 +121907,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -130551,656 +123145,6 @@ export namespace Prisma {
     userPanitia?: UserPanitiaUncheckedUpdateOneWithoutUserNestedInput
   }
 
-  export type UnitOrganisasiCreateWithoutTitikMukimInput = {
-    id?: string
-    namaUnit: string
-    levelCode: string
-    tingkat?: $Enums.TingkatUnitOrganisasi | null
-    wilayah?: string | null
-    deskripsi?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    parent?: UnitOrganisasiCreateNestedOneWithoutChildrenInput
-    children?: UnitOrganisasiCreateNestedManyWithoutParentInput
-    organizationalAccount?: OrganizationalAccountCreateNestedOneWithoutUnitInput
-    lembaga?: LembagaCreateNestedManyWithoutUnitInput
-    letters?: LetterCreateNestedManyWithoutUnitInput
-    penugasan?: PenugasanCreateNestedManyWithoutUnitInput
-    laporanMingguan?: LaporanMingguanCreateNestedManyWithoutUnitInput
-    permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
-    evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
-    evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
-    delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
-    sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
-    penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
-    kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
-    daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
-    basecamp?: BasecampCreateNestedManyWithoutUnitInput
-    laporanSafariI?: LaporanSafariICreateNestedManyWithoutUnitInput
-    laporanSafariII?: LaporanSafariIICreateNestedManyWithoutUnitInput
-    laporanSafariIII?: LaporanSafariIIICreateNestedManyWithoutUnitInput
-    laporanSafariIV?: LaporanSafariIVCreateNestedManyWithoutUnitInput
-    laporanSafariV?: LaporanSafariVCreateNestedManyWithoutUnitInput
-  }
-
-  export type UnitOrganisasiUncheckedCreateWithoutTitikMukimInput = {
-    id?: string
-    namaUnit: string
-    levelCode: string
-    tingkat?: $Enums.TingkatUnitOrganisasi | null
-    wilayah?: string | null
-    deskripsi?: string | null
-    parentId?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    children?: UnitOrganisasiUncheckedCreateNestedManyWithoutParentInput
-    organizationalAccount?: OrganizationalAccountUncheckedCreateNestedOneWithoutUnitInput
-    lembaga?: LembagaUncheckedCreateNestedManyWithoutUnitInput
-    letters?: LetterUncheckedCreateNestedManyWithoutUnitInput
-    penugasan?: PenugasanUncheckedCreateNestedManyWithoutUnitInput
-    laporanMingguan?: LaporanMingguanUncheckedCreateNestedManyWithoutUnitInput
-    permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
-    evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
-    evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
-    delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
-    sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
-    penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
-    kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
-    daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
-    basecamp?: BasecampUncheckedCreateNestedManyWithoutUnitInput
-    laporanSafariI?: LaporanSafariIUncheckedCreateNestedManyWithoutUnitInput
-    laporanSafariII?: LaporanSafariIIUncheckedCreateNestedManyWithoutUnitInput
-    laporanSafariIII?: LaporanSafariIIIUncheckedCreateNestedManyWithoutUnitInput
-    laporanSafariIV?: LaporanSafariIVUncheckedCreateNestedManyWithoutUnitInput
-    laporanSafariV?: LaporanSafariVUncheckedCreateNestedManyWithoutUnitInput
-  }
-
-  export type UnitOrganisasiCreateOrConnectWithoutTitikMukimInput = {
-    where: UnitOrganisasiWhereUniqueInput
-    create: XOR<UnitOrganisasiCreateWithoutTitikMukimInput, UnitOrganisasiUncheckedCreateWithoutTitikMukimInput>
-  }
-
-  export type DelegasiSafariCreateWithoutTitikMukimRelInput = {
-    id?: string
-    namaLengkap: string
-    noHp: string
-    asalPondok?: string | null
-    status?: $Enums.StatusDelegasiSafari
-    alasanGugur?: string | null
-    kategoriDelegasi?: $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: boolean
-    deletedAt?: Date | string | null
-    asalDaerah?: string | null
-    jenisPondok?: $Enums.JenisPondok | null
-    himpunanPelajar?: string | null
-    unitPondok?: string | null
-    kamar?: string | null
-    dusun?: string | null
-    rtRw?: string | null
-    desa?: string | null
-    kecamatan?: string | null
-    kabupatenKota?: string | null
-    namaMediator?: string | null
-    titikMukim?: string | null
-    titikDakwah?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    unit?: UnitOrganisasiCreateNestedOneWithoutDelegasiSafariInput
-    titikDakwahRel?: TitikDakwahCreateNestedOneWithoutDelegasiInput
-    user: UserCreateNestedOneWithoutDelegasiSafariInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedOneWithoutDelegasiSafariInput
-    dibuatOleh?: UserCreateNestedOneWithoutDelegasiSafariDibuatInput
-    jurnalHarian?: JurnalHarianSafariCreateNestedManyWithoutDelegasiInput
-    laporanSidak?: LaporanSidakCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorCreateNestedManyWithoutDelegasiInput
-    basecampLinks?: DelegasiBasecampCreateNestedManyWithoutDelegasiInput
-  }
-
-  export type DelegasiSafariUncheckedCreateWithoutTitikMukimRelInput = {
-    id?: string
-    titikDakwahId?: string | null
-    userId: string
-    unitId?: string | null
-    namaLengkap: string
-    noHp: string
-    asalPondok?: string | null
-    status?: $Enums.StatusDelegasiSafari
-    alasanGugur?: string | null
-    kategoriDelegasi?: $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: boolean
-    panitiaSafariDaerahId?: string | null
-    createdById?: string | null
-    deletedAt?: Date | string | null
-    asalDaerah?: string | null
-    jenisPondok?: $Enums.JenisPondok | null
-    himpunanPelajar?: string | null
-    unitPondok?: string | null
-    kamar?: string | null
-    dusun?: string | null
-    rtRw?: string | null
-    desa?: string | null
-    kecamatan?: string | null
-    kabupatenKota?: string | null
-    namaMediator?: string | null
-    titikMukim?: string | null
-    titikDakwah?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    jurnalHarian?: JurnalHarianSafariUncheckedCreateNestedManyWithoutDelegasiInput
-    laporanSidak?: LaporanSidakUncheckedCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorUncheckedCreateNestedManyWithoutDelegasiInput
-    basecampLinks?: DelegasiBasecampUncheckedCreateNestedManyWithoutDelegasiInput
-  }
-
-  export type DelegasiSafariCreateOrConnectWithoutTitikMukimRelInput = {
-    where: DelegasiSafariWhereUniqueInput
-    create: XOR<DelegasiSafariCreateWithoutTitikMukimRelInput, DelegasiSafariUncheckedCreateWithoutTitikMukimRelInput>
-  }
-
-  export type DelegasiSafariCreateManyTitikMukimRelInputEnvelope = {
-    data: DelegasiSafariCreateManyTitikMukimRelInput | DelegasiSafariCreateManyTitikMukimRelInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type TitikDakwahCreateWithoutTitikMukimInput = {
-    id?: string
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    tipeDakwah?: $Enums.TipeDakwah
-    picNama?: string | null
-    picNoHp?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    unit?: UnitOrganisasiCreateNestedOneWithoutTitikDakwahInput
-    delegasi?: DelegasiSafariCreateNestedManyWithoutTitikDakwahRelInput
-  }
-
-  export type TitikDakwahUncheckedCreateWithoutTitikMukimInput = {
-    id?: string
-    unitId?: string | null
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    tipeDakwah?: $Enums.TipeDakwah
-    picNama?: string | null
-    picNoHp?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    delegasi?: DelegasiSafariUncheckedCreateNestedManyWithoutTitikDakwahRelInput
-  }
-
-  export type TitikDakwahCreateOrConnectWithoutTitikMukimInput = {
-    where: TitikDakwahWhereUniqueInput
-    create: XOR<TitikDakwahCreateWithoutTitikMukimInput, TitikDakwahUncheckedCreateWithoutTitikMukimInput>
-  }
-
-  export type TitikDakwahCreateManyTitikMukimInputEnvelope = {
-    data: TitikDakwahCreateManyTitikMukimInput | TitikDakwahCreateManyTitikMukimInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type UnitOrganisasiUpsertWithoutTitikMukimInput = {
-    update: XOR<UnitOrganisasiUpdateWithoutTitikMukimInput, UnitOrganisasiUncheckedUpdateWithoutTitikMukimInput>
-    create: XOR<UnitOrganisasiCreateWithoutTitikMukimInput, UnitOrganisasiUncheckedCreateWithoutTitikMukimInput>
-    where?: UnitOrganisasiWhereInput
-  }
-
-  export type UnitOrganisasiUpdateToOneWithWhereWithoutTitikMukimInput = {
-    where?: UnitOrganisasiWhereInput
-    data: XOR<UnitOrganisasiUpdateWithoutTitikMukimInput, UnitOrganisasiUncheckedUpdateWithoutTitikMukimInput>
-  }
-
-  export type UnitOrganisasiUpdateWithoutTitikMukimInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    namaUnit?: StringFieldUpdateOperationsInput | string
-    levelCode?: StringFieldUpdateOperationsInput | string
-    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
-    wilayah?: NullableStringFieldUpdateOperationsInput | string | null
-    deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    parent?: UnitOrganisasiUpdateOneWithoutChildrenNestedInput
-    children?: UnitOrganisasiUpdateManyWithoutParentNestedInput
-    organizationalAccount?: OrganizationalAccountUpdateOneWithoutUnitNestedInput
-    lembaga?: LembagaUpdateManyWithoutUnitNestedInput
-    letters?: LetterUpdateManyWithoutUnitNestedInput
-    penugasan?: PenugasanUpdateManyWithoutUnitNestedInput
-    laporanMingguan?: LaporanMingguanUpdateManyWithoutUnitNestedInput
-    permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
-    evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
-    evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
-    delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
-    sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
-    penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
-    kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
-    daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
-    basecamp?: BasecampUpdateManyWithoutUnitNestedInput
-    laporanSafariI?: LaporanSafariIUpdateManyWithoutUnitNestedInput
-    laporanSafariII?: LaporanSafariIIUpdateManyWithoutUnitNestedInput
-    laporanSafariIII?: LaporanSafariIIIUpdateManyWithoutUnitNestedInput
-    laporanSafariIV?: LaporanSafariIVUpdateManyWithoutUnitNestedInput
-    laporanSafariV?: LaporanSafariVUpdateManyWithoutUnitNestedInput
-  }
-
-  export type UnitOrganisasiUncheckedUpdateWithoutTitikMukimInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    namaUnit?: StringFieldUpdateOperationsInput | string
-    levelCode?: StringFieldUpdateOperationsInput | string
-    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
-    wilayah?: NullableStringFieldUpdateOperationsInput | string | null
-    deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
-    parentId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    children?: UnitOrganisasiUncheckedUpdateManyWithoutParentNestedInput
-    organizationalAccount?: OrganizationalAccountUncheckedUpdateOneWithoutUnitNestedInput
-    lembaga?: LembagaUncheckedUpdateManyWithoutUnitNestedInput
-    letters?: LetterUncheckedUpdateManyWithoutUnitNestedInput
-    penugasan?: PenugasanUncheckedUpdateManyWithoutUnitNestedInput
-    laporanMingguan?: LaporanMingguanUncheckedUpdateManyWithoutUnitNestedInput
-    permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
-    evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
-    evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
-    delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
-    sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
-    penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
-    kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
-    daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
-    basecamp?: BasecampUncheckedUpdateManyWithoutUnitNestedInput
-    laporanSafariI?: LaporanSafariIUncheckedUpdateManyWithoutUnitNestedInput
-    laporanSafariII?: LaporanSafariIIUncheckedUpdateManyWithoutUnitNestedInput
-    laporanSafariIII?: LaporanSafariIIIUncheckedUpdateManyWithoutUnitNestedInput
-    laporanSafariIV?: LaporanSafariIVUncheckedUpdateManyWithoutUnitNestedInput
-    laporanSafariV?: LaporanSafariVUncheckedUpdateManyWithoutUnitNestedInput
-  }
-
-  export type DelegasiSafariUpsertWithWhereUniqueWithoutTitikMukimRelInput = {
-    where: DelegasiSafariWhereUniqueInput
-    update: XOR<DelegasiSafariUpdateWithoutTitikMukimRelInput, DelegasiSafariUncheckedUpdateWithoutTitikMukimRelInput>
-    create: XOR<DelegasiSafariCreateWithoutTitikMukimRelInput, DelegasiSafariUncheckedCreateWithoutTitikMukimRelInput>
-  }
-
-  export type DelegasiSafariUpdateWithWhereUniqueWithoutTitikMukimRelInput = {
-    where: DelegasiSafariWhereUniqueInput
-    data: XOR<DelegasiSafariUpdateWithoutTitikMukimRelInput, DelegasiSafariUncheckedUpdateWithoutTitikMukimRelInput>
-  }
-
-  export type DelegasiSafariUpdateManyWithWhereWithoutTitikMukimRelInput = {
-    where: DelegasiSafariScalarWhereInput
-    data: XOR<DelegasiSafariUpdateManyMutationInput, DelegasiSafariUncheckedUpdateManyWithoutTitikMukimRelInput>
-  }
-
-  export type TitikDakwahUpsertWithWhereUniqueWithoutTitikMukimInput = {
-    where: TitikDakwahWhereUniqueInput
-    update: XOR<TitikDakwahUpdateWithoutTitikMukimInput, TitikDakwahUncheckedUpdateWithoutTitikMukimInput>
-    create: XOR<TitikDakwahCreateWithoutTitikMukimInput, TitikDakwahUncheckedCreateWithoutTitikMukimInput>
-  }
-
-  export type TitikDakwahUpdateWithWhereUniqueWithoutTitikMukimInput = {
-    where: TitikDakwahWhereUniqueInput
-    data: XOR<TitikDakwahUpdateWithoutTitikMukimInput, TitikDakwahUncheckedUpdateWithoutTitikMukimInput>
-  }
-
-  export type TitikDakwahUpdateManyWithWhereWithoutTitikMukimInput = {
-    where: TitikDakwahScalarWhereInput
-    data: XOR<TitikDakwahUpdateManyMutationInput, TitikDakwahUncheckedUpdateManyWithoutTitikMukimInput>
-  }
-
-  export type UnitOrganisasiCreateWithoutTitikDakwahInput = {
-    id?: string
-    namaUnit: string
-    levelCode: string
-    tingkat?: $Enums.TingkatUnitOrganisasi | null
-    wilayah?: string | null
-    deskripsi?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    parent?: UnitOrganisasiCreateNestedOneWithoutChildrenInput
-    children?: UnitOrganisasiCreateNestedManyWithoutParentInput
-    organizationalAccount?: OrganizationalAccountCreateNestedOneWithoutUnitInput
-    lembaga?: LembagaCreateNestedManyWithoutUnitInput
-    letters?: LetterCreateNestedManyWithoutUnitInput
-    penugasan?: PenugasanCreateNestedManyWithoutUnitInput
-    laporanMingguan?: LaporanMingguanCreateNestedManyWithoutUnitInput
-    permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
-    evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
-    evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
-    sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
-    penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
-    kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
-    daerahBinaan?: DaerahBinaanCreateNestedManyWithoutUnitInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedManyWithoutUnitInput
-    basecamp?: BasecampCreateNestedManyWithoutUnitInput
-    laporanSafariI?: LaporanSafariICreateNestedManyWithoutUnitInput
-    laporanSafariII?: LaporanSafariIICreateNestedManyWithoutUnitInput
-    laporanSafariIII?: LaporanSafariIIICreateNestedManyWithoutUnitInput
-    laporanSafariIV?: LaporanSafariIVCreateNestedManyWithoutUnitInput
-    laporanSafariV?: LaporanSafariVCreateNestedManyWithoutUnitInput
-  }
-
-  export type UnitOrganisasiUncheckedCreateWithoutTitikDakwahInput = {
-    id?: string
-    namaUnit: string
-    levelCode: string
-    tingkat?: $Enums.TingkatUnitOrganisasi | null
-    wilayah?: string | null
-    deskripsi?: string | null
-    parentId?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    children?: UnitOrganisasiUncheckedCreateNestedManyWithoutParentInput
-    organizationalAccount?: OrganizationalAccountUncheckedCreateNestedOneWithoutUnitInput
-    lembaga?: LembagaUncheckedCreateNestedManyWithoutUnitInput
-    letters?: LetterUncheckedCreateNestedManyWithoutUnitInput
-    penugasan?: PenugasanUncheckedCreateNestedManyWithoutUnitInput
-    laporanMingguan?: LaporanMingguanUncheckedCreateNestedManyWithoutUnitInput
-    permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
-    evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
-    evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
-    sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
-    penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
-    kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
-    daerahBinaan?: DaerahBinaanUncheckedCreateNestedManyWithoutUnitInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedCreateNestedManyWithoutUnitInput
-    basecamp?: BasecampUncheckedCreateNestedManyWithoutUnitInput
-    laporanSafariI?: LaporanSafariIUncheckedCreateNestedManyWithoutUnitInput
-    laporanSafariII?: LaporanSafariIIUncheckedCreateNestedManyWithoutUnitInput
-    laporanSafariIII?: LaporanSafariIIIUncheckedCreateNestedManyWithoutUnitInput
-    laporanSafariIV?: LaporanSafariIVUncheckedCreateNestedManyWithoutUnitInput
-    laporanSafariV?: LaporanSafariVUncheckedCreateNestedManyWithoutUnitInput
-  }
-
-  export type UnitOrganisasiCreateOrConnectWithoutTitikDakwahInput = {
-    where: UnitOrganisasiWhereUniqueInput
-    create: XOR<UnitOrganisasiCreateWithoutTitikDakwahInput, UnitOrganisasiUncheckedCreateWithoutTitikDakwahInput>
-  }
-
-  export type TitikMukimCreateWithoutTitikDakwahInput = {
-    id?: string
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    picNama?: string | null
-    picNoHp?: string | null
-    kapasitas?: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    unit?: UnitOrganisasiCreateNestedOneWithoutTitikMukimInput
-    delegasi?: DelegasiSafariCreateNestedManyWithoutTitikMukimRelInput
-  }
-
-  export type TitikMukimUncheckedCreateWithoutTitikDakwahInput = {
-    id?: string
-    unitId?: string | null
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    picNama?: string | null
-    picNoHp?: string | null
-    kapasitas?: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    delegasi?: DelegasiSafariUncheckedCreateNestedManyWithoutTitikMukimRelInput
-  }
-
-  export type TitikMukimCreateOrConnectWithoutTitikDakwahInput = {
-    where: TitikMukimWhereUniqueInput
-    create: XOR<TitikMukimCreateWithoutTitikDakwahInput, TitikMukimUncheckedCreateWithoutTitikDakwahInput>
-  }
-
-  export type DelegasiSafariCreateWithoutTitikDakwahRelInput = {
-    id?: string
-    namaLengkap: string
-    noHp: string
-    asalPondok?: string | null
-    status?: $Enums.StatusDelegasiSafari
-    alasanGugur?: string | null
-    kategoriDelegasi?: $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: boolean
-    deletedAt?: Date | string | null
-    asalDaerah?: string | null
-    jenisPondok?: $Enums.JenisPondok | null
-    himpunanPelajar?: string | null
-    unitPondok?: string | null
-    kamar?: string | null
-    dusun?: string | null
-    rtRw?: string | null
-    desa?: string | null
-    kecamatan?: string | null
-    kabupatenKota?: string | null
-    namaMediator?: string | null
-    titikMukim?: string | null
-    titikDakwah?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    unit?: UnitOrganisasiCreateNestedOneWithoutDelegasiSafariInput
-    titikMukimRel?: TitikMukimCreateNestedOneWithoutDelegasiInput
-    user: UserCreateNestedOneWithoutDelegasiSafariInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedOneWithoutDelegasiSafariInput
-    dibuatOleh?: UserCreateNestedOneWithoutDelegasiSafariDibuatInput
-    jurnalHarian?: JurnalHarianSafariCreateNestedManyWithoutDelegasiInput
-    laporanSidak?: LaporanSidakCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorCreateNestedManyWithoutDelegasiInput
-    basecampLinks?: DelegasiBasecampCreateNestedManyWithoutDelegasiInput
-  }
-
-  export type DelegasiSafariUncheckedCreateWithoutTitikDakwahRelInput = {
-    id?: string
-    titikMukimId?: string | null
-    userId: string
-    unitId?: string | null
-    namaLengkap: string
-    noHp: string
-    asalPondok?: string | null
-    status?: $Enums.StatusDelegasiSafari
-    alasanGugur?: string | null
-    kategoriDelegasi?: $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: boolean
-    panitiaSafariDaerahId?: string | null
-    createdById?: string | null
-    deletedAt?: Date | string | null
-    asalDaerah?: string | null
-    jenisPondok?: $Enums.JenisPondok | null
-    himpunanPelajar?: string | null
-    unitPondok?: string | null
-    kamar?: string | null
-    dusun?: string | null
-    rtRw?: string | null
-    desa?: string | null
-    kecamatan?: string | null
-    kabupatenKota?: string | null
-    namaMediator?: string | null
-    titikMukim?: string | null
-    titikDakwah?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    jurnalHarian?: JurnalHarianSafariUncheckedCreateNestedManyWithoutDelegasiInput
-    laporanSidak?: LaporanSidakUncheckedCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorUncheckedCreateNestedManyWithoutDelegasiInput
-    basecampLinks?: DelegasiBasecampUncheckedCreateNestedManyWithoutDelegasiInput
-  }
-
-  export type DelegasiSafariCreateOrConnectWithoutTitikDakwahRelInput = {
-    where: DelegasiSafariWhereUniqueInput
-    create: XOR<DelegasiSafariCreateWithoutTitikDakwahRelInput, DelegasiSafariUncheckedCreateWithoutTitikDakwahRelInput>
-  }
-
-  export type DelegasiSafariCreateManyTitikDakwahRelInputEnvelope = {
-    data: DelegasiSafariCreateManyTitikDakwahRelInput | DelegasiSafariCreateManyTitikDakwahRelInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type UnitOrganisasiUpsertWithoutTitikDakwahInput = {
-    update: XOR<UnitOrganisasiUpdateWithoutTitikDakwahInput, UnitOrganisasiUncheckedUpdateWithoutTitikDakwahInput>
-    create: XOR<UnitOrganisasiCreateWithoutTitikDakwahInput, UnitOrganisasiUncheckedCreateWithoutTitikDakwahInput>
-    where?: UnitOrganisasiWhereInput
-  }
-
-  export type UnitOrganisasiUpdateToOneWithWhereWithoutTitikDakwahInput = {
-    where?: UnitOrganisasiWhereInput
-    data: XOR<UnitOrganisasiUpdateWithoutTitikDakwahInput, UnitOrganisasiUncheckedUpdateWithoutTitikDakwahInput>
-  }
-
-  export type UnitOrganisasiUpdateWithoutTitikDakwahInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    namaUnit?: StringFieldUpdateOperationsInput | string
-    levelCode?: StringFieldUpdateOperationsInput | string
-    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
-    wilayah?: NullableStringFieldUpdateOperationsInput | string | null
-    deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    parent?: UnitOrganisasiUpdateOneWithoutChildrenNestedInput
-    children?: UnitOrganisasiUpdateManyWithoutParentNestedInput
-    organizationalAccount?: OrganizationalAccountUpdateOneWithoutUnitNestedInput
-    lembaga?: LembagaUpdateManyWithoutUnitNestedInput
-    letters?: LetterUpdateManyWithoutUnitNestedInput
-    penugasan?: PenugasanUpdateManyWithoutUnitNestedInput
-    laporanMingguan?: LaporanMingguanUpdateManyWithoutUnitNestedInput
-    permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
-    evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
-    evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
-    sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
-    penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
-    kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
-    daerahBinaan?: DaerahBinaanUpdateManyWithoutUnitNestedInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateManyWithoutUnitNestedInput
-    basecamp?: BasecampUpdateManyWithoutUnitNestedInput
-    laporanSafariI?: LaporanSafariIUpdateManyWithoutUnitNestedInput
-    laporanSafariII?: LaporanSafariIIUpdateManyWithoutUnitNestedInput
-    laporanSafariIII?: LaporanSafariIIIUpdateManyWithoutUnitNestedInput
-    laporanSafariIV?: LaporanSafariIVUpdateManyWithoutUnitNestedInput
-    laporanSafariV?: LaporanSafariVUpdateManyWithoutUnitNestedInput
-  }
-
-  export type UnitOrganisasiUncheckedUpdateWithoutTitikDakwahInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    namaUnit?: StringFieldUpdateOperationsInput | string
-    levelCode?: StringFieldUpdateOperationsInput | string
-    tingkat?: NullableEnumTingkatUnitOrganisasiFieldUpdateOperationsInput | $Enums.TingkatUnitOrganisasi | null
-    wilayah?: NullableStringFieldUpdateOperationsInput | string | null
-    deskripsi?: NullableStringFieldUpdateOperationsInput | string | null
-    parentId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    children?: UnitOrganisasiUncheckedUpdateManyWithoutParentNestedInput
-    organizationalAccount?: OrganizationalAccountUncheckedUpdateOneWithoutUnitNestedInput
-    lembaga?: LembagaUncheckedUpdateManyWithoutUnitNestedInput
-    letters?: LetterUncheckedUpdateManyWithoutUnitNestedInput
-    penugasan?: PenugasanUncheckedUpdateManyWithoutUnitNestedInput
-    laporanMingguan?: LaporanMingguanUncheckedUpdateManyWithoutUnitNestedInput
-    permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
-    evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
-    evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
-    sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
-    penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
-    kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
-    daerahBinaan?: DaerahBinaanUncheckedUpdateManyWithoutUnitNestedInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahUncheckedUpdateManyWithoutUnitNestedInput
-    basecamp?: BasecampUncheckedUpdateManyWithoutUnitNestedInput
-    laporanSafariI?: LaporanSafariIUncheckedUpdateManyWithoutUnitNestedInput
-    laporanSafariII?: LaporanSafariIIUncheckedUpdateManyWithoutUnitNestedInput
-    laporanSafariIII?: LaporanSafariIIIUncheckedUpdateManyWithoutUnitNestedInput
-    laporanSafariIV?: LaporanSafariIVUncheckedUpdateManyWithoutUnitNestedInput
-    laporanSafariV?: LaporanSafariVUncheckedUpdateManyWithoutUnitNestedInput
-  }
-
-  export type TitikMukimUpsertWithoutTitikDakwahInput = {
-    update: XOR<TitikMukimUpdateWithoutTitikDakwahInput, TitikMukimUncheckedUpdateWithoutTitikDakwahInput>
-    create: XOR<TitikMukimCreateWithoutTitikDakwahInput, TitikMukimUncheckedCreateWithoutTitikDakwahInput>
-    where?: TitikMukimWhereInput
-  }
-
-  export type TitikMukimUpdateToOneWithWhereWithoutTitikDakwahInput = {
-    where?: TitikMukimWhereInput
-    data: XOR<TitikMukimUpdateWithoutTitikDakwahInput, TitikMukimUncheckedUpdateWithoutTitikDakwahInput>
-  }
-
-  export type TitikMukimUpdateWithoutTitikDakwahInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    kapasitas?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    unit?: UnitOrganisasiUpdateOneWithoutTitikMukimNestedInput
-    delegasi?: DelegasiSafariUpdateManyWithoutTitikMukimRelNestedInput
-  }
-
-  export type TitikMukimUncheckedUpdateWithoutTitikDakwahInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    kapasitas?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    delegasi?: DelegasiSafariUncheckedUpdateManyWithoutTitikMukimRelNestedInput
-  }
-
-  export type DelegasiSafariUpsertWithWhereUniqueWithoutTitikDakwahRelInput = {
-    where: DelegasiSafariWhereUniqueInput
-    update: XOR<DelegasiSafariUpdateWithoutTitikDakwahRelInput, DelegasiSafariUncheckedUpdateWithoutTitikDakwahRelInput>
-    create: XOR<DelegasiSafariCreateWithoutTitikDakwahRelInput, DelegasiSafariUncheckedCreateWithoutTitikDakwahRelInput>
-  }
-
-  export type DelegasiSafariUpdateWithWhereUniqueWithoutTitikDakwahRelInput = {
-    where: DelegasiSafariWhereUniqueInput
-    data: XOR<DelegasiSafariUpdateWithoutTitikDakwahRelInput, DelegasiSafariUncheckedUpdateWithoutTitikDakwahRelInput>
-  }
-
-  export type DelegasiSafariUpdateManyWithWhereWithoutTitikDakwahRelInput = {
-    where: DelegasiSafariScalarWhereInput
-    data: XOR<DelegasiSafariUpdateManyMutationInput, DelegasiSafariUncheckedUpdateManyWithoutTitikDakwahRelInput>
-  }
-
   export type UnitOrganisasiCreateWithoutDelegasiSafariInput = {
     id?: string
     namaUnit: string
@@ -131220,8 +123164,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
@@ -131254,8 +123196,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
@@ -131272,88 +123212,6 @@ export namespace Prisma {
   export type UnitOrganisasiCreateOrConnectWithoutDelegasiSafariInput = {
     where: UnitOrganisasiWhereUniqueInput
     create: XOR<UnitOrganisasiCreateWithoutDelegasiSafariInput, UnitOrganisasiUncheckedCreateWithoutDelegasiSafariInput>
-  }
-
-  export type TitikMukimCreateWithoutDelegasiInput = {
-    id?: string
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    picNama?: string | null
-    picNoHp?: string | null
-    kapasitas?: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    unit?: UnitOrganisasiCreateNestedOneWithoutTitikMukimInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutTitikMukimInput
-  }
-
-  export type TitikMukimUncheckedCreateWithoutDelegasiInput = {
-    id?: string
-    unitId?: string | null
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    picNama?: string | null
-    picNoHp?: string | null
-    kapasitas?: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutTitikMukimInput
-  }
-
-  export type TitikMukimCreateOrConnectWithoutDelegasiInput = {
-    where: TitikMukimWhereUniqueInput
-    create: XOR<TitikMukimCreateWithoutDelegasiInput, TitikMukimUncheckedCreateWithoutDelegasiInput>
-  }
-
-  export type TitikDakwahCreateWithoutDelegasiInput = {
-    id?: string
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    tipeDakwah?: $Enums.TipeDakwah
-    picNama?: string | null
-    picNoHp?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    unit?: UnitOrganisasiCreateNestedOneWithoutTitikDakwahInput
-    titikMukim?: TitikMukimCreateNestedOneWithoutTitikDakwahInput
-  }
-
-  export type TitikDakwahUncheckedCreateWithoutDelegasiInput = {
-    id?: string
-    unitId?: string | null
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    tipeDakwah?: $Enums.TipeDakwah
-    picNama?: string | null
-    picNoHp?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    titikMukimId?: string | null
-  }
-
-  export type TitikDakwahCreateOrConnectWithoutDelegasiInput = {
-    where: TitikDakwahWhereUniqueInput
-    create: XOR<TitikDakwahCreateWithoutDelegasiInput, TitikDakwahUncheckedCreateWithoutDelegasiInput>
   }
 
   export type UserCreateWithoutDelegasiSafariInput = {
@@ -131775,32 +123633,6 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type DelegasiMediatorCreateWithoutDelegasiInput = {
-    id?: string
-    tanggal: Date | string
-    aktivitas?: string | null
-    createdAt?: Date | string
-    mediator: MediatorCreateNestedOneWithoutDelegasiInput
-  }
-
-  export type DelegasiMediatorUncheckedCreateWithoutDelegasiInput = {
-    id?: string
-    mediatorId: string
-    tanggal: Date | string
-    aktivitas?: string | null
-    createdAt?: Date | string
-  }
-
-  export type DelegasiMediatorCreateOrConnectWithoutDelegasiInput = {
-    where: DelegasiMediatorWhereUniqueInput
-    create: XOR<DelegasiMediatorCreateWithoutDelegasiInput, DelegasiMediatorUncheckedCreateWithoutDelegasiInput>
-  }
-
-  export type DelegasiMediatorCreateManyDelegasiInputEnvelope = {
-    data: DelegasiMediatorCreateManyDelegasiInput | DelegasiMediatorCreateManyDelegasiInput[]
-    skipDuplicates?: boolean
-  }
-
   export type DelegasiBasecampCreateWithoutDelegasiInput = {
     id?: string
     tanggalMasuk: Date | string
@@ -131859,8 +123691,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
@@ -131893,8 +123723,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
@@ -131906,100 +123734,6 @@ export namespace Prisma {
     laporanSafariIII?: LaporanSafariIIIUncheckedUpdateManyWithoutUnitNestedInput
     laporanSafariIV?: LaporanSafariIVUncheckedUpdateManyWithoutUnitNestedInput
     laporanSafariV?: LaporanSafariVUncheckedUpdateManyWithoutUnitNestedInput
-  }
-
-  export type TitikMukimUpsertWithoutDelegasiInput = {
-    update: XOR<TitikMukimUpdateWithoutDelegasiInput, TitikMukimUncheckedUpdateWithoutDelegasiInput>
-    create: XOR<TitikMukimCreateWithoutDelegasiInput, TitikMukimUncheckedCreateWithoutDelegasiInput>
-    where?: TitikMukimWhereInput
-  }
-
-  export type TitikMukimUpdateToOneWithWhereWithoutDelegasiInput = {
-    where?: TitikMukimWhereInput
-    data: XOR<TitikMukimUpdateWithoutDelegasiInput, TitikMukimUncheckedUpdateWithoutDelegasiInput>
-  }
-
-  export type TitikMukimUpdateWithoutDelegasiInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    kapasitas?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    unit?: UnitOrganisasiUpdateOneWithoutTitikMukimNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutTitikMukimNestedInput
-  }
-
-  export type TitikMukimUncheckedUpdateWithoutDelegasiInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    kapasitas?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutTitikMukimNestedInput
-  }
-
-  export type TitikDakwahUpsertWithoutDelegasiInput = {
-    update: XOR<TitikDakwahUpdateWithoutDelegasiInput, TitikDakwahUncheckedUpdateWithoutDelegasiInput>
-    create: XOR<TitikDakwahCreateWithoutDelegasiInput, TitikDakwahUncheckedCreateWithoutDelegasiInput>
-    where?: TitikDakwahWhereInput
-  }
-
-  export type TitikDakwahUpdateToOneWithWhereWithoutDelegasiInput = {
-    where?: TitikDakwahWhereInput
-    data: XOR<TitikDakwahUpdateWithoutDelegasiInput, TitikDakwahUncheckedUpdateWithoutDelegasiInput>
-  }
-
-  export type TitikDakwahUpdateWithoutDelegasiInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    tipeDakwah?: EnumTipeDakwahFieldUpdateOperationsInput | $Enums.TipeDakwah
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    unit?: UnitOrganisasiUpdateOneWithoutTitikDakwahNestedInput
-    titikMukim?: TitikMukimUpdateOneWithoutTitikDakwahNestedInput
-  }
-
-  export type TitikDakwahUncheckedUpdateWithoutDelegasiInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    tipeDakwah?: EnumTipeDakwahFieldUpdateOperationsInput | $Enums.TipeDakwah
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type UserUpsertWithoutDelegasiSafariInput = {
@@ -132351,34 +124085,6 @@ export namespace Prisma {
     data: XOR<LaporanSidakUpdateManyMutationInput, LaporanSidakUncheckedUpdateManyWithoutDelegasiInput>
   }
 
-  export type DelegasiMediatorUpsertWithWhereUniqueWithoutDelegasiInput = {
-    where: DelegasiMediatorWhereUniqueInput
-    update: XOR<DelegasiMediatorUpdateWithoutDelegasiInput, DelegasiMediatorUncheckedUpdateWithoutDelegasiInput>
-    create: XOR<DelegasiMediatorCreateWithoutDelegasiInput, DelegasiMediatorUncheckedCreateWithoutDelegasiInput>
-  }
-
-  export type DelegasiMediatorUpdateWithWhereUniqueWithoutDelegasiInput = {
-    where: DelegasiMediatorWhereUniqueInput
-    data: XOR<DelegasiMediatorUpdateWithoutDelegasiInput, DelegasiMediatorUncheckedUpdateWithoutDelegasiInput>
-  }
-
-  export type DelegasiMediatorUpdateManyWithWhereWithoutDelegasiInput = {
-    where: DelegasiMediatorScalarWhereInput
-    data: XOR<DelegasiMediatorUpdateManyMutationInput, DelegasiMediatorUncheckedUpdateManyWithoutDelegasiInput>
-  }
-
-  export type DelegasiMediatorScalarWhereInput = {
-    AND?: DelegasiMediatorScalarWhereInput | DelegasiMediatorScalarWhereInput[]
-    OR?: DelegasiMediatorScalarWhereInput[]
-    NOT?: DelegasiMediatorScalarWhereInput | DelegasiMediatorScalarWhereInput[]
-    id?: StringFilter<"DelegasiMediator"> | string
-    delegasiId?: StringFilter<"DelegasiMediator"> | string
-    mediatorId?: StringFilter<"DelegasiMediator"> | string
-    tanggal?: DateTimeFilter<"DelegasiMediator"> | Date | string
-    aktivitas?: StringNullableFilter<"DelegasiMediator"> | string | null
-    createdAt?: DateTimeFilter<"DelegasiMediator"> | Date | string
-  }
-
   export type DelegasiBasecampUpsertWithWhereUniqueWithoutDelegasiInput = {
     where: DelegasiBasecampWhereUniqueInput
     update: XOR<DelegasiBasecampUpdateWithoutDelegasiInput, DelegasiBasecampUncheckedUpdateWithoutDelegasiInput>
@@ -132423,6 +124129,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -132434,20 +124142,15 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     unit?: UnitOrganisasiCreateNestedOneWithoutDelegasiSafariInput
-    titikMukimRel?: TitikMukimCreateNestedOneWithoutDelegasiInput
-    titikDakwahRel?: TitikDakwahCreateNestedOneWithoutDelegasiInput
     user: UserCreateNestedOneWithoutDelegasiSafariInput
     panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedOneWithoutDelegasiSafariInput
     dibuatOleh?: UserCreateNestedOneWithoutDelegasiSafariDibuatInput
     laporanSidak?: LaporanSidakCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampCreateNestedManyWithoutDelegasiInput
   }
 
   export type DelegasiSafariUncheckedCreateWithoutJurnalHarianInput = {
     id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
     userId: string
     unitId?: string | null
     namaLengkap: string
@@ -132465,6 +124168,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -132476,7 +124181,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     laporanSidak?: LaporanSidakUncheckedCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorUncheckedCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampUncheckedCreateNestedManyWithoutDelegasiInput
   }
 
@@ -132638,6 +124342,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -132649,20 +124355,15 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     unit?: UnitOrganisasiUpdateOneWithoutDelegasiSafariNestedInput
-    titikMukimRel?: TitikMukimUpdateOneWithoutDelegasiNestedInput
-    titikDakwahRel?: TitikDakwahUpdateOneWithoutDelegasiNestedInput
     user?: UserUpdateOneRequiredWithoutDelegasiSafariNestedInput
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneWithoutDelegasiSafariNestedInput
     dibuatOleh?: UserUpdateOneWithoutDelegasiSafariDibuatNestedInput
     laporanSidak?: LaporanSidakUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUpdateManyWithoutDelegasiNestedInput
   }
 
   export type DelegasiSafariUncheckedUpdateWithoutJurnalHarianInput = {
     id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: StringFieldUpdateOperationsInput | string
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     namaLengkap?: StringFieldUpdateOperationsInput | string
@@ -132680,6 +124381,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -132691,7 +124394,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     laporanSidak?: LaporanSidakUncheckedUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUncheckedUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUncheckedUpdateManyWithoutDelegasiNestedInput
   }
 
@@ -132843,6 +124545,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -132854,20 +124558,15 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     unit?: UnitOrganisasiCreateNestedOneWithoutDelegasiSafariInput
-    titikMukimRel?: TitikMukimCreateNestedOneWithoutDelegasiInput
-    titikDakwahRel?: TitikDakwahCreateNestedOneWithoutDelegasiInput
     user: UserCreateNestedOneWithoutDelegasiSafariInput
     panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedOneWithoutDelegasiSafariInput
     dibuatOleh?: UserCreateNestedOneWithoutDelegasiSafariDibuatInput
     jurnalHarian?: JurnalHarianSafariCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampCreateNestedManyWithoutDelegasiInput
   }
 
   export type DelegasiSafariUncheckedCreateWithoutLaporanSidakInput = {
     id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
     userId: string
     unitId?: string | null
     namaLengkap: string
@@ -132885,6 +124584,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -132896,7 +124597,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorUncheckedCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampUncheckedCreateNestedManyWithoutDelegasiInput
   }
 
@@ -133058,6 +124758,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -133069,20 +124771,15 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     unit?: UnitOrganisasiUpdateOneWithoutDelegasiSafariNestedInput
-    titikMukimRel?: TitikMukimUpdateOneWithoutDelegasiNestedInput
-    titikDakwahRel?: TitikDakwahUpdateOneWithoutDelegasiNestedInput
     user?: UserUpdateOneRequiredWithoutDelegasiSafariNestedInput
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneWithoutDelegasiSafariNestedInput
     dibuatOleh?: UserUpdateOneWithoutDelegasiSafariDibuatNestedInput
     jurnalHarian?: JurnalHarianSafariUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUpdateManyWithoutDelegasiNestedInput
   }
 
   export type DelegasiSafariUncheckedUpdateWithoutLaporanSidakInput = {
     id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: StringFieldUpdateOperationsInput | string
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     namaLengkap?: StringFieldUpdateOperationsInput | string
@@ -133100,6 +124797,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -133111,7 +124810,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUncheckedUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUncheckedUpdateManyWithoutDelegasiNestedInput
   }
 
@@ -133439,8 +125137,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -133473,8 +125169,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -133707,8 +125401,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -133741,8 +125433,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -133947,8 +125637,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -133981,8 +125669,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -134215,8 +125901,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -134249,8 +125933,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -134455,8 +126137,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -134489,8 +126169,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -134723,8 +126401,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -134757,8 +126433,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -134963,8 +126637,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -134997,8 +126669,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -135231,8 +126901,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -135265,8 +126933,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -135471,8 +127137,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -135505,8 +127169,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -135739,8 +127401,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -135773,8 +127433,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -135786,284 +127444,6 @@ export namespace Prisma {
     laporanSafariII?: LaporanSafariIIUncheckedUpdateManyWithoutUnitNestedInput
     laporanSafariIII?: LaporanSafariIIIUncheckedUpdateManyWithoutUnitNestedInput
     laporanSafariIV?: LaporanSafariIVUncheckedUpdateManyWithoutUnitNestedInput
-  }
-
-  export type DelegasiMediatorCreateWithoutMediatorInput = {
-    id?: string
-    tanggal: Date | string
-    aktivitas?: string | null
-    createdAt?: Date | string
-    delegasi: DelegasiSafariCreateNestedOneWithoutMediatorLinksInput
-  }
-
-  export type DelegasiMediatorUncheckedCreateWithoutMediatorInput = {
-    id?: string
-    delegasiId: string
-    tanggal: Date | string
-    aktivitas?: string | null
-    createdAt?: Date | string
-  }
-
-  export type DelegasiMediatorCreateOrConnectWithoutMediatorInput = {
-    where: DelegasiMediatorWhereUniqueInput
-    create: XOR<DelegasiMediatorCreateWithoutMediatorInput, DelegasiMediatorUncheckedCreateWithoutMediatorInput>
-  }
-
-  export type DelegasiMediatorCreateManyMediatorInputEnvelope = {
-    data: DelegasiMediatorCreateManyMediatorInput | DelegasiMediatorCreateManyMediatorInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type DelegasiMediatorUpsertWithWhereUniqueWithoutMediatorInput = {
-    where: DelegasiMediatorWhereUniqueInput
-    update: XOR<DelegasiMediatorUpdateWithoutMediatorInput, DelegasiMediatorUncheckedUpdateWithoutMediatorInput>
-    create: XOR<DelegasiMediatorCreateWithoutMediatorInput, DelegasiMediatorUncheckedCreateWithoutMediatorInput>
-  }
-
-  export type DelegasiMediatorUpdateWithWhereUniqueWithoutMediatorInput = {
-    where: DelegasiMediatorWhereUniqueInput
-    data: XOR<DelegasiMediatorUpdateWithoutMediatorInput, DelegasiMediatorUncheckedUpdateWithoutMediatorInput>
-  }
-
-  export type DelegasiMediatorUpdateManyWithWhereWithoutMediatorInput = {
-    where: DelegasiMediatorScalarWhereInput
-    data: XOR<DelegasiMediatorUpdateManyMutationInput, DelegasiMediatorUncheckedUpdateManyWithoutMediatorInput>
-  }
-
-  export type DelegasiSafariCreateWithoutMediatorLinksInput = {
-    id?: string
-    namaLengkap: string
-    noHp: string
-    asalPondok?: string | null
-    status?: $Enums.StatusDelegasiSafari
-    alasanGugur?: string | null
-    kategoriDelegasi?: $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: boolean
-    deletedAt?: Date | string | null
-    asalDaerah?: string | null
-    jenisPondok?: $Enums.JenisPondok | null
-    himpunanPelajar?: string | null
-    unitPondok?: string | null
-    kamar?: string | null
-    dusun?: string | null
-    rtRw?: string | null
-    desa?: string | null
-    kecamatan?: string | null
-    kabupatenKota?: string | null
-    namaMediator?: string | null
-    titikMukim?: string | null
-    titikDakwah?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    unit?: UnitOrganisasiCreateNestedOneWithoutDelegasiSafariInput
-    titikMukimRel?: TitikMukimCreateNestedOneWithoutDelegasiInput
-    titikDakwahRel?: TitikDakwahCreateNestedOneWithoutDelegasiInput
-    user: UserCreateNestedOneWithoutDelegasiSafariInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedOneWithoutDelegasiSafariInput
-    dibuatOleh?: UserCreateNestedOneWithoutDelegasiSafariDibuatInput
-    jurnalHarian?: JurnalHarianSafariCreateNestedManyWithoutDelegasiInput
-    laporanSidak?: LaporanSidakCreateNestedManyWithoutDelegasiInput
-    basecampLinks?: DelegasiBasecampCreateNestedManyWithoutDelegasiInput
-  }
-
-  export type DelegasiSafariUncheckedCreateWithoutMediatorLinksInput = {
-    id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
-    userId: string
-    unitId?: string | null
-    namaLengkap: string
-    noHp: string
-    asalPondok?: string | null
-    status?: $Enums.StatusDelegasiSafari
-    alasanGugur?: string | null
-    kategoriDelegasi?: $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: boolean
-    panitiaSafariDaerahId?: string | null
-    createdById?: string | null
-    deletedAt?: Date | string | null
-    asalDaerah?: string | null
-    jenisPondok?: $Enums.JenisPondok | null
-    himpunanPelajar?: string | null
-    unitPondok?: string | null
-    kamar?: string | null
-    dusun?: string | null
-    rtRw?: string | null
-    desa?: string | null
-    kecamatan?: string | null
-    kabupatenKota?: string | null
-    namaMediator?: string | null
-    titikMukim?: string | null
-    titikDakwah?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    jurnalHarian?: JurnalHarianSafariUncheckedCreateNestedManyWithoutDelegasiInput
-    laporanSidak?: LaporanSidakUncheckedCreateNestedManyWithoutDelegasiInput
-    basecampLinks?: DelegasiBasecampUncheckedCreateNestedManyWithoutDelegasiInput
-  }
-
-  export type DelegasiSafariCreateOrConnectWithoutMediatorLinksInput = {
-    where: DelegasiSafariWhereUniqueInput
-    create: XOR<DelegasiSafariCreateWithoutMediatorLinksInput, DelegasiSafariUncheckedCreateWithoutMediatorLinksInput>
-  }
-
-  export type MediatorCreateWithoutDelegasiInput = {
-    id?: string
-    nama: string
-    noHp: string
-    email?: string | null
-    alamat?: string | null
-    kecamatan: string
-    kabupaten: string
-    provinsi: string
-    peran?: $Enums.JenisMediator
-    status?: $Enums.StatusMediator
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type MediatorUncheckedCreateWithoutDelegasiInput = {
-    id?: string
-    nama: string
-    noHp: string
-    email?: string | null
-    alamat?: string | null
-    kecamatan: string
-    kabupaten: string
-    provinsi: string
-    peran?: $Enums.JenisMediator
-    status?: $Enums.StatusMediator
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type MediatorCreateOrConnectWithoutDelegasiInput = {
-    where: MediatorWhereUniqueInput
-    create: XOR<MediatorCreateWithoutDelegasiInput, MediatorUncheckedCreateWithoutDelegasiInput>
-  }
-
-  export type DelegasiSafariUpsertWithoutMediatorLinksInput = {
-    update: XOR<DelegasiSafariUpdateWithoutMediatorLinksInput, DelegasiSafariUncheckedUpdateWithoutMediatorLinksInput>
-    create: XOR<DelegasiSafariCreateWithoutMediatorLinksInput, DelegasiSafariUncheckedCreateWithoutMediatorLinksInput>
-    where?: DelegasiSafariWhereInput
-  }
-
-  export type DelegasiSafariUpdateToOneWithWhereWithoutMediatorLinksInput = {
-    where?: DelegasiSafariWhereInput
-    data: XOR<DelegasiSafariUpdateWithoutMediatorLinksInput, DelegasiSafariUncheckedUpdateWithoutMediatorLinksInput>
-  }
-
-  export type DelegasiSafariUpdateWithoutMediatorLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    namaLengkap?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    asalPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumStatusDelegasiSafariFieldUpdateOperationsInput | $Enums.StatusDelegasiSafari
-    alasanGugur?: NullableStringFieldUpdateOperationsInput | string | null
-    kategoriDelegasi?: EnumKategoriDelegasiFieldUpdateOperationsInput | $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: BoolFieldUpdateOperationsInput | boolean
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
-    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
-    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
-    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
-    desa?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
-    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
-    namaMediator?: NullableStringFieldUpdateOperationsInput | string | null
-    titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwah?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    unit?: UnitOrganisasiUpdateOneWithoutDelegasiSafariNestedInput
-    titikMukimRel?: TitikMukimUpdateOneWithoutDelegasiNestedInput
-    titikDakwahRel?: TitikDakwahUpdateOneWithoutDelegasiNestedInput
-    user?: UserUpdateOneRequiredWithoutDelegasiSafariNestedInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneWithoutDelegasiSafariNestedInput
-    dibuatOleh?: UserUpdateOneWithoutDelegasiSafariDibuatNestedInput
-    jurnalHarian?: JurnalHarianSafariUpdateManyWithoutDelegasiNestedInput
-    laporanSidak?: LaporanSidakUpdateManyWithoutDelegasiNestedInput
-    basecampLinks?: DelegasiBasecampUpdateManyWithoutDelegasiNestedInput
-  }
-
-  export type DelegasiSafariUncheckedUpdateWithoutMediatorLinksInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
-    userId?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    namaLengkap?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    asalPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumStatusDelegasiSafariFieldUpdateOperationsInput | $Enums.StatusDelegasiSafari
-    alasanGugur?: NullableStringFieldUpdateOperationsInput | string | null
-    kategoriDelegasi?: EnumKategoriDelegasiFieldUpdateOperationsInput | $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: BoolFieldUpdateOperationsInput | boolean
-    panitiaSafariDaerahId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdById?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
-    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
-    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
-    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
-    desa?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
-    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
-    namaMediator?: NullableStringFieldUpdateOperationsInput | string | null
-    titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwah?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    jurnalHarian?: JurnalHarianSafariUncheckedUpdateManyWithoutDelegasiNestedInput
-    laporanSidak?: LaporanSidakUncheckedUpdateManyWithoutDelegasiNestedInput
-    basecampLinks?: DelegasiBasecampUncheckedUpdateManyWithoutDelegasiNestedInput
-  }
-
-  export type MediatorUpsertWithoutDelegasiInput = {
-    update: XOR<MediatorUpdateWithoutDelegasiInput, MediatorUncheckedUpdateWithoutDelegasiInput>
-    create: XOR<MediatorCreateWithoutDelegasiInput, MediatorUncheckedCreateWithoutDelegasiInput>
-    where?: MediatorWhereInput
-  }
-
-  export type MediatorUpdateToOneWithWhereWithoutDelegasiInput = {
-    where?: MediatorWhereInput
-    data: XOR<MediatorUpdateWithoutDelegasiInput, MediatorUncheckedUpdateWithoutDelegasiInput>
-  }
-
-  export type MediatorUpdateWithoutDelegasiInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    alamat?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    peran?: EnumJenisMediatorFieldUpdateOperationsInput | $Enums.JenisMediator
-    status?: EnumStatusMediatorFieldUpdateOperationsInput | $Enums.StatusMediator
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type MediatorUncheckedUpdateWithoutDelegasiInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    alamat?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    peran?: EnumJenisMediatorFieldUpdateOperationsInput | $Enums.JenisMediator
-    status?: EnumStatusMediatorFieldUpdateOperationsInput | $Enums.StatusMediator
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type DelegasiBasecampCreateWithoutBasecampInput = {
@@ -136158,8 +127538,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -136192,8 +127570,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -136436,8 +127812,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -136470,8 +127844,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -136633,6 +128005,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -136644,20 +128018,15 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     unit?: UnitOrganisasiCreateNestedOneWithoutDelegasiSafariInput
-    titikMukimRel?: TitikMukimCreateNestedOneWithoutDelegasiInput
-    titikDakwahRel?: TitikDakwahCreateNestedOneWithoutDelegasiInput
     user: UserCreateNestedOneWithoutDelegasiSafariInput
     panitiaSafariDaerah?: PanitiaSafariDaerahCreateNestedOneWithoutDelegasiSafariInput
     dibuatOleh?: UserCreateNestedOneWithoutDelegasiSafariDibuatInput
     jurnalHarian?: JurnalHarianSafariCreateNestedManyWithoutDelegasiInput
     laporanSidak?: LaporanSidakCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorCreateNestedManyWithoutDelegasiInput
   }
 
   export type DelegasiSafariUncheckedCreateWithoutBasecampLinksInput = {
     id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
     userId: string
     unitId?: string | null
     namaLengkap: string
@@ -136675,6 +128044,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -136687,7 +128058,6 @@ export namespace Prisma {
     updatedAt?: Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedCreateNestedManyWithoutDelegasiInput
     laporanSidak?: LaporanSidakUncheckedCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorUncheckedCreateNestedManyWithoutDelegasiInput
   }
 
   export type DelegasiSafariCreateOrConnectWithoutBasecampLinksInput = {
@@ -136766,6 +128136,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -136777,20 +128149,15 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     unit?: UnitOrganisasiUpdateOneWithoutDelegasiSafariNestedInput
-    titikMukimRel?: TitikMukimUpdateOneWithoutDelegasiNestedInput
-    titikDakwahRel?: TitikDakwahUpdateOneWithoutDelegasiNestedInput
     user?: UserUpdateOneRequiredWithoutDelegasiSafariNestedInput
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneWithoutDelegasiSafariNestedInput
     dibuatOleh?: UserUpdateOneWithoutDelegasiSafariDibuatNestedInput
     jurnalHarian?: JurnalHarianSafariUpdateManyWithoutDelegasiNestedInput
     laporanSidak?: LaporanSidakUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUpdateManyWithoutDelegasiNestedInput
   }
 
   export type DelegasiSafariUncheckedUpdateWithoutBasecampLinksInput = {
     id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: StringFieldUpdateOperationsInput | string
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     namaLengkap?: StringFieldUpdateOperationsInput | string
@@ -136808,6 +128175,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -136820,7 +128189,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedUpdateManyWithoutDelegasiNestedInput
     laporanSidak?: LaporanSidakUncheckedUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUncheckedUpdateManyWithoutDelegasiNestedInput
   }
 
   export type BasecampUpsertWithoutDelegasiInput = {
@@ -136988,8 +128356,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -137022,8 +128388,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -137057,6 +128421,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -137068,20 +128434,15 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     unit?: UnitOrganisasiCreateNestedOneWithoutDelegasiSafariInput
-    titikMukimRel?: TitikMukimCreateNestedOneWithoutDelegasiInput
-    titikDakwahRel?: TitikDakwahCreateNestedOneWithoutDelegasiInput
     user: UserCreateNestedOneWithoutDelegasiSafariInput
     dibuatOleh?: UserCreateNestedOneWithoutDelegasiSafariDibuatInput
     jurnalHarian?: JurnalHarianSafariCreateNestedManyWithoutDelegasiInput
     laporanSidak?: LaporanSidakCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampCreateNestedManyWithoutDelegasiInput
   }
 
   export type DelegasiSafariUncheckedCreateWithoutPanitiaSafariDaerahInput = {
     id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
     userId: string
     unitId?: string | null
     namaLengkap: string
@@ -137098,6 +128459,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -137110,7 +128473,6 @@ export namespace Prisma {
     updatedAt?: Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedCreateNestedManyWithoutDelegasiInput
     laporanSidak?: LaporanSidakUncheckedCreateNestedManyWithoutDelegasiInput
-    mediatorLinks?: DelegasiMediatorUncheckedCreateNestedManyWithoutDelegasiInput
     basecampLinks?: DelegasiBasecampUncheckedCreateNestedManyWithoutDelegasiInput
   }
 
@@ -137511,8 +128873,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -137545,8 +128905,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -138074,8 +129432,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
@@ -138108,8 +129464,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
@@ -138224,8 +129578,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
@@ -138258,8 +129610,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
@@ -138582,8 +129932,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     kontenDakwah?: KontenDakwahCreateNestedManyWithoutUnitInput
@@ -138616,8 +129964,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     kontenDakwah?: KontenDakwahUncheckedCreateNestedManyWithoutUnitInput
@@ -139087,8 +130433,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     kontenDakwah?: KontenDakwahUpdateManyWithoutUnitNestedInput
@@ -139121,8 +130465,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     kontenDakwah?: KontenDakwahUncheckedUpdateManyWithoutUnitNestedInput
@@ -140192,8 +131534,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -140226,8 +131566,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -140562,8 +131900,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -140596,8 +131932,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -141043,8 +132377,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenCreateNestedManyWithoutUnitInput
@@ -141077,8 +132409,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedCreateNestedManyWithoutUnitInput
     evaluasiKasus?: EvaluasiKasusUncheckedCreateNestedManyWithoutUnitInput
     evaluasiInduk?: EvaluasiIndukUncheckedCreateNestedManyWithoutUnitInput
-    titikMukim?: TitikMukimUncheckedCreateNestedManyWithoutUnitInput
-    titikDakwah?: TitikDakwahUncheckedCreateNestedManyWithoutUnitInput
     delegasiSafari?: DelegasiSafariUncheckedCreateNestedManyWithoutUnitInput
     sekolahMitra?: SekolahMitraUncheckedCreateNestedManyWithoutUnitInput
     penugasanPesantren?: PenugasanPesantrenUncheckedCreateNestedManyWithoutUnitInput
@@ -141294,8 +132624,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -141328,8 +132656,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -143464,8 +134790,6 @@ export namespace Prisma {
 
   export type DelegasiSafariCreateManyUserInput = {
     id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
     unitId?: string | null
     namaLengkap: string
     noHp: string
@@ -143482,6 +134806,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -143845,8 +135171,6 @@ export namespace Prisma {
 
   export type DelegasiSafariCreateManyDibuatOlehInput = {
     id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
     userId: string
     unitId?: string | null
     namaLengkap: string
@@ -143863,6 +135187,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -144736,6 +136062,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -144747,20 +136075,15 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     unit?: UnitOrganisasiUpdateOneWithoutDelegasiSafariNestedInput
-    titikMukimRel?: TitikMukimUpdateOneWithoutDelegasiNestedInput
-    titikDakwahRel?: TitikDakwahUpdateOneWithoutDelegasiNestedInput
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneWithoutDelegasiSafariNestedInput
     dibuatOleh?: UserUpdateOneWithoutDelegasiSafariDibuatNestedInput
     jurnalHarian?: JurnalHarianSafariUpdateManyWithoutDelegasiNestedInput
     laporanSidak?: LaporanSidakUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUpdateManyWithoutDelegasiNestedInput
   }
 
   export type DelegasiSafariUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     namaLengkap?: StringFieldUpdateOperationsInput | string
     noHp?: StringFieldUpdateOperationsInput | string
@@ -144777,6 +136100,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -144789,14 +136114,11 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedUpdateManyWithoutDelegasiNestedInput
     laporanSidak?: LaporanSidakUncheckedUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUncheckedUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUncheckedUpdateManyWithoutDelegasiNestedInput
   }
 
   export type DelegasiSafariUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     namaLengkap?: StringFieldUpdateOperationsInput | string
     noHp?: StringFieldUpdateOperationsInput | string
@@ -144813,6 +136135,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -145977,6 +137301,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -145988,20 +137314,15 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     unit?: UnitOrganisasiUpdateOneWithoutDelegasiSafariNestedInput
-    titikMukimRel?: TitikMukimUpdateOneWithoutDelegasiNestedInput
-    titikDakwahRel?: TitikDakwahUpdateOneWithoutDelegasiNestedInput
     user?: UserUpdateOneRequiredWithoutDelegasiSafariNestedInput
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneWithoutDelegasiSafariNestedInput
     jurnalHarian?: JurnalHarianSafariUpdateManyWithoutDelegasiNestedInput
     laporanSidak?: LaporanSidakUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUpdateManyWithoutDelegasiNestedInput
   }
 
   export type DelegasiSafariUncheckedUpdateWithoutDibuatOlehInput = {
     id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: StringFieldUpdateOperationsInput | string
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     namaLengkap?: StringFieldUpdateOperationsInput | string
@@ -146018,6 +137339,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -146030,14 +137353,11 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedUpdateManyWithoutDelegasiNestedInput
     laporanSidak?: LaporanSidakUncheckedUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUncheckedUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUncheckedUpdateManyWithoutDelegasiNestedInput
   }
 
   export type DelegasiSafariUncheckedUpdateManyWithoutDibuatOlehInput = {
     id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: StringFieldUpdateOperationsInput | string
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     namaLengkap?: StringFieldUpdateOperationsInput | string
@@ -146054,6 +137374,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -146700,43 +138022,8 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type TitikMukimCreateManyUnitInput = {
-    id?: string
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    picNama?: string | null
-    picNoHp?: string | null
-    kapasitas?: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type TitikDakwahCreateManyUnitInput = {
-    id?: string
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    tipeDakwah?: $Enums.TipeDakwah
-    picNama?: string | null
-    picNoHp?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    titikMukimId?: string | null
-  }
-
   export type DelegasiSafariCreateManyUnitInput = {
     id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
     userId: string
     namaLengkap: string
     noHp: string
@@ -146753,6 +138040,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -146958,8 +138247,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUpdateManyWithoutUnitNestedInput
@@ -146992,8 +138279,6 @@ export namespace Prisma {
     permohonanGuruBantu?: PermohonanGuruBantuUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiKasus?: EvaluasiKasusUncheckedUpdateManyWithoutUnitNestedInput
     evaluasiInduk?: EvaluasiIndukUncheckedUpdateManyWithoutUnitNestedInput
-    titikMukim?: TitikMukimUncheckedUpdateManyWithoutUnitNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutUnitNestedInput
     delegasiSafari?: DelegasiSafariUncheckedUpdateManyWithoutUnitNestedInput
     sekolahMitra?: SekolahMitraUncheckedUpdateManyWithoutUnitNestedInput
     penugasanPesantren?: PenugasanPesantrenUncheckedUpdateManyWithoutUnitNestedInput
@@ -147516,111 +138801,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type TitikMukimUpdateWithoutUnitInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    kapasitas?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    delegasi?: DelegasiSafariUpdateManyWithoutTitikMukimRelNestedInput
-    titikDakwah?: TitikDakwahUpdateManyWithoutTitikMukimNestedInput
-  }
-
-  export type TitikMukimUncheckedUpdateWithoutUnitInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    kapasitas?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    delegasi?: DelegasiSafariUncheckedUpdateManyWithoutTitikMukimRelNestedInput
-    titikDakwah?: TitikDakwahUncheckedUpdateManyWithoutTitikMukimNestedInput
-  }
-
-  export type TitikMukimUncheckedUpdateManyWithoutUnitInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    kapasitas?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type TitikDakwahUpdateWithoutUnitInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    tipeDakwah?: EnumTipeDakwahFieldUpdateOperationsInput | $Enums.TipeDakwah
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    titikMukim?: TitikMukimUpdateOneWithoutTitikDakwahNestedInput
-    delegasi?: DelegasiSafariUpdateManyWithoutTitikDakwahRelNestedInput
-  }
-
-  export type TitikDakwahUncheckedUpdateWithoutUnitInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    tipeDakwah?: EnumTipeDakwahFieldUpdateOperationsInput | $Enums.TipeDakwah
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    delegasi?: DelegasiSafariUncheckedUpdateManyWithoutTitikDakwahRelNestedInput
-  }
-
-  export type TitikDakwahUncheckedUpdateManyWithoutUnitInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    tipeDakwah?: EnumTipeDakwahFieldUpdateOperationsInput | $Enums.TipeDakwah
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
   export type DelegasiSafariUpdateWithoutUnitInput = {
     id?: StringFieldUpdateOperationsInput | string
     namaLengkap?: StringFieldUpdateOperationsInput | string
@@ -147636,6 +138816,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -147646,21 +138828,16 @@ export namespace Prisma {
     titikDakwah?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    titikMukimRel?: TitikMukimUpdateOneWithoutDelegasiNestedInput
-    titikDakwahRel?: TitikDakwahUpdateOneWithoutDelegasiNestedInput
     user?: UserUpdateOneRequiredWithoutDelegasiSafariNestedInput
     panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneWithoutDelegasiSafariNestedInput
     dibuatOleh?: UserUpdateOneWithoutDelegasiSafariDibuatNestedInput
     jurnalHarian?: JurnalHarianSafariUpdateManyWithoutDelegasiNestedInput
     laporanSidak?: LaporanSidakUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUpdateManyWithoutDelegasiNestedInput
   }
 
   export type DelegasiSafariUncheckedUpdateWithoutUnitInput = {
     id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: StringFieldUpdateOperationsInput | string
     namaLengkap?: StringFieldUpdateOperationsInput | string
     noHp?: StringFieldUpdateOperationsInput | string
@@ -147677,6 +138854,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -147689,14 +138868,11 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedUpdateManyWithoutDelegasiNestedInput
     laporanSidak?: LaporanSidakUncheckedUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUncheckedUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUncheckedUpdateManyWithoutDelegasiNestedInput
   }
 
   export type DelegasiSafariUncheckedUpdateManyWithoutUnitInput = {
     id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: StringFieldUpdateOperationsInput | string
     namaLengkap?: StringFieldUpdateOperationsInput | string
     noHp?: StringFieldUpdateOperationsInput | string
@@ -147713,6 +138889,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -149538,348 +140716,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type DelegasiSafariCreateManyTitikMukimRelInput = {
-    id?: string
-    titikDakwahId?: string | null
-    userId: string
-    unitId?: string | null
-    namaLengkap: string
-    noHp: string
-    asalPondok?: string | null
-    status?: $Enums.StatusDelegasiSafari
-    alasanGugur?: string | null
-    kategoriDelegasi?: $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: boolean
-    panitiaSafariDaerahId?: string | null
-    createdById?: string | null
-    deletedAt?: Date | string | null
-    asalDaerah?: string | null
-    jenisPondok?: $Enums.JenisPondok | null
-    himpunanPelajar?: string | null
-    unitPondok?: string | null
-    kamar?: string | null
-    dusun?: string | null
-    rtRw?: string | null
-    desa?: string | null
-    kecamatan?: string | null
-    kabupatenKota?: string | null
-    namaMediator?: string | null
-    titikMukim?: string | null
-    titikDakwah?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type TitikDakwahCreateManyTitikMukimInput = {
-    id?: string
-    unitId?: string | null
-    nama: string
-    alamat: string
-    provinsi: string
-    kabupaten: string
-    kecamatan: string
-    desa: string
-    dusun?: string | null
-    tipeDakwah?: $Enums.TipeDakwah
-    picNama?: string | null
-    picNoHp?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type DelegasiSafariUpdateWithoutTitikMukimRelInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    namaLengkap?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    asalPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumStatusDelegasiSafariFieldUpdateOperationsInput | $Enums.StatusDelegasiSafari
-    alasanGugur?: NullableStringFieldUpdateOperationsInput | string | null
-    kategoriDelegasi?: EnumKategoriDelegasiFieldUpdateOperationsInput | $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: BoolFieldUpdateOperationsInput | boolean
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
-    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
-    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
-    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
-    desa?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
-    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
-    namaMediator?: NullableStringFieldUpdateOperationsInput | string | null
-    titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwah?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    unit?: UnitOrganisasiUpdateOneWithoutDelegasiSafariNestedInput
-    titikDakwahRel?: TitikDakwahUpdateOneWithoutDelegasiNestedInput
-    user?: UserUpdateOneRequiredWithoutDelegasiSafariNestedInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneWithoutDelegasiSafariNestedInput
-    dibuatOleh?: UserUpdateOneWithoutDelegasiSafariDibuatNestedInput
-    jurnalHarian?: JurnalHarianSafariUpdateManyWithoutDelegasiNestedInput
-    laporanSidak?: LaporanSidakUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUpdateManyWithoutDelegasiNestedInput
-    basecampLinks?: DelegasiBasecampUpdateManyWithoutDelegasiNestedInput
-  }
-
-  export type DelegasiSafariUncheckedUpdateWithoutTitikMukimRelInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
-    userId?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    namaLengkap?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    asalPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumStatusDelegasiSafariFieldUpdateOperationsInput | $Enums.StatusDelegasiSafari
-    alasanGugur?: NullableStringFieldUpdateOperationsInput | string | null
-    kategoriDelegasi?: EnumKategoriDelegasiFieldUpdateOperationsInput | $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: BoolFieldUpdateOperationsInput | boolean
-    panitiaSafariDaerahId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdById?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
-    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
-    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
-    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
-    desa?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
-    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
-    namaMediator?: NullableStringFieldUpdateOperationsInput | string | null
-    titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwah?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    jurnalHarian?: JurnalHarianSafariUncheckedUpdateManyWithoutDelegasiNestedInput
-    laporanSidak?: LaporanSidakUncheckedUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUncheckedUpdateManyWithoutDelegasiNestedInput
-    basecampLinks?: DelegasiBasecampUncheckedUpdateManyWithoutDelegasiNestedInput
-  }
-
-  export type DelegasiSafariUncheckedUpdateManyWithoutTitikMukimRelInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
-    userId?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    namaLengkap?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    asalPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumStatusDelegasiSafariFieldUpdateOperationsInput | $Enums.StatusDelegasiSafari
-    alasanGugur?: NullableStringFieldUpdateOperationsInput | string | null
-    kategoriDelegasi?: EnumKategoriDelegasiFieldUpdateOperationsInput | $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: BoolFieldUpdateOperationsInput | boolean
-    panitiaSafariDaerahId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdById?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
-    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
-    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
-    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
-    desa?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
-    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
-    namaMediator?: NullableStringFieldUpdateOperationsInput | string | null
-    titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwah?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type TitikDakwahUpdateWithoutTitikMukimInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    tipeDakwah?: EnumTipeDakwahFieldUpdateOperationsInput | $Enums.TipeDakwah
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    unit?: UnitOrganisasiUpdateOneWithoutTitikDakwahNestedInput
-    delegasi?: DelegasiSafariUpdateManyWithoutTitikDakwahRelNestedInput
-  }
-
-  export type TitikDakwahUncheckedUpdateWithoutTitikMukimInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    tipeDakwah?: EnumTipeDakwahFieldUpdateOperationsInput | $Enums.TipeDakwah
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    delegasi?: DelegasiSafariUncheckedUpdateManyWithoutTitikDakwahRelNestedInput
-  }
-
-  export type TitikDakwahUncheckedUpdateManyWithoutTitikMukimInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    nama?: StringFieldUpdateOperationsInput | string
-    alamat?: StringFieldUpdateOperationsInput | string
-    provinsi?: StringFieldUpdateOperationsInput | string
-    kabupaten?: StringFieldUpdateOperationsInput | string
-    kecamatan?: StringFieldUpdateOperationsInput | string
-    desa?: StringFieldUpdateOperationsInput | string
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    tipeDakwah?: EnumTipeDakwahFieldUpdateOperationsInput | $Enums.TipeDakwah
-    picNama?: NullableStringFieldUpdateOperationsInput | string | null
-    picNoHp?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type DelegasiSafariCreateManyTitikDakwahRelInput = {
-    id?: string
-    titikMukimId?: string | null
-    userId: string
-    unitId?: string | null
-    namaLengkap: string
-    noHp: string
-    asalPondok?: string | null
-    status?: $Enums.StatusDelegasiSafari
-    alasanGugur?: string | null
-    kategoriDelegasi?: $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: boolean
-    panitiaSafariDaerahId?: string | null
-    createdById?: string | null
-    deletedAt?: Date | string | null
-    asalDaerah?: string | null
-    jenisPondok?: $Enums.JenisPondok | null
-    himpunanPelajar?: string | null
-    unitPondok?: string | null
-    kamar?: string | null
-    dusun?: string | null
-    rtRw?: string | null
-    desa?: string | null
-    kecamatan?: string | null
-    kabupatenKota?: string | null
-    namaMediator?: string | null
-    titikMukim?: string | null
-    titikDakwah?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type DelegasiSafariUpdateWithoutTitikDakwahRelInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    namaLengkap?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    asalPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumStatusDelegasiSafariFieldUpdateOperationsInput | $Enums.StatusDelegasiSafari
-    alasanGugur?: NullableStringFieldUpdateOperationsInput | string | null
-    kategoriDelegasi?: EnumKategoriDelegasiFieldUpdateOperationsInput | $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: BoolFieldUpdateOperationsInput | boolean
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
-    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
-    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
-    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
-    desa?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
-    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
-    namaMediator?: NullableStringFieldUpdateOperationsInput | string | null
-    titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwah?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    unit?: UnitOrganisasiUpdateOneWithoutDelegasiSafariNestedInput
-    titikMukimRel?: TitikMukimUpdateOneWithoutDelegasiNestedInput
-    user?: UserUpdateOneRequiredWithoutDelegasiSafariNestedInput
-    panitiaSafariDaerah?: PanitiaSafariDaerahUpdateOneWithoutDelegasiSafariNestedInput
-    dibuatOleh?: UserUpdateOneWithoutDelegasiSafariDibuatNestedInput
-    jurnalHarian?: JurnalHarianSafariUpdateManyWithoutDelegasiNestedInput
-    laporanSidak?: LaporanSidakUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUpdateManyWithoutDelegasiNestedInput
-    basecampLinks?: DelegasiBasecampUpdateManyWithoutDelegasiNestedInput
-  }
-
-  export type DelegasiSafariUncheckedUpdateWithoutTitikDakwahRelInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    userId?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    namaLengkap?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    asalPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumStatusDelegasiSafariFieldUpdateOperationsInput | $Enums.StatusDelegasiSafari
-    alasanGugur?: NullableStringFieldUpdateOperationsInput | string | null
-    kategoriDelegasi?: EnumKategoriDelegasiFieldUpdateOperationsInput | $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: BoolFieldUpdateOperationsInput | boolean
-    panitiaSafariDaerahId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdById?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
-    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
-    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
-    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
-    desa?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
-    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
-    namaMediator?: NullableStringFieldUpdateOperationsInput | string | null
-    titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwah?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    jurnalHarian?: JurnalHarianSafariUncheckedUpdateManyWithoutDelegasiNestedInput
-    laporanSidak?: LaporanSidakUncheckedUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUncheckedUpdateManyWithoutDelegasiNestedInput
-    basecampLinks?: DelegasiBasecampUncheckedUpdateManyWithoutDelegasiNestedInput
-  }
-
-  export type DelegasiSafariUncheckedUpdateManyWithoutTitikDakwahRelInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    userId?: StringFieldUpdateOperationsInput | string
-    unitId?: NullableStringFieldUpdateOperationsInput | string | null
-    namaLengkap?: StringFieldUpdateOperationsInput | string
-    noHp?: StringFieldUpdateOperationsInput | string
-    asalPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumStatusDelegasiSafariFieldUpdateOperationsInput | $Enums.StatusDelegasiSafari
-    alasanGugur?: NullableStringFieldUpdateOperationsInput | string | null
-    kategoriDelegasi?: EnumKategoriDelegasiFieldUpdateOperationsInput | $Enums.KategoriDelegasi
-    sertifikasiAlQuran?: BoolFieldUpdateOperationsInput | boolean
-    panitiaSafariDaerahId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdById?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    asalDaerah?: NullableStringFieldUpdateOperationsInput | string | null
-    jenisPondok?: NullableEnumJenisPondokFieldUpdateOperationsInput | $Enums.JenisPondok | null
-    himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
-    unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
-    kamar?: NullableStringFieldUpdateOperationsInput | string | null
-    dusun?: NullableStringFieldUpdateOperationsInput | string | null
-    rtRw?: NullableStringFieldUpdateOperationsInput | string | null
-    desa?: NullableStringFieldUpdateOperationsInput | string | null
-    kecamatan?: NullableStringFieldUpdateOperationsInput | string | null
-    kabupatenKota?: NullableStringFieldUpdateOperationsInput | string | null
-    namaMediator?: NullableStringFieldUpdateOperationsInput | string | null
-    titikMukim?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwah?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type JurnalHarianSafariCreateManyDelegasiInput = {
     id?: string
     tanggal: Date | string
@@ -149928,14 +140764,6 @@ export namespace Prisma {
     rekomendasi?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-  }
-
-  export type DelegasiMediatorCreateManyDelegasiInput = {
-    id?: string
-    mediatorId: string
-    tanggal: Date | string
-    aktivitas?: string | null
-    createdAt?: Date | string
   }
 
   export type DelegasiBasecampCreateManyDelegasiInput = {
@@ -150097,30 +140925,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type DelegasiMediatorUpdateWithoutDelegasiInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    aktivitas?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    mediator?: MediatorUpdateOneRequiredWithoutDelegasiNestedInput
-  }
-
-  export type DelegasiMediatorUncheckedUpdateWithoutDelegasiInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    mediatorId?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    aktivitas?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type DelegasiMediatorUncheckedUpdateManyWithoutDelegasiInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    mediatorId?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    aktivitas?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type DelegasiBasecampUpdateWithoutDelegasiInput = {
     id?: StringFieldUpdateOperationsInput | string
     tanggalMasuk?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -150145,38 +140949,6 @@ export namespace Prisma {
     tanggalMasuk?: DateTimeFieldUpdateOperationsInput | Date | string
     tanggalKeluar?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     keterangan?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type DelegasiMediatorCreateManyMediatorInput = {
-    id?: string
-    delegasiId: string
-    tanggal: Date | string
-    aktivitas?: string | null
-    createdAt?: Date | string
-  }
-
-  export type DelegasiMediatorUpdateWithoutMediatorInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    aktivitas?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    delegasi?: DelegasiSafariUpdateOneRequiredWithoutMediatorLinksNestedInput
-  }
-
-  export type DelegasiMediatorUncheckedUpdateWithoutMediatorInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    delegasiId?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    aktivitas?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type DelegasiMediatorUncheckedUpdateManyWithoutMediatorInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    delegasiId?: StringFieldUpdateOperationsInput | string
-    tanggal?: DateTimeFieldUpdateOperationsInput | Date | string
-    aktivitas?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -150229,8 +141001,6 @@ export namespace Prisma {
 
   export type DelegasiSafariCreateManyPanitiaSafariDaerahInput = {
     id?: string
-    titikMukimId?: string | null
-    titikDakwahId?: string | null
     userId: string
     unitId?: string | null
     namaLengkap: string
@@ -150247,6 +141017,8 @@ export namespace Prisma {
     himpunanPelajar?: string | null
     unitPondok?: string | null
     kamar?: string | null
+    kelas?: string | null
+    bagian?: string | null
     dusun?: string | null
     rtRw?: string | null
     desa?: string | null
@@ -150434,6 +141206,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -150445,20 +141219,15 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     unit?: UnitOrganisasiUpdateOneWithoutDelegasiSafariNestedInput
-    titikMukimRel?: TitikMukimUpdateOneWithoutDelegasiNestedInput
-    titikDakwahRel?: TitikDakwahUpdateOneWithoutDelegasiNestedInput
     user?: UserUpdateOneRequiredWithoutDelegasiSafariNestedInput
     dibuatOleh?: UserUpdateOneWithoutDelegasiSafariDibuatNestedInput
     jurnalHarian?: JurnalHarianSafariUpdateManyWithoutDelegasiNestedInput
     laporanSidak?: LaporanSidakUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUpdateManyWithoutDelegasiNestedInput
   }
 
   export type DelegasiSafariUncheckedUpdateWithoutPanitiaSafariDaerahInput = {
     id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: StringFieldUpdateOperationsInput | string
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     namaLengkap?: StringFieldUpdateOperationsInput | string
@@ -150475,6 +141244,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null
@@ -150487,14 +141258,11 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     jurnalHarian?: JurnalHarianSafariUncheckedUpdateManyWithoutDelegasiNestedInput
     laporanSidak?: LaporanSidakUncheckedUpdateManyWithoutDelegasiNestedInput
-    mediatorLinks?: DelegasiMediatorUncheckedUpdateManyWithoutDelegasiNestedInput
     basecampLinks?: DelegasiBasecampUncheckedUpdateManyWithoutDelegasiNestedInput
   }
 
   export type DelegasiSafariUncheckedUpdateManyWithoutPanitiaSafariDaerahInput = {
     id?: StringFieldUpdateOperationsInput | string
-    titikMukimId?: NullableStringFieldUpdateOperationsInput | string | null
-    titikDakwahId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: StringFieldUpdateOperationsInput | string
     unitId?: NullableStringFieldUpdateOperationsInput | string | null
     namaLengkap?: StringFieldUpdateOperationsInput | string
@@ -150511,6 +141279,8 @@ export namespace Prisma {
     himpunanPelajar?: NullableStringFieldUpdateOperationsInput | string | null
     unitPondok?: NullableStringFieldUpdateOperationsInput | string | null
     kamar?: NullableStringFieldUpdateOperationsInput | string | null
+    kelas?: NullableStringFieldUpdateOperationsInput | string | null
+    bagian?: NullableStringFieldUpdateOperationsInput | string | null
     dusun?: NullableStringFieldUpdateOperationsInput | string | null
     rtRw?: NullableStringFieldUpdateOperationsInput | string | null
     desa?: NullableStringFieldUpdateOperationsInput | string | null

@@ -2,8 +2,6 @@
 
 export interface DelegasiSafariRecord {
   id: string
-  titikMukimId: string | null
-  titikDakwahId: string | null
   titikMukim: string | null
   titikDakwah: string | null
   userId: string

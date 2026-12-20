@@ -28,14 +28,6 @@ components:
       properties:
         id:
           type: string
-        titikMukimId:
-          type:
-            - string
-            - "null"
-        titikDakwahId:
-          type:
-            - string
-            - "null"
         titikMukim:
           type:
             - string
@@ -81,8 +73,6 @@ components:
           format: date-time
       required:
         - id
-        - titikMukimId
-        - titikDakwahId
         - titikMukim
         - titikDakwah
         - userId
