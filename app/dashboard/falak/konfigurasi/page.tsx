@@ -4,12 +4,9 @@ import { ActionForm } from '@/components/forms/action-form'
 import { FormField } from '@/components/forms/form-field'
 import { withModuleGuard } from '@/lib/auth'
 import { listJadwalShalat } from '@/modules/falak/presentation/queries/list-jadwal.query'
+import { JadwalTable } from './jadwal-table'
 import { generateJadwalAction } from '@/modules/falak/presentation/actions/generate-jadwal.action'
 import { jakartaDateKey, shiftJakartaDateKey, utcMidnightForJakartaDateKey } from '@/modules/shared/domain/jakarta-date'
-
-const fieldOrder = [
-  'subuh', 'terbit', 'dzuhur', 'ashar', 'maghrib', 'isya',
-] as const
 
 // Membaca sesi/DB tiap request; navigasi boleh menunggu (Cache Components tidak bisa mem-prerender).
 export const instant = false
@@ -44,21 +41,16 @@ export default async function FalakJadwalPage() {
       <section className="space-y-3">
         <h2 className="font-medium">Jadwal</h2>
         {rows.length === 0 ? <EmptyState title="Belum ada jadwal" description="Generate jadwal terlebih dahulu." /> : (
-          <div className="overflow-x-auto rounded-lg border">
-            <table className="w-full text-sm">
-              <thead className="bg-muted/50 text-left">
-                <tr><th className="p-3">Tanggal</th>{fieldOrder.map((f) => <th key={f} className="p-3 capitalize">{f}</th>)}</tr>
-              </thead>
-              <tbody>
-                {rows.map((j) => (
-                  <tr key={j.id} className="border-t">
-                    <td className="p-3">{new Date(j.tanggal).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta' })}</td>
-                    {fieldOrder.map((f) => <td key={f} className="p-3 font-mono text-xs">{String((j as Record<string, unknown>)[f] ?? '—')}</td>)}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <JadwalTable rows={rows.map((j) => ({
+            id: j.id,
+            tanggal: new Date(j.tanggal).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta' }),
+            subuh: String((j as Record<string, unknown>).subuh ?? '—'),
+            terbit: String((j as Record<string, unknown>).terbit ?? '—'),
+            dzuhur: String((j as Record<string, unknown>).dzuhur ?? '—'),
+            ashar: String((j as Record<string, unknown>).ashar ?? '—'),
+            maghrib: String((j as Record<string, unknown>).maghrib ?? '—'),
+            isya: String((j as Record<string, unknown>).isya ?? '—'),
+          }))} />
         )}
       </section>
     </div>

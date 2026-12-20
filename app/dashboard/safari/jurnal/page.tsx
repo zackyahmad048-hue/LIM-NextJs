@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import { PageHeader } from '@/components/layout/page-header'
 import { EmptyState } from '@/components/data/states'
+import { FilterBar } from '@/components/data/filter-bar'
 import { withModuleGuard, getSession } from '@/lib/auth'
 import { isOwner, isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/forms/native-select'
 import { Button, buttonVariants } from '@/components/ui/button'
+import { FormField } from '@/components/forms/form-field'
 import { cn } from '@/lib/utils'
 import {
   listJurnalSafari,
@@ -205,39 +207,46 @@ export default async function SafariJurnalPage({
 
       <section className="space-y-3">
         <h2 className="font-medium">Isian Jurnal ({data.list.total})</h2>
-        <form method="get" className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-          {/* Tab ikut terkirim supaya filter tidak melontarkan pengguna keluar dari tabnya. */}
-          <input type="hidden" name="tab" value={tab} />
-          <label className="space-y-1.5 text-sm">
-            <span className="block font-medium">Dari tanggal</span>
-            <Input type="date" name="dari" defaultValue={params.dari ?? ''} />
-          </label>
-          <label className="space-y-1.5 text-sm">
-            <span className="block font-medium">Sampai tanggal</span>
-            <Input type="date" name="sampai" defaultValue={params.sampai ?? ''} />
-          </label>
-          <label className="space-y-1.5 text-sm">
-            <span className="block font-medium">Delegasi</span>
-            <NativeSelect name="delegasi" defaultValue={params.delegasi ?? ''}>
-              <option value="">Semua delegasi</option>
-              {delegasiOptions.map((o) => (
-                <option key={o.id} value={o.id}>{o.label}</option>
-              ))}
-            </NativeSelect>
-          </label>
-          <label className="space-y-1.5 text-sm">
-            <span className="block font-medium">Panitia</span>
-            <NativeSelect name="panitia" defaultValue={params.panitia ?? ''}>
-              <option value="">Semua panitia</option>
-              {pilihanPanitia.map((o) => (
-                <option key={o.id} value={o.id}>{o.label}</option>
-              ))}
-            </NativeSelect>
-          </label>
-          <div className="flex flex-col gap-2 md:flex-row md:items-end">
-            <Button type="submit" variant="outline" className="w-full md:w-auto">Filter</Button>
-            <Link href={`/dashboard/safari/jurnal?tab=${tab}`} className={cn(buttonVariants({ variant: 'ghost' }), 'w-full md:w-auto')}>Reset</Link>
-          </div>
+        <form method="get">
+          <FilterBar
+            activeCount={[params.dari, params.sampai, params.delegasi, params.panitia].filter(Boolean).length}
+            activeFilters={[
+              ...(params.dari ? [{ key: 'dari', label: `Dari: ${params.dari}`, removeHref: `/dashboard/safari/jurnal?${new URLSearchParams(Object.entries({ tab, sampai: params.sampai, delegasi: params.delegasi, panitia: params.panitia }).filter(([,v]) => v) as [string,string][]).toString()}` }] : []),
+              ...(params.sampai ? [{ key: 'sampai', label: `Sampai: ${params.sampai}`, removeHref: `/dashboard/safari/jurnal?${new URLSearchParams(Object.entries({ tab, dari: params.dari, delegasi: params.delegasi, panitia: params.panitia }).filter(([,v]) => v) as [string,string][]).toString()}` }] : []),
+              ...(params.delegasi ? [{ key: 'delegasi', label: `Delegasi: ${delegasiOptions.find((o) => o.id === params.delegasi)?.label ?? params.delegasi}`, removeHref: `/dashboard/safari/jurnal?${new URLSearchParams(Object.entries({ tab, dari: params.dari, sampai: params.sampai, panitia: params.panitia }).filter(([,v]) => v) as [string,string][]).toString()}` }] : []),
+              ...(params.panitia ? [{ key: 'panitia', label: `Panitia: ${pilihanPanitia.find((o) => o.id === params.panitia)?.label ?? params.panitia}`, removeHref: `/dashboard/safari/jurnal?${new URLSearchParams(Object.entries({ tab, dari: params.dari, sampai: params.sampai, delegasi: params.delegasi }).filter(([,v]) => v) as [string,string][]).toString()}` }] : []),
+            ]}
+            resetHref={`/dashboard/safari/jurnal?tab=${tab}`}
+            panelClassName="md:grid-cols-2 lg:grid-cols-5"
+          >
+            <input type="hidden" name="tab" value={tab} />
+            <FormField label="Dari tanggal" name="dari">
+              <Input id="dari" type="date" name="dari" defaultValue={params.dari ?? ''} />
+            </FormField>
+            <FormField label="Sampai tanggal" name="sampai">
+              <Input id="sampai" type="date" name="sampai" defaultValue={params.sampai ?? ''} />
+            </FormField>
+            <FormField label="Delegasi" name="delegasi">
+              <NativeSelect id="delegasi" name="delegasi" defaultValue={params.delegasi ?? ''}>
+                <option value="">Semua delegasi</option>
+                {delegasiOptions.map((o) => (
+                  <option key={o.id} value={o.id}>{o.label}</option>
+                ))}
+              </NativeSelect>
+            </FormField>
+            <FormField label="Panitia" name="panitia">
+              <NativeSelect id="panitia" name="panitia" defaultValue={params.panitia ?? ''}>
+                <option value="">Semua panitia</option>
+                {pilihanPanitia.map((o) => (
+                  <option key={o.id} value={o.id}>{o.label}</option>
+                ))}
+              </NativeSelect>
+            </FormField>
+            <div className="hidden md:flex md:items-end md:gap-2">
+              <Button type="submit" variant="outline" className="md:w-auto">Filter</Button>
+              <Link href={`/dashboard/safari/jurnal?tab=${tab}`} className={cn(buttonVariants({ variant: 'ghost' }), 'md:w-auto')}>Reset</Link>
+            </div>
+          </FilterBar>
         </form>
 
         {rows.length === 0 ? <EmptyState title="Belum ada jurnal" /> : (

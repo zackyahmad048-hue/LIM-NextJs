@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { EmptyState } from '@/components/data/states'
+import { FilterBar, type ActiveFilterChip } from '@/components/data/filter-bar'
 import { FormField } from '@/components/forms/form-field'
-import { ConfirmActionForm } from '@/components/forms/confirm-action-form'
 import { NativeSelect } from '@/components/forms/native-select'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -19,8 +19,7 @@ import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/l
 import { getUserPanitia } from '@/modules/safari/presentation/queries/get-user-panitia.query'
 import { DelegasiAkunForm } from '@/modules/safari/presentation/components/delegasi-akun-form'
 import { DelegasiEditForm } from '@/modules/safari/presentation/components/delegasi-edit-form'
-import { ResetSandiDelegasiButton } from '@/modules/safari/presentation/components/reset-sandi-delegasi-button'
-import { softDeleteDelegasiAction } from '@/modules/safari/presentation/actions/soft-delete-delegasi.action'
+import { DelegasiTable } from '@/modules/safari/presentation/components/delegasi-table'
 import { KELAS_DELEGASI_OPTIONS, labelKategoriDelegasi } from '@/modules/safari/domain/delegasi-safari.schema'
 import { statusAkunDelegasi } from '@/modules/safari/domain/delegasi-safari.status'
 import type { DelegasiSafariListRow } from '@/modules/safari/domain/delegasi-safari.repository'
@@ -106,6 +105,33 @@ export default async function SafariDelegasiPage({
     return qs ? `/dashboard/safari/delegasi?${qs}` : '/dashboard/safari/delegasi'
   }
 
+  const activeFilters: ActiveFilterChip[] = []
+  if (filter.q) activeFilters.push({ key: 'q', label: `Cari: ${filter.q}`, removeHref: `/dashboard/safari/delegasi?${queryStringFilterDelegasi({ ...filter, q: undefined, page: 1 })}` })
+  if (filter.panitia) activeFilters.push({ key: 'panitia', label: `Panitia: ${opsiPanitia.find((o) => o.id === filter.panitia)?.label ?? filter.panitia}`, removeHref: `/dashboard/safari/delegasi?${queryStringFilterDelegasi({ ...filter, panitia: undefined, page: 1 })}` })
+  if (filter.jenisPondok) activeFilters.push({ key: 'jenisPondok', label: `Pondok: ${filter.jenisPondok === 'INDUK' ? 'Induk' : 'Unit'}`, removeHref: `/dashboard/safari/delegasi?${queryStringFilterDelegasi({ ...filter, jenisPondok: undefined, page: 1 })}` })
+  if (filter.kelas) activeFilters.push({ key: 'kelas', label: `Kelas: ${filter.kelas}`, removeHref: `/dashboard/safari/delegasi?${queryStringFilterDelegasi({ ...filter, kelas: undefined, page: 1 })}` })
+  if (filter.kategori) activeFilters.push({ key: 'kategori', label: `Status delegasi: ${filter.kategori === 'NORMAL' ? 'Non-Wajib' : filter.kategori === 'QODLO' ? 'Qodlo' : 'Wajib'}`, removeHref: `/dashboard/safari/delegasi?${queryStringFilterDelegasi({ ...filter, kategori: undefined, page: 1 })}` })
+  if (filter.status !== 'semua') activeFilters.push({ key: 'status', label: `Status akun: ${filter.status === 'aktif' ? 'Aktif' : 'Nonaktif'}`, removeHref: `/dashboard/safari/delegasi?${queryStringFilterDelegasi({ ...filter, status: 'semua', page: 1 })}` })
+  const resetHref = '/dashboard/safari/delegasi'
+
+  const tableRows = rows.map((d) => ({
+    id: d.id,
+    namaLengkap: d.namaLengkap,
+    emailAkun: d.emailAkun,
+    noHp: d.noHp,
+    panitiaLabel: labelPanitia(d),
+    asalDaerah: d.asalDaerah ?? '—',
+    jenisPondokLabel: labelJenisPondok(d),
+    kamar: d.kamar ?? '—',
+    kelas: d.kelas ?? '—',
+    bagian: d.bagian ?? '—',
+    statusDelegasi: labelKategoriDelegasi(d.kategoriDelegasi),
+    statusAkun: statusAkunDelegasi(d),
+    dibuatPada: formatTanggal.format(d.createdAt),
+    canManage: canManageDelegasi(d),
+    ubahHref: tautanUbah(d.id),
+  }))
+
   return (
     <div className="space-y-8">
       <section className="max-w-2xl space-y-3">
@@ -146,138 +172,58 @@ export default async function SafariDelegasiPage({
 
       <section className="space-y-4">
         <h2 className="text-base font-semibold">Akun Delegasi Terdaftar ({data.list.total})</h2>
-        <form method="get" className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <FormField label="Cari" name="q">
-            <Input
-              id="q"
-              name="q"
-              type="search"
-              inputMode="search"
-              defaultValue={filter.q ?? ''}
-              placeholder="Nama, email, atau no HP"
-              autoComplete="off"
-            />
-          </FormField>
-          <FormField label="Panitia" name="panitia">
-            <NativeSelect id="panitia" name="panitia" defaultValue={filter.panitia ?? ''}>
-              <option value="">Semua panitia</option>
-              {opsiPanitia.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-            </NativeSelect>
-          </FormField>
-          <FormField label="Jenis pondok" name="jenisPondok">
-            <NativeSelect id="jenisPondok" name="jenisPondok" defaultValue={filter.jenisPondok ?? ''}>
-              <option value="">Semua jenis</option>
-              <option value="INDUK">Induk</option>
-              <option value="UNIT">Unit</option>
-            </NativeSelect>
-          </FormField>
-          <FormField label="Kelas" name="kelas">
-            <NativeSelect id="kelas" name="kelas" defaultValue={filter.kelas ?? ''}>
-              <option value="">Semua kelas</option>
-              {KELAS_DELEGASI_OPTIONS.map((k) => (
-                <option key={k} value={k}>
-                  {k}
-                </option>
-              ))}
-            </NativeSelect>
-          </FormField>
-          <FormField label="Status delegasi" name="kategori">
-            <NativeSelect id="kategori" name="kategori" defaultValue={filter.kategori ?? ''}>
-              <option value="">Semua status delegasi</option>
-              <option value="WAJIB">Wajib</option>
-              <option value="NORMAL">Non-Wajib</option>
-              <option value="QODLO">Qodlo</option>
-            </NativeSelect>
-          </FormField>
-          <FormField label="Status akun" name="status">
-            <NativeSelect id="status" name="status" defaultValue={filter.status}>
-              <option value="semua">Semua status akun</option>
-              <option value="aktif">Aktif</option>
-              <option value="nonaktif">Nonaktif</option>
-            </NativeSelect>
-          </FormField>
-          <div className="flex flex-col gap-2 md:col-span-2 md:flex-row md:items-center lg:col-span-4">
-            <Button type="submit" className="w-full md:w-auto">
-              Terapkan
-            </Button>
-            <Link href="/dashboard/safari/delegasi" className={cn(buttonVariants({ variant: 'outline' }), 'w-full md:w-auto')}>
-              Reset filter
-            </Link>
-          </div>
+        <form method="get">
+          <FilterBar activeCount={activeFilters.length} activeFilters={activeFilters} resetHref={resetHref} panelClassName="md:grid-cols-2 lg:grid-cols-4">
+            <FormField label="Cari" name="q">
+              <Input id="q" name="q" type="search" inputMode="search" defaultValue={filter.q ?? ''} placeholder="Nama, email, atau no HP" autoComplete="off" />
+            </FormField>
+            <FormField label="Panitia" name="panitia">
+              <NativeSelect id="panitia" name="panitia" defaultValue={filter.panitia ?? ''}>
+                <option value="">Semua panitia</option>
+                {opsiPanitia.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+              </NativeSelect>
+            </FormField>
+            <FormField label="Jenis pondok" name="jenisPondok">
+              <NativeSelect id="jenisPondok" name="jenisPondok" defaultValue={filter.jenisPondok ?? ''}>
+                <option value="">Semua jenis</option>
+                <option value="INDUK">Induk</option>
+                <option value="UNIT">Unit</option>
+              </NativeSelect>
+            </FormField>
+            <FormField label="Kelas" name="kelas">
+              <NativeSelect id="kelas" name="kelas" defaultValue={filter.kelas ?? ''}>
+                <option value="">Semua kelas</option>
+                {KELAS_DELEGASI_OPTIONS.map((k) => (
+                  <option key={k} value={k}>{k}</option>
+                ))}
+              </NativeSelect>
+            </FormField>
+            <FormField label="Status delegasi" name="kategori">
+              <NativeSelect id="kategori" name="kategori" defaultValue={filter.kategori ?? ''}>
+                <option value="">Semua status delegasi</option>
+                <option value="WAJIB">Wajib</option>
+                <option value="NORMAL">Non-Wajib</option>
+                <option value="QODLO">Qodlo</option>
+              </NativeSelect>
+            </FormField>
+            <FormField label="Status akun" name="status">
+              <NativeSelect id="status" name="status" defaultValue={filter.status}>
+                <option value="semua">Semua status akun</option>
+                <option value="aktif">Aktif</option>
+                <option value="nonaktif">Nonaktif</option>
+              </NativeSelect>
+            </FormField>
+            <div className="hidden md:col-span-2 md:flex md:items-center md:gap-2 lg:col-span-4">
+              <Button type="submit" className="md:w-auto">Terapkan</Button>
+              <Link href={resetHref} className={cn(buttonVariants({ variant: 'outline' }), 'md:w-auto')}>Reset filter</Link>
+            </div>
+          </FilterBar>
         </form>
 
         {rows.length === 0 ? (
           <EmptyState title="Belum ada delegasi" description="Belum ada akun delegasi yang cocok dengan filter." />
         ) : (
-          <div className="overflow-x-auto rounded-xl border">
-            <table className="w-full min-w-[960px] text-sm">
-              <thead className="bg-muted/50 text-left">
-                <tr>
-                  <th className="p-3">Nama</th>
-                  <th className="p-3">Email akun</th>
-                  <th className="p-3">No HP</th>
-                  <th className="p-3">Panitia</th>
-                  <th className="p-3">Asal daerah</th>
-                  <th className="p-3">Jenis pondok</th>
-                  <th className="p-3">Kamar</th>
-                  <th className="p-3">Kelas</th>
-                  <th className="p-3">Bagian</th>
-                  <th className="p-3">Status</th>
-                  <th className="p-3">Status akun</th>
-                  <th className="p-3">Dibuat pada</th>
-                  <th className="p-3">Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((d) => {
-                  const status = statusAkunDelegasi(d)
-                  return (
-                    <tr key={d.id} className="border-t">
-                      <td className="p-3">{d.namaLengkap}</td>
-                      <td className="p-3">{d.emailAkun}</td>
-                      <td className="p-3">{d.noHp}</td>
-                      <td className="p-3">{labelPanitia(d)}</td>
-                      <td className="p-3">{d.asalDaerah ?? '—'}</td>
-                      <td className="p-3">{labelJenisPondok(d)}</td>
-                      <td className="p-3">{d.kamar ?? '—'}</td>
-                      <td className="p-3">{d.kelas ?? '—'}</td>
-                      <td className="p-3">{d.bagian ?? '—'}</td>
-                      <td className="p-3">{labelKategoriDelegasi(d.kategoriDelegasi)}</td>
-                      <td className="p-3">
-                        <span
-                          className={
-                            status === 'aktif'
-                              ? 'inline-flex rounded-full bg-success/15 px-2.5 py-0.5 text-sm font-medium text-success'
-                              : 'inline-flex rounded-full bg-muted px-2.5 py-0.5 text-sm font-medium text-muted-foreground'
-                          }
-                        >
-                          {status === 'aktif' ? 'Aktif' : 'Nonaktif'}
-                        </span>
-                      </td>
-                      <td className="whitespace-nowrap p-3">{formatTanggal.format(d.createdAt)}</td>
-                      <td className="p-3">
-                        {canManageDelegasi(d) ? (
-                          <span className="inline-flex flex-wrap items-center gap-2">
-                            <Link href={tautanUbah(d.id)} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">Ubah</Link>
-                            <ResetSandiDelegasiButton delegasiId={d.id} />
-                            <ConfirmActionForm
-                              action={softDeleteDelegasiAction}
-                              label="Hapus"
-                              confirmMessage="Hapus delegasi ini? Data disembunyikan (soft delete)."
-                              buttonClassName="inline-flex min-h-11 items-center rounded-xl border border-transparent bg-transparent px-3 text-sm text-destructive hover:bg-muted disabled:opacity-50"
-                              fields={{ id: d.id }}
-                            />
-                          </span>
-                        ) : (
-                          <span className="text-sm text-muted-foreground">—</span>
-                        )}
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
+          <DelegasiTable rows={tableRows} />
         )}
 
         {data.list.total > 0 && (

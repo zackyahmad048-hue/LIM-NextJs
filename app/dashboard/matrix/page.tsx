@@ -141,10 +141,10 @@ export default async function MatrixPage() {
           <p className="text-sm text-muted-foreground">Perubahan langsung berlaku setelah disimpan.</p>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full min-w-[720px] text-sm">
             <thead className="text-left">
               <tr className="border-b">
-                <th className="p-2">Role</th>
+                <th className="sticky left-0 z-10 bg-background p-2">Role</th>
                 {AKSI_URUTAN.map((aksi) => (
                   <th key={aksi} className="p-2 text-center">{LABEL_AKSI[aksi]}</th>
                 ))}
@@ -157,7 +157,7 @@ export default async function MatrixPage() {
                 const ef = efektifMatrix(modul, role)
                 return (
                   <tr key={role} className="border-t border-border">
-                    <td className="p-2 font-medium whitespace-nowrap">{formatRoleLabel(role)}</td>
+                    <td className="sticky left-0 z-10 bg-background p-2 font-medium whitespace-nowrap">{formatRoleLabel(role)}</td>
                     {AKSI_URUTAN.map((aksi) => (
                       <td key={aksi} className="p-2 text-center">
                         <input
@@ -186,6 +186,7 @@ export default async function MatrixPage() {
             </tbody>
           </table>
         </div>
+        <p className="text-sm text-muted-foreground md:hidden">Geser ke samping untuk melihat kolom lain.</p>
         <div className="flex flex-wrap gap-2">
           <button type="submit" name="intent" value="simpan" className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform duration-150 hover:bg-primary/90 active:scale-[0.97]">
             Simpan setelan
@@ -206,10 +207,10 @@ export default async function MatrixPage() {
           <input type="hidden" name="modul" value={modul} />
           <input type="hidden" name="tahap" value={tahap} />
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full min-w-[720px] text-sm">
               <thead className="text-left">
                 <tr className="border-b">
-                  <th className="p-2">Role</th>
+                  <th className="sticky left-0 z-10 bg-background p-2">Role</th>
                   {AKSI_URUTAN.map((aksi) => (
                     <th key={aksi} className="p-2 text-center">{LABEL_AKSI[aksi]}</th>
                   ))}
@@ -223,7 +224,7 @@ export default async function MatrixPage() {
                   const aktifEf = row ? row.aktif : true
                   return (
                     <tr key={role} className="border-t border-border">
-                      <td className="p-2 font-medium whitespace-nowrap">{formatRoleLabel(role)}</td>
+                      <td className="sticky left-0 z-10 bg-background p-2 font-medium whitespace-nowrap">{formatRoleLabel(role)}</td>
                       {AKSI_URUTAN.map((aksi) => (
                         <td key={aksi} className="p-2 text-center">
                           <input
@@ -287,7 +288,8 @@ export default async function MatrixPage() {
 
             <details className="mt-5">
               <summary className="cursor-pointer text-sm text-muted-foreground">Rincian sumber daya dari kode</summary>
-              <div className="mt-3 overflow-x-auto rounded-lg border">
+              <div className="mt-3 space-y-2">
+              <div className="overflow-x-auto rounded-lg border">
                 <table className="w-full text-sm">
                   <thead className="bg-muted/50 text-left">
                     <tr>
@@ -327,6 +329,8 @@ export default async function MatrixPage() {
                     ))}
                   </tbody>
                 </table>
+              </div>
+              <p className="text-sm text-muted-foreground md:hidden">Geser ke samping untuk melihat kolom lain.</p>
               </div>
             </details>
           </TabsContent>

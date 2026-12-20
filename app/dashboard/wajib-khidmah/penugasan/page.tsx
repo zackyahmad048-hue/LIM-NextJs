@@ -4,6 +4,7 @@ import { EmptyState } from '@/components/data/states'
 import { ActionForm } from '@/components/forms/action-form'
 import { FormField } from '@/components/forms/form-field'
 import { listPenugasan } from '@/modules/wajib-khidmah/presentation/queries/list-penugasan.query'
+import { PenugasanTable } from './penugasan-table'
 import { listPenugasanOptions } from '@/modules/wajib-khidmah/presentation/queries/penugasan-options.query'
 import { createPenugasanAction } from '@/modules/wajib-khidmah/presentation/actions/create-penugasan.action'
 import { withRequiredSessionTenant, withModuleGuard } from '@/lib/auth'
@@ -79,35 +80,5 @@ async function PenugasanForm() {
 async function PenugasanList() {
   const rows = await withRequiredSessionTenant(() => listPenugasan())
   if (rows.length === 0) return <EmptyState title="Belum ada penugasan" description="Penugasan guru bantu akan tampil di sini." />
-  return (
-    <div className="overflow-x-auto rounded-lg border">
-      <table className="w-full text-sm">
-        <thead className="bg-muted/50 text-left">
-          <tr>
-            <th className="p-3">Guru Bantu</th>
-            <th className="p-3">Lembaga</th>
-            <th className="p-3">Status</th>
-            <th className="p-3 text-right">Aksi</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((p) => (
-            <tr key={p.id} className="border-t">
-              <td className="p-3">{p.guruBantu?.user.name ?? p.guruBantuId}</td>
-              <td className="p-3">{p.lembaga?.namaLembaga ?? p.lembagaId}</td>
-              <td className="p-3">{p.status}</td>
-              <td className="p-3 text-right">
-                <Link href={`/dashboard/wajib-khidmah/laporan/absensi/${p.id}`} className="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-primary hover:bg-muted">
-                  Absensi Harian
-                </Link>{' '}
-                <Link href={`/dashboard/wajib-khidmah/laporan/rekap/${p.id}`} className="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-muted-foreground hover:bg-muted">
-                  Rekap Bulanan
-                </Link>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
+  return <PenugasanTable rows={rows.map((p) => ({ id: p.id, guruBantu: p.guruBantu?.user.name ?? p.guruBantuId, lembaga: p.lembaga?.namaLembaga ?? p.lembagaId, status: p.status }))} />
 }

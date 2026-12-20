@@ -110,36 +110,39 @@ export async function RekapBulananPage({
         </CardHeader>
         <CardContent>
           {rekap?.detailHarian && rekap.detailHarian.length > 0 ? (
-            <div className="border rounded-md">
-              <table className="w-full text-sm">
-                <thead className="bg-muted/50">
-                  <tr>
-                    <th className="px-4 py-2 text-left">Hari</th>
-                    <th className="px-4 py-2 text-right">Status</th>
-                    <th className="px-4 py-2 text-right">Jamaah</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rekap.detailHarian.map((item) => {
-                    const tgl = new Date(item.tanggal)
-                    const hari = hariBulan[tgl.getDay()]
-                    const tanggal = `${tgl.getDate()} ${namaBulan[tgl.getMonth()]}`
-                    return (
-                      <tr key={item.tanggal.toISOString()}>
-                        <td className="px-4 py-2">{`${hari}, ${tanggal}`}</td>
-                        <td className="px-4 py-2 text-right">
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-xs font-medium ${statusColors[item.status]}`}
-                          >
-                            {item.status}
-                          </span>
-                        </td>
-                        <td className="px-4 py-2 text-right">{item.jumlahJamaah ?? '-'}</td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
+            <div className="space-y-2">
+              <div className="overflow-x-auto rounded-md border">
+                <table className="w-full min-w-[420px] text-sm">
+                  <thead className="bg-muted/50">
+                    <tr>
+                      <th className="sticky left-0 z-10 bg-muted/50 px-4 py-2 text-left">Hari</th>
+                      <th className="px-4 py-2 text-right">Status</th>
+                      <th className="px-4 py-2 text-right">Jamaah</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rekap.detailHarian.map((item) => {
+                      const tgl = new Date(item.tanggal)
+                      const hari = hariBulan[tgl.getDay()]
+                      const tanggal = `${tgl.getDate()} ${namaBulan[tgl.getMonth()]}`
+                      return (
+                        <tr key={item.tanggal.toISOString()} className="border-t">
+                          <td className="sticky left-0 z-10 bg-background px-4 py-2">{`${hari}, ${tanggal}`}</td>
+                          <td className="px-4 py-2 text-right">
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-xs font-medium ${statusColors[item.status]}`}
+                            >
+                              {item.status}
+                            </span>
+                          </td>
+                          <td className="px-4 py-2 text-right">{item.jumlahJamaah ?? '-'}</td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-sm text-muted-foreground md:hidden">Geser ke samping untuk melihat kolom lain.</p>
             </div>
           ) : (
             <p className="text-muted-foreground text-sm">Tidak ada data detail</p>

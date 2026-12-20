@@ -4,7 +4,7 @@ import { getSession, runWithSessionTenant } from '@/lib/auth'
 import { getWkActionsForRole } from '@/modules/authorization/domain/matrix'
 import { listPermohonanPending } from '@/modules/wajib-khidmah/presentation/queries/list-permohonan.query'
 import { JENIS_KEAHLIAN_LABEL } from '@/modules/wajib-khidmah/domain/permohonan-guru-bantu.schema'
-import { ReviewPermohonanDialog } from './review-permohonan-dialog'
+import { PermohonanTable } from './permohonan-table'
 
 export const instant = false
 
@@ -31,34 +31,14 @@ export default async function WkPermohonanPage() {
           description="Permohonan yang masuk akan tampil di sini untuk direview."
         />
       ) : (
-        <div className="overflow-x-auto rounded-lg border">
-          <table className="w-full text-sm">
-            <thead className="bg-muted/50 text-left">
-              <tr>
-                <th className="p-3">Lembaga</th>
-                <th className="p-3">Wilayah</th>
-                <th className="p-3">Jumlah GB</th>
-                <th className="p-3">Keahlian</th>
-                <th className="p-3">Tanggal</th>
-                <th className="p-3">Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.id} className="border-t">
-                  <td className="p-3 font-medium">{row.namaLembagaPendidikan}</td>
-                  <td className="p-3">{row.kabupatenKota}, {row.provinsi}</td>
-                  <td className="p-3">{row.jumlahGuruDiminta}</td>
-                  <td className="p-3">{JENIS_KEAHLIAN_LABEL[row.jenisKeahlian]}</td>
-                  <td className="p-3">{dateFormat.format(row.createdAt)}</td>
-                  <td className="p-3">
-                    <ReviewPermohonanDialog permohonanId={row.id} namaLembaga={row.namaLembagaPendidikan} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PermohonanTable rows={rows.map((row) => ({
+          id: row.id,
+          namaLembaga: row.namaLembagaPendidikan,
+          wilayah: `${row.kabupatenKota}, ${row.provinsi}`,
+          jumlah: row.jumlahGuruDiminta,
+          keahlian: JENIS_KEAHLIAN_LABEL[row.jenisKeahlian],
+          tanggal: dateFormat.format(row.createdAt),
+        }))} />
       )}
     </div>
   )

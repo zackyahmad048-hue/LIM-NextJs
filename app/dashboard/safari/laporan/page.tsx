@@ -8,8 +8,8 @@ import { getLaporanSafari } from '@/modules/safari/presentation/queries/get-lapo
 import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
 import { getUserPanitia } from '@/modules/safari/presentation/queries/get-user-panitia.query'
 import { LaporanForm } from '@/modules/safari/presentation/components/laporan-form'
-import { LaporanStatusActions } from '@/modules/safari/presentation/components/laporan-status-actions'
 import { LaporanDetailDialog } from '@/modules/safari/presentation/components/laporan-detail-dialog'
+import { LaporanTable } from '@/modules/safari/presentation/components/laporan-table'
 import { ApiError } from '@/lib/api/errors'
 import { isJenisLaporanSafari } from '@/modules/safari/domain/laporan-safari.schema'
 import { modeBuka } from '@/modules/safari/presentation/mode-buka'
@@ -143,41 +143,22 @@ export default async function SafariLaporanPage({
       <section className="space-y-3">
         <h3 className="font-medium">Daftar Laporan {jenis} ({list.total})</h3>
         {list.rows.length === 0 ? <EmptyState title="Belum ada laporan" /> : (
-          <div className="overflow-x-auto rounded-xl border">
-            <table className="w-full text-sm">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-3">Periode</th><th className="p-3">Panitia</th><th className="p-3">Status</th><th className="p-3">Diperbarui</th><th className="p-3">Aksi</th></tr></thead>
-              <tbody>
-                {list.rows.map((r) => (
-                  <tr key={r.id} className="border-t">
-                    <td className="p-3">{r.periode}</td>
-                    <td className="p-3">{getPanitiaKode(r.panitiaSafariDaerahId)}</td>
-                    <td className="p-3">{r.status === 'DIKIRIM' ? 'Terkirim' : 'Draft'}</td>
-                    <td className="p-3">{new Date(r.updatedAt).toLocaleDateString('id-ID')}</td>
-                    <td className="p-3">
-                      <span className="inline-flex items-center gap-2">
-                        <Link href={hrefLaporan({ detail: r.id })} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">
-                          Lihat
-                        </Link>
-                        {(r.status === 'DRAFT' || manager) && canManageRow(r.panitiaSafariDaerahId) && (
-                          <Link href={hrefLaporan({ edit: r.id })} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">
-                            Ubah
-                          </Link>
-                        )}
-                        <LaporanStatusActions
-                          jenis={jenis}
-                          id={r.id}
-                          status={r.status}
-                          canKirim={canManageRow(r.panitiaSafariDaerahId)}
-                          canHapusDraft={canDelete}
-                          canHapusTerkirim={canDelete}
-                        />
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <LaporanTable
+            jenis={jenis}
+            rows={list.rows.map((r) => ({
+              id: r.id,
+              periode: r.periode,
+              panitiaLabel: getPanitiaKode(r.panitiaSafariDaerahId),
+              status: r.status,
+              statusLabel: r.status === 'DIKIRIM' ? 'Terkirim' : 'Draft',
+              diperbarui: new Date(r.updatedAt).toLocaleDateString('id-ID'),
+              detailHref: hrefLaporan({ detail: r.id }),
+              editHref: (r.status === 'DRAFT' || manager) && canManageRow(r.panitiaSafariDaerahId) ? hrefLaporan({ edit: r.id }) : undefined,
+              canKirim: canManageRow(r.panitiaSafariDaerahId),
+              canHapusDraft: canDelete,
+              canHapusTerkirim: canDelete,
+            }))}
+          />
         )}
       </section>
     </div>
