@@ -32,12 +32,9 @@ export async function listDelegasi(input: { page: number; limit: number; userId?
   if (input.userId) where.userId = input.userId
   if (actor.role === 'DELEGASI_SAFARI_DAERAH') where.userId = actor.userId
 
-  // Scope filtering for PW/PC/PANITIA_SAFARI_DAERAH by wilayah
-  const scopedWhere = where
-
   const [items, total] = await Promise.all([
-    prisma.delegasiSafari.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
-    prisma.delegasiSafari.count({ where: scopedWhere }),
+    prisma.delegasiSafari.findMany({ where, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
+    prisma.delegasiSafari.count({ where }),
   ])
   return { items, total }
 }
@@ -75,12 +72,9 @@ export async function listJurnal(input: { page: number; limit: number; delegasiI
     where.delegasiId = delegasi.id
   }
 
-  // Scope filtering for PW/PC/PANITIA_SAFARI_DAERAH by wilayah
-  const scopedWhere = where
-
   const [items, total] = await Promise.all([
-    prisma.jurnalHarianSafari.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { tanggal: 'desc' } }),
-    prisma.jurnalHarianSafari.count({ where: scopedWhere }),
+    prisma.jurnalHarianSafari.findMany({ where, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { tanggal: 'desc' } }),
+    prisma.jurnalHarianSafari.count({ where }),
   ])
   return { items, total }
 }
@@ -150,12 +144,9 @@ export async function listLaporanSidak(input: { page: number; limit: number; del
   const where: Prisma.LaporanSidakWhereInput = {}
   if (input.delegasiId) where.delegasiId = input.delegasiId
 
-  // Scope filtering for PW/PC by wilayah
-  const scopedWhere = where
-
   const [items, total] = await Promise.all([
-    prisma.laporanSidak.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
-    prisma.laporanSidak.count({ where: scopedWhere }),
+    prisma.laporanSidak.findMany({ where, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
+    prisma.laporanSidak.count({ where }),
   ])
   return { items, total }
 }
@@ -204,7 +195,6 @@ void (0 as unknown as StatusDelegasiSafari)
 // ============================================
 // Public listing functions for presentation layer (no actor scoping)
 // ============================================
-
 
 export async function listAllDelegasiPublic(filter?: { status?: string }) {
   const where: Prisma.DelegasiSafariWhereInput = {}
@@ -257,10 +247,9 @@ export async function listBasecamp(input: { page: number; limit: number; provins
   const where: Prisma.BasecampWhereInput = {}
   if (input.provinsi) where.provinsi = { contains: input.provinsi, mode: 'insensitive' }
   if (input.kabupaten) where.kabupaten = { contains: input.kabupaten, mode: 'insensitive' }
-  const scopedWhere = where
   const [items, total] = await Promise.all([
-    prisma.basecamp.findMany({ where: scopedWhere, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
-    prisma.basecamp.count({ where: scopedWhere }),
+    prisma.basecamp.findMany({ where, skip: (input.page - 1) * input.limit, take: input.limit, orderBy: { createdAt: 'desc' } }),
+    prisma.basecamp.count({ where }),
   ])
   return { items, total }
 }
