@@ -21,7 +21,6 @@ vi.mock('@/lib/api/idempotency', () => ({
 }))
 
 vi.mock('@/modules/safari/application/safari-operations', () => ({
-  createTitikDakwahRecord: vi.fn(),
   listDelegasi: vi.fn(),
   getDelegasiById: vi.fn(),
   createDelegasiRecord: vi.fn(),

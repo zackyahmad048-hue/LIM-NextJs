@@ -50,8 +50,6 @@ interface SafariDashboardData {
   queue: SafariDashboardQueueItem[];
   summary?: {
     totalDelegasi: number;
-    totalTitikMukim: number;
-    totalTitikDakwah: number;
     jurnalToday: number;
   };
 }
@@ -156,9 +154,6 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
         <div className="flex items-center gap-2">
           <Badge variant="secondary" className="text-xs">
             {data.summary?.totalDelegasi ?? 0} Delegasi
-          </Badge>
-          <Badge variant="secondary" className="text-xs">
-            {(data.summary?.totalTitikMukim ?? 0) + (data.summary?.totalTitikDakwah ?? 0)} Titik
           </Badge>
         </div>
       </motion.div>

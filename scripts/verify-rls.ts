@@ -8,8 +8,8 @@ const TENANT_TABLES = [
   'DaerahBinaan', 'DelegasiSafari', 'EvaluasiInduk', 'EvaluasiKasus', 'KontenDakwah',
   'LaporanMingguan', 'Lembaga', 'Letter', 'Penugasan', 'PenugasanPesantren',
   'PermohonanGuruBantu', 'SekolahMitra',
-  'TitikMukim', 'TitikDakwah', 'JurnalHarianSafari',
-  'LaporanSidak', 'DelegasiMediator', 'DelegasiBasecamp', 'Mediator', 'Basecamp',
+  'JurnalHarianSafari',
+  'LaporanSidak', 'DelegasiBasecamp', 'Basecamp',
   'LaporanSafariI', 'LaporanSafariII', 'LaporanSafariIII', 'LaporanSafariIV', 'LaporanSafariV', 'UserPanitia',
 ]
 
@@ -776,8 +776,6 @@ async function main() {
            + (SELECT count(*) FROM "Letter" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
            + (SELECT count(*) FROM "User" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
            + (SELECT count(*) FROM "UnitOrganisasi" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
-           + (SELECT count(*) FROM "TitikMukim" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
-           + (SELECT count(*) FROM "TitikDakwah" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
            + (SELECT count(*) FROM "DelegasiSafari" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
            + (SELECT count(*) FROM "JurnalHarianSafari" WHERE id LIKE ${FIXTURE_PREFIX + '%'})
            + (SELECT count(*) FROM "PanitiaSafariDaerah" WHERE id LIKE ${FIXTURE_PREFIX + '%'})

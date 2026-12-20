@@ -17,8 +17,6 @@ const SAFARI_DASHBOARD_ROLES = new Set([
 
 type SafariCounts = {
   totalDelegasi: number;
-  totalTitikMukim: number;
-  totalTitikDakwah: number;
   jurnalToday: number;
 };
 
@@ -27,23 +25,8 @@ async function getSafariCounts(): Promise<SafariCounts> {
   const tenantContext = getTenantContext();
   const unitId = tenantContext?.unitId;
 
-  const [
-    totalDelegasi,
-    totalTitikMukim,
-    totalTitikDakwah,
-    jurnalToday,
-  ] = await Promise.all([
+  const [totalDelegasi, jurnalToday] = await Promise.all([
     prisma.delegasiSafari.count({
-      where: {
-        ...(unitId ? tenantUnitIdFilter(tenantContext) : {}),
-      },
-    }),
-    prisma.titikMukim.count({
-      where: {
-        ...(unitId ? tenantUnitIdFilter(tenantContext) : {}),
-      },
-    }),
-    prisma.titikDakwah.count({
       where: {
         ...(unitId ? tenantUnitIdFilter(tenantContext) : {}),
       },
@@ -59,30 +42,21 @@ async function getSafariCounts(): Promise<SafariCounts> {
     }),
   ]);
 
-  return { totalDelegasi, totalTitikMukim, totalTitikDakwah, jurnalToday };
+  return { totalDelegasi, jurnalToday };
 }
 
 // Get role-specific cards
 function buildCards(actor: DashboardActor, counts: SafariCounts): SafariDashboardCard[] {
   if (!SAFARI_DASHBOARD_ROLES.has(actor.role)) return [];
 
-  const { totalDelegasi, totalTitikMukim, totalTitikDakwah, jurnalToday } = counts;
+  const { totalDelegasi, jurnalToday } = counts;
 
   const cards: Record<string, SafariDashboardCard[]> = {
     ADMIN_BIDANG_SAFARI: [
-      { title: "Total Daerah", value: totalTitikMukim, icon: "MapPinned", href: "/dashboard/safari", description: "Titik mukim & dakwah" },
       { title: "Delegasi", value: totalDelegasi, icon: "Users", href: "/dashboard/safari/delegasi", description: "Delegasi aktif" },
-      { title: "Titik Dakwah", value: totalTitikDakwah, icon: "Building2", href: "/dashboard/safari", description: "Masjid & mushola" },
     ],
     PANITIA_SAFARI_DAERAH: [
       { title: "Delegasi", value: totalDelegasi, icon: "Users", href: "/dashboard/safari/delegasi", description: "Delegasi daerah" },
-      { title: "Titik (Mukim & Dakwah)", value: totalTitikMukim + totalTitikDakwah, icon: "MapPinned", href: "/dashboard/safari", description: "Lokasi di wilayah" },
-    ],
-    PC: [
-      { title: "Titik di Wilayah", value: totalTitikMukim + totalTitikDakwah, icon: "MapPinned", href: "/dashboard/safari", description: "Titik mukim & dakwah" },
-    ],
-    PW: [
-      { title: "Titik di Wilayah", value: totalTitikMukim + totalTitikDakwah, icon: "MapPinned", href: "/dashboard/safari", description: "Titik mukim & dakwah" },
     ],
     DELEGASI_SAFARI_DAERAH: [
       { title: "Titik Tugas", value: 1, icon: "MapPin", href: "/dashboard/safari/delegasi", description: "Mukim & dakwah" },
@@ -132,7 +106,7 @@ async function getQueue(actor: DashboardActor): Promise<SafariDashboardQueueItem
     case "DELEGASI_SAFARI_DAERAH": {
       const delegasi = await prisma.delegasiSafari.findFirst({
         where: { userId: actor.id, status: "AKTIF" },
-        select: { id: true, titikMukimId: true, titikDakwahId: true },
+        select: { id: true },
       });
 
       if (!delegasi) {

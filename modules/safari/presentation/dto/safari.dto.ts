@@ -5,8 +5,6 @@ import { z } from 'zod'
 // ============================================
 export const delegasiDtoSchema = z.object({
   id: z.string(),
-  titikMukimId: z.string().nullable(),
-  titikDakwahId: z.string().nullable(),
   titikMukim: z.string().nullable(),
   titikDakwah: z.string().nullable(),
   userId: z.string(),
@@ -24,8 +22,6 @@ export type DelegasiDto = z.infer<typeof delegasiDtoSchema>
 
 export function toDelegasiDto(d: {
   id: string
-  titikMukimId: string | null
-  titikDakwahId: string | null
   titikMukim: string | null
   titikDakwah: string | null
   userId: string
@@ -41,8 +37,6 @@ export function toDelegasiDto(d: {
 }): DelegasiDto {
   return {
     id: d.id,
-    titikMukimId: d.titikMukimId,
-    titikDakwahId: d.titikDakwahId,
     titikMukim: d.titikMukim,
     titikDakwah: d.titikDakwah,
     userId: d.userId,

@@ -65,7 +65,7 @@ function delegasiRepo() {
   /** Seed baris delegasi aktif (tanpa create use-case, hanya untuk tes update/soft-delete). */
   function seed(panitiaSafariDaerahId: string, unitId: string | null, userId = 'user-d1') {
     const row = {
-      id: `dg${++seq}`, titikMukimId: null, titikDakwahId: null, titikMukim: null, titikDakwah: null, userId,
+      id: `dg${++seq}`, titikMukim: null, titikDakwah: null, userId,
       unitId, namaLengkap: 'Delegasi', noHp: '0812000000', asalPondok: null,
       status: 'AKTIF', alasanGugur: null, kategoriDelegasi: 'NORMAL', sertifikasiAlQuran: false,
       panitiaSafariDaerahId, createdById: 'panitia-user', deletedAt: null,

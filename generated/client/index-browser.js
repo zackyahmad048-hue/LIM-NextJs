@@ -548,45 +548,8 @@ exports.Prisma.FlowPengaturanScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.TitikMukimScalarFieldEnum = {
-  id: 'id',
-  unitId: 'unitId',
-  nama: 'nama',
-  alamat: 'alamat',
-  provinsi: 'provinsi',
-  kabupaten: 'kabupaten',
-  kecamatan: 'kecamatan',
-  desa: 'desa',
-  dusun: 'dusun',
-  picNama: 'picNama',
-  picNoHp: 'picNoHp',
-  kapasitas: 'kapasitas',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-};
-
-exports.Prisma.TitikDakwahScalarFieldEnum = {
-  id: 'id',
-  unitId: 'unitId',
-  nama: 'nama',
-  alamat: 'alamat',
-  provinsi: 'provinsi',
-  kabupaten: 'kabupaten',
-  kecamatan: 'kecamatan',
-  desa: 'desa',
-  dusun: 'dusun',
-  tipeDakwah: 'tipeDakwah',
-  picNama: 'picNama',
-  picNoHp: 'picNoHp',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  titikMukimId: 'titikMukimId'
-};
-
 exports.Prisma.DelegasiSafariScalarFieldEnum = {
   id: 'id',
-  titikMukimId: 'titikMukimId',
-  titikDakwahId: 'titikDakwahId',
   userId: 'userId',
   unitId: 'unitId',
   namaLengkap: 'namaLengkap',
@@ -604,6 +567,8 @@ exports.Prisma.DelegasiSafariScalarFieldEnum = {
   himpunanPelajar: 'himpunanPelajar',
   unitPondok: 'unitPondok',
   kamar: 'kamar',
+  kelas: 'kelas',
+  bagian: 'bagian',
   dusun: 'dusun',
   rtRw: 'rtRw',
   desa: 'desa',
@@ -754,30 +719,6 @@ exports.Prisma.LaporanSafariVScalarFieldEnum = {
   deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
-};
-
-exports.Prisma.MediatorScalarFieldEnum = {
-  id: 'id',
-  nama: 'nama',
-  noHp: 'noHp',
-  email: 'email',
-  alamat: 'alamat',
-  kecamatan: 'kecamatan',
-  kabupaten: 'kabupaten',
-  provinsi: 'provinsi',
-  peran: 'peran',
-  status: 'status',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-};
-
-exports.Prisma.DelegasiMediatorScalarFieldEnum = {
-  id: 'id',
-  delegasiId: 'delegasiId',
-  mediatorId: 'mediatorId',
-  tanggal: 'tanggal',
-  aktivitas: 'aktivitas',
-  createdAt: 'createdAt'
 };
 
 exports.Prisma.BasecampScalarFieldEnum = {
@@ -1295,13 +1236,6 @@ exports.StatusAwalBulan = exports.$Enums.StatusAwalBulan = {
   DIKONFIRMASI: 'DIKONFIRMASI'
 };
 
-exports.TipeDakwah = exports.$Enums.TipeDakwah = {
-  MASJID: 'MASJID',
-  MUSHOLA: 'MUSHOLA',
-  LANGGAR: 'LANGGAR',
-  LAINNYA: 'LAINNYA'
-};
-
 exports.StatusDelegasiSafari = exports.$Enums.StatusDelegasiSafari = {
   AKTIF: 'AKTIF',
   GUGUR: 'GUGUR',
@@ -1323,17 +1257,6 @@ exports.JenisPondok = exports.$Enums.JenisPondok = {
 exports.StatusLaporanSafari = exports.$Enums.StatusLaporanSafari = {
   DRAFT: 'DRAFT',
   DIKIRIM: 'DIKIRIM'
-};
-
-exports.JenisMediator = exports.$Enums.JenisMediator = {
-  PENGHUBUNG: 'PENGHUBUNG',
-  PENGANTAR: 'PENGANTAR',
-  PENGELOL: 'PENGELOL'
-};
-
-exports.StatusMediator = exports.$Enums.StatusMediator = {
-  AKTIF: 'AKTIF',
-  TIDAK_AKTIF: 'TIDAK_AKTIF'
 };
 
 exports.StatusBasecamp = exports.$Enums.StatusBasecamp = {
@@ -1441,8 +1364,6 @@ exports.Prisma.ModelName = {
   AuditLog: 'AuditLog',
   MatrixPengaturan: 'MatrixPengaturan',
   FlowPengaturan: 'FlowPengaturan',
-  TitikMukim: 'TitikMukim',
-  TitikDakwah: 'TitikDakwah',
   DelegasiSafari: 'DelegasiSafari',
   JurnalHarianSafari: 'JurnalHarianSafari',
   LaporanSidak: 'LaporanSidak',
@@ -1451,8 +1372,6 @@ exports.Prisma.ModelName = {
   LaporanSafariIII: 'LaporanSafariIII',
   LaporanSafariIV: 'LaporanSafariIV',
   LaporanSafariV: 'LaporanSafariV',
-  Mediator: 'Mediator',
-  DelegasiMediator: 'DelegasiMediator',
   Basecamp: 'Basecamp',
   DelegasiBasecamp: 'DelegasiBasecamp',
   PanitiaSafariDaerah: 'PanitiaSafariDaerah',

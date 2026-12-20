@@ -23,8 +23,6 @@ export interface SafariDashboardData {
   queue: SafariDashboardQueueItem[];
   summary?: {
     totalDelegasi: number;
-    totalTitikMukim: number;
-    totalTitikDakwah: number;
     jurnalToday: number;
   };
 }

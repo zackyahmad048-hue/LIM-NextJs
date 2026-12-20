@@ -203,8 +203,6 @@ model UnitOrganisasi {
   permohonanGuruBantu   PermohonanGuruBantu[]
   evaluasiKasus         EvaluasiKasus[]
   evaluasiInduk         EvaluasiInduk[]
-  titikMukim            TitikMukim[]
-  titikDakwah           TitikDakwah[]
   delegasiSafari        DelegasiSafari[]
   sekolahMitra          SekolahMitra[]
   penugasanPesantren    PenugasanPesantren[]
@@ -1015,17 +1013,6 @@ enum StatusPenugasanPesantren {
   EVALUASI_BURUK
 }
 
-enum JenisMediator {
-  PENGHUBUNG
-  PENGANTAR
-  PENGELOL
-}
-
-enum StatusMediator {
-  AKTIF
-  TIDAK_AKTIF
-}
-
 enum StatusBasecamp {
   AKTIF
   TIDAK_AKTIF
@@ -1038,71 +1025,10 @@ enum KategoriDelegasi {
   QODLO
 }
 
-enum TipeDakwah {
-  MASJID
-  MUSHOLA
-  LANGGAR
-  LAINNYA
-}
-
-model TitikMukim {
-  id        String  @id @default(cuid())
-  unitId    String?
-  nama      String
-  alamat    String  @db.Text
-  provinsi  String
-  kabupaten String
-  kecamatan String
-  desa      String
-  dusun     String?
-  picNama   String?
-  picNoHp   String?
-  kapasitas Int     @default(4)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  unit        UnitOrganisasi?  @relation(fields: [unitId], references: [id])
-  delegasi    DelegasiSafari[] // delegasi yang tinggal di sini
-  titikDakwah TitikDakwah[] // titik dakwah yang dikelola dari mukim ini
-
-  @@index([unitId])
-  @@index([provinsi, kabupaten])
-}
-
-model TitikDakwah {
-  id         String     @id @default(cuid())
-  unitId     String?
-  nama       String
-  alamat     String     @db.Text
-  provinsi   String
-  kabupaten  String
-  kecamatan  String
-  desa       String
-  dusun      String?
-  tipeDakwah TipeDakwah @default(MASJID)
-  picNama    String?
-  picNoHp    String?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  unit         UnitOrganisasi?  @relation(fields: [unitId], references: [id])
-  titikMukimId String?
-  titikMukim   TitikMukim?      @relation(fields: [titikMukimId], references: [id])
-  delegasi     DelegasiSafari[] // delegasi yang tugas di sini
-
-  @@index([unitId])
-  @@index([provinsi, kabupaten])
-}
-
 model DelegasiSafari {
-  id            String  @id @default(cuid())
-  // ADR-019 rework: FK lama dipertahankan (nullable) sampai PR penghapusan tabel terpisah.
-  titikMukimId  String?
-  titikDakwahId String?
-  userId        String
-  unitId        String?
+  id     String  @id @default(cuid())
+  userId String
+  unitId String?
 
   namaLengkap String
   noHp        String
@@ -1122,6 +1048,8 @@ model DelegasiSafari {
   himpunanPelajar       String?
   unitPondok            String?
   kamar                 String?
+  kelas                 String?
+  bagian                String?
   dusun                 String?
   rtRw                  String?
   desa                  String?
@@ -1136,27 +1064,21 @@ model DelegasiSafari {
   updatedAt DateTime @updatedAt
 
   unit                UnitOrganisasi?      @relation(fields: [unitId], references: [id])
-  titikMukimRel       TitikMukim?          @relation(fields: [titikMukimId], references: [id], onDelete: Cascade)
-  titikDakwahRel      TitikDakwah?         @relation(fields: [titikDakwahId], references: [id], onDelete: Cascade)
   user                User                 @relation(fields: [userId], references: [id])
   panitiaSafariDaerah PanitiaSafariDaerah? @relation(fields: [panitiaSafariDaerahId], references: [id], onDelete: Restrict)
   dibuatOleh          User?                @relation("DelegasiSafariCreator", fields: [createdById], references: [id])
   jurnalHarian        JurnalHarianSafari[]
   laporanSidak        LaporanSidak[]
-  mediatorLinks       DelegasiMediator[]
   basecampLinks       DelegasiBasecamp[]
 
   // Unique parsial "satu akun satu delegasi aktif" (userId WHERE deletedAt IS NULL)
   // hanya ada di DB: prisma/migrations/20261216180000_adr019_drop_approval_unique_delegasi.
-  @@unique([titikMukimId, userId])
-  @@unique([titikDakwahId, userId])
-  @@index([titikMukimId])
-  @@index([titikDakwahId])
   @@index([userId])
   @@index([unitId])
   @@index([status])
   @@index([panitiaSafariDaerahId])
   @@index([deletedAt])
+  @@index([kelas])
 }
 
 model JurnalHarianSafari {
@@ -1375,41 +1297,6 @@ enum StatusLaporanSafari {
 enum JenisPondok {
   INDUK
   UNIT
-}
-
-model Mediator {
-  id        String         @id @default(cuid())
-  nama      String
-  noHp      String
-  email     String?
-  alamat    String?        @db.Text
-  kecamatan String
-  kabupaten String
-  provinsi  String
-  peran     JenisMediator  @default(PENGHUBUNG)
-  status    StatusMediator @default(AKTIF)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  delegasi DelegasiMediator[]
-
-  @@index([provinsi, kabupaten])
-}
-
-model DelegasiMediator {
-  id         String   @id @default(cuid())
-  delegasiId String
-  mediatorId String
-  tanggal    DateTime
-  aktivitas  String?  @db.Text
-
-  createdAt DateTime @default(now())
-
-  delegasi DelegasiSafari @relation(fields: [delegasiId], references: [id])
-  mediator Mediator       @relation(fields: [mediatorId], references: [id])
-
-  @@unique([delegasiId, mediatorId, tanggal])
 }
 
 model Basecamp {
