@@ -26,8 +26,10 @@ describe('panel delegasi (tab di hub /dashboard/safari/delegasi)', () => {
     expect(src).toContain('Reset filter')
   })
 
-  it('mobile: tabel bisa digeser horizontal', () => {
-    expect(src).toContain('overflow-x-auto')
+  it('mobile: tabel pakai ReuiDataTable (kartu < md) dan filter via FilterBar', () => {
+    expect(src).toContain('DelegasiTable')
+    expect(src).toContain('FilterBar')
+    expect(src).toContain('activeFilters')
   })
 
   describe('form ubah (?edit=)', () => {
@@ -38,7 +40,8 @@ describe('panel delegasi (tab di hub /dashboard/safari/delegasi)', () => {
 
     it('tautan Ubah membawa filter + halaman yang sedang tampil', () => {
       expect(src).toContain('queryStringFilterDelegasi(filter, { edit: id })')
-      expect(src).toContain('href={tautanUbah(d.id)}')
+      // Tautan ubah dibangun di panel lalu diteruskan ke tabel (kartu/desktop).
+      expect(src).toContain('tautanUbah(d.id)')
       // Tidak lagi membangun ?edit= tanpa filter.
       expect(src).not.toContain('?edit=${d.id}')
     })

@@ -36,8 +36,8 @@ Catatan: `components/ui/input` sudah `text-base` (16px) di mobile — benar untu
 | 5 | Form Buat Akun / Delegasi / Jurnal | Tinggi input ±40px, target sentuh < 44px | kelas `px-3 py-2` inline, 177 tempat | satu kelas input bersama `min-h-11` — **selesai PR-D (D1 akun/delegasi/profil/auth, D2 jurnal/laporan)** |
 | 6 | Form Jurnal | Tombol "Kirim jurnal" menutup field terakhir saat digulir | bar aksi sticky tanpa padding bawah pada form | padding bawah form = tinggi bar + safe-area — **selesai PR-D D2** (`StickyActionBar`) |
 | 7 | Form Jurnal | Placeholder tanggal `dd/mm/yyyy` (format Inggris) | `input[type=date]` native, tanpa petunjuk format | label/keterangan format Indonesia — **selesai PR-D D2** (keterangan format di field tanggal) |
-| 8 | Tabel Delegasi | 4 filter (cari, panitia, jenis pondok, kelas) bertumpuk penuh-lebar, mendorong daftar ±4 layar ke bawah | filter dirender satu kolom tanpa pelipatan di mobile | ringkas jadi baris chip + panel "Filter" |
-| 9 | Tabel Delegasi | Tabel butuh gulir horizontal / kolom terpotong | `<table>` mentah di 15 berkas, di luar `DataTable` | migrasi ke `DataTable` (sudah punya mode kartu < md) |
+| 8 | Tabel Delegasi | 4 filter (cari, panitia, jenis pondok, kelas) bertumpuk penuh-lebar, mendorong daftar ±4 layar ke bawah | filter dirender satu kolom tanpa pelipatan di mobile | ringkas jadi baris chip + panel "Filter" — **selesai PR-E E1** (`FilterBar` bottom-sheet <md + chip aktif/reset, form GET; diterapkan delegasi, panitia, jurnal) |
+| 9 | Tabel Delegasi | Tabel butuh gulir horizontal / kolom terpotong | `<table>` mentah di 15 berkas, di luar `DataTable` | migrasi ke `DataTable` (sudah punya mode kartu < md) — **selesai PR-E E1** (lihat daftar di bawah) |
 | 10 | Dialog detail jurnal | Baris aksi (Perbaiki + input alasan + Hapus) berdesakan; "Hapus" (destruktif) bersebelahan dengan aksi utama | `flex-wrap` satu baris, input alasan ikut sebaris | aksi bertumpuk penuh-lebar; destruktif dipisah |
 | 11 | Dialog detail jurnal & laporan | Footer aksi menutupi isi; tidak ada ruang aman bawah | footer `sticky bottom-0` tanpa `safe-area-inset-bottom` | tambah safe-area + `scroll-padding-bottom` |
 | 12 | Dialog detail jurnal & laporan | Label meta 12px | `dt` pakai `text-xs` | naikkan ke 14px |
@@ -51,10 +51,32 @@ Catatan: `components/ui/input` sudah `text-base` (16px) di mobile — benar untu
 | B (komponen bersama + tes) | 5, 6, 10, 11, 12 — kelas input, sticky bar, dialog aksi, safe-area | Selesai (#114) untuk komponen bersama; penerapan form/dialog lanjut di PR-D/E |
 | C (beranda + sidebar) | 1, 2, 3, 4, 14 | Selesai (#116) |
 | D (form) | 5, 6, 7 | D1 selesai (PR #117): akun/delegasi/profil/auth. D2 selesai (PR ini): jurnal/laporan (StickyActionBar, kontrol 44px, md:grid-cols-2, text-sm, keterangan tanggal). |
-| E (tabel + dialog) | 8, 9, 10, 11, 13 | Belum |
+| E (tabel + dialog) | 8, 9, 10, 11, 13 | E1 (tabel+filter) sebagian: 8,9 selesai untuk target E1; E2 (dialog+sisa D2) belum |
 
 ## Di luar cakupan
 
 - Bubble "N"/"Compiling…" di kiri-bawah adalah indikator dev Next.js, bukan UI aplikasi.
 - Halaman publik (beranda situs, Falak, Permohonan Guru Bantu) hanya dihitung statistik, belum diaudit visual.
 - Orientasi lanskap dan tablet belum diaudit.
+
+
+## PR-E E1 — migrasi tabel/filter (progres)
+
+Dimigrasi ke `ReuiDataTable` (kartu <md, grid >=md; aksi 44px via `mobileRole:'actions'` di bawah kartu; `mobileHidden` hanya field non-keputusan):
+- `modules/safari/presentation/panels/delegasi-panel.tsx` (+ `delegasi-table.tsx`, FilterBar)
+- `modules/safari/presentation/panels/panitia-panel.tsx` (+ `panitia-table.tsx`, FilterBar)
+- `modules/safari/presentation/panels/akun-panitia-panel.tsx` (+ `akun-panitia-table.tsx`)
+- `modules/safari/presentation/panels/basecamp-panel.tsx` (+ `basecamp-table.tsx`)
+- `modules/safari/presentation/components/jurnal-table.tsx` (kolom detail disembunyikan di kartu; detail via dialog)
+- `app/dashboard/safari/laporan/page.tsx` (+ `laporan-table.tsx`)
+- `app/dashboard/letters/page.tsx` (+ `letters-table.tsx`)
+- `app/dashboard/wajib-khidmah/penugasan/page.tsx` (+ `penugasan-table.tsx`)
+- `app/dashboard/wajib-khidmah/permohonan/page.tsx` (+ `permohonan-table.tsx`)
+- `app/dashboard/falak/konfigurasi/page.tsx` (+ `jadwal-table.tsx`)
+
+Sengaja tetap tabel `overflow-x-auto` (matriks lebar) + kolom pertama sticky + indikator gulir:
+- `app/dashboard/matrix/page.tsx` — matriks hak akses berisi form kontrol per role/aksi (bukan daftar baris data sederhana); konversi ke kartu akan memecah struktur form. Sticky+indikator belum ditambah (perlu patch hati-hati, tindak lanjut).
+- `app/dashboard/wajib-khidmah/laporan/rekap-bulanan.tsx` — rekap kalender bulanan (matriks hari/status/jamaah); sticky kolom pertama + indikator gulir ditambah.
+- `modules/safari/presentation/components/jurnal-roster.tsx` — matriks delegasi×tanggal; sticky kolom pertama + indikator gulir ditambah.
+
+Catatan: `ReuiDataTable` kini mendukung meta `mobileLabel/mobileRole/mobileHidden` (modul-augmentation `DataGridColumnMeta`); kartu pakai `ListStagger` (maks 8, reduced motion). `FilterBar` mendukung `activeCount/activeFilters/resetHref` dan bottom sheet mobile (form GET tetap). Screenshot after PR-E E1 belum diambil di sesi ini.

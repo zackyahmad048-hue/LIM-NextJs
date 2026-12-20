@@ -1,11 +1,10 @@
 import Link from 'next/link'
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { PageHeader } from '@/components/layout/page-header'
-import { StatusBadge } from '@/components/data/status-badge'
+import { LettersTable } from './letters-table'
 import { EmptyState } from '@/components/data/states'
 import { listLetters } from '@/modules/letter/presentation/queries/list-letters.query'
 import type { Role, AccountType } from '@/generated/client'
-import { letterStatusVariant } from '@/modules/letter/presentation/letter-status-variant'
 
 // Membaca sesi/DB tiap request; navigasi boleh menunggu (Cache Components tidak bisa mem-prerender).
 export const instant = false
@@ -42,23 +41,13 @@ export default async function LettersPage() {
       {rows.length === 0 ? (
         <EmptyState title="Belum ada surat" description="Buat surat pertama Anda." />
       ) : (
-        <div className="overflow-x-auto rounded-lg border">
-          <table className="w-full text-sm">
-            <thead className="bg-muted/50 text-left">
-              <tr><th className="p-3">Nomor</th><th className="p-3">Perihal</th><th className="p-3">Status</th><th className="p-3">Dibuat</th></tr>
-            </thead>
-            <tbody>
-              {rows.map((l) => (
-                <tr key={l.id} className="border-t">
-                  <td className="p-3 font-mono text-xs">{l.nomorSurat ?? '—'}</td>
-                  <td className="p-3"><Link className="underline" href={`/dashboard/letters/${l.id}`}>{l.perihal}</Link></td>
-                  <td className="p-3"><StatusBadge label={l.status} variant={letterStatusVariant[l.status] ?? 'neutral'} /></td>
-                  <td className="p-3 text-xs text-muted-foreground">{new Date(l.createdAt).toLocaleDateString('id-ID')}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <LettersTable rows={rows.map((l) => ({
+          id: l.id,
+          nomorSurat: l.nomorSurat ?? '—',
+          perihal: l.perihal,
+          status: l.status,
+          dibuat: new Date(l.createdAt).toLocaleDateString('id-ID'),
+        }))} />
       )}
     </div>
   )

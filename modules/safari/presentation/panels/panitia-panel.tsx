@@ -1,8 +1,14 @@
+import Link from 'next/link'
 import { EmptyState } from '@/components/data/states'
+import { FilterBar, type ActiveFilterChip } from '@/components/data/filter-bar'
+import { FormField } from '@/components/forms/form-field'
+import { NativeSelect } from '@/components/forms/native-select'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { cn } from '@/lib/utils'
 import { withModuleGuard, getSession } from '@/lib/auth'
 import { loadAuthzSubject } from '@/lib/auth-subject'
 import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
-import Link from 'next/link'
 import {
   availableUnitOptions,
   listPanitiaSafariDaerah,
@@ -10,7 +16,7 @@ import {
 } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
 import { listUnits } from '@/modules/kepengurusan/presentation/queries/list-unit.query'
 import { PanitiaForm } from '@/modules/safari/presentation/components/panitia-form'
-import { PanitiaStatusActions } from '@/modules/safari/presentation/components/panitia-status-actions'
+import { PanitiaTable } from '@/modules/safari/presentation/components/panitia-table'
 import type { Role } from '@/generated/client'
 
 
@@ -79,7 +85,11 @@ export default async function PanitiaSafariDaerahPage({
     ? allVisibleRows.find((r) => r.id === params.edit && !r.deletedAt && canManageRow(r.unitId))
     : undefined
 
-  const inputClass = 'rounded-md border bg-transparent px-3 py-2 text-sm'
+  const resetHref = '/dashboard/safari/delegasi?tab=panitia'
+  const activeFilters: ActiveFilterChip[] = []
+  if (filter.q) activeFilters.push({ key: 'q', label: `Cari: ${filter.q}`, removeHref: `/dashboard/safari/delegasi?tab=panitia&tingkat=${encodeURIComponent(filter.tingkat)}&status=${encodeURIComponent(filter.status)}` })
+  if (filter.tingkat) activeFilters.push({ key: 'tingkat', label: `Tingkat: ${filter.tingkat}`, removeHref: `/dashboard/safari/delegasi?tab=panitia&q=${encodeURIComponent(filter.q)}&status=${encodeURIComponent(filter.status)}` })
+  if (filter.status !== 'semua') activeFilters.push({ key: 'status', label: `Status: ${filter.status}`, removeHref: `/dashboard/safari/delegasi?tab=panitia&q=${encodeURIComponent(filter.q)}&tingkat=${encodeURIComponent(filter.tingkat)}&status=semua` })
 
   return (
     <div className="space-y-6">
@@ -118,32 +128,33 @@ export default async function PanitiaSafariDaerahPage({
         </section>
       )}
 
-      <form method="get" className="flex flex-wrap items-end gap-3">
-        <label className="space-y-1 text-sm">
-          <span className="block">Cari</span>
-          <input name="q" type="search" defaultValue={filter.q} placeholder="Kode indeks atau nama" className={inputClass} />
-        </label>
-        <label className="space-y-1 text-sm">
-          <span className="block">Tingkat</span>
-          <select name="tingkat" defaultValue={filter.tingkat} className={inputClass}>
-            <option value="">Semua tingkat</option>
-            <option value="PP">PP</option>
-            <option value="PW">PW</option>
-            <option value="PC">PC</option>
-            <option value="BIDANG_PP">Bidang PP</option>
-          </select>
-        </label>
-        <label className="space-y-1 text-sm">
-          <span className="block">Status</span>
-          <select name="status" defaultValue={filter.status} className={inputClass}>
-            <option value="semua">Semua status</option>
-            <option value="aktif">Aktif</option>
-            <option value="nonaktif">Nonaktif</option>
-          </select>
-        </label>
-        <button type="submit" className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">
-          Terapkan
-        </button>
+      <form method="get">
+        <input type="hidden" name="tab" value="panitia" />
+        <FilterBar activeCount={activeFilters.length} activeFilters={activeFilters} resetHref={resetHref} panelClassName="md:grid-cols-2 lg:grid-cols-4">
+          <FormField label="Cari" name="q">
+            <Input id="q" name="q" type="search" defaultValue={filter.q} placeholder="Kode indeks atau nama" />
+          </FormField>
+          <FormField label="Tingkat" name="tingkat">
+            <NativeSelect id="tingkat" name="tingkat" defaultValue={filter.tingkat}>
+              <option value="">Semua tingkat</option>
+              <option value="PP">PP</option>
+              <option value="PW">PW</option>
+              <option value="PC">PC</option>
+              <option value="BIDANG_PP">Bidang PP</option>
+            </NativeSelect>
+          </FormField>
+          <FormField label="Status" name="status">
+            <NativeSelect id="status" name="status" defaultValue={filter.status}>
+              <option value="semua">Semua status</option>
+              <option value="aktif">Aktif</option>
+              <option value="nonaktif">Nonaktif</option>
+            </NativeSelect>
+          </FormField>
+          <div className="hidden md:flex md:items-end md:gap-2">
+            <Button type="submit" className="md:w-auto">Terapkan</Button>
+            <Link href={resetHref} className={cn(buttonVariants({ variant: 'outline' }), 'md:w-auto')}>Reset</Link>
+          </div>
+        </FilterBar>
       </form>
 
       <section className="space-y-3">
@@ -151,58 +162,7 @@ export default async function PanitiaSafariDaerahPage({
         {rows.length === 0 ? (
           <EmptyState title="Belum ada panitia" description="Belum ada panitia yang cocok dengan filter." />
         ) : (
-          <div className="overflow-x-auto rounded-lg border">
-            <table className="w-full text-sm">
-              <thead className="bg-muted/50 text-left">
-                <tr>
-                  <th className="p-3">Kode Indeks</th>
-                  <th className="p-3">Nama</th>
-                  <th className="p-3">Unit</th>
-                  <th className="p-3">Tingkat</th>
-                  <th className="p-3">Status</th>
-                  <th className="p-3">Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((r) => (
-                  <tr key={r.id} className="border-t">
-                    <td className="p-3 font-mono">{r.kodeIndeks}</td>
-                    <td className="p-3">{r.nama}</td>
-                    <td className="p-3">{r.unitName}</td>
-                    <td className="p-3">{r.tingkat}</td>
-                    <td className="p-3">
-                      <span
-                        className={
-                          r.status === 'aktif'
-                            ? 'rounded-full bg-success/15 px-2 py-0.5 text-xs font-medium text-success'
-                            : 'rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground'
-                        }
-                      >
-                        {r.status === 'aktif' ? 'Aktif' : 'Nonaktif'}
-                      </span>
-                    </td>
-                    <td className="p-3">
-                      {canManageRow(r.unitId) ? (
-                        <div className="flex flex-wrap items-center gap-2">
-                          {!r.deletedAt && (
-                            <Link
-                              href={`/dashboard/safari/delegasi?tab=panitia&edit=${r.id}`}
-                              className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted"
-                            >
-                              Ubah
-                            </Link>
-                          )}
-                          <PanitiaStatusActions panitiaId={r.id} status={r.status} />
-                        </div>
-                      ) : (
-                        <span className="text-xs text-muted-foreground">—</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <PanitiaTable rows={rows.map((r) => ({ id: r.id, kodeIndeks: r.kodeIndeks, nama: r.nama, unitName: r.unitName, tingkat: r.tingkat, status: r.status as 'aktif' | 'nonaktif', canManage: canManageRow(r.unitId), editHref: !r.deletedAt && canManageRow(r.unitId) ? `/dashboard/safari/delegasi?tab=panitia&edit=${r.id}` : undefined }))} />
         )}
       </section>
     </div>

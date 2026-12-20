@@ -68,4 +68,36 @@ describe('FilterBar', () => {
     expect(tombol.getAttribute('aria-controls')).toBe('filter-bar-panel')
     await act(async () => root.unmount())
   })
+
+  it('menampilkan jumlah aktif, chip hapus satu-satu, dan reset', async () => {
+    const { FilterBar } = await import('./filter-bar')
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    const root: Root = createRoot(container)
+    await act(async () => {
+      root.render(
+        <form method="get">
+          <FilterBar
+            activeCount={2}
+            activeFilters={[
+              { key: 'q', label: 'Cari: foo', removeHref: '/x?status=aktif' },
+              { key: 'status', label: 'Status: aktif', removeHref: '/x?q=foo' },
+            ]}
+            resetHref="/x"
+          >
+            <input name="q" defaultValue="foo" />
+          </FilterBar>
+        </form>,
+      )
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    expect(container.textContent).toContain('Filter (2)')
+    expect(container.textContent).toContain('Cari: foo')
+    const hapus = Array.from(container.querySelectorAll('a')).find((a) => a.textContent?.includes('Cari: foo'))
+    expect(hapus?.getAttribute('href')).toBe('/x?status=aktif')
+    const reset = Array.from(container.querySelectorAll('a')).find((a) => a.textContent?.trim() === 'Reset')
+    expect(reset?.getAttribute('href')).toBe('/x')
+    expect(container.querySelector('form')?.getAttribute('method')).toBe('get')
+    await act(async () => root.unmount())
+  })
 })

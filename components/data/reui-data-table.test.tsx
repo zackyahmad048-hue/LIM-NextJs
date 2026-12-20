@@ -81,4 +81,34 @@ describe('ReuiDataTable', () => {
     expect(container.querySelectorAll('[data-slot="reui-data-table-cards"] li')).toHaveLength(0)
     await act(async () => root.unmount())
   })
+
+  it('mobileRole title/actions/hidden: judul kartu, aksi di bawah, kolom tersembunyi', async () => {
+    const kolom: ColumnDef<DataGridFeatures, Baris>[] = [
+      { accessorKey: 'nama', header: 'Nama', meta: { mobileRole: 'title' } },
+      { accessorKey: 'email', header: 'Email', meta: { mobileLabel: 'Surel' } },
+      { id: 'rahasia', header: 'Rahasia', accessorFn: () => 'x', meta: { mobileHidden: true } },
+      { id: 'actions', header: 'Aksi', cell: () => <button type="button">Ubah</button>, meta: { mobileRole: 'actions' } },
+    ]
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    const root: Root = createRoot(container)
+    await act(async () => {
+      root.render(<ReuiDataTable columns={kolom} data={BARIS} />)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    const kartu = container.querySelector('[data-slot="reui-data-table-cards"] li')!
+    // title rendered as card title, not dt/dd
+    expect(kartu.querySelector('p')?.textContent).toContain('Delegasi Contoh 1')
+    expect(kartu.textContent).not.toContain('Nama') // title label not shown as dt
+    // mobileLabel used
+    expect(kartu.textContent).toContain('Surel')
+    expect(kartu.textContent).not.toContain('Email')
+    // hidden column not shown
+    expect(kartu.textContent).not.toContain('Rahasia')
+    // actions in actions slot
+    const actions = kartu.querySelector('[data-slot="reui-data-table-card-actions"]')!
+    expect(actions).toBeTruthy()
+    expect(actions.textContent).toContain('Ubah')
+    await act(async () => root.unmount())
+  })
 })

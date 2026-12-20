@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { EmptyState } from '@/components/data/states'
 import { ActionForm } from '@/components/forms/action-form'
 import { FormField } from '@/components/forms/form-field'
-import { ConfirmActionForm } from '@/components/forms/confirm-action-form'
+import { BasecampTable } from '@/modules/safari/presentation/components/basecamp-table'
 import { withModuleGuard, getSession } from '@/lib/auth'
 import { isPanitiaManager } from '@/modules/authorization/domain/permissions'
 import { listAllBasecampPublic } from '@/modules/safari/application/safari-operations'
@@ -10,7 +10,6 @@ import { listPanitiaSafariDaerah } from '@/modules/safari/presentation/queries/l
 import { getUserPanitia } from '@/modules/safari/presentation/queries/get-user-panitia.query'
 import { createBasecampAction } from '@/modules/safari/presentation/actions/create-basecamp.action'
 import { updateBasecampAction } from '@/modules/safari/presentation/actions/update-basecamp.action'
-import { softDeleteBasecampAction } from '@/modules/safari/presentation/actions/soft-delete-basecamp.action'
 
 
 const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
@@ -109,40 +108,16 @@ export default async function SafariBasecampPage({
       <section className="space-y-3">
         <h2 className="font-medium">Daftar Basecamp</h2>
         {rows.length === 0 ? <EmptyState title="Belum ada basecamp" /> : (
-          <div className="overflow-x-auto rounded-lg border">
-            <table className="w-full text-sm">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-3">Nama</th><th className="p-3">Panitia</th><th className="p-3">Wilayah</th><th className="p-3">Kapasitas</th><th className="p-3">Penanggung Jawab</th><th className="p-3">Status</th><th className="p-3">Aksi</th></tr></thead>
-              <tbody>
-                {rows.map((b) => (
-                  <tr key={b.id} className="border-t">
-                    <td className="p-3">{b.nama}</td>
-                    <td className="p-3">{b.panitiaSafariDaerahId ? (kodePanitia.get(b.panitiaSafariDaerahId) ?? b.panitiaSafariDaerahId) : '(legacy)'}</td>
-                    <td className="p-3">{b.kabupaten}, {b.provinsi}</td>
-                    <td className="p-3">{b.kapasitas} orang</td>
-                    <td className="p-3">{b.penanggungJawab ?? '-'}</td>
-                    <td className="p-3">{b.status}</td>
-                    <td className="p-3">
-                      <span className="inline-flex items-center gap-2">
-                        {canManageBasecamp(b) && (
-                          <Link href={`/dashboard/safari/delegasi?tab=basecamp&edit=${b.id}`} className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted">Ubah</Link>
-                        )}
-                        {canManageBasecamp(b) && (
-                          <ConfirmActionForm
-                            action={softDeleteBasecampAction}
-                            label="Hapus"
-                            confirmMessage="Hapus basecamp ini? Data disembunyikan (soft delete)."
-                            buttonClassName="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50"
-                            fields={{ id: b.id }}
-                          />
-                        )}
-                        {!canManageBasecamp(b) && <span className="text-xs text-muted-foreground">—</span>}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <BasecampTable rows={rows.map((b) => ({
+            id: b.id,
+            nama: b.nama,
+            panitiaLabel: b.panitiaSafariDaerahId ? (kodePanitia.get(b.panitiaSafariDaerahId) ?? b.panitiaSafariDaerahId) : '(legacy)',
+            wilayah: `${b.kabupaten}, ${b.provinsi}`,
+            kapasitas: `${b.kapasitas} orang`,
+            penanggungJawab: b.penanggungJawab ?? '-',
+            status: b.status,
+            canManage: canManageBasecamp(b),
+          }))} />
         )}
       </section>
     </div>
