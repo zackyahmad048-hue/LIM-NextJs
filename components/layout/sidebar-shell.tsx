@@ -22,8 +22,48 @@ import {
 } from '@/components/ui/sheet'
 import type { NavGroup, NavItem, Role } from '@/components/layout/nav-config'
 
-// Judul top bar mobile: nama halaman aktif dari menu peran; /dashboard = Beranda.
-export function judulHalamanMobile(pathname: string, groups: NavGroup[]): string {
+// Judul top bar mobile: nama halaman aktif (nav/peran/route) agar tidak generik.
+const JUDUL_ROUTE: Array<[string, string]> = [
+  ['/dashboard/letters/new', 'Buat Surat'],
+  ['/dashboard/letters', 'Persuratan'],
+  ['/dashboard/matrix', 'Matrix Hak Akses'],
+  ['/dashboard/pengguna', 'Pengguna'],
+  ['/dashboard/unit', 'Unit Organisasi'],
+  ['/dashboard/periode', 'Periode Khidmat'],
+  ['/dashboard/penugasan', 'Penugasan Struktural'],
+  ['/dashboard/profil', 'Profil'],
+  ['/dashboard/ganti-sandi', 'Ganti Sandi'],
+  ['/dashboard/safari/jurnal', 'Safari Ramadan: Jurnal Harian'],
+  ['/dashboard/safari/laporan', 'Safari Ramadan: Laporan'],
+  ['/dashboard/safari/delegasi', 'Safari Ramadan'],
+  ['/dashboard/wajib-khidmah/laporan/absensi', 'Absensi Harian'],
+  ['/dashboard/wajib-khidmah/laporan/rekap', 'Rekap Bulanan'],
+  ['/dashboard/wajib-khidmah/laporan', 'Wajib Khidmah — Laporan Mingguan'],
+  ['/dashboard/wajib-khidmah/penugasan', 'Wajib Khidmah — Penugasan'],
+  ['/dashboard/wajib-khidmah/permohonan', 'Wajib Khidmah — Permohonan'],
+  ['/dashboard/wajib-khidmah/evaluasi', 'Wajib Khidmah — Evaluasi Kasus'],
+  ['/dashboard/wajib-khidmah/jadwal', 'Wajib Khidmah — Jadwal Tahun Ajaran'],
+  ['/dashboard/wajib-khidmah/cross-check', 'Wajib Khidmah — Cross-Check'],
+  ['/dashboard/wajib-khidmah', 'Wajib Khidmah'],
+  ['/dashboard/pesantren/laporan', 'Pesantren Ramadan — Laporan Harian Pengajar'],
+  ['/dashboard/pesantren/penugasan', 'Pesantren Ramadan — Penugasan Pengajar'],
+  ['/dashboard/pesantren/sekolah-mitra', 'Pesantren Ramadan — Sekolah Mitra'],
+  ['/dashboard/pesantren/umpan-balik', 'Pesantren Ramadan — Umpan Balik'],
+  ['/dashboard/pesantren/bank-materi', 'Pesantren Ramadan — Bank Materi'],
+  ['/dashboard/pesantren', 'Pesantren Ramadan'],
+  ['/dashboard/falak/konfigurasi', 'Falak — Jadwal Shalat'],
+  ['/dashboard/falak', 'Falak'],
+  ['/dashboard/cms/kategori', 'CMS — Kategori Artikel'],
+  ['/dashboard/cms/artikel', 'CMS — Artikel'],
+  ['/dashboard/cms', 'CMS'],
+  ['/dashboard/dakwah/konten', 'Dakwah Digital — Konten'],
+  ['/dashboard/dakwah/event', 'Dakwah Digital — Event'],
+  ['/dashboard/dakwah', 'Dakwah Digital'],
+  ['/dashboard/daerah-binaan/laporan', 'Daerah Binaan — Laporan Bulanan'],
+  ['/dashboard/daerah-binaan', 'Daerah Binaan'],
+]
+
+export function judulHalamanMobile(pathname: string, groups: NavGroup[], accountGroups: NavGroup[] = []): string {
   if (pathname === '/dashboard' || pathname === '/dashboard/') return 'Beranda'
   let judul: string | null = null
   let panjang = -1
@@ -37,10 +77,13 @@ export function judulHalamanMobile(pathname: string, groups: NavGroup[]): string
     }
     item.children?.forEach(kunjungi)
   }
-  for (const group of groups) {
+  for (const group of [...groups, ...accountGroups]) {
     for (const item of group.items) kunjungi(item)
   }
-  return judul ?? 'Dashboard'
+  if (judul) return judul
+  const cocok = JUDUL_ROUTE.find(([path]) => pathname === path || pathname.startsWith(`${path}/`))
+  if (cocok) return cocok[1]
+  return 'Beranda'
 }
 
 interface SidebarShellProps {
@@ -158,7 +201,7 @@ export function SidebarShell({
           </SheetContent>
         </Sheet>
         <p className="truncate text-base font-semibold tracking-tight text-foreground">
-          {judulHalamanMobile(pathname, groups)}
+          {judulHalamanMobile(pathname, groups, accountGroups)}
         </p>
       </header>
 

@@ -257,7 +257,8 @@ describe('top bar mobile & kelas navigasi', () => {
   it('judul halaman mengikuti menu aktif peran', () => {
     expect(judulHalamanMobile('/dashboard', GROUPS)).toBe('Beranda')
     expect(judulHalamanMobile('/dashboard/safari/delegasi', GROUPS)).toBe('Delegasi')
-    expect(judulHalamanMobile('/dashboard/tidak-ada', GROUPS)).toBe('Dashboard')
+    // Route tidak dikenal: jangan kembali ke label generik "Dashboard".
+    expect(judulHalamanMobile('/dashboard/tidak-ada', GROUPS)).toBe('Beranda')
   })
 
   it('item drawer rata kiri dan target sentuh 44px di drawer maupun rail', () => {
