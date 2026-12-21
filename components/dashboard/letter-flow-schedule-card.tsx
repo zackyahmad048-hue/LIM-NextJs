@@ -99,7 +99,7 @@ export function PrayerScheduleCard({ data, className }: PrayerScheduleCardProps)
     >
       <div className="mb-3 flex items-center justify-between">
         <h3 className="text-sm font-medium text-muted-foreground">Jadwal shalat hari ini</h3>
-        <span className="text-xs text-muted-foreground/70">{data.location}</span>
+        <span className="text-sm text-muted-foreground/70">{data.location}</span>
       </div>
       <div className="grid grid-cols-2 gap-x-4 gap-y-1">
         <PrayerTimeRow name="Subuh" time={data.times.subuh} />

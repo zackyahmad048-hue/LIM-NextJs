@@ -40,7 +40,7 @@ export function ModuleComparisonChart({
   if (data.length === 0) {
     return (
       <div className={cn('h-48 flex items-center justify-center', className)}>
-        <p className="text-xs text-muted-foreground">Tidak ada data perbandingan</p>
+        <p className="text-sm text-muted-foreground">Tidak ada data perbandingan</p>
       </div>
     )
   }

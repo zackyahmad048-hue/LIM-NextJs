@@ -1,7 +1,6 @@
 'use client'
 
 import { useActionState } from 'react'
-import { AlertCircle } from 'lucide-react'
 import { FormField } from '@/components/forms/form-field'
 import { FormSection, LEGEND_WAJIB } from '@/components/forms/form-section'
 import { FieldError } from '@/components/forms/action-form'
@@ -15,6 +14,7 @@ import { KelasBagianFields, PondokFields } from './delegasi-profil-fields'
 import { AlamatBerjenjang } from './alamat-berjenjang'
 import type { DelegasiSafariListRow } from '@/modules/safari/domain/delegasi-safari.repository'
 import type { ActionResult } from '@/types/api'
+import { FormAlert } from '@/components/forms/form-alert'
 
 export interface OpsiPanitiaEdit {
   id: string
@@ -44,12 +44,7 @@ export function DelegasiEditForm({
 
   return (
     <form action={formAction}>
-      {state.error && (
-        <p role="alert" className="mb-4 flex items-start gap-1.5 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
-          <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <span>{state.error}</span>
-        </p>
-      )}
+      {state.error ? <FormAlert message={state.error} className="mb-4 rounded-xl bg-destructive/10 p-3" /> : null}
       <input type="hidden" name="id" value={editing.id} />
       {/* Setelah simpan, kembali ke daftar dengan filter + halaman yang sama. */}
       <input type="hidden" name="kembali" value={kembali} />

@@ -27,7 +27,7 @@ export function TrendChart({ data, className, color = 'var(--chart-1)', showAnim
   if (data.length === 0) {
     return (
       <div className={cn('h-32 flex items-center justify-center', className)}>
-        <p className="text-xs text-muted-foreground">Tidak ada data tren</p>
+        <p className="text-sm text-muted-foreground">Tidak ada data tren</p>
       </div>
     )
   }

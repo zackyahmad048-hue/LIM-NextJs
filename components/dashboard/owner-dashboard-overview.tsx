@@ -149,7 +149,7 @@ export function OwnerDashboardOverview({
         <div className="flex items-center gap-3 self-start sm:self-auto">
           <div className="text-right">
             <p className="text-sm font-medium text-foreground">{name}</p>
-            <p className="truncate text-xs text-muted-foreground">{email}</p>
+            <p className="truncate text-sm text-muted-foreground">{email}</p>
             <Badge variant="primary-outline" size="sm" className="mt-1 uppercase tracking-[0.12em]">
               Owner
             </Badge>
@@ -175,21 +175,21 @@ export function OwnerDashboardOverview({
               <CardHeader className="gap-1.5">
                 <div className="flex items-center gap-2">
                   <span className={cn("size-1.5 rounded-full", program.dot)} />
-                  <CardDescription className="text-[10px] font-semibold uppercase tracking-[0.16em]">
+                  <CardDescription className="text-sm font-semibold uppercase tracking-[0.16em]">
                     {program.kicker}
                   </CardDescription>
                 </div>
                 <CardTitle className="text-sm">{program.title}</CardTitle>
-                <p className="text-xs text-muted-foreground">{program.period}</p>
+                <p className="text-sm text-muted-foreground">{program.period}</p>
                 {program.meta ? (
-                  <p className="text-[11px] text-muted-foreground/80">{program.meta}</p>
+                  <p className="text-sm text-muted-foreground/80">{program.meta}</p>
                 ) : null}
               </CardHeader>
               <CardContent className="mt-auto flex items-end justify-between gap-3 pt-4">
                 <span className="text-4xl font-semibold tracking-tight tabular-nums text-foreground">
                   {program.value.toLocaleString("id-ID")}
                 </span>
-                <span className="mb-1 hidden items-center gap-1 text-xs font-medium text-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 xl:inline-flex">
+                <span className="mb-1 hidden items-center gap-1 text-sm font-medium text-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 xl:inline-flex">
                   Buka <ArrowUpRight className="size-3.5" />
                 </span>
               </CardContent>
@@ -220,7 +220,7 @@ export function OwnerDashboardOverview({
             </div>
             <Link
               href="/dashboard/daerah-binaan"
-              className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary hover:underline"
+              className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline"
             >
               Detail wilayah <ArrowUpRight className="size-3.5" />
             </Link>
@@ -248,7 +248,7 @@ export function OwnerDashboardOverview({
                 </Badge>
               ) : null}
 
-              <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-x-5 gap-y-2 border-t bg-card/95 px-4 py-3 text-xs backdrop-blur">
+              <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-x-5 gap-y-2 border-t bg-card/95 px-4 py-3 text-sm backdrop-blur">
                 {legend.map((item) => (
                   <span key={item.label} className="inline-flex items-center gap-2">
                     <span className={cn("size-2 rounded-full", item.dot)} />
@@ -278,6 +278,7 @@ export function OwnerDashboardOverview({
                   key={task?.id ?? `slot-${index}`}
                   className="flex items-center gap-3 border-b border-border/60 py-3 last:border-0"
                 >
+                  {/* Pengecualian UI-MOBILE-STANDAR: badge angka urutan langkah (kecil, bukan teks baca). */}
                   <span
                     className={cn(
                       "grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-semibold",
@@ -292,7 +293,7 @@ export function OwnerDashboardOverview({
                         <span className="block truncate text-sm font-medium leading-5 group-hover:text-primary">
                           {task.summary}
                         </span>
-                        <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                        <span className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                           {taskModuleLabels[task.module]}
                           <Badge variant={reuiStatusVariant[taskStatusVariant(task.status)]} size="sm">
                             {task.status}
@@ -308,12 +309,12 @@ export function OwnerDashboardOverview({
               ))}
             </ol>
             {tasks.length === 0 ? (
-              <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+              <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
                 <CheckCircle2 className="size-3.5 text-emerald-600" />
                 Tidak ada tindak lanjut saat ini
               </p>
             ) : tasks.length > 6 ? (
-              <p className="mt-3 border-t pt-3 text-center text-xs text-muted-foreground">
+              <p className="mt-3 border-t pt-3 text-center text-sm text-muted-foreground">
                 Menampilkan 6 dari {tasks.length} pekerjaan
               </p>
             ) : null}
@@ -321,7 +322,7 @@ export function OwnerDashboardOverview({
         </Card>
       </section>
 
-      <footer className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
+      <footer className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
         <span>LIM Digital Platform</span>
         <span>Diperbarui pukul {refreshedAt} WIB</span>
       </footer>

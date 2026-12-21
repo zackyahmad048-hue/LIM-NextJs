@@ -34,7 +34,7 @@ export function ChartCard({ title, description, children, className, index = 0 }
       <div className="mb-4">
         <h3 className="text-sm font-semibold text-foreground">{title}</h3>
         {description && (
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{description}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
         )}
       </div>
       <div className="w-full">{children}</div>

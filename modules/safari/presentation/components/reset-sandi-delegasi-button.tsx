@@ -1,11 +1,11 @@
 'use client'
 
 import { useActionState } from 'react'
-import { AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { resetSandiDelegasiAction } from '../actions/reset-sandi-delegasi.action'
 import { HasilSandiSekali } from './delegasi-akun-form'
 import type { ActionResult } from '@/types/api'
+import { FormAlert } from '@/components/forms/form-alert'
 
 type HasilReset = { delegasiId: string; email: string; temporaryPassword: string }
 
@@ -31,12 +31,7 @@ export function ResetSandiDelegasiButton({ delegasiId }: { delegasiId: string })
           {pending ? 'Menyimpan…' : 'Reset sandi'}
         </Button>
       </form>
-      {state.error && (
-        <span role="alert" className="flex items-start gap-1.5 text-sm font-medium text-destructive">
-          <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <span>{state.error}</span>
-        </span>
-      )}
+      {state.error ? <FormAlert message={state.error} /> : null}
       {hasil && <HasilSandiSekali email={hasil.email} password={hasil.temporaryPassword} judul="Sandi delegasi" />}
     </span>
   )

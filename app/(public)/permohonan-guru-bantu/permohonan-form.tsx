@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState, useTransition } from 'react'
+import { FormAlert } from '@/components/forms/form-alert'
 import Link from 'next/link'
 import { CircleCheck } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
@@ -287,11 +288,7 @@ export function PermohonanForm() {
       <div className="sticky bottom-0 z-10 -mx-4 mt-10 border-t border-border bg-background/95 px-4 py-4 backdrop-blur sm:-mx-6 sm:px-6 md:static md:mx-0 md:border-t-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none lg:grid lg:grid-cols-[1fr_2fr] lg:gap-16">
         <div className="hidden lg:block" />
         <div>
-          {formError && (
-            <p role="alert" className="mb-3 text-sm font-medium text-destructive">
-              {formError}
-            </p>
-          )}
+          {formError ? <FormAlert message={formError} className="mb-3" /> : null}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
               {pending ? (progress ?? 'Memproses…') : 'Kirim permohonan'}
@@ -438,12 +435,12 @@ function Field({
         className: 'h-11 border-muted-foreground/30',
       })}
       {hint && (
-        <p id={`${id}-hint`} className="text-xs text-muted-foreground">
+        <p id={`${id}-hint`} className="text-sm text-muted-foreground">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="text-xs font-medium text-destructive">
+        <p id={`${id}-error`} className="text-sm font-medium text-destructive">
           {error}
         </p>
       )}
@@ -485,7 +482,7 @@ function ChoiceGroup({
     <fieldset className={cn('space-y-3', className)} aria-describedby={describedBy}>
       <legend className="text-sm font-medium">{legend}</legend>
       {hint && (
-        <p id={`${id}-hint`} className="-mt-1 text-xs text-muted-foreground">
+        <p id={`${id}-hint`} className="-mt-1 text-sm text-muted-foreground">
           {hint}
         </p>
       )}
@@ -512,7 +509,7 @@ function ChoiceGroup({
         ))}
       </div>
       {error && (
-        <p id={`${id}-error`} className="text-xs font-medium text-destructive">
+        <p id={`${id}-error`} className="text-sm font-medium text-destructive">
           {error}
         </p>
       )}
@@ -568,11 +565,11 @@ function FileField({
           'focus-visible:ring-3 focus-visible:ring-ring/30 aria-invalid:border-destructive'
         )}
       />
-      <p id={`${id}-hint`} className="text-xs text-muted-foreground">
+      <p id={`${id}-hint`} className="text-sm text-muted-foreground">
         {selected ?? hint}
       </p>
       {error && (
-        <p id={`${id}-error`} className="text-xs font-medium text-destructive">
+        <p id={`${id}-error`} className="text-sm font-medium text-destructive">
           {error}
         </p>
       )}

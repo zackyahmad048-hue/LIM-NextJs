@@ -39,6 +39,7 @@ async function Copyright() {
   const year = new Date().getFullYear()
   return (
     <div className="mt-10 border-t border-border pt-6 text-center text-xs text-muted-foreground">
+      {/* Pengecualian UI-MOBILE-STANDAR: teks hak cipta footer publik tetap kecil. */}
       &copy; {year} Lembaga Ittihadul Muballighin Pondok Pesantren
       Lirboyo. Hak cipta dilindungi undang-undang.
     </div>

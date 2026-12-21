@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { AlertCircle } from 'lucide-react'
+import { FormAlert } from '@/components/forms/form-alert'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -96,12 +96,7 @@ export function KelolaAkunRow({ user, opsiPeran, isSelf }: Props) {
 
   const bisaKelola = !isSelf && user.role !== 'OWNER'
 
-  const pesanGagalTampil = pesanError ? (
-    <p role="alert" className="flex items-start gap-1.5 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
-      <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-      <span>{pesanError}</span>
-    </p>
-  ) : null
+  const pesanGagalTampil = pesanError ? <FormAlert message={pesanError} className="rounded-xl bg-destructive/10 p-3" /> : null
 
   return (
     <>

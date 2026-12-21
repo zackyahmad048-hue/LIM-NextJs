@@ -8,6 +8,7 @@ import { createPanitiaSafariDaerahAction } from '@/modules/safari/presentation/a
 import { updatePanitiaSafariDaerahAction } from '@/modules/safari/presentation/actions/update-panitia-safari-daerah.action'
 import type { ActionResult } from '@/types/api'
 import type { PanitiaUnitOption } from '@/modules/safari/presentation/queries/list-panitia-safari-daerah.query'
+import { FormAlert } from '@/components/forms/form-alert'
 
 export interface PanitiaFormInitial {
   id: string
@@ -37,13 +38,11 @@ export function PanitiaForm({
 
   return (
     <form action={formAction}>
-      {state.error && (
-        <p role="alert" className="mb-4 rounded-md bg-destructive/10 p-2 text-sm text-destructive">{state.error}</p>
-      )}
+      {state.error ? <FormAlert message={state.error} className="mb-4" /> : null}
       {state.success && (
         <p role="status" className="mb-4 rounded-md bg-success/10 p-2 text-sm text-success">Berhasil disimpan.</p>
       )}
-      <p className="mb-4 text-xs text-muted-foreground">{LEGEND_WAJIB}</p>
+      <p className="mb-4 text-sm text-muted-foreground">{LEGEND_WAJIB}</p>
       {isEdit && <input type="hidden" name="id" value={initial.id} />}
       <FormSection title="Data panitia" help="Nama, kode indeks, dan unit pembina.">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -63,7 +62,7 @@ export function PanitiaForm({
           />
           <FieldError errors={state.errors} name="kodeIndeks" />
           {kodeReadOnly && (
-            <p className="text-xs text-muted-foreground">Kode indeks hanya boleh diubah oleh pengelola.</p>
+            <p className="text-sm text-muted-foreground">Kode indeks hanya boleh diubah oleh pengelola.</p>
           )}
         </FormField>
         {isEdit ? (

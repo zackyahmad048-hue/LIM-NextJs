@@ -119,6 +119,27 @@ describe('DetailDialog', () => {
     await act(async () => root.unmount())
   })
 
+  it('tanpa aksi: padding bawah sheet pakai safe-area (bukan pb-0)', async () => {
+    const { root } = await mount(true, { actions: undefined, navigation: undefined })
+    const content = document.querySelector('[data-slot="dialog-content"]') as HTMLElement
+    const tokens = content.className.split(/\s+/)
+    expect(tokens).toContain('pb-[calc(1.25rem+env(safe-area-inset-bottom))]')
+    expect(tokens).not.toContain('pb-0')
+    await act(async () => root.unmount())
+  })
+
+  it('dengan aksi: sheet mobile pb-0 agar footer sticky menempel ke tepi bawah', async () => {
+    const { root } = await mount()
+    const content = document.querySelector('[data-slot="dialog-content"]') as HTMLElement
+    const tokens = content.className.split(/\s+/)
+    expect(tokens).toContain('pb-0')
+    expect(tokens).not.toContain('pb-[calc(1.25rem+env(safe-area-inset-bottom))]')
+    // footer aksi tetap membawa safe-area sendiri
+    const footer = content.querySelector('.sticky.bottom-0') as HTMLElement
+    expect(footer.className).toContain('env(safe-area-inset-bottom)')
+    await act(async () => root.unmount())
+  })
+
   it('fokus kembali ke pemicu saat dialog ditutup', async () => {
     const { DetailDialog } = await import('./detail-dialog')
     const container = document.createElement('div')

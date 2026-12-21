@@ -14,6 +14,7 @@ import { createDelegasiDenganAkunAction } from '../actions/create-delegasi.actio
 import { KelasBagianFields, PondokFields } from './delegasi-profil-fields'
 import { AlamatBerjenjang } from './alamat-berjenjang'
 import type { ActionResult } from '@/types/api'
+import { FormAlert } from '@/components/forms/form-alert'
 
 export interface OpsiDelegasi {
   id: string
@@ -46,12 +47,7 @@ export function DelegasiAkunForm({
 
   return (
     <form action={formAction}>
-      {state.error && (
-        <p role="alert" className="mb-4 flex items-start gap-1.5 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
-          <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <span>{state.error}</span>
-        </p>
-      )}
+      {state.error ? <FormAlert message={state.error} className="mb-4 rounded-xl bg-destructive/10 p-3" /> : null}
       {hasil && <HasilSandiSekali email={hasil.email} password={hasil.temporaryPassword} judul="Akun delegasi untuk" />}
       <p className="mb-4 text-sm text-muted-foreground">{LEGEND_WAJIB}</p>
       <div className="space-y-6">

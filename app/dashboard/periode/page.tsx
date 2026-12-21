@@ -54,7 +54,7 @@ export default async function PeriodePage() {
               <div key={p.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
                 <div className="min-w-0">
                   <p className="font-medium">{p.namaPeriode}</p>
-                  <p className="text-xs text-muted-foreground">{p.tahunMulai} – {p.tahunSelesai} · aktif: {p.isActive ? 'Ya' : 'Tidak'}</p>
+                  <p className="text-sm text-muted-foreground">{p.tahunMulai} – {p.tahunSelesai} · aktif: {p.isActive ? 'Ya' : 'Tidak'}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <form action={async (fd) => { await updatePeriodeAction(fd) }} className="inline">
@@ -63,11 +63,11 @@ export default async function PeriodePage() {
                     <input name="tahunMulai" value={String(p.tahunMulai)} hidden />
                     <input name="tahunSelesai" value={String(p.tahunSelesai)} hidden />
                     <input name="isActive" value={String(p.isActive)} hidden />
-                    <button type="submit" className="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-primary hover:bg-muted">Ubah</button>
+                    <button type="submit" className="rounded-md border border-transparent bg-transparent px-2 py-1 text-sm text-primary hover:bg-muted">Ubah</button>
                   </form>
                   <form action={async (fd) => { await deletePeriodeAction(fd) }} className="inline" onSubmit={(e) => { if (!confirm('Hapus periode ini?')) e.preventDefault() }}>
                     <input name="id" value={p.id} hidden />
-                    <button type="submit" className="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-destructive hover:bg-muted">Hapus</button>
+                    <button type="submit" className="rounded-md border border-transparent bg-transparent px-2 py-1 text-sm text-destructive hover:bg-muted">Hapus</button>
                   </form>
                 </div>
               </div>

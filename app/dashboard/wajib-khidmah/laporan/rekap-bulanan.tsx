@@ -4,6 +4,7 @@ import Link from 'next/link'
 import React from 'react'
 import { fetchRekapBulanan } from '@/modules/wajib-khidmah/presentation/queries/fetch-rekap-bulanan.query'
 import type { StatusAbsensi } from '@/modules/wajib-khidmah/domain/absensi.types'
+import { ScrollHint } from '@/components/data/scroll-hint'
 
 interface RekapBulananPageProps {
   penugasanId: string
@@ -58,7 +59,7 @@ export async function RekapBulananPage({
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{rekap.totalHadir}</div>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {Math.round((rekap.totalHadir / rekap.hariEfektif) * 100)}% dari hari kerja
               </p>
             </CardContent>
@@ -70,7 +71,7 @@ export async function RekapBulananPage({
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{rekap.totalIzin + rekap.totalSick}</div>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {rekap.totalIzin} izin, {rekap.totalSick} sakit
               </p>
             </CardContent>
@@ -84,7 +85,7 @@ export async function RekapBulananPage({
               <div className="text-2xl font-bold">
                 {rekap.rataRataJamaah ? rekap.rataRataJamaah.toFixed(1) : '0'}
               </div>
-              <p className="text-xs text-muted-foreground">Orang per kegiatan</p>
+              <p className="text-sm text-muted-foreground">Orang per kegiatan</p>
             </CardContent>
           </Card>
 
@@ -95,7 +96,7 @@ export async function RekapBulananPage({
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{rekap.persentaseKehadiran.toFixed(1)}%</div>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 Dari {rekap.hariEfektif} hari
               </p>
             </CardContent>
@@ -110,40 +111,37 @@ export async function RekapBulananPage({
         </CardHeader>
         <CardContent>
           {rekap?.detailHarian && rekap.detailHarian.length > 0 ? (
-            <div className="space-y-2">
-              <div className="overflow-x-auto rounded-md border">
-                <table className="w-full min-w-[420px] text-sm">
-                  <thead className="bg-muted/50">
-                    <tr>
-                      <th className="sticky left-0 z-10 bg-muted/50 px-4 py-2 text-left">Hari</th>
-                      <th className="px-4 py-2 text-right">Status</th>
-                      <th className="px-4 py-2 text-right">Jamaah</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rekap.detailHarian.map((item) => {
-                      const tgl = new Date(item.tanggal)
-                      const hari = hariBulan[tgl.getDay()]
-                      const tanggal = `${tgl.getDate()} ${namaBulan[tgl.getMonth()]}`
-                      return (
-                        <tr key={item.tanggal.toISOString()} className="border-t">
-                          <td className="sticky left-0 z-10 bg-background px-4 py-2">{`${hari}, ${tanggal}`}</td>
-                          <td className="px-4 py-2 text-right">
-                            <span
-                              className={`px-2 py-0.5 rounded-full text-xs font-medium ${statusColors[item.status]}`}
-                            >
-                              {item.status}
-                            </span>
-                          </td>
-                          <td className="px-4 py-2 text-right">{item.jumlahJamaah ?? '-'}</td>
-                        </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-sm text-muted-foreground md:hidden">Geser ke samping untuk melihat kolom lain.</p>
-            </div>
+            <ScrollHint scrollClassName="rounded-md border">
+              <table className="w-full min-w-[420px] text-sm">
+                <thead className="bg-muted/50">
+                  <tr>
+                    <th className="sticky left-0 z-10 bg-muted/50 px-4 py-2 text-left">Hari</th>
+                    <th className="px-4 py-2 text-right">Status</th>
+                    <th className="px-4 py-2 text-right">Jamaah</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rekap.detailHarian.map((item) => {
+                    const tgl = new Date(item.tanggal)
+                    const hari = hariBulan[tgl.getDay()]
+                    const tanggal = `${tgl.getDate()} ${namaBulan[tgl.getMonth()]}`
+                    return (
+                      <tr key={item.tanggal.toISOString()} className="border-t">
+                        <td className="sticky left-0 z-10 bg-background px-4 py-2">{`${hari}, ${tanggal}`}</td>
+                        <td className="px-4 py-2 text-right">
+                          <span
+                            className={`px-2 py-0.5 rounded-full text-sm font-medium ${statusColors[item.status]}`}
+                          >
+                            {item.status}
+                          </span>
+                        </td>
+                        <td className="px-4 py-2 text-right">{item.jumlahJamaah ?? '-'}</td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </ScrollHint>
           ) : (
             <p className="text-muted-foreground text-sm">Tidak ada data detail</p>
           )}

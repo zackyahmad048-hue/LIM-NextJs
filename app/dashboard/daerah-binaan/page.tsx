@@ -32,7 +32,7 @@ export default async function DaerahBinaanPage() {
         <h2 className="font-medium">Daftar</h2>
         {rows.length === 0 ? <EmptyState title="Belum ada daerah binaan" /> : (
           <ul className="rounded-lg border divide-y text-sm">
-            {rows.map((d) => <li key={d.id} className="p-3">{d.namaLokasi} <span className="text-xs text-muted-foreground">· {d.kabupaten}, {d.provinsi} · {d.status}</span></li>)}
+            {rows.map((d) => <li key={d.id} className="p-3">{d.namaLokasi} <span className="text-sm text-muted-foreground">· {d.kabupaten}, {d.provinsi} · {d.status}</span></li>)}
           </ul>
         )}
       </section>

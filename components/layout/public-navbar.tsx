@@ -74,7 +74,7 @@ export function PublicNavbar() {
               className="rounded-md dark:brightness-0 dark:invert"
             />
             <div className="hidden flex-col sm:flex">
-              <span className="text-xs text-muted-foreground">Lembaga</span>
+              <span className="text-sm text-muted-foreground">Lembaga</span>
               <span className="text-base font-semibold tracking-tight text-primary">
                 Ittihadul Muballighin
               </span>
