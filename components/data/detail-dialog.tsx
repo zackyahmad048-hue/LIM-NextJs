@@ -72,9 +72,11 @@ export function DetailDialog({
         // supaya nama tombolnya Indonesia tanpa mengutak-atik components/ui.
         showCloseButton={false}
         className={cn(
-          // Mobile: bottom sheet penuh-lebar, tinggi dibatasi. pb-0 supaya footer
-          // sticky menempel ke tepi bawah sheet (tanpa celah gulir terlihat).
-          "top-auto bottom-0 left-0 max-h-[90dvh] max-w-none translate-x-0 translate-y-0 gap-4 overflow-y-auto rounded-t-xl rounded-b-none px-5 pt-5 pb-0 scroll-pb-28",
+          // Mobile: bottom sheet penuh-lebar, tinggi dibatasi.
+          "top-auto bottom-0 left-0 max-h-[90dvh] max-w-none translate-x-0 translate-y-0 gap-4 overflow-y-auto rounded-t-xl rounded-b-none px-5 pt-5 scroll-pb-28",
+          // pb-0 hanya bila ada footer aksi sticky (agar menempel ke tepi bawah).
+          // Tanpa aksi: beri padding bawah + safe-area supaya konten tidak mentok.
+          actions ? "pb-0" : "pb-[calc(1.25rem+env(safe-area-inset-bottom))]",
           "motion-safe:duration-200 motion-reduce:duration-0",
           // Tablet ke atas: dialog tengah.
           "sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-w-2xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:p-6 sm:scroll-pb-6",

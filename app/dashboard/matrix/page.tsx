@@ -141,7 +141,7 @@ export default async function MatrixPage() {
           <h3 className="font-medium">Setelan {judul}</h3>
           <p className="text-sm text-muted-foreground">Perubahan langsung berlaku setelah disimpan.</p>
         </div>
-        <div className="overflow-x-auto">
+        <ScrollHint>
           <table className="w-full min-w-[720px] text-sm">
             <thead className="text-left">
               <tr className="border-b">
@@ -186,8 +186,7 @@ export default async function MatrixPage() {
               })}
             </tbody>
           </table>
-        </div>
-        <p className="text-sm text-muted-foreground md:hidden">Geser ke samping untuk melihat kolom lain.</p>
+        </ScrollHint>
         <div className="flex flex-wrap gap-2">
           <button type="submit" name="intent" value="simpan" className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform duration-150 hover:bg-primary/90 active:scale-[0.97]">
             Simpan setelan
@@ -207,7 +206,7 @@ export default async function MatrixPage() {
         <form action={simpanFlowAction} className="mt-3 space-y-3">
           <input type="hidden" name="modul" value={modul} />
           <input type="hidden" name="tahap" value={tahap} />
-          <div className="overflow-x-auto">
+          <ScrollHint>
             <table className="w-full min-w-[720px] text-sm">
               <thead className="text-left">
                 <tr className="border-b">
@@ -246,7 +245,7 @@ export default async function MatrixPage() {
                 })}
               </tbody>
             </table>
-          </div>
+          </ScrollHint>
           <div className="flex flex-wrap gap-2">
             <button type="submit" name="intent" value="simpan" className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform duration-150 hover:bg-primary/90 active:scale-[0.97]">
               Simpan setelan flow
