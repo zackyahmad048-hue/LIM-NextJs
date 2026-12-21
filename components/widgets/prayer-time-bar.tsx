@@ -225,7 +225,7 @@ function ModeMini({
             whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
             className={cn(
-              'relative h-7 px-2 text-xs font-semibold tracking-wide outline-none transition-colors sm:px-2.5',
+              'relative min-h-11 px-3 text-sm font-semibold tracking-wide outline-none transition-colors sm:min-h-0 sm:h-7 sm:px-2.5',
               'before:absolute before:-inset-y-1.5 before:inset-x-0 before:content-[""]',
               'focus-visible:ring-2 focus-visible:ring-ring/50',
               diAtasPrimary
@@ -327,7 +327,7 @@ export function JadwalShalatWidget({
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-8 rounded-full text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground"
+                  className="size-11 rounded-full text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground md:size-8"
                   onClick={d.resetLokasi}
                   aria-label="Reset ke Markaz Lirboyo"
                   title="Reset ke Markaz Lirboyo"
@@ -339,7 +339,7 @@ export function JadwalShalatWidget({
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-8 rounded-full text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground"
+                className="size-11 rounded-full text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground md:size-8"
                 onClick={d.deteksi}
                 disabled={d.mendeteksi}
                 aria-label="Gunakan lokasi saya"
@@ -354,7 +354,7 @@ export function JadwalShalatWidget({
             </div>
             <div className="min-w-0 flex-1">
               <h2 className="text-sm font-bold tracking-wide uppercase">Jadwal shalat</h2>
-              <p className="mt-0.5 truncate text-xs text-primary-foreground/80" title={d.lokasi.name}>
+              <p className="mt-0.5 truncate text-sm text-primary-foreground/80" title={d.lokasi.name}>
                 {d.lokasi.name}
               </p>
             </div>
@@ -378,7 +378,7 @@ export function JadwalShalatWidget({
             )}
           </p>
           {(tanggalTampil || hijriTampil) && (
-            <p className="mt-2 text-xs leading-relaxed text-primary-foreground/85 tabular-nums" suppressHydrationWarning>
+            <p className="mt-2 text-sm leading-relaxed text-primary-foreground/85 tabular-nums" suppressHydrationWarning>
               {hari && <span className="font-semibold text-primary-foreground">{hari}</span>}
               {sisaTanggal.length > 0 && <>, {sisaTanggal.join(', ')}</>}
               {hijriTampil && (
@@ -410,7 +410,7 @@ export function JadwalShalatWidget({
                 <AlertCircle className="size-5 shrink-0 text-destructive" aria-hidden />
                 <div className="flex-1">
                   <p className="text-sm font-medium text-destructive">Gagal memuat jadwal</p>
-                  <p className="mt-1 text-xs text-muted-foreground">{d.galat}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{d.galat}</p>
                   <Button variant="outline" size="sm" className="mt-3" onClick={d.muatUlang}>
                     <RefreshCw className="mr-2 size-3" aria-hidden />
                     Coba lagi
@@ -423,7 +423,7 @@ export function JadwalShalatWidget({
           {!d.memuat && !d.galat && (
             <>
               {d.basi && (
-                <p className="mb-2 rounded-xl bg-warning/15 px-3 py-2 text-xs text-warning-foreground">
+                <p className="mb-2 rounded-xl bg-warning/15 px-3 py-2 text-sm text-warning-foreground">
                   Server jadwal sedang tidak tersedia — menampilkan data terakhir yang tersimpan.
                 </p>
               )}
@@ -449,7 +449,7 @@ export function JadwalShalatWidget({
                   )
                 })}
               </ul>
-              <p className="mt-3 px-4 text-[11px] text-muted-foreground">
+              <p className="mt-3 px-4 text-sm text-muted-foreground">
                 {d.mode === 'istiwa'
                   ? "Waktu Istiwa' (WIS) · hisab Digital Falak"
                   : 'Waktu Standar (WIB) · hisab Digital Falak'}
@@ -474,7 +474,7 @@ export function JadwalShalatWidget({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-sm font-semibold text-primary">Jadwal shalat</h2>
-          <p className="mt-0.5 truncate text-xs text-muted-foreground" title={d.lokasi.name}>
+          <p className="mt-0.5 truncate text-sm text-muted-foreground" title={d.lokasi.name}>
             {d.lokasi.name}
           </p>
         </div>
@@ -484,7 +484,7 @@ export function JadwalShalatWidget({
               type="button"
               variant="ghost"
               size="icon"
-              className="size-8"
+              className="size-11 md:size-8"
               onClick={d.resetLokasi}
               aria-label="Reset ke Markaz Lirboyo"
               title="Reset ke Markaz Lirboyo"
@@ -496,7 +496,7 @@ export function JadwalShalatWidget({
             type="button"
             variant="ghost"
             size="icon"
-            className="size-8"
+            className="size-11 md:size-8"
             onClick={d.deteksi}
             disabled={d.mendeteksi}
             aria-label="Gunakan lokasi saya"
@@ -545,7 +545,7 @@ export function JadwalShalatWidget({
           )}
         </p>
         {(tanggalTampil || hijriTampil) && (
-          <div className="mt-0.5 flex flex-col gap-0.5 text-xs text-muted-foreground tabular-nums sm:flex-row sm:items-baseline sm:gap-x-3">
+          <div className="mt-0.5 flex flex-col gap-0.5 text-sm text-muted-foreground tabular-nums sm:flex-row sm:items-baseline sm:gap-x-3">
             {tanggalTampil && (
               <span suppressHydrationWarning>{tanggalTampil}</span>
             )}
@@ -583,7 +583,7 @@ export function JadwalShalatWidget({
             <AlertCircle className="size-5 shrink-0 text-destructive" aria-hidden />
             <div className="flex-1">
               <p className="text-sm font-medium text-destructive">Gagal memuat jadwal</p>
-              <p className="mt-1 text-xs text-muted-foreground">{d.galat}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{d.galat}</p>
               <Button variant="outline" size="sm" className="mt-3" onClick={d.muatUlang}>
                 <RefreshCw className="mr-2 size-3" aria-hidden />
                 Coba lagi
@@ -597,7 +597,7 @@ export function JadwalShalatWidget({
       {!d.memuat && !d.galat && (
         <>
           {d.basi && (
-            <p className="mt-3 rounded-xl bg-warning/15 px-3 py-2 text-xs text-warning-foreground">
+            <p className="mt-3 rounded-xl bg-warning/15 px-3 py-2 text-sm text-warning-foreground">
               Server jadwal sedang tidak tersedia — menampilkan data terakhir yang tersimpan.
             </p>
           )}
@@ -637,7 +637,7 @@ export function JadwalShalatWidget({
           </ul>
 
           {!ringkas && (
-            <p className="mt-4 text-xs text-muted-foreground">
+            <p className="mt-4 text-sm text-muted-foreground">
               {d.mode === 'istiwa'
                 ? "Waktu Istiwa' (WIS) mengikuti hisab Digital Falak"
                 : 'Sumber: Digital Falak API · Hisab Digital Falak'}

@@ -53,7 +53,7 @@ export default async function DakwahKontenPage() {
           <ul className="rounded-lg border divide-y text-sm">
             {rows.map((k) => (
               <li key={k.id} className="flex items-center justify-between gap-3 p-3">
-                <span>{k.judul} <span className="text-xs text-muted-foreground">· {k.jenisKonten}</span></span>
+                <span>{k.judul} <span className="text-sm text-muted-foreground">· {k.jenisKonten}</span></span>
                 <span className="flex items-center gap-2">
                   <StatusBadge label={k.status} variant={kontenVariant[k.status] ?? 'neutral'} />
                   {k.status === 'PENDING_REVIEW' && <TransitionButton action={approveKontenAction} id={k.id} fieldName="kontenId" label="Approve" />}

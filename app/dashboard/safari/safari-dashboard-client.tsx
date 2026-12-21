@@ -152,7 +152,7 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Badge variant="secondary" className="text-xs">
+          <Badge variant="secondary" className="text-sm">
             {data.summary?.totalDelegasi ?? 0} Delegasi
           </Badge>
         </div>
@@ -207,7 +207,7 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
                     </div>
                     <div className="text-3xl font-bold text-foreground">{card.value}</div>
                     {card.description && (
-                      <p className="text-xs text-muted-foreground mt-1">{card.description}</p>
+                      <p className="text-sm text-muted-foreground mt-1">{card.description}</p>
                     )}
                   </CardHeader>
                   <CardContent className="pt-0">
@@ -259,7 +259,7 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-sm">{item.title}</p>
-                        <p className="text-xs text-muted-foreground mt-0.5">
+                        <p className="text-sm text-muted-foreground mt-0.5">
                           Status:{" "}
                           <Badge
                             variant="secondary"

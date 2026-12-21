@@ -8,6 +8,7 @@ import { updateUnitAction } from '@/modules/kepengurusan/presentation/actions/up
 import type { ActionResult } from '@/types/api'
 import type { TingkatUnit } from '@/modules/kepengurusan/domain/unit-hierarchy.rules'
 import { parentOptionsFor, type UnitOptionSource } from './unit-form-options'
+import { FormAlert } from '@/components/forms/form-alert'
 
 export interface UnitFormInitial {
   id: string
@@ -43,9 +44,7 @@ export function UnitForm({ units, initial }: { units: UnitOptionSource[]; initia
 
   return (
     <form action={formAction}>
-      {state.error && (
-        <p role="alert" className="mb-4 rounded-md bg-destructive/10 p-2 text-sm text-destructive">{state.error}</p>
-      )}
+      {state.error ? <FormAlert message={state.error} className="mb-4" /> : null}
       {state.success && (
         <p role="status" className="mb-4 rounded-md bg-success/10 p-2 text-sm text-success">Berhasil disimpan.</p>
       )}

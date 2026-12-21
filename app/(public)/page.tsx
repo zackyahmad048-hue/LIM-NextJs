@@ -43,7 +43,7 @@ async function LatestArticles() {
         return (
           <li key={article.id} className="flex h-full flex-col">
             <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_40px_-24px_oklch(0.553_0.195_38.402/0.45)] motion-reduce:hover:translate-y-0">
-              <time dateTime={tanggal.toISOString()} className="text-xs font-medium tracking-wide text-primary-text uppercase">
+              <time dateTime={tanggal.toISOString()} className="text-sm font-medium tracking-wide text-primary-text uppercase">
                 {tanggal.toLocaleDateString('id-ID', { dateStyle: 'long' })}
               </time>
               <h3 className="mt-3 flex-1 text-lg leading-snug font-semibold text-balance">

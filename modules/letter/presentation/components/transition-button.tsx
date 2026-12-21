@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react'
 import type { ActionResult } from '@/types/api'
+import { FormAlert } from '@/components/forms/form-alert'
 
 export type ActionFn = (formData: FormData) => Promise<ActionResult<unknown>>
 
@@ -15,7 +16,7 @@ export function TransitionButton({ action, letterId, label, className }: { actio
           {pending ? 'Memproses…' : label}
         </button>
       </form>
-      {state.error && <p role="alert" className="text-xs text-destructive">{state.error}</p>}
+      {state.error ? <FormAlert message={state.error} /> : null}
     </span>
   )
 }

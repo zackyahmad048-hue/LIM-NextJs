@@ -43,7 +43,7 @@ export function StatusDistributionChart({
   if (data.length === 0 || data.every(d => d.value === 0)) {
     return (
       <div className={cn('flex items-center justify-center h-48', className)}>
-        <p className="text-xs text-muted-foreground">Tidak ada data distribusi</p>
+        <p className="text-sm text-muted-foreground">Tidak ada data distribusi</p>
       </div>
     )
   }

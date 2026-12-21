@@ -69,7 +69,7 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
                 panel.scrollIntoView({ behavior: "smooth" });
               }
             }}
-            className="text-xs text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary"
+            className="text-sm text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary"
           >
             Buka Kotak Tugas
           </motion.a>
@@ -104,7 +104,7 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
                 </div>
                 <div className="mt-1 flex items-center gap-2">
                   <StatusBadge label={row.status} variant={taskStatusVariant(row.status)} />
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-sm text-muted-foreground">
                     {taskModuleLabels[row.module]}
                   </span>
                 </div>

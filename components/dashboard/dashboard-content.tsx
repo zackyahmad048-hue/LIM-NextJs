@@ -147,7 +147,7 @@ export function DashboardContent({
         hijriLabel={hijriLabel}
       />
 
-      <p className="text-xs text-muted-foreground">Diperbarui pukul {refreshedAt} WIB</p>
+      <p className="text-sm text-muted-foreground">Diperbarui pukul {refreshedAt} WIB</p>
 
       {taskQueue && <TaskQueuePanel rows={taskQueue} />}
 

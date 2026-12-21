@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { FormAlert } from '@/components/forms/form-alert'
 import { PageHeader } from '@/components/layout/page-header'
 import { runCrossCheckAction } from '@/modules/wajib-khidmah/presentation/actions/submit-laporan.action'
 
@@ -51,7 +52,7 @@ export default function CrossCheckPage() {
             <p className="text-muted-foreground">Selisih hari: {result.data?.summary.selisihHari} · Selisih jamaah: {result.data?.summary.selisihJamaah}</p>
           </div>
         ) : (
-          <p role="alert" className="text-sm text-destructive">{result.error}</p>
+          <FormAlert message={result.error} />
         )
       )}
     </div>

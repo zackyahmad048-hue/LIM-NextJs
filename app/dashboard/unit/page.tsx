@@ -81,11 +81,11 @@ export default async function UnitPage({
                 <div key={u.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
                   <div className="min-w-0">
                     <p className="font-medium">{u.namaUnit}</p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       kode: {u.levelCode} · tingkat: {u.tingkat ?? '—'}
                       {u.wilayah ? ` · ${u.wilayah}` : ''}
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       induk: {parent ? `${parent.namaUnit} (${parent.levelCode})` : '—'}
                     </p>
                   </div>
@@ -93,7 +93,7 @@ export default async function UnitPage({
                     {ownerOnly && (
                       <Link
                         href={`/dashboard/unit?edit=${u.id}`}
-                        className="rounded-md px-2 py-1 text-xs text-primary hover:bg-muted"
+                        className="rounded-md px-2 py-1 text-sm text-primary hover:bg-muted"
                       >
                         Ubah
                       </Link>
@@ -103,7 +103,7 @@ export default async function UnitPage({
                         action={deleteUnitAction}
                         label="Hapus"
                         confirmMessage="Hapus unit ini?"
-                        buttonClassName="rounded-md border border-transparent bg-transparent px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50"
+                        buttonClassName="rounded-md border border-transparent bg-transparent px-2 py-1 text-sm text-destructive hover:bg-muted disabled:opacity-50"
                         fields={{ id: u.id }}
                       />
                     )}

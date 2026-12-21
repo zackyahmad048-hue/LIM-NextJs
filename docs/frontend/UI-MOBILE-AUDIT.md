@@ -41,7 +41,7 @@ Catatan: `components/ui/input` sudah `text-base` (16px) di mobile — benar untu
 | 10 | Dialog detail jurnal | Baris aksi (Perbaiki + input alasan + Hapus) berdesakan; "Hapus" (destruktif) bersebelahan dengan aksi utama | `flex-wrap` satu baris, input alasan ikut sebaris | aksi bertumpuk penuh-lebar; destruktif dipisah — **selesai PR-E E2** (DetailDialog aksi vertikal; Jurnal/Laporan: utama penuh-lebar atas, hapus terpisah bawah + label alasan + FormAlert) |
 | 11 | Dialog detail jurnal & laporan | Footer aksi menutupi isi; tidak ada ruang aman bawah | footer `sticky bottom-0` tanpa `safe-area-inset-bottom` | tambah safe-area + `scroll-padding-bottom` — **selesai PR-E E2** (footer sticky + `pb safe-area-inset-bottom` + `scroll-pb`) |
 | 12 | Dialog detail jurnal & laporan | Label meta 12px | `dt` pakai `text-xs` | naikkan ke 14px — **selesai PR-E E2** (label meta `text-sm`) |
-| 13 | Semua halaman | Teks 12px dipakai untuk label, badge, keterangan tabel | `text-xs` jadi default "kecil" | naikkan ke 14px sesuai standar — **sebagian PR-E E2** (disapu pada berkas yang disentuh PR ini; lihat hitung sisa di bawah) |
+| 13 | Semua halaman | Teks 12px dipakai untuk label, badge, keterangan tabel | `text-xs` jadi default "kecil" | naikkan ke 14px sesuai standar — **selesai PR sapu-bersih** (lihat bagian sweep) |
 | 14 | Semua halaman beranda (360 & 390) | Konten mulai ±60px dari kiri sementara kanan ±15px — kolom tombol hamburger ikut memakan lebar konten | header beranda menaruh hamburger di dalam baris konten, bukan di bar navigasi sendiri | top bar tipis khusus mobile (hamburger + judul halaman), konten dengan padding kiri = kanan 16px — **selesai PR-C (#116)** |
 
 ## Pemetaan ke PR berikutnya
@@ -90,4 +90,22 @@ Catatan: `ReuiDataTable` kini mendukung meta `mobileLabel/mobileRole/mobileHidde
 - `FormAlert` bersama (`components/forms/form-alert.tsx`, ikon AlertCircle) dipakai ActionForm, jurnal-form, laporan-form, jurnal/laporan delete actions.
 - `StickyActionBar` tidak lagi pakai `-mx-4` (mencegah meluber/overflow horizontal) — berlaku juga ke form laporan.
 
-Sapu bersih `text-xs`/`text-[10-11px]` (grep `app/ modules/ components/`): **111 (main) → 105 (PR ini)**. Sisa di luar berkas yang disentuh PR ini dijadwalkan terpisah.
+Sapu bersih `text-xs`/`text-[10-13px]` (grep sumber non-test, excl `components/ui/*` & `components/reui/*`): **sebelum sweep 85 baris `text-xs` (35 berkas) + 9 baris `text-[10-13px]` = 94** → **sesudah 3 baris (3 pengecualian yang diizinkan)**. Nol sisa di luar pengecualian.
+
+## PR sapu-bersih UI mobile — selesai
+
+Lingkup: presentasi saja (tanpa migrasi/logika/query/hak akses/nama field/dependensi baru). Branch `feat/ui-mobile-cleanup-sweep` dari `main` (setelah #122 merge).
+
+- **Tipografi (temuan 13) — sebelum/sesudah (sumber non-test, excl `components/ui/*` & `components/reui/*`):**
+  - Sebelum: **85** baris `text-xs` di **35** berkas + **9** baris `text-[10-13px]` = **94**.
+  - Sesudah: **3** baris total (semua pengecualian yang diizinkan, masing-masing diberi komentar `Pengecualian UI-MOBILE-STANDAR`). **0** sisa di luar pengecualian.
+  - Pengecualian (daftar lengkap, 3 baris):
+    1. `components/layout/public-footer.tsx:42` — teks hak cipta footer publik (`text-xs`).
+    2. `app/dashboard/matrix/page.tsx:281` — badge angka hitungan tab (`text-[11px]`).
+    3. `components/dashboard/owner-dashboard-overview.tsx:283` — badge angka urutan langkah (`text-[11px]`).
+  - Tidak ada pengecualian kategori lain. Label micro kalender Falak (hijriah/pasaran) dinaikkan ke `text-sm` + layout dirapikan (angka utama `text-xl sm:text-2xl`, `truncate`, tanpa `tracking-wide`).
+- **Target sentuh kontrol interaktif kecil (di luar ui/reui):** 9 kontrol diubah ke `min-h-11`/`size-11` di <md (ukuran lama dipertahankan di `md:`): Falak 3 tombol ikon, prayer-time-widget 2, prayer-time-bar 4 (toggle kota + ikon lokasi). Dekoratif (tidak interaktif, dibiarkan): `app/dashboard/loading.tsx` skeleton, `components/motion/verified-mark.tsx` ikon, ikon panah kartu publik. `DetailDialog` sudah patuh (mobile 44px).
+- **Footer dialog (DetailDialog):** celah gulir di bawah footer sticky diperbaiki dengan `pb-0` pada sheet mobile + menghapus `-mb-5` footer (footer sticky menempel ke tepi bawah). Perilaku buka/tutup/navigasi tidak berubah.
+- **Tabel matriks (indikator gulir):** `ScrollHint` bersama (`components/data/scroll-hint.tsx`) dipakai di `app/dashboard/matrix/page.tsx` dan `app/dashboard/wajib-khidmah/laporan/rekap-bulanan.tsx`; bayangan tepi kanan + petunjuk "Geser ke samping →" (mobile) hilang saat mentok/tidak meluber. `ResizeObserver`+scroll pasif, tanpa JS berat; `motion-reduce:transition-none`.
+- **Rapikan kecil:** tidak ada `scopedWhere`/`DataTable` lama. Banner error manual yang jelas dikonversi ke `FormAlert` (form/bilah aksi/auth/cross-check/permohonan-publik). `form-field`/`action-form` field-error list & `ErrorState` generik dibiarkan (bukan banner form manual).
+- **Tes ditambah:** `components/data/scroll-hint.test.tsx` (tampil/hilang/mentok), `components/data/ui-mobile-sweep.test.ts` (kontrak: tanpa `text-xs` tersisa pada berkas tersentuh kecuali footer, hanya 2 `text-[11px]` badge, kontrol interaktif punya `size-11`/`min-h-11`).

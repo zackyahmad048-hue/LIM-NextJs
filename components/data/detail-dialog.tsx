@@ -72,8 +72,9 @@ export function DetailDialog({
         // supaya nama tombolnya Indonesia tanpa mengutak-atik components/ui.
         showCloseButton={false}
         className={cn(
-          // Mobile: bottom sheet penuh-lebar, tinggi dibatasi.
-          "top-auto bottom-0 left-0 max-h-[90dvh] max-w-none translate-x-0 translate-y-0 gap-4 overflow-y-auto rounded-t-xl rounded-b-none p-5 scroll-pb-28",
+          // Mobile: bottom sheet penuh-lebar, tinggi dibatasi. pb-0 supaya footer
+          // sticky menempel ke tepi bawah sheet (tanpa celah gulir terlihat).
+          "top-auto bottom-0 left-0 max-h-[90dvh] max-w-none translate-x-0 translate-y-0 gap-4 overflow-y-auto rounded-t-xl rounded-b-none px-5 pt-5 pb-0 scroll-pb-28",
           "motion-safe:duration-200 motion-reduce:duration-0",
           // Tablet ke atas: dialog tengah.
           "sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-w-2xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:p-6 sm:scroll-pb-6",
@@ -165,7 +166,7 @@ export function DetailDialog({
           // tanpa menggulir sampai ujung isi; di layar lebar kembali mengalir.
           // Mobile: rapat (target footer tertutup <= 25% tinggi layar 640px);
           // layar lebar kembali ke ritme spasi standar.
-          <div className="sticky bottom-0 -mx-5 -mb-5 border-t bg-popover px-5 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:mb-0 sm:bg-transparent sm:px-0 sm:pt-4 sm:pb-0">
+          <div className="sticky bottom-0 -mx-5 border-t bg-popover px-5 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:mb-0 sm:bg-transparent sm:px-0 sm:pt-4 sm:pb-0">
             <div className="flex flex-col gap-2 sm:gap-3">{actions}</div>
           </div>
         ) : null}

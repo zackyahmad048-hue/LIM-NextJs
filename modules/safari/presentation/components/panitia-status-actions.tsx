@@ -4,6 +4,7 @@ import { useActionState } from 'react'
 import { deactivatePanitiaSafariDaerahAction } from '@/modules/safari/presentation/actions/deactivate-panitia-safari-daerah.action'
 import { restorePanitiaSafariDaerahAction } from '@/modules/safari/presentation/actions/restore-panitia-safari-daerah.action'
 import type { ActionResult } from '@/types/api'
+import { FormAlert } from '@/components/forms/form-alert'
 
 export function PanitiaStatusActions({
   panitiaId,
@@ -37,16 +38,14 @@ export function PanitiaStatusActions({
           disabled={pending}
           className={
             isActive
-              ? 'rounded-md px-2 py-1 text-xs text-destructive hover:bg-muted disabled:opacity-50'
-              : 'rounded-md px-2 py-1 text-xs text-primary hover:bg-muted disabled:opacity-50'
+              ? 'rounded-md px-2 py-1 text-sm text-destructive hover:bg-muted disabled:opacity-50'
+              : 'rounded-md px-2 py-1 text-sm text-primary hover:bg-muted disabled:opacity-50'
           }
         >
           {pending ? 'Menyimpan…' : isActive ? 'Nonaktifkan' : 'Pulihkan'}
         </button>
       </form>
-      {state.error && (
-        <span role="alert" className="text-xs font-medium text-destructive">{state.error}</span>
-      )}
+      {state.error ? <FormAlert message={state.error} /> : null}
     </span>
   )
 }

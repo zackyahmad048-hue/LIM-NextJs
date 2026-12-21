@@ -236,7 +236,7 @@ export function FalakClient() {
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="h-7 w-7"
+                  className="size-11 md:size-7"
                   onClick={handleResetLocation}
                   aria-label="Reset ke Markaz Lirboyo"
                   title="Reset ke Markaz Lirboyo"
@@ -284,7 +284,7 @@ export function FalakClient() {
               <AlertCircle className="h-5 w-5 shrink-0 text-destructive" />
               <div className="flex-1">
                 <p className="text-sm font-medium text-destructive">Gagal memuat jadwal</p>
-                <p className="text-xs text-muted-foreground">{error}</p>
+                <p className="text-sm text-muted-foreground">{error}</p>
               </div>
               <Button
                 variant="outline"
@@ -301,7 +301,7 @@ export function FalakClient() {
           )}
 
           {stale && (
-            <p className="mb-4 rounded-md bg-warning/10 px-3 py-2 text-center text-xs text-warning-foreground">
+            <p className="mb-4 rounded-md bg-warning/10 px-3 py-2 text-center text-sm text-warning-foreground">
               API sedang tidak tersedia — menampilkan data terakhir yang tersimpan.
             </p>
           )}
@@ -333,7 +333,7 @@ export function FalakClient() {
                   key={shalat}
                   className="flex flex-col items-center justify-center rounded-lg border bg-card p-5 text-center"
                 >
-                  <span className="text-xs font-medium text-muted-foreground">{shalat}</span>
+                  <span className="text-sm font-medium text-muted-foreground">{shalat}</span>
                   <span className="mt-2 text-2xl font-semibold text-foreground tabular-nums">{jam}</span>
                 </div>
               ))}
@@ -356,7 +356,7 @@ export function FalakClient() {
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-8"
+                  className="size-11 md:size-8"
                   onClick={() => pindahBulan(-1)}
                   aria-label="Bulan sebelumnya"
                 >
@@ -366,13 +366,13 @@ export function FalakClient() {
                   <h2 className="truncate text-lg font-semibold text-foreground" aria-live="polite">
                     {NAMA_BULAN[infoBulan.bulan]} {infoBulan.tahun}
                   </h2>
-                  <p className="truncate text-xs text-muted-foreground">{subJudul}</p>
+                  <p className="truncate text-sm text-muted-foreground">{subJudul}</p>
                 </div>
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-8"
+                  className="size-11 md:size-8"
                   onClick={() => pindahBulan(1)}
                   aria-label="Bulan berikutnya"
                 >
@@ -390,7 +390,7 @@ export function FalakClient() {
                       onClick={() => setMode(pilihan)}
                       aria-pressed={mode === pilihan}
                       className={cn(
-                        "flex-1 rounded-sm px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:flex-none",
+                        "flex-1 rounded-sm px-2.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:flex-none",
                         mode === pilihan
                           ? "bg-card text-foreground shadow-sm"
                           : "text-muted-foreground",
@@ -416,7 +416,7 @@ export function FalakClient() {
                       <div
                         key={nama}
                         className={cn(
-                          "border-r border-primary/30 px-1 py-2 text-center text-[11px] font-medium last:border-r-0 sm:text-xs",
+                          "border-r border-primary/30 px-1 py-2 text-center text-sm font-medium last:border-r-0",
                           i === HARI_JUMAT ? "text-success" : "text-muted-foreground",
                         )}
                       >
@@ -432,19 +432,19 @@ export function FalakClient() {
                       const isiSel = (
                         <>
                           <span className={cn(
-                            "absolute left-1.5 top-1 text-[10px]",
+                            "absolute left-1 top-1 text-sm leading-none",
                             dipilih ? "text-primary-foreground/80" : "text-muted-foreground",
                           )}>
                             {sel.hijri}
                           </span>
                           <span className={cn(
-                            "text-2xl font-bold tabular-nums",
+                            "text-xl font-bold tabular-nums sm:text-2xl",
                             jumat && sel.dalamBulan && !dipilih && "text-success",
                           )}>
                             {sel.tanggal.getDate()}
                           </span>
                           <span className={cn(
-                            "mt-1 text-[10px] uppercase tracking-wide",
+                            "mt-1 max-w-full truncate px-0.5 text-sm leading-none uppercase",
                             dipilih ? "text-primary-foreground/85" : "text-muted-foreground",
                           )}>
                             {sel.pasaran}
@@ -490,7 +490,7 @@ export function FalakClient() {
                 </motion.div>
               </AnimatePresence>
 
-              <p className="mt-3 text-xs text-muted-foreground">
+              <p className="mt-3 text-sm text-muted-foreground">
                 Angka kecil = tanggal Hijri · Pasaran mengikuti kalender Jawa · Waktu dari Digital Falak
                 {jawaDipilih &&
                   ` · Jawa: ${jawaDipilih.tanggal} ${jawaDipilih.bulan} ${jawaDipilih.tahun} ${jawaDipilih.namaTahun}`}

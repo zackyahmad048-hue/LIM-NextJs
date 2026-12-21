@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { PageHeader } from '@/components/layout/page-header'
 import { Switch } from '@/components/ui/switch'
+import { ScrollHint } from '@/components/data/scroll-hint'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { getSession } from '@/lib/auth'
 import { formatRoleLabel } from '@/components/layout/nav-config'
@@ -277,6 +278,7 @@ export default async function MatrixPage() {
           {BAGIAN.map((bagian) => (
             <TabsTrigger key={bagian.slug} value={bagian.slug}>
               {bagian.judul}
+              {/* Pengecualian UI-MOBILE-STANDAR: badge angka hitungan (kecil, bukan teks baca). */}
               <span className="ml-1.5 rounded-full bg-muted px-1.5 text-[11px] text-zinc-600 tabular-nums dark:text-zinc-300">{bagian.baris.length}</span>
             </TabsTrigger>
           ))}
@@ -288,8 +290,8 @@ export default async function MatrixPage() {
 
             <details className="mt-5">
               <summary className="cursor-pointer text-sm text-muted-foreground">Rincian sumber daya dari kode</summary>
-              <div className="mt-3 space-y-2">
-              <div className="overflow-x-auto rounded-lg border">
+              <div className="mt-3">
+              <ScrollHint scrollClassName="rounded-lg border">
                 <table className="w-full text-sm">
                   <thead className="bg-muted/50 text-left">
                     <tr>
@@ -306,7 +308,7 @@ export default async function MatrixPage() {
                       <tr key={baris.sumber} className="border-t">
                         <td className="sticky left-0 z-10 min-w-52 bg-card p-3">
                           <span className="font-medium">{baris.sumber}</span>
-                          <span className="mt-0.5 block text-xs text-zinc-500 dark:text-zinc-400">
+                          <span className="mt-0.5 block text-sm text-zinc-500 dark:text-zinc-400">
                             {baris.actions.map((aksi) => LABEL_AKSI[aksi]).join(' · ')}
                           </span>
                         </td>
@@ -320,7 +322,7 @@ export default async function MatrixPage() {
                                   disabled
                                   aria-label={`${formatRoleLabel(role)} ${boleh ? 'boleh' : 'tidak boleh'} ${baris.sumber}`}
                                 />
-                                {boleh && <span className="text-[11px] text-muted-foreground">{cakupanSel(baris, role)}</span>}
+                                {boleh && <span className="text-sm text-muted-foreground">{cakupanSel(baris, role)}</span>}
                               </span>
                             </td>
                           )
@@ -329,8 +331,7 @@ export default async function MatrixPage() {
                     ))}
                   </tbody>
                 </table>
-              </div>
-              <p className="text-sm text-muted-foreground md:hidden">Geser ke samping untuk melihat kolom lain.</p>
+              </ScrollHint>
               </div>
             </details>
           </TabsContent>

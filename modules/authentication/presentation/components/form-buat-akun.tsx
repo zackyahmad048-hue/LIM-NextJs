@@ -2,6 +2,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import { FormAlert } from '@/components/forms/form-alert'
 import { FormField } from '@/components/forms/form-field'
 import { LEGEND_WAJIB } from '@/components/forms/form-section'
 import { NativeSelect } from '@/components/forms/native-select'
@@ -46,11 +47,7 @@ export function FormBuatAkun({ peran }: { peran: OpsiPeran[] }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      {hasil?.error && (
-        <p role="alert" className="rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
-          {hasil.error}
-        </p>
-      )}
+      {hasil?.error ? <FormAlert message={hasil.error} className="rounded-xl bg-destructive/10 p-3" /> : null}
       {hasil?.errors && Object.keys(hasil.errors).length > 0 && (
         <ul role="alert" className="list-disc space-y-1 rounded-xl bg-destructive/10 p-3 pl-7 text-sm text-destructive">
           {Object.values(hasil.errors).flat().map((msg, i) => (

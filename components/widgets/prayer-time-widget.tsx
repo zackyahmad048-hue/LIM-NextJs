@@ -168,7 +168,7 @@ export function PrayerTimeWidget() {
         <div className="flex min-w-0 items-center gap-2">
           <MapPin className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
           <span
-            className="truncate text-xs font-medium text-muted-foreground"
+            className="truncate text-sm font-medium text-muted-foreground"
             title={location.name}
           >
             {location.name}
@@ -180,7 +180,7 @@ export function PrayerTimeWidget() {
               type="button"
               variant="ghost"
               size="icon"
-              className="h-7 w-7"
+              className="size-11 md:size-7"
               onClick={handleResetLocation}
               aria-label="Reset ke Markaz Lirboyo"
               title="Reset ke Markaz Lirboyo"
@@ -192,7 +192,7 @@ export function PrayerTimeWidget() {
             type="button"
             variant="ghost"
             size="icon"
-            className="h-7 w-7"
+            className="size-11 md:size-7"
             onClick={handleDetectLocation}
             disabled={isDetectingLocation}
             aria-label="Deteksi lokasi saya"
@@ -230,7 +230,7 @@ export function PrayerTimeWidget() {
               <p className="text-sm font-medium text-destructive">
                 Gagal memuat jadwal
               </p>
-              <p className="mt-1 text-xs text-muted-foreground">{error}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{error}</p>
               <Button
                 variant="outline"
                 size="sm"
@@ -249,7 +249,7 @@ export function PrayerTimeWidget() {
       {!loading && !error && (
         <>
           {stale && (
-            <p className="mt-3 rounded-2xl bg-warning/15 px-3 py-2 text-xs text-warning-foreground">
+            <p className="mt-3 rounded-2xl bg-warning/15 px-3 py-2 text-sm text-warning-foreground">
               API sedang tidak tersedia — menampilkan data terakhir yang
               tersimpan.
             </p>
@@ -276,7 +276,7 @@ export function PrayerTimeWidget() {
                   <span className="flex items-baseline gap-2">
                     <span className="text-foreground">{item.name}</span>
                     {giliran && (
-                      <span className="text-xs font-normal text-muted-foreground">
+                      <span className="text-sm font-normal text-muted-foreground">
                         berikutnya
                       </span>
                     )}
@@ -289,7 +289,7 @@ export function PrayerTimeWidget() {
             })}
           </ul>
 
-          <p className="mt-4 text-xs text-muted-foreground">
+          <p className="mt-4 text-sm text-muted-foreground">
             {mode === "istiwa"
               ? "Waktu Istiwa' (WIs) sesuai hisab Digital Falak"
               : "Sumber: Digital Falak API • Hisab Digital Falak"}

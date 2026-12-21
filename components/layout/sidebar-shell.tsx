@@ -218,7 +218,7 @@ export function SidebarShell({
 
         {/* Mobile hamburger for small screens (hidden on md+) */}
         <div className="flex items-center justify-between px-3 pt-3 pb-2 md:hidden">
-          <span className="text-xs font-medium tracking-tight text-muted-foreground uppercase">
+          <span className="text-sm font-medium tracking-tight text-muted-foreground uppercase">
             Menu
           </span>
         </div>
@@ -266,7 +266,7 @@ export function SidebarShell({
               {role && (
                 <Badge
                   variant="secondary"
-                  className="mt-0.5 w-fit bg-sidebar-primary/20 text-sidebar-primary text-xs"
+                  className="mt-0.5 w-fit bg-sidebar-primary/20 text-sidebar-primary text-sm"
                 >
                   {formatRoleLabel(role)}
                 </Badge>

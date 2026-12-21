@@ -29,7 +29,7 @@ export default async function CmsKategoriPage() {
         <h2 className="font-medium">Daftar Kategori</h2>
         {categories.length === 0 ? <EmptyState title="Belum ada kategori" /> : (
           <ul className="rounded-lg border divide-y text-sm">
-            {categories.map((c) => <li key={c.id} className="flex justify-between p-3"><span>{c.nama}</span><span className="font-mono text-xs text-muted-foreground">{c.slug} · urutan {c.urutan}</span></li>)}
+            {categories.map((c) => <li key={c.id} className="flex justify-between p-3"><span>{c.nama}</span><span className="font-mono text-sm text-muted-foreground">{c.slug} · urutan {c.urutan}</span></li>)}
           </ul>
         )}
       </section>

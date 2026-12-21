@@ -343,7 +343,7 @@ export function SidebarNav({
             aria-expanded={!isCollapsed}
             aria-controls={panelId}
             className={cn(
-              "relative flex items-center justify-between gap-2 rounded-md px-3 pb-1 pr-8 text-left text-xs font-medium tracking-wide text-muted-foreground uppercase outline-none transition-colors hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
+              "relative flex items-center justify-between gap-2 rounded-md px-3 pb-1 pr-8 text-left text-sm font-medium tracking-wide text-muted-foreground uppercase outline-none transition-colors hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
               // Rail desktop: label grup tetap rapat seperti sebelumnya.
               isRail ? "min-h-0" : "min-h-11",
               isRail && "lg:block",

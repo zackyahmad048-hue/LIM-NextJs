@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useId, useState } from 'react'
-import { AlertCircle, Loader2 } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
+import { FormAlert } from '@/components/forms/form-alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/forms/native-select'
@@ -150,12 +151,7 @@ export function AlamatBerjenjang({
           Memuat daftar wilayah…
         </p>
       )}
-      {pesan && (
-        <p role="alert" className="flex items-start gap-1.5 text-sm text-destructive">
-          <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <span>{pesan}</span>
-        </p>
-      )}
+      {pesan ? <FormAlert message={pesan} /> : null}
 
       {mode === 'pilih' && (
         <div className="grid gap-4 md:grid-cols-2">

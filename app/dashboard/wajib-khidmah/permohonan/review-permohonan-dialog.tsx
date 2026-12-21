@@ -67,7 +67,7 @@ export function ReviewPermohonanDialog({ permohonanId, namaLembaga }: Props) {
             onChange={(event) => setEmail(event.target.value)}
             placeholder="lembaga@contoh.or.id"
           />
-          <p className="text-xs text-muted-foreground">Akun dibuat saat disetujui; tautan reset password dikirim ke email ini.</p>
+          <p className="text-sm text-muted-foreground">Akun dibuat saat disetujui; tautan reset password dikirim ke email ini.</p>
         </div>
 
         <div className="space-y-2">

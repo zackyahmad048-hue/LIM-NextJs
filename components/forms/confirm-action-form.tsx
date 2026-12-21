@@ -1,7 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
-import { AlertCircle } from 'lucide-react'
+import { FormAlert } from '@/components/forms/form-alert'
 import type { ActionResult } from '@/types/api'
 
 export type ConfirmActionFn = (formData: FormData) => Promise<ActionResult<unknown>>
@@ -50,12 +50,7 @@ export function ConfirmActionForm({
           {pending ? 'Menyimpan…' : label}
         </button>
       </form>
-      {state.error && (
-        <span role="alert" className="flex items-start gap-1.5 text-sm font-medium text-destructive">
-          <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <span>{state.error}</span>
-        </span>
-      )}
+      {state.error ? <FormAlert message={state.error} /> : null}
     </span>
   )
 }

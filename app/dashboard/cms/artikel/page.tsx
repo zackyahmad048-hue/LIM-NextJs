@@ -44,7 +44,7 @@ export default async function CmsArtikelPage() {
         <h2 className="font-medium">Daftar Artikel</h2>
         {articles.length === 0 ? <EmptyState title="Belum ada artikel" /> : (
           <ul className="rounded-lg border divide-y text-sm">
-            {articles.map((a) => <li key={a.id} className="flex items-center justify-between p-3"><span>{a.title}</span><span className="text-xs text-muted-foreground">{a.status}</span></li>)}
+            {articles.map((a) => <li key={a.id} className="flex items-center justify-between p-3"><span>{a.title}</span><span className="text-sm text-muted-foreground">{a.status}</span></li>)}
           </ul>
         )}
       </section>

@@ -7,6 +7,7 @@ import { Separator } from '@/components/ui/separator'
 import { FieldError } from '@/components/forms/action-form'
 import { createLaporanSidakAction } from '../actions/create-laporan-sidak.action'
 import type { ActionResult } from '@/types/api'
+import { FormAlert } from '@/components/forms/form-alert'
 
 const inputClass = 'w-full rounded-md border bg-transparent px-3 py-2'
 
@@ -22,13 +23,11 @@ export function SidakForm({
 
   return (
     <form action={formAction}>
-      {state.error && (
-        <p role="alert" className="mb-4 rounded-md bg-destructive/10 p-2 text-sm text-destructive">{state.error}</p>
-      )}
+      {state.error ? <FormAlert message={state.error} className="mb-4" /> : null}
       {state.success && (
         <p role="status" className="mb-4 rounded-md bg-success/10 p-2 text-sm text-success">Berhasil disimpan.</p>
       )}
-      <p className="mb-4 text-xs text-muted-foreground">{LEGEND_WAJIB}</p>
+      <p className="mb-4 text-sm text-muted-foreground">{LEGEND_WAJIB}</p>
       <div className="space-y-6">
       <FormSection title="Sidak" help="Delegasi mana dan tanggal kapan diperiksa.">
       <div className="grid gap-4 sm:grid-cols-2">
