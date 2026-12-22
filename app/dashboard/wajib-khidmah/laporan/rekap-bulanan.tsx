@@ -53,35 +53,32 @@ export async function RekapBulananPage({
     }
   }) ?? []
 
-  const columns: ColumnDef<DataGridFeatures, DetailRow>[] = React.useMemo(
-    () => [
-      {
-        accessorKey: 'hariTanggal',
-        header: 'Hari',
-        cell: ({ row }) => (
-          <span className="whitespace-nowrap">{`${row.original.hari}, ${row.original.tanggal}`}</span>
-        ),
-        meta: { mobileRole: 'title' as const } satisfies MobileColumnMeta,
-      },
-      {
-        accessorKey: 'status',
-        header: 'Status',
-        cell: ({ row }) => (
-          <span className={`px-2 py-0.5 rounded-full text-sm font-medium ${statusColors[row.original.status]}`}>
-            {row.original.status}
-          </span>
-        ),
-        meta: { mobileHidden: false } satisfies MobileColumnMeta,
-      },
-      {
-        accessorKey: 'jumlahJamaah',
-        header: 'Jamaah',
-        cell: ({ row }) => <span className="text-right">{row.original.jumlahJamaah ?? '-'}</span>,
-        meta: { mobileHidden: false } satisfies MobileColumnMeta,
-      },
-    ],
-    [statusColors]
-  )
+  const columns: ColumnDef<DataGridFeatures, DetailRow>[] = [
+    {
+      accessorKey: 'hariTanggal',
+      header: 'Hari',
+      cell: ({ row }) => (
+        <span className="whitespace-nowrap">{`${row.original.hari}, ${row.original.tanggal}`}</span>
+      ),
+      meta: { mobileRole: 'title' as const } satisfies MobileColumnMeta,
+    },
+    {
+      accessorKey: 'status',
+      header: 'Status',
+      cell: ({ row }) => (
+        <span className={`px-2 py-0.5 rounded-full text-sm font-medium ${statusColors[row.original.status]}`}>
+          {row.original.status}
+        </span>
+      ),
+      meta: { mobileHidden: false } satisfies MobileColumnMeta,
+    },
+    {
+      accessorKey: 'jumlahJamaah',
+      header: 'Jamaah',
+      cell: ({ row }) => <span className="text-right">{row.original.jumlahJamaah ?? '-'}</span>,
+      meta: { mobileHidden: false } satisfies MobileColumnMeta,
+    },
+  ]
 
   return (
     <div className="space-y-6">
