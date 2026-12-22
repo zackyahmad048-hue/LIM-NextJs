@@ -300,7 +300,7 @@ export function OwnerDashboardOverview({
                           </Badge>
                         </span>
                       </span>
-                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100" />
                     </Link>
                   ) : (
                     <span className="h-px flex-1 bg-border/70" />

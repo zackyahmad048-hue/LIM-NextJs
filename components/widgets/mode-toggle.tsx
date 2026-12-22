@@ -3,6 +3,7 @@
 import { useId } from 'react'
 import { motion } from 'motion/react'
 import { cn } from '@/lib/utils'
+import { MOTION } from '@/components/motion/motion-tokens'
 
 export type ModeWaktu = 'standar' | 'istiwa'
 
@@ -11,7 +12,7 @@ const pilihan: ReadonlyArray<{ nilai: ModeWaktu; label: string }> = [
   { nilai: 'istiwa', label: "Waktu Istiwa'" },
 ]
 
-// Pilihan waktu standar / istiwa'. Latar pilihan aktif bergeser ke tombol yang dipilih (200ms).
+// Pilihan waktu standar / istiwa'. Latar pilihan aktif bergeser ke tombol yang dipilih (180ms).
 export function ModeToggle({
   value,
   onChange,
@@ -42,7 +43,7 @@ export function ModeToggle({
                 layoutId={`mode-${id}`}
                 aria-hidden
                 className="absolute inset-0 rounded-full bg-background shadow-sm"
-                transition={{ duration: 0.2, ease: 'easeOut' }}
+                transition={{ duration: MOTION.interactionDuration, ease: MOTION.ease }}
               />
             )}
             <span className="relative">{item.label}</span>

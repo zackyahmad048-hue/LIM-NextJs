@@ -7,6 +7,7 @@ import { createPeriodeAction } from '@/modules/kepengurusan/presentation/actions
 import { updatePeriodeAction } from '@/modules/kepengurusan/presentation/actions/update-periode.action'
 import { deletePeriodeAction } from '@/modules/kepengurusan/presentation/actions/delete-periode.action'
 import { listPeriode } from '@/modules/kepengurusan/application/periode'
+import { DeletePeriodeForm } from './periode-actions'
 import { PrismaPeriodeRepository } from '@/modules/kepengurusan/infrastructure/prisma-periode.repository'
 
 export const instant = false
@@ -57,18 +58,18 @@ export default async function PeriodePage() {
                   <p className="text-sm text-muted-foreground">{p.tahunMulai} – {p.tahunSelesai} · aktif: {p.isActive ? 'Ya' : 'Tidak'}</p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <form action={async (fd) => { await updatePeriodeAction(fd) }} className="inline">
-                    <input name="id" value={p.id} hidden />
-                    <input name="namaPeriode" value={p.namaPeriode} hidden />
-                    <input name="tahunMulai" value={String(p.tahunMulai)} hidden />
-                    <input name="tahunSelesai" value={String(p.tahunSelesai)} hidden />
-                    <input name="isActive" value={String(p.isActive)} hidden />
+                  <form action={async (fd: FormData) => {
+                    'use server'
+                    await updatePeriodeAction(fd)
+                  }} className="inline">
+                    <input type="hidden" name="id" value={p.id} />
+                    <input type="hidden" name="namaPeriode" value={p.namaPeriode} />
+                    <input type="hidden" name="tahunMulai" value={String(p.tahunMulai)} />
+                    <input type="hidden" name="tahunSelesai" value={String(p.tahunSelesai)} />
+                    <input type="hidden" name="isActive" value={String(p.isActive)} />
                     <button type="submit" className="rounded-md border border-transparent bg-transparent px-2 py-1 text-sm text-primary hover:bg-muted">Ubah</button>
                   </form>
-                  <form action={async (fd) => { await deletePeriodeAction(fd) }} className="inline" onSubmit={(e) => { if (!confirm('Hapus periode ini?')) e.preventDefault() }}>
-                    <input name="id" value={p.id} hidden />
-                    <button type="submit" className="rounded-md border border-transparent bg-transparent px-2 py-1 text-sm text-destructive hover:bg-muted">Hapus</button>
-                  </form>
+                  <DeletePeriodeForm action={deletePeriodeAction} id={p.id} />
                 </div>
               </div>
             ))}

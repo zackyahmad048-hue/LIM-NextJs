@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -17,6 +17,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/widgets/theme-toggle";
+import { MOTION, enterTransition } from "@/components/motion/motion-tokens";
 
 const navigationItems = [
   { label: "Beranda", href: "/" },
@@ -33,7 +34,6 @@ function isActivePath(pathname: string, href: string): boolean {
 
 export function PublicNavbar() {
   const pathname = usePathname();
-  const reduceMotion = useReducedMotion();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -47,15 +47,20 @@ export function PublicNavbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 z-50 transition-[top,padding] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]",
-        scrolled ? "top-0 px-0" : "top-3 px-3 sm:top-4 sm:px-5",
+        "fixed inset-x-0 z-50 transition-[top,padding] duration-500 ease-in-out",
+        // viewport-fit=cover membuat notch/iOS menutupi bagian atas layar. Pill melayang
+        // didorong ke bawah notch; env()=0 di perangkat non-notch → tampilan tidak berubah.
+        scrolled
+          ? "top-0 px-0"
+          : "top-[calc(0.75rem_+_env(safe-area-inset-top))] px-3 sm:top-[calc(1rem_+_env(safe-area-inset-top))] sm:px-5",
       )}
     >
       <div
         className={cn(
-          "mx-auto w-full transition-[max-width,border-radius,border-color,background-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]",
+          "mx-auto w-full transition-[max-width,border-radius,border-color,background-color,box-shadow,backdrop-filter] duration-500 ease-in-out",
+          // scrolled: bar lebar-penuh — latar membungkus area status bar, konten di bawah notch.
           scrolled
-            ? "max-w-full rounded-none border-b border-border/80 bg-background/88 shadow-sm backdrop-blur-xl"
+            ? "max-w-full rounded-none border-b border-border/80 bg-background/88 pt-[env(safe-area-inset-top)] shadow-sm backdrop-blur-xl"
             : "max-w-7xl rounded-2xl border border-border/60 bg-background/72 shadow-[0_8px_30px_-24px_oklch(0.147_0.004_49.3/0.35)] backdrop-blur-md",
         )}
       >
@@ -104,11 +109,7 @@ export function PublicNavbar() {
                       layoutId="public-nav-active"
                       aria-hidden
                       className="absolute inset-0 rounded-full bg-primary/10 ring-1 ring-primary/15"
-                      transition={
-                        reduceMotion
-                          ? { duration: 0.01 }
-                          : { type: "spring", stiffness: 380, damping: 32 }
-                      }
+                      transition={enterTransition(MOTION.staggerChildren)}
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
@@ -175,18 +176,12 @@ export function PublicNavbar() {
                       return (
                         <motion.div
                           key={item.href}
-                          initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+                          initial={{ opacity: 0, y: MOTION.enterY }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
-                          transition={
-                            reduceMotion
-                              ? { duration: 0.01 }
-                              : {
-                                  duration: 0.28,
-                                  delay: 0.04 + index * 0.04,
-                                  ease: [0.22, 1, 0.36, 1],
-                                }
-                          }
+                          exit={{ opacity: 0, y: MOTION.exitY }}
+                          transition={enterTransition(
+                            Math.min(index, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren,
+                          )}
                         >
                           <Link
                             href={item.href}

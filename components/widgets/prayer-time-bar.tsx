@@ -9,6 +9,7 @@ import { motion } from 'motion/react'
 import { AlertCircle, Loader2, LocateFixed, RefreshCw, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
+import { MOTION, enterTransition } from '@/components/motion/motion-tokens'
 import { Button } from '@/components/ui/button'
 import type { ModeWaktu } from '@/components/widgets/mode-toggle'
 import {
@@ -223,7 +224,7 @@ function ModeMini({
             title={p.judul}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            transition={{ duration: 0.15, ease: 'easeOut' }}
+            transition={{ duration: MOTION.interactionDuration, ease: MOTION.ease }}
             className={cn(
               'relative min-h-11 px-3 text-sm font-semibold tracking-wide outline-none transition-colors sm:min-h-0 sm:h-7 sm:px-2.5',
               'before:absolute before:-inset-y-1.5 before:inset-x-0 before:content-[""]',
@@ -518,9 +519,9 @@ export function JadwalShalatWidget({
       )}>
         <div className="flex items-baseline justify-between gap-2">
           <motion.span
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: MOTION.enterY }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
+            transition={enterTransition()}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className={cn(
@@ -566,7 +567,9 @@ export function JadwalShalatWidget({
               key={i}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
+              transition={enterTransition(
+                Math.min(i, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren,
+              )}
               className="flex items-center justify-between px-3 py-2.5"
             >
               <div className="h-4 w-16 rounded bg-muted" />

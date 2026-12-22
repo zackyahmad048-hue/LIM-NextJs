@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   AlertCircle,
   ChevronLeft,
@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { MOTION, enterTransition } from "@/components/motion/motion-tokens";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { keHijri, keJawa } from "@/modules/falak/application/kalender-tanggal";
@@ -57,8 +58,6 @@ export function FalakClient() {
   const [isDetecting, setIsDetecting] = useState(false);
   const [tanggalDipilih, setTanggalDipilih] = useState<Date | null>(null);
   const [hariIni, setHariIni] = useState<Date | null>(null);
-  const [arahGeser, setArahGeser] = useState(0);
-  const reduceMotion = useReducedMotion();
   const fetchIdRef = useRef(0);
   const cacheJadwalRef = useRef(new Map<string, JadwalLengkap>());
 
@@ -208,7 +207,6 @@ export function FalakClient() {
 
   function pindahBulan(selisih: number) {
     if (!tanggalDipilih) return;
-    setArahGeser(Math.sign(selisih));
     setTanggalDipilih(
       new Date(
         tanggalDipilih.getFullYear(),
@@ -405,10 +403,10 @@ export function FalakClient() {
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={infoBulan.tahun * 12 + infoBulan.bulan}
-                  initial={reduceMotion ? false : { opacity: 0, x: arahGeser * 24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={reduceMotion ? { opacity: 1 } : { opacity: 0, x: arahGeser * -24 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0, y: MOTION.enterY }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: MOTION.exitY }}
+                  transition={enterTransition()}
                   className="overflow-hidden rounded-lg border border-primary/40 bg-card"
                 >
                   <div className="grid grid-cols-7 border-b border-primary/30 bg-muted/40">

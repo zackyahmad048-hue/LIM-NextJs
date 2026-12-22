@@ -1,10 +1,10 @@
-// components/dashboard/stat-card.tsx
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "cn";
 import { SparklineChart } from "@/components/data/sparkline-chart";
+import { MOTION, enterTransition } from "@/components/motion/motion-tokens";
 
 interface StatCardProps {
   title: string;
@@ -16,8 +16,6 @@ interface StatCardProps {
   className?: string;
 }
 
-const ease = [0.22, 1, 0.36, 1] as const;
-
 export function StatCard({
   title,
   value,
@@ -27,17 +25,13 @@ export function StatCard({
   icon: Icon,
   className,
 }: StatCardProps) {
-  const reduceMotion = useReducedMotion();
-
   return (
     <motion.div
       role="group"
       aria-label={`${title}: ${value}`}
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+      initial={{ opacity: 0, y: MOTION.enterY }}
       animate={{ opacity: 1, y: 0 }}
-      transition={
-        reduceMotion ? { duration: 0.01 } : { duration: 0.4, ease, delay: 0.05 }
-      }
+      transition={enterTransition()}
       className={cn(
         "rounded-xl border border-border bg-card p-4 shadow-sm",
         className,

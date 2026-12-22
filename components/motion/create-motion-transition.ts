@@ -1,21 +1,17 @@
-// components/motion/create-motion-transition.ts
-import { useReducedMotion } from "motion/react"
+import type { Transition } from "motion/react";
+import { enterTransition } from "./motion-tokens";
 
-export const ease = [0.22, 1, 0.36, 1] as const
-
-export interface MotionTransition {
-  duration: number
-  ease?: typeof ease
-  delay?: number
-}
+export type MotionTransition = Transition;
 
 /**
- * Creates a standard motion transition function for dashboard components.
- * Uses the canonical ease curve [0.22, 1, 0.36, 1].
- * Returns reduced duration when motion is disabled.
+ * Transisi masuk bersama. Reduced motion ditangani MotionProvider: gerak posisi
+ * di-skip, fade 500 ms tetap berjalan, jadi tidak ada cabang durasi di sini.
  */
+export function createMotionTransition(delay = 0): MotionTransition {
+  return enterTransition(delay);
+}
+
+/** Hook untuk komponen dashboard yang memakai pola `const t = useMotionTransition()`. */
 export function useMotionTransition(): (delay: number) => MotionTransition {
-  const reduceMotion = useReducedMotion()
-  return (delay: number) =>
-    reduceMotion ? { duration: 0.01 } : { duration: 0.45, ease, delay }
+  return createMotionTransition;
 }

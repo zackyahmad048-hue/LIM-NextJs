@@ -11,6 +11,7 @@ import {
 } from 'recharts'
 import { motion, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
+import { MOTION, enterTransition } from '@/components/motion/motion-tokens'
 
 interface TrendChartProps {
   data: { name: string; value: number }[]
@@ -18,8 +19,6 @@ interface TrendChartProps {
   color?: string
   showAnimation?: boolean
 }
-
-const ease = [0.22, 1, 0.36, 1] as const
 
 export function TrendChart({ data, className, color = 'var(--chart-1)', showAnimation = true }: TrendChartProps) {
   const reduceMotion = useReducedMotion()
@@ -37,13 +36,9 @@ export function TrendChart({ data, className, color = 'var(--chart-1)', showAnim
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+      initial={{ opacity: 0, y: MOTION.enterY }}
       animate={{ opacity: 1, y: 0 }}
-      transition={
-        reduceMotion
-          ? { duration: 0.01 }
-          : { duration: 0.5, ease, delay: 0.1 }
-      }
+      transition={enterTransition()}
       className={cn('w-full h-32', className)}
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -81,7 +76,7 @@ export function TrendChart({ data, className, color = 'var(--chart-1)', showAnim
             dot={false}
             activeDot={{ r: 6, strokeWidth: 2, fill: 'var(--background)' }}
             isAnimationActive={showAnimation && !reduceMotion}
-            animationDuration={reduceMotion ? 0 : 800}
+            animationDuration={reduceMotion ? 0 : MOTION.duration * 1000}
             animationEasing="ease-out"
           />
         </LineChart>

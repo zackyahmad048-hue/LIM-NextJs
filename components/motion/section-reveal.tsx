@@ -1,21 +1,15 @@
 'use client'
 
-import { motion, type Variants } from 'motion/react'
+import { motion } from 'motion/react'
 import { cn } from '@/lib/utils'
+import { MOTION, enterVariants, staggerContainerVariants } from './motion-tokens'
 
-// Setiap section beranda masuk dengan jeda 500 ms setelah terlihat, lalu isinya muncul bergiliran.
-// Transform otomatis mati bila pengguna memilih reduced motion (MotionProvider di layout publik).
-const SECTION_DELAY = 0.5
-
-const container: Variants = {
-  hidden: {},
-  show: { transition: { delayChildren: SECTION_DELAY, staggerChildren: 0.12 } },
-}
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-}
+// Sekumpulan blok masuk sekali: delayChildren 300 ms lalu stagger 100 ms,
+// maksimal 6 item (item ke-7+ tampil bersamaan, tanpa jeda tambahan).
+// Hero (`load`) langsung masuk tanpa 300 ms tambahan karena transisi rute
+// sudah 500 ms; section bawah layar (`view`) menunggu until in view.
+const containerLoad = staggerContainerVariants(0, MOTION.staggerChildren)
+const containerView = staggerContainerVariants()
 
 type SectionRevealProps = {
   children: React.ReactNode
@@ -27,10 +21,17 @@ type SectionRevealProps = {
 }
 
 export function SectionReveal({ children, className, trigger = 'view', ...aria }: SectionRevealProps) {
-  const play = trigger === 'load' ? { animate: 'show' } : { whileInView: 'show', viewport: { once: true, amount: 0.2 } }
+  const play = trigger === 'load' ? { animate: 'show' as const } : { whileInView: 'show' as const, viewport: { once: true, amount: 0.2 } }
 
   return (
-    <motion.section data-motion variants={container} initial="hidden" {...play} className={cn(className)} {...aria}>
+    <motion.section
+      data-motion
+      variants={trigger === 'load' ? containerLoad : containerView}
+      initial="hidden"
+      {...play}
+      className={cn(className)}
+      {...aria}
+    >
       {children}
     </motion.section>
   )
@@ -47,7 +48,7 @@ export function SectionRevealItem({
 }) {
   const Comp = as === 'li' ? motion.li : motion.div
   return (
-    <Comp data-motion variants={itemVariants} className={className}>
+    <Comp data-motion variants={enterVariants} className={className}>
       {children}
     </Comp>
   )

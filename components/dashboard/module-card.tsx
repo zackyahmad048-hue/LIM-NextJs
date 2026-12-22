@@ -1,8 +1,8 @@
-// components/dashboard/module-card.tsx
 'use client'
 
 import Link from 'next/link'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { MOTION, enterTransition } from '@/components/motion/motion-tokens'
 
 interface ModuleCardProps {
   title: string
@@ -12,17 +12,13 @@ interface ModuleCardProps {
 }
 
 export function ModuleCard({ title, description, href, index = 0 }: ModuleCardProps) {
-  const reduceMotion = useReducedMotion()
+  const delay = Math.min(index, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
+      initial={{ opacity: 0, y: MOTION.enterY }}
       animate={{ opacity: 1, y: 0 }}
-      transition={
-        reduceMotion
-          ? { duration: 0.01 }
-          : { duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: index * 0.06 }
-      }
+      transition={enterTransition(delay)}
       data-slot="card"
     >
       <Link

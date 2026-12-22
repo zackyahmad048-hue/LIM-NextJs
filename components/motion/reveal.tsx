@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { MOTION } from "./motion-tokens";
 
 type RevealProps = {
   children: React.ReactNode;
@@ -11,27 +12,24 @@ type RevealProps = {
   once?: boolean;
 };
 
+// Blok di bawah layar masuk sekali saat terlihat: opacity 0 → 1, y 24 → 0.
+// `initial` konstan agar markup server === klien. Reduce: MotionProvider me-skip y,
+// fade tetap berjalan. `data-motion` + <noscript> menjaga konten tanpa JavaScript.
 export function Reveal({
   children,
   className,
   delay = 0,
-  y = 20,
+  y = MOTION.enterY,
   once = true,
 }: RevealProps) {
-  const reduceMotion = useReducedMotion();
-
   return (
     <motion.div
       data-motion
       className={cn(className)}
-      initial={{ opacity: 0, y: reduceMotion ? 0 : y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: "-60px" }}
-      transition={
-        reduceMotion
-          ? { duration: 0.01 }
-          : { duration: 0.45, ease: [0.22, 1, 0.36, 1], delay }
-      }
+      transition={{ duration: MOTION.duration, ease: MOTION.ease, delay }}
     >
       {children}
     </motion.div>

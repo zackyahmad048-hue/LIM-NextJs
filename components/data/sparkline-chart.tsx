@@ -3,6 +3,7 @@
 import { LineChart, Line, XAxis, YAxis, ResponsiveContainer } from 'recharts'
 import { motion, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
+import { MOTION, enterTransition } from '@/components/motion/motion-tokens'
 
 interface SparklineChartProps {
   data: number[]
@@ -10,8 +11,6 @@ interface SparklineChartProps {
   className?: string
   showAnimation?: boolean
 }
-
-const ease = [0.22, 1, 0.36, 1] as const
 
 export function SparklineChart({
   data,
@@ -31,13 +30,9 @@ export function SparklineChart({
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: reduceMotion ? 0 : -8 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={
-        reduceMotion
-          ? { duration: 0.01 }
-          : { duration: 0.4, ease, delay: 0.05 }
-      }
+      initial={{ opacity: 0, y: MOTION.enterY }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={enterTransition()}
       className={cn('w-full h-12', className)}
       aria-hidden="true"
     >
@@ -51,7 +46,7 @@ export function SparklineChart({
             dot={false}
             activeDot={false}
             isAnimationActive={showAnimation && !reduceMotion}
-            animationDuration={reduceMotion ? 0 : 600}
+            animationDuration={reduceMotion ? 0 : MOTION.duration * 1000}
             animationEasing="ease-out"
           />
           <XAxis

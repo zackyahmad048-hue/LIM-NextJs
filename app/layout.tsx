@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Noto_Sans, Geist_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "next-themes";
@@ -18,6 +18,16 @@ export const metadata: Metadata = {
   title: "LIM Digital Platform",
   description:
     "Platform digital Lembaga Ittihadul Muballighin (LIM) — Pondok Pesantren Lirboyo",
+};
+
+// viewport-fit=cover membuat env(safe-area-inset-*) bernilai nyata di iOS notch/home
+// indicator (sebelumnya inset = 0 sehingga padding safe-area di sidebar/dashboard/dialog
+// tidak berpengaruh). width & initialScale eksplisit agar tetap sama seperti default.
+// Sensitivitas zoom tidak dibatasi (userScalable/maximumScale sengaja tidak diset).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
