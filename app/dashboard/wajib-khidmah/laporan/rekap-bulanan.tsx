@@ -6,8 +6,6 @@ import { fetchRekapBulanan } from '@/modules/wajib-khidmah/presentation/queries/
 
 import { RekapDetailTable, type DetailRow } from './rekap-detail-table'
 import { getJakartaDateParts } from '@/modules/shared/domain/jakarta-date'
-import { format } from 'date-fns'
-import { id } from 'date-fns/locale'
 
 interface RekapBulananPageProps {
   penugasanId: string
@@ -18,6 +16,15 @@ interface RekapBulananPageProps {
 const namaBulan = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
 
 const HARI_INDONESIA = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
+
+/** Format "d MMMM" di zona Asia/Jakarta tanpa date-fns. */
+function formatTanggalWib(year: number, month: number, day: number): string {
+  return new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'Asia/Jakarta',
+  }).format(new Date(Date.UTC(year, month - 1, day)))
+}
 
 export async function RekapBulananPage({
   penugasanId,
@@ -33,7 +40,7 @@ export async function RekapBulananPage({
     const { year, month, day } = getJakartaDateParts(tgl)
     // Hitung nama hari dari bagian tanggal WIB (UTC), bukan zona server
     const hari = HARI_INDONESIA[new Date(Date.UTC(year, month - 1, day)).getUTCDay()]
-    const tanggalWib = format(new Date(year, month - 1, day), 'd MMMM', { locale: id })
+    const tanggalWib = formatTanggalWib(year, month, day)
     return {
       id: item.tanggal.toISOString(),
       tanggal: tanggalWib,

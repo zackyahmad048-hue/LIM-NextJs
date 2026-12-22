@@ -11,37 +11,39 @@ async function login(page: Page) {
   await page.waitForURL('**/dashboard', { timeout: 60_000 })
 }
 
-async function getFirstPenugasanId(page: Page): Promise<string | null> {
+async function getFirstRekapHref(page: Page): Promise<string | null> {
   await page.goto('/dashboard/wajib-khidmah/penugasan')
   // Tunggu tabel penugasan load
   const row = page.locator('[data-slot="reui-data-table-cards"] li, [data-slot="reui-data-grid-table"] tbody tr').first()
   if (await row.count() === 0) return null
-  // Ambil ID dari link detail atau dari data attribute
-  const link = row.locator('a[href*="/penugasan/"]').first()
+  // Ambil href langsung ke halaman rekap (selector yang benar)
+  const link = row.locator('a[href*="/laporan/rekap/"]').first()
   if (await link.count() > 0) {
-    const href = await link.getAttribute('href')
-    return href?.split('/').pop() ?? null
+    return await link.getAttribute('href')
   }
   return null
 }
 
 test.describe('Rekap Bulanan', () => {
   test.beforeAll(async () => {
+    // Job e2e-smoke CI tidak punya DATABASE_URL, sehingga spec ini akan di-skip.
+    // Cakupan e2e hanya berjalan lokal atau di environment dengan DB.
     if (!process.env.DATABASE_URL) {
-      test.skip(true, 'DATABASE_URL tidak tersedia; E2E butuh database dev.')
+      test.skip(true, 'DATABASE_URL tidak tersedia; E2E butuh database dev. Di CI job e2e-smoke tidak ada DB, jadi cakupan = 0.')
     }
   })
 
   test('rekap bulanan page renders with detail table', async ({ page }) => {
     await login(page)
-    const penugasanId = await getFirstPenugasanId(page)
+    const rekapHref = await getFirstRekapHref(page)
     
-    if (!penugasanId) {
-      test.skip(true, 'Tidak ada penugasan di database untuk diuji.')
+    if (!rekapHref) {
+      test.skip(true, 'Tidak ada penugasan dengan link rekap di database untuk diuji.')
       return
     }
     
-    await page.goto(`/dashboard/wajib-khidmah/laporan/rekap/${penugasanId}?bulan=1&tahun=2025`)
+    // Navigasi langsung via href (sudah include query params bulan/tahun jika ada)
+    await page.goto(rekapHref)
     
     // Should show the page title
     await expect(page.locator('h2:has-text("Rekap Bulanan")')).toBeVisible({ timeout: 30_000 })
