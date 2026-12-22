@@ -13,6 +13,7 @@ import {
 } from 'recharts'
 import { motion, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
+import { MOTION, enterTransition } from '@/components/motion/motion-tokens'
 
 interface ModuleComparisonChartProps {
   data: { name: string; [key: string]: number | string }[]
@@ -23,8 +24,6 @@ interface ModuleComparisonChartProps {
   showLegend?: boolean
   showAnimation?: boolean
 }
-
-const ease = [0.22, 1, 0.36, 1] as const
 
 export function ModuleComparisonChart({
   data,
@@ -49,13 +48,9 @@ export function ModuleComparisonChart({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+      initial={{ opacity: 0, y: MOTION.enterY }}
       animate={{ opacity: 1, y: 0 }}
-      transition={
-        reduceMotion
-          ? { duration: 0.01 }
-          : { duration: 0.5, ease, delay: 0.1 }
-      }
+      transition={enterTransition()}
       className={cn('w-full h-48', className)}
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -104,7 +99,7 @@ export function ModuleComparisonChart({
               fill={colors[key]}
               maxBarSize={30}
               isAnimationActive={showAnimation && !reduceMotion}
-              animationDuration={reduceMotion ? 0 : 800}
+              animationDuration={reduceMotion ? 0 : MOTION.duration * 1000}
               animationEasing="ease-out"
             >
               {data.map((_, dataIndex) => (

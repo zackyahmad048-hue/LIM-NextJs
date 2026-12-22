@@ -21,7 +21,7 @@ export default function PublicLayout({
 }) {
   return (
     <MotionProvider>
-      <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <div className="flex min-h-dvh flex-col bg-background text-foreground">
         {/* Tanpa JavaScript elemen animasi tidak boleh tersembunyi */}
         <noscript>
           <style>

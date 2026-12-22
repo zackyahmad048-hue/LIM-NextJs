@@ -1,7 +1,8 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { cn } from '@/lib/utils'
+import { MOTION, enterTransition } from '@/components/motion/motion-tokens'
 
 interface ChartCardProps {
   title: string
@@ -11,22 +12,16 @@ interface ChartCardProps {
   index?: number
 }
 
-const ease = [0.22, 1, 0.36, 1] as const
-
 export function ChartCard({ title, description, children, className, index = 0 }: ChartCardProps) {
-  const reduceMotion = useReducedMotion()
+  const delay = Math.min(index, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
+      initial={{ opacity: 0, y: MOTION.enterY }}
       animate={{ opacity: 1, y: 0 }}
-      transition={
-        reduceMotion
-          ? { duration: 0.01 }
-          : { duration: 0.4, ease, delay: index * 0.06 }
-      }
+      transition={enterTransition(delay)}
       className={cn(
-        'rounded-2xl border border-white/45 bg-card/45 p-5 shadow-[inset_0_1px_0_oklch(1_0_0/0.35),0_8px_24px_-16px_oklch(0.147_0.004_49.3/0.2)] backdrop-blur-[12px] dark:border-white/10 dark:bg-card/35',
+        'rounded-2xl border border-border bg-card p-5 shadow-sm',
         className,
       )}
       data-slot="card"

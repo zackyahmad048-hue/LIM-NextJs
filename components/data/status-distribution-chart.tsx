@@ -10,6 +10,7 @@ import {
 } from 'recharts'
 import { motion, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
+import { MOTION, enterTransition } from '@/components/motion/motion-tokens'
 
 interface StatusDistributionChartProps {
   data: { name: string; value: number; color?: string }[]
@@ -27,8 +28,6 @@ const STATUS_COLORS = [
   'var(--chart-4)',
   'var(--chart-5)',
 ]
-
-const ease = [0.22, 1, 0.36, 1] as const
 
 export function StatusDistributionChart({
   data,
@@ -57,13 +56,9 @@ export function StatusDistributionChart({
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={
-        reduceMotion
-          ? { duration: 0.01 }
-          : { duration: 0.6, ease, delay: 0.1 }
-      }
+      initial={{ opacity: 0, y: MOTION.enterY }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={enterTransition()}
       className={cn('w-full', className)}
     >
       <ResponsiveContainer width="100%" height={200}>
@@ -80,7 +75,7 @@ export function StatusDistributionChart({
             label={({ name, percent = 0 }) => `${name} ${(percent * 100).toFixed(1)}%`}
             labelLine={false}
             isAnimationActive={showAnimation && !reduceMotion}
-            animationDuration={reduceMotion ? 0 : 1000}
+            animationDuration={reduceMotion ? 0 : MOTION.duration * 1000}
             animationEasing="ease-out"
           >
             {chartData.map((entry, index) => (

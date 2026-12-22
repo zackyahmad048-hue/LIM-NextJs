@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -106,6 +106,26 @@ export function SidebarShell({
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchFilter, setSearchFilter] = useState('')
+  const mobileSearchRef = useRef<HTMLInputElement>(null)
+  const desktopSearchRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return
+      event.preventDefault()
+      const desktop = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(min-width: 1024px)').matches
+        : false
+      if (desktop) {
+        desktopSearchRef.current?.focus()
+        return
+      }
+      setMobileOpen(true)
+      requestAnimationFrame(() => mobileSearchRef.current?.focus())
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   function closeMobile() {
     setMobileOpen(false)
@@ -145,6 +165,7 @@ export function SidebarShell({
                 size="icon"
                 className="size-11"
                 aria-label="Buka menu navigasi"
+                aria-keyshortcuts="Control+K Meta+K"
               >
                 <Menu className="size-5" />
               </Button>
@@ -171,11 +192,13 @@ export function SidebarShell({
                 />
                 <Input
                   type="search"
+                  ref={mobileSearchRef}
                   placeholder="Cari menu..."
                   value={searchFilter}
                   onChange={(e) => setSearchFilter(e.target.value)}
                   className="pl-9 h-9 text-sm"
                   aria-label="Cari menu"
+                  aria-keyshortcuts="Control+K Meta+K"
                 />
               </div>
             </div>
@@ -206,14 +229,14 @@ export function SidebarShell({
       </header>
 
       {/* Desktop full-height sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col gap-2 overflow-y-auto border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 motion-reduce:transition-none md:sticky md:top-0 md:flex md:h-dvh lg:w-72">
+      <aside className="hidden w-20 shrink-0 flex-col gap-2 overflow-y-auto border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 motion-reduce:transition-none md:sticky md:top-0 md:flex md:h-dvh lg:w-72">
         {/* Logo/Header */}
         <Link
           href="/dashboard"
-          className="flex h-16 shrink-0 items-center gap-3 border-b border-sidebar-border px-4 outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring/50"
+          className="flex h-16 shrink-0 items-center justify-center gap-3 border-b border-sidebar-border px-2 outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring/50 lg:justify-start lg:px-4"
         >
           <Image src="/logo_lim.svg" alt="" width={28} height={31} unoptimized className="shrink-0" />
-          <span className="text-sm font-semibold tracking-tight">LIM Platform</span>
+          <span className="hidden text-sm font-semibold tracking-tight lg:inline">LIM Platform</span>
         </Link>
 
         {/* Mobile hamburger for small screens (hidden on md+) */}
@@ -224,7 +247,7 @@ export function SidebarShell({
         </div>
 
         {/* Desktop search filter */}
-        <div className="px-3 pt-1 pb-2">
+        <div className="hidden px-3 pt-1 pb-2 lg:block">
           <div className="relative">
             <Search
               aria-hidden
@@ -232,11 +255,13 @@ export function SidebarShell({
             />
             <Input
               type="search"
+              ref={desktopSearchRef}
               placeholder="Cari menu..."
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
               className="pl-9 h-9 text-sm"
               aria-label="Cari menu"
+              aria-keyshortcuts="Control+K Meta+K"
             />
           </div>
         </div>
@@ -252,14 +277,14 @@ export function SidebarShell({
 
         {/* Account footer */}
         <div className="border-t border-sidebar-border p-3">
-          <div className="flex items-center gap-3 rounded-lg border border-sidebar-border bg-sidebar-accent/5 p-2 mb-2">
+          <div className="mb-2 flex items-center justify-center gap-3 rounded-lg border border-sidebar-border bg-sidebar-accent/5 p-2 lg:justify-start">
             <Avatar className="h-10 w-10 border border-sidebar-border">
               {userImage && <AvatarImage src={userImage} alt={userName ?? ''} />}
               <AvatarFallback className="bg-sidebar-primary/20 text-sidebar-primary">
                 {initials ?? 'U'}
               </AvatarFallback>
             </Avatar>
-            <div className="flex-1 min-w-0">
+            <div className="hidden min-w-0 flex-1 lg:block">
               <p className="text-sm font-medium text-sidebar-foreground">
                 {userName ?? userEmail ?? 'Pengguna'}
               </p>
@@ -273,7 +298,7 @@ export function SidebarShell({
               )}
             </div>
           </div>
-          <SignOutButton />
+          <SignOutButton compact />
         </div>
       </aside>
     </>

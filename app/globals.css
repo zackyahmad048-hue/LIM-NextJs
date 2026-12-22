@@ -159,6 +159,29 @@
     @apply font-sans;
     scroll-padding-top: 6rem;
   }
+  /* Input tanggal bawaan Safari/iOS menyusut di bawah 16px dan memicu zoom. */
+  input[type="date"] {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  @media (min-width: 768px) {
+    input[type="date"] {
+      font-size: 14px;
+      min-height: 36px;
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;

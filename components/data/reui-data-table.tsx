@@ -18,7 +18,6 @@ import { DataGridColumnVisibility } from '@/components/reui/data-grid/data-grid-
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { ListStagger } from '@/components/motion/list-stagger'
 
 export type { DataGridFeatures }
 
@@ -102,7 +101,7 @@ export function ReuiDataTable<TData extends RowData>({
         </Card>
 
         {/* <md: satu baris = satu kartu, tanpa gulir horizontal (UI-MOBILE-STANDAR §7.4). */}
-        <ListStagger as="ul" data-slot="reui-data-table-cards" className="space-y-3 md:hidden">
+        <ul data-slot="reui-data-table-cards" className="space-y-3 md:hidden">
           {table.getRowModel().rows.map((row) => {
             const cells = row.getVisibleCells()
             const titleCell = cells.find((cell) => (cell.column.columnDef.meta as MobileColumnMeta | undefined)?.mobileRole === 'title')
@@ -114,7 +113,7 @@ export function ReuiDataTable<TData extends RowData>({
               return true
             })
             return (
-              <div key={row.id} className="rounded-xl border border-border bg-card p-4 shadow-sm">
+              <li key={row.id} className="rounded-xl border border-border bg-card p-4 shadow-sm">
                 {titleCell ? (
                   <p className="mb-3 text-base font-semibold text-foreground break-words">
                     {flexRender(titleCell.column.columnDef.cell, titleCell.getContext())}
@@ -140,10 +139,10 @@ export function ReuiDataTable<TData extends RowData>({
                     {flexRender(actionCell.column.columnDef.cell, actionCell.getContext())}
                   </div>
                 ) : null}
-              </div>
+              </li>
             )
           })}
-        </ListStagger>
+        </ul>
 
         {showPagination ? (
           <DataGridPagination

@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { ease } from "@/components/motion/create-motion-transition";
+import { MOTION } from "@/components/motion/motion-tokens";
 import type {
   NavGroup,
   NavIconKey,
@@ -98,9 +98,9 @@ function RenderNavItem({
           title={isRail ? item.label : undefined}
           aria-current={active ? "page" : undefined}
           className={cn(
-            "group/nav relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
+            "group/nav relative flex items-center gap-3 rounded-lg text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
             "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
-            "min-h-11 w-full justify-start",
+            "min-h-11 w-full justify-center px-2 lg:justify-start lg:px-3",
             active
               ? "bg-sidebar-accent text-sidebar-accent-foreground"
               : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
@@ -144,7 +144,7 @@ function RenderNavItem({
         )}
       </div>
       {hasChildren && item.children && (
-        <ul className="mt-1 flex flex-col gap-1 pl-4">
+        <ul className={cn("mt-1 flex flex-col gap-1", isRail ? "pl-0 lg:pl-4" : "pl-4")}>
           {item.children.map((child) => (
             <RenderNavItem
               key={child.href}
@@ -164,14 +164,12 @@ function RenderNavItemDrawer ({
   item,
   pathname,
   isRail,
-  reduceMotion,
   itemIndex,
   onNavigate,
 }: {
   item: NavItem;
   pathname: string;
   isRail: boolean;
-  reduceMotion: boolean;
   itemIndex: number;
   onNavigate?: () => void;
 }) {
@@ -181,9 +179,9 @@ function RenderNavItemDrawer ({
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: reduceMotion ? 0 : 10 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={staggerTransition(itemIndex, reduceMotion)}
+      initial={{ opacity: 0, y: MOTION.enterY }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={staggerTransition(itemIndex)}
     >
       <div className="flex items-center">
         <Link
@@ -239,7 +237,6 @@ function RenderNavItemDrawer ({
               item={child}
               pathname={pathname}
               isRail={isRail}
-              reduceMotion={reduceMotion}
               itemIndex={itemIndex + 1 + childIndex}
               onNavigate={onNavigate}
             />
@@ -251,12 +248,16 @@ function RenderNavItemDrawer ({
 }
 
 /**
- * Transition stagger masuk item (drawer): 30ms per item, 240ms durasi,
- * hanya transform/opacity. Reduced motion: tanpa animasi (durasi 0).
+ * Stagger masuk item drawer: 300 ms delay, 100 ms per item, maksimal 6 item.
+ * Reduce tetap fade + stagger; MotionProvider me-skip gerak y.
  */
-export function staggerTransition(itemIndex: number, reduceMotion: boolean | null) {
-  if (reduceMotion) return { duration: 0 };
-  return { duration: 0.24, delay: 0.03 + itemIndex * 0.03, ease };
+export function staggerTransition(itemIndex: number) {
+  const urutan = Math.max(0, Math.min(itemIndex, MOTION.maxStaggerItems - 1));
+  return {
+    duration: MOTION.duration,
+    delay: MOTION.delayChildren + urutan * MOTION.staggerChildren,
+    ease: MOTION.ease,
+  };
 }
 
 const KUNCI_LIPAT = "lim-sidebar-grup-terlipat";
@@ -340,12 +341,13 @@ export function SidebarNav({
           <button
             type="button"
             onClick={() => toggle(group.label)}
+            aria-label={isRail ? group.label : undefined}
             aria-expanded={!isCollapsed}
             aria-controls={panelId}
             className={cn(
               "relative flex items-center justify-between gap-2 rounded-md px-3 pb-1 pr-8 text-left text-sm font-medium tracking-wide text-muted-foreground uppercase outline-none transition-colors hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
               // Rail desktop: label grup tetap rapat seperti sebelumnya.
-              isRail ? "min-h-0" : "min-h-11",
+              isRail ? "min-h-11 justify-center lg:min-h-0 lg:justify-between" : "min-h-11",
               isRail && "lg:block",
             )}
           >
@@ -355,6 +357,7 @@ export function SidebarNav({
               className={cn(
                 "absolute right-3 size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
                 isCollapsed && "-rotate-90",
+                isRail && "hidden lg:block",
               )}
             />
           </button>
@@ -373,9 +376,9 @@ export function SidebarNav({
             animate={{ height: isCollapsed ? 0 : "auto", opacity: isCollapsed ? 0 : 1 }}
             // Sebelum storage terbaca, animasi ditahan (durasi 0) supaya
             // pemulihan lipatan tidak kedip.
-            transition={reduceMotion || !terbaca
+            transition={!terbaca
               ? { duration: 0 }
-              : { duration: 0.22, ease }
+              : { duration: MOTION.duration, ease: MOTION.ease }
             }
             style={{ overflow: isCollapsed ? "hidden" : undefined }}
             // Browser: inert menyusul onAnimationComplete. Reduced motion:
@@ -411,7 +414,6 @@ export function SidebarNav({
                       item={item}
                       pathname={pathname}
                       isRail={isRail}
-                      reduceMotion={reduceMotion ?? false}
                       itemIndex={itemIndex}
                       onNavigate={onNavigate}
                     />
@@ -425,9 +427,9 @@ export function SidebarNav({
               return (
                 <motion.div
                   key={item.href}
-                  initial={{ opacity: 0, x: reduceMotion ? 0 : 10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={staggerTransition(itemIndex, reduceMotion)}
+                  initial={{ opacity: 0, y: MOTION.enterY }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={staggerTransition(itemIndex)}
                 >
                   <div className="flex items-center">
                     <Link

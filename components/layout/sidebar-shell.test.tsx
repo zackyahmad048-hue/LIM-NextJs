@@ -71,6 +71,37 @@ describe('SidebarShell drawer mobile', () => {
     await act(async () => root.unmount())
   })
 
+  it('Ctrl+K dan Cmd+K membuka drawer dan memfokuskan pencarian menu', async () => {
+    // jsdom memakai viewport 1024px; paksa cabang mobile seperti ponsel.
+    const matchMediaAsli = window.matchMedia
+    window.matchMedia = ((query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })) as typeof window.matchMedia
+    const { container, root } = await mount()
+    for (const init of [{ key: 'k', ctrlKey: true }, { key: 'K', metaKey: true }]) {
+      await act(async () => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { ...init, bubbles: true }))
+        await new Promise((resolve) => setTimeout(resolve, 0))
+      })
+      const trigger = tombolBuka(container)
+      expect(trigger.getAttribute('aria-expanded')).toBe('true')
+      expect(document.activeElement?.getAttribute('aria-label')).toBe('Cari menu')
+      await act(async () => {
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+        await new Promise((resolve) => setTimeout(resolve, 50))
+      })
+    }
+    await act(async () => root.unmount())
+    window.matchMedia = matchMediaAsli
+  })
+
   it('Escape menutup drawer dan fokus kembali ke trigger', async () => {
     const { container, root } = await mount()
     const trigger = tombolBuka(container)

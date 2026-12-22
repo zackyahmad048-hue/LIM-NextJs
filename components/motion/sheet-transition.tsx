@@ -1,7 +1,8 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { cn } from '@/lib/utils'
+import { MOTION } from './motion-tokens'
 
 type SheetTransitionProps = {
   open: boolean
@@ -10,10 +11,11 @@ type SheetTransitionProps = {
   className?: string
 }
 
-// Masuk/keluar bottom sheet & drawer dengan spring ringan; reduced motion = fade singkat (§8.2).
+// Masuk/keluar bottom sheet & drawer: 500 ms easeInOut, transform + opacity.
+// `initial` konstan (tanpa useReducedMotion) agar markup server === klien;
+// MotionProvider me-skip offset saat reduce dan mempertahankan fade.
 export function SheetTransition({ open, children, side = 'bottom', className }: SheetTransitionProps) {
-  const reduceMotion = useReducedMotion()
-  const offset = side === 'bottom' ? { y: '100%' } : { x: '100%' }
+  const offset = side === 'bottom' ? { y: MOTION.enterY } : { x: MOTION.enterY }
 
   return (
     <AnimatePresence initial={false}>
@@ -21,14 +23,10 @@ export function SheetTransition({ open, children, side = 'bottom', className }: 
         <motion.div
           data-motion
           className={cn(className)}
-          initial={reduceMotion ? { opacity: 0 } : offset}
-          animate={reduceMotion ? { opacity: 1 } : { x: 0, y: 0 }}
-          exit={reduceMotion ? { opacity: 0 } : offset}
-          transition={
-            reduceMotion
-              ? { duration: 0.01 }
-              : { type: 'spring', stiffness: 380, damping: 34, mass: 0.8 }
-          }
+          initial={{ opacity: 0, ...offset }}
+          animate={{ opacity: 1, x: 0, y: 0 }}
+          exit={{ opacity: 0, ...offset }}
+          transition={{ duration: MOTION.duration, ease: MOTION.ease }}
         >
           {children}
         </motion.div>

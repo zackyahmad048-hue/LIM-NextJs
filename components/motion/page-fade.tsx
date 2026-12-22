@@ -1,34 +1,21 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { MOTION } from './motion-tokens'
 
-// Dipakai di app/(public)/template.tsx: transisi halaman slide dari kanan + overlay awal.
+// Transisi rute: konten memudar + naik 500 ms, tanpa overlay dan tanpa delay tambahan.
+// `initial` konstan (server === klien); reduce ditangani MotionProvider yang me-skip y
+// dan mempertahankan fade. `data-motion` + <noscript> menjaga konten terlihat tanpa JS.
 export function PageFade({ children }: { children: React.ReactNode }) {
-  const reduceMotion = useReducedMotion()
-
   return (
-    <div className="relative min-h-full">
-      {!reduceMotion && (
-        <motion.div
-          aria-hidden
-          className="pointer-events-none fixed inset-0 z-[70] bg-background"
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 0 }}
-          transition={{ duration: 0.35, ease: 'easeOut' }}
-        />
-      )}
-      <motion.div
-        data-motion
-        className="min-h-full"
-        initial={reduceMotion ? { opacity: 1 } : { x: 24, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
-        transition={{
-          duration: 0.5,
-          ease: [0.16, 1, 0.3, 1],
-        }}
-      >
-        {children}
-      </motion.div>
-    </div>
+    <motion.div
+      data-motion
+      className="min-h-full"
+      initial={{ opacity: 0, y: MOTION.enterY }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: MOTION.duration, ease: MOTION.ease }}
+    >
+      {children}
+    </motion.div>
   )
 }

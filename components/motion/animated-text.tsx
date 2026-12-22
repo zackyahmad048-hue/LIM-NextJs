@@ -2,6 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { motion, useInView } from "motion/react";
+import { MOTION } from "./motion-tokens";
 
 type AnimatedTextProps = {
   text: string;
@@ -14,13 +15,16 @@ type AnimatedTextProps = {
   onAnimationComplete?: () => void;
 };
 
+// Blok teks masuk sekali saat terlihat: opacity 0 → 1, y 24 → 0, 500 ms easeInOut.
+// `initial` konstan agar markupserver === klien. Reduce: MotionProvider me-skip y,
+// fade tetap; marquee tidak dipakai di sini.
 export function AnimatedText({
   text,
   className,
   animateBy = "block",
   direction = "bottom",
-  delay = 500,
-  stepDuration = 0.6,
+  delay = 0,
+  stepDuration = MOTION.duration,
   threshold = 0.1,
   onAnimationComplete,
 }: AnimatedTextProps) {
@@ -33,21 +37,19 @@ export function AnimatedText({
     return text.split(" ");
   }, [text, animateBy]);
 
-  const yFrom = direction === "top" ? -12 : 12;
+  const yFrom = direction === "top" ? -MOTION.enterY : MOTION.enterY;
+  const transition = { duration: stepDuration, ease: MOTION.ease, delay };
 
   if (animateBy === "block") {
     return (
       <motion.span
         ref={ref}
+        data-motion
         className={className}
         aria-label={text}
         initial={{ opacity: 0, y: yFrom }}
         animate={isInView ? { opacity: 1, y: 0 } : undefined}
-        transition={{
-          duration: stepDuration,
-          delay: delay / 1000,
-          ease: [0.16, 1, 0.3, 1],
-        }}
+        transition={transition}
         onAnimationComplete={onAnimationComplete}
         style={{ display: "inline-block" }}
       >
@@ -61,13 +63,10 @@ export function AnimatedText({
       {segments!.map((seg, i) => (
         <motion.span
           key={i}
+          data-motion
           initial={{ opacity: 0, y: yFrom }}
           animate={isInView ? { opacity: 1, y: 0 } : undefined}
-          transition={{
-            duration: stepDuration,
-            delay: (delay / 1000) * i,
-            ease: [0.16, 1, 0.3, 1],
-          }}
+          transition={{ ...transition, delay: delay + Math.min(i, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren }}
           onAnimationComplete={i === segments!.length - 1 ? onAnimationComplete : undefined}
           style={{ display: "inline-block", whiteSpace: animateBy === "words" ? "pre" : "normal" }}
         >
