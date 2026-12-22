@@ -18,7 +18,7 @@ Mandatory first source of truth for agents. Read before writing code. If a reque
 ## Commands
 
 ```bash
-bun install                 # install (bun.lockb)
+bun install                 # install (bun.lock)
 bun run dev                 # dev server (Turbopack)
 bun run lint                # ESLint
 bun run typecheck           # tsc --noEmit
@@ -44,7 +44,7 @@ bun run test                # vitest run (colocated *.test.ts)
 bun run test:e2e            # playwright
 ```
 
-**Before declaring done:** `bun run lint && bun run typecheck`
+**Before declaring done:** `bun run lint && bun run typecheck && bun run test && bunx next build`
 
 ## Architecture (modular monolith, DDD)
 
@@ -72,12 +72,14 @@ Next.js 16: route protection lives in root `proxy.ts`, not `middleware.ts`. `par
 - Letter numbering: only on transition to `SENT`, reset per `PeriodeKhidmat`, counters in a `Serializable` transaction.
 - Prisma Client output: `generated/client`. Import only from `@/generated/client`.
 - Production schema changes via `migrate deploy`; never `db push`/`--force-reset` on production.
-- **Preview deploys share the production database** (Vercel preview `DATABASE_URL` = production, Owner decision): pushing any branch triggers a preview build whose `migrate deploy` applies pending migrations to production. Show new migration SQL to the Owner and get approval **before pushing**; keep migrations additive-only until merged.
+- **Preview deploys share the production database** (Vercel preview `DATABASE_URL` = production, Owner decision; cannot be verified from repo; Owner will verify in Vercel). Neon branch per-PR is a proposed target only, not current fact. Pushing any branch triggers a preview build whose `migrate deploy` applies pending migrations to production. Show new migration SQL to the Owner and get approval **before pushing**; keep migrations additive-only until merged.
+- **`bun run build` executes `prisma generate && prisma migrate deploy && next build`**, running `migrate deploy` against the active `DATABASE_URL`. **DILARANG menjalankan `bun run build` untuk verifikasi lokal** (menjalankan migrasi ke database yang aktif). Verifikasi lokal pakai `bunx next build` (hanya jika `DATABASE_URL` menunjuk database lokal/terisolasi). Pemisahan `migrate deploy` dari `next build` hanya sebagai usulan ADR; tidak mengubah `package.json`/`vercel.json`.
 - **Partial unique index on `DelegasiSafari.userId` WHERE `deletedAt` IS NULL** exists in production DB (created via raw SQL in PR #80 migration `20261216180000_adr019_drop_approval_unique_delegasi`). Prisma schema does **not** declare this index (`@@unique([userId])` partial not supported). **Do not** accept `DROP INDEX` proposals from `prisma migrate dev` for this index; it only exists in DB, not in Prisma schema. CI uses `prisma migrate deploy` (not `migrate diff`), so this is not an issue currently.
 
 ## Auth & authorization
 
 - Roles (`Role` enum): `OWNER`, `ADMIN_SEKRETARIAT`, `TIM_WAJIB_KHIDMAH`, `CONTENT_MANAGER`, `ADMIN_BIDANG_SAFARI`, `ADMIN_BIDANG_PESANTREN_RAMADAN`, `PW`, `PC`, `PAC`, `PANITIA_SAFARI_DAERAH`, `DELEGASI_SAFARI_DAERAH`, `PENGAJAR_PESANTREN_RAMADAN`, `GURU_BANTU`, `LEMBAGA_EKSTERNAL`, `PONDOK_INTERNAL`.
+- **Role count**: 15 (enum Prisma). `docs/backend/10.ROLE_MAPPING.md` mencatat 14 role (mengabaikan `PAC`); `PAC` dicatat "perlu keputusan Owner" (Owner: pertahankan 15 role). Konflik tertulis di `docs/backend/10.ROLE_MAPPING.md`; tidak mengubah enum/Schema tanpa keputusan Owner.
 - `AccountType`: `PERSONAL` | `ORGANIZATIONAL`. Organizational mutations must record `namaPengisi` + `jabatanPengisi`.
 - Effective permission = `role` + the actor's unit from `OrganizationalAccount` (the unit source actually in use). `PenugasanStruktural`/`PeriodeKhidmat` exist in schema but are **not** an active authorization source in practice (Owner decision 2026-12-15, ADR-018 PR-4 addendum) — do not build authorization on them without Owner confirmation.
 - Row-Level Security is mandatory: scope every query by the caller's organization (PC Surabaya ≠ PC Malang).
@@ -119,14 +121,13 @@ Read before implementing:
 - `docs/backend/06.RBAC.md` — per-role permission matrix
 - `docs/backend/07.DEPLOYMENT.md` — CI/CD, rollback, backup
 - `docs/backend/08.DEVELOPMENT.md` — git workflow, review, standards
-- `docs/backend/09.ADR.md` — architecture decisions
+- `docs/backend/09.ADR.md` — architecture decisions (ADR di `docs/backend/NNN.ADR-NNN.md`)
 - Before creating `ADR-NNN`: check open PRs and remote branches for the same number (`gh pr list`, `git ls-remote --heads origin`) — parallel sessions have collided on the same ADR number before.
-- `docs/backend/AUTH_SETUP.md` — Better Auth config + seed data
 - `prisma/schema.prisma` — ground truth for models, fields, enums
 
-Seed credentials (after `db:seed`): `owner@lim.or.id / owner123`, `admin@lim.or.id / admin123`.
-
 Escalation rule: if docs and code disagree, report the conflict — do not silently pick one.
+
+**Kredensial seed** (`owner@lim.or.id`, `admin@lim.or.id`, dsb.) **tidak ditulis di sini**. Kredensial seed tersebar di: `prisma/seed.ts:1`, `docs/backend/AUTH_SETUP.md:1`, `e2e/wajib-khidmah.spec.ts:1`, `e2e/safari.spec.ts:1`, `e2e/rekap.spec.ts:1`, `e2e/safari.spec.ts:2`, `e2e/safari.spec.ts:3`, `e2e/safari.spec.ts:4` (berkas:baris, tanpa nilai). `env.example` berisi kredensial LightRAG, bukan LIM. **Tidak ada env.example untuk LIM NextJS**. Rotasi kredensial oleh Owner diperlukan karena riwayat git; tidak ada env.example LIM untuk rujukan nilai. Rujuk `env.example` hanya untuk nama variabel (tanpa nilai).
 
 ## Agent skills
 

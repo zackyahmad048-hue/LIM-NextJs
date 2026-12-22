@@ -5,7 +5,7 @@ How the engineering skills should consume this repo's domain documentation when 
 ## Before exploring, read these
 
 - **`GLOSSARY.md`** at the repo root.
-- **`docs/adr/`**: read ADRs that touch the area you're about to work in.
+- **`docs/backend/`** (ADR di `docs/backend/NNN.ADR-NNN.md`): read ADRs that touch the area you're about to work in.
 
 If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The `/domain-modeling` skill creates them lazily when terms or decisions actually get resolved.
 
@@ -14,9 +14,10 @@ If any of these files don't exist, **proceed silently**. Don't flag their absenc
 ```
 /
 ├── GLOSSARY.md
-├── docs/adr/
-│   ├── 0001-...
-│   └── 0002-...
+├── docs/backend/
+│   ├── 001.ADR-001.md
+│   ├── 002.ADR-002.md
+│   └── ...
 └── ...
 ```
 
