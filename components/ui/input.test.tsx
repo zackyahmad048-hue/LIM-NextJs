@@ -23,16 +23,16 @@ async function mountInput() {
   return { container, root }
 }
 
-describe('Input target sentuh mobile', () => {
-  it('tinggi minimal 44px, teks 16px, dan radius token di mobile; rapat di md ke atas', async () => {
+describe('Input target sentuh mobile/tablet', () => {
+  it('tinggi minimal 44px, teks 16px, dan radius token di mobile/tablet; rapat di lg ke atas', async () => {
     const { container, root } = await mountInput()
     const input = container.querySelector('input')!
     expect(input.className).toContain('min-h-11')
     expect(input.className).toContain('text-base')
     expect(input.className).toContain('rounded-xl')
     expect(input.className).not.toContain('rounded-3xl')
-    expect(input.className).toContain('md:min-h-9')
-    expect(input.className).toContain('md:text-sm')
+    expect(input.className).toContain('lg:min-h-9')
+    expect(input.className).toContain('lg:text-sm')
     await act(async () => root.unmount())
   })
 })
