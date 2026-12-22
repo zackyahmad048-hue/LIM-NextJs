@@ -4,7 +4,10 @@ import Link from 'next/link'
 import React from 'react'
 import { fetchRekapBulanan } from '@/modules/wajib-khidmah/presentation/queries/fetch-rekap-bulanan.query'
 import type { StatusAbsensi } from '@/modules/wajib-khidmah/domain/absensi.types'
-import { ScrollHint } from '@/components/data/scroll-hint'
+import { ReuiDataTable, type DataGridFeatures, type MobileColumnMeta } from '@/components/data/reui-data-table'
+import { format } from 'date-fns'
+import { id } from 'date-fns/locale'
+import type { ColumnDef } from '@tanstack/react-table'
 
 interface RekapBulananPageProps {
   penugasanId: string
@@ -12,8 +15,23 @@ interface RekapBulananPageProps {
   initialTahun: number
 }
 
-const hariBulan = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
 const namaBulan = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
+
+const statusColors: Record<StatusAbsensi, string> = {
+  HADIR: 'bg-green-100 text-green-800',
+  IZIN: 'bg-blue-100 text-blue-800',
+  SICK: 'bg-yellow-100 text-yellow-800',
+  ALFA: 'bg-red-100 text-red-800',
+  REMUKAN: 'bg-gray-100 text-gray-800',
+}
+
+type DetailRow = {
+  id: string
+  tanggal: string
+  hari: string
+  status: StatusAbsensi
+  jumlahJamaah: number | null
+}
 
 export async function RekapBulananPage({
   penugasanId,
@@ -23,13 +41,47 @@ export async function RekapBulananPage({
   const { data } = await fetchRekapBulanan(penugasanId, initialBulan, initialTahun)
   const rekap = data
 
-  const statusColors: Record<StatusAbsensi, string> = {
-    HADIR: 'bg-green-100 text-green-800',
-    IZIN: 'bg-blue-100 text-blue-800',
-    SICK: 'bg-yellow-100 text-yellow-800',
-    ALFA: 'bg-red-100 text-red-800',
-    REMUKAN: 'bg-gray-100 text-gray-800',
-  }
+  const detailRows: DetailRow[] = rekap?.detailHarian?.map((item) => {
+    const tgl = new Date(item.tanggal)
+    const hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][tgl.getDay()]
+    return {
+      id: item.tanggal.toISOString(),
+      tanggal: format(tgl, 'd MMMM', { locale: id }),
+      hari,
+      status: item.status,
+      jumlahJamaah: item.jumlahJamaah ?? null,
+    }
+  }) ?? []
+
+  const columns: ColumnDef<DataGridFeatures, DetailRow>[] = React.useMemo(
+    () => [
+      {
+        accessorKey: 'hariTanggal',
+        header: 'Hari',
+        cell: ({ row }) => (
+          <span className="whitespace-nowrap">{`${row.original.hari}, ${row.original.tanggal}`}</span>
+        ),
+        meta: { mobileRole: 'title' as const } satisfies MobileColumnMeta,
+      },
+      {
+        accessorKey: 'status',
+        header: 'Status',
+        cell: ({ row }) => (
+          <span className={`px-2 py-0.5 rounded-full text-sm font-medium ${statusColors[row.original.status]}`}>
+            {row.original.status}
+          </span>
+        ),
+        meta: { mobileHidden: false } satisfies MobileColumnMeta,
+      },
+      {
+        accessorKey: 'jumlahJamaah',
+        header: 'Jamaah',
+        cell: ({ row }) => <span className="text-right">{row.original.jumlahJamaah ?? '-'}</span>,
+        meta: { mobileHidden: false } satisfies MobileColumnMeta,
+      },
+    ],
+    [statusColors]
+  )
 
   return (
     <div className="space-y-6">
@@ -110,38 +162,13 @@ export async function RekapBulananPage({
           <CardDescription>Ringkasan kehadiran per hari</CardDescription>
         </CardHeader>
         <CardContent>
-          {rekap?.detailHarian && rekap.detailHarian.length > 0 ? (
-            <ScrollHint scrollClassName="rounded-md border">
-              <table className="w-full min-w-[420px] text-sm">
-                <thead className="bg-muted/50">
-                  <tr>
-                    <th className="sticky left-0 z-10 bg-muted/50 px-4 py-2 text-left">Hari</th>
-                    <th className="px-4 py-2 text-right">Status</th>
-                    <th className="px-4 py-2 text-right">Jamaah</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rekap.detailHarian.map((item) => {
-                    const tgl = new Date(item.tanggal)
-                    const hari = hariBulan[tgl.getDay()]
-                    const tanggal = `${tgl.getDate()} ${namaBulan[tgl.getMonth()]}`
-                    return (
-                      <tr key={item.tanggal.toISOString()} className="border-t">
-                        <td className="sticky left-0 z-10 bg-background px-4 py-2">{`${hari}, ${tanggal}`}</td>
-                        <td className="px-4 py-2 text-right">
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-sm font-medium ${statusColors[item.status]}`}
-                          >
-                            {item.status}
-                          </span>
-                        </td>
-                        <td className="px-4 py-2 text-right">{item.jumlahJamaah ?? '-'}</td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </ScrollHint>
+          {detailRows.length > 0 ? (
+            <ReuiDataTable
+              columns={columns}
+              data={detailRows}
+              showSearch={false}
+              showPagination={false}
+            />
           ) : (
             <p className="text-muted-foreground text-sm">Tidak ada data detail</p>
           )}
