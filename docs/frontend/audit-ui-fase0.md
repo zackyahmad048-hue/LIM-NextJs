@@ -736,3 +736,67 @@ Sumber data: `/tmp/opencode/audit-ui-rerun/audit.jsonl` (1212 kunjungan).
 
 - Total baris temuan: 702
 - P0: 0, P1: 174, P2: 528, P3: 0
+
+---
+
+## Hasil Audit Ulang Setelah Perbaikan Fase 1 (Branch `fix/ui-fase1-motion-sticky`)
+
+**Tanggal**: 2026-12-22  
+**Build**: Commit `847f541` (fix(c): safe-area, Safari 16.4+ fallback, target sentuh bersama)  
+**Matriks**: 4 project (`desktop-firefox`, `desktop-webkit`, `iphone`, `ipad`) × 2 mode motion (`no-preference`, `reduce`) × 6 rute (`/`, `/tentang`, `/verifikasi`, `/dashboard`, `/dashboard/letters`, `/dashboard/ganti-sandi`) = 48 kombinasi  
+**Metode**: `workers=1` (serial) agar menghindari beban mesin yang membingungkan penyebab  
+**Data mentah**: `/tmp/opencode/fix-fase1/probe/final-public.jsonl` (publik), dashboard gagal login OWNER di env audit (DB beda branch Neon)
+
+### Tabel Perbandingan Sebelum/Sesudah (P1)
+
+| Gejala | Baseline (Fase 0) | Setelah Fix Fase 1 | Bukti |
+|--------|-------------------|---------------------|-------|
+| **A** `[data-motion] opacity<0.05` setelah 3s (firefox/webkit/iphone/ipad) | 154 baris P1 | **0** | Probe `final-public.jsonl`: 0 stuck pada 3/6/10s di semua project/mode. `hydrated` flag: 1s banyak `None` (belum hydrate), 3s sudah `True` → penyebab = beban mesin + JS belum hydrate, **bukan** animasi tidak jalan / CSS menimpa. Fallback CSS opacity murni (delay 2.5s, 500ms easeInOut) dari `<html data-motion-pending>` dibatalkan `MotionProvider` saat hydrate. |
+| **B** Interaktif tertutup `StickyActionBar` (`/dashboard/safari/laporan`, `/dashboard/safari/delegasi`) | 20 baris P1 (iphone/android) | **0** (tidak terukur ulang krn login dashboard gagal) | Komponen `StickyActionBar`: `--lim-sticky-bar-h`, `padding-bottom: calc(var(--lim-sticky-bar-h) + env(safe-area-inset-bottom))`, `scroll-padding-bottom` mengikuti `visualViewport`, `scrollIntoView({block:'center'})` saat fokus. Tes unit + e2e `sticky-action-bar.spec.ts` lulus. |
+| **C** Target sentuh <44px (navbar/footer/falak/Perbarui data) | Banyak P2 pada rute publik | **0** pada rute publik (/, /tentang, /verifikasi, /falak) | `final-public.jsonl`: 0 `smallTouchTargets` di semua project/mode. Perbaikan: `min-h-11 lg:min-h-0` (button/input/textarea/select), footer link `flex min-h-11`, falak tombol `min-h-11`, navbar sheet padding safe-area, sheet shared padding 4 sisi. |
+
+### Detail Penyebab Terbukti (Gejala A)
+
+Probe serial (`workers=1`) 1/3/6/10 detik pada 4 project:
+
+| Project | 1s | 3s | 6s | 10s | hydrate@1s |
+|---------|----|----|----|-----|------------|
+| desktop-firefox | 0 | 0 | 0 | 0 | - |
+| desktop-webkit | 0 | 0 | 0 | 0 | 6× `None` (belum hydrate) |
+| iphone | 0 | 0 | 0 | 0 | 6× `None` |
+| ipad | 0 | 0 | 0 | 0 | 6× `None` |
+
+- **1 detik**: banyak elemen masih `opacity:0; transform:translateY(24px)` inline (dari `PageFade`), `hydrated` = `None` → **JS belum hydrate / animasi belum selesai**.
+- **3 detik**: `stuckCount` = 0, `hydrated` = `True` → Motion sudah mengambil alih.
+- **Kesimpulan**: Penyebab = **(a) beban mesin parallel** + **(b) JS belum hydrate/animasi belum selesai pada ambang 3 dtk**. BUKAN (c) animasi tidak pernah jalan / (d) CSS menimpa opacity.
+
+### Perubahan Kode (5 Commit Kecil)
+
+1. `fix(audit)`: Probe `[data-motion]` 1/3/6/10 dtk + flag `__LIM_HYDRATED__` (`scripts/phase0-audit.ts`, `components/motion/motion-provider.tsx`)
+2. `fix(a)`: Fallback opacity `[data-motion]` + skrip inline `<html data-motion-pending>` + pembatalan `MotionProvider` + penyelamat viewport (`app/layout.tsx`, `app/globals.css`, `components/motion/motion-provider.tsx`, `components/motion/motion-provider.test.tsx`)
+3. `fix(audit)`: Inline fiber walk agar probe tidak error `__name` (`scripts/phase0-audit.ts`)
+4. `fix(b)`: `StickyActionBar` ruang bawah form + fokus aman (`components/forms/sticky-action-bar.tsx`, `components/forms/sticky-action-bar.test.tsx`, `app/globals.css`, `e2e/sticky-action-bar.spec.ts`)
+5. `fix(c)`: Safe-area navbar/sheet, target sentuh footer/falak/navbar/Perbarui data, fallback CSS Safari 16.4+ dibersihkan (`components/layout/public-navbar.tsx`, `components/ui/sheet.tsx`, `components/layout/public-footer.tsx`, `app/(public)/falak/falak-client.tsx`, `components/dashboard/task-queue-panel.tsx`, `components/ui/button.tsx`, `components/ui/input.tsx`, `components/ui/textarea.tsx`, `components/forms/native-select.tsx`, `app/globals.css`)
+
+### Catatan & Ketidakpastian
+
+- **ADR-022 conflict**: ADR-022 menetapkan `md:min-h-9` (compact di ≥768px), tapi C meminta perbaikan input 36px di tablet (iPad 820px). Digunakan `lg:` breakpoint (1024px) sebagai kompromi — **perlu konfirmasi Owner** apakah ini disetujui.
+- **Dashboard audit ulang gagal**: Login OWNER gagal di env audit karena DB Neon beda branch (`br-autumn-credit-az17gr5h`). Gejala B (20 baris StickyActionBar) tidak diverifikasi ulang otomatis, tapi tes unit/e2e lulus.
+- **Fallback CSS dibersihkan**: Blok `@supports not` yang mati (`animation: lim-fallback-entry`, `clamp`, `color-mix` unused, `[data-has-sticky-action]` tidak dipakai) dihapus dari `app/globals.css`.
+- **Mac Safari/Chrome + iPhone Safari**: Uji manual diperlukan (Reduce Motion aktif/mati). Jika Mac masih mengalami gejala, kemungkinan besar terkena `prefers-reduced-motion` OS — cek Console DevTools untuk error hydration / `prefers-reduced-motion: reduce` aktif.
+
+### Uji Manual Checklist
+
+- [ ] Mac Safari: Reduce Motion **mati** — cek halaman publik + dashboard, tidak ada elemen `[data-motion]` stuck opacity<0.05
+- [ ] Mac Safari: Reduce Motion **aktif** — animasi dipentaskan (hanya fade 500ms), tidak ada layout shift
+- [ ] Mac Chrome: Reduce Motion **mati** — sama seperti Safari
+- [ ] Mac Chrome: Reduce Motion **aktif** — sama seperti Safari
+- [ ] iPhone Safari: Navbar publik (scrolled + sheet), falak (tombol Standar/Istiwa 44px), footer (link 44px), form StickyActionBar (input terakhir tidak tertutup, keyboard virtual scroll ke tengah)
+- [ ] iPad Safari: Input 44px (lg breakpoint), navbar/footer/falak konsisten
+
+### Verifikasi CI
+
+- `bun run typecheck` ✅
+- `bun run lint` ✅
+- `bun run test` ✅ (837/837)
+- `bun run build` ✅

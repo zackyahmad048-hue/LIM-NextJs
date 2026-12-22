@@ -2,6 +2,8 @@ import { expect, test, type Page } from '@playwright/test'
 
 // Audit P1 (20 baris): StickyActionBar tidak boleh menutupi input terakhir pada
 // iPhone/Android, baik tanpa fokus maupun saat keyboard virtual terbuka.
+test.use({ ignoreHTTPSErrors: true })
+
 async function login(page: Page) {
   const email = process.env.E2E_OWNER_EMAIL ?? ''
   const password = process.env.E2E_OWNER_PASSWORD ?? ''
