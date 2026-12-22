@@ -11,6 +11,20 @@ async function login(page: Page) {
   await page.waitForURL('**/dashboard', { timeout: 60_000 })
 }
 
+async function getFirstPenugasanId(page: Page): Promise<string | null> {
+  await page.goto('/dashboard/wajib-khidmah/penugasan')
+  // Tunggu tabel penugasan load
+  const row = page.locator('[data-slot="reui-data-table-cards"] li, [data-slot="reui-data-grid-table"] tbody tr').first()
+  if (await row.count() === 0) return null
+  // Ambil ID dari link detail atau dari data attribute
+  const link = row.locator('a[href*="/penugasan/"]').first()
+  if (await link.count() > 0) {
+    const href = await link.getAttribute('href')
+    return href?.split('/').pop() ?? null
+  }
+  return null
+}
+
 test.describe('Rekap Bulanan', () => {
   test.beforeAll(async () => {
     if (!process.env.DATABASE_URL) {
@@ -20,7 +34,14 @@ test.describe('Rekap Bulanan', () => {
 
   test('rekap bulanan page renders with detail table', async ({ page }) => {
     await login(page)
-    await page.goto('/dashboard/wajib-khidmah/laporan/rekap/test-penugasan?bulan=1&tahun=2025')
+    const penugasanId = await getFirstPenugasanId(page)
+    
+    if (!penugasanId) {
+      test.skip(true, 'Tidak ada penugasan di database untuk diuji.')
+      return
+    }
+    
+    await page.goto(`/dashboard/wajib-khidmah/laporan/rekap/${penugasanId}?bulan=1&tahun=2025`)
     
     // Should show the page title
     await expect(page.locator('h2:has-text("Rekap Bulanan")')).toBeVisible({ timeout: 30_000 })
