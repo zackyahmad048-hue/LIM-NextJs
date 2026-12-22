@@ -28,7 +28,7 @@ async function mount() {
 }
 
 describe('NativeSelect', () => {
-  it('punya target sentuh 44px, teks 16px, dan radius besar di mobile', async () => {
+  it('punya target sentuh 44px, teks 16px, dan radius besar di mobile/tablet', async () => {
     const { container, root } = await mount()
     const select = container.querySelector('select')!
     expect(select.className).toContain('min-h-11')
