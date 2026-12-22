@@ -48,6 +48,7 @@ const PROJECTS: ProjectDef[] = [
   { name: 'android', engine: 'chromium', device: 'Pixel 5', viewport: { width: 393, height: 851 }, note: 'Android (Chromium) 393', base: HTTP_BASE },
 ]
 
+const MOBILE_PROJECTS = new Set(['iphone', 'ipad', 'android'])
 const MOTION_MODES = ['no-preference', 'reduce'] as const
 
 const PUBLIC_ROUTES = [
@@ -65,6 +66,16 @@ const PUBLIC_ROUTES = [
 ]
 
 const DASHBOARD_EXTRA = ['/dashboard/ganti-sandi']
+// 7 role utama: ambil seluruh rute nav yang ditemukan dari /dashboard.
+const PRIMARY_NAV_ROLES = new Set([
+  'OWNER',
+  'ADMIN_SEKRETARIAT',
+  'ADMIN_BIDANG_SAFARI',
+  'ADMIN_BIDANG_PESANTREN_RAMADAN',
+  'CONTENT_MANAGER',
+  'TIM_WAJIB_KHIDMAH',
+  'PANITIA_SAFARI_DAERAH',
+])
 const SETTLE_MS = 3000
 // Mesin kecil (2 CPU / 3GB RAM): 2 context paralel per browser, project berurutan.
 const PARALLEL = 2
@@ -157,7 +168,8 @@ async function visit(
     if (finalUrl.pathname !== route.split('#')[0] && finalUrl.pathname !== route) {
       symptoms.redirectedTo = finalUrl.pathname + finalUrl.search
     }
-    const probe = await page.evaluate(() => {
+    const isMobile = MOBILE_PROJECTS.has(project.name)
+    const probe = await page.evaluate((collectTouch: boolean) => {
       const de = document.documentElement
       const out: {
         textLen: number
@@ -220,21 +232,24 @@ async function visit(
         if (top !== el && !el.contains(top) && !top?.contains(el)) out.covered++
       }
       // Target sentuh < 44px (elemen interaktif terlihat di viewport).
-      const touchables = Array.from(
-        document.querySelectorAll<HTMLElement>('a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [role="tab"]'),
-      )
-      for (const el of touchables) {
-        const r = el.getBoundingClientRect()
-        const inView = r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth
-        if (!inView || r.width === 0 || r.height === 0) continue
-        const cs = getComputedStyle(el)
-        if (cs.visibility === 'hidden' || cs.display === 'none') continue
-        if (r.width < 44 || r.height < 44) {
-          const text = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('name') || '').trim().slice(0, 40)
-          out.smallTouchTargets.push({ tag: el.tagName.toLowerCase(), text, w: Math.round(r.width), h: Math.round(r.height) })
+      // Hanya dihitung untuk viewport mobile/tablet (disuplai oleh caller).
+      if (collectTouch) {
+        const touchables = Array.from(
+          document.querySelectorAll<HTMLElement>('a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [role="tab"]'),
+        )
+        for (const el of touchables) {
+          const r = el.getBoundingClientRect()
+          const inView = r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth
+          if (!inView || r.width === 0 || r.height === 0) continue
+          const cs = getComputedStyle(el)
+          if (cs.visibility === 'hidden' || cs.display === 'none') continue
+          if (r.width < 44 || r.height < 44) {
+            const text = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('name') || '').trim().slice(0, 40)
+            out.smallTouchTargets.push({ tag: el.tagName.toLowerCase(), text, w: Math.round(r.width), h: Math.round(r.height) })
+          }
         }
+        out.smallTouchTargets = out.smallTouchTargets.slice(0, 30)
       }
-      out.smallTouchTargets = out.smallTouchTargets.slice(0, 30)
 
       // Indikasi notch/home-indicator: fixed/sticky di tepi atas/bawah tanpa safe-area.
       const edgeFixed = Array.from(document.querySelectorAll<HTMLElement>('header, nav, footer, [data-slot="sheet-content"], [class*="fixed"], [class*="sticky"]'))
@@ -248,16 +263,16 @@ async function visit(
         const hasSafeTop = /safe-area-inset-top|env\(safe-area-inset-top\)/.test(cls + style)
         const hasSafeBottom = /safe-area-inset-bottom|env\(safe-area-inset-bottom\)/.test(cls + style)
         if (cs.position === 'fixed' && r.top <= 1 && r.height > 20 && !hasSafeTop) {
-          out.notchIssues.push(`fixed-top tanpa safe-area: <${el.tagName.toLowerCase()}> class="${cls.slice(0,80)}"`)
+          out.notchIssues.push(`fixed-top tanpa safe-area: <${el.tagName.toLowerCase()}> class="${cls.slice(0, 80)}"`)
         }
         if (cs.position === 'fixed' && Math.abs(r.bottom - window.innerHeight) <= 1 && r.height > 20 && !hasSafeBottom) {
-          out.notchIssues.push(`fixed-bottom tanpa safe-area: <${el.tagName.toLowerCase()}> class="${cls.slice(0,80)}"`)
+          out.notchIssues.push(`fixed-bottom tanpa safe-area: <${el.tagName.toLowerCase()}> class="${cls.slice(0, 80)}"`)
         }
       }
       out.notchIssues = Array.from(new Set(out.notchIssues)).slice(0, 10)
 
       return out
-    })
+    }, isMobile)
     symptoms.blank = probe.textLen < 30 && !probe.hasHeading
     symptoms.stuckHidden = probe.stuck
     symptoms.overlayBlocked = probe.overlay
@@ -333,6 +348,8 @@ async function loginCookies(role: string): Promise<Cookie[] | null> {
 }
 
 async function navRoutesFor(role: string, cookies: Cookie[]): Promise<string[]> {
+  // Pakai cookie role yang diberikan (bukan hardcoded OWNER) agar nav yang
+  // diekstrak sesuai izin role tersebut.
   const browser = await chromium.launch()
   const context = await browser.newContext({
     baseURL: HTTPS_BASE,
@@ -368,9 +385,10 @@ async function main() {
   const roleFilter = args.find((a) => a.startsWith('--role='))?.split('=')[1]
   const projectFilter = args.find((a) => a.startsWith('--project='))?.split('=')[1]
   const modeFilter = args.find((a) => a.startsWith('--mode='))?.split('=')[1]
+  const outName = args.find((a) => a.startsWith('--out-name='))?.split('=')[1]
 
   mkdirSync(OUT, { recursive: true })
-  const jsonl = `${OUT}/audit.jsonl`
+  const jsonl = `${OUT}/${outName ?? 'audit.jsonl'}`
   if (!existsSync(jsonl)) writeFileSync(jsonl, '')
   const shotDir = OUT
   const projects = PROJECTS.filter((p) => !projectFilter || p.name === projectFilter)
@@ -428,7 +446,10 @@ async function main() {
         console.error(`SKIP ${role}: login gagal`)
         continue
       }
-      const routes = await navRoutesFor(role, cookies)
+      // 7 role utama: seluruh rute nav. 8 role sisanya: minimal /dashboard + /dashboard/ganti-sandi.
+      const routes = PRIMARY_NAV_ROLES.has(role)
+        ? await navRoutesFor(role, cookies)
+        : ['/dashboard', '/dashboard/ganti-sandi']
       console.log(`${role}: ${routes.length} rute dashboard`)
       const jobsBase = routes.flatMap((route) =>
         modes.flatMap((mode) => [{ route, mode, role, cookies }]),
