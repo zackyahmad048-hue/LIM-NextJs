@@ -23,7 +23,7 @@ function SocialLinks() {
             rel="noopener noreferrer"
             aria-label={name}
             title={name}
-            className="flex size-9 items-center justify-center rounded-full bg-background text-muted-foreground ring-1 ring-border transition-colors hover:bg-primary hover:text-primary-foreground hover:ring-primary"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-background text-muted-foreground ring-1 ring-border transition-colors hover:bg-primary hover:text-primary-foreground hover:ring-primary lg:size-9 lg:min-h-0 lg:min-w-0"
           >
             <Icon className="size-4" />
           </a>
@@ -80,7 +80,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/artikel"
-                  className="text-muted-foreground transition-colors hover:text-primary"
+                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary lg:min-h-0"
                 >
                   Portal Artikel
                 </Link>
@@ -88,7 +88,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/falak"
-                  className="text-muted-foreground transition-colors hover:text-primary"
+                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary lg:min-h-0"
                 >
                   Jadwal Shalat
                 </Link>
@@ -96,7 +96,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/verifikasi"
-                  className="text-muted-foreground transition-colors hover:text-primary"
+                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary lg:min-h-0"
                 >
                   Verifikasi Surat
                 </Link>
@@ -104,7 +104,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/tentang"
-                  className="text-muted-foreground transition-colors hover:text-primary"
+                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary lg:min-h-0"
                 >
                   Tentang LIM
                 </Link>
@@ -121,7 +121,7 @@ export function PublicFooter() {
               <li>
                 <a
                   href="mailto:info@lim.or.id"
-                  className="transition-colors hover:text-primary"
+                  className="flex min-h-11 items-center transition-colors hover:text-primary lg:min-h-0"
                 >
                   info@lim.or.id
                 </a>

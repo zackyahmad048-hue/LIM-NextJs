@@ -83,7 +83,7 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
         {isEmpty ? (
           <div className="flex flex-col items-start gap-3 p-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <p>Semua tugas sudah tertangani. Belum ada yang perlu ditindaklanjuti.</p>
-            <Button variant="secondary" size="sm" onClick={() => router.refresh()}>
+            <Button variant="secondary" size="sm" className="min-h-11 lg:min-h-8" onClick={() => router.refresh()}>
               Perbarui data
             </Button>
           </div>

@@ -39,6 +39,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${notoSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.setAttribute('data-motion-pending','');",
+          }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
