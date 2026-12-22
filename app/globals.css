@@ -223,3 +223,37 @@
     }
   }
 }
+
+/* Pengaman [data-motion] bila JS gagal/hydrate lambat (audit P1 154 baris):
+   skrip inline root layout menandai <html> sebelum paint; MotionProvider
+   membatalkan saat Motion mengambil alih. Fade opacity murni 500 ms easeInOut
+   mulai 2,5 dtk mengikuti token components/motion/motion-tokens.ts. */
+@keyframes lim-motion-fallback {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html[data-motion-pending] [data-motion] {
+  animation: lim-motion-fallback 500ms cubic-bezier(0.42, 0, 0.58, 1) 2500ms both;
+}
+
+/* Ruang bawah form dengan StickyActionBar setinggi bar + safe-area (UI-MOBILE-STANDAR §7.3,
+   audit P1 20 baris interaktif tertutup). Atribut data-sticky-action-form dipasang
+   komponen bersama sebagai fallback bila browser belum mendukung :has(). */
+form:has([data-slot="sticky-action-bar"]),
+form[data-sticky-action-form] {
+  padding-bottom: calc(var(--lim-sticky-bar-h, 4.5rem) + env(safe-area-inset-bottom));
+  scroll-padding-bottom: calc(var(--lim-sticky-bar-h, 4.5rem) + env(safe-area-inset-bottom) + 1rem);
+}
+
+@media (min-width: 768px) {
+  form:has([data-slot="sticky-action-bar"]),
+  form[data-sticky-action-form] {
+    padding-bottom: 0;
+    scroll-padding-bottom: 0;
+  }
+}

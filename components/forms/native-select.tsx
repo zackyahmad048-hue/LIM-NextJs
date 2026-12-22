@@ -8,7 +8,7 @@ export function NativeSelect({ className, children, ...props }: React.ComponentP
       <select
         data-slot="native-select"
         className={cn(
-          'min-h-11 w-full min-w-0 appearance-none rounded-xl border border-border bg-input/50 py-1 pr-10 pl-3 text-base transition-[color,box-shadow,background-color] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:min-h-9 md:text-sm',
+          'min-h-11 w-full min-w-0 appearance-none rounded-xl border border-border bg-input/50 py-1 pr-10 pl-3 text-base transition-[color,box-shadow,background-color] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 lg:min-h-9 lg:text-sm',
           className,
         )}
         {...props}

@@ -92,6 +92,25 @@ type Cookie = {
   sameSite: 'Strict' | 'Lax' | 'None'
 }
 
+type StuckElement = {
+  selector: string
+  tag: string
+  className: string
+  parentDataMotion: string | null
+  owner: string | null
+  opacity: string
+  transform: string
+  inlineStyle: string
+  hydrated: boolean | undefined
+}
+
+type MotionSample = {
+  atMs: number
+  hydrated: boolean | undefined
+  stuckCount: number
+  stuck: StuckElement[]
+}
+
 type Symptom = {
   consoleErrors: string[]
   pageErrors: string[]
@@ -103,12 +122,52 @@ type Symptom = {
   coveredInteractives: number
   smallTouchTargets: Array<{ tag: string; text: string; w: number; h: number }>
   notchIssues: string[]
+  motionTimeline: MotionSample[]
   redirectedTo: string | null
   httpStatus: number | null
 }
 
 function slugRoute(route: string) {
   return route.replace(/^\/+/, '').replace(/[\/\[\]]/g, '_') || 'root'
+}
+
+async function sampleMotion(page: Page, atMs: number): Promise<MotionSample> {
+  return page.evaluate((ms) => {
+    const hydrated = (window as Window & { __LIM_HYDRATED__?: boolean }).__LIM_HYDRATED__
+    const stuck: StuckElement[] = []
+    for (const el of Array.from(document.querySelectorAll('[data-motion]'))) {
+      const r = el.getBoundingClientRect()
+      if (!(r.top < window.innerHeight && r.bottom > 0 && r.height > 0)) continue
+      const cs = getComputedStyle(el)
+      if (parseFloat(cs.opacity) >= 0.05) continue
+      const parent = el.parentElement?.closest('[data-motion]')
+      const cls = typeof el.className === 'string' ? el.className : ''
+      let owner: string | null = null
+      const fiberKey = Object.keys(el).find((k) => k.startsWith('__reactFiber$'))
+      if (fiberKey) {
+        let fiber: unknown = (el as unknown as Record<string, unknown>)[fiberKey]
+        for (let i = 0; fiber && i < 20 && !owner; i++) {
+          const f = fiber as { type?: unknown; elementType?: unknown; return?: unknown; _debugOwner?: { name?: string } }
+          const type = f.type ?? f.elementType
+          if (typeof type === 'function' && type.name) owner = type.name
+          else if (f._debugOwner?.name) owner = f._debugOwner.name
+          else fiber = f.return
+        }
+      }
+      stuck.push({
+        selector: `${el.tagName.toLowerCase()}[data-motion]${cls ? '.' + cls.trim().split(/\s+/).slice(0, 3).join('.') : ''}`,
+        tag: el.tagName.toLowerCase(),
+        className: cls.slice(0, 160),
+        parentDataMotion: parent ? `${parent.tagName.toLowerCase()}[data-motion]` : null,
+        owner,
+        opacity: cs.opacity,
+        transform: cs.transform,
+        inlineStyle: (el as HTMLElement).getAttribute('style') ?? '',
+        hydrated,
+      })
+    }
+    return { atMs: ms, hydrated, stuckCount: stuck.length, stuck }
+  }, atMs)
 }
 
 async function visit(
@@ -119,6 +178,7 @@ async function visit(
   cookies: Cookie[] | null,
   roleTag: string,
   shotDir: string,
+  timeline = false,
 ): Promise<{ symptoms: Symptom; screenshot: string | null }> {
   const deviceOpts = project.device ? devices[project.device] : {}
   const context: BrowserContext = await browser.newContext({
@@ -143,6 +203,7 @@ async function visit(
     coveredInteractives: 0,
     smallTouchTargets: [],
     notchIssues: [],
+    motionTimeline: [],
     redirectedTo: null,
     httpStatus: null,
   }
@@ -163,7 +224,17 @@ async function visit(
   try {
     const resp = await page.goto(route, { waitUntil: 'domcontentloaded', timeout: 30_000 })
     symptoms.httpStatus = resp?.status() ?? null
-    await page.waitForTimeout(SETTLE_MS)
+    if (timeline) {
+      let elapsed = 0
+      for (const at of [1000, 3000, 6000, 10000]) {
+        await page.waitForTimeout(at - elapsed)
+        elapsed = at
+        symptoms.motionTimeline.push(await sampleMotion(page, at))
+      }
+      symptoms.stuckHidden = symptoms.motionTimeline.find((s) => s.atMs === 3000)?.stuckCount ?? 0
+    } else {
+      await page.waitForTimeout(SETTLE_MS)
+    }
     const finalUrl = new URL(page.url())
     if (finalUrl.pathname !== route.split('#')[0] && finalUrl.pathname !== route) {
       symptoms.redirectedTo = finalUrl.pathname + finalUrl.search
@@ -386,12 +457,18 @@ async function main() {
   const projectFilter = args.find((a) => a.startsWith('--project='))?.split('=')[1]
   const modeFilter = args.find((a) => a.startsWith('--mode='))?.split('=')[1]
   const outName = args.find((a) => a.startsWith('--out-name='))?.split('=')[1]
+  const timeline = args.includes('--timeline')
+  const workersArg = Number(args.find((a) => a.startsWith('--workers='))?.split('=')[1])
+  const routeFilter = args.find((a) => a.startsWith('--routes='))?.split('=')[1]?.split(',').filter(Boolean)
+  const workers = Number.isFinite(workersArg) && workersArg > 0 ? workersArg : PARALLEL
+  const matchRoutes = (list: string[]) => routeFilter ? list.filter((r) => routeFilter.includes(r)) : list
 
   mkdirSync(OUT, { recursive: true })
   const jsonl = `${OUT}/${outName ?? 'audit.jsonl'}`
   if (!existsSync(jsonl)) writeFileSync(jsonl, '')
   const shotDir = OUT
-  const projects = PROJECTS.filter((p) => !projectFilter || p.name === projectFilter)
+  const projectNames = projectFilter?.split(',').filter(Boolean)
+  const projects = PROJECTS.filter((p) => !projectNames || projectNames.includes(p.name))
   const modes = MOTION_MODES.filter((m) => !modeFilter || m === modeFilter)
 
   let visited = 0
@@ -406,7 +483,7 @@ async function main() {
     const worker = async () => {
       while (idx < jobs.length) {
         const job = jobs[idx++]
-        const { symptoms, screenshot } = await visit(browser, project, job.mode, job.route, job.cookies, job.role || 'anon', shotDir)
+        const { symptoms, screenshot } = await visit(browser, project, job.mode, job.route, job.cookies, job.role || 'anon', shotDir, timeline)
         const rec = {
           ts: new Date().toISOString(),
           project: project.name,
@@ -422,13 +499,13 @@ async function main() {
         if (visited % 25 === 0) console.log(`[${visited}] ${((Date.now() - t0) / 1000).toFixed(0)}s terjual — terakhir: ${project.name}/${job.mode} ${job.route}`)
       }
     }
-    await Promise.all(Array.from({ length: PARALLEL }, worker))
+    await Promise.all(Array.from({ length: workers }, worker))
     await browser.close()
   }
 
   // Scope public
   if (scope === 'public' || scope === 'all') {
-    const jobsBase = PUBLIC_ROUTES.flatMap((route) =>
+    const jobsBase = matchRoutes(PUBLIC_ROUTES).flatMap((route) =>
       modes.flatMap((mode) => [{ route, mode, role: 'anon', cookies: null }]),
     )
     // Project berurutan (RAM/CPU terbatas); di dalam project 2 context paralel.
@@ -447,9 +524,11 @@ async function main() {
         continue
       }
       // 7 role utama: seluruh rute nav. 8 role sisanya: minimal /dashboard + /dashboard/ganti-sandi.
-      const routes = PRIMARY_NAV_ROLES.has(role)
-        ? await navRoutesFor(role, cookies)
-        : ['/dashboard', '/dashboard/ganti-sandi']
+      const routes = matchRoutes(
+        PRIMARY_NAV_ROLES.has(role)
+          ? await navRoutesFor(role, cookies)
+          : ['/dashboard', '/dashboard/ganti-sandi'],
+      )
       console.log(`${role}: ${routes.length} rute dashboard`)
       const jobsBase = routes.flatMap((route) =>
         modes.flatMap((mode) => [{ route, mode, role, cookies }]),
