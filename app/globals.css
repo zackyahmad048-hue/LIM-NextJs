@@ -223,3 +223,20 @@
     }
   }
 }
+
+/* Pengaman [data-motion] bila JS gagal/hydrate lambat (audit P1 154 baris):
+   skrip inline root layout menandai <html> sebelum paint; MotionProvider
+   membatalkan saat Motion mengambil alih. Fade opacity murni 500 ms easeInOut
+   mulai 2,5 dtk mengikuti token components/motion/motion-tokens.ts. */
+@keyframes lim-motion-fallback {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html[data-motion-pending] [data-motion] {
+  animation: lim-motion-fallback 500ms cubic-bezier(0.42, 0, 0.58, 1) 2500ms both;
+}
