@@ -134,19 +134,6 @@ function slugRoute(route: string) {
 async function sampleMotion(page: Page, atMs: number): Promise<MotionSample> {
   return page.evaluate((ms) => {
     const hydrated = (window as Window & { __LIM_HYDRATED__?: boolean }).__LIM_HYDRATED__
-    const ownerOf = (el: Element): string | null => {
-      const key = Object.keys(el).find((k) => k.startsWith('__reactFiber$'))
-      if (!key) return null
-      let fiber: unknown = (el as unknown as Record<string, unknown>)[key]
-      for (let i = 0; fiber && i < 20; i++) {
-        const f = fiber as { type?: unknown; elementType?: unknown; return?: unknown; _debugOwner?: { name?: string } }
-        const type = f.type ?? f.elementType
-        if (typeof type === 'function' && type.name) return type.name
-        if (f._debugOwner?.name) return f._debugOwner.name
-        fiber = f.return
-      }
-      return null
-    }
     const stuck: StuckElement[] = []
     for (const el of Array.from(document.querySelectorAll('[data-motion]'))) {
       const r = el.getBoundingClientRect()
@@ -155,12 +142,24 @@ async function sampleMotion(page: Page, atMs: number): Promise<MotionSample> {
       if (parseFloat(cs.opacity) >= 0.05) continue
       const parent = el.parentElement?.closest('[data-motion]')
       const cls = typeof el.className === 'string' ? el.className : ''
+      let owner: string | null = null
+      const fiberKey = Object.keys(el).find((k) => k.startsWith('__reactFiber$'))
+      if (fiberKey) {
+        let fiber: unknown = (el as unknown as Record<string, unknown>)[fiberKey]
+        for (let i = 0; fiber && i < 20 && !owner; i++) {
+          const f = fiber as { type?: unknown; elementType?: unknown; return?: unknown; _debugOwner?: { name?: string } }
+          const type = f.type ?? f.elementType
+          if (typeof type === 'function' && type.name) owner = type.name
+          else if (f._debugOwner?.name) owner = f._debugOwner.name
+          else fiber = f.return
+        }
+      }
       stuck.push({
         selector: `${el.tagName.toLowerCase()}[data-motion]${cls ? '.' + cls.trim().split(/\s+/).slice(0, 3).join('.') : ''}`,
         tag: el.tagName.toLowerCase(),
         className: cls.slice(0, 160),
         parentDataMotion: parent ? `${parent.tagName.toLowerCase()}[data-motion]` : null,
-        owner: ownerOf(el),
+        owner,
         opacity: cs.opacity,
         transform: cs.transform,
         inlineStyle: (el as HTMLElement).getAttribute('style') ?? '',
