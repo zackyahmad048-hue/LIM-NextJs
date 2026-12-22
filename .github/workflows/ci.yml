@@ -24,6 +24,8 @@ jobs:
         run: bun run typecheck
       - name: Test
         run: bun run test
+      - name: Build (Next.js)
+        run: bunx next build
       - name: API spec drift check
         run: bun run api:spec && git diff --exit-code -- openapi docs/api
 
