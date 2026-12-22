@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buttonVariants } from './button'
 
-describe('buttonVariants target sentuh mobile', () => {
+describe('buttonVariants target sentuh mobile/tablet', () => {
   it('default minimal 44px di mobile/tablet dan kembali rapat di lg ke atas', () => {
     const kelas = buttonVariants()
     expect(kelas).toContain('min-h-11')

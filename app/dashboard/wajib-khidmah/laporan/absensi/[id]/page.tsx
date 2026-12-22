@@ -7,12 +7,13 @@ import { AttendanceForm } from '@/app/dashboard/wajib-khidmah/laporan/attendance
 export const instant = false
 
 interface Props {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }
 
 export default async function AbsensiHarianPage({ params }: Props) {
+  const { id } = await params
   const penugasan = await withRequiredSessionTenant(() => listPenugasan())
-  const found = penugasan.find((p) => p.id === params.id)
+  const found = penugasan.find((p) => p.id === id)
 
   if (!found) notFound()
 
@@ -20,7 +21,7 @@ export default async function AbsensiHarianPage({ params }: Props) {
 
   return (
     <div className="max-w-md mx-auto">
-      <AttendanceForm penugasanId={params.id} hariIni={today} />
+      <AttendanceForm penugasanId={id} hariIni={today} />
     </div>
   )
 }

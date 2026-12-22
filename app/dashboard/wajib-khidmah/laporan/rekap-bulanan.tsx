@@ -3,8 +3,11 @@ import { Calendar } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 import { fetchRekapBulanan } from '@/modules/wajib-khidmah/presentation/queries/fetch-rekap-bulanan.query'
-import type { StatusAbsensi } from '@/modules/wajib-khidmah/domain/absensi.types'
-import { ScrollHint } from '@/components/data/scroll-hint'
+
+import { RekapDetailTable, type DetailRow } from './rekap-detail-table'
+import { getJakartaDateParts } from '@/modules/shared/domain/jakarta-date'
+import { format } from 'date-fns'
+import { id } from 'date-fns/locale'
 
 interface RekapBulananPageProps {
   penugasanId: string
@@ -12,8 +15,9 @@ interface RekapBulananPageProps {
   initialTahun: number
 }
 
-const hariBulan = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
 const namaBulan = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
+
+const HARI_INDONESIA = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
 
 export async function RekapBulananPage({
   penugasanId,
@@ -23,13 +27,21 @@ export async function RekapBulananPage({
   const { data } = await fetchRekapBulanan(penugasanId, initialBulan, initialTahun)
   const rekap = data
 
-  const statusColors: Record<StatusAbsensi, string> = {
-    HADIR: 'bg-green-100 text-green-800',
-    IZIN: 'bg-blue-100 text-blue-800',
-    SICK: 'bg-yellow-100 text-yellow-800',
-    ALFA: 'bg-red-100 text-red-800',
-    REMUKAN: 'bg-gray-100 text-gray-800',
-  }
+  const detailRows: DetailRow[] = rekap?.detailHarian?.map((item) => {
+    const tgl = new Date(item.tanggal)
+    // Pakai helper WIB agar hari/tanggal konsisten di server dan client
+    const { year, month, day } = getJakartaDateParts(tgl)
+    // Hitung nama hari dari bagian tanggal WIB (UTC), bukan zona server
+    const hari = HARI_INDONESIA[new Date(Date.UTC(year, month - 1, day)).getUTCDay()]
+    const tanggalWib = format(new Date(year, month - 1, day), 'd MMMM', { locale: id })
+    return {
+      id: item.tanggal.toISOString(),
+      tanggal: tanggalWib,
+      hari,
+      status: item.status,
+      jumlahJamaah: item.jumlahJamaah ?? null,
+    }
+  }) ?? []
 
   return (
     <div className="space-y-6">
@@ -110,38 +122,8 @@ export async function RekapBulananPage({
           <CardDescription>Ringkasan kehadiran per hari</CardDescription>
         </CardHeader>
         <CardContent>
-          {rekap?.detailHarian && rekap.detailHarian.length > 0 ? (
-            <ScrollHint scrollClassName="rounded-md border">
-              <table className="w-full min-w-[420px] text-sm">
-                <thead className="bg-muted/50">
-                  <tr>
-                    <th className="sticky left-0 z-10 bg-muted/50 px-4 py-2 text-left">Hari</th>
-                    <th className="px-4 py-2 text-right">Status</th>
-                    <th className="px-4 py-2 text-right">Jamaah</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rekap.detailHarian.map((item) => {
-                    const tgl = new Date(item.tanggal)
-                    const hari = hariBulan[tgl.getDay()]
-                    const tanggal = `${tgl.getDate()} ${namaBulan[tgl.getMonth()]}`
-                    return (
-                      <tr key={item.tanggal.toISOString()} className="border-t">
-                        <td className="sticky left-0 z-10 bg-background px-4 py-2">{`${hari}, ${tanggal}`}</td>
-                        <td className="px-4 py-2 text-right">
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-sm font-medium ${statusColors[item.status]}`}
-                          >
-                            {item.status}
-                          </span>
-                        </td>
-                        <td className="px-4 py-2 text-right">{item.jumlahJamaah ?? '-'}</td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </ScrollHint>
+          {detailRows.length > 0 ? (
+            <RekapDetailTable rows={detailRows} />
           ) : (
             <p className="text-muted-foreground text-sm">Tidak ada data detail</p>
           )}

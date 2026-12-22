@@ -24,6 +24,8 @@ jobs:
         run: bun run typecheck
       - name: Test
         run: bun run test
+      - name: Build (Next.js)
+        run: bunx next build
       - name: API spec drift check
         run: bun run api:spec && git diff --exit-code -- openapi docs/api
 
@@ -41,7 +43,7 @@ jobs:
       - name: Install Playwright browser
         run: bunx playwright install --with-deps chromium
       - name: Dashboard E2E smoke
-        run: bunx playwright test e2e/ui.spec.ts e2e/wajib-khidmah.spec.ts e2e/safari.spec.ts
+        run: bunx playwright test e2e/ui.spec.ts e2e/wajib-khidmah.spec.ts e2e/safari.spec.ts e2e/rekap.spec.ts
 
   # RLS & migrasi: jalankan seluruh rantai migrasi di database kosong, lalu
   # verifikasi policy sebagai role runtime non-bypass (lim_app). Tanpa ini,
