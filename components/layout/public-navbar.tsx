@@ -47,7 +47,7 @@ export function PublicNavbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 z-50 transition-[top,padding] duration-500 ease-in-out",
+        "fixed inset-x-0 z-50 motion-safe:transition-[top,padding] motion-safe:duration-500 motion-safe:ease-in-out motion-reduce:transition-none",
         // viewport-fit=cover membuat notch/iOS menutupi bagian atas layar. Pill melayang
         // didorong ke bawah notch; env()=0 di perangkat non-notch → tampilan tidak berubah.
         scrolled
@@ -57,7 +57,7 @@ export function PublicNavbar() {
     >
       <div
         className={cn(
-          "mx-auto w-full transition-[max-width,border-radius,border-color,background-color,box-shadow,backdrop-filter] duration-500 ease-in-out",
+          "mx-auto w-full motion-safe:transition-[max-width,border-radius,border-color,background-color,box-shadow,backdrop-filter] motion-safe:duration-500 motion-safe:ease-in-out motion-reduce:transition-none",
           // scrolled: bar lebar-penuh — latar membungkus area status bar, konten di bawah notch.
           scrolled
             ? "max-w-full rounded-none border-b border-border/80 bg-background/88 pt-[env(safe-area-inset-top)] shadow-sm backdrop-blur-xl"
@@ -187,7 +187,7 @@ export function PublicNavbar() {
                             href={item.href}
                             onClick={() => setIsMobileMenuOpen(false)}
                             className={cn(
-                              "flex items-center rounded-xl px-4 py-3 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
+                              "flex items-center rounded-xl px-4 min-h-11 py-3 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
                               isActive
                                 ? "bg-primary/10 text-primary ring-1 ring-primary/15"
                                 : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
