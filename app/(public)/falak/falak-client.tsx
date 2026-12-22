@@ -388,7 +388,7 @@ export function FalakClient() {
                       onClick={() => setMode(pilihan)}
                       aria-pressed={mode === pilihan}
                       className={cn(
-                        "flex-1 rounded-sm px-2.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:flex-none",
+                        "flex-1 min-h-11 rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:flex-none sm:min-h-0 sm:py-1.5",
                         mode === pilihan
                           ? "bg-card text-foreground shadow-sm"
                           : "text-muted-foreground",

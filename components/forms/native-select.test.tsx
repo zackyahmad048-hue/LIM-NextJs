@@ -34,7 +34,7 @@ describe('NativeSelect', () => {
     expect(select.className).toContain('min-h-11')
     expect(select.className).toContain('text-base')
     expect(select.className).toContain('rounded-xl')
-    expect(select.className).toContain('md:min-h-9')
+    expect(select.className).toContain('lg:min-h-9')
     // chevron dekoratif
     expect(container.querySelector('svg[aria-hidden="true"]')).toBeTruthy()
     await act(async () => root.unmount())

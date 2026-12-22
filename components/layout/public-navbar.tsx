@@ -146,7 +146,7 @@ export function PublicNavbar() {
             />
             <SheetContent
               side="right"
-              className="w-[320px] border-l-border/70 bg-background/95 backdrop-blur-xl sm:w-[360px]"
+              className="w-[320px] border-l-border/70 bg-background/95 backdrop-blur-xl sm:w-[360px] pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)]"
             >
               <SheetHeader className="border-b border-border/70 pb-4">
                 <SheetTitle className="flex items-center justify-between gap-3 text-left">
