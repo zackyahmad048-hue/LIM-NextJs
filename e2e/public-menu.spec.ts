@@ -179,7 +179,7 @@ test.describe('Public Fullscreen Menu', () => {
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
-      const popup = await page.locator('[data-base-ui-dialog-popup]').first()
+      const popup = await page.locator('[data-open]').first()
       await expect(popup).toBeVisible()
 
       // Check for safe area padding
@@ -207,7 +207,7 @@ test.describe('Public Fullscreen Menu', () => {
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
       // Menu should be visible and take full viewport
-      const popup = await page.locator('[data-base-ui-dialog-popup]').first()
+      const popup = await page.locator('[data-open]').first()
       await expect(popup).toBeVisible()
       
       // Check that menu content is displayed
@@ -221,7 +221,7 @@ test.describe('Public Fullscreen Menu', () => {
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
-      const popup = await page.locator('[data-base-ui-dialog-popup]').first()
+      const popup = await page.locator('[data-open]').first()
       await expect(popup).toBeVisible()
     })
   })
