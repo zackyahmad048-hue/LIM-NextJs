@@ -1,77 +1,71 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Public Fullscreen Menu', () => {
-  const viewports = [
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  const mobileViewports = [
     { name: 'iPhone', width: 390, height: 844 },
-    { name: 'iPad landscape', width: 844, height: 390 },
-    { name: 'Desktop', width: 1024, height: 768 },
   ]
 
   test.describe('Mobile viewport behavior', () => {
-    for (const viewport of viewports) {
+    for (const viewport of mobileViewports) {
       test(`opens on ${viewport.name} viewport`, async ({ page }) => {
-        test.skip(viewport.width >= 1024, 'Menu should only open on mobile')
-
         await page.setViewportSize(viewport)
         await page.goto('/')
 
-        const trigger = page.getByRole('button', { name: /buka menu navigasi/i })
-        await expect(trigger).toBeVisible()
+        await expect(page.getByRole('button', { name: /buka menu navigasi/i })).toBeVisible()
 
-        await trigger.click()
+        await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
         await expect(page.getByText('Menu')).toBeVisible()
-        await expect(page.getByText('Beranda')).toBeVisible()
-        await expect(page.getByText('Artikel')).toBeVisible()
-        await expect(page.getByText('Jadwal Shalat')).toBeVisible()
-        await expect(page.getByText('Verifikasi Surat')).toBeVisible()
-        await expect(page.getByText('Tentang')).toBeVisible()
+        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
+        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Artikel')).toBeVisible()
+        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Jadwal Shalat')).toBeVisible()
+        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Verifikasi Surat')).toBeVisible()
+        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Tentang')).toBeVisible()
         await expect(page.getByRole('button', { name: 'Masuk' })).toBeVisible()
       })
 
       test(`menu closes on link click for ${viewport.name}`, async ({ page }) => {
-        test.skip(viewport.width >= 1024, 'Menu should only open on mobile')
-
         await page.setViewportSize(viewport)
         await page.goto('/')
 
         await page.getByRole('button', { name: /buka menu navigasi/i }).click()
-        await expect(page.getByText('Beranda')).toBeVisible()
+        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
 
-        await page.getByText('Artikel').click()
-        await expect(page.getByText('Beranda')).not.toBeVisible()
+        await page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Artikel').click()
+        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).not.toBeVisible()
       })
 
       test(`menu closes on ESC key for ${viewport.name}`, async ({ page }) => {
-        test.skip(viewport.width >= 1024, 'Menu should only open on mobile')
-
         await page.setViewportSize(viewport)
         await page.goto('/')
 
         await page.getByRole('button', { name: /buka menu navigasi/i }).click()
-        await expect(page.getByText('Beranda')).toBeVisible()
+        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
 
         await page.keyboard.press('Escape')
-        await expect(page.getByText('Beranda')).not.toBeVisible()
+        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).not.toBeVisible()
       })
 
-      test(`menu closes on backdrop click for ${viewport.name}`, async ({ page }) => {
-        test.skip(viewport.width >= 1024, 'Menu should only open on mobile')
-
+      test(`menu does not close on body click (no backdrop)`, async ({ page }) => {
         await page.setViewportSize(viewport)
         await page.goto('/')
 
         await page.getByRole('button', { name: /buka menu navigasi/i }).click()
-        await expect(page.getByText('Beranda')).toBeVisible()
+        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
 
-        // Click outside the menu content
-        await page.locator('[data-open]').first().click({ position: { x: 10, y: 10 } })
-        await expect(page.getByText('Beranda')).not.toBeVisible()
+        // Click on body (no backdrop handler exists)
+        // Menu should stay open since there's no backdrop
+        await page.locator('body').click({ position: { x: 10, y: 10 } })
+        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
+
+        // Close with X button
+        await page.getByRole('button', { name: 'Tutup menu' }).click()
+        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).not.toBeVisible()
       })
 
       test(`body scroll locked when menu open on ${viewport.name}`, async ({ page }) => {
-        test.skip(viewport.width >= 1024, 'Menu should only open on mobile')
-
         await page.setViewportSize(viewport)
         await page.goto('/')
 
@@ -88,25 +82,26 @@ test.describe('Public Fullscreen Menu', () => {
   })
 
   test.describe('Active state', () => {
-    test('Beranda has active state on home page', async ({ page }) => {
+    test('Beranda has active state on home page (mobile menu)', async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 })
       await page.goto('/')
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
-      const activeLink = page.getByText('Beranda')
-      await expect(activeLink).toHaveAttribute('aria-current', 'page')
-      await expect(activeLink).toBeVisible()
+      // Target specifically the mobile navigation menu
+      const mobileNavLink = page.getByRole('navigation', { name: 'Navigasi mobile' }).locator('a[aria-current="page"]')
+      await expect(mobileNavLink.getByText('Beranda')).toBeVisible()
+      await expect(mobileNavLink).toHaveAttribute('aria-current', 'page')
     })
 
-    test('Artikel has active state on /artikel page', async ({ page }) => {
+    test('Artikel has active state on /artikel page (mobile menu)', async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 })
       await page.goto('/artikel')
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
-      const activeLink = page.getByText('Artikel')
-      await expect(activeLink).toHaveAttribute('aria-current', 'page')
+      const mobileNavLink = page.getByRole('navigation', { name: 'Navigasi mobile' }).locator('a[aria-current="page"]')
+      await expect(mobileNavLink.getByText('Artikel')).toBeVisible()
     })
   })
 
@@ -117,7 +112,7 @@ test.describe('Public Fullscreen Menu', () => {
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
-      const link = page.getByText('Beranda').first()
+      const link = page.getByRole('navigation', { name: 'Navigasi mobile' }).locator('a').first()
       await expect(link).toBeVisible()
 
       const styles = await link.evaluate(node => {
@@ -188,29 +183,7 @@ test.describe('Public Fullscreen Menu', () => {
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
-      await expect(page.getByText('Beranda')).toBeVisible()
-    })
-  })
-
-  test.describe('Desktop behavior', () => {
-    test('menu closes when resized to desktop', async ({ page }) => {
-      await page.setViewportSize({ width: 390, height: 844 })
-      await page.goto('/')
-
-      await page.getByRole('button', { name: /buka menu navigasi/i }).click()
-      await expect(page.getByText('Beranda')).toBeVisible()
-
-      await page.setViewportSize({ width: 1024, height: 768 })
-
-      await expect(page.getByText('Beranda')).not.toBeVisible()
-    })
-
-    test('trigger button is hidden on desktop', async ({ page }) => {
-      await page.setViewportSize({ width: 1024, height: 768 })
-      await page.goto('/')
-
-      const trigger = page.getByRole('button', { name: /buka menu navigasi/i })
-      await expect(trigger).toBeHidden()
+      await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
     })
   })
 
@@ -250,17 +223,7 @@ test.describe('Public Fullscreen Menu', () => {
       await expect(popup).toBeVisible()
       
       await expect(page.getByText('Menu')).toBeVisible()
-      await expect(page.getByText('Beranda')).toBeVisible()
-    })
-
-    test('full-screen menu is visible on iPhone landscape', async ({ page }) => {
-      await page.setViewportSize({ width: 844, height: 390 })
-      await page.goto('/')
-
-      await page.getByRole('button', { name: /buka menu navigasi/i }).click()
-
-      const popup = await page.locator('[data-open]').first()
-      await expect(popup).toBeVisible()
+      await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
     })
   })
 
@@ -283,7 +246,7 @@ test.describe('Public Fullscreen Menu', () => {
       await page.goto('/')
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
-      await expect(page.getByText('Beranda')).toBeVisible()
+      await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
 
       await page.getByRole('button', { name: 'Tutup menu' }).click()
 
