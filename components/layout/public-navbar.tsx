@@ -5,19 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu } from "lucide-react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/widgets/theme-toggle";
 import { MOTION, enterTransition } from "@/components/motion/motion-tokens";
+import { PublicFullscreenMenu } from "@/components/layout/public-fullscreen-menu";
 
 const navigationItems = [
   { label: "Beranda", href: "/" },
@@ -34,7 +27,6 @@ function isActivePath(pathname: string, href: string): boolean {
 
 export function PublicNavbar() {
   const pathname = usePathname();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -131,95 +123,7 @@ export function PublicNavbar() {
             </Link>
           </div>
 
-          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-            <SheetTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Buka menu navigasi"
-                  className="h-11 w-11 rounded-full motion-safe:transition-none md:hidden"
-                >
-                  <Menu className="h-5 w-5" />
-                </Button>
-              }
-            />
-            <SheetContent
-              side="right"
-              className="w-full max-w-sm border-l-border/70 bg-background sm:rounded-l-none sm:rounded-r-none pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)]"
-            >
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="h-full"
-              >
-                <SheetHeader className="border-b border-border/70 pb-4">
-                  <SheetTitle className="flex items-center justify-between gap-3 text-left">
-                    <span className="flex items-center gap-3">
-                      <Image
-                        src="/logo_lim.svg"
-                        alt=""
-                        width={36}
-                        height={40}
-                        unoptimized
-                        className="rounded-md dark:brightness-0 dark:invert"
-                      />
-                      <span className="text-base font-semibold">Menu</span>
-                    </span>
-                    <ThemeToggle className="rounded-full" />
-                  </SheetTitle>
-                </SheetHeader>
-
-                <nav
-                  className="flex flex-col gap-1 p-4"
-                  aria-label="Navigasi mobile"
-                >
-                  {navigationItems.map((item, index) => {
-                    const isActive = isActivePath(pathname, item.href);
-                    return (
-                      <motion.div
-                        key={item.href}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        transition={{
-                          duration: 0.2,
-                          ease: 'easeOut',
-                          delay: index * 0.04,
-                        }}
-                      >
-                        <Link
-                          href={item.href}
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          className={cn(
-                            "flex items-center rounded-lg px-4 py-3 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
-                            isActive
-                              ? "bg-primary/10 text-primary"
-                              : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
-                          )}
-                          aria-current={isActive ? "page" : undefined}
-                        >
-                          {item.label}
-                        </Link>
-                      </motion.div>
-                    );
-                  })}
-                </nav>
-
-                <div className="border-t border-border/70 p-4 pt-3">
-                  <Link
-                    href="/login"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={cn(buttonVariants({ size: "lg" }), "w-full rounded-xl")}
-                  >
-                    Masuk
-                  </Link>
-                </div>
-              </motion.div>
-            </SheetContent>
-          </Sheet>
+          <PublicFullscreenMenu />
         </div>
       </div>
     </header>

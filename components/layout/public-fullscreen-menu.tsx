@@ -1,0 +1,189 @@
+// src/components/layout/public-fullscreen-menu.tsx
+// Full-screen mobile navigation menu using @base-ui/react/dialog
+"use client";
+
+import { useEffect, useState, useRef } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { cn } from "@/lib/utils";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/widgets/theme-toggle";
+import { MOTION, enterTransition, staggerContainerVariants } from "@/components/motion/motion-tokens";
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
+import "@base-ui/react/dialog/style.css";
+
+const navigationItems = [
+  { label: "Beranda", href: "/" },
+  { label: "Artikel", href: "/artikel" },
+  { label: "Jadwal Shalat", href: "/falak" },
+  { label: "Verifikasi Surat", href: "/verifikasi" },
+  { label: "Tentang", href: "/tentang" },
+] as const;
+
+function isActivePath(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function PublicFullscreenMenu() {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  // Close on route change
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  // Close on resize to >= 768px (md breakpoint)
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.matchMedia("(min-width: 768px)").matches) {
+        setOpen(false);
+      }
+    };
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
+    mediaQuery.addEventListener("change", handleResize);
+    return () => mediaQuery.removeEventListener("change", handleResize);
+  }, []);
+
+  // Focus back to trigger when closing
+  useEffect(() => {
+    if (!open && triggerRef.current) {
+      triggerRef.current.focus();
+    }
+  }, [open]);
+
+  return (
+    <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
+      <DialogPrimitive.Trigger>
+        <Button
+          ref={triggerRef}
+          variant="ghost"
+          size="icon"
+          aria-label={open ? "Tutup menu navigasi" : "Buka menu navigasi"}
+          aria-expanded={open}
+          className="h-11 w-11 rounded-full motion-safe:transition-none md:hidden"
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </Button>
+      </DialogPrimitive.Trigger>
+
+      <DialogPrimitive.Portal>
+        <DialogPrimitive.Backdrop
+          className="fixed inset-0 z-50 bg-black/50"
+          onClick={() => setOpen(false)}
+        />
+        <DialogPrimitive.Popup
+          className="fixed inset-0 z-50 h-dvh h-full w-full overflow-y-auto overscroll-contain border-l border-border bg-background pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)] pl-[env(safe-area-inset-left)] pt-[env(safe-area-inset-top)]"
+        >
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: MOTION.duration, ease: MOTION.ease }}
+                className="flex flex-col"
+              >
+                {/* Header with logo, title, and close */}
+                <div className="flex items-center justify-between border-b border-border/70 px-4 py-3">
+                  <span className="flex items-center gap-3">
+                    <Image
+                      src="/logo_lim.svg"
+                      alt=""
+                      width={36}
+                      height={40}
+                      unoptimized
+                      className="rounded-md dark:brightness-0 dark:invert"
+                    />
+                    <span className="text-base font-semibold">Menu</span>
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <ThemeToggle className="rounded-full" />
+                    <DialogPrimitive.Close>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        aria-label="Tutup menu"
+                        className="h-11 w-11 rounded-full"
+                      >
+                        <X className="h-5 w-5" />
+                      </Button>
+                    </DialogPrimitive.Close>
+                  </div>
+                </div>
+
+                {/* Navigation items */}
+                <nav
+                  className="flex flex-col gap-1 p-4"
+                  aria-label="Navigasi mobile"
+                >
+                  <motion.div
+                    initial="hidden"
+                    animate="show"
+                    exit="hidden"
+                    variants={staggerContainerVariants(MOTION.delayChildren, MOTION.staggerChildren)}
+                  >
+                    {navigationItems.map((item, index) => {
+                      const isActive = isActivePath(pathname, item.href);
+                      return (
+                        <motion.div
+                          key={item.href}
+                          variants={{
+                            hidden: { opacity: 0, y: MOTION.enterY },
+                            show: {
+                              opacity: 1,
+                              y: 0,
+                              transition: enterTransition(index * MOTION.staggerChildren),
+                            },
+                            exit: { opacity: 0, y: -MOTION.exitY },
+                          }}
+                        >
+                          <Link
+                            href={item.href}
+                            onClick={() => setOpen(false)}
+                            className={cn(
+                              "flex items-center rounded-lg px-4 py-3 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                              isActive
+                                ? "bg-primary/10 text-primary"
+                                : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+                            )}
+                            aria-current={isActive ? "page" : undefined}
+                          >
+                            {item.label}
+                          </Link>
+                        </motion.div>
+                      );
+                    })}
+                  </motion.div>
+                </nav>
+
+                {/* Login button */}
+                <motion.div
+                  initial={{ opacity: 0, y: MOTION.enterY }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -MOTION.exitY }}
+                  transition={enterTransition(navigationItems.length * MOTION.staggerChildren)}
+                >
+                  <div className="border-t border-border/70 p-4 pt-3">
+                    <Link
+                      href="/login"
+                      onClick={() => setOpen(false)}
+                      className={cn(buttonVariants({ size: "lg" }), "w-full rounded-xl")}
+                    >
+                      Masuk
+                    </Link>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </DialogPrimitive.Popup>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
+  );
+}
