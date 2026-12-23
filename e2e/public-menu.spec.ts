@@ -15,14 +15,11 @@ test.describe('Public Fullscreen Menu', () => {
         await page.setViewportSize(viewport)
         await page.goto('/')
 
-        // Trigger button should be visible on mobile
         const trigger = page.getByRole('button', { name: /buka menu navigasi/i })
         await expect(trigger).toBeVisible()
 
-        // Open menu
         await trigger.click()
 
-        // Menu content should be visible
         await expect(page.getByText('Menu')).toBeVisible()
         await expect(page.getByText('Beranda')).toBeVisible()
         await expect(page.getByText('Artikel')).toBeVisible()
@@ -67,8 +64,8 @@ test.describe('Public Fullscreen Menu', () => {
         await page.getByRole('button', { name: /buka menu navigasi/i }).click()
         await expect(page.getByText('Beranda')).toBeVisible()
 
-        // Click on backdrop (outside menu content)
-        await page.click('body')
+        // Click outside the menu content
+        await page.locator('[data-open]').first().click({ position: { x: 10, y: 10 } })
         await expect(page.getByText('Beranda')).not.toBeVisible()
       })
 
@@ -82,11 +79,9 @@ test.describe('Public Fullscreen Menu', () => {
         
         await page.getByRole('button', { name: /buka menu navigasi/i }).click()
         
-        // Try to scroll
         await page.evaluate(() => window.scrollBy(0, 100))
         const afterScroll = await page.evaluate(() => window.scrollY)
         
-        // Scroll should not change (or minimal change due to overlay)
         expect(Math.abs(afterScroll - initialScroll)).toBeLessThan(50)
       })
     }
@@ -115,6 +110,32 @@ test.describe('Public Fullscreen Menu', () => {
     })
   })
 
+  test.describe('Navigation item styling', () => {
+    test('links have text-3xl and min-height 56px', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto('/')
+
+      await page.getByRole('button', { name: /buka menu navigasi/i }).click()
+
+      const link = page.getByText('Beranda').first()
+      await expect(link).toBeVisible()
+
+      const styles = await link.evaluate(node => {
+        const computed = window.getComputedStyle(node)
+        return {
+          fontSize: computed.fontSize,
+          minHeight: computed.minHeight,
+          height: computed.height,
+        }
+      })
+
+      // text-3xl = 1.875rem = 30px
+      expect(parseFloat(styles.fontSize)).toBeGreaterThanOrEqual(28)
+      // min-height 56px
+      expect(parseFloat(styles.minHeight)).toBeGreaterThanOrEqual(56)
+    })
+  })
+
   test.describe('Accessibility', () => {
     test('has correct ARIA attributes', async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 })
@@ -130,6 +151,31 @@ test.describe('Public Fullscreen Menu', () => {
 
       const nav = page.getByRole('navigation', { name: 'Navigasi mobile' })
       await expect(nav).toBeVisible()
+
+      // Dialog title should exist (sr-only)
+      const dialogTitle = page.locator('[data-base-ui-dialog-title]')
+      await expect(dialogTitle).toBeAttached()
+    })
+
+    test('focus returns to trigger after close', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto('/')
+
+      const trigger = page.getByRole('button', { name: /buka menu navigasi/i })
+      await trigger.click()
+      await page.getByRole('button', { name: 'Tutup menu' }).click()
+
+      // Focus should return to trigger
+      await expect(trigger).toBeFocused()
+    })
+
+    test('focus NOT returned to trigger on initial mount', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto('/')
+
+      const trigger = page.getByRole('button', { name: /buka menu navigasi/i })
+      // Trigger should not be focused on initial load
+      await expect(trigger).not.toBeFocused()
     })
   })
 
@@ -138,12 +184,10 @@ test.describe('Public Fullscreen Menu', () => {
       await page.setViewportSize({ width: 390, height: 844 })
       await page.goto('/')
 
-      // Enable reduced motion
       await page.emulateMedia({ reducedMotion: 'reduce' })
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
-      // Menu should still open, just without animation
       await expect(page.getByText('Beranda')).toBeVisible()
     })
   })
@@ -156,10 +200,8 @@ test.describe('Public Fullscreen Menu', () => {
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
       await expect(page.getByText('Beranda')).toBeVisible()
 
-      // Resize to desktop
       await page.setViewportSize({ width: 1024, height: 768 })
 
-      // Menu should close
       await expect(page.getByText('Beranda')).not.toBeVisible()
     })
 
@@ -182,7 +224,6 @@ test.describe('Public Fullscreen Menu', () => {
       const popup = await page.locator('[data-open]').first()
       await expect(popup).toBeVisible()
 
-      // Check for safe area padding
       const style = await popup.evaluate(node => {
         const computed = window.getComputedStyle(node)
         return {
@@ -193,7 +234,6 @@ test.describe('Public Fullscreen Menu', () => {
         }
       })
 
-      // Should have some padding for safe areas
       expect(style.paddingTop).toBeTruthy()
       expect(style.paddingBottom).toBeTruthy()
     })
@@ -206,11 +246,9 @@ test.describe('Public Fullscreen Menu', () => {
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
-      // Menu should be visible and take full viewport
       const popup = await page.locator('[data-open]').first()
       await expect(popup).toBeVisible()
       
-      // Check that menu content is displayed
       await expect(page.getByText('Menu')).toBeVisible()
       await expect(page.getByText('Beranda')).toBeVisible()
     })
@@ -234,12 +272,26 @@ test.describe('Public Fullscreen Menu', () => {
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
       await page.getByRole('button', { name: 'Tutup menu' }).click()
 
-      // Wait for animations to complete
       await page.waitForTimeout(1000)
 
-      // Check for any elements with opacity 0 that might be lingering
       const hiddenElements = await page.locator('[style*="opacity: 0"], [class*="opacity-0"]').all()
       expect(hiddenElements.length).toBe(0)
+    })
+
+    test('exit animation completes before unmount', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto('/')
+
+      await page.getByRole('button', { name: /buka menu navigasi/i }).click()
+      await expect(page.getByText('Beranda')).toBeVisible()
+
+      await page.getByRole('button', { name: 'Tutup menu' }).click()
+
+      // Should wait for exit animation (250ms)
+      await page.waitForTimeout(500)
+
+      const menuItems = await page.locator('[data-open]').all()
+      expect(menuItems.length).toBe(0)
     })
   })
 })

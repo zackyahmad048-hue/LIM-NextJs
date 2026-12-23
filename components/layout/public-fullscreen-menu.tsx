@@ -11,7 +11,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/widgets/theme-toggle";
-import { MOTION, enterTransition, staggerContainerVariants } from "@/components/motion/motion-tokens";
+import { MOTION, staggerContainerVariants } from "@/components/motion/motion-tokens";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 
 const navigationItems = [
@@ -31,10 +31,10 @@ export function PublicFullscreenMenu() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
 
   // Close on route change
   useEffect(() => {
-    // Close menu on route change for proper UX
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpen(false);
   }, [pathname]);
@@ -51,10 +51,18 @@ export function PublicFullscreenMenu() {
     return () => mediaQuery.removeEventListener("change", handleResize);
   }, []);
 
-  // Focus back to trigger when closing
+  // Track if menu was opened
   useEffect(() => {
-    if (!open && triggerRef.current) {
+    if (open) {
+      wasOpenRef.current = true;
+    }
+  }, [open]);
+
+  // Focus back to trigger ONLY after menu was opened then closed
+  useEffect(() => {
+    if (!open && wasOpenRef.current && triggerRef.current) {
       triggerRef.current.focus();
+      wasOpenRef.current = false;
     }
   }, [open]);
 
@@ -76,24 +84,21 @@ export function PublicFullscreenMenu() {
       </button>
 
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Backdrop
-          className="fixed inset-0 z-50 bg-black/50"
-          onClick={() => setOpen(false)}
-        />
         <DialogPrimitive.Popup
-          className="fixed inset-0 z-50 h-dvh h-full w-full overflow-y-auto overscroll-contain border-l border-border bg-background pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)] pl-[env(safe-area-inset-left)] pt=[env(safe-area-inset-top)]"
+          className="fixed inset-0 z-50 h-dvh w-full overflow-y-auto overscroll-contain bg-background pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)] pl-[env(safe-area-inset-left)] pt-[env(safe-area-inset-top)]"
         >
-          <AnimatePresence>
+          <AnimatePresence mode="wait">
             {open && (
               <motion.div
-                initial={{ opacity: 0, x: '100%' }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: '100%' }}
-                transition={{ duration: 0.25, ease: 'easeInOut' }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: MOTION.duration, ease: MOTION.ease }}
                 className="flex flex-col"
-                role="dialog"
-                aria-label="Menu navigasi"
               >
+                {/* Dialog Title for accessibility */}
+                <DialogPrimitive.Title className="sr-only">Menu navigasi</DialogPrimitive.Title>
+
                 {/* Header with logo, title, and close */}
                 <div className="flex items-center justify-between border-b border-border/70 px-4 py-3">
                   <span className="flex items-center gap-3">
@@ -144,16 +149,19 @@ export function PublicFullscreenMenu() {
                             show: {
                               opacity: 1,
                               y: 0,
-                              transition: enterTransition(index * MOTION.staggerChildren),
+                              transition: {
+                                duration: MOTION.duration,
+                                ease: MOTION.ease,
+                                delay: index * MOTION.staggerChildren,
+                              },
                             },
-                            // No exit animation on items - parent handles it
                           }}
                         >
                           <Link
                             href={item.href}
                             onClick={() => setOpen(false)}
                             className={cn(
-                              "flex items-center rounded-lg px-4 py-3 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                              "flex items-center rounded-lg px-4 min-h-[56px] text-3xl font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                               isActive
                                 ? "bg-primary/10 text-primary"
                                 : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
@@ -173,13 +181,17 @@ export function PublicFullscreenMenu() {
                   initial={{ opacity: 0, y: MOTION.enterY }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  transition={enterTransition(navigationItems.length * MOTION.staggerChildren)}
+                  transition={{
+                    duration: MOTION.duration,
+                    ease: MOTION.ease,
+                    delay: navigationItems.length * MOTION.staggerChildren,
+                  }}
                 >
                   <div className="border-t border-border/70 p-4 pt-3">
                     <Link
                       href="/login"
                       onClick={() => setOpen(false)}
-                      className={cn(buttonVariants({ size: "lg" }), "w-full rounded-xl")}
+                      className={cn(buttonVariants({ size: "lg" }), "w-full rounded-xl min-h-[56px] text-3xl")}
                     >
                       Masuk
                     </Link>
