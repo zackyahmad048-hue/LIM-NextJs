@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/widgets/theme-toggle";
 import { MOTION, enterTransition, staggerContainerVariants } from "@/components/motion/motion-tokens";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
@@ -60,18 +60,20 @@ export function PublicFullscreenMenu() {
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
-      <DialogPrimitive.Trigger>
-        <Button
-          ref={triggerRef}
-          variant="ghost"
-          size="icon"
-          aria-label={open ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          aria-expanded={open}
-          className="h-11 w-11 rounded-full motion-safe:transition-none md:hidden"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </Button>
-      </DialogPrimitive.Trigger>
+      {/* Trigger button - render as plain button to avoid nesting */}
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-label={open ? "Tutup menu navigasi" : "Buka menu navigasi"}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className={cn(
+          buttonVariants({ variant: "ghost", size: "icon" }),
+          "h-11 w-11 rounded-full motion-safe:transition-none md:hidden"
+        )}
+      >
+        {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+      </button>
 
       <DialogPrimitive.Portal>
         <DialogPrimitive.Backdrop
@@ -79,7 +81,7 @@ export function PublicFullscreenMenu() {
           onClick={() => setOpen(false)}
         />
         <DialogPrimitive.Popup
-          className="fixed inset-0 z-50 h-dvh h-full w-full overflow-y-auto overscroll-contain border-l border-border bg-background pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)] pl-[env(safe-area-inset-left)] pt-[env(safe-area-inset-top)]"
+          className="fixed inset-0 z-50 h-dvh h-full w-full overflow-y-auto overscroll-contain border-l border-border bg-background pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)] pl-[env(safe-area-inset-left)] pt=[env(safe-area-inset-top)]"
         >
           <AnimatePresence>
             {open && (
@@ -89,6 +91,8 @@ export function PublicFullscreenMenu() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: MOTION.duration, ease: MOTION.ease }}
                 className="flex flex-col"
+                role="dialog"
+                aria-label="Menu navigasi"
               >
                 {/* Header with logo, title, and close */}
                 <div className="flex items-center justify-between border-b border-border/70 px-4 py-3">
@@ -105,16 +109,17 @@ export function PublicFullscreenMenu() {
                   </span>
                   <div className="flex items-center gap-2">
                     <ThemeToggle className="rounded-full" />
-                    <DialogPrimitive.Close>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label="Tutup menu"
-                        className="h-11 w-11 rounded-full"
-                      >
-                        <X className="h-5 w-5" />
-                      </Button>
-                    </DialogPrimitive.Close>
+                    <button
+                      type="button"
+                      aria-label="Tutup menu"
+                      onClick={() => setOpen(false)}
+                      className={cn(
+                        buttonVariants({ variant: "ghost", size: "sm" }),
+                        "h-11 w-11 rounded-full"
+                      )}
+                    >
+                      <X className="h-5 w-5" />
+                    </button>
                   </div>
                 </div>
 
