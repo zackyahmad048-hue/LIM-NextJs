@@ -12,6 +12,8 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
+  SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/widgets/theme-toggle";
@@ -142,26 +144,33 @@ export function PublicNavbar() {
                 </Button>
               }
             />
-            <div className="fixed inset-y-0 left-0 z-50 w-full overflow-y-auto border-l border-border bg-background">
+            <SheetContent
+              side="right"
+              className="w-full max-w-sm border-l-border/70 bg-background sm:rounded-l-none sm:rounded-r-none pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)]"
+            >
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="flex flex-col"
+                className="h-full"
               >
-                <div className="flex items-center justify-between border-b border-border/70 px-4 py-3">
-                  <span className="text-base font-semibold">Menu</span>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    aria-label="Tutup menu"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="h-11 w-11 rounded-full"
-                  >
-                    <X className="h-5 w-5" />
-                  </Button>
-                </div>
+                <SheetHeader className="border-b border-border/70 pb-4">
+                  <SheetTitle className="flex items-center justify-between gap-3 text-left">
+                    <span className="flex items-center gap-3">
+                      <Image
+                        src="/logo_lim.svg"
+                        alt=""
+                        width={36}
+                        height={40}
+                        unoptimized
+                        className="rounded-md dark:brightness-0 dark:invert"
+                      />
+                      <span className="text-base font-semibold">Menu</span>
+                    </span>
+                    <ThemeToggle className="rounded-full" />
+                  </SheetTitle>
+                </SheetHeader>
 
                 <nav
                   className="flex flex-col gap-1 p-4"
@@ -209,7 +218,7 @@ export function PublicNavbar() {
                   </Link>
                 </div>
               </motion.div>
-            </div>
+            </SheetContent>
           </Sheet>
         </div>
       </div>
