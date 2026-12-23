@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -144,7 +144,7 @@ export function PublicNavbar() {
             />
             <SheetContent
               side="right"
-              className="w-full max-w-sm border-l-border/70 bg-background sm:rounded-l-none sm:rounded-r-none"
+              className="w-full max-w-sm border-l-border/70 bg-background sm:rounded-l-none sm:rounded-r-none pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)]"
             >
               <motion.div
                 initial={{ opacity: 0, x: '100%' }}
@@ -170,56 +170,47 @@ export function PublicNavbar() {
                   className="flex flex-col gap-1 p-4"
                   aria-label="Navigasi mobile"
                 >
-                  <AnimatePresence>
-                    {isMobileMenuOpen &&
-                      navigationItems.map((item, index) => {
-                        const isActive = isActivePath(pathname, item.href);
-                        return (
-                          <motion.div
-                            key={item.href}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -20 }}
-                            transition={{
-                              duration: 0.2,
-                              ease: 'easeOut',
-                              delay: index * 0.04,
-                            }}
-                          >
-                            <Link
-                              href={item.href}
-                              onClick={() => setIsMobileMenuOpen(false)}
-                              className={cn(
-                                "flex items-center rounded-lg px-4 py-3 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
-                                isActive
-                                  ? "bg-primary/10 text-primary"
-                                  : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
-                              )}
-                              aria-current={isActive ? "page" : undefined}
-                            >
-                              {item.label}
-                            </Link>
-                          </motion.div>
-                        );
-                      })}
-                  </AnimatePresence>
+                  {navigationItems.map((item, index) => {
+                    const isActive = isActivePath(pathname, item.href);
+                    return (
+                      <motion.div
+                        key={item.href}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -20 }}
+                        transition={{
+                          duration: 0.2,
+                          ease: 'easeOut',
+                          delay: index * 0.04,
+                        }}
+                      >
+                        <Link
+                          href={item.href}
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className={cn(
+                            "flex items-center rounded-lg px-4 py-3 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                            isActive
+                              ? "bg-primary/10 text-primary"
+                              : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+                          )}
+                          aria-current={isActive ? "page" : undefined}
+                        >
+                          {item.label}
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
                 </nav>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2, ease: 'easeOut', delay: navigationItems.length * 0.04 }}
-                >
-                  <div className="border-t border-border/70 p-4 pt-3">
-                    <Link
-                      href="/login"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={cn(buttonVariants({ size: "lg" }), "w-full rounded-xl")}
-                    >
-                      Masuk
-                    </Link>
-                  </div>
-                </motion.div>
+                <div className="border-t border-border/70 p-4 pt-3">
+                  <Link
+                    href="/login"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={cn(buttonVariants({ size: "lg" }), "w-full rounded-xl")}
+                  >
+                    Masuk
+                  </Link>
+                </div>
               </motion.div>
             </SheetContent>
           </Sheet>
