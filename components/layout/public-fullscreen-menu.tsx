@@ -83,7 +83,7 @@ export function PublicFullscreenMenu() {
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
 
-      <DialogPrimitive.Portal>
+      <DialogPrimitive.Portal keepMounted={true}>
         <DialogPrimitive.Popup
           className="fixed inset-0 z-50 h-dvh w-full overflow-y-auto overscroll-contain bg-background pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)] pl-[env(safe-area-inset-left)] pt-[env(safe-area-inset-top)]"
         >
@@ -92,7 +92,7 @@ export function PublicFullscreenMenu() {
               <motion.div
                 initial={{ opacity: 0, x: '100%' }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: '100%', transition: { duration: 0.25, ease: 'easeInOut' } }}
+                exit={{ opacity: 0, x: '100%', transition: { duration: MOTION.duration, ease: 'easeInOut' } }}
                 transition={{ duration: MOTION.duration, ease: MOTION.ease }}
                 className="flex flex-col"
               >
@@ -139,7 +139,7 @@ export function PublicFullscreenMenu() {
                     exit="hidden"
                     variants={staggerContainerVariants(MOTION.delayChildren, MOTION.staggerChildren)}
                   >
-                    {navigationItems.map((item, index) => {
+                    {navigationItems.map((item) => {
                       const isActive = isActivePath(pathname, item.href);
                       return (
                         <motion.div
@@ -152,7 +152,6 @@ export function PublicFullscreenMenu() {
                               transition: {
                                 duration: MOTION.duration,
                                 ease: MOTION.ease,
-                                delay: index * MOTION.staggerChildren,
                               },
                             },
                           }}
@@ -184,7 +183,6 @@ export function PublicFullscreenMenu() {
                   transition={{
                     duration: MOTION.duration,
                     ease: MOTION.ease,
-                    delay: navigationItems.length * MOTION.staggerChildren,
                   }}
                 >
                   <div className="border-t border-border/70 p-4 pt-3">

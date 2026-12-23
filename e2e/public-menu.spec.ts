@@ -287,8 +287,8 @@ test.describe('Public Fullscreen Menu', () => {
 
       await page.getByRole('button', { name: 'Tutup menu' }).click()
 
-      // Should wait for exit animation (250ms)
-      await page.waitForTimeout(500)
+      // Should wait for exit animation (500ms) + buffer
+      await page.waitForTimeout(700)
 
       const menuItems = await page.locator('[data-open]').all()
       expect(menuItems.length).toBe(0)
