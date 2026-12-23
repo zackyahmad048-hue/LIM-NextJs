@@ -13,7 +13,6 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/widgets/theme-toggle";
 import { MOTION, enterTransition, staggerContainerVariants } from "@/components/motion/motion-tokens";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
-import "@base-ui/react/dialog/style.css";
 
 const navigationItems = [
   { label: "Beranda", href: "/" },
@@ -35,6 +34,8 @@ export function PublicFullscreenMenu() {
 
   // Close on route change
   useEffect(() => {
+    // Close menu on route change for proper UX
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpen(false);
   }, [pathname]);
 
