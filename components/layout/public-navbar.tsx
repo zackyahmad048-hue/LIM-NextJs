@@ -5,15 +5,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
-  SheetHeader,
-  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/widgets/theme-toggle";
@@ -146,34 +144,30 @@ export function PublicNavbar() {
             />
             <SheetContent
               side="right"
-              className="w-full max-w-md min-w-[280px] border-l-border/70 bg-background/95 backdrop-blur-xl sm:w-[360px] pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)]"
+              className="w-full max-w-md border-l-border/70 bg-background/95 sm:w-full sm:max-w-sm pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)]"
             >
               <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3, ease: 'easeOut' }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
                 className="h-full"
               >
-                <SheetHeader className="border-b border-border/70 pb-4">
-                  <SheetTitle className="flex items-center justify-between gap-3 text-left">
-                    <span className="flex items-center gap-3">
-                      <Image
-                        src="/logo_lim.svg"
-                        alt=""
-                        width={36}
-                        height={40}
-                        unoptimized
-                        className="rounded-md dark:brightness-0 dark:invert"
-                      />
-                      <span className="text-base font-semibold">Menu</span>
-                    </span>
-                    <ThemeToggle className="rounded-full" />
-                </SheetTitle>
-                </SheetHeader>
+                <div className="flex items-center justify-between border-b border-border/70 px-4 py-3">
+                  <span className="text-base font-semibold">Menu</span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-label="Tutup menu"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="h-11 w-11 rounded-full"
+                  >
+                    <X className="h-5 w-5" />
+                  </Button>
+                </div>
 
                 <nav
-                  className="mt-6 flex flex-col gap-1 px-3"
+                  className="flex flex-col gap-1 p-4"
                   aria-label="Navigasi mobile"
                 >
                   <AnimatePresence>
@@ -183,22 +177,22 @@ export function PublicNavbar() {
                         return (
                           <motion.div
                             key={item.href}
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -20 }}
                             transition={{
-                              duration: 0.25,
+                              duration: 0.2,
                               ease: 'easeOut',
-                              delay: index * 0.08,
+                              delay: index * 0.04,
                             }}
                           >
                             <Link
                               href={item.href}
                               onClick={() => setIsMobileMenuOpen(false)}
                               className={cn(
-                                "flex items-center rounded-xl px-4 min-h-11 py-3 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
+                                "flex items-center rounded-lg px-4 py-3 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                                 isActive
-                                  ? "bg-primary/10 text-primary ring-1 ring-primary/15"
+                                  ? "bg-primary/10 text-primary"
                                   : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
                               )}
                               aria-current={isActive ? "page" : undefined}
@@ -214,13 +208,13 @@ export function PublicNavbar() {
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.25, ease: 'easeOut', delay: navigationItems.length * 0.08 }}
+                  transition={{ duration: 0.2, ease: 'easeOut', delay: navigationItems.length * 0.04 }}
                 >
-                  <div className="mt-auto border-t border-border/70 p-3 pt-6">
+                  <div className="border-t border-border/70 p-4 pt-3">
                     <Link
                       href="/login"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={cn(buttonVariants(), "w-full rounded-xl")}
+                      className={cn(buttonVariants({ size: "lg" }), "w-full rounded-xl")}
                     >
                       Masuk
                     </Link>
