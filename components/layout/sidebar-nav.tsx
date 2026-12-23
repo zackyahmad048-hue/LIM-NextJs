@@ -248,14 +248,15 @@ function RenderNavItemDrawer ({
 }
 
 /**
- * Stagger masuk item drawer: 300 ms delay, 100 ms per item, maksimal 6 item.
- * Reduce tetap fade + stagger; MotionProvider me-skip gerak y.
+ * Stagger masuk item drawer: 200 ms delay, 50 ms per item, maksimal 6 item.
+ * Lebih responsif untuk sheet navigation. Reduce tetap fade + stagger;
+ * MotionProvider me-skip gerak y.
  */
 export function staggerTransition(itemIndex: number) {
   const urutan = Math.max(0, Math.min(itemIndex, MOTION.maxStaggerItems - 1));
   return {
-    duration: MOTION.duration,
-    delay: MOTION.delayChildren + urutan * MOTION.staggerChildren,
+    duration: 0.25,
+    delay: 0.15 + urutan * 0.05,
     ease: MOTION.ease,
   };
 }
@@ -378,7 +379,7 @@ export function SidebarNav({
             // pemulihan lipatan tidak kedip.
             transition={!terbaca
               ? { duration: 0 }
-              : { duration: MOTION.duration, ease: MOTION.ease }
+              : { duration: 0.25, ease: MOTION.ease }
             }
             style={{ overflow: isCollapsed ? "hidden" : undefined }}
             // Browser: inert menyusul onAnimationComplete. Reduced motion:
