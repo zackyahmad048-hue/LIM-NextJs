@@ -17,7 +17,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/widgets/theme-toggle";
-import { MOTION, enterTransition } from "@/components/motion/motion-tokens";
+import { MOTION, enterTransition, exitTransition } from "@/components/motion/motion-tokens";
 
 const navigationItems = [
   { label: "Beranda", href: "/" },
@@ -179,9 +179,14 @@ export function PublicNavbar() {
                           initial={{ opacity: 0, y: MOTION.enterY }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: MOTION.exitY }}
-                          transition={enterTransition(
-                            Math.min(index, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren,
-                          )}
+                          transition={{
+                            ...enterTransition(
+                              Math.min(index, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren,
+                            ),
+                            ...exitTransition(
+                              Math.min(index, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren,
+                            ),
+                          }}
                         >
                           <Link
                             href={item.href}
