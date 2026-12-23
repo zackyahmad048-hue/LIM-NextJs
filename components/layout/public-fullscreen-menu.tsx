@@ -89,7 +89,7 @@ export function PublicFullscreenMenu() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: MOTION.duration, ease: MOTION.ease }}
+                transition={{ duration: 0.25, ease: 'easeInOut' }}
                 className="flex flex-col"
                 role="dialog"
                 aria-label="Menu navigasi"
@@ -146,7 +146,7 @@ export function PublicFullscreenMenu() {
                               y: 0,
                               transition: enterTransition(index * MOTION.staggerChildren),
                             },
-                            exit: { opacity: 0, y: -MOTION.exitY },
+                            // No exit animation on items - parent handles it
                           }}
                         >
                           <Link
@@ -172,7 +172,7 @@ export function PublicFullscreenMenu() {
                 <motion.div
                   initial={{ opacity: 0, y: MOTION.enterY }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -MOTION.exitY }}
+                  exit={{ opacity: 0 }}
                   transition={enterTransition(navigationItems.length * MOTION.staggerChildren)}
                 >
                   <div className="border-t border-border/70 p-4 pt-3">
