@@ -109,27 +109,27 @@ describe('SidebarNav active state detection', () => {
   })
 })
 describe('staggerTransition', () => {
-  it('delay 300ms lalu 100ms per item, durasi 500ms, tanpa perubahan layout', async () => {
+  it('delay 150ms lalu 50ms per item, durasi 250ms, tanpa perubahan layout', async () => {
     const { staggerTransition } = await import('./sidebar-nav')
     const nol = staggerTransition(0)
     const satu = staggerTransition(1)
-    expect(nol.delay).toBeCloseTo(0.3)
-    expect(satu.delay! - nol.delay!).toBeCloseTo(0.1)
-    expect(nol.duration).toBeCloseTo(0.5)
+    expect(nol.delay).toBeCloseTo(0.15)
+    expect(satu.delay! - nol.delay!).toBeCloseTo(0.05)
+    expect(nol.duration).toBeCloseTo(0.25)
     // Hanya transform/opacity: tidak ada properti layout di transition.
     expect(Object.keys(satu).sort()).toEqual(['delay', 'duration', 'ease'])
   })
 
   it('stagger berhenti pada 6 item', async () => {
     const { staggerTransition } = await import('./sidebar-nav')
-    expect(staggerTransition(5).delay).toBeCloseTo(0.8)
-    expect(staggerTransition(20).delay).toBeCloseTo(0.8)
+    expect(staggerTransition(5).delay).toBeCloseTo(0.4)
+    expect(staggerTransition(20).delay).toBeCloseTo(0.4)
   })
 
   it('reduced motion tetap fade dan stagger', async () => {
     const { staggerTransition } = await import('./sidebar-nav')
     const transisi = staggerTransition(3)
-    expect(transisi.delay).toBeCloseTo(0.6)
-    expect(transisi.duration).toBeCloseTo(0.5)
+    expect(transisi.delay).toBeCloseTo(0.30)
+    expect(transisi.duration).toBeCloseTo(0.25)
   })
 })
