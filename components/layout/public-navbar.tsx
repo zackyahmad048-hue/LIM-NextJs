@@ -142,16 +142,13 @@ export function PublicNavbar() {
                 </Button>
               }
             />
-            <SheetContent
-              side="right"
-              className="w-full max-w-sm border-l-border/70 bg-background sm:rounded-l-none sm:rounded-r-none pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)]"
-            >
+            <div className="fixed inset-y-0 left-0 z-50 w-full overflow-y-auto border-l border-border bg-background">
               <motion.div
-                initial={{ opacity: 0, x: '100%' }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: '100%' }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="h-full"
+                className="flex flex-col"
               >
                 <div className="flex items-center justify-between border-b border-border/70 px-4 py-3">
                   <span className="text-base font-semibold">Menu</span>
@@ -212,7 +209,7 @@ export function PublicNavbar() {
                   </Link>
                 </div>
               </motion.div>
-            </SheetContent>
+            </div>
           </Sheet>
         </div>
       </div>
