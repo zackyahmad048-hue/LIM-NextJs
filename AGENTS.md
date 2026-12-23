@@ -145,7 +145,7 @@ Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 
 ### Domain docs
 
-Single-context: root `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
+Single-context: root `GLOSSARY.md` and `docs/backend/NNN.ADR-NNN.md`. See `docs/agents/domain.md`.
 
 ### Wajib Khidmah module
 

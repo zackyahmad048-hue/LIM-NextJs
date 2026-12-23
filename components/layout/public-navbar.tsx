@@ -138,7 +138,7 @@ export function PublicNavbar() {
                   variant="ghost"
                   size="icon"
                   aria-label="Buka menu navigasi"
-                  className="h-10 w-10 rounded-full md:hidden"
+                  className="h-11 w-11 rounded-full motion-safe:transition-none md:hidden"
                 >
                   <Menu className="h-5 w-5" />
                 </Button>
