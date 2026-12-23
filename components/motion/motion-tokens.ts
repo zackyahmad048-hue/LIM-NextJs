@@ -6,8 +6,7 @@ import type { Variants } from 'motion/react'
 
 export const MOTION = {
   duration: 0.5,
-  exitDuration: 0.15,
-  ease: 'easeInOut' as const,
+  ease: 'easeOut' as const,
   enterY: 24,
   exitY: 12,
   delayChildren: 0.3,
@@ -39,9 +38,4 @@ export function staggerContainerVariants(
 // me-skip y/scale saat reduce, sedangkan fade 500 ms tetap berjalan.
 export function enterTransition(delay = 0) {
   return { duration: MOTION.duration, ease: MOTION.ease, delay }
-}
-
-// Transisi keluar - lebih cepat untuk responsif.
-export function exitTransition(delay = 0) {
-  return { duration: MOTION.exitDuration, ease: MOTION.ease, delay }
 }
