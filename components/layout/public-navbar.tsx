@@ -146,11 +146,12 @@ export function PublicNavbar() {
             />
             <SheetContent
               side="right"
-              className="w-[80vw] max-w-md min-w-[280px] border-l-border/70 bg-background/95 backdrop-blur-xl sm:w-[360px] pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)]"
+              className="w-full max-w-md min-w-[280px] border-l-border/70 bg-background/95 backdrop-blur-xl sm:w-[360px] pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)]"
             >
               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3, ease: 'easeOut' }}
                 className="h-full"
               >
