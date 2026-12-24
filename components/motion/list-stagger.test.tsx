@@ -37,9 +37,9 @@ async function mount(children: React.ReactNode, maxItems?: number, step?: number
 const SEPULUH = Array.from({ length: 10 }, (_, i) => <span key={i}>Item {i + 1}</span>)
 
 describe('ListStagger', () => {
-  it('menganimasikan maksimal 6 item pertama, sisanya tetap tampil tanpa animasi', async () => {
+  it('menganimasikan maksimal 8 item pertama, sisanya tetap tampil tanpa animasi', async () => {
     const { container, root } = await mount(SEPULUH)
-    expect(container.querySelectorAll('[data-motion-item]')).toHaveLength(6)
+    expect(container.querySelectorAll('[data-motion-item]')).toHaveLength(8)
     expect(container.textContent).toContain('Item 1')
     expect(container.textContent).toContain('Item 10')
     await act(async () => root.unmount())

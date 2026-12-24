@@ -156,13 +156,11 @@ export default async function DashboardPage() {
       <BerandaOwner
         actor={{ userId: session.user.id, role, isPanitiaManager: isPanitiaManager(role) }}
         session={session}
-        gregorian={gregorian}
         extras={dashboard.ownerExtras}
         bolehTambah={getModuleActionsForRole(role, 'safari').includes('create')}
       >
         <OwnerDashboardOverview
           name={session.user.name ?? session.user.email ?? "Owner"}
-          email={session.user.email ?? "-"}
           gregorian={gregorian}
           hijriLabel={hijriLabel}
           refreshedAt={refreshedAt}
@@ -176,7 +174,6 @@ export default async function DashboardPage() {
 
   return (
     <DashboardContent
-      email={session.user.email ?? "-"}
       role={role}
       modules={visibleModules}
       kpis={kpis}

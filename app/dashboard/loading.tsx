@@ -20,15 +20,16 @@ export default function DashboardLoading() {
         <Skeleton className="h-5 w-32 rounded-full" />
       </div>
 
+      {/* Bentuk mengikuti halaman: 4 kartu KPI lalu grid modul (8 kartu). */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: 8 }, (_, index) => (
-          <Skeleton key={index} className="h-28" />
+        {Array.from({ length: 4 }, (_, index) => (
+          <Skeleton key={index} className="h-28 rounded-xl" />
         ))}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: 4 }, (_, index) => (
-          <Skeleton key={index} className="h-24" />
+        {Array.from({ length: 8 }, (_, index) => (
+          <Skeleton key={index} className="h-24 rounded-xl" />
         ))}
       </div>
     </div>

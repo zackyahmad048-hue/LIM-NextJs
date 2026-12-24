@@ -15,7 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LIM Digital Platform",
+  title: {
+    default: "LIM Digital Platform",
+    template: "%s | LIM",
+  },
   description:
     "Platform digital Lembaga Ittihadul Muballighin (LIM) — Pondok Pesantren Lirboyo",
 };

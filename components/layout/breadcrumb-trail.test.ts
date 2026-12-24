@@ -3,7 +3,7 @@ import { buildBreadcrumbs } from './breadcrumb-trail'
 
 describe('buildBreadcrumbs', () => {
   it('returns only the root for /dashboard', () => {
-    expect(buildBreadcrumbs('/dashboard')).toEqual([{ label: 'Dashboard', href: '/dashboard' }])
+    expect(buildBreadcrumbs('/dashboard')).toEqual([{ label: 'Beranda', href: '/dashboard' }])
   })
 
   it('returns nothing outside the dashboard', () => {
@@ -12,7 +12,7 @@ describe('buildBreadcrumbs', () => {
 
   it('does not link group-only segments', () => {
     expect(buildBreadcrumbs('/dashboard/safari/titik')).toEqual([
-      { label: 'Dashboard', href: '/dashboard' },
+      { label: 'Beranda', href: '/dashboard' },
       { label: 'Safari Ramadan', href: null },
       { label: 'Titik Safari', href: '/dashboard/safari/titik' },
     ])
@@ -20,7 +20,7 @@ describe('buildBreadcrumbs', () => {
 
   it('labels unknown dynamic segments as Detail', () => {
     const trail = buildBreadcrumbs('/dashboard/letters/clx123abc')
-    expect(trail.map((item) => item.label)).toEqual(['Dashboard', 'Persuratan', 'Detail'])
+    expect(trail.map((item) => item.label)).toEqual(['Beranda', 'Persuratan', 'Detail'])
     expect(trail[1].href).toBe('/dashboard/letters')
   })
 })

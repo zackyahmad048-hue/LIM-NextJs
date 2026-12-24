@@ -13,13 +13,13 @@ describe("kpiMenyimpangVariant", () => {
 });
 
 describe("staggerDelayMs", () => {
-  it("memberi jeda 50ms per item", () => {
+  it("memberi jeda 40ms per item", () => {
     expect(staggerDelayMs(0)).toBe(0);
-    expect(staggerDelayMs(1)).toBe(50);
-    expect(staggerDelayMs(4)).toBe(200);
+    expect(staggerDelayMs(1)).toBe(40);
+    expect(staggerDelayMs(2)).toBe(80);
   });
 
-  it("menjaga total animasi tidak melewati anggaran 500ms", () => {
-    expect(staggerDelayMs(99)).toBe(250);
+  it("menjaga total animasi tidak melewati anggaran 250ms", () => {
+    expect(staggerDelayMs(99)).toBe(120);
   });
 });

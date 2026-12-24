@@ -21,70 +21,9 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet'
 import type { NavGroup, NavItem, Role } from '@/components/layout/nav-config'
+import { judulRute } from '@/components/layout/route-titles'
 
-// Judul top bar mobile: nama halaman aktif (nav/peran/route) agar tidak generik.
-const JUDUL_ROUTE: Array<[string, string]> = [
-  ['/dashboard/letters/new', 'Buat Surat'],
-  ['/dashboard/letters', 'Persuratan'],
-  ['/dashboard/matrix', 'Matrix Hak Akses'],
-  ['/dashboard/pengguna', 'Pengguna'],
-  ['/dashboard/unit', 'Unit Organisasi'],
-  ['/dashboard/periode', 'Periode Khidmat'],
-  ['/dashboard/penugasan', 'Penugasan Struktural'],
-  ['/dashboard/profil', 'Profil'],
-  ['/dashboard/ganti-sandi', 'Ganti Sandi'],
-  ['/dashboard/safari/jurnal', 'Safari Ramadan: Jurnal Harian'],
-  ['/dashboard/safari/laporan', 'Safari Ramadan: Laporan'],
-  ['/dashboard/safari/delegasi', 'Safari Ramadan'],
-  ['/dashboard/wajib-khidmah/laporan/absensi', 'Absensi Harian'],
-  ['/dashboard/wajib-khidmah/laporan/rekap', 'Rekap Bulanan'],
-  ['/dashboard/wajib-khidmah/laporan', 'Wajib Khidmah — Laporan Mingguan'],
-  ['/dashboard/wajib-khidmah/penugasan', 'Wajib Khidmah — Penugasan'],
-  ['/dashboard/wajib-khidmah/permohonan', 'Wajib Khidmah — Permohonan'],
-  ['/dashboard/wajib-khidmah/evaluasi', 'Wajib Khidmah — Evaluasi Kasus'],
-  ['/dashboard/wajib-khidmah/jadwal', 'Wajib Khidmah — Jadwal Tahun Ajaran'],
-  ['/dashboard/wajib-khidmah/cross-check', 'Wajib Khidmah — Cross-Check'],
-  ['/dashboard/wajib-khidmah', 'Wajib Khidmah'],
-  ['/dashboard/pesantren/laporan', 'Pesantren Ramadan — Laporan Harian Pengajar'],
-  ['/dashboard/pesantren/penugasan', 'Pesantren Ramadan — Penugasan Pengajar'],
-  ['/dashboard/pesantren/sekolah-mitra', 'Pesantren Ramadan — Sekolah Mitra'],
-  ['/dashboard/pesantren/umpan-balik', 'Pesantren Ramadan — Umpan Balik'],
-  ['/dashboard/pesantren/bank-materi', 'Pesantren Ramadan — Bank Materi'],
-  ['/dashboard/pesantren', 'Pesantren Ramadan'],
-  ['/dashboard/falak/konfigurasi', 'Falak — Jadwal Shalat'],
-  ['/dashboard/falak', 'Falak'],
-  ['/dashboard/cms/kategori', 'CMS — Kategori Artikel'],
-  ['/dashboard/cms/artikel', 'CMS — Artikel'],
-  ['/dashboard/cms', 'CMS'],
-  ['/dashboard/dakwah/konten', 'Dakwah Digital — Konten'],
-  ['/dashboard/dakwah/event', 'Dakwah Digital — Event'],
-  ['/dashboard/dakwah', 'Dakwah Digital'],
-  ['/dashboard/daerah-binaan/laporan', 'Daerah Binaan — Laporan Bulanan'],
-  ['/dashboard/daerah-binaan', 'Daerah Binaan'],
-]
-
-export function judulHalamanMobile(pathname: string, groups: NavGroup[], accountGroups: NavGroup[] = []): string {
-  if (pathname === '/dashboard' || pathname === '/dashboard/') return 'Beranda'
-  let judul: string | null = null
-  let panjang = -1
-  const kunjungi = (item: NavItem) => {
-    const aktif = item.exact
-      ? pathname === item.match
-      : pathname === item.match || pathname.startsWith(`${item.match}/`)
-    if (aktif && item.match.length > panjang) {
-      judul = item.label
-      panjang = item.match.length
-    }
-    item.children?.forEach(kunjungi)
-  }
-  for (const group of [...groups, ...accountGroups]) {
-    for (const item of group.items) kunjungi(item)
-  }
-  if (judul) return judul
-  const cocok = JUDUL_ROUTE.find(([path]) => pathname === path || pathname.startsWith(`${path}/`))
-  if (cocok) return cocok[1]
-  return 'Beranda'
-}
+export const judulHalamanMobile = judulRute
 
 interface SidebarShellProps {
   groups: NavGroup[]
@@ -105,7 +44,12 @@ export function SidebarShell({
 }: SidebarShellProps) {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [searchFilter, setSearchFilter] = useState('')
+  // Filter terikat pada pathname: berpindah halaman otomatis menghapus pencarian tanpa effect.
+  const [searchState, setSearchState] = useState<{ pathname: string; value: string }>({
+    pathname: '',
+    value: '',
+  })
+  const searchFilter = searchState.pathname === pathname ? searchState.value : ''
   const mobileSearchRef = useRef<HTMLInputElement>(null)
   const desktopSearchRef = useRef<HTMLInputElement>(null)
 
@@ -127,21 +71,41 @@ export function SidebarShell({
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
+  function setSearchFilter(value: string) {
+    setSearchState({ pathname, value })
+  }
+
   function closeMobile() {
     setMobileOpen(false)
     setSearchFilter('')
   }
 
-  const filteredGroups = groups
-    .map((group) => ({
-      ...group,
-      items: group.items.filter(
-        (item) =>
-          item.label.toLowerCase().includes(searchFilter.toLowerCase()) ||
-          item.href.toLowerCase().includes(searchFilter.toLowerCase())
-      ),
-    }))
-    .filter((group) => group.items.length > 0)
+  // Pencarian rekursif: kecocokan pada anak tetap menampilkan induknya.
+  function filterItem(item: NavItem, kata: string): NavItem | null {
+    const cocok =
+      item.label.toLowerCase().includes(kata) ||
+      item.href.toLowerCase().includes(kata)
+    const anak = item.children
+      ?.map((child) => filterItem(child, kata))
+      .filter((child): child is NavItem => child !== null) ?? []
+    if (cocok) {
+      return { ...item, children: item.children && anak.length > 0 ? anak : item.children }
+    }
+    return anak.length > 0 ? { ...item, children: anak } : null
+  }
+
+  const kata = searchFilter.trim().toLowerCase()
+  const filteredGroups = !kata
+    ? groups
+    : groups
+        .map((group) => ({
+          ...group,
+          items: group.items
+            .map((item) => filterItem(item, kata))
+            .filter((item): item is NavItem => item !== null),
+        }))
+        .filter((group) => group.items.length > 0)
+  const tidakAdaHasil = kata.length > 0 && filteredGroups.length === 0
 
   const initials = userName
     ?.split(' ')
@@ -177,7 +141,7 @@ export function SidebarShell({
           >
             <SheetHeader className="border-b border-sidebar-border">
               <SheetTitle className="flex items-center gap-3">
-                <Image src="/logo_lim.svg" alt="" width={28} height={31} unoptimized />
+                <Image src="/logo_lim.svg" alt="" width={28} height={31} unoptimized loading="eager" />
                 <span className="text-sm font-semibold tracking-tight">LIM Platform</span>
               </SheetTitle>
               <SheetDescription className="sr-only">Menu navigasi dashboard</SheetDescription>
@@ -209,7 +173,13 @@ export function SidebarShell({
                 onNavigate={closeMobile}
                 variant="drawer"
                 label="Menu dashboard"
+                paksaBuka={Boolean(kata)}
               />
+              {tidakAdaHasil && (
+                <p role="status" className="px-3 py-6 text-center text-sm text-muted-foreground">
+                  Tidak ada menu yang cocok dengan &quot;{searchFilter}&quot;.
+                </p>
+              )}
               {accountGroups.length > 0 && (
                 <div className="border-t border-sidebar-border pt-3 mt-auto">
                   <SidebarNav
@@ -220,6 +190,31 @@ export function SidebarShell({
                   />
                 </div>
               )}
+            </div>
+
+            <div className="border-t border-sidebar-border p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+              <div className="mb-2 flex items-center gap-3 rounded-lg border border-sidebar-border bg-sidebar-accent/5 p-2">
+                <Avatar className="h-10 w-10 border border-sidebar-border">
+                  {userImage && <AvatarImage src={userImage} alt={userName ?? ''} />}
+                  <AvatarFallback className="bg-sidebar-primary/20 text-sidebar-primary">
+                    {initials ?? 'U'}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium text-sidebar-foreground">
+                    {userName ?? userEmail ?? 'Pengguna'}
+                  </p>
+                  {role && (
+                    <Badge
+                      variant="secondary"
+                      className="mt-0.5 w-fit bg-sidebar-primary/20 text-sidebar-primary text-sm"
+                    >
+                      {formatRoleLabel(role)}
+                    </Badge>
+                  )}
+                </div>
+              </div>
+              <SignOutButton compact />
             </div>
           </SheetContent>
         </Sheet>
@@ -235,7 +230,7 @@ export function SidebarShell({
           href="/dashboard"
           className="flex h-16 shrink-0 items-center justify-center gap-3 border-b border-sidebar-border px-2 outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring/50 lg:justify-start lg:px-4"
         >
-          <Image src="/logo_lim.svg" alt="" width={28} height={31} unoptimized className="shrink-0" />
+          <Image src="/logo_lim.svg" alt="" width={28} height={31} unoptimized loading="eager" className="shrink-0" />
           <span className="hidden text-sm font-semibold tracking-tight lg:inline">LIM Platform</span>
         </Link>
 
@@ -272,7 +267,13 @@ export function SidebarShell({
             groups={filteredGroups}
             variant="rail"
             label="Menu dashboard"
+            paksaBuka={Boolean(kata)}
           />
+          {tidakAdaHasil && (
+            <p role="status" className="px-3 py-6 text-center text-sm text-muted-foreground">
+              Tidak ada menu yang cocok dengan &quot;{searchFilter}&quot;.
+            </p>
+          )}
         </div>
 
         {/* Account footer */}

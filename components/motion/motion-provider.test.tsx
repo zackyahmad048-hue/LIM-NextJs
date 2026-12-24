@@ -60,4 +60,26 @@ describe('MotionProvider (pengaman audit P1 154 baris)', () => {
     expect(offscreen.style.opacity).toBe('0')
     await act(async () => root.unmount())
   })
+
+  it('menampilkan motion SSR tanpa data-motion yang macet di viewport', async () => {
+    const ssr = document.createElement('div')
+    ssr.style.opacity = '0'
+    ssr.style.transform = 'translateY(24px)'
+    vi.spyOn(ssr, 'getBoundingClientRect').mockReturnValue({
+      top: 0, bottom: 100, left: 0, right: 100, width: 100, height: 100, x: 0, y: 0, toJSON: () => ({}),
+    })
+    document.body.append(ssr)
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    const root: Root = createRoot(container)
+    await act(async () => {
+      root.render(<MotionProvider>konten</MotionProvider>)
+    })
+    await act(async () => {
+      vi.advanceTimersByTime(2500)
+    })
+    expect(ssr.style.opacity).toBe('1')
+    expect(ssr.style.transform).toBe('none')
+    await act(async () => root.unmount())
+  })
 })

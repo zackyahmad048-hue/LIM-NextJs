@@ -3,10 +3,7 @@ import { enterTransition } from "./motion-tokens";
 
 export type MotionTransition = Transition;
 
-/**
- * Transisi masuk bersama. Reduced motion ditangani MotionProvider: gerak posisi
- * di-skip, fade 500 ms tetap berjalan, jadi tidak ada cabang durasi di sini.
- */
+/** Transisi masuk bersama (220 ms); reduced motion ditangani MotionProvider. */
 export function createMotionTransition(delay = 0): MotionTransition {
   return enterTransition(delay);
 }

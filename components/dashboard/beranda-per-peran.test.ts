@@ -16,12 +16,12 @@ describe('BERANDA_PER_PERAN', () => {
     expect(BERANDA_PER_PERAN.PANITIA_SAFARI_DAERAH).toBe('panitia')
   })
 
-  it('PW/PC ke wilayah; PAC masih umum (RLS/tenant belum mendukung scope PAC)', () => {
-    expect(BERANDA_PER_PERAN.PW).toBe('wilayah')
-    expect(BERANDA_PER_PERAN.PC).toBe('wilayah')
+  it('ADMIN_SEKRETARIAT/PW/PC memakai beranda umum (task queue + KPI + Buat surat)', () => {
+    expect(BERANDA_PER_PERAN.ADMIN_SEKRETARIAT).toBe('umum')
+    expect(BERANDA_PER_PERAN.PW).toBe('umum')
+    expect(BERANDA_PER_PERAN.PC).toBe('umum')
     expect(BERANDA_PER_PERAN.PAC).toBe('umum')
     expect(BERANDA_PER_PERAN.ADMIN_BIDANG_SAFARI).toBe('admin-safari')
-    expect(BERANDA_PER_PERAN.ADMIN_SEKRETARIAT).toBe('admin-safari')
     expect(BERANDA_PER_PERAN.OWNER).toBe('owner')
   })
 

@@ -1,44 +1,36 @@
 import Link from 'next/link'
 import { FormSection } from '@/components/forms/form-section'
 import { Separator } from '@/components/ui/separator'
-import { BlokKartuAdmin, BlokPerluPerhatian, BlokPintasan } from './beranda-admin'
+import { BlokKartuAdmin, BlokPintasan } from './beranda-admin'
 import { Blok } from './beranda-admin'
 import type { BerandaActor } from '@/modules/safari/application/get-beranda'
 import type { OwnerDashboardExtras } from '@/modules/shared/application/get-owner-dashboard-extras'
 import type { LIMSession } from '@/types/auth'
 
 /**
- * Beranda Owner: blok admin Safari + kartu akun, lalu beranda Owner lama
- * (kepengurusan & program) yang diteruskan sebagai children dari halaman.
+ * Beranda Owner: overview (termasuk satu antrean Perlu Tindakan) lebih dulu,
+ * diikuti ringkasan Safari, akun pengguna, dan pintasan.
  */
 export function BerandaOwner({
   actor,
   session,
-  gregorian,
   extras,
   bolehTambah,
   children,
 }: {
   actor: BerandaActor
   session: LIMSession
-  gregorian: string
   extras: OwnerDashboardExtras
   bolehTambah: boolean
   children: React.ReactNode
 }) {
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="hidden text-xl font-semibold md:block">Beranda</h1>
-        <p className="text-sm text-muted-foreground">{gregorian}</p>
-      </div>
+      {children}
+      <Separator />
 
       <Blok>
         <BlokKartuAdmin actor={actor} session={session} />
-      </Blok>
-      <Separator />
-      <Blok>
-        <BlokPerluPerhatian actor={actor} session={session} />
       </Blok>
       <Separator />
 
@@ -63,9 +55,6 @@ export function BerandaOwner({
       <Separator />
 
       <BlokPintasan bolehTambah={bolehTambah} />
-      {bolehTambah && <Separator />}
-
-      {children}
     </div>
   )
 }

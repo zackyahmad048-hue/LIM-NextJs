@@ -52,12 +52,14 @@ const icons: Record<NavIconKey, LucideIcon> = {
 interface SidebarNavProps {
   groups: NavGroup[];
   /**
-   * rail   — sidebar desktop: always shows icon + label.
-   * drawer — di dalam Sheet mobile: selalu ikon + label, target sentuh lebih besar.
+   * rail   — sidebar desktop: ikon + label.
+   * drawer — di dalam Sheet mobile: target sentuh lebih besar.
    */
   variant: "rail" | "drawer";
   onNavigate?: () => void;
   label: string;
+  /** Saat pencarian aktif, semua grup dan submenu terbuka agar hasil rekursif terlihat. */
+  paksaBuka?: boolean;
 }
 
 function isItemActive(pathname: string, item: NavItem): boolean {
@@ -65,198 +67,20 @@ function isItemActive(pathname: string, item: NavItem): boolean {
   return pathname === item.match || pathname.startsWith(`${item.match}/`);
 }
 
-// Check if any descendant is active
 function isAnyDescendantActive(pathname: string, item: NavItem): boolean {
   if (isItemActive(pathname, item)) return true;
-  if (item.children) {
-    return item.children.some((child) => isAnyDescendantActive(pathname, child));
-  }
-  return false;
+  return item.children?.some((child) => isAnyDescendantActive(pathname, child)) ?? false;
 }
 
-function RenderNavItem({
-  item,
-  pathname,
-  isRail,
-  onNavigate,
-}: {
-  item: NavItem;
-  pathname: string;
-  isRail: boolean;
-  onNavigate?: () => void;
-}) {
-  const active = isAnyDescendantActive(pathname, item);
-  const hasChildren = item.children && item.children.length > 0;
-  const Icon = icons[item.icon ?? 'overview'];
-
-  return (
-    <li key={item.href} className="relative">
-      <div className="flex items-center">
-        <Link
-          href={item.href}
-          onClick={onNavigate}
-          title={isRail ? item.label : undefined}
-          aria-current={active ? "page" : undefined}
-          className={cn(
-            "group/nav relative flex items-center gap-3 rounded-lg text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
-            "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
-            "min-h-11 w-full justify-center px-2 lg:justify-start lg:px-3",
-            active
-              ? "bg-sidebar-accent text-sidebar-accent-foreground"
-              : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
-          )}
-        >
-          {active && (
-            <span
-              aria-hidden
-              className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-sidebar-primary"
-            />
-          )}
-          <Icon
-            aria-hidden
-            className={cn(
-              "size-5 shrink-0 transition-colors",
-              active && "text-sidebar-primary",
-            )}
-          />
-          <span
-            className={cn(
-              isRail && "lg:inline-flex",
-            )}
-          >
-            {item.label}
-          </span>
-          {hasChildren && (
-            <svg
-              className="ml-auto size-4 opacity-60"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-            >
-              <path d="M6 9l6 6 6-6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          )}
-        </Link>
-        {item.badge !== undefined && (
-          <Badge variant="secondary" className="ml-2 w-5 h-5 flex items-center justify-center p-0">
-            {item.badge}
-          </Badge>
-        )}
-      </div>
-      {hasChildren && item.children && (
-        <ul className={cn("mt-1 flex flex-col gap-1", isRail ? "pl-0 lg:pl-4" : "pl-4")}>
-          {item.children.map((child) => (
-            <RenderNavItem
-              key={child.href}
-              item={child}
-              pathname={pathname}
-              isRail={isRail}
-              onNavigate={onNavigate}
-            />
-          ))}
-        </ul>
-      )}
-    </li>
-  );
+function hasActiveChild(pathname: string, item: NavItem): boolean {
+  return item.children?.some((child) => isAnyDescendantActive(pathname, child)) ?? false;
 }
 
-function RenderNavItemDrawer ({
-  item,
-  pathname,
-  isRail,
-  itemIndex,
-  onNavigate,
-}: {
-  item: NavItem;
-  pathname: string;
-  isRail: boolean;
-  itemIndex: number;
-  onNavigate?: () => void;
-}) {
-  const active = isAnyDescendantActive(pathname, item);
-  const hasChildren = item.children && item.children.length > 0;
-  const Icon = icons[item.icon ?? 'overview'];
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: MOTION.enterY }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={staggerTransition(itemIndex)}
-    >
-      <div className="flex items-center">
-        <Link
-          href={item.href}
-          onClick={onNavigate}
-          title={isRail ? item.label : undefined}
-          aria-current={active ? "page" : undefined}
-          className={cn(
-            "group/nav relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
-            "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
-            "min-h-11 w-full justify-start",
-            active
-              ? "bg-sidebar-accent text-sidebar-accent-foreground"
-              : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
-          )}
-        >
-          {active && (
-            <span
-              aria-hidden
-              className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-sidebar-primary"
-            />
-          )}
-          <Icon
-            aria-hidden
-            className={cn(
-              "size-5 shrink-0 transition-colors",
-              active && "text-sidebar-primary",
-            )}
-          />
-          <span className="lg:inline-flex">{item.label}</span>
-          {hasChildren && (
-            <svg
-              className="ml-auto size-4 opacity-60"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-            >
-              <path d="M6 9l6 6 6-6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          )}
-        </Link>
-        {item.badge !== undefined && (
-          <Badge variant="secondary" className="ml-2 w-5 h-5 flex items-center justify-center p-0">
-            {item.badge}
-          </Badge>
-        )}
-      </div>
-      {hasChildren && item.children && (
-        <ul className="mt-1 flex flex-col gap-1 pl-4">
-          {item.children.map((child, childIndex) => (
-            <RenderNavItemDrawer
-              key={child.href}
-              item={child}
-              pathname={pathname}
-              isRail={isRail}
-              itemIndex={itemIndex + 1 + childIndex}
-              onNavigate={onNavigate}
-            />
-          ))}
-        </ul>
-      )}
-    </motion.div>
-  );
-}
-
-/**
- * Stagger masuk item drawer: 200 ms delay, 50 ms per item, maksimal 6 item.
- * Lebih responsif untuk sheet navigation. Reduce tetap fade + stagger;
- * MotionProvider me-skip gerak y.
- */
 export function staggerTransition(itemIndex: number) {
   const urutan = Math.max(0, Math.min(itemIndex, MOTION.maxStaggerItems - 1));
   return {
-    duration: 0.25,
-    delay: 0.15 + urutan * 0.05,
+    duration: MOTION.duration,
+    delay: urutan * MOTION.staggerChildren,
     ease: MOTION.ease,
   };
 }
@@ -266,7 +90,7 @@ const KUNCI_LIPAT = "lim-sidebar-grup-terlipat";
 function bacaLipat(): Record<string, boolean> {
   if (typeof window === "undefined") return {};
   try {
-    const raw = window.sessionStorage.getItem(KUNCI_LIPAT);
+    const raw = window.localStorage.getItem(KUNCI_LIPAT);
     return raw ? (JSON.parse(raw) as Record<string, boolean>) : {};
   } catch {
     return {};
@@ -274,8 +98,8 @@ function bacaLipat(): Record<string, boolean> {
 }
 
 function useGroupCollapse() {
-  // Render pertama SELALU kosong: render server dan render pertama klien sama,
-  // jadi tidak ada hydration mismatch. Storage baru dibaca setelah mount.
+  // Render pertama SELALU memakai default (grup aktif terbuka, lain terlipat):
+  // server dan render pertama klien identik, storage dibaca setelah mount.
   const [lipatan, setLipatan] = useState<{
     terlipat: Record<string, boolean>;
     inert: Record<string, boolean>;
@@ -288,17 +112,15 @@ function useGroupCollapse() {
     for (const [label, lipat] of Object.entries(awal)) {
       if (lipat) inertAwal[label] = true;
     }
-    // Pemulihan setelah mount memang harus setState di effect: itu satu-satunya
-    // titik di mana storage klien boleh dibaca tanpa hydration mismatch.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLipatan({ terlipat: awal, inert: inertAwal, terbaca: true });
   }, []);
 
-  const toggle = (label: string) =>
+  const toggle = (label: string, sedangTerlipat: boolean) =>
     setLipatan((prev) => {
-      const next = { ...prev.terlipat, [label]: !prev.terlipat[label] };
+      const next = { ...prev.terlipat, [label]: !sedangTerlipat };
       try {
-        window.sessionStorage.setItem(KUNCI_LIPAT, JSON.stringify(next));
+        window.localStorage.setItem(KUNCI_LIPAT, JSON.stringify(next));
       } catch {
         // storage ditolak (mode privat dlsb.): cukup di memori.
       }
@@ -317,169 +139,210 @@ function useGroupCollapse() {
   };
 }
 
+function NavItemView({
+  item,
+  pathname,
+  variant,
+  index,
+  onNavigate,
+  anakTerbuka,
+  toggleAnak,
+  paksaBuka = false,
+}: {
+  item: NavItem;
+  pathname: string;
+  variant: "rail" | "drawer";
+  index: number;
+  onNavigate?: () => void;
+  anakTerbuka: Record<string, boolean>;
+  toggleAnak: (key: string, nilai: boolean) => void;
+  paksaBuka?: boolean;
+}) {
+  const active = isAnyDescendantActive(pathname, item);
+  // Hanya tautan paling spesifik yang memegang aria-current="page" (F17).
+  const current = isItemActive(pathname, item) && !hasActiveChild(pathname, item);
+  const hasChildren = Boolean(item.children && item.children.length > 0);
+  const Icon = icons[item.icon ?? 'overview'];
+  const kunciAnak = `${variant}:${item.href}:${item.label}`;
+  const anakAktif = hasActiveChild(pathname, item);
+  const anakDibuka = paksaBuka || (anakTerbuka[kunciAnak] ?? anakAktif);
+  const panelAnakId = `sidebar-anak-${variant}-${item.href.replace(/\W+/g, "-")}`;
+
+  const link = (
+    <Link
+      href={item.href}
+      onClick={onNavigate}
+      title={variant === "rail" ? item.label : undefined}
+      aria-current={current ? "page" : undefined}
+      className={cn(
+        "group/nav relative flex items-center gap-3 rounded-lg text-sm font-medium outline-none transition-[background-color,color] duration-150",
+        "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
+        "min-h-11 w-full justify-start px-3",
+        active
+          ? "bg-sidebar-accent text-sidebar-accent-foreground"
+          : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
+      )}
+    >
+      {active && (
+        <span
+          aria-hidden
+          className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-sidebar-primary"
+        />
+      )}
+      <Icon aria-hidden className={cn("size-5 shrink-0", active && "text-sidebar-primary")} />
+      <span className="truncate">{item.label}</span>
+      {item.badge !== undefined && (
+        <Badge
+          variant="secondary"
+          className={cn(
+            "h-5 shrink-0 px-1 tabular-nums",
+            !hasChildren && "ml-auto",
+            hasChildren && "ml-2",
+          )}
+        >
+          {Number(item.badge) > 99 ? "99+" : item.badge}
+        </Badge>
+      )}
+    </Link>
+  );
+
+  const animasi = variant === "drawer"
+    ? {
+        initial: { opacity: 0, y: MOTION.enterY },
+        animate: { opacity: 1, y: 0 },
+        transition: staggerTransition(index),
+      }
+    : {};
+
+  return (
+    <motion.li key={`${item.href}-${item.label}`} {...animasi}>
+      <div className="flex items-center gap-1">
+        <div className="min-w-0 flex-1">{link}</div>
+        {hasChildren && (
+          <button
+            type="button"
+            onClick={() => toggleAnak(kunciAnak, anakDibuka)}
+            aria-expanded={anakDibuka}
+            aria-controls={panelAnakId}
+            aria-label={`${anakDibuka ? "Tutup" : "Buka"} submenu ${item.label}`}
+            className="grid size-11 shrink-0 place-items-center rounded-lg text-sidebar-foreground/80 outline-none hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-sidebar-ring/50"
+          >
+            <ChevronDown
+              aria-hidden
+              className={cn(
+                "ml-auto size-4 transition-transform motion-reduce:transition-none",
+                !anakDibuka && "-rotate-90",
+              )}
+            />
+          </button>
+        )}
+      </div>
+      {hasChildren && item.children && (
+        <ul id={panelAnakId} hidden={!anakDibuka} className="flex flex-col gap-1 pl-4">
+          {item.children.map((child, childIndex) => (
+            <NavItemView
+              key={`${child.href}-${child.label}`}
+              item={child}
+              pathname={pathname}
+              variant={variant}
+              index={index + 1 + childIndex}
+              onNavigate={onNavigate}
+              anakTerbuka={anakTerbuka}
+              toggleAnak={toggleAnak}
+              paksaBuka={paksaBuka}
+            />
+          ))}
+        </ul>
+      )}
+    </motion.li>
+  );
+}
+
 export function SidebarNav({
   groups,
   variant,
   onNavigate,
   label,
+  paksaBuka = false,
 }: SidebarNavProps) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const isRail = variant === "rail";
   let drawerIndex = 0;
+  const [anakTerbuka, setAnakTerbuka] = useState<Record<string, boolean>>({});
   const { terlipat, toggle, terbaca, inertPanels, tandaiSelesaiAnimasi } = useGroupCollapse();
+
+  const toggleAnak = (key: string, nilai: boolean) =>
+    setAnakTerbuka((prev) => ({ ...prev, [key]: !nilai }));
 
   return (
     <nav aria-label={label} className="flex flex-col gap-4">
       {groups.map((group, index) => {
         // ID unik per varian: rail dan drawer dirender berdampingan di DOM.
         const panelId = `sidebar-panel-${variant}-${group.label.replace(/\W+/g, "-").toLowerCase()}`;
-        // Grup yang memuat halaman aktif selalu terbuka, meski tersimpan terlipat.
         const grupAktif = group.items.some((item) => isAnyDescendantActive(pathname, item));
-        const isCollapsed = Boolean(terlipat[group.label]) && !grupAktif;
+        const isCollapsed = paksaBuka
+          ? false
+          : terbaca
+            ? (terlipat[group.label] ?? !grupAktif)
+            : !grupAktif;
         return (
-        <div key={group.label} className="flex flex-col gap-1">
-          <button
-            type="button"
-            onClick={() => toggle(group.label)}
-            aria-label={isRail ? group.label : undefined}
-            aria-expanded={!isCollapsed}
-            aria-controls={panelId}
-            className={cn(
-              "relative flex items-center justify-between gap-2 rounded-md px-3 pb-1 pr-8 text-left text-sm font-medium tracking-wide text-muted-foreground uppercase outline-none transition-colors hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
-              // Rail desktop: label grup tetap rapat seperti sebelumnya.
-              isRail ? "min-h-11 justify-center lg:min-h-0 lg:justify-between" : "min-h-11",
-              isRail && "lg:block",
+          <div key={group.label} className="flex flex-col gap-1">
+            <button
+              type="button"
+              onClick={() => toggle(group.label, isCollapsed)}
+              aria-label={isRail ? group.label : undefined}
+              aria-expanded={!isCollapsed}
+              aria-controls={panelId}
+              className={cn(
+                "relative flex items-center justify-between gap-2 rounded-md px-3 pb-1 pr-8 text-left text-sm font-medium tracking-wide text-muted-foreground uppercase outline-none transition-colors hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
+                isRail ? "min-h-11 justify-center lg:min-h-0 lg:justify-between" : "min-h-11",
+                isRail && "lg:block",
+              )}
+            >
+              {group.label}
+              <ChevronDown
+                aria-hidden
+                className={cn(
+                  "absolute right-3 size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
+                  isCollapsed && "-rotate-90",
+                  isRail && "hidden lg:block",
+                )}
+              />
+            </button>
+            {isRail && index > 0 && (
+              <div
+                aria-hidden
+                className={cn("mx-2 border-t border-sidebar-border", "lg:hidden")}
+              />
             )}
-          >
-            {group.label}
-            <ChevronDown
-              aria-hidden
-              className={cn(
-                "absolute right-3 size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
-                isCollapsed && "-rotate-90",
-                isRail && "hidden lg:block",
-              )}
-            />
-          </button>
-          {isRail && index > 0 && (
-            <div
-              aria-hidden
-              className={cn(
-                "mx-2 border-t border-sidebar-border",
-                "lg:hidden",
-              )}
-            />
-          )}
-          <motion.div
-            id={panelId}
-            initial={false}
-            animate={{ height: isCollapsed ? 0 : "auto", opacity: isCollapsed ? 0 : 1 }}
-            // Sebelum storage terbaca, animasi ditahan (durasi 0) supaya
-            // pemulihan lipatan tidak kedip.
-            transition={!terbaca
-              ? { duration: 0 }
-              : { duration: 0.25, ease: MOTION.ease }
-            }
-            style={{ overflow: isCollapsed ? "hidden" : undefined }}
-            // Browser: inert menyusul onAnimationComplete. Reduced motion:
-            // tanpa animasi, jadi inert langsung dipasang.
-            inert={inertPanels[group.label] || (Boolean(reduceMotion) && isCollapsed) ? true : undefined}
-            onAnimationComplete={() => tandaiSelesaiAnimasi(group.label, isCollapsed)}
-            className="flex flex-col gap-1"
-          >
-          <ul className="flex flex-col gap-1">
-            {group.items.map((item) => {
-              const itemIndex = drawerIndex++;
-              const hasChildren = item.children && item.children.length > 0;
-
-              // Rail variant renders top-level items inline
-              if (variant === "rail") {
-                return (
-                  <React.Fragment key={item.href}>
-                    <RenderNavItem
-                      item={item}
-                      pathname={pathname}
-                      isRail={isRail}
-                      onNavigate={onNavigate}
-                    />
-                  </React.Fragment>
-                );
-              }
-
-              // Drawer variant with animation
-              if (hasChildren) {
-                return (
-                  <React.Fragment key={item.href}>
-                    <RenderNavItemDrawer
-                      item={item}
-                      pathname={pathname}
-                      isRail={isRail}
-                      itemIndex={itemIndex}
-                      onNavigate={onNavigate}
-                    />
-                  </React.Fragment>
-                );
-              }
-
-              // Leaf item without children (drawer variant)
-              const Icon = icons[item.icon ?? 'overview'];
-              const active = isAnyDescendantActive(pathname, item);
-              return (
-                <motion.div
-                  key={item.href}
-                  initial={{ opacity: 0, y: MOTION.enterY }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={staggerTransition(itemIndex)}
-                >
-                  <div className="flex items-center">
-                    <Link
-                      href={item.href}
-                      onClick={onNavigate}
-                      title={isRail ? item.label : undefined}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "group/nav relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium outline-none transition-[background-color,color,transform] duration-200",
-                        "focus-visible:ring-3 focus-visible:ring-sidebar-ring/50",
-                        "min-h-11 w-full justify-start",
-                        active
-                          ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                          : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
-                      )}
-                    >
-                      {active && (
-                        <span
-                          aria-hidden
-                          className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-sidebar-primary"
-                        />
-                      )}
-                      <Icon
-                        aria-hidden
-                        className={cn(
-                          "size-5 shrink-0 transition-colors",
-                          active && "text-sidebar-primary",
-                        )}
-                      />
-                      <span
-                        className={cn(
-                          isRail && "lg:inline-flex",
-                        )}
-                      >
-                        {item.label}
-                      </span>
-                    </Link>
-                    {item.badge !== undefined && (
-                      <Badge variant="secondary" className="ml-2 w-5 h-5 flex items-center justify-center p-0">
-                        {item.badge}
-                      </Badge>
-                    )}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </ul>
-          </motion.div>
-        </div>
+            <motion.div
+              id={panelId}
+              initial={false}
+              animate={{ height: isCollapsed ? 0 : "auto", opacity: isCollapsed ? 0 : 1 }}
+              transition={!terbaca ? { duration: 0 } : { duration: MOTION.duration, ease: MOTION.ease }}
+              style={{ overflow: isCollapsed ? "hidden" : undefined }}
+              inert={inertPanels[group.label] || (Boolean(reduceMotion) && isCollapsed) ? true : undefined}
+              onAnimationComplete={() => tandaiSelesaiAnimasi(group.label, isCollapsed)}
+              className="flex flex-col gap-1"
+            >
+              <ul className="flex flex-col gap-1">
+                {group.items.map((item) => (
+                  <NavItemView
+                    key={`${item.href}-${item.label}`}
+                    item={item}
+                    pathname={pathname}
+                    variant={variant}
+                    index={drawerIndex++}
+                    onNavigate={onNavigate}
+                    anakTerbuka={anakTerbuka}
+                    toggleAnak={toggleAnak}
+                    paksaBuka={paksaBuka}
+                  />
+                ))}
+              </ul>
+            </motion.div>
+          </div>
         );
       })}
     </nav>

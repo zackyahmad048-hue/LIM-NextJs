@@ -22,18 +22,18 @@ describe('getNavGroups', () => {
   })
 
   describe('Utama group', () => {
-    it('should have Ringkasan with badge under Utama', () => {
+    it('should have Beranda with badge under Utama', () => {
       const groups = getNavGroups('OWNER')
       const utamaGroup = groups.find((g) => g.label === 'Utama')
-      const ringkasanItem = utamaGroup?.items.find((i) => i.label === 'Ringkasan')
-      expect(ringkasanItem).toBeDefined()
-      expect(ringkasanItem?.badge).toBeUndefined()
+      const berandaItem = utamaGroup?.items.find((i) => i.label === 'Beranda')
+      expect(berandaItem).toBeDefined()
+      expect(berandaItem?.badge).toBeUndefined()
     })
 
-    it('should show badge for Ringkasan when count is positive', () => {
+    it('should show badge for Beranda when count is positive', () => {
       const groups = getNavGroups('OWNER', { taskQueue: 3 })
-      const ringkasanItem = groups.find((g) => g.label === 'Utama')?.items.find((i) => i.label === 'Ringkasan')
-      expect(ringkasanItem?.badge).toBe(3)
+      const berandaItem = groups.find((g) => g.label === 'Utama')?.items.find((i) => i.label === 'Beranda')
+      expect(berandaItem?.badge).toBe(3)
     })
   })
 

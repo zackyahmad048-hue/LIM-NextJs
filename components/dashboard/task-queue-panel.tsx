@@ -1,6 +1,7 @@
 // components/dashboard/task-queue-panel.tsx
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { FileText, BookOpenCheck, Megaphone, MapPinned } from "lucide-react";
@@ -8,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge, type StatusBadgeVariant } from "@/components/data/status-badge";
 import type { TaskRow, TaskModule } from "@/modules/shared/domain/task-queue.types";
 import { useMotionTransition } from "@/components/motion/create-motion-transition";
+import { MOTION } from "@/components/motion/motion-tokens";
 
 const taskModuleIcons: Record<TaskModule, React.ReactNode> = {
   letters: <FileText className="size-5" />,
@@ -44,63 +46,35 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 0 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={t(0.1)}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={t(0)}
       aria-label="Perlu tindakan Anda"
       className="space-y-3"
     >
-      <div className="flex items-center justify-between">
-        <motion.h2
-          initial={{ opacity: 0, y: 0 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={t(0.05)}
-          className="text-lg font-semibold text-foreground"
-        >
-          Perlu tindakan Anda
-        </motion.h2>
-        {!isEmpty && (
-          <motion.a
-            href="#kotak-tugas"
-            onClick={(e) => {
-              e.preventDefault();
-              const panel = document.getElementById("kotak-tugas-panel");
-              if (panel) {
-                panel.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
-            className="text-sm text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            Buka Kotak Tugas
-          </motion.a>
-        )}
-      </div>
+      <h2 className="text-lg font-semibold text-foreground">Perlu tindakan Anda</h2>
 
-      <div
-        id="kotak-tugas-panel"
-        className="rounded-lg border bg-card"
-      >
-        {isEmpty ? (
-          <div className="flex flex-col items-start gap-3 p-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-            <p>Semua tugas sudah tertangani. Belum ada yang perlu ditindaklanjuti.</p>
-            <Button variant="secondary" size="sm" className="min-h-11 lg:min-h-8" onClick={() => router.refresh()}>
-              Perbarui data
-            </Button>
-          </div>
-        ) : (
-          <ul className="divide-y divide-border">
+      {isEmpty ? (
+        <div className="flex flex-col items-start gap-3 rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>Semua tugas sudah tertangani. Belum ada yang perlu ditindaklanjuti.</p>
+          <Button variant="secondary" size="sm" className="min-h-11 lg:min-h-8" onClick={() => router.refresh()}>
+            Perbarui data
+          </Button>
+        </div>
+      ) : (
+        <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
           {rows.map((row, index) => (
             <motion.li
               key={`${row.module}-${row.id}`}
-              initial={{ opacity: 0, x: 0 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={t(0.05 + index * 0.03)}
-              className="group flex items-start justify-between gap-3 rounded-lg border bg-card p-3 text-sm hover:bg-card/80"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={t(Math.min(index, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren)}
+              className="flex items-start justify-between gap-3 p-3 text-sm"
             >
-              <div className="flex-1 min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span className="text-muted-foreground">{taskModuleIcons[row.module]}</span>
-                  <span className="font-medium text-foreground">{row.summary}</span>
+                  <span className="truncate font-medium text-foreground">{row.summary}</span>
                 </div>
                 <div className="mt-1 flex items-center gap-2">
                   <StatusBadge label={row.status} variant={taskStatusVariant(row.status)} />
@@ -109,19 +83,16 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
                   </span>
                 </div>
               </div>
-              <motion.a
+              <Link
                 href={row.link}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-3 text-sm font-medium text-primary hover:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg px-3 text-sm font-medium text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Buka
-              </motion.a>
+              </Link>
             </motion.li>
           ))}
-          </ul>
-        )}
-      </div>
+        </ul>
+      )}
     </motion.section>
   );
 }

@@ -14,12 +14,12 @@ import type { TaskRow } from "@/modules/shared/domain/task-queue.types";
 import type { OwnerDashboardExtras } from "@/modules/shared/application/get-owner-dashboard-extras";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/reui/badge";
+import { statusLabel } from "@/components/data/status-badge";
 import { taskStatusVariant } from "./task-queue-panel";
 import type { StatusBadgeVariant } from "@/components/data/status-badge";
 
 interface OwnerDashboardOverviewProps {
   name: string;
-  email: string;
   gregorian: string;
   hijriLabel: string;
   refreshedAt: string;
@@ -40,9 +40,9 @@ export function kpiMenyimpangVariant(value: number): "warning-light" | "primary-
   return value === 0 ? "warning-light" : "primary-light";
 }
 
-// Stagger entrance: 50ms/item, delay dibatasi 250ms agar animasi 250ms selalu <= 500ms total.
+// Stagger entrance: 40ms/item, delay dibatasi 120ms agar animasi 220ms selalu <= 340ms total.
 export function staggerDelayMs(index: number): number {
-  return Math.min(Math.max(index, 0) * 50, 250);
+  return Math.min(Math.max(index, 0) * 40, 120);
 }
 
 const reuiStatusVariant: Record<StatusBadgeVariant, "info-light" | "success-light" | "warning-light" | "destructive-light" | "secondary"> = {
@@ -72,7 +72,6 @@ const MAP_ISLETS = "M218 252l23-11 21 10-6 16-26 6-12-21zm196 39l22-10 22 9-8 16
 
 export function OwnerDashboardOverview({
   name,
-  email,
   gregorian,
   hijriLabel,
   refreshedAt,
@@ -136,9 +135,9 @@ export function OwnerDashboardOverview({
         <div>
           <Badge variant="primary-light" size="sm" className="mb-2 uppercase tracking-[0.14em]">
             <span className="size-1.5 rounded-full bg-current" />
-            Konsol Pusat
+            LIM Digital Platform
           </Badge>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">Dashboard</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">Beranda</h1>
           <p className="mt-1 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
             <CalendarDays className="size-3.5" />
             {gregorian}
@@ -149,7 +148,6 @@ export function OwnerDashboardOverview({
         <div className="flex items-center gap-3 self-start sm:self-auto">
           <div className="text-right">
             <p className="text-sm font-medium text-foreground">{name}</p>
-            <p className="truncate text-sm text-muted-foreground">{email}</p>
             <Badge variant="primary-outline" size="sm" className="mt-1 uppercase tracking-[0.12em]">
               Owner
             </Badge>
@@ -158,7 +156,7 @@ export function OwnerDashboardOverview({
             aria-hidden="true"
             className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/15 text-sm font-semibold text-primary ring-1 ring-primary/30"
           >
-            {initialsOf(name || email)}
+            {initialsOf(name)}
           </span>
         </div>
       </header>
@@ -169,9 +167,9 @@ export function OwnerDashboardOverview({
             key={program.kicker}
             href={program.href}
             style={{ animationDelay: `${staggerDelayMs(index)}ms` }}
-            className="animate-owner-enter group block rounded-4xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="animate-owner-enter group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <Card className="h-full gap-0 shadow-sm transition-[border-color,box-shadow] duration-200 group-hover:border-primary/40 group-hover:shadow-md">
+            <Card className="h-full gap-0 rounded-xl shadow-sm transition-[border-color,box-shadow] duration-200 group-hover:border-primary/40">
               <CardHeader className="gap-1.5">
                 <div className="flex items-center gap-2">
                   <span className={cn("size-1.5 rounded-full", program.dot)} />
@@ -226,7 +224,7 @@ export function OwnerDashboardOverview({
             </Link>
           </CardHeader>
           <CardContent className="flex-1">
-            <div className="relative h-80 overflow-hidden rounded-2xl border bg-muted/30 sm:h-95">
+            <div className="relative h-80 overflow-hidden rounded-lg border bg-muted/30 sm:h-95">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 760 320"
@@ -296,7 +294,7 @@ export function OwnerDashboardOverview({
                         <span className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                           {taskModuleLabels[task.module]}
                           <Badge variant={reuiStatusVariant[taskStatusVariant(task.status)]} size="sm">
-                            {task.status}
+                            {statusLabel(task.status)}
                           </Badge>
                         </span>
                       </span>

@@ -68,6 +68,7 @@ export function PublicNavbar() {
               width={40}
               height={44}
               unoptimized
+              loading="eager"
               className="rounded-md dark:brightness-0 dark:invert"
             />
             <div className="hidden flex-col sm:flex">

@@ -6,6 +6,9 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { StatCard } from "@/components/dashboard/stat-card";
+import { StatusBadge, type StatusBadgeVariant } from "@/components/data/status-badge";
+import { MOTION } from "@/components/motion/motion-tokens";
 import {
   MapPinned,
   Users,
@@ -83,12 +86,14 @@ function DynamicIcon({ name }: { name: string }) {
   return Icon ? <Icon className="h-5 w-5 text-muted-foreground" /> : null;
 }
 
-const statusStyles: Record<string, string> = {
-  pending: "bg-warning/10 text-warning border-warning/20",
-  draft: "bg-muted text-muted-foreground border-border",
-  done: "bg-success/10 text-success border-success/20",
-  info: "bg-info/10 text-info border-info/20",
-};
+function statusVariant(status: string): StatusBadgeVariant {
+  const key = status.toLowerCase();
+  if (key === "pending") return "warning";
+  if (key === "draft") return "muted";
+  if (key === "done") return "success";
+  if (key === "info") return "info";
+  return "neutral";
+}
 
 function getRoleLabel(role: string): string {
   const labels: Record<string, string> = {
@@ -100,36 +105,6 @@ function getRoleLabel(role: string): string {
     OWNER: "Owner",
   };
   return labels[role] || role;
-}
-
-function StatCard({ title, value, icon: Icon, href }: { title: string; value: number; icon: LucideIcon; href: string }) {
-  const router = useRouter();
-  return (
-    <Card className="h-full transition-all hover:shadow-lg hover:border-primary/30 cursor-pointer" onClick={() => router.push(href)}>
-      <CardContent className="pt-6">
-        <div className="flex items-center justify-between">
-          <Icon className="h-5 w-5 text-muted-foreground" />
-          <span className="text-2xl font-bold">{value}</span>
-        </div>
-        <p className="mt-2 text-sm font-medium text-foreground">{title}</p>
-      </CardContent>
-    </Card>
-  );
-}
-
-function StatCardSimple({ title, value, icon: Icon, href }: { title: string; value: number; icon: LucideIcon; href: string }) {
-  const router = useRouter();
-  return (
-    <Card className="transition-all hover:shadow-md hover:border-primary/30 cursor-pointer" onClick={() => router.push(href)}>
-      <CardContent className="pt-6">
-        <div className="flex items-center justify-between">
-          <Icon className="h-5 w-5 text-muted-foreground" />
-          <span className="text-2xl font-bold">{value}</span>
-        </div>
-        <p className="mt-2 text-sm font-medium text-foreground">{title}</p>
-      </CardContent>
-    </Card>
-  );
 }
 
 export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
@@ -166,14 +141,12 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
         className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
       >
         {data.summary && (
-          <>
-            <StatCard
-              title="Total Delegasi"
-              value={data.summary.totalDelegasi}
-              icon={Users}
-              href="/dashboard/safari/delegasi"
-            />
-          </>
+          <StatCard
+            title="Total Delegasi"
+            value={data.summary.totalDelegasi}
+            icon={Users}
+            href="/dashboard/safari/delegasi"
+          />
         )}
       </motion.div>
 
@@ -197,9 +170,9 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
                 key={card.href}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={t(index * 0.05)}
+                transition={t(Math.min(index, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren)}
               >
-                <Card className="h-full transition-all hover:shadow-lg hover:border-primary/30 cursor-pointer">
+                <Card className="h-full rounded-xl transition-colors duration-200 hover:border-primary/40 cursor-pointer">
                   <CardHeader className="pb-2">
                     <div className="flex items-start justify-between">
                       <CardTitle className="text-sm font-medium">{card.title}</CardTitle>
@@ -252,21 +225,16 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
                 key={item.id}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={t(index * 0.05)}
+                transition={t(Math.min(index, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren)}
               >
-                <Card className="hover:shadow-md transition-shadow">
+                <Card className="rounded-xl">
                   <CardContent className="py-3">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-sm">{item.title}</p>
                         <p className="text-sm text-muted-foreground mt-0.5">
                           Status:{" "}
-                          <Badge
-                            variant="secondary"
-                            className={statusStyles[item.status] || ""}
-                          >
-                            {item.status}
-                          </Badge>
+                          <StatusBadge label={item.status} variant={statusVariant(item.status)} />
                           {item.metadata?.count && (
                             <>
                               <span className="mx-1">·</span>
@@ -300,13 +268,13 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
         >
           <h2 className="mb-4 text-lg font-semibold">Ringkasan</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <StatCardSimple
+            <StatCard
               title="Jurnal Hari Ini"
               value={data.summary.jurnalToday}
               icon={Clock}
               href="/dashboard/safari/jurnal"
             />
-            <StatCardSimple
+            <StatCard
               title="Total Delegasi Aktif"
               value={data.summary.totalDelegasi}
               icon={UsersIcon}

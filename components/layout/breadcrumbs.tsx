@@ -12,20 +12,20 @@ export function Breadcrumbs() {
 
   return (
     <nav aria-label="Breadcrumb" className="mb-2 md:mb-4">
-      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-white/70">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-foreground/75">
         {items.map((item, index) => {
           const isLast = index === items.length - 1
           return (
             <li key={`${index}-${item.label}`} className="flex items-center gap-1.5">
               {index > 0 && <ChevronRight aria-hidden className="size-3.5 shrink-0" />}
               {isLast ? (
-                <span aria-current="page" className="font-medium text-white">
+                <span aria-current="page" className="font-medium text-foreground">
                   {item.label}
                 </span>
               ) : item.href ? (
                 <Link
                   href={item.href}
-                  className="rounded-sm underline-offset-4 outline-none hover:text-white hover:underline focus-visible:ring-3 focus-visible:ring-white/50"
+                  className="rounded-sm underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-foreground/50"
                 >
                   {item.label}
                 </Link>
