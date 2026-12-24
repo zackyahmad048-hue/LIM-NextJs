@@ -1,84 +1,91 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 
 test.describe('Public Fullscreen Menu', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
-  const mobileViewports = [
-    { name: 'iPhone', width: 390, height: 844 },
-  ]
+  const mobileNav = (page: Page) => page.getByRole('navigation', { name: 'Navigasi mobile' })
 
   test.describe('Mobile viewport behavior', () => {
-    for (const viewport of mobileViewports) {
-      test(`opens on ${viewport.name} viewport`, async ({ page }) => {
-        await page.setViewportSize(viewport)
-        await page.goto('/')
+    test('opens on iPhone viewport', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto('/')
 
-        await expect(page.getByRole('button', { name: /buka menu navigasi/i })).toBeVisible()
+      const trigger = page.getByRole('button', { name: /buka menu navigasi/i })
+      await expect(trigger).toBeVisible()
 
-        await page.getByRole('button', { name: /buka menu navigasi/i }).click()
+      await trigger.click()
 
-        await expect(page.getByText('Menu')).toBeVisible()
-        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
-        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Artikel')).toBeVisible()
-        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Jadwal Shalat')).toBeVisible()
-        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Verifikasi Surat')).toBeVisible()
-        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Tentang')).toBeVisible()
-        await expect(page.getByRole('button', { name: 'Masuk' })).toBeVisible()
-      })
+      const dialog = page.getByRole('dialog')
+      await expect(dialog).toBeVisible()
+      await expect(dialog.getByText('Menu', { exact: true })).toBeVisible()
+      const nav = page.getByRole('navigation', { name: 'Navigasi mobile' })
+      await expect(nav.getByRole('link', { name: 'Beranda', exact: true })).toBeVisible()
+      await expect(nav.getByRole('link', { name: 'Artikel', exact: true })).toBeVisible()
+      await expect(nav.getByRole('link', { name: 'Jadwal Shalat', exact: true })).toBeVisible()
+      await expect(nav.getByRole('link', { name: 'Verifikasi Surat', exact: true })).toBeVisible()
+      await expect(nav.getByRole('link', { name: 'Tentang', exact: true })).toBeVisible()
+      await expect(dialog.getByRole('link', { name: 'Masuk', exact: true })).toBeVisible()
+    })
 
-      test(`menu closes on link click for ${viewport.name}`, async ({ page }) => {
-        await page.setViewportSize(viewport)
-        await page.goto('/')
+    test('menu closes on link click', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto('/')
 
-        await page.getByRole('button', { name: /buka menu navigasi/i }).click()
-        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
+      await page.getByRole('button', { name: /buka menu navigasi/i }).click()
+      const dialog = page.getByRole('dialog')
+      await expect(dialog).toBeVisible()
 
-        await page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Artikel').click()
-        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).not.toBeVisible()
-      })
+      await mobileNav(page).getByRole('link', { name: 'Artikel', exact: true }).click()
 
-      test(`menu closes on ESC key for ${viewport.name}`, async ({ page }) => {
-        await page.setViewportSize(viewport)
-        await page.goto('/')
+      await expect(dialog).toBeHidden({ timeout: 2000 })
+    })
 
-        await page.getByRole('button', { name: /buka menu navigasi/i }).click()
-        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
+    test('menu closes on ESC key', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto('/')
 
-        await page.keyboard.press('Escape')
-        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).not.toBeVisible()
-      })
+      await page.getByRole('button', { name: /buka menu navigasi/i }).click()
+      const dialog = page.getByRole('dialog')
+      await expect(dialog).toBeVisible()
 
-      test(`menu does not close on body click (no backdrop)`, async ({ page }) => {
-        await page.setViewportSize(viewport)
-        await page.goto('/')
+      await page.keyboard.press('Escape')
 
-        await page.getByRole('button', { name: /buka menu navigasi/i }).click()
-        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
+      await expect(dialog).toBeHidden({ timeout: 2000 })
+    })
 
-        // Click on body (no backdrop handler exists)
-        // Menu should stay open since there's no backdrop
-        await page.locator('body').click({ position: { x: 10, y: 10 } })
-        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
+    test('menu does not close on body click (no backdrop)', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto('/')
 
-        // Close with X button
-        await page.getByRole('button', { name: 'Tutup menu' }).click()
-        await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).not.toBeVisible()
-      })
+      await page.getByRole('button', { name: /buka menu navigasi/i }).click()
+      const dialog = page.getByRole('dialog')
+      await expect(dialog).toBeVisible()
 
-      test(`body scroll locked when menu open on ${viewport.name}`, async ({ page }) => {
-        await page.setViewportSize(viewport)
-        await page.goto('/')
+      // Click on body (no backdrop handler exists)
+      // Menu should stay open since there's no backdrop
+      await page.locator('body').click({ position: { x: 10, y: 10 } })
+      await expect(dialog).toBeVisible()
 
-        const initialScroll = await page.evaluate(() => window.scrollY)
-        
-        await page.getByRole('button', { name: /buka menu navigasi/i }).click()
-        
-        await page.evaluate(() => window.scrollBy(0, 100))
-        const afterScroll = await page.evaluate(() => window.scrollY)
-        
-        expect(Math.abs(afterScroll - initialScroll)).toBeLessThan(50)
-      })
-    }
+      // Close with X button
+      await page.getByRole('button', { name: 'Tutup menu', exact: true }).click()
+      await expect(dialog).toBeHidden({ timeout: 2000 })
+    })
+
+    test('body scroll locked when menu open', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto('/')
+
+      await page.getByRole('button', { name: /buka menu navigasi/i }).click()
+      await expect(page.getByRole('dialog')).toBeVisible()
+
+      const overflow = await page.evaluate(() => ({
+        html: document.documentElement.style.overflow,
+        body: document.body.style.overflow,
+      }))
+
+      expect(overflow.html).toBe('hidden')
+      expect(overflow.body).toBe('hidden')
+    })
   })
 
   test.describe('Active state', () => {
@@ -89,7 +96,7 @@ test.describe('Public Fullscreen Menu', () => {
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
       // Target specifically the mobile navigation menu
-      const mobileNavLink = page.getByRole('navigation', { name: 'Navigasi mobile' }).locator('a[aria-current="page"]')
+      const mobileNavLink = mobileNav(page).locator('a[aria-current="page"]')
       await expect(mobileNavLink.getByText('Beranda')).toBeVisible()
       await expect(mobileNavLink).toHaveAttribute('aria-current', 'page')
     })
@@ -100,7 +107,7 @@ test.describe('Public Fullscreen Menu', () => {
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
-      const mobileNavLink = page.getByRole('navigation', { name: 'Navigasi mobile' }).locator('a[aria-current="page"]')
+      const mobileNavLink = mobileNav(page).locator('a[aria-current="page"]')
       await expect(mobileNavLink.getByText('Artikel')).toBeVisible()
     })
   })
@@ -112,10 +119,10 @@ test.describe('Public Fullscreen Menu', () => {
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
-      const link = page.getByRole('navigation', { name: 'Navigasi mobile' }).locator('a').first()
+      const link = mobileNav(page).locator('a').first()
       await expect(link).toBeVisible()
 
-      const styles = await link.evaluate(node => {
+      const styles = await link.evaluate((node: HTMLElement) => {
         const computed = window.getComputedStyle(node)
         return {
           fontSize: computed.fontSize,
@@ -141,15 +148,17 @@ test.describe('Public Fullscreen Menu', () => {
 
       await trigger.click()
 
-      const closeButton = page.getByRole('button', { name: 'Tutup menu' })
+      const dialog = page.getByRole('dialog')
+      await expect(dialog).toBeVisible()
+
+      const closeButton = page.getByRole('button', { name: 'Tutup menu', exact: true })
       await expect(closeButton).toBeVisible()
 
       const nav = page.getByRole('navigation', { name: 'Navigasi mobile' })
       await expect(nav).toBeVisible()
 
       // Dialog title should exist (sr-only)
-      const dialogTitle = page.locator('[data-base-ui-dialog-title]')
-      await expect(dialogTitle).toBeAttached()
+      await expect(dialog.getByRole('heading', { name: 'Menu navigasi' })).toBeAttached()
     })
 
     test('focus returns to trigger after close', async ({ page }) => {
@@ -158,7 +167,7 @@ test.describe('Public Fullscreen Menu', () => {
 
       const trigger = page.getByRole('button', { name: /buka menu navigasi/i })
       await trigger.click()
-      await page.getByRole('button', { name: 'Tutup menu' }).click()
+      await page.getByRole('button', { name: 'Tutup menu', exact: true }).click()
 
       // Focus should return to trigger
       await expect(trigger).toBeFocused()
@@ -183,7 +192,7 @@ test.describe('Public Fullscreen Menu', () => {
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
-      await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
+      await expect(mobileNav(page).getByText('Beranda')).toBeVisible()
     })
   })
 
@@ -219,11 +228,11 @@ test.describe('Public Fullscreen Menu', () => {
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
 
-      const popup = await page.locator('[data-open]').first()
-      await expect(popup).toBeVisible()
-      
-      await expect(page.getByText('Menu')).toBeVisible()
-      await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
+      const dialog = page.getByRole('dialog')
+      await expect(dialog).toBeVisible()
+
+      await expect(dialog.getByText('Menu', { exact: true })).toBeVisible()
+      await expect(mobileNav(page).getByRole('link', { name: 'Beranda', exact: true })).toBeVisible()
     })
   })
 
@@ -233,7 +242,7 @@ test.describe('Public Fullscreen Menu', () => {
       await page.goto('/')
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
-      await page.getByRole('button', { name: 'Tutup menu' }).click()
+      await page.getByRole('button', { name: 'Tutup menu', exact: true }).click()
 
       await page.waitForTimeout(1000)
 
@@ -246,9 +255,9 @@ test.describe('Public Fullscreen Menu', () => {
       await page.goto('/')
 
       await page.getByRole('button', { name: /buka menu navigasi/i }).click()
-      await expect(page.getByRole('navigation', { name: 'Navigasi mobile' }).getByText('Beranda')).toBeVisible()
+      await expect(mobileNav(page).getByText('Beranda')).toBeVisible()
 
-      await page.getByRole('button', { name: 'Tutup menu' }).click()
+      await page.getByRole('button', { name: 'Tutup menu', exact: true }).click()
 
       // Should wait for exit animation (500ms) + buffer
       await page.waitForTimeout(700)

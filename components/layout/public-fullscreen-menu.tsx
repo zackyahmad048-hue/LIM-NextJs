@@ -66,6 +66,21 @@ export function PublicFullscreenMenu() {
     }
   }, [open]);
 
+  // Lock body scroll when menu is open
+  useEffect(() => {
+    if (!open) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    return () => {
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+    };
+  }, [open]);
+
   return (
     <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
       {/* Trigger button - render as plain button to avoid nesting */}

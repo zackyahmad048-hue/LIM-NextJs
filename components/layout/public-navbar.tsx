@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/widgets/theme-toggle";
 import { MOTION, enterTransition } from "@/components/motion/motion-tokens";
 import { PublicFullscreenMenu } from "@/components/layout/public-fullscreen-menu";
