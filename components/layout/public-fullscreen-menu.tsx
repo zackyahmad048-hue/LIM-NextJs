@@ -14,6 +14,10 @@ import { ThemeToggle } from "@/components/widgets/theme-toggle";
 import { MOTION, staggerContainerVariants } from "@/components/motion/motion-tokens";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 
+const MENU_MOTION_DURATION = 0.3;
+const MENU_MOTION_EASE = "easeInOut" as const;
+const MENU_STAGGER_CHILDREN = 0.03;
+
 const navigationItems = [
   { label: "Beranda", href: "/" },
   { label: "Artikel", href: "/artikel" },
@@ -107,8 +111,8 @@ export function PublicFullscreenMenu() {
               <motion.div
                 initial={{ opacity: 0, x: '100%' }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: '100%', transition: { duration: MOTION.duration, ease: 'easeInOut' } }}
-                transition={{ duration: MOTION.duration, ease: MOTION.ease }}
+                exit={{ opacity: 0, x: '100%', transition: { duration: MENU_MOTION_DURATION, ease: MENU_MOTION_EASE } }}
+                transition={{ duration: MENU_MOTION_DURATION, ease: MENU_MOTION_EASE }}
                 className="flex flex-col"
               >
                 {/* Dialog Title for accessibility */}
@@ -152,7 +156,7 @@ export function PublicFullscreenMenu() {
                     initial="hidden"
                     animate="show"
                     exit="hidden"
-                    variants={staggerContainerVariants(MOTION.delayChildren, MOTION.staggerChildren)}
+                    variants={staggerContainerVariants(MOTION.delayChildren, MENU_STAGGER_CHILDREN)}
                   >
                     {navigationItems.map((item) => {
                       const isActive = isActivePath(pathname, item.href);
@@ -165,8 +169,8 @@ export function PublicFullscreenMenu() {
                               opacity: 1,
                               y: 0,
                               transition: {
-                                duration: MOTION.duration,
-                                ease: MOTION.ease,
+                                duration: MENU_MOTION_DURATION,
+                                ease: MENU_MOTION_EASE,
                               },
                             },
                           }}
@@ -196,8 +200,8 @@ export function PublicFullscreenMenu() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{
-                    duration: MOTION.duration,
-                    ease: MOTION.ease,
+                    duration: MENU_MOTION_DURATION,
+                    ease: MENU_MOTION_EASE,
                   }}
                 >
                   <div className="border-t border-border/70 p-4 pt-3">
