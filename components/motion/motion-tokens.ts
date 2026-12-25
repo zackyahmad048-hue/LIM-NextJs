@@ -1,3 +1,4 @@
+// NILAI FINAL KEPUTUSAN OWNER (2026-12-26). Jangan ubah tanpa persetujuan eksplisit Owner.
 // Sumber tunggal nilai Motion untuk publik dan dashboard (Fase 3, UI-MOTION-FIX-PROMPT.md).
 // Hanya transform dan opacity. Under reduce, MotionConfig me-skip gerak posisi/scale dan
 // mempertahankan fade 500 ms + stagger — jadi tidak ada cabang useReducedMotion di sini.
