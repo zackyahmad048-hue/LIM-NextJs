@@ -153,7 +153,7 @@ export default function HomePage() {
             <SectionRevealItem as="li" key={service.href}>
               <Link
                 href={service.href}
-                className="group flex h-full flex-col rounded-2xl border border-border bg-card px-6 pt-6 pb-7 outline-none transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_44px_-26px_oklch(0.553_0.195_38.402/0.55)] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
+                className="group flex h-full flex-col rounded-2xl border border-border bg-card px-6 pt-6 pb-7 outline-none transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 group-hover:shadow-[0_20px_44px_-26px_var(--primary)/0.45] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
               >
                 <div className="flex items-center justify-between gap-4 border-b border-border pb-4 transition-colors duration-300 group-hover:border-primary/25">
                   <h3 className="text-lg font-semibold text-foreground transition-colors duration-300 group-hover:text-primary-text">
@@ -188,7 +188,7 @@ export default function HomePage() {
           </h2>
           <Link
             href="/artikel"
-            className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-primary-text"
+            className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
             Semua artikel
             <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
