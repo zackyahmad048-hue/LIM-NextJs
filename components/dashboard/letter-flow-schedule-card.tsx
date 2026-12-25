@@ -48,10 +48,10 @@ export function LetterFlowCard({ data, className }: LetterFlowCardProps) {
         <p className="text-sm text-muted-foreground">Belum ada surat pada periode ini.</p>
       ) : (
         <div className="space-y-3">
-          <LetterFlowRow label={statusLabel("DIKETIK")} value={data.totals.diketik} color="var(--chart-1)" />
-          <LetterFlowRow label={statusLabel("REVIEW")} value={data.totals.review} color="var(--chart-2)" />
-          <LetterFlowRow label={statusLabel("APPROVED")} value={data.totals.approved} color="var(--chart-3)" />
-          <LetterFlowRow label={statusLabel("SENT")} value={data.totals.terkirim} color="var(--chart-4)" />
+          <LetterFlowRow label={statusLabel("DIKETIK")} value={data.totals.diketik} color="var(--data-1)" />
+          <LetterFlowRow label={statusLabel("REVIEW")} value={data.totals.review} color="var(--data-2)" />
+          <LetterFlowRow label={statusLabel("APPROVED")} value={data.totals.approved} color="var(--data-3)" />
+          <LetterFlowRow label={statusLabel("SENT")} value={data.totals.terkirim} color="var(--data-4)" />
         </div>
       )}
     </motion.div>

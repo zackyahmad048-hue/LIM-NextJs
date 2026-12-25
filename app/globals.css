@@ -88,11 +88,18 @@
   --info: oklch(0.5 0.134 242.749);
   --info-foreground: var(--color-violet-900);
   /* Hue semantik per status: biru (draf), kuning (tinjauan), hijau (setuju), teal (kirim), ungu (arsip). */
-  --chart-1: oklch(0.55 0.14 250);
-  --chart-2: oklch(0.65 0.16 75);
-  --chart-3: oklch(0.55 0.15 150);
-  --chart-4: oklch(0.5 0.12 210);
-  --chart-5: oklch(0.53 0.16 300);
+  --chart-1: oklch(0.837 0.128 66.29);
+  --chart-2: oklch(0.705 0.213 47.604);
+  --chart-3: oklch(0.646 0.222 41.116);
+  --chart-4: oklch(0.553 0.195 38.402);
+  --chart-5: oklch(0.47 0.157 37.304);
+  /* Hue semantik data (status/tren): dipakai oleh komponen chart data.
+     Tidak boleh ditulis dalam block .dark agar tetap konsisten dengan :root. */
+  --data-1: oklch(0.55 0.14 250);   /* biru: draf/tidak setuju */
+  --data-2: oklch(0.65 0.16 75);    /* kuning: tinjauan/pending */
+  --data-3: oklch(0.55 0.15 150);   /* hijau: setuju/terverifikasi */
+  --data-4: oklch(0.47 0.157 37.304); /* oranye: dalam proses */
+  --data-5: oklch(0.74 0.15 300);   /* ungu: arsip/lainnya */
   --radius: 0.875rem;
   --sidebar: oklch(0.986 0.002 67.8);
   --sidebar-foreground: oklch(0.147 0.004 49.3);
@@ -136,11 +143,18 @@
   --info: oklch(0.685 0.169 237.323);
   --info-foreground: oklch(0.293 0.066 243.157);
   /* Versi terang untuk latar gelap; hue semantik sama seperti :root. */
-  --chart-1: oklch(0.72 0.13 250);
-  --chart-2: oklch(0.86 0.15 85);
-  --chart-3: oklch(0.75 0.16 150);
-  --chart-4: oklch(0.72 0.12 210);
-  --chart-5: oklch(0.74 0.15 300);
+  --chart-1: oklch(0.837 0.128 66.29);
+  --chart-2: oklch(0.705 0.213 47.604);
+  --chart-3: oklch(0.646 0.222 41.116);
+  --chart-4: oklch(0.553 0.195 38.402);
+  --chart-5: oklch(0.47 0.157 37.304);
+  /* Hue semantik data (status/tren): sama dengan :root, untuk konsistensi
+     dark/light di chart data komponen. */
+  --data-1: oklch(0.55 0.14 250);   /* biru: draf/tidak setuju */
+  --data-2: oklch(0.65 0.16 75);    /* kuning: tinjauan/pending */
+  --data-3: oklch(0.55 0.15 150);   /* hijau: setuju/terverifikasi */
+  --data-4: oklch(0.47 0.157 37.304); /* oranje: dalam proses */
+  --data-5: oklch(0.74 0.15 300);   /* ungu: arsip/lainnya */
   --sidebar: oklch(0.214 0.009 43.1);
   --sidebar-foreground: oklch(0.986 0.002 67.8);
   --sidebar-primary: oklch(0.705 0.213 47.604);

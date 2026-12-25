@@ -14,7 +14,7 @@ interface SparklineChartProps {
 
 export function SparklineChart({
   data,
-  color = 'var(--chart-1)',
+  color = 'var(--data-1)',
   className,
   showAnimation = true,
 }: SparklineChartProps) {
