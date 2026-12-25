@@ -98,7 +98,7 @@ export default async function PanitiaSafariDaerahPage({
         <section className="max-w-2xl space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="font-medium">Ubah Panitia: {editing.nama}</h2>
-            <Link href="/dashboard/safari/delegasi?tab=panitia" className="text-sm text-primary hover:underline">Batal</Link>
+            <Link href="/dashboard/safari/delegasi?tab=panitia" className="text-sm text-primary-text hover:underline">Batal</Link>
           </div>
           <PanitiaForm
             unitOptions={[]}

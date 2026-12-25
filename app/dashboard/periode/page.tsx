@@ -69,7 +69,7 @@ export default async function PeriodePage() {
                     <input type="hidden" name="tahunMulai" value={String(p.tahunMulai)} />
                     <input type="hidden" name="tahunSelesai" value={String(p.tahunSelesai)} />
                     <input type="hidden" name="isActive" value={String(p.isActive)} />
-                    <button type="submit" className="rounded-md border border-transparent bg-transparent px-2 py-1 text-sm text-primary hover:bg-muted">Ubah</button>
+                    <button type="submit" className="rounded-md border border-transparent bg-transparent px-2 py-1 text-sm text-primary-text hover:bg-muted">Ubah</button>
                   </form>
                   <DeletePeriodeForm action={deletePeriodeAction} id={p.id} />
                 </div>

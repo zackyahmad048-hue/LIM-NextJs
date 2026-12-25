@@ -27,7 +27,7 @@ export function ResetSandiDelegasiButton({ delegasiId }: { delegasiId: string })
         }}
       >
         <input name="id" value={delegasiId} type="hidden" readOnly />
-        <Button type="submit" variant="ghost" size="sm" disabled={pending} className="text-primary">
+        <Button type="submit" variant="ghost" size="sm" disabled={pending} className="text-primary-text">
           {pending ? 'Menyimpan…' : 'Reset sandi'}
         </Button>
       </form>

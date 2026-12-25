@@ -59,7 +59,7 @@ export function DelegasiTable({ rows }: { rows: DelegasiTableRow[] }) {
         if (!d.canManage) return <span className="text-sm text-muted-foreground">—</span>
         return (
           <span className="inline-flex flex-wrap items-center gap-2">
-            <Link href={d.ubahHref} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">Ubah</Link>
+            <Link href={d.ubahHref} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary-text hover:bg-muted">Ubah</Link>
             <ResetSandiDelegasiButton delegasiId={d.id} />
             <ConfirmActionForm
               action={softDeleteDelegasiAction}

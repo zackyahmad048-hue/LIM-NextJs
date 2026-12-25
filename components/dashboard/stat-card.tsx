@@ -41,7 +41,7 @@ export function StatCard({
       ) : null}
       <div className="flex items-center gap-2">
         {Icon ? (
-          <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
+          <Icon className="h-4 w-4 text-primary-text" aria-hidden="true" />
         ) : null}
         <p className="min-h-10 text-sm font-medium leading-5 text-foreground">{title}</p>
       </div>

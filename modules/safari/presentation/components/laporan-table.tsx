@@ -34,8 +34,8 @@ export function LaporanTable({ rows, jenis }: { rows: LaporanTableRow[]; jenis: 
         const r = row.original
         return (
           <span className="inline-flex flex-wrap items-center gap-2">
-            <Link href={r.detailHref} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">Lihat</Link>
-            {r.editHref ? <Link href={r.editHref} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">Ubah</Link> : null}
+            <Link href={r.detailHref} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary-text hover:bg-muted">Lihat</Link>
+            {r.editHref ? <Link href={r.editHref} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary-text hover:bg-muted">Ubah</Link> : null}
             <LaporanStatusActions jenis={jenis} id={r.id} status={r.status} canKirim={r.canKirim} canHapusDraft={r.canHapusDraft} canHapusTerkirim={r.canHapusTerkirim} />
           </span>
         )

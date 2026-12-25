@@ -80,7 +80,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/artikel"
-                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary lg:min-h-0"
+                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary-text lg:min-h-0"
                 >
                   Portal Artikel
                 </Link>
@@ -88,7 +88,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/falak"
-                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary lg:min-h-0"
+                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary-text lg:min-h-0"
                 >
                   Jadwal Shalat
                 </Link>
@@ -96,7 +96,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/verifikasi"
-                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary lg:min-h-0"
+                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary-text lg:min-h-0"
                 >
                   Verifikasi Surat
                 </Link>
@@ -104,7 +104,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/tentang"
-                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary lg:min-h-0"
+                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary-text lg:min-h-0"
                 >
                   Tentang LIM
                 </Link>
@@ -121,7 +121,7 @@ export function PublicFooter() {
               <li>
                 <a
                   href="mailto:info@lim.or.id"
-                  className="flex min-h-11 items-center transition-colors hover:text-primary lg:min-h-0"
+                  className="flex min-h-11 items-center transition-colors hover:text-primary-text lg:min-h-0"
                 >
                   info@lim.or.id
                 </a>

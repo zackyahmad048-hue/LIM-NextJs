@@ -243,7 +243,7 @@ function DataGridColumnHeaderInner<TData extends object, TValue>({
           <ArrowUpIcon className="size-3.5!" />
           <span className="grow">{i18n.labels.sortAscending}</span>
           {isSorted === "asc" && (
-            <CheckIcon className="text-primary size-4 opacity-100!" />
+            <CheckIcon className="text-primary-text size-4 opacity-100!" />
           )}
         </DropdownMenuItem>,
         <DropdownMenuItem
@@ -260,7 +260,7 @@ function DataGridColumnHeaderInner<TData extends object, TValue>({
           <ArrowDownIcon className="size-3.5!" />
           <span className="grow">{i18n.labels.sortDescending}</span>
           {isSorted === "desc" && (
-            <CheckIcon className="text-primary size-4 opacity-100!" />
+            <CheckIcon className="text-primary-text size-4 opacity-100!" />
           )}
         </DropdownMenuItem>
       )
@@ -280,7 +280,7 @@ function DataGridColumnHeaderInner<TData extends object, TValue>({
           <ArrowLeftToLineIcon className="size-3.5!" aria-hidden="true" />
           <span className="grow">{i18n.labels.pinColumnStart}</span>
           {isPinned === "start" && (
-            <CheckIcon className="text-primary size-4 opacity-100!" />
+            <CheckIcon className="text-primary-text size-4 opacity-100!" />
           )}
         </DropdownMenuItem>,
         <DropdownMenuItem
@@ -290,7 +290,7 @@ function DataGridColumnHeaderInner<TData extends object, TValue>({
           <ArrowRightToLineIcon className="size-3.5!" aria-hidden="true" />
           <span className="grow">{i18n.labels.pinColumnEnd}</span>
           {isPinned === "end" && (
-            <CheckIcon className="text-primary size-4 opacity-100!" />
+            <CheckIcon className="text-primary-text size-4 opacity-100!" />
           )}
         </DropdownMenuItem>
       )

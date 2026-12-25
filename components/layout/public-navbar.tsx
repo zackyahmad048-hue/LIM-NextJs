@@ -73,7 +73,7 @@ export function PublicNavbar() {
             />
             <div className="hidden flex-col sm:flex">
               <span className="text-sm text-muted-foreground">Lembaga</span>
-              <span className="text-base font-semibold tracking-tight text-primary">
+              <span className="text-base font-semibold tracking-tight text-primary-text">
                 Ittihadul Muballighin
               </span>
             </div>
@@ -92,7 +92,7 @@ export function PublicNavbar() {
                   className={cn(
                     "relative rounded-full px-4 py-2 text-sm font-medium outline-none transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/40",
                     isActive
-                      ? "text-primary"
+                      ? "text-primary-text"
                       : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
                   )}
                   aria-current={isActive ? "page" : undefined}

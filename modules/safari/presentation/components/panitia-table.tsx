@@ -39,7 +39,7 @@ export function PanitiaTable({ rows }: { rows: PanitiaTableRow[] }) {
         if (!r.canManage) return <span className="text-sm text-muted-foreground">—</span>
         return (
           <div className="flex flex-wrap items-center gap-2">
-            {r.editHref ? <Link href={r.editHref} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">Ubah</Link> : null}
+            {r.editHref ? <Link href={r.editHref} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary-text hover:bg-muted">Ubah</Link> : null}
             <PanitiaStatusActions panitiaId={r.id} status={r.status} />
           </div>
         )

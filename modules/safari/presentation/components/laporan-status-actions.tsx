@@ -55,7 +55,7 @@ export function LaporanStatusActions({
         type="submit"
         variant={stacked ? 'default' : 'ghost'}
         disabled={sendPending}
-        className={stacked ? 'min-h-11 w-full' : 'text-primary'}
+        className={stacked ? 'min-h-11 w-full' : 'text-primary-text'}
       >
         {sendPending ? 'Mengirim…' : 'Kirim'}
       </Button>

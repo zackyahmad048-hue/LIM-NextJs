@@ -22,7 +22,7 @@ export function PenugasanTable({ rows }: { rows: PenugasanTableRow[] }) {
       meta: { mobileRole: 'actions' } satisfies MobileColumnMeta,
       cell: ({ row }) => (
         <span className="inline-flex flex-wrap items-center gap-2">
-          <Link href={`/dashboard/wajib-khidmah/laporan/absensi/${row.original.id}`} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">Absensi Harian</Link>
+          <Link href={`/dashboard/wajib-khidmah/laporan/absensi/${row.original.id}`} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary-text hover:bg-muted">Absensi Harian</Link>
           <Link href={`/dashboard/wajib-khidmah/laporan/rekap/${row.original.id}`} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-muted-foreground hover:bg-muted">Rekap Bulanan</Link>
         </span>
       ),

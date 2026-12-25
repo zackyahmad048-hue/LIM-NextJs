@@ -18,7 +18,7 @@ export function KPISection({ title, kpi, icon: Icon, summaryChart }: KPISectionP
     <section aria-label={`KPI ${title}`} className="space-y-4">
       <div className="flex items-center gap-2">
         {Icon ? (
-          <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
+          <Icon className="h-5 w-5 text-primary-text" aria-hidden="true" />
         ) : null}
         <h2 className="text-lg font-semibold text-foreground">{title}</h2>
       </div>

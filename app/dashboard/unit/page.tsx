@@ -47,7 +47,7 @@ export default async function UnitPage({
             <>
               <div className="flex items-center justify-between">
                 <h2 className="font-medium">Ubah Unit: {editing.namaUnit}</h2>
-                <Link href="/dashboard/unit" className="text-sm text-primary hover:underline">Batal</Link>
+                <Link href="/dashboard/unit" className="text-sm text-primary-text hover:underline">Batal</Link>
               </div>
               <UnitForm
                 units={unitOptions}
@@ -95,7 +95,7 @@ export default async function UnitPage({
                     {ownerOnly && (
                       <Link
                         href={`/dashboard/unit?edit=${u.id}`}
-                        className="rounded-md px-2 py-1 text-sm text-primary hover:bg-muted"
+                        className="rounded-md px-2 py-1 text-sm text-primary-text hover:bg-muted"
                       >
                         Ubah
                       </Link>

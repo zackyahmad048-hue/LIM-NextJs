@@ -121,7 +121,7 @@ export default async function SafariLaporanPage({
                   Ubah Laporan Periode {editing.periode}
                   {editing.status === 'DIKIRIM' ? ' (terkirim)' : ''}
                 </h3>
-                <Link href={`/dashboard/safari/laporan?jenis=${jenis}`} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">Batal</Link>
+                <Link href={`/dashboard/safari/laporan?jenis=${jenis}`} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary-text hover:bg-muted">Batal</Link>
               </div>
               <LaporanForm
                 jenis={jenis}

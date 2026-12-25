@@ -74,7 +74,7 @@ async function BlokPanitiaTertinggal({ actor, session }: BlokProps) {
           ))}
         </ul>
       )}
-      <Link href="/dashboard/safari/delegasi" className="mt-3 inline-flex min-h-11 items-center text-sm text-primary hover:underline">
+      <Link href="/dashboard/safari/delegasi" className="mt-3 inline-flex min-h-11 items-center text-sm text-primary-text hover:underline">
         Lihat semua delegasi
       </Link>
     </FormSection>
