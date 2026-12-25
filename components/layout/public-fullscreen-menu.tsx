@@ -36,6 +36,7 @@ export function PublicFullscreenMenu() {
   const pathname = usePathname();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
   // Close on route change
   useEffect(() => {
@@ -99,13 +100,17 @@ export function PublicFullscreenMenu() {
           "h-11 w-11 rounded-full motion-safe:transition-none md:hidden"
         )}
       >
-        {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        <Menu className="h-5 w-5" />
       </button>
 
       <DialogPrimitive.Portal keepMounted={true}>
         <DialogPrimitive.Popup
+          initialFocus={firstLinkRef}
           className="fixed inset-0 z-50 h-dvh w-full overflow-y-auto overscroll-contain bg-background pb-[env(safe-area-inset-bottom)] pr-[max(env(safe-area-inset-right),0px)] pl-[env(safe-area-inset-left)] pt-[env(safe-area-inset-top)]"
         >
+          {/* Dialog Title for accessibility: di luar blok {open && ...} agar
+              terpasang sejak popup di-mount (keepMounted) dan terhubung ke aria-labelledby. */}
+          <DialogPrimitive.Title className="sr-only">Menu navigasi</DialogPrimitive.Title>
           <AnimatePresence mode="wait">
             {open && (
               <motion.div
@@ -115,9 +120,6 @@ export function PublicFullscreenMenu() {
                 transition={{ duration: MENU_MOTION_DURATION, ease: MENU_MOTION_EASE }}
                 className="flex flex-col"
               >
-                {/* Dialog Title for accessibility */}
-                <DialogPrimitive.Title className="sr-only">Menu navigasi</DialogPrimitive.Title>
-
                 {/* Header with logo, title, and close */}
                 <div className="flex items-center justify-between border-b border-border/70 px-4 py-3">
                   <span className="flex items-center gap-3">
@@ -158,7 +160,7 @@ export function PublicFullscreenMenu() {
                     exit="hidden"
                     variants={staggerContainerVariants(MOTION.delayChildren, MENU_STAGGER_CHILDREN)}
                   >
-                    {navigationItems.map((item) => {
+                    {navigationItems.map((item, itemIndex) => {
                       const isActive = isActivePath(pathname, item.href);
                       return (
                         <motion.div
@@ -176,6 +178,7 @@ export function PublicFullscreenMenu() {
                           }}
                         >
                           <Link
+                            ref={itemIndex === 0 ? firstLinkRef : undefined}
                             href={item.href}
                             onClick={() => setOpen(false)}
                             className={cn(
