@@ -109,6 +109,7 @@ Next.js 16: route protection lives in root `proxy.ts`, not `middleware.ts`. `par
 - Import from `@prisma/client` · inline enums · one-way relations · implicit many-to-many · hardcoded `DATABASE_URL`/roles/`levelCode` · letter number before `SENT` · `db push`/`--force-reset` on production
 - Zod bypass · UI-only authorization · cross-organization data access · secrets in client bundle/logs/Git · sensitive files in `/public`
 - Direct push to `main`/`staging` · merging with failing CI · architectural change without an ADR · inventing business rules
+- Dilarang mengubah `components/motion/motion-tokens.ts` atau nilai durasi/ease/stagger menu publik tanpa persetujuan eksplisit Owner.
 
 ## Documentation map
 
