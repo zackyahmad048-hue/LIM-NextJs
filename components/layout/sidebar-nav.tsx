@@ -76,11 +76,16 @@ function hasActiveChild(pathname: string, item: NavItem): boolean {
   return item.children?.some((child) => isAnyDescendantActive(pathname, child)) ?? false;
 }
 
+/**
+ * Stagger masuk item drawer: 150 ms delay, 50 ms per item, maksimal 6 item.
+ * Lebih responsif untuk sheet navigation. Reduce tetap fade + stagger;
+ * MotionProvider me-skip gerak y.
+ */
 export function staggerTransition(itemIndex: number) {
   const urutan = Math.max(0, Math.min(itemIndex, MOTION.maxStaggerItems - 1));
   return {
-    duration: MOTION.duration,
-    delay: urutan * MOTION.staggerChildren,
+    duration: 0.25,
+    delay: 0.15 + urutan * 0.05,
     ease: MOTION.ease,
   };
 }
@@ -320,7 +325,9 @@ export function SidebarNav({
               id={panelId}
               initial={false}
               animate={{ height: isCollapsed ? 0 : "auto", opacity: isCollapsed ? 0 : 1 }}
-              transition={!terbaca ? { duration: 0 } : { duration: MOTION.duration, ease: MOTION.ease }}
+              // Sebelum storage terbaca, animasi ditahan (durasi 0) supaya
+              // pemulihan lipatan tidak kedip.
+              transition={!terbaca ? { duration: 0 } : { duration: 0.25, ease: MOTION.ease }}
               style={{ overflow: isCollapsed ? "hidden" : undefined }}
               inert={inertPanels[group.label] || (Boolean(reduceMotion) && isCollapsed) ? true : undefined}
               onAnimationComplete={() => tandaiSelesaiAnimasi(group.label, isCollapsed)}

@@ -7,25 +7,14 @@ import { MotionConfig } from 'motion/react'
 // (opacity tetap berjalan sebagai pengganti — lihat docs/frontend/02.DESIGN_SYSTEM.md §6).
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    const html = document.documentElement
-    html.removeAttribute('data-motion-pending')
+    document.documentElement.removeAttribute('data-motion-pending')
     ;(window as Window & { __LIM_HYDRATED__?: boolean }).__LIM_HYDRATED__ = true
-
-    try {
-      if (window.sessionStorage.getItem('lim-entrance-selesai')) {
-        html.setAttribute('data-entrance-done', '')
-      } else {
-        window.sessionStorage.setItem('lim-entrance-selesai', '1')
-      }
-    } catch {
-      // storage ditolak: entrance tetap berjalan normal.
-    }
 
     // Pengaman kedua bila Motion macet setelah hydrate: tampilkan konten di
     // viewport yang masih tersembunyi setelah 2,5 dtk (audit P1 154 baris).
     const timer = window.setTimeout(() => {
       const vh = window.innerHeight
-      for (const el of document.querySelectorAll<HTMLElement>('[data-motion], [style*="opacity"]')) {
+      for (const el of document.querySelectorAll<HTMLElement>('[data-motion]')) {
         const r = el.getBoundingClientRect()
         if (r.top >= vh || r.bottom <= 0 || r.height <= 0) continue
         if (parseFloat(getComputedStyle(el).opacity) < 0.05) {

@@ -33,9 +33,9 @@ export function LetterFlowCard({ data, className }: LetterFlowCardProps) {
     <motion.div
       role="region"
       aria-label="Alur surat 7 hari terakhir"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={t(0.04)}
+      initial={{ opacity: 0, y: 0 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={t(0.05)}
       className={cn(
         "rounded-xl border border-border bg-card p-5 shadow-sm",
         className
@@ -88,9 +88,9 @@ export function PrayerScheduleCard({ data, className }: PrayerScheduleCardProps)
     <motion.div
       role="region"
       aria-label="Jadwal shalat hari ini"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={t(0.04)}
+      initial={{ opacity: 0, y: 0 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={t(0.05)}
       className={cn(
         "rounded-xl border border-border bg-card p-5 shadow-sm",
         className

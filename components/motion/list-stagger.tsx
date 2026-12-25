@@ -10,13 +10,13 @@ type ListStaggerProps = {
   className?: string;
   /** Jumlah item pertama yang dianimasikan; sisanya tampil bersamaan tanpa animasi. */
   maxItems?: number;
-  /** Jedah antar item dalam milidetik; dibatasi MOTION.staggerChildren (40 ms). */
+  /** Jedah antar item dalam milidetik; dibatasi 100 ms (Fase 3). */
   step?: number;
   as?: "div" | "ul";
   "data-slot"?: string;
 };
 
-// Stagger kartu: maksimal MOTION.maxStaggerItems item, jeda 40 ms, masuk opacity 0 → 1 dengan y 12 → 0.
+// Stagger kartu: maksimal 6 item, jeda 100 ms, masuk opacity 0 → 1 dengan y 24 → 0.
 // `initial`/`variants` konstan agar markup server === klien. Reduce: MotionProvider
 // me-skip y dan mempertahankan fade + stagger. Baris tabel tidak dipakai di sini.
 export function ListStagger({

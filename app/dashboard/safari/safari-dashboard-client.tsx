@@ -8,7 +8,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { StatusBadge, type StatusBadgeVariant } from "@/components/data/status-badge";
-import { MOTION } from "@/components/motion/motion-tokens";
 import {
   MapPinned,
   Users,
@@ -170,7 +169,7 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
                 key={card.href}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={t(Math.min(index, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren)}
+                transition={t(index * 0.05)}
               >
                 <Card className="h-full rounded-xl transition-colors duration-200 hover:border-primary/40 cursor-pointer">
                   <CardHeader className="pb-2">
@@ -225,7 +224,7 @@ export function SafariDashboardClient({ data }: SafariDashboardClientProps) {
                 key={item.id}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={t(Math.min(index, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren)}
+                transition={t(index * 0.05)}
               >
                 <Card className="rounded-xl">
                   <CardContent className="py-3">

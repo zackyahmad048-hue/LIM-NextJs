@@ -192,7 +192,7 @@
 }
 /* Entrance pilot dashboard Owner (ADR-017): hanya home, hanya muat pertama; mati saat reduced-motion */
 @theme {
-  --animate-owner-enter: owner-enter 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-owner-enter: owner-enter 250ms cubic-bezier(0.23, 1, 0.32, 1) both;
 
   @keyframes owner-enter {
     from {
@@ -234,7 +234,7 @@
 
 /* Pengaman [data-motion] bila JS gagal/hydrate lambat (audit P1 154 baris):
    skrip inline root layout menandai <html> sebelum paint; MotionProvider
-   membatalkan saat Motion mengambil alih. Fade opacity murni 220 ms easeOut
+   membatalkan saat Motion mengambil alih. Fade opacity murni 500 ms easeInOut
    mulai 2,5 dtk mengikuti token components/motion/motion-tokens.ts. */
 @keyframes lim-motion-fallback {
   from {
@@ -246,16 +246,7 @@
 }
 
 html[data-motion-pending] [data-motion] {
-  animation: lim-motion-fallback 220ms cubic-bezier(0.23, 1, 0.32, 1) 2500ms both;
-}
-
-/* Entrance data hanya pada kunjungan pertama per sesi (UI-MOBILE-STANDAR §8.2). */
-html[data-entrance-done] [data-motion],
-html[data-entrance-done] [style*="opacity"],
-html[data-entrance-done] .animate-owner-enter {
-  animation: none !important;
-  opacity: 1 !important;
-  transform: none !important;
+  animation: lim-motion-fallback 500ms cubic-bezier(0.42, 0, 0.58, 1) 2500ms both;
 }
 
 /* Ruang bawah form dengan StickyActionBar setinggi bar + safe-area (UI-MOBILE-STANDAR §7.3,

@@ -40,9 +40,9 @@ export function kpiMenyimpangVariant(value: number): "warning-light" | "primary-
   return value === 0 ? "warning-light" : "primary-light";
 }
 
-// Stagger entrance: 40ms/item, delay dibatasi 120ms agar animasi 220ms selalu <= 340ms total.
+// Stagger entrance: 50ms/item, delay dibatasi 250ms agar animasi 250ms selalu <= 500ms total.
 export function staggerDelayMs(index: number): number {
-  return Math.min(Math.max(index, 0) * 40, 120);
+  return Math.min(Math.max(index, 0) * 50, 250);
 }
 
 const reuiStatusVariant: Record<StatusBadgeVariant, "info-light" | "success-light" | "warning-light" | "destructive-light" | "secondary"> = {

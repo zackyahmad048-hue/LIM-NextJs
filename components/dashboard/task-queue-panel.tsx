@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge, type StatusBadgeVariant } from "@/components/data/status-badge";
 import type { TaskRow, TaskModule } from "@/modules/shared/domain/task-queue.types";
 import { useMotionTransition } from "@/components/motion/create-motion-transition";
-import { MOTION } from "@/components/motion/motion-tokens";
 
 const taskModuleIcons: Record<TaskModule, React.ReactNode> = {
   letters: <FileText className="size-5" />,
@@ -46,13 +45,20 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
 
   return (
     <motion.section
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={t(0)}
+      initial={{ opacity: 0, y: 0 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={t(0.1)}
       aria-label="Perlu tindakan Anda"
       className="space-y-3"
     >
-      <h2 className="text-lg font-semibold text-foreground">Perlu tindakan Anda</h2>
+      <motion.h2
+        initial={{ opacity: 0, y: 0 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={t(0.05)}
+        className="text-lg font-semibold text-foreground"
+      >
+        Perlu tindakan Anda
+      </motion.h2>
 
       {isEmpty ? (
         <div className="flex flex-col items-start gap-3 rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
@@ -66,9 +72,9 @@ export function TaskQueuePanel({ rows }: TaskQueuePanelProps) {
           {rows.map((row, index) => (
             <motion.li
               key={`${row.module}-${row.id}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={t(Math.min(index, MOTION.maxStaggerItems - 1) * MOTION.staggerChildren)}
+              initial={{ opacity: 0, x: 0 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={t(0.05 + index * 0.03)}
               className="flex items-start justify-between gap-3 p-3 text-sm"
             >
               <div className="min-w-0 flex-1">
