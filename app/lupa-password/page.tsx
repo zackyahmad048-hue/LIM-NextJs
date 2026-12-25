@@ -92,7 +92,7 @@ export default function LupaPasswordPage() {
           <CardContent>
             {terkirim ? (
               <div className="space-y-4 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary-text">
                   <MailCheck aria-hidden="true" className="h-6 w-6" />
                 </div>
                 <div>
@@ -163,7 +163,7 @@ export default function LupaPasswordPage() {
                   <span>Sudah ingat password Anda?</span>
                   <Link
                     href="/login"
-                    className="inline-flex min-h-11 items-center font-medium text-primary transition-opacity hover:opacity-80"
+                    className="inline-flex min-h-11 items-center font-medium text-primary-text transition-opacity hover:opacity-80"
                   >
                     Masuk di sini
                   </Link>

@@ -39,7 +39,7 @@ export function PanitiaStatusActions({
           className={
             isActive
               ? 'rounded-md px-2 py-1 text-sm text-destructive hover:bg-muted disabled:opacity-50'
-              : 'rounded-md px-2 py-1 text-sm text-primary hover:bg-muted disabled:opacity-50'
+              : 'rounded-md px-2 py-1 text-sm text-primary-text hover:bg-muted disabled:opacity-50'
           }
         >
           {pending ? 'Menyimpan…' : isActive ? 'Nonaktifkan' : 'Pulihkan'}

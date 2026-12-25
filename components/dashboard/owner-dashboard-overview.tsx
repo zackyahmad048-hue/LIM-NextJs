@@ -154,7 +154,7 @@ export function OwnerDashboardOverview({
           </div>
           <span
             aria-hidden="true"
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/15 text-sm font-semibold text-primary ring-1 ring-primary/30"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/15 text-sm font-semibold text-primary-text ring-1 ring-primary/30"
           >
             {initialsOf(name)}
           </span>
@@ -187,7 +187,7 @@ export function OwnerDashboardOverview({
                 <span className="text-4xl font-semibold tracking-tight tabular-nums text-foreground">
                   {program.value.toLocaleString("id-ID")}
                 </span>
-                <span className="mb-1 hidden items-center gap-1 text-sm font-medium text-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 xl:inline-flex">
+                <span className="mb-1 hidden items-center gap-1 text-sm font-medium text-primary-text opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 xl:inline-flex">
                   Buka <ArrowUpRight className="size-3.5" />
                 </span>
               </CardContent>
@@ -209,7 +209,7 @@ export function OwnerDashboardOverview({
           <CardHeader className="flex-row items-start justify-between gap-4">
             <div>
               <CardTitle className="flex items-center gap-2">
-                <MapPinned className="size-5 text-primary" />
+                <MapPinned className="size-5 text-primary-text" />
                 Sebaran
               </CardTitle>
               <CardDescription className="mt-1">
@@ -218,7 +218,7 @@ export function OwnerDashboardOverview({
             </div>
             <Link
               href="/dashboard/daerah-binaan"
-              className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline"
+              className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary-text hover:underline"
             >
               Detail wilayah <ArrowUpRight className="size-3.5" />
             </Link>
@@ -228,7 +228,7 @@ export function OwnerDashboardOverview({
               <svg
                 aria-hidden="true"
                 viewBox="0 0 760 320"
-                className="h-full w-full text-primary"
+                className="h-full w-full text-primary-text"
                 preserveAspectRatio="xMidYMid meet"
               >
                 <g fill="none" stroke="currentColor" strokeDasharray="3 8" strokeWidth="1" className="opacity-30">
@@ -264,7 +264,7 @@ export function OwnerDashboardOverview({
         <Card style={{ animationDelay: `${staggerDelayMs(5)}ms` }} className="animate-owner-enter shadow-sm">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <ClipboardList className="size-5 text-primary" />
+              <ClipboardList className="size-5 text-primary-text" />
               Perlu Tindakan
             </CardTitle>
             <CardDescription>{tasks.length} pekerjaan membutuhkan perhatian</CardDescription>
@@ -280,7 +280,7 @@ export function OwnerDashboardOverview({
                   <span
                     className={cn(
                       "grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-semibold",
-                      task ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground",
+                      task ? "bg-primary/10 text-primary-text" : "bg-muted text-muted-foreground",
                     )}
                   >
                     {index + 1}
@@ -288,7 +288,7 @@ export function OwnerDashboardOverview({
                   {task ? (
                     <Link href={task.link} className="group flex min-w-0 flex-1 items-center gap-2">
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium leading-5 group-hover:text-primary">
+                        <span className="block truncate text-sm font-medium leading-5 group-hover:text-primary-text">
                           {task.summary}
                         </span>
                         <span className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">

@@ -159,7 +159,7 @@ export default async function SafariJurnalPage({
           <>
             <div className="flex items-center justify-between">
               <h2 className="font-medium">Perbaiki Jurnal ({new Date(editing.tanggal).toLocaleDateString('id-ID')})</h2>
-              <Link href={hrefJurnal()} className="text-sm text-primary hover:underline">Batal</Link>
+              <Link href={hrefJurnal()} className="text-sm text-primary-text hover:underline">Batal</Link>
             </div>
             <JurnalForm
               mode="edit"
@@ -256,9 +256,9 @@ export default async function SafariJurnalPage({
             rows={rows}
             aksi={(row) => (
               <span className="inline-flex items-center gap-2">
-                <Link href={hrefJurnal({ jurnal: row.id })} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">Lihat</Link>
+                <Link href={hrefJurnal({ jurnal: row.id })} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary-text hover:bg-muted">Lihat</Link>
                 {manager && (
-                  <Link href={hrefJurnal({ edit: row.id })} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary hover:bg-muted">Perbaiki</Link>
+                  <Link href={hrefJurnal({ edit: row.id })} className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-primary-text hover:bg-muted">Perbaiki</Link>
                 )}
                 {canDelete && <JurnalDeleteForm jurnalId={row.id} />}
               </span>

@@ -38,7 +38,7 @@ export function JurnalRoster({
                       {jurnalId ? (
                         <Link
                           href={`/dashboard/safari/jurnal?jurnal=${jurnalId}`}
-                          className="inline-flex min-h-11 items-center justify-center rounded-xl px-2 text-sm text-primary hover:bg-muted"
+                          className="inline-flex min-h-11 items-center justify-center rounded-xl px-2 text-sm text-primary-text hover:bg-muted"
                         >
                           Sudah
                         </Link>

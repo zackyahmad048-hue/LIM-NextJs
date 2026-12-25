@@ -284,14 +284,16 @@ export function AlamatBerjenjang({
       )}
 
 
+      {/* variant="link" (components/ui, tidak boleh diedit) membawa text-primary yang
+          redup di dark mode; override text-primary-text di tiap pemanggilan. */}
       <div className="flex flex-wrap gap-2">
         {mode === 'pilih' && (
-          <Button type="button" variant="link" onClick={isiManual} className="min-h-11 px-0 text-sm">
+          <Button type="button" variant="link" onClick={isiManual} className="min-h-11 px-0 text-sm text-primary-text">
             Isi manual
           </Button>
         )}
         {mode === 'manual' && daftarProvinsi.length > 0 && (
-          <Button type="button" variant="link" onClick={pilihDariDaftar} className="min-h-11 px-0 text-sm">
+          <Button type="button" variant="link" onClick={pilihDariDaftar} className="min-h-11 px-0 text-sm text-primary-text">
             Pilih dari daftar wilayah
           </Button>
         )}

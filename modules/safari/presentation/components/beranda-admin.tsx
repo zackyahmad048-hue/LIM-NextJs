@@ -74,7 +74,7 @@ export async function BlokPerluPerhatian({ actor, session }: BlokProps) {
               </ul>
             </div>
           )}
-          <Link href="/dashboard/safari/jurnal" className="inline-flex min-h-11 items-center text-sm text-primary hover:underline">
+          <Link href="/dashboard/safari/jurnal" className="inline-flex min-h-11 items-center text-sm text-primary-text hover:underline">
             Lihat jurnal hari ini
           </Link>
         </div>

@@ -127,7 +127,7 @@ export function FormulirReset({ token, error }: { token?: string; error?: string
               </div>
             ) : sukses ? (
               <div className="space-y-4 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary-text">
                   <CircleCheck aria-hidden="true" className="h-6 w-6" />
                 </div>
                 <div>

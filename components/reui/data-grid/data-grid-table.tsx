@@ -2623,7 +2623,7 @@ function DataGridTableRowPin<TData extends object>({
       }}
       className={cn(
         "text-muted-foreground hover:text-foreground rounded-full inline-flex size-7 items-center justify-center transition-colors",
-        isPinned && "text-primary hover:text-primary/80"
+        isPinned && "text-primary-text hover:text-primary-text/80"
       )}
     >
       {isPinned ? (

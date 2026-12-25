@@ -231,7 +231,9 @@ function ModeMini({
               'focus-visible:ring-2 focus-visible:ring-ring/50',
               diAtasPrimary
                 ? aktif
-                  ? 'rounded-full bg-primary-foreground text-primary'
+                  ? // text-primary (bukan -text): pil berlatar terang (primary-foreground),
+                    // oranye gelap terbaca di kedua mode; -text justru kontras rendah di sini.
+                    'rounded-full bg-primary-foreground text-primary'
                   : 'rounded-full text-primary-foreground/80 hover:text-primary-foreground'
                 : aktif
                   ? 'rounded-md bg-foreground text-background'
@@ -474,7 +476,7 @@ export function JadwalShalatWidget({
       {/* Kepala: lokasi + aksi lokasi */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold text-primary">Jadwal shalat</h2>
+          <h2 className="text-sm font-semibold text-primary-text">Jadwal shalat</h2>
           <p className="mt-0.5 truncate text-sm text-muted-foreground" title={d.lokasi.name}>
             {d.lokasi.name}
           </p>

@@ -89,7 +89,7 @@ export default async function SafariBasecampPage({
           <>
             <div className="flex items-center justify-between">
               <h2 className="font-medium">Ubah Basecamp: {editing.nama}</h2>
-              <Link href="/dashboard/safari/delegasi?tab=basecamp" className="text-sm text-primary hover:underline">Batal</Link>
+              <Link href="/dashboard/safari/delegasi?tab=basecamp" className="text-sm text-primary-text hover:underline">Batal</Link>
             </div>
             <ActionForm action={updateBasecampAction} submitLabel="Simpan Perubahan">
               <input type="hidden" name="id" value={editing.id} />
