@@ -86,7 +86,7 @@ export default function HomePage() {
       <div className="relative -mt-24 overflow-hidden border-b border-border sm:-mt-28">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_100%_0%,oklch(0.705_0.213_47.604/0.42),transparent_62%),radial-gradient(ellipse_55%_60%_at_0%_100%,oklch(0.705_0.213_47.604/0.38),transparent_60%)] dark:bg-[radial-gradient(ellipse_70%_75%_at_100%_0%,oklch(0.705_0.213_47.604/0.18),transparent_62%),radial-gradient(ellipse_55%_60%_at_0%_100%,oklch(0.705_0.213_47.604/0.14),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_100%_0%,oklch(0.705_0.213_47.604/0.42),transparent_62%),radial-gradient(ellipse_55%_60%_at_0%_100%,oklch(0.705_0.213_47.604/0.38),transparent_60%)] dark:bg-[radial-gradient(ellipse_70%_75%_at_100%_0%,oklch(0.705_0.213_47.604/0.18),transparent_62%),radial-gradient(ellipse_55%_60%_at_0%_100%,oklch(0.705_0.213_47.604/0.14),transparent_60%)] hero-bg"
         />
         <SectionReveal
           trigger="load"
