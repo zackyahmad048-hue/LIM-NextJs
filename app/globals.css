@@ -72,7 +72,9 @@
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.96 0.002 17.2);
-  --muted-foreground: oklch(0.52 0.021 43.1);
+  /* Keputusan Owner 2026-12-25: warna dasar kembali ke nilai asli; kontras 4,405:1
+     pada --muted adalah pengecualian yang diketahui (temuan F25 dikembalikan). */
+  --muted-foreground: oklch(0.547 0.021 43.1);
   --accent: oklch(0.96 0.002 17.2);
   --accent-foreground: oklch(0.214 0.009 43.1);
   --destructive: oklch(0.577 0.245 27.325);
@@ -112,9 +114,11 @@
   --card-foreground: oklch(0.986 0.002 67.8);
   --popover: oklch(0.214 0.009 43.1);
   --popover-foreground: oklch(0.986 0.002 67.8);
-  --primary: oklch(0.72 0.15 47.6);
-  --primary-foreground: oklch(0.214 0.009 43.1);
-  --primary-text: var(--primary);
+  /* Keputusan Owner 2026-12-25: warna dasar dark kembali ke oranye gelap asli;
+     kontras 2,39:1 pada --card adalah pengecualian yang diketahui (temuan F25). */
+  --primary: oklch(0.47 0.157 37.304);
+  --primary-foreground: oklch(0.98 0.016 73.684);
+  --primary-text: oklch(0.705 0.213 47.604);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.268 0.011 36.5);
