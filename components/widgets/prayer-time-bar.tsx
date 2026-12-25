@@ -317,12 +317,16 @@ export function JadwalShalatWidget({
         aria-label="Jadwal shalat hari ini"
         className={cn(
           'w-full overflow-hidden rounded-[2rem] border border-primary/15 bg-card text-card-foreground',
-          'shadow-[0_30px_60px_-30px_oklch(0.553_0.195_38.402/0.45)]',
+          // Shadow pakai var(--primary) agar gelap/terang mengikuti tema
+          // (bukan hardcode warna light mode yang tenggelam di dark).
+          'shadow-[0_30px_60px_-30px_var(--primary)/0.45]',
           className,
         )}
       >
         {/* Kepala oranye: lokasi, mode, jam berjalan */}
-        <div className="relative bg-linear-to-br from-chart-2 to-chart-3 px-5 pt-5 pb-6 text-center text-primary-foreground sm:px-6">
+        {/* Gradasi sewarna (chart-2 saja, bedal alpha) — satu hue,
+            konsisten dengan tema chart semantik D4. */}
+        <div className="relative bg-linear-to-br from-chart-2/80 to-chart-2/20 px-5 pt-5 pb-6 text-center text-primary-foreground sm:px-6">
           <div className="flex items-start justify-between gap-2">
             <div className="flex shrink-0 items-center gap-0.5">
               {bukanDefault && (
