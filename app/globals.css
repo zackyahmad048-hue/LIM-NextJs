@@ -208,6 +208,20 @@
     }
   }
 }
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+.hero-bg {
+  animation: hero-float 20s ease-in-out infinite;
+}
 /* Entrance pilot dashboard Owner (ADR-017): hanya home, hanya muat pertama; mati saat reduced-motion */
 @theme {
   --animate-owner-enter: owner-enter 250ms cubic-bezier(0.23, 1, 0.32, 1) both;
