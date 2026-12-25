@@ -20,7 +20,7 @@ interface TrendChartProps {
   showAnimation?: boolean
 }
 
-export function TrendChart({ data, className, color = 'var(--chart-1)', showAnimation = true }: TrendChartProps) {
+export function TrendChart({ data, className, color = 'var(--data-1)', showAnimation = true }: TrendChartProps) {
   const reduceMotion = useReducedMotion()
 
   if (data.length === 0) {

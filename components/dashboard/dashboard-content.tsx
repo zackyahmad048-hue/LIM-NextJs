@@ -84,32 +84,32 @@ function buildSummaryChart(module: ModuleKpiKey, items: ModuleKpiResult['items']
   
   // Satu warna per makna status (D4): biru=draf, kuning=tinjauan, hijau=setuju, teal=selesai/kirim, ungu=arsip/nonaktif.
   const colors: Record<string, string> = {
-    DIKETIK: 'var(--chart-1)',
-    DRAFT: 'var(--chart-1)',
-    DIAJUKAN: 'var(--chart-1)',
-    REVIEW: 'var(--chart-2)',
-    PENDING_REVIEW: 'var(--chart-2)',
-    BERJALAN: 'var(--chart-2)',
-    MENUNGGU: 'var(--chart-2)',
-    APPROVED: 'var(--chart-3)',
-    DISETUJUI: 'var(--chart-3)',
-    DIAKTIFKAN: 'var(--chart-3)',
-    DIPERPANJANG: 'var(--chart-3)',
-    LENGKAP: 'var(--chart-3)',
-    AKTIF: 'var(--chart-3)',
-    SENT: 'var(--chart-4)',
-    PUBLISHED: 'var(--chart-4)',
-    SELESAI: 'var(--chart-4)',
-    LULUS_GRADUASI: 'var(--chart-4)',
-    ARCHIVED: 'var(--chart-5)',
-    DICABUT: 'var(--chart-5)',
-    NON_AKTIF: 'var(--chart-5)',
+    DIKETIK: 'var(--data-1)',
+    DRAFT: 'var(--data-1)',
+    DIAJUKAN: 'var(--data-1)',
+    REVIEW: 'var(--data-2)',
+    PENDING_REVIEW: 'var(--data-2)',
+    BERJALAN: 'var(--data-2)',
+    MENUNGGU: 'var(--data-2)',
+    APPROVED: 'var(--data-3)',
+    DISETUJUI: 'var(--data-3)',
+    DIAKTIFKAN: 'var(--data-3)',
+    DIPERPANJANG: 'var(--data-3)',
+    LENGKAP: 'var(--data-3)',
+    AKTIF: 'var(--data-3)',
+    SENT: 'var(--data-4)',
+    PUBLISHED: 'var(--data-4)',
+    SELESAI: 'var(--data-4)',
+    LULUS_GRADUASI: 'var(--data-4)',
+    ARCHIVED: 'var(--data-5)',
+    DICABUT: 'var(--data-5)',
+    NON_AKTIF: 'var(--data-5)',
   };
   
   const distributionData = statusItems.map(item => ({
     name: item.label,
     value: item.value,
-    color: colors[item.label.toUpperCase()] || `var(--chart-${(statusItems.indexOf(item) % 5) + 1})`,
+    color: colors[item.label.toUpperCase()] || `var(--data-${(statusItems.indexOf(item) % 5) + 1})`,
   }));
   
   return (

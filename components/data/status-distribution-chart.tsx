@@ -22,11 +22,11 @@ interface StatusDistributionChartProps {
 }
 
 const STATUS_COLORS = [
-  'var(--chart-1)',
-  'var(--chart-2)',
-  'var(--chart-3)',
-  'var(--chart-4)',
-  'var(--chart-5)',
+  'var(--data-1)',
+  'var(--data-2)',
+  'var(--data-3)',
+  'var(--data-4)',
+  'var(--data-5)',
 ]
 
 export function StatusDistributionChart({
