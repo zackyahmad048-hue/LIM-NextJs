@@ -9,8 +9,8 @@ export const MOTION = {
   ease: 'easeInOut' as const,
   enterY: 24,
   exitY: 12,
-  delayChildren: 0.3,
-  staggerChildren: 0.1,
+  delayChildren: 0.25,
+  staggerChildren: 0.08,
   maxStaggerItems: 6,
   interactionDuration: 0.18,
 } as const
