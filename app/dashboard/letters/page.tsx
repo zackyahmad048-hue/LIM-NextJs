@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+export const metadata: Metadata = { title: 'Persuratan' }
 import Link from 'next/link'
 import { getSession, runWithSessionTenant, authorizePage } from '@/lib/auth'
 import { PageHeader } from '@/components/layout/page-header'

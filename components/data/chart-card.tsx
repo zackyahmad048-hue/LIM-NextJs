@@ -21,7 +21,7 @@ export function ChartCard({ title, description, children, className, index = 0 }
       animate={{ opacity: 1, y: 0 }}
       transition={enterTransition(delay)}
       className={cn(
-        'rounded-2xl border border-border bg-card p-5 shadow-sm',
+        'rounded-xl border border-border bg-card p-5 shadow-sm',
         className,
       )}
       data-slot="card"

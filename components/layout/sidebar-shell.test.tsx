@@ -57,6 +57,18 @@ function tombolBuka(container: HTMLElement) {
 }
 
 describe('SidebarShell drawer mobile', () => {
+  it('drawer memuat identitas akun dan tombol Keluar', async () => {
+    const { container, root } = await mount()
+    await act(async () => {
+      tombolBuka(container).click()
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    const drawer = document.querySelector('[data-slot="sheet-content"]')
+    expect(drawer?.textContent).toContain('Ahmad Fauzi')
+    expect(drawer?.querySelector('button[aria-label="Keluar"]')).toBeTruthy()
+    await act(async () => root.unmount())
+  })
+
   it('trigger punya aria-label; drawer membuka lewat trigger', async () => {
     const { container, root } = await mount()
     const trigger = tombolBuka(container)
@@ -137,43 +149,39 @@ describe('SidebarShell drawer mobile', () => {
     await act(async () => root.unmount())
   })
 
-  it('grup terlipat: panel inert setelah animasi selesai; item tidak bisa difokus', async () => {
+  it('default-collapse: grup tanpa halaman aktif terlipat dan inert', async () => {
     const { container, root } = await mount()
     const trigger = tombolBuka(container)
     await act(async () => {
       trigger.click()
-      await new Promise((resolve) => setTimeout(resolve, 0))
-    })
-    const judulGrup = Array.from(document.querySelectorAll('[data-slot="sheet-content"] button')).find(
-      (b) => b.textContent?.includes('Safari Ramadan'),
-    ) as HTMLButtonElement
-    const panelId = judulGrup.getAttribute('aria-controls')!
-    await act(async () => {
-      judulGrup.click()
       await new Promise((resolve) => setTimeout(resolve, 50))
     })
-    const panel = document.getElementById(panelId)
+    const tombol = (teks: string) =>
+      Array.from(document.querySelectorAll('[data-slot="sheet-content"] button')).find((b) =>
+        b.textContent?.includes(teks),
+      ) as HTMLButtonElement
+    const panel = document.getElementById(tombol('CMS').getAttribute('aria-controls')!)
+    expect(tombol('CMS').getAttribute('aria-expanded')).toBe('false')
     expect(panel?.hasAttribute('inert')).toBe(true)
-    // Tautan di dalamnya tidak bisa difokus (inert memblokir focus di browser;
-    // jsdom tidak memblokir, jadi pastikan atributnya ada dan tautan tidak
-    // bisa dicapai lewat Tab dari luar panel).
-    // jsdom tidak memblokir focus untuk inert (masih TODO di jsdom), jadi
-    // kontrak yang diuji: atribut inert ada pada panel dan tautan di dalamnya.
-    const tautan = panel?.querySelector('a')
-    expect(tautan?.closest('[inert]')).toBeTruthy()
-    // Buka lagi: inert hilang.
+    expect(panel?.querySelector('a')?.closest('[inert]')).toBeTruthy()
+    // Buka: inert hilang, lalu lipat lagi: inert kembali.
     await act(async () => {
-      judulGrup.click()
+      tombol('CMS').click()
       await new Promise((resolve) => setTimeout(resolve, 50))
     })
-    expect(document.getElementById(panelId)?.hasAttribute('inert')).toBe(false)
+    expect(document.getElementById(tombol('CMS').getAttribute('aria-controls')!)?.hasAttribute('inert')).toBe(false)
+    await act(async () => {
+      tombol('CMS').click()
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    })
+    expect(document.getElementById(tombol('CMS').getAttribute('aria-controls')!)?.hasAttribute('inert')).toBe(true)
     await act(async () => root.unmount())
   })
 
-  it('grup terlipat sejak awal (dipulihkan dari storage) langsung inert tanpa menunggu animasi', async () => {
-    window.sessionStorage.setItem(
+  it('grup yang dibuka pengguna dipulihkan dari localStorage', async () => {
+    window.localStorage.setItem(
       'lim-sidebar-grup-terlipat',
-      JSON.stringify({ CMS: true }),
+      JSON.stringify({ CMS: false }),
     )
     const { container, root } = await mount()
     const trigger = tombolBuka(container)
@@ -184,23 +192,19 @@ describe('SidebarShell drawer mobile', () => {
     const tombolCMS = Array.from(document.querySelectorAll('[data-slot="sheet-content"] button')).find(
       (b) => b.textContent?.includes('CMS'),
     ) as HTMLButtonElement
-    const panel = document.getElementById(tombolCMS.getAttribute('aria-controls')!)
-    // onAnimationComplete tidak pernah menyala di jsdom; inert harus datang
-    // dari pemulihan storage, bukan dari animasi.
-    expect(panel?.hasAttribute('inert')).toBe(true)
-    expect(panel?.querySelector('a')?.closest('[inert]')).toBeTruthy()
+    expect(tombolCMS.getAttribute('aria-expanded')).toBe('true')
     await act(async () => root.unmount())
-    window.sessionStorage.clear()
+    window.localStorage.clear()
   })
 
   it('hydrasi tanpa peringatan mismatch saat storage berisi lipatan', async () => {
-    window.sessionStorage.setItem(
+    window.localStorage.setItem(
       'lim-sidebar-grup-terlipat',
-      JSON.stringify({ CMS: true }),
+      JSON.stringify({ 'Safari Ramadan': false }),
     )
-    // Markup "server": storage tidak dibaca saat render, jadi semua grup terbuka.
+    // Server dan render pertama klien sama: grup tidak aktif terlipat.
     const html = renderToStaticMarkup(<SidebarNav groups={GROUPS} variant="drawer" label="Menu" />)
-    expect(html).toContain('aria-expanded="true"')
+    expect(html).toContain('aria-expanded="false"')
 
     const container = document.createElement('div')
     container.innerHTML = html
@@ -216,22 +220,20 @@ describe('SidebarShell drawer mobile', () => {
       await new Promise((resolve) => setTimeout(resolve, 50))
     })
     spy.mockRestore()
-    // Tanpa perbaikan (baca storage di inisialisasi useState), React melapor
-    // hydration mismatch di sini.
     expect(kesalahan).toEqual([])
-    // Setelah hidrasi + effect membaca storage, CMS terlipat.
-    const tombolCMS = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('CMS'),
+    // Setelah hidrasi + effect membaca storage, Safari Ramadan terbuka.
+    const tombolSafari = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Safari Ramadan'),
     ) as HTMLButtonElement
-    expect(tombolCMS.getAttribute('aria-expanded')).toBe('false')
-    window.sessionStorage.clear()
+    expect(tombolSafari.getAttribute('aria-expanded')).toBe('true')
+    window.localStorage.clear()
   })
 
-  it('status lipat tersimpan per sesi (sessionStorage) dan grup berisi halaman aktif tetap terbuka', async () => {
+  it('status lipat tersimpan di localStorage dan grup berisi halaman aktif terbuka', async () => {
     nav.pathname = '/dashboard/safari/delegasi'
-    window.sessionStorage.setItem(
+    window.localStorage.setItem(
       'lim-sidebar-grup-terlipat',
-      JSON.stringify({ 'Safari Ramadan': true, CMS: true }),
+      JSON.stringify({ CMS: false }),
     )
     const { container, root } = await mount()
     const trigger = tombolBuka(container)
@@ -243,12 +245,10 @@ describe('SidebarShell drawer mobile', () => {
       Array.from(document.querySelectorAll('[data-slot="sheet-content"] button')).find((b) =>
         b.textContent?.includes(teks),
       ) as HTMLButtonElement
-    // CMS (tidak aktif, tersimpan terlipat) -> tetap terlipat.
-    expect(tombol('CMS').getAttribute('aria-expanded')).toBe('false')
-    // Safari Ramadan berisi halaman aktif (/dashboard) -> dipaksa terbuka.
+    expect(tombol('CMS').getAttribute('aria-expanded')).toBe('true')
     expect(tombol('Safari Ramadan').getAttribute('aria-expanded')).toBe('true')
     await act(async () => root.unmount())
-    window.sessionStorage.clear()
+    window.localStorage.clear()
     nav.pathname = '/dashboard'
   })
 
@@ -262,14 +262,54 @@ describe('SidebarShell drawer mobile', () => {
     const judulGrup = Array.from(document.querySelectorAll('[data-slot="sheet-content"] button')).find(
       (b) => b.textContent?.includes('Safari Ramadan'),
     ) as HTMLButtonElement
-    expect(judulGrup.getAttribute('aria-expanded')).toBe('true')
+    expect(judulGrup.getAttribute('aria-expanded')).toBe('false')
     await act(async () => {
       judulGrup.click()
       await new Promise((resolve) => setTimeout(resolve, 0))
     })
-    expect(judulGrup.getAttribute('aria-expanded')).toBe('false')
-    // Item masih ada di DOM (hanya animasi tinggi) supaya pencarian/Tab tidak rusak.
+    expect(judulGrup.getAttribute('aria-expanded')).toBe('true')
+    // Item tetap ada di DOM supaya pencarian/Tab tidak rusak.
     expect(document.querySelector('[data-slot="sheet-content"] a[href="/dashboard/safari/delegasi"]')).toBeTruthy()
+    await act(async () => root.unmount())
+  })
+
+  it('pencarian rekursif menemukan anak dan menampilkan pesan bila kosong', async () => {
+    const { container, root } = await mount()
+    const trigger = tombolBuka(container)
+    await act(async () => {
+      trigger.click()
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    const cari = document.querySelector<HTMLInputElement>('[data-slot="sheet-content"] input[aria-label="Cari menu"]')!
+    await act(async () => {
+      const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
+      setValue.call(cari, 'tidak-ada')
+      cari.dispatchEvent(new Event('input', { bubbles: true }))
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    expect(document.querySelector('[data-slot="sheet-content"] [role="status"]')?.textContent).toContain('Tidak ada menu yang cocok')
+
+    // Kunci anak pada grup yang terlipat: harus tetap tampil saat mencari.
+    const groupsAnak: NavGroup[] = [{
+      label: 'Program',
+      items: [{
+        href: '/dashboard/safari',
+        label: 'Safari Ramadan',
+        icon: 'safari',
+        match: '/dashboard/safari',
+        exact: false,
+        children: [{ href: '/dashboard/safari/sidak', label: 'Sidak', icon: 'safari', match: '/dashboard/safari/sidak', exact: false }],
+      }],
+    }]
+    const cari2 = document.createElement('div')
+    document.body.appendChild(cari2)
+    const root2 = createRoot(cari2)
+    await act(async () => {
+      root2.render(<SidebarNav groups={groupsAnak} variant="drawer" label="Menu" paksaBuka />)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    expect(cari2.querySelector('a[href="/dashboard/safari/sidak"]')).toBeTruthy()
+    await act(async () => root2.unmount())
     await act(async () => root.unmount())
   })
 })
@@ -287,7 +327,7 @@ describe('top bar mobile & kelas navigasi', () => {
 
   it('judul halaman mengikuti menu aktif peran', () => {
     expect(judulHalamanMobile('/dashboard', GROUPS)).toBe('Beranda')
-    expect(judulHalamanMobile('/dashboard/safari/delegasi', GROUPS)).toBe('Delegasi')
+    expect(judulHalamanMobile('/dashboard/safari/delegasi', GROUPS)).toBe('Delegasi & Panitia')
     // Route tidak dikenal: jangan kembali ke label generik "Dashboard".
     expect(judulHalamanMobile('/dashboard/tidak-ada', GROUPS)).toBe('Beranda')
   })

@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+export const metadata: Metadata = { title: 'Safari Ramadan' }
 // app/dashboard/safari/page.tsx
 import { withModuleGuard } from "@/lib/auth";
 import { getSafariDashboardAction } from "@/modules/safari/presentation/actions/get-safari-dashboard.action";
@@ -17,7 +19,7 @@ export default async function SafariDashboardPage() {
   if (!dashboardResult.success || !dashboardResult.data) {
     return (
       <div className="space-y-6">
-        <div className="rounded-2xl border border-destructive/40 bg-destructive/10 p-6 text-destructive">
+        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-6 text-destructive">
           Gagal memuat dashboard: {dashboardResult.error ?? "Unknown error"}
         </div>
       </div>

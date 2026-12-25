@@ -72,7 +72,7 @@
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.96 0.002 17.2);
-  --muted-foreground: oklch(0.547 0.021 43.1);
+  --muted-foreground: oklch(0.52 0.021 43.1);
   --accent: oklch(0.96 0.002 17.2);
   --accent-foreground: oklch(0.214 0.009 43.1);
   --destructive: oklch(0.577 0.245 27.325);
@@ -85,11 +85,12 @@
   --warning-foreground: oklch(0.279 0.077 45.635);
   --info: oklch(0.5 0.134 242.749);
   --info-foreground: var(--color-violet-900);
-  --chart-1: oklch(0.837 0.128 66.29);
-  --chart-2: oklch(0.705 0.213 47.604);
-  --chart-3: oklch(0.646 0.222 41.116);
-  --chart-4: oklch(0.553 0.195 38.402);
-  --chart-5: oklch(0.47 0.157 37.304);
+  /* Hue semantik per status: biru (draf), kuning (tinjauan), hijau (setuju), teal (kirim), ungu (arsip). */
+  --chart-1: oklch(0.55 0.14 250);
+  --chart-2: oklch(0.65 0.16 75);
+  --chart-3: oklch(0.55 0.15 150);
+  --chart-4: oklch(0.5 0.12 210);
+  --chart-5: oklch(0.53 0.16 300);
   --radius: 0.875rem;
   --sidebar: oklch(0.986 0.002 67.8);
   --sidebar-foreground: oklch(0.147 0.004 49.3);
@@ -111,9 +112,9 @@
   --card-foreground: oklch(0.986 0.002 67.8);
   --popover: oklch(0.214 0.009 43.1);
   --popover-foreground: oklch(0.986 0.002 67.8);
-  --primary: oklch(0.47 0.157 37.304);
-  --primary-foreground: oklch(0.98 0.016 73.684);
-  --primary-text: oklch(0.705 0.213 47.604);
+  --primary: oklch(0.72 0.15 47.6);
+  --primary-foreground: oklch(0.214 0.009 43.1);
+  --primary-text: var(--primary);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.268 0.011 36.5);
@@ -130,11 +131,12 @@
   --warning-foreground: oklch(0.279 0.077 45.635);
   --info: oklch(0.685 0.169 237.323);
   --info-foreground: oklch(0.293 0.066 243.157);
-  --chart-1: oklch(0.837 0.128 66.29);
-  --chart-2: oklch(0.705 0.213 47.604);
-  --chart-3: oklch(0.646 0.222 41.116);
-  --chart-4: oklch(0.553 0.195 38.402);
-  --chart-5: oklch(0.47 0.157 37.304);
+  /* Versi terang untuk latar gelap; hue semantik sama seperti :root. */
+  --chart-1: oklch(0.72 0.13 250);
+  --chart-2: oklch(0.86 0.15 85);
+  --chart-3: oklch(0.75 0.16 150);
+  --chart-4: oklch(0.72 0.12 210);
+  --chart-5: oklch(0.74 0.15 300);
   --sidebar: oklch(0.214 0.009 43.1);
   --sidebar-foreground: oklch(0.986 0.002 67.8);
   --sidebar-primary: oklch(0.705 0.213 47.604);
@@ -207,6 +209,12 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-owner-enter {
     animation: none !important;
+  }
+  html[data-motion-pending] [data-motion],
+  html[data-motion-pending] [style*="opacity"] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

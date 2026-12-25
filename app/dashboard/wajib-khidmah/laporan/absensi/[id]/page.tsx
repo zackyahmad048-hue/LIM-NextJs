@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+export const metadata: Metadata = { title: 'Absensi Harian' }
 import { notFound } from 'next/navigation'
 import { withRequiredSessionTenant } from '@/lib/auth'
 import { listPenugasan } from '@/modules/wajib-khidmah/presentation/queries/list-penugasan.query'

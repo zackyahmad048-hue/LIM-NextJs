@@ -87,9 +87,9 @@ describe('LaporanDetailDialog', () => {
     await act(async () => root.unmount())
   })
 
-  it('badge status mengikuti keadaan: Draft atau Terkirim', async () => {
+  it('badge status mengikuti keadaan: Draf atau Terkirim', async () => {
     const { root } = await mount('DRAFT')
-    expect(document.body.textContent).toContain('Draft')
+    expect(document.body.textContent).toContain('Draf')
     await act(async () => root.unmount())
     document.body.innerHTML = ''
     const lain = await mount('DIKIRIM')

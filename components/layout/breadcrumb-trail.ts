@@ -14,24 +14,34 @@ const segmentLabels: Record<string, string> = {
   laporan: 'Laporan',
   'cross-check': 'Cross-check',
   evaluasi: 'Evaluasi',
+  jadwal: 'Jadwal Tahun Ajaran',
+  permohonan: 'Permohonan Guru Bantu',
+  riwayat: 'Riwayat Penugasan',
+  absensi: 'Absensi Harian',
+  rekap: 'Rekap Bulanan',
   safari: 'Safari Ramadan',
   titik: 'Titik Safari',
-  delegasi: 'Delegasi',
-  jurnal: 'Jurnal',
+  delegasi: 'Delegasi & Panitia',
+  'akun-panitia': 'Akun Panitia',
+  basecamp: 'Basecamp',
+  panitia: 'Panitia Safari Daerah',
+  jurnal: 'Jurnal Harian',
   sidak: 'Sidak',
+  laporan5: 'Laporan Safari',
   pesantren: 'Pesantren Ramadan',
   'sekolah-mitra': 'Sekolah Mitra',
   'bank-materi': 'Bank Materi',
   'umpan-balik': 'Umpan Balik',
   cms: 'CMS',
   artikel: 'Artikel',
-  kategori: 'Kategori',
+  kategori: 'Kategori Artikel',
   dakwah: 'Dakwah Digital',
-  konten: 'Konten',
-  event: 'Event',
+  konten: 'Konten Dakwah',
+  event: 'Event dan Pendaftar',
   'daerah-binaan': 'Daerah Binaan',
   falak: 'Falak',
-  konfigurasi: 'Konfigurasi',
+  konfigurasi: 'Jadwal Shalat',
+  'ganti-sandi': 'Ganti Sandi',
   security: 'Keamanan',
   mfa: 'MFA',
 }
@@ -39,7 +49,7 @@ const segmentLabels: Record<string, string> = {
 // Segmen yang hanya pengelompok: tidak ada app/dashboard/<segmen>/page.tsx.
 const groupOnlySegments = new Set(['wajib-khidmah', 'safari', 'pesantren', 'cms', 'dakwah', 'falak', 'security'])
 
-const dashboardRoot: BreadcrumbItem = { label: 'Dashboard', href: '/dashboard' }
+const dashboardRoot: BreadcrumbItem = { label: 'Beranda', href: '/dashboard' }
 
 // Segmen tak dikenal (mis. id dinamis seperti /letters/[id]) dianggap halaman detail.
 export function buildBreadcrumbs(pathname: string): BreadcrumbItem[] {

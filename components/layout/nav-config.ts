@@ -68,7 +68,7 @@ const navDefinition: NavGroupDefinition[] = [
   {
     label: 'Utama',
     items: [
-      { href: '/dashboard', label: 'Ringkasan', icon: 'overview', exact: true, badge: 'taskQueue' },
+      { href: '/dashboard', label: 'Beranda', icon: 'overview', exact: true, badge: 'taskQueue' },
     ],
   },
   {

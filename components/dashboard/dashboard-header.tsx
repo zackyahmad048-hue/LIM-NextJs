@@ -5,31 +5,31 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { PlusIcon } from "lucide-react";
 import { getLetterActionsForRole } from "@/modules/authorization/domain/matrix";
+import { formatRoleLabel } from "@/components/layout/nav-config";
 import type { Role } from "@/generated/client";
 
 interface DashboardHeaderProps {
-  email: string;
   role?: Role;
   gregorian: string;
   hijriLabel: string;
 }
 
-export function DashboardHeader({ email, role, gregorian, hijriLabel }: DashboardHeaderProps) {
+export function DashboardHeader({ role, gregorian, hijriLabel }: DashboardHeaderProps) {
   const canCreateLetter = role ? getLetterActionsForRole(role).includes("create") : false;
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Konsol Pusat
+            Beranda
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Masuk sebagai {email}
+            {role ? formatRoleLabel(role) : "Ringkasan aktivitas LIM"}
           </p>
         </div>
         {canCreateLetter && (
-          <Link href="/dashboard/letters/new" className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground hover:bg-primary/80">
+          <Link href="/dashboard/letters/new" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-primary px-3 py-2 text-sm text-primary-foreground hover:bg-primary/90">
             <PlusIcon className="h-4 w-4" />
             Buat surat
           </Link>

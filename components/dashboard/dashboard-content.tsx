@@ -38,7 +38,6 @@ interface DashboardModule {
 }
 
 interface DashboardContentProps {
-  email: string;
   role?: Role;
   modules: DashboardModule[];
   kpis: ModuleKpiResult[];
@@ -83,27 +82,28 @@ function buildSummaryChart(module: ModuleKpiKey, items: ModuleKpiResult['items']
   
   if (statusItems.length === 0) return null;
   
+  // Satu warna per makna status (D4): biru=draf, kuning=tinjauan, hijau=setuju, teal=selesai/kirim, ungu=arsip/nonaktif.
   const colors: Record<string, string> = {
     DIKETIK: 'var(--chart-1)',
-    REVIEW: 'var(--chart-2)',
-    APPROVED: 'var(--chart-3)',
-    SENT: 'var(--chart-4)',
-    ARCHIVED: 'var(--chart-5)',
     DRAFT: 'var(--chart-1)',
-    PUBLISHED: 'var(--chart-2)',
-    PENDING_REVIEW: 'var(--chart-3)',
     DIAJUKAN: 'var(--chart-1)',
-    DIAKTIFKAN: 'var(--chart-2)',
-    DIPERPANJANG: 'var(--chart-3)',
-    SELESAI: 'var(--chart-4)',
-    DICABUT: 'var(--destructive)',
-    MENUNGGU: 'var(--warning)',
-    DISETUJUI: 'var(--info)',
-    LENGKAP: 'var(--success)',
-    AKTIF: 'var(--success)',
-    LULUS_GRADUASI: 'var(--chart-4)',
-    NON_AKTIF: 'var(--muted-foreground)',
+    REVIEW: 'var(--chart-2)',
+    PENDING_REVIEW: 'var(--chart-2)',
     BERJALAN: 'var(--chart-2)',
+    MENUNGGU: 'var(--chart-2)',
+    APPROVED: 'var(--chart-3)',
+    DISETUJUI: 'var(--chart-3)',
+    DIAKTIFKAN: 'var(--chart-3)',
+    DIPERPANJANG: 'var(--chart-3)',
+    LENGKAP: 'var(--chart-3)',
+    AKTIF: 'var(--chart-3)',
+    SENT: 'var(--chart-4)',
+    PUBLISHED: 'var(--chart-4)',
+    SELESAI: 'var(--chart-4)',
+    LULUS_GRADUASI: 'var(--chart-4)',
+    ARCHIVED: 'var(--chart-5)',
+    DICABUT: 'var(--chart-5)',
+    NON_AKTIF: 'var(--chart-5)',
   };
   
   const distributionData = statusItems.map(item => ({
@@ -123,7 +123,6 @@ function buildSummaryChart(module: ModuleKpiKey, items: ModuleKpiResult['items']
 }
 
 export function DashboardContent({
-  email,
   role,
   modules,
   kpis,
@@ -140,12 +139,7 @@ export function DashboardContent({
 
   return (
     <div className="space-y-8">
-      <DashboardHeader
-        email={email}
-        role={role}
-        gregorian={gregorian}
-        hijriLabel={hijriLabel}
-      />
+      <DashboardHeader role={role} gregorian={gregorian} hijriLabel={hijriLabel} />
 
       <p className="text-sm text-muted-foreground">Diperbarui pukul {refreshedAt} WIB</p>
 
@@ -158,7 +152,7 @@ export function DashboardContent({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={t(0.05)}
-            className="flex flex-col items-start gap-3 rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col items-start gap-3 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive sm:flex-row sm:items-center sm:justify-between"
           >
             <p>Indikator kinerja tidak dapat dimuat.</p>
             <Button variant="secondary" size="sm" onClick={() => router.refresh()}>
@@ -170,7 +164,7 @@ export function DashboardContent({
             initial={{ opacity: 0, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={t(0.05)}
-            className="rounded-2xl border border-border bg-card px-4 py-6 text-center text-muted-foreground"
+            className="rounded-xl border border-border bg-card px-4 py-6 text-center text-muted-foreground"
           >
             Indikator kinerja tidak tersedia
           </motion.div>
@@ -183,6 +177,7 @@ export function DashboardContent({
                 return [
                   <StatCard
                     key={kpi.module}
+                    context={MODULE_KPI_TITLES[kpi.module]}
                     title={item.label}
                     value={item.value}
                     icon={kpiIcons[kpi.module]}
@@ -230,7 +225,7 @@ export function DashboardContent({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={t(0.1)}
-            className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm text-muted-foreground"
+            className="rounded-xl border border-border bg-muted px-4 py-3 text-sm text-muted-foreground"
           >
             Belum ada modul yang tersedia untuk role Anda.
           </motion.p>

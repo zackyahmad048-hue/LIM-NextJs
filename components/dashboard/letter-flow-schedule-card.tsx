@@ -3,6 +3,7 @@
 
 import { motion } from "motion/react"
 import { cn } from "@/lib/utils"
+import { statusLabel } from "@/components/data/status-badge"
 import { useMotionTransition } from "@/components/motion/create-motion-transition"
 
 // Types for server-side data
@@ -25,10 +26,8 @@ interface LetterFlowCardProps {
 export function LetterFlowCard({ data, className }: LetterFlowCardProps) {
   const t = useMotionTransition()
 
-  if (data.totals.diketik === 0 && data.totals.review === 0 &&
-      data.totals.approved === 0 && data.totals.terkirim === 0) {
-    return null
-  }
+  const kosong = data.totals.diketik === 0 && data.totals.review === 0 &&
+      data.totals.approved === 0 && data.totals.terkirim === 0
 
   return (
     <motion.div
@@ -38,19 +37,23 @@ export function LetterFlowCard({ data, className }: LetterFlowCardProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={t(0.05)}
       className={cn(
-        "rounded-2xl border border-border bg-card p-5 shadow-sm",
+        "rounded-xl border border-border bg-card p-5 shadow-sm",
         className
       )}
     >
       <div className="mb-4">
         <h3 className="text-sm font-medium text-muted-foreground">Alur surat 7 hari terakhir</h3>
       </div>
-      <div className="space-y-3">
-        <LetterFlowRow label="Diketik" value={data.totals.diketik} color="var(--chart-1)" />
-        <LetterFlowRow label="Review" value={data.totals.review} color="var(--chart-2)" />
-        <LetterFlowRow label="Approved" value={data.totals.approved} color="var(--chart-3)" />
-        <LetterFlowRow label="Terkirim" value={data.totals.terkirim} color="var(--chart-4)" />
-      </div>
+      {kosong ? (
+        <p className="text-sm text-muted-foreground">Belum ada surat pada periode ini.</p>
+      ) : (
+        <div className="space-y-3">
+          <LetterFlowRow label={statusLabel("DIKETIK")} value={data.totals.diketik} color="var(--chart-1)" />
+          <LetterFlowRow label={statusLabel("REVIEW")} value={data.totals.review} color="var(--chart-2)" />
+          <LetterFlowRow label={statusLabel("APPROVED")} value={data.totals.approved} color="var(--chart-3)" />
+          <LetterFlowRow label={statusLabel("SENT")} value={data.totals.terkirim} color="var(--chart-4)" />
+        </div>
+      )}
     </motion.div>
   )
 }
@@ -81,10 +84,6 @@ interface PrayerScheduleCardProps {
 export function PrayerScheduleCard({ data, className }: PrayerScheduleCardProps) {
   const t = useMotionTransition()
 
-  if (!data.showCard || !data.times || !data.location) {
-    return null
-  }
-
   return (
     <motion.div
       role="region"
@@ -93,22 +92,26 @@ export function PrayerScheduleCard({ data, className }: PrayerScheduleCardProps)
       animate={{ opacity: 1, y: 0 }}
       transition={t(0.05)}
       className={cn(
-        "rounded-2xl border border-border bg-card p-5 shadow-sm",
+        "rounded-xl border border-border bg-card p-5 shadow-sm",
         className
       )}
     >
       <div className="mb-3 flex items-center justify-between">
         <h3 className="text-sm font-medium text-muted-foreground">Jadwal shalat hari ini</h3>
-        <span className="text-sm text-muted-foreground/70">{data.location}</span>
+        <span className="text-sm text-muted-foreground">{data.location ?? "Lokasi belum diatur"}</span>
       </div>
-      <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-        <PrayerTimeRow name="Subuh" time={data.times.subuh} />
-        <PrayerTimeRow name="Terbit" time={data.times.terbit} />
-        <PrayerTimeRow name="Dzuhur" time={data.times.dzuhur} />
-        <PrayerTimeRow name="Ashar" time={data.times.ashar} />
-        <PrayerTimeRow name="Maghrib" time={data.times.maghrib} />
-        <PrayerTimeRow name="Isya" time={data.times.isya} />
-      </div>
+      {data.showCard && data.times ? (
+        <div className="grid grid-cols-2 gap-x-4 gap-y-1">
+          <PrayerTimeRow name="Subuh" time={data.times.subuh} />
+          <PrayerTimeRow name="Terbit" time={data.times.terbit} />
+          <PrayerTimeRow name="Dzuhur" time={data.times.dzuhur} />
+          <PrayerTimeRow name="Ashar" time={data.times.ashar} />
+          <PrayerTimeRow name="Maghrib" time={data.times.maghrib} />
+          <PrayerTimeRow name="Isya" time={data.times.isya} />
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">Jadwal belum tersedia hari ini.</p>
+      )}
     </motion.div>
   )
 }

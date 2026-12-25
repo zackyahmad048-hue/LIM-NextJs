@@ -9,13 +9,13 @@ export type BerandaKey = 'delegasi' | 'panitia' | 'wilayah' | 'admin-safari' | '
  */
 export const BERANDA_PER_PERAN: Record<Role, BerandaKey> = {
   OWNER: 'owner',
-  ADMIN_SEKRETARIAT: 'admin-safari',
+  ADMIN_SEKRETARIAT: 'umum',
   TIM_WAJIB_KHIDMAH: 'umum',
   CONTENT_MANAGER: 'umum',
   ADMIN_BIDANG_SAFARI: 'admin-safari',
   ADMIN_BIDANG_PESANTREN_RAMADAN: 'umum',
-  PW: 'wilayah',
-  PC: 'wilayah',
+  PW: 'umum',
+  PC: 'umum',
   // PAC sementara 'umum': konteks tenant-nya masih SELF (resolveTenantScope
   // belum mengenal PAC) dan policy DelegasiSafari hanya cocokkan unit persis,
   // jadi agregat wilayah untuk PAC akan kosong/menyesatkan. Butuh perubahan
