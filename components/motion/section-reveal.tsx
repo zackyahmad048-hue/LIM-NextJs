@@ -27,7 +27,7 @@ export function SectionReveal({ children, className, trigger = 'view', ...aria }
     <motion.section
       data-motion
       variants={trigger === 'load' ? containerLoad : containerView}
-      initial="hidden"
+      initial={false}
       {...play}
       className={cn(className)}
       {...aria}
@@ -48,7 +48,7 @@ export function SectionRevealItem({
 }) {
   const Comp = as === 'li' ? motion.li : motion.div
   return (
-    <Comp data-motion variants={enterVariants} className={className}>
+    <Comp data-motion initial={false} variants={enterVariants} className={className}>
       {children}
     </Comp>
   )
