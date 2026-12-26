@@ -23,11 +23,13 @@ export default async function VerifikasiPage({ searchParams }: { searchParams: P
             id="kode"
             name="kode"
             required
+            placeholder="Contoh: ABC-123"
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
-            className="h-11 border-muted-foreground/40 font-mono"
+            className="h-11 border-muted-foreground/40 font-mono text-base"
           />
+          <p className="mt-1 text-xs text-muted-foreground">Kode ada di bawah QR pada lembar surat.</p>
         </div>
         <Button type="submit" size="lg" className="w-full sm:w-auto">
           Periksa surat

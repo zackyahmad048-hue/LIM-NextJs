@@ -24,7 +24,7 @@ export default function PermohonanGuruBantuPage() {
           <h1 className="mt-2 max-w-xl text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl">
             Permohonan guru bantu
           </h1>
-          <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             Untuk lembaga pendidikan yang ingin mendapat guru bantu dari LIM Pondok Pesantren Lirboyo. Tidak perlu
             akun — isi formulir ini sekali, lalu tim pusat akan meninjaunya.
           </p>
@@ -44,7 +44,7 @@ export default function PermohonanGuruBantuPage() {
         </aside>
       </header>
 
-      <div className="pt-12">
+      <div className="pt-12 pb-24 sm:pb-28">
         <PermohonanForm />
       </div>
     </div>
