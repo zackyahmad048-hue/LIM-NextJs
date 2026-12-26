@@ -188,10 +188,10 @@ ReUI (`@reui`) sudah terdaftar di `components.json` sebagai registry `https://re
 - `bunx tsc --noEmit` — 0 error
 - `bunx next build` — Compiled successfully (hanya verifikasi, DILARANG `bun run build` karena jalankan migrate deploy)
 - `bunx playwright test --project=chromium` (public-menu, smoke, falak) — 19 passed
-- Tangkapan layar diambil: `docs/frontend/screenshots/before/{light,dark}/{375,768,1280}/{beranda,artikel,falak,verifikasi,tentang,permohonan-guru-bantu}.png` (tanpa data pribadi)
+- Tangkapan layar diambil di luar repo (tidak disimpan di git): 3 lebar (375, 768, 1280) × light+dark, 6 halaman publik (tanpa data pribadi).
 
 ---
 
 ## Tangkapan Layar
 
-Telah diambil di `docs/frontend/screenshots/before/{light,dark}/{375,768,1280}/{beranda,artikel,falak,verifikasi,tentang,permohonan-guru-bantu}.png` — 36 file, tanpa data pribadi.
+Telah diambil di luar repo (tidak disimpan di git): 3 lebar (375, 768, 1280) × light+dark, 6 halaman publik — 36 file, tanpa data pribadi.
