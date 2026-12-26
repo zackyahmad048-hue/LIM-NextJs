@@ -510,7 +510,7 @@ export function JadwalShalatWidget({
             title="Gunakan lokasi saya"
           >
             {d.mendeteksi ? (
-              <Loader2 className="size-4 animate-spin" aria-hidden />
+              <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden />
             ) : (
               <LocateFixed className="size-4" aria-hidden />
             )}

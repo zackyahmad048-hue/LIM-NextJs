@@ -42,7 +42,7 @@ async function LatestArticles() {
         const tanggal = new Date(article.publishedAt ?? article.createdAt)
         return (
           <li key={article.id} className="flex h-full flex-col">
-            <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_40px_-24px_oklch(0.553_0.195_38.402/0.45)] motion-reduce:hover:translate-y-0">
+            <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-[transform,box-shadow,border-color,opacity] duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_40px_-24px_oklch(0.553_0.195_38.402/0.45)] motion-reduce:hover:translate-y-0">
               <time dateTime={tanggal.toISOString()} className="text-sm font-medium tracking-wide text-primary-text uppercase">
                 {tanggal.toLocaleDateString('id-ID', { dateStyle: 'long' })}
               </time>
@@ -153,13 +153,13 @@ export default function HomePage() {
             <SectionRevealItem as="li" key={service.href}>
               <Link
                 href={service.href}
-                className="group flex h-full flex-col rounded-2xl border border-border bg-card px-6 pt-6 pb-7 outline-none transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 group-hover:shadow-[0_20px_44px_-26px_var(--primary)/0.45] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
+                className="group flex h-full flex-col rounded-2xl border border-border bg-card px-6 pt-6 pb-7 outline-none transition-[transform,box-shadow,border-color,opacity] duration-300 hover:-translate-y-1 hover:border-primary/30 group-hover:shadow-[0_20px_44px_-26px_var(--primary)/0.45] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
               >
                 <div className="flex items-center justify-between gap-4 border-b border-border pb-4 transition-colors duration-300 group-hover:border-primary/25">
                   <h3 className="text-lg font-semibold text-foreground transition-colors duration-300 group-hover:text-primary-text">
                     {service.title}
                   </h3>
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all duration-300 group-hover:rotate-45 group-hover:bg-primary/15 group-hover:text-primary-text motion-reduce:group-hover:rotate-0">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-[transform,background-color,color] duration-300 group-hover:rotate-45 group-hover:bg-primary/15 group-hover:text-primary-text motion-reduce:group-hover:rotate-0">
                     <ArrowUpRight aria-hidden className="size-4" />
                   </span>
                 </div>
