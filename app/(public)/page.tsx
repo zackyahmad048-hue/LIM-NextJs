@@ -83,7 +83,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero — latar oranye lembut dari dua sudut, jadwal shalat sebagai isi utama di kanan */}
-      <div className="relative -mt-24 overflow-hidden border-b border-border sm:-mt-28">
+      <div className="relative -mt-24 overflow-hidden sm:-mt-28">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_100%_0%,oklch(0.705_0.213_47.604/0.42),transparent_62%),radial-gradient(ellipse_55%_60%_at_0%_100%,oklch(0.705_0.213_47.604/0.38),transparent_60%)] dark:bg-[radial-gradient(ellipse_70%_75%_at_100%_0%,oklch(0.705_0.213_47.604/0.18),transparent_62%),radial-gradient(ellipse_55%_60%_at_0%_100%,oklch(0.705_0.213_47.604/0.14),transparent_60%)] hero-bg"
@@ -126,12 +126,14 @@ export default function HomePage() {
               </div>
             </SectionRevealItem>
           </div>
-          <SectionRevealItem className="flex w-full justify-center lg:justify-end">
+          <SectionRevealItem className="flex w-full lg:justify-end">
             <div className="w-full max-w-sm">
               <PrayerTimeBar varian="hero" />
             </div>
           </SectionRevealItem>
         </SectionReveal>
+        {/* Pemisah halus ke section berikutnya (tanpa animasi, tidak mempengaruhi LCP/CLS) */}
+        <div className="absolute bottom-0 left-0 w-full h-4 bg-gradient-to-t from-background/90 to-transparent pointer-events-none" aria-hidden />
       </div>
 
       {/* Layanan publik */}

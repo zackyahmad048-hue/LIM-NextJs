@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { EmptyState } from '@/components/data/states'
+import { cn } from '@/lib/utils'
+import { buttonVariants } from '@/components/ui/button'
 import { listPublishedArticles } from '@/modules/cms/presentation/queries/list-articles.query'
 import { ListStagger } from '@/components/motion/list-stagger'
 
@@ -10,7 +12,21 @@ export const metadata: Metadata = { title: 'Artikel' }
 async function ArticleList() {
   const articles = await listPublishedArticles()
   if (articles.length === 0) {
-    return <EmptyState title="Belum ada artikel" description="Artikel yang dipublikasikan akan tampil di sini." />
+    return (
+      <EmptyState
+        title="Belum ada artikel"
+        description="Artikel yang dipublikasikan akan tampil di sini."
+        action={
+          <Link
+            href="/"
+            className={cn(buttonVariants({ size: 'lg' }), 'w-auto')}
+            aria-label="Kembali ke beranda"
+          >
+            Kembali ke beranda
+          </Link>
+        }
+      />
+    )
   }
   return (
     <ListStagger as="ul" className="divide-y divide-border border-y border-border">
