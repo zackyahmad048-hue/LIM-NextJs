@@ -49,7 +49,7 @@ export function UnitLogoMarquee() {
     <div
       role="region"
       aria-label="Unit dan program LIM"
-      className="group relative overflow-hidden bg-linear-to-r from-chart-1 via-chart-2/90 to-chart-2 py-4 sm:py-6"
+      className="group relative overflow-hidden bg-primary/8 py-4 sm:py-6"
       onPointerDown={() => setPressed(true)}
       onPointerUp={() => setPressed(false)}
       onPointerLeave={() => setPressed(false)}
