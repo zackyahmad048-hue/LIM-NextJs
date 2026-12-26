@@ -324,9 +324,8 @@ export function JadwalShalatWidget({
         )}
       >
         {/* Kepala oranye: lokasi, mode, jam berjalan */}
-        {/* Gradasi sewarna (chart-2 saja, bedal alpha) — satu hue,
-            konsisten dengan tema chart semantik D4. */}
-        <div className="relative bg-linear-to-br from-chart-2/80 to-chart-2/20 px-5 pt-5 pb-6 text-center text-primary-foreground sm:px-6">
+        {/* Kepala primary (--primary), teks putih untuk kontras pada latar primary. */}
+        <div className="relative bg-linear-to-br from-primary to-primary/90 px-5 pt-5 pb-6 text-center text-white sm:px-6">
           <div className="flex items-start justify-between gap-2">
             <div className="flex shrink-0 items-center gap-0.5">
               {bukanDefault && (
@@ -334,7 +333,7 @@ export function JadwalShalatWidget({
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-11 rounded-full text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground md:size-8"
+                  className="size-11 rounded-full text-white hover:bg-white/15 hover:text-white md:size-8"
                   onClick={d.resetLokasi}
                   aria-label="Reset ke Markaz Lirboyo"
                   title="Reset ke Markaz Lirboyo"
@@ -346,22 +345,22 @@ export function JadwalShalatWidget({
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-11 rounded-full text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground md:size-8"
+                className="size-11 rounded-full text-white hover:bg-white/15 hover:text-white md:size-8"
                 onClick={d.deteksi}
                 disabled={d.mendeteksi}
                 aria-label="Gunakan lokasi saya"
                 title="Gunakan lokasi saya"
               >
                 {d.mendeteksi ? (
-                  <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden />
+                  <Loader2 className="size-4 animate-spin motion-reduce:animate-none text-white" aria-hidden />
                 ) : (
-                  <LocateFixed className="size-4" aria-hidden />
+                  <LocateFixed className="size-4 text-white" aria-hidden />
                 )}
               </Button>
             </div>
             <div className="min-w-0 flex-1">
               <h2 className="text-sm font-bold tracking-wide uppercase">Jadwal shalat</h2>
-              <p className="mt-0.5 truncate text-sm text-primary-foreground/80" title={d.lokasi.name}>
+              <p className="mt-0.5 truncate text-sm text-white/90" title={d.lokasi.name}>
                 {d.lokasi.name}
               </p>
             </div>
@@ -370,10 +369,10 @@ export function JadwalShalatWidget({
 
           <p className="mt-3 flex items-baseline justify-center font-semibold tabular-nums" suppressHydrationWarning>
             <span className="text-6xl leading-none tracking-tight sm:text-7xl">{jamMenit}</span>
-            <span className="ml-1 text-xl text-primary-foreground/85 sm:text-2xl">{detik}</span>
+            <span className="ml-1 text-xl text-white/90 sm:text-2xl">{detik}</span>
           </p>
 
-          <p className="mt-3 text-sm text-primary-foreground/90" aria-live="polite">
+          <p className="mt-3 text-sm text-white" aria-live="polite">
             {berikutnya && sisaDetik !== null ? (
               <>
                 <span className="font-semibold">{NAMA_SHALAT[berikutnya]}</span>{' '}
@@ -385,8 +384,8 @@ export function JadwalShalatWidget({
             )}
           </p>
           {(tanggalTampil || hijriTampil) && (
-            <p className="mt-2 text-sm leading-relaxed text-primary-foreground/85 tabular-nums" suppressHydrationWarning>
-              {hari && <span className="font-semibold text-primary-foreground">{hari}</span>}
+            <p className="mt-2 text-sm leading-relaxed text-white/90 tabular-nums" suppressHydrationWarning>
+              {hari && <span className="font-semibold text-white">{hari}</span>}
               {sisaTanggal.length > 0 && <>, {sisaTanggal.join(', ')}</>}
               {hijriTampil && (
                 <>
