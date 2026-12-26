@@ -38,7 +38,7 @@ async function Copyright() {
   'use cache'
   const year = new Date().getFullYear()
   return (
-    <div className="mt-10 border-t border-border pt-6 text-center text-xs text-muted-foreground">
+    <div className="mt-8 border-t border-border pt-4 text-center text-xs text-muted-foreground">
       {/* Pengecualian UI-MOBILE-STANDAR: teks hak cipta footer publik tetap kecil. */}
       &copy; {year} Lembaga Ittihadul Muballighin Pondok Pesantren
       Lirboyo. Hak cipta dilindungi undang-undang.
@@ -49,8 +49,8 @@ async function Copyright() {
 export function PublicFooter() {
   return (
     <footer className="border-t border-border bg-muted">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-3">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <div className="grid gap-4 md:grid-cols-3">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3">
@@ -66,7 +66,7 @@ export function PublicFooter() {
                 LIM Digital Platform
               </span>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Menegakkan Ajaran Islam Ahlu as-Sunnah wa al-Jama&apos;ah melalui
               digitalisasi organisasi yang terstruktur, transparan, dan
               akuntabel.
@@ -76,11 +76,11 @@ export function PublicFooter() {
           {/* Quick Links */}
           <div>
             <h3 className="text-sm font-semibold text-foreground">Tautan Cepat</h3>
-            <ul className="mt-4 space-y-2 text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-3 gap-y-2 text-sm">
               <li>
                 <Link
                   href="/artikel"
-                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary-text lg:min-h-0"
+                  className="flex min-h-9 items-center text-muted-foreground transition-colors hover:text-primary-text lg:min-h-0"
                 >
                   Portal Artikel
                 </Link>
@@ -88,7 +88,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/falak"
-                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary-text lg:min-h-0"
+                  className="flex min-h-9 items-center text-muted-foreground transition-colors hover:text-primary-text lg:min-h-0"
                 >
                   Jadwal Shalat
                 </Link>
@@ -96,7 +96,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/verifikasi"
-                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary-text lg:min-h-0"
+                  className="flex min-h-9 items-center text-muted-foreground transition-colors hover:text-primary-text lg:min-h-0"
                 >
                   Verifikasi Surat
                 </Link>
@@ -104,7 +104,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/tentang"
-                  className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-primary-text lg:min-h-0"
+                  className="flex min-h-9 items-center text-muted-foreground transition-colors hover:text-primary-text lg:min-h-0"
                 >
                   Tentang LIM
                 </Link>
@@ -128,7 +128,7 @@ export function PublicFooter() {
               </li>
             </ul>
 
-            <h3 className="mt-6 text-sm font-semibold text-foreground">Ikuti kami di</h3>
+            <h3 className="mt-4 text-sm font-semibold text-foreground">Ikuti kami di</h3>
             <SocialLinks />
           </div>
         </div>

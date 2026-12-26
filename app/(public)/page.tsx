@@ -141,7 +141,7 @@ export default function HomePage() {
         aria-labelledby="akses-cepat-title"
         className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
       >
-        <SectionRevealItem className="mx-auto max-w-2xl text-center">
+        <SectionRevealItem className="w-full">
           <h2
             id="akses-cepat-title"
             className="text-3xl font-semibold tracking-tight text-balance text-primary-text sm:text-4xl lg:text-5xl"
