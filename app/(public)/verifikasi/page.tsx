@@ -23,7 +23,7 @@ export default async function VerifikasiPage({ searchParams }: { searchParams: P
             id="kode"
             name="kode"
             required
-            placeholder="Contoh: ABC-123"
+            placeholder="Ketik atau tempel kode dari QR"
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
