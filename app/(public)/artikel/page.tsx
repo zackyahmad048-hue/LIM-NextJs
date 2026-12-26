@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import { EmptyState } from '@/components/data/states'
 import { listPublishedArticles } from '@/modules/cms/presentation/queries/list-articles.query'
+import { ListStagger } from '@/components/motion/list-stagger'
 
 export const metadata: Metadata = { title: 'Artikel' }
 
@@ -12,33 +13,31 @@ async function ArticleList() {
     return <EmptyState title="Belum ada artikel" description="Artikel yang dipublikasikan akan tampil di sini." />
   }
   return (
-    <ul className="divide-y divide-border border-y border-border">
+    <ListStagger as="ul" className="divide-y divide-border border-y border-border">
       {articles.map((a) => {
         const tanggal = new Date(a.publishedAt ?? a.createdAt)
         return (
-          <li key={a.id}>
-            <article className="grid gap-1 py-6 sm:grid-cols-[9rem_1fr] sm:gap-8">
-              <time dateTime={tanggal.toISOString()} className="text-sm text-muted-foreground sm:pt-1">
-                {tanggal.toLocaleDateString('id-ID', { dateStyle: 'long' })}
-              </time>
-              <div>
-                <h2 className="text-xl leading-snug font-semibold text-balance">
-                  <Link
-                    href={`/artikel/${a.slug}`}
-                    className="underline-offset-4 outline-none hover:underline focus-visible:underline"
-                  >
-                    {a.title}
-                  </Link>
-                </h2>
-                {a.excerpt && (
-                  <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
-                )}
-              </div>
-            </article>
-          </li>
+          <article key={a.id} className="grid gap-1 py-6 sm:grid-cols-[9rem_1fr] sm:gap-8">
+            <time dateTime={tanggal.toISOString()} className="text-sm text-muted-foreground sm:pt-1">
+              {tanggal.toLocaleDateString('id-ID', { dateStyle: 'long' })}
+            </time>
+            <div>
+              <h2 className="text-xl leading-snug font-semibold text-balance">
+                <Link
+                  href={`/artikel/${a.slug}`}
+                  className="underline-offset-4 outline-none hover:underline focus-visible:underline"
+                >
+                  {a.title}
+                </Link>
+              </h2>
+              {a.excerpt && (
+                <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
+              )}
+            </div>
+          </article>
         )
       })}
-    </ul>
+    </ListStagger>
   )
 }
 
