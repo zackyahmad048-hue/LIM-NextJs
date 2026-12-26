@@ -44,7 +44,7 @@ export function PublicNavbar() {
         // didorong ke bawah notch; env()=0 di perangkat non-notch → tampilan tidak berubah.
         scrolled
           ? "top-0 px-0"
-          : "top-[calc(0.75rem_+_env(safe-area-inset-top))] px-3 sm:top-[calc(1rem_+_env(safe-area-inset-top))] sm:px-5",
+          : "top-[calc(0.75rem_+_env(safe-area-inset-top))] px-4 sm:top-[calc(1rem_+_env(safe-area-inset-top))] sm:px-6",
       )}
     >
       <div
