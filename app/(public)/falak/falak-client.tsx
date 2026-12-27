@@ -363,7 +363,7 @@ export function FalakClient() {
                         key={nama}
                         className={cn(
                           "py-2 text-center text-sm font-medium",
-                          i === HARI_JUMAT ? "text-foreground" : "text-muted-foreground",
+                          i === HARI_JUMAT ? "text-success" : "text-muted-foreground",
                         )}
                       >
                         {nama}
@@ -374,16 +374,19 @@ export function FalakClient() {
                     {selGrid.map((sel, i) => {
                       const dipilih = samaHari(sel.tanggal, tanggalDipilih);
                       const adalahHariIni = samaHari(sel.tanggal, hariIni);
+                      const hariJumat = sel.tanggal.getDay() === HARI_JUMAT;
                       const isiSel = (
                         <>
                           <span
                             className={cn(
                               "absolute right-1 top-1 text-[0.625rem] leading-none sm:text-sm",
-                              adalahHariIni
-                                ? "text-primary-foreground/90"
-                                : dipilih
-                                  ? "text-primary-foreground/80"
-                                  : "text-foreground",
+                              hariJumat
+                                ? "text-success"
+                                : adalahHariIni
+                                  ? "text-primary-foreground/90"
+                                  : dipilih
+                                    ? "text-primary-foreground/80"
+                                    : "text-foreground",
                             )}
                           >
                             {sel.hijri}
@@ -391,7 +394,11 @@ export function FalakClient() {
                           <span
                             className={cn(
                               "text-sm font-semibold tabular-nums sm:text-base",
-                              adalahHariIni ? "text-primary-foreground" : "text-foreground",
+                              hariJumat
+                                ? "text-success"
+                                : adalahHariIni
+                                  ? "text-primary-foreground"
+                                  : "text-foreground",
                             )}
                           >
                             {sel.tanggal.getDate()}
@@ -399,11 +406,13 @@ export function FalakClient() {
                           <span
                             className={cn(
                               "mt-1 text-[0.625rem] leading-none uppercase tracking-tight sm:text-sm",
-                              adalahHariIni
-                                ? "text-primary-foreground/90"
-                                : dipilih
-                                  ? "text-primary-foreground/80"
-                                  : "text-foreground",
+                              hariJumat
+                                ? "text-success"
+                                : adalahHariIni
+                                  ? "text-primary-foreground/90"
+                                  : dipilih
+                                    ? "text-primary-foreground/80"
+                                    : "text-foreground",
                             )}
                           >
                             {sel.pasaran}
@@ -416,15 +425,18 @@ export function FalakClient() {
                           <div
                             key={i}
                             aria-hidden="true"
-                            className="relative flex flex-col items-center justify-center rounded-xl pt-4 pb-2 text-muted-foreground/60"
+                            className={cn(
+                              "relative flex flex-col items-center justify-center rounded-none pt-4 pb-2",
+                              hariJumat ? "text-success/60" : "text-muted-foreground/60",
+                            )}
                           >
-                            <span className="absolute right-1 top-1 text-[0.625rem] leading-none sm:text-sm text-muted-foreground/60">
+                            <span className={cn("absolute right-1 top-1 text-[0.625rem] leading-none sm:text-sm", hariJumat ? "text-success/60" : "text-muted-foreground/60")}>
                               {sel.hijri}
                             </span>
-                            <span className="text-sm font-semibold tabular-nums sm:text-base text-muted-foreground/60">
+                            <span className={cn("text-sm font-semibold tabular-nums sm:text-base", hariJumat ? "text-success/60" : "text-muted-foreground/60")}>
                               {sel.tanggal.getDate()}
                             </span>
-                            <span className="mt-1 text-[0.625rem] leading-none uppercase tracking-tight sm:text-sm text-muted-foreground/60">
+                            <span className={cn("mt-1 text-[0.625rem] leading-none uppercase tracking-tight sm:text-sm", hariJumat ? "text-success/60" : "text-muted-foreground/60")}>
                               {sel.pasaran}
                             </span>
                           </div>
@@ -440,11 +452,13 @@ export function FalakClient() {
                           aria-pressed={dipilih}
                           className={cn(
                             "relative flex flex-col items-center justify-center rounded-none pt-4 pb-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
-                            adalahHariIni
-                              ? "bg-primary text-primary-foreground"
-                              : dipilih
-                                ? "ring-2 ring-primary"
-                                : "hover:bg-muted/50",
+                            hariJumat
+                              ? "bg-success/10 text-success"
+                              : adalahHariIni
+                                ? "bg-primary text-primary-foreground"
+                                : dipilih
+                                  ? "ring-2 ring-primary"
+                                  : "hover:bg-muted/50",
                           )}
                         >
                           {isiSel}
