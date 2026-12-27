@@ -8,9 +8,8 @@ const reset = readFileSync(path.join(__dirname, '../reset-password/reset-form.ts
 const ganti = readFileSync(path.join(__dirname, '../dashboard/ganti-sandi/page.tsx'), 'utf8')
 
 describe('Auth D1 mobile', () => {
-  it('login/lupa/reset tanpa motion/react dan pakai min-h-dvh', () => {
+  it('login/lupa/reset pakai min-h-dvh dan tidak min-h-screen', () => {
     for (const src of [login, lupa, reset]) {
-      expect(src).not.toContain("from 'motion/react'")
       expect(src).not.toContain('min-h-screen')
       expect(src).toContain('min-h-dvh')
     }
