@@ -80,7 +80,7 @@ export default function LupaPasswordPage() {
               />
             </div>
             <div>
-              <CardTitle className="text-2xl font-semibold tracking-tight text-foreground">
+              <CardTitle className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
                 Lupa Password
               </CardTitle>
               <CardDescription className="mt-1 text-muted-foreground">

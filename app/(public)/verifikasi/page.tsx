@@ -13,8 +13,8 @@ export default async function VerifikasiPage({ searchParams }: { searchParams: P
   const { kode } = await searchParams
   if (kode) redirect(`/verifikasi/${kode.trim()}`)
   return (
-    <div className="mx-auto max-w-xl px-4 py-12 sm:px-6 lg:py-20">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Verifikasi Surat</h1>
+    <div className="mx-auto max-w-xl px-5 py-12 sm:px-6 lg:py-20">
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">Verifikasi Surat</h1>
       <p className="mt-3 text-lg text-muted-foreground">Masukkan kode verifikasi pada QR/lembar surat.</p>
       <form method="get" className="mt-8 space-y-4">
         <div className="space-y-2">

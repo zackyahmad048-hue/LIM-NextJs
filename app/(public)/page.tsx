@@ -42,10 +42,10 @@ async function LatestArticles() {
   return (
     <SectionReveal
       aria-labelledby="artikel-title"
-      className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-32"
+      className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-6 lg:px-8 lg:py-32"
     >
       <SectionRevealItem className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <h2 id="artikel-title" className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl">
+        <h2 id="artikel-title" className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl">
           Artikel terbaru
         </h2>
         <Link
@@ -66,7 +66,7 @@ async function LatestArticles() {
                   <time dateTime={tanggal.toISOString()} className="text-sm font-medium tracking-wide text-primary-text uppercase">
                     {tanggal.toLocaleDateString('id-ID', { dateStyle: 'long' })}
                   </time>
-                  <h3 className="mt-3 flex-1 text-lg leading-snug font-semibold text-balance">
+                  <h3 className="mt-3 flex-1 text-base leading-snug sm:text-lg font-semibold text-balance">
                     <Link
                       href={`/artikel/${article.slug}`}
                       className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring/50 group-hover:text-primary-text"
@@ -75,7 +75,7 @@ async function LatestArticles() {
                     </Link>
                   </h3>
                   {article.excerpt && (
-                    <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{article.excerpt}</p>
+                    <p className="mt-3 line-clamp-3 text-sm leading-7 text-muted-foreground">{article.excerpt}</p>
                   )}
                 </article>
               </li>
@@ -89,7 +89,7 @@ async function LatestArticles() {
 
 function LatestArticlesSkeleton() {
   return (
-    <div aria-hidden className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-32">
+    <div aria-hidden className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-6 lg:px-8 lg:py-32">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className="space-y-3 rounded-2xl border border-border p-6">
@@ -115,20 +115,20 @@ export default function HomePage() {
         <SectionReveal
           trigger="load"
           aria-labelledby="hero-title"
-          className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pt-36 pb-20 sm:px-6 sm:pt-44 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:gap-16 lg:px-8 lg:pt-52 lg:pb-32"
+          className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pt-36 pb-20 sm:px-6 sm:pt-44 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:gap-16 lg:px-8 lg:pt-52 lg:pb-32"
         >
           <div className="min-w-0">
             <SectionRevealItem>
               <h1
                 id="hero-title"
-                className="text-[clamp(2.5rem,6.5vw,4.5rem)] leading-[1.05] font-semibold tracking-tight text-balance"
+                className="text-[2rem] leading-[1.15] sm:text-[clamp(2.5rem,6.5vw,4.5rem)] sm:leading-[1.05] font-semibold tracking-tight text-balance"
               >
                 <span className="block text-foreground/75">Portal Resmi</span>
                 <span className="block text-primary-text">Lembaga Ittihadul Muballighin</span>
               </h1>
             </SectionRevealItem>
             <SectionRevealItem>
-              <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:mt-8 sm:text-lg sm:leading-8">
                 Jadwal shalat harian, pemeriksaan surat resmi lewat kode QR, dan kabar terbaru dari pengurus LIM
                 Pondok Pesantren Lirboyo.
               </p>
@@ -166,16 +166,16 @@ export default function HomePage() {
       {/* Layanan publik */}
       <SectionReveal
         aria-labelledby="akses-cepat-title"
-        className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+        className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-6 lg:px-8 lg:py-28"
       >
         <SectionRevealItem className="w-full">
           <h2
             id="akses-cepat-title"
-            className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl"
+            className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl"
           >
             Akses cepat tanpa akun
           </h2>
-          <p className="mt-4 text-base text-muted-foreground sm:text-lg">Tidak perlu akun untuk layanan berikut.</p>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground sm:mt-4 sm:text-lg">Tidak perlu akun untuk layanan berikut.</p>
         </SectionRevealItem>
         <ul className="mt-14 grid gap-5 sm:grid-cols-3 lg:mt-20">
           {publicServices.map((service) => (
@@ -188,11 +188,11 @@ export default function HomePage() {
                   <span className="flex shrink-0 size-7 items-center justify-center rounded-full bg-muted text-muted-foreground transition-[transform,background-color,color] duration-300 group-hover:scale-105 group-hover:bg-primary/15 group-hover:text-primary-text motion-reduce:group-hover:scale-100">
                     <service.icon aria-hidden className="size-4" />
                   </span>
-                  <h3 className="text-lg font-semibold text-foreground transition-colors duration-300 group-hover:text-primary-text">
+                  <h3 className="text-base font-semibold text-foreground sm:text-lg transition-colors duration-300 group-hover:text-primary-text">
                     {service.title}
                   </h3>
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{service.description}</p>
               </Link>
             </SectionRevealItem>
           ))}

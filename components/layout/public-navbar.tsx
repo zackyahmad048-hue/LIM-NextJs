@@ -39,7 +39,7 @@ export function PublicNavbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 z-50 motion-safe:transition-[top,padding] motion-safe:duration-500 motion-safe:ease-in-out motion-reduce:transition-none",
+        "fixed inset-x-0 z-50 motion-safe:sm:transition-[top,padding] motion-safe:duration-500 motion-safe:ease-in-out motion-reduce:transition-none",
         // viewport-fit=cover membuat notch/iOS menutupi bagian atas layar. Pill melayang
         // didorong ke bawah notch; env()=0 di perangkat non-notch → tampilan tidak berubah.
         scrolled
@@ -49,11 +49,11 @@ export function PublicNavbar() {
     >
       <div
         className={cn(
-          "mx-auto w-full motion-safe:transition-[max-width,border-radius,border-color,background-color,box-shadow,backdrop-filter] motion-safe:duration-500 motion-safe:ease-in-out motion-reduce:transition-none",
+          "mx-auto w-full motion-safe:sm:transition-[max-width,border-radius,border-color,background-color,box-shadow,backdrop-filter] motion-safe:duration-500 motion-safe:ease-in-out motion-reduce:transition-none",
           // scrolled: bar lebar-penuh — latar membungkus area status bar, konten di bawah notch.
           scrolled
-            ? "max-w-full rounded-none border-b border-border/80 bg-background/88 pt-[env(safe-area-inset-top)] shadow-sm backdrop-blur-xl"
-            : "max-w-7xl rounded-2xl border border-border/60 bg-background/72 shadow-[0_8px_30px_-24px_oklch(0.147_0.004_49.3/0.35)] backdrop-blur-md",
+            ? "max-w-full rounded-none border-b border-border/80 bg-background/95 pt-[env(safe-area-inset-top)] shadow-sm sm:bg-background/88 sm:backdrop-blur-xl"
+            : "max-w-7xl rounded-2xl border border-border/60 bg-background/95 shadow-[0_8px_30px_-24px_oklch(0.147_0.004_49.3/0.35)] sm:bg-background/72 sm:backdrop-blur-md",
         )}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">

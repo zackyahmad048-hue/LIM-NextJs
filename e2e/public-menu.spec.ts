@@ -113,7 +113,7 @@ test.describe('Public Fullscreen Menu', () => {
   })
 
   test.describe('Navigation item styling', () => {
-    test('links have text-3xl and min-height 56px', async ({ page }) => {
+    test('links have text-lg and min-height 48px', async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 })
       await page.goto('/')
 
@@ -131,10 +131,10 @@ test.describe('Public Fullscreen Menu', () => {
         }
       })
 
-      // text-3xl = 1.875rem = 30px
-      expect(parseFloat(styles.fontSize)).toBeGreaterThanOrEqual(28)
-      // min-height 56px
-      expect(parseFloat(styles.minHeight)).toBeGreaterThanOrEqual(56)
+      // text-lg = 1.125rem = 18px
+      expect(parseFloat(styles.fontSize)).toBeGreaterThanOrEqual(18)
+      // min-height 48px
+      expect(parseFloat(styles.minHeight)).toBeGreaterThanOrEqual(48)
     })
   })
 

@@ -58,8 +58,8 @@ async function Hasil({ params }: { params: Promise<{ kode: string }> }) {
 
 export default function HasilVerifikasiPage({ params }: { params: Promise<{ kode: string }> }) {
   return (
-    <div className="mx-auto max-w-xl px-4 py-12 sm:px-6 lg:py-20">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Hasil Verifikasi</h1>
+    <div className="mx-auto max-w-xl px-5 py-12 sm:px-6 lg:py-20">
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">Hasil Verifikasi</h1>
       <div className="mt-8">
         <Suspense fallback={<div className="h-40 animate-pulse rounded-3xl bg-muted" />}>
           <Hasil params={params} />
