@@ -7,9 +7,16 @@ import {
   AlertCircle,
   ChevronLeft,
   ChevronRight,
+  Check,
+  Clock,
   Loader2,
   MapPin,
+  Moon,
   RefreshCw,
+  Star,
+  Sun,
+  Sunrise,
+  Sunset,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -41,6 +48,18 @@ const NAMA_BULAN = [
 const NAMA_HARI = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 const HARI_JUMAT = 5;
 const ANGKA_HIJRI = new Intl.NumberFormat("ar-EG-u-nu-arab");
+
+// Urutan waktu shalat yang ditampilkan (cocokkan daftarShalat di bawah).
+const URUTAN_TAMPIL: string[] = ["subuh", "terbit", "dzuhur", "ashar", "maghrib", "isya"];
+// Ikon kecil per waktu shalat (yang sudah ada di repositori melalui lucide-react).
+const IKON_SHALAT: Record<string, React.ElementType> = {
+  subuh: Moon,
+  terbit: Sunrise,
+  dzuhur: Sun,
+  ashar: Clock,
+  maghrib: Sunset,
+  isya: Star,
+};
 
 function samaHari(a: Date, b: Date | null): boolean {
   return !!b &&
@@ -309,46 +328,64 @@ export function FalakClient() {
             </p>
           )}
 
-          {/* Lintasan waktu shalat */}
+          {/* Daftar waktu shalat (satu kartu vertikal, 6 baris) */}
           {!loading && !error && waktu && (
-            <div className="relative mx-auto mb-5 h-10" aria-hidden="true">
-              <div className="absolute inset-x-0 top-5 border-t border-dashed border-primary/30" />
-              {daftarShalat.map(([shalat], i) => (
-                <span
-                  key={shalat}
-                  className={cn(
-                    "absolute top-4.5 size-2.5 -translate-x-1/2 rounded-full border-2 border-card transition-colors motion-reduce:transition-none",
-                    i === indeksBerikut
-                      ? "bg-primary ring-4 ring-primary/15"
-                      : "bg-muted-foreground/50",
-                  )}
-                  style={{ left: `${((i + 0.5) / daftarShalat.length) * 100}%` }}
-                />
-              ))}
-            </div>
-          )}
-
-          {/* Jam shalat */}
-          {!loading && !error && (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {daftarShalat.map(([shalat, jam]) => (
-                <div
-                  key={shalat}
-                  className="flex flex-col items-center justify-center rounded-lg border bg-card p-5 text-center"
-                >
-                  <span className="text-sm font-medium text-muted-foreground">{shalat}</span>
-                  <span className="mt-2 text-2xl font-semibold text-foreground tabular-nums">{jam}</span>
-                </div>
-              ))}
-            </div>
+            <ul className="divide-y divide-border/60">
+              {daftarShalat.map(([nama, jam], i) => {
+                const isPassed = indeksBerikut !== -1 && i < indeksBerikut;
+                const isNext = indeksBerikut !== -1 && i === indeksBerikut;
+                const kunci = URUTAN_TAMPIL[i];
+                const Icon = isPassed ? Check : IKON_SHALAT[kunci];
+                return (
+                  <li
+                    key={kunci}
+                    aria-current={isNext ? "time" : undefined}
+                    className={cn(
+                      "flex items-center justify-between gap-3 px-3 py-2.5 text-sm transition-colors",
+                      isPassed
+                        ? "opacity-60"
+                        : isNext
+                          ? "rounded-full bg-primary/10"
+                          : "",
+                    )}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Icon className="size-4 shrink-0" aria-hidden />
+                      <span
+                        className={cn(
+                          isNext ? "font-semibold" : "",
+                          "text-foreground",
+                        )}
+                      >
+                        {nama}
+                      </span>
+                    </div>
+                    <span
+                      className={cn(
+                        isNext ? "font-semibold" : "",
+                        "tabular-nums text-foreground",
+                      )}
+                    >
+                      {jam}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           )}
 
           {loading && (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <ul className="divide-y divide-border/60">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-24 animate-pulse rounded-lg border bg-card" />
+                <li key={i} className="flex items-center justify-between px-3 py-2.5 text-sm">
+                  <div className="flex items-center gap-2">
+                    <div className="h-4 w-4 animate-pulse rounded-full bg-muted" />
+                    <div className="h-3 w-16 animate-pulse rounded bg-muted" />
+                  </div>
+                  <div className="h-4 w-12 animate-pulse rounded bg-muted" />
+                </li>
               ))}
-            </div>
+            </ul>
           )}
 
           {/* Kalender bulan: angka Masehi besar, Hijri kecil, pasaran Jawa */}
