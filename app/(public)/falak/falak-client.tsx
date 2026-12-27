@@ -204,13 +204,13 @@ export function FalakClient() {
 
   return (
     <div className="relative overflow-hidden">
-      <div className="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+      <div className="relative mx-auto max-w-5xl px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mb-8 text-left">
-            <h1 className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+            <h1 className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
               Jadwal Shalat Harian
             </h1>
-            <div className="mt-4 flex flex-col items-start gap-2 text-muted-foreground sm:flex-row">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-muted-foreground sm:justify-start">
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4" />
                 <span className="text-sm font-medium">{location.name}</span>
@@ -244,7 +244,7 @@ export function FalakClient() {
               </Button>
             </div>
             {jawaDipilih && (
-              <p className="mt-3 text-sm text-muted-foreground">
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">
                 {[
                   tanggalDipilih?.toLocaleDateString("id-ID", {
                     weekday: "long",
@@ -357,12 +357,12 @@ export function FalakClient() {
                   transition={enterTransition()}
                   className="rounded-lg border border-primary/40 bg-card"
                 >
-                  <div className="grid grid-cols-7 gap-1 px-1">
+                  <div className="grid grid-cols-7 gap-0.5 p-1 sm:gap-1">
                     {NAMA_HARI.map((nama, i) => (
                       <div
                         key={nama}
                         className={cn(
-                          "px-1 py-1 text-center text-sm font-medium",
+                          "py-2 text-center text-sm font-medium",
                           i === HARI_JUMAT ? "text-foreground" : "text-muted-foreground",
                         )}
                       >
@@ -370,7 +370,7 @@ export function FalakClient() {
                       </div>
                     ))}
                   </div>
-                  <div className="grid grid-cols-7 gap-1 px-1">
+                  <div className="grid grid-cols-7 gap-0.5 p-1 sm:gap-1">
                     {selGrid.map((sel, i) => {
                       const dipilih = samaHari(sel.tanggal, tanggalDipilih);
                       const adalahHariIni = samaHari(sel.tanggal, hariIni);
@@ -378,7 +378,7 @@ export function FalakClient() {
                         <>
                           <span
                             className={cn(
-                              "absolute left-1 top-1 text-sm leading-none",
+                              "absolute right-1 top-1 text-[0.625rem] leading-none sm:text-sm",
                               adalahHariIni
                                 ? "text-primary-foreground/90"
                                 : dipilih
@@ -390,7 +390,7 @@ export function FalakClient() {
                           </span>
                           <span
                             className={cn(
-                              "text-base font-medium tabular-nums",
+                              "text-sm font-semibold tabular-nums sm:text-base",
                               adalahHariIni ? "text-primary-foreground" : "text-foreground",
                             )}
                           >
@@ -398,7 +398,7 @@ export function FalakClient() {
                           </span>
                           <span
                             className={cn(
-                              "mt-0.5 max-w-full truncate px-0.5 text-sm leading-none uppercase tracking-tight",
+                              "mt-1 text-[0.625rem] leading-none uppercase tracking-tight sm:text-sm",
                               adalahHariIni
                                 ? "text-primary-foreground/90"
                                 : dipilih
@@ -416,15 +416,15 @@ export function FalakClient() {
                           <div
                             key={i}
                             aria-hidden="true"
-                            className="relative flex flex-col items-center justify-center rounded-xl py-2 text-muted-foreground/60"
+                            className="relative flex flex-col items-center justify-center rounded-xl pt-4 pb-2 text-muted-foreground/60"
                           >
-                            <span className="absolute left-1 top-1 text-sm leading-none text-muted-foreground/60">
+                            <span className="absolute right-1 top-1 text-[0.625rem] leading-none sm:text-sm text-muted-foreground/60">
                               {sel.hijri}
                             </span>
-                            <span className="text-base font-medium tabular-nums text-muted-foreground/60">
+                            <span className="text-sm font-semibold tabular-nums sm:text-base text-muted-foreground/60">
                               {sel.tanggal.getDate()}
                             </span>
-                            <span className="mt-0.5 max-w-full truncate px-0.5 text-sm leading-none uppercase tracking-tight text-muted-foreground/60">
+                            <span className="mt-1 text-[0.625rem] leading-none uppercase tracking-tight sm:text-sm text-muted-foreground/60">
                               {sel.pasaran}
                             </span>
                           </div>
@@ -439,9 +439,9 @@ export function FalakClient() {
                           aria-current={adalahHariIni ? "date" : undefined}
                           aria-pressed={dipilih}
                           className={cn(
-                            "relative flex flex-col items-center justify-center rounded-xl py-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
+                            "relative flex flex-col items-center justify-center rounded-xl pt-4 pb-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
                             adalahHariIni
-                              ? "bg-primary rounded-full text-primary-foreground"
+                              ? "bg-primary text-primary-foreground"
                               : dipilih
                                 ? "ring-2 ring-primary"
                                 : "hover:bg-muted/50",
@@ -455,7 +455,7 @@ export function FalakClient() {
                 </motion.div>
               </AnimatePresence>
 
-              <p className="mt-3 text-sm text-muted-foreground">
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">
                 Angka kecil = tanggal Hijri · Pasaran mengikuti kalender Jawa · Waktu dari Digital Falak
                 {jawaDipilih &&
                   ` · Jawa: ${jawaDipilih.tanggal} ${jawaDipilih.bulan} ${jawaDipilih.tahun} ${jawaDipilih.namaTahun}`}

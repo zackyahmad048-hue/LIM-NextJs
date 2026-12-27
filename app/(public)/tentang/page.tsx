@@ -19,18 +19,18 @@ const cakupan = [
 
 export default function TentangPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+    <div className="mx-auto max-w-5xl px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
       <RevealUp>
-        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Tentang LIM</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-4xl">Tentang LIM</h1>
       </RevealUp>
       <RevealUp delay={MOTION.staggerChildren}>
-        <p className="mt-3 max-w-prose text-lg text-muted-foreground">
+        <p className="mt-3 max-w-prose text-base leading-7 sm:text-lg text-muted-foreground">
           Lembaga Ittihadul Muballighin (LIM) — Pondok Pesantren Lirboyo
         </p>
       </RevealUp>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
-        <div className="max-w-prose space-y-5 text-base leading-8">
+        <div className="max-w-prose space-y-6 text-[0.9375rem] leading-8 sm:text-base">
           <p>
             Lembaga Ittihadul Muballighin (LIM) adalah lembaga di bawah Pondok Pesantren Lirboyo yang membina guru
             bantu dan muballigh di seluruh Indonesia. Platform digital ini mengintegrasikan persuratan,
@@ -48,7 +48,7 @@ export default function TentangPage() {
             {cakupan.map((item) => (
               <div key={item.nama} className="py-4">
                 <dt className="font-medium">{item.nama}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.isi}</dd>
+                <dd className="mt-1 text-sm leading-7 text-muted-foreground">{item.isi}</dd>
               </div>
             ))}
           </dl>

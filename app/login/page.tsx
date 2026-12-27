@@ -80,7 +80,7 @@ export default function LoginPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <CardTitle className="text-2xl font-semibold tracking-tight text-foreground">
+              <CardTitle className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
                 Masuk ke Dashboard
               </CardTitle>
               <CardDescription className="text-foreground/80">

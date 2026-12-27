@@ -367,7 +367,7 @@ export function JadwalShalatWidget({
           </div>
 
           <p className="mt-3 flex items-baseline justify-center font-semibold tabular-nums" suppressHydrationWarning>
-            <span className="text-6xl leading-none tracking-tight sm:text-7xl">{jamMenit}</span>
+            <span className="text-5xl leading-none tracking-tight sm:text-7xl">{jamMenit}</span>
             <span className="ml-1 text-xl text-white/90 sm:text-2xl">{detik}</span>
           </p>
 
@@ -536,7 +536,7 @@ export function JadwalShalatWidget({
             whileTap={{ scale: 0.98 }}
             className={cn(
               'font-mono font-semibold tracking-tight text-foreground tabular-nums',
-              ringkas ? 'text-2xl' : 'text-3xl sm:text-4xl',
+              ringkas ? 'text-2xl' : 'text-2xl sm:text-4xl',
             )}
             suppressHydrationWarning
           >

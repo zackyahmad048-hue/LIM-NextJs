@@ -47,7 +47,7 @@ async function ArticleList() {
                 </Link>
               </h2>
               {a.excerpt && (
-                <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
+                <p className="mt-2 max-w-prose text-sm leading-7 text-muted-foreground">{a.excerpt}</p>
               )}
             </div>
           </article>
@@ -75,8 +75,8 @@ function ArticleSkeleton() {
 
 export default function ArtikelPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Artikel</h1>
+    <div className="mx-auto max-w-4xl px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">Artikel</h1>
       <p className="mt-3 text-lg text-muted-foreground">Artikel dakwah dari LIM</p>
       <div className="mt-10">
         <Suspense fallback={<ArticleSkeleton />}>

@@ -182,7 +182,7 @@ export function PublicFullscreenMenu() {
                             href={item.href}
                             onClick={() => setOpen(false)}
                             className={cn(
-                              "flex items-center rounded-lg px-4 min-h-[56px] text-3xl font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                              "flex items-center rounded-lg px-4 min-h-12 text-lg font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                               isActive
                                 ? "bg-primary/10 text-primary-text"
                                 : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
@@ -211,7 +211,7 @@ export function PublicFullscreenMenu() {
                     <Link
                       href="/login"
                       onClick={() => setOpen(false)}
-                      className={cn(buttonVariants({ size: "lg" }), "w-full rounded-xl min-h-[56px] text-3xl")}
+                      className={cn(buttonVariants({ size: "lg" }), "w-full rounded-xl min-h-12 text-base")}
                     >
                       Masuk
                     </Link>

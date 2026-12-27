@@ -78,7 +78,7 @@ export function ShalatStepper({
               <div
                 key={kunci}
                 className={cn(
-                  "relative grid grid-cols-[32px_1fr_auto] items-center gap-x-3 rounded-xl py-1.5 transition-colors motion-reduce:transition-none",
+                  "relative grid grid-cols-[32px_1fr_auto] items-center gap-x-3 rounded-xl py-2 pr-3 transition-colors motion-reduce:transition-none",
                   status === "berikutnya" && "bg-primary/10",
                   status === "lewat" && "opacity-60",
                 )}
