@@ -12,6 +12,7 @@ import {
 } from "@/modules/falak/domain/posisi-matahari";
 import { cn } from "@/lib/utils";
 import { Moon, Sunrise, Sun, Clock, Sunset, Star } from "lucide-react";
+import { statusBaris } from "./status-baris";
 
 type KunciTampil = "subuh" | "dzuhur" | "ashar" | "maghrib" | "isya" | "terbit";
 
@@ -61,41 +62,51 @@ export function ShalatStepper({
 
   return (
     <section className="flex flex-col gap-4">
-      {/* Mobile: timeline vertikal di kiri, titik sejajar tiap baris */}
+      {/* Mobile: timeline vertikal — lingkaran ikon size-8, grid [32px_1fr_auto],
+          status per baris dari jam (bukan indeks), Terbit bergaris putus-putus */}
       <div className="lg:hidden rounded-2xl border border-border/60 bg-card p-2">
-        <div className="relative flex flex-col gap-1.5">
-          <div className="absolute left-2.5 top-0 bottom-0 w-[1px] border-l border-border" />
-          {URUTAN_TAMPIL.map((kunci, i) => {
-            const isPassed = indeksBerikut !== -1 && i < indeksBerikut;
-            const isNext = indeksBerikut !== -1 && i === indeksBerikut;
-            const dotColor = isPassed
-              ? "bg-primary/40"
-              : isNext
-                ? "bg-primary"
-                : "bg-muted-foreground/30";
+        <div className="relative flex flex-col">
+          <div
+            className="absolute left-4 top-4 bottom-4 w-[1px] -translate-x-1/2 bg-border"
+            aria-hidden
+          />
+          {URUTAN_TAMPIL.map((kunci) => {
+            const status = statusBaris(waktu, kunci, menitSekarang);
             const Icon = IKON_SHALAT[kunci];
+            const isTerbit = kunci === "terbit";
             return (
               <div
                 key={kunci}
                 className={cn(
-                  "relative flex items-center gap-3 pl-8 py-1 transition-colors motion-reduce:transition-none",
-                  isNext ? "bg-primary/10 rounded-full font-semibold" : "",
+                  "relative grid grid-cols-[32px_1fr_auto] items-center gap-x-3 rounded-xl py-1.5 transition-colors motion-reduce:transition-none",
+                  status === "berikutnya" && "bg-primary/10",
+                  status === "lewat" && "opacity-60",
                 )}
-                aria-current={isNext ? "time" : undefined}
+                aria-current={status === "berikutnya" ? "time" : undefined}
               >
-                <div
+                <span
                   className={cn(
-                    "absolute left-1 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full transition-colors motion-reduce:transition-none",
-                    dotColor,
-                    isNext && "ring-4 ring-primary/20 w-3 h-3",
-                    !isNext && "w-2 h-2",
+                    "relative z-10 flex size-8 items-center justify-center rounded-full border transition-colors motion-reduce:transition-none",
+                    status === "berikutnya"
+                      ? "border-primary bg-primary text-primary-foreground ring-4 ring-primary/20"
+                      : status === "lewat"
+                        ? "border-border bg-muted text-muted-foreground"
+                        : "border-border bg-card text-foreground",
+                    isTerbit && "border-dashed",
                   )}
-                />
-                <Icon className={cn("size-4 shrink-0", isPassed && "text-primary")} aria-hidden />
-                <span className={cn(isNext ? "font-semibold" : "", "text-foreground text-sm")}>
+                >
+                  <Icon className="size-4" aria-hidden />
+                </span>
+                <span
+                  className={cn(
+                    "text-sm",
+                    status === "berikutnya" ? "font-semibold text-foreground" : "text-foreground",
+                    isTerbit && "text-muted-foreground",
+                  )}
+                >
                   {NAMA_TAMPIL[kunci]}
                 </span>
-                <span className="tabular-nums text-sm text-foreground whitespace-nowrap">
+                <span className="text-sm tabular-nums text-foreground whitespace-nowrap">
                   {waktu[kunci]}
                 </span>
               </div>
