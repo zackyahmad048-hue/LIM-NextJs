@@ -449,49 +449,59 @@ export function FalakClient() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: MOTION.exitY }}
                   transition={enterTransition()}
-                  className="overflow-hidden rounded-lg border border-primary/40 bg-card"
+                  className="rounded-lg border border-primary/40 bg-card"
                 >
-                  <div className="grid grid-cols-7 border-b border-primary/30 bg-muted/40">
+                  <div className="grid grid-cols-7 gap-1 px-1">
                     {NAMA_HARI.map((nama, i) => (
                       <div
                         key={nama}
                         className={cn(
-                          "border-r border-primary/30 px-1 py-2 text-center text-sm font-medium last:border-r-0",
-                          i === HARI_JUMAT ? "text-success" : "text-muted-foreground",
+                          "px-1 py-1 text-center text-xs font-medium",
+                          i === HARI_JUMAT ? "text-foreground" : "text-muted-foreground",
                         )}
                       >
                         {nama}
                       </div>
                     ))}
                   </div>
-                  <div className="grid grid-cols-7 border-l border-primary/30">
+                  <div className="grid grid-cols-7 gap-1 px-1">
                     {selGrid.map((sel, i) => {
                       const dipilih = samaHari(sel.tanggal, tanggalDipilih);
                       const adalahHariIni = samaHari(sel.tanggal, hariIni);
-                      const jumat = sel.tanggal.getDay() === HARI_JUMAT;
                       const isiSel = (
                         <>
-                          <span className={cn(
-                            "absolute left-1 top-1 text-sm leading-none",
-                            dipilih ? "text-primary-foreground/80" : "text-foreground",
-                          )}>
+                          <span
+                            className={cn(
+                              "absolute left-1 top-1 text-[10px] leading-none",
+                              adalahHariIni
+                                ? "text-primary-foreground/90"
+                                : dipilih
+                                  ? "text-primary-foreground/80"
+                                  : "text-foreground",
+                            )}
+                          >
                             {sel.hijri}
                           </span>
-                          <span className={cn(
-                            "text-xl font-bold tabular-nums sm:text-2xl",
-                            jumat && sel.dalamBulan && !dipilih && "text-success",
-                          )}>
+                          <span
+                            className={cn(
+                              "text-base font-medium tabular-nums",
+                              adalahHariIni ? "text-primary-foreground" : "text-foreground",
+                            )}
+                          >
                             {sel.tanggal.getDate()}
                           </span>
-                          <span className={cn(
-                            "mt-1 max-w-full truncate px-0.5 text-sm leading-none uppercase",
-                            dipilih ? "text-primary-foreground/85" : "text-foreground",
-                          )}>
+                          <span
+                            className={cn(
+                              "mt-0.5 text-[10px] leading-none uppercase px-0.5",
+                              adalahHariIni
+                                ? "text-primary-foreground/90"
+                                : dipilih
+                                  ? "text-primary-foreground/80"
+                                  : "text-foreground",
+                            )}
+                          >
                             {sel.pasaran}
                           </span>
-                          {adalahHariIni && (
-                            <span className="absolute bottom-1.5 size-1.5 rounded-full bg-current opacity-70" />
-                          )}
                         </>
                       );
 
@@ -500,7 +510,7 @@ export function FalakClient() {
                           <div
                             key={i}
                             aria-hidden="true"
-                            className="relative flex h-24 flex-col items-center justify-center border-b border-r border-primary/30 text-muted-foreground/40"
+                            className="relative flex flex-col items-center justify-center rounded-xl py-1.5 text-muted-foreground/40"
                           >
                             {isiSel}
                           </div>
@@ -515,11 +525,12 @@ export function FalakClient() {
                           aria-current={adalahHariIni ? "date" : undefined}
                           aria-pressed={dipilih}
                           className={cn(
-                            "relative flex h-24 flex-col items-center justify-center border-b border-r border-primary/30 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
-                            dipilih
-                              ? "bg-primary text-primary-foreground"
-                              : "hover:bg-muted/50",
-                            adalahHariIni && !dipilih && "ring-1 ring-inset ring-primary",
+                            "relative flex flex-col items-center justify-center rounded-xl py-1.5 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
+                            adalahHariIni
+                              ? "bg-primary rounded-full text-primary-foreground"
+                              : dipilih
+                                ? "ring-2 ring-primary"
+                                : "hover:bg-muted/50",
                           )}
                         >
                           {isiSel}
