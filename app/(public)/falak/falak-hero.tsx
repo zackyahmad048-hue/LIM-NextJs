@@ -4,14 +4,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
 import { jamKini, type JadwalLengkap } from "@/lib/digital-falak";
-import { keMenit } from "@/modules/falak/domain/digital-falak";
+import { type WaktuShalat } from "@/modules/falak/domain/digital-falak";
+import { type KunciShalat } from "@/modules/falak/domain/posisi-matahari";
 import { cn } from "@/lib/utils";
-import {
-  waktuShalatBerikutnya,
-  type KunciShalat,
-} from "@/modules/falak/domain/posisi-matahari";
+import { hitungBerikutnya } from "@/app/(public)/falak/hitung-berikutnya";
 
 const NAMA_SHALAT: Record<KunciShalat, string> = {
   subuh: "Subuh",
@@ -21,16 +18,7 @@ const NAMA_SHALAT: Record<KunciShalat, string> = {
   isya: "Isya",
 };
 
-// Urutan waktu shalat dalam satu hari (dari jadwal.ws). 'Terbit' dan 'Imsak'
-// bukan kunci shalat wajib, tetapi tersedia di jadwal.ws sebagai referensi.
-type WaktuKunci = KunciShalat | "terbit" | "imsak";
-const PREV_SHALAT: Record<KunciShalat, WaktuKunci> = {
-  subuh: "imsak",
-  dzuhur: "terbit",
-  ashar: "dzuhur",
-  maghrib: "ashar",
-  isya: "maghrib",
-};
+const MODE_OPTIONS = ["standar", "istiwa"] as const;
 
 function formatCountdown(detik: number): string {
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -51,8 +39,6 @@ export function FalakHero({
   mode: "standar" | "istiwa";
   setMode: (m: "standar" | "istiwa") => void;
 }) {
-  const reduced = useReducedMotion();
-  // null di render pertama agar markup server === klien (hidrasi Next.js 16).
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -82,48 +68,27 @@ export function FalakHero({
   const jamWib = jamKini(now);
   const jamIstiwa = jamKini(now, jadwal.selisih);
 
+  // Jam utama mengikuti mode aktif.
+  const jamUtama = mode === "istiwa" ? jamIstiwa : jamWib;
+  const jamLain = mode === "istiwa" ? jamWib : jamIstiwa;
+  const labelUtama = mode === "istiwa" ? "WIS" : "WIB";
+  const labelLain = mode === "istiwa" ? "WIB" : "WIS";
+
   const detikSekarang = (() => {
-    const [ch, cm, cs] = jamWib.split(":").map(Number);
+    const [ch, cm, cs] = jamUtama.split(":").map(Number);
     return ch * 3600 + cm * 60 + cs;
   })();
 
-  let kunciBerikut: KunciShalat | null = waktuShalatBerikutnya(waktu, keMenit(jamWib));
-  let jamWsBerikutnya: string | null = null;
-  let jamWisBerikutnya: string | null = null;
-  let countdown: string | null = null;
-
-  // Progress bar: proporsi waktu antara shalat sebelumnya dan berikutnya (semua dalam detik).
-  let prevDetik = 0;
-  let nextDetik = 0;
-
-  if (kunciBerikut) {
-    jamWsBerikutnya = jadwal.ws[kunciBerikut];
-    jamWisBerikutnya = jadwal.wis[kunciBerikut];
-    nextDetik = keMenit(jamWsBerikutnya!) * 60;
-    prevDetik = keMenit(jadwal.ws[PREV_SHALAT[kunciBerikut]]) * 60;
-  } else {
-    // Setelah Isya: hitung mundur ke Subuh besok.
-    kunciBerikut = "subuh";
-    jamWsBerikutnya = jadwal.ws.subuh;
-    jamWisBerikutnya = jadwal.wis.subuh;
-    nextDetik = keMenit(jadwal.ws.subuh) * 60 + 86400;
-    prevDetik = keMenit(jadwal.ws.isya) * 60;
-  }
-
-  const detikBerikut = keMenit(jamWsBerikutnya!) * 60;
-  let detik = detikBerikut - detikSekarang;
-  if (detik < 0) detik += 86400;
-  countdown = formatCountdown(detik);
-
-  const progress = reduced
-    ? 1
-    : Math.min(1, Math.max(0, (detikSekarang - prevDetik) / (nextDetik - prevDetik)));
+  const { kunci: kunciBerikut, sisa, progress } = hitungBerikutnya(waktu, detikSekarang);
+  const jamWsBerikutnya = jadwal.ws[kunciBerikut as keyof WaktuShalat];
+  const jamWisBerikutnya = jadwal.wis[kunciBerikut as keyof WaktuShalat];
+  const countdown = formatCountdown(sisa);
 
   return (
     <section aria-label="Ringkasan waktu shalat hari ini" className="mb-6 rounded-2xl border border-border/60 bg-card p-5 sm:p-6">
       {/* Toggle Standar / Istiwa' */}
       <div className="mb-4 flex w-full rounded-md bg-muted p-0.5 sm:w-auto" role="group" aria-label="Standar waktu">
-        {(["standar", "istiwa"] as const).map((pilihan) => (
+        {MODE_OPTIONS.map((pilihan) => (
           <button
             key={pilihan}
             type="button"
@@ -145,18 +110,16 @@ export function FalakHero({
       <div className="flex items-baseline justify-between gap-x-4 gap-y-2">
         <div className="flex items-baseline gap-1">
           <span className="text-4xl font-semibold tracking-tight text-foreground tabular-nums sm:text-5xl">
-            {mode === "istiwa" ? jamIstiwa : jamWib}
+            {jamUtama}
           </span>
-          <span className="text-sm font-medium text-muted-foreground">
-            {mode === "istiwa" ? "WIS" : "WIB"}
-          </span>
+          <span className="text-xs font-medium text-muted-foreground">{labelUtama}</span>
         </div>
         <div className="flex flex-col items-end justify-end">
           <span className="text-sm font-medium text-muted-foreground tabular-nums whitespace-nowrap">
-            {mode === "istiwa" ? jamWib : jamIstiwa}
+            {jamLain}
           </span>
           <span className="text-xs font-medium text-muted-foreground uppercase leading-none">
-            {mode === "istiwa" ? "WIB" : "WIS"}
+            {labelLain}
           </span>
         </div>
       </div>

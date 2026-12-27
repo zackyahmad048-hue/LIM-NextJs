@@ -9,12 +9,11 @@ import { jamKini, type JadwalLengkap } from "@/lib/digital-falak";
 import { keMenit } from "@/modules/falak/domain/digital-falak";
 import {
   waktuShalatBerikutnya,
-  type KunciShalat,
 } from "@/modules/falak/domain/posisi-matahari";
 import { cn } from "@/lib/utils";
 import { Moon, Sunrise, Sun, Clock, Sunset, Star } from "lucide-react";
 
-type KunciTampil = KunciShalat | "terbit";
+type KunciTampil = "subuh" | "dzuhur" | "ashar" | "maghrib" | "isya" | "terbit";
 
 const URUTAN_TAMPIL: KunciTampil[] = ["subuh", "terbit", "dzuhur", "ashar", "maghrib", "isya"];
 
