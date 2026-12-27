@@ -459,7 +459,7 @@ export function FalakClient() {
                       <div
                         key={nama}
                         className={cn(
-                          "px-1 py-1 text-center text-xs font-medium",
+                          "px-1 py-1 text-center text-[10px] font-medium",
                           i === HARI_JUMAT ? "text-foreground" : "text-muted-foreground",
                         )}
                       >
