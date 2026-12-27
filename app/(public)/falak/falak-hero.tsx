@@ -1,16 +1,5 @@
 // app/(public)/falak/falak-hero.tsx
-// Ringkasan "homepage-style" di atas halaman /falak: jam berjalan (WIB + Jam
-// Istiwa') dan kartu waktu shalat berikutnya dengan hitung mundur langsung.
-//
-// STRUKTUR FUNGSIONAL mengadopsi pola homepage Falak-MA-LBY (Lajnah Falakiyah
-// Ma'had 'Aly Lirboyo) — jam + kartu waktu berikutnya + hitung mundur + dual
-// zona waktu. Dieksekusi ulang dengan design system LIM (token --primary /
-// --card / --muted, Motion tokens, komponen shadcn) BUKAN salinan desain
-// maupun data mereka. Sumber waktu shalat tetap API Digital Falak milik LIM.
-//
-// Catatan perizinan: tabel ijtimak resmi Lajnah Falakiyah & engine hisab
-// offline mereka TIDAK dipakai di sini (menunggu izin tertulis Owner). Komponen
-// ini hanya menampilkan data jadwal yang sudah tersedia di LIM.
+// Hero ringkasan waktu shalat /falak: jam berjalan, waktu berikutnya, hitung mundur.
 
 "use client";
 
@@ -77,19 +66,31 @@ export function FalakHero({
 
   const jamWib = jamKini(now);
   const jamIstiwa = jamKini(now, jadwal.selisih);
-  const kunciBerikut = waktuShalatBerikutnya(jadwal.ws, keMenit(jamWib));
 
-  let countdown: string | null = null;
+  const detikSekarang = (() => {
+    const [ch, cm, cs] = jamWib.split(":").map(Number);
+    return ch * 3600 + cm * 60 + cs;
+  })();
+
+  let kunciBerikut: KunciShalat | null = waktuShalatBerikutnya(jadwal.ws, keMenit(jamWib));
   let jamWsBerikutnya: string | null = null;
   let jamWisBerikutnya: string | null = null;
+  let countdown: string | null = null;
 
   if (kunciBerikut) {
     jamWsBerikutnya = jadwal.ws[kunciBerikut];
     jamWisBerikutnya = jadwal.wis[kunciBerikut];
     const detikBerikut = keMenit(jamWsBerikutnya) * 60;
-    const [ch, cm, cs] = jamWib.split(":").map(Number);
-    let detik = detikBerikut - (ch * 3600 + cm * 60 + cs);
+    let detik = detikBerikut - detikSekarang;
     if (detik < 0) detik += 86400;
+    countdown = formatCountdown(detik);
+  } else {
+    // Setelah Isya: hitung mundur ke Subuh besok (berdasarkan jadwal hari ini).
+    kunciBerikut = "subuh";
+    jamWsBerikutnya = jadwal.ws.subuh;
+    jamWisBerikutnya = jadwal.wis.subuh;
+    const detikSubuh = keMenit(jadwal.ws.subuh) * 60;
+    const detik = (86400 - detikSekarang) + detikSubuh;
     countdown = formatCountdown(detik);
   }
 
@@ -127,30 +128,24 @@ export function FalakHero({
 
       {/* Waktu berikutnya + hitung mundur + dual zona */}
       <div className="mt-5 rounded-xl bg-primary/10 p-4">
-        {kunciBerikut ? (
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-            <div>
-              <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                Menuju waktu berikutnya
-              </p>
-              <p className="mt-1 text-2xl font-semibold text-primary-text">
-                {NAMA_SHALAT[kunciBerikut]}
-              </p>
-            </div>
-            <div className="text-right">
-              <p className="font-mono text-xl font-semibold text-foreground tabular-nums">
-                {countdown}
-              </p>
-              <p className="mt-0.5 text-sm text-muted-foreground tabular-nums">
-                {jamWsBerikutnya} WIB · {jamWisBerikutnya} WIS
-              </p>
-            </div>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <div>
+            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+              Menuju waktu berikutnya
+            </p>
+            <p className="mt-1 text-2xl font-semibold text-primary-text">
+              {NAMA_SHALAT[kunciBerikut!]}
+            </p>
           </div>
-        ) : (
-          <p className="text-sm text-muted-foreground">
-            Seluruh waktu shalat hari ini telah lewat — berikutannya Subuh besok.
-          </p>
-        )}
+          <div className="text-right">
+            <p className="font-mono text-xl font-semibold text-foreground tabular-nums">
+              {countdown}
+            </p>
+            <p className="mt-0.5 text-sm text-muted-foreground tabular-nums">
+              {jamWsBerikutnya} WIB · {jamWisBerikutnya} WIS
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Tanggal hari ini (Masehi + Hijriah) */}
