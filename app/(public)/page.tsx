@@ -1,6 +1,7 @@
 // app/(public)/page.tsx
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { Suspense } from 'react'
+import { ArrowUpRight, FileCheck, Newspaper, Send } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from '@/components/ui/button'
 import { PrayerTimeBar } from '@/components/widgets/prayer-time-bar'
@@ -15,21 +16,94 @@ const publicServices = [
     href: '/verifikasi',
     title: 'Verifikasi Surat',
     description: 'Masukkan kode pada QR di lembar surat untuk melihat nomor, perihal, pengirim, dan status surat.',
+    icon: FileCheck,
   },
   {
     href: '/artikel',
     title: 'Artikel',
     description: 'Tulisan dan pengumuman dari LIM yang sudah dipublikasikan.',
+    icon: Newspaper,
   },
   {
     href: '/permohonan-guru-bantu',
     title: 'Permohonan guru bantu',
     description: 'Formulir bagi lembaga pendidikan yang ingin mengajukan guru bantu Wajib Khidmah.',
+    icon: Send,
   },
 ] as const
 
-export default async function HomePage() {
+async function LatestArticles() {
   const articles = await listPublishedArticles(3)
+
+  if (articles.length === 0) {
+    return null
+  }
+
+  return (
+    <SectionReveal
+      aria-labelledby="artikel-title"
+      className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-32"
+    >
+      <SectionRevealItem className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h2 id="artikel-title" className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl">
+          Artikel terbaru
+        </h2>
+        <Link
+          href="/artikel"
+          className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        >
+          Semua artikel
+          <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Link>
+      </SectionRevealItem>
+      <SectionRevealItem className="mt-6 sm:mt-8">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {articles.map((article) => {
+            const tanggal = new Date(article.publishedAt ?? article.createdAt)
+            return (
+              <li key={article.id} className="flex h-full flex-col">
+                <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-[transform,box-shadow,border-color,opacity] duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_40px_-24px_oklch(0.553_0.195_38.402/0.45)] motion-reduce:hover:translate-y-0">
+                  <time dateTime={tanggal.toISOString()} className="text-sm font-medium tracking-wide text-primary-text uppercase">
+                    {tanggal.toLocaleDateString('id-ID', { dateStyle: 'long' })}
+                  </time>
+                  <h3 className="mt-3 flex-1 text-lg leading-snug font-semibold text-balance">
+                    <Link
+                      href={`/artikel/${article.slug}`}
+                      className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring/50 group-hover:text-primary-text"
+                    >
+                      {article.title}
+                    </Link>
+                  </h3>
+                  {article.excerpt && (
+                    <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{article.excerpt}</p>
+                  )}
+                </article>
+              </li>
+            )
+          })}
+        </ul>
+      </SectionRevealItem>
+    </SectionReveal>
+  )
+}
+
+function LatestArticlesSkeleton() {
+  return (
+    <div aria-hidden className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-32">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <div key={i} className="space-y-3 rounded-2xl border border-border p-6">
+            <div className="h-3 w-24 animate-pulse rounded bg-muted" />
+            <div className="h-5 w-11/12 animate-pulse rounded bg-muted" />
+            <div className="h-4 w-full animate-pulse rounded bg-muted" />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default function HomePage() {
   return (
     <>
       {/* Hero — latar oranye lembut dari dua sudut, jadwal shalat sebagai isi utama di kanan */}
@@ -112,7 +186,7 @@ export default async function HomePage() {
               >
                 <div className="flex items-start gap-3">
                   <span className="flex shrink-0 size-7 items-center justify-center rounded-full bg-muted text-muted-foreground transition-[transform,background-color,color] duration-300 group-hover:scale-105 group-hover:bg-primary/15 group-hover:text-primary-text motion-reduce:group-hover:scale-100">
-                    <ArrowUpRight aria-hidden className="size-4 rotate-90" />
+                    <service.icon aria-hidden className="size-4" />
                   </span>
                   <h3 className="text-lg font-semibold text-foreground transition-colors duration-300 group-hover:text-primary-text">
                     {service.title}
@@ -132,52 +206,9 @@ export default async function HomePage() {
         </SectionRevealItem>
       </SectionReveal>
 
-        {articles.length > 0 && (
-          <SectionReveal
-            aria-labelledby="artikel-title"
-            className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-32"
-          >
-            <SectionRevealItem className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <h2 id="artikel-title" className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl">
-                Artikel terbaru
-              </h2>
-              <Link
-                href="/artikel"
-                className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-              >
-                Semua artikel
-                <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
-            </SectionRevealItem>
-            <SectionRevealItem className="mt-6 sm:mt-8">
-              <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {articles.map((article) => {
-                  const tanggal = new Date(article.publishedAt ?? article.createdAt)
-                  return (
-                    <li key={article.id} className="flex h-full flex-col">
-                      <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-[transform,box-shadow,border-color,opacity] duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_40px_-24px_oklch(0.553_0.195_38.402/0.45)] motion-reduce:hover:translate-y-0">
-                        <time dateTime={tanggal.toISOString()} className="text-sm font-medium tracking-wide text-primary-text uppercase">
-                          {tanggal.toLocaleDateString('id-ID', { dateStyle: 'long' })}
-                        </time>
-                        <h3 className="mt-3 flex-1 text-lg leading-snug font-semibold text-balance">
-                          <Link
-                            href={`/artikel/${article.slug}`}
-                            className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring/50 group-hover:text-primary-text"
-                          >
-                            {article.title}
-                          </Link>
-                        </h3>
-                        {article.excerpt && (
-                          <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{article.excerpt}</p>
-                        )}
-                      </article>
-                    </li>
-                  )
-                })}
-              </ul>
-            </SectionRevealItem>
-          </SectionReveal>
-        )}
+      <Suspense fallback={<LatestArticlesSkeleton />}>
+        <LatestArticles />
+      </Suspense>
     </>
   )
 }

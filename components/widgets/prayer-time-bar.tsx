@@ -323,9 +323,8 @@ export function JadwalShalatWidget({
           className,
         )}
       >
-        {/* Kepala oranye: lokasi, mode, jam berjalan */}
-        {/* Kepala primary (--primary), teks putih untuk kontras pada latar primary. */}
-        <div className="relative bg-linear-to-br from-primary to-primary/90 px-5 pt-5 pb-6 text-center text-white sm:px-6">
+        {/* Kepala oranye solid: lokasi, mode, jam berjalan */}
+        <div className="relative bg-primary px-5 pt-5 pb-6 text-center text-white sm:px-6">
           <div className="flex items-start justify-between gap-2">
             <div className="flex shrink-0 items-center gap-0.5">
               {bukanDefault && (
@@ -434,17 +433,22 @@ export function JadwalShalatWidget({
                 </p>
               )}
               <ul className="space-y-0.5">
-                {baris.map((item) => {
-                  const giliran = item.kunci !== undefined && item.kunci === berikutnya
-                  return (
+                {(() => {
+                  const aktifIndex = baris.findIndex(b => b.kunci !== undefined && b.kunci === berikutnya)
+                  return baris.map((item, index) => {
+                    const giliran = item.kunci !== undefined && item.kunci === berikutnya
+                    const lewat = aktifIndex !== -1 && index < aktifIndex
+                    return (
                     <li
                       key={item.nama}
                       aria-current={giliran ? 'time' : undefined}
                       className={cn(
                         'flex items-center justify-between rounded-lg px-4 py-2 text-sm transition-colors',
                         giliran
-                          ? 'bg-primary font-semibold text-primary-foreground shadow-sm'
-                          : 'border-b border-primary/15 text-foreground last:border-b-0',
+                          ? 'bg-primary/10 font-semibold text-foreground'
+                          : lewat
+                            ? 'opacity-60 border-b border-primary/15 text-foreground last:border-b-0'
+                            : 'border-b border-primary/15 text-foreground last:border-b-0',
                       )}
                     >
                       <span className={cn(!giliran && item.kunci === undefined && 'text-muted-foreground')}>
@@ -452,8 +456,9 @@ export function JadwalShalatWidget({
                       </span>
                       <span className="tabular-nums">{item.jam}</span>
                     </li>
-                  )
-                })}
+                    )
+                  })
+                })()}
               </ul>
               <p className="mt-3 px-4 text-sm text-muted-foreground">
                 {d.mode === 'istiwa'
