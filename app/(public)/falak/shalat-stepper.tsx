@@ -62,7 +62,7 @@ export function ShalatStepper({
   return (
     <section className="flex flex-col gap-4">
       {/* Mobile: timeline vertikal di kiri, titik sejajar tiap baris */}
-      <div className="lg:hidden rounded-2xl border border-border/60 bg-card p-2">
+      <div className="lg:hidden rounded-2xl border border-border/60 bg-card p-1">
         <div className="relative flex flex-col gap-1.5">
           <div className="absolute left-2.5 top-0 bottom-0 w-[1px] border-l border-border" />
           {URUTAN_TAMPIL.map((kunci, i) => {

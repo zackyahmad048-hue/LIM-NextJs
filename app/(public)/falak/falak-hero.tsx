@@ -85,7 +85,7 @@ export function FalakHero({
   const countdown = formatCountdown(sisa);
 
   return (
-    <section aria-label="Ringkasan waktu shalat hari ini" className="mb-6 rounded-2xl border border-border/60 bg-card p-5 sm:p-6">
+    <section aria-label="Ringkasan waktu shalat hari ini" className="mb-6 rounded-2xl border border-border/60 bg-card p-4 sm:p-5">
       {/* Toggle Standar / Istiwa' */}
       <div className="mb-4 flex w-full rounded-md bg-muted p-0.5 sm:w-auto" role="group" aria-label="Standar waktu">
         {MODE_OPTIONS.map((pilihan) => (
@@ -125,7 +125,7 @@ export function FalakHero({
       </div>
 
       {/* Waktu berikutnya + hitung mundur + progress bar tipis */}
-      <div className="mt-5 rounded-xl bg-primary/10 p-4">
+      <div className="mt-5 rounded-xl bg-primary/10 p-3">
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
             <div>
