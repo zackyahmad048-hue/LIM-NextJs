@@ -14,8 +14,6 @@ import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { authClient } from '@/lib/auth-client'
-import { motion } from 'motion/react'
-import { enterVariants } from '@/components/motion/motion-tokens'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -56,7 +54,7 @@ export default function LoginPage() {
   }
 
   return (
-    <motion.div initial="hidden" animate="show" variants={enterVariants} className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-muted px-4 py-6 sm:px-6 sm:py-4">
+    <div className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-muted px-4 py-6 sm:px-6 sm:py-4">
       <Link
         href="/"
         aria-label="Kembali ke beranda"
@@ -65,7 +63,7 @@ export default function LoginPage() {
         <ArrowLeft aria-hidden="true" className="h-5 w-5" />
       </Link>
 
-      <div className="relative z-10 w-full max-w-[420px]">
+      <div className="relative z-10 w-full max-w-[420px] motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
         <Card className="rounded-xl border border-border bg-card shadow-sm">
           <CardHeader className="space-y-4 text-center">
             <div className="flex justify-center">
@@ -202,6 +200,6 @@ export default function LoginPage() {
           </p>
         </Card>
       </div>
-    </motion.div>
+    </div>
   )
 }
