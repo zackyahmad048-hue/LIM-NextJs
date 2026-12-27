@@ -101,7 +101,7 @@ export function PublicNavbar() {
                     <motion.span
                       layoutId="public-nav-active"
                       aria-hidden
-                      className="absolute inset-0 rounded-full bg-primary/10 ring-1 ring-primary/15"
+                      className="absolute inset-0 rounded-full border border-border bg-primary/10 ring-1 ring-primary/15"
                       transition={enterTransition(MOTION.staggerChildren)}
                     />
                   )}
