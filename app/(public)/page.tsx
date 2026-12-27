@@ -42,7 +42,7 @@ async function LatestArticles() {
   return (
     <SectionReveal
       aria-labelledby="artikel-title"
-      className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-6 lg:px-8 lg:py-32"
+      className="mx-auto w-full max-w-4xl px-5 py-20 sm:px-6 lg:px-8 lg:py-32"
     >
       <SectionRevealItem className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
         <h2 id="artikel-title" className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl">
@@ -89,7 +89,7 @@ async function LatestArticles() {
 
 function LatestArticlesSkeleton() {
   return (
-    <div aria-hidden className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-6 lg:px-8 lg:py-32">
+    <div aria-hidden className="mx-auto w-full max-w-4xl px-5 py-20 sm:px-6 lg:px-8 lg:py-32">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className="space-y-3 rounded-2xl border border-border p-6">
@@ -106,22 +106,17 @@ function LatestArticlesSkeleton() {
 export default function HomePage() {
   return (
     <>
-      {/* Hero — latar oranye lembut dari dua sudut, jadwal shalat sebagai isi utama di kanan */}
-      <div className="relative -mt-24 overflow-hidden sm:-mt-28">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_100%_0%,oklch(0.705_0.213_47.604/0.12),transparent_62%),radial-gradient(ellipse_55%_60%_at_0%_100%,oklch(0.705_0.213_47.604/0.10),transparent_60%)] dark:bg-[radial-gradient(ellipse_70%_75%_at_100%_0%,oklch(0.705_0.213_47.604/0.06),transparent_62%),radial-gradient(ellipse_55%_60%_at_0%_100%,oklch(0.705_0.213_47.604/0.05),transparent_60%)] hero-bg"
-        />
-        <SectionReveal
-          trigger="load"
-          aria-labelledby="hero-title"
-          className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pt-36 pb-20 sm:px-6 sm:pt-44 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:gap-16 lg:px-8 lg:pt-52 lg:pb-32"
-        >
+      {/* Hero — judul + deskripsi + CTA, jadwal shalat di bawah */}
+      <SectionReveal
+        trigger="load"
+        aria-labelledby="hero-title"
+        className="relative mx-auto max-w-4xl items-center gap-8 px-5 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-20 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:gap-12 lg:px-8"
+      >
           <div className="min-w-0">
             <SectionRevealItem>
               <h1
                 id="hero-title"
-                className="text-[2rem] leading-[1.15] sm:text-[clamp(2.5rem,6.5vw,4.5rem)] sm:leading-[1.05] font-semibold tracking-tight text-balance"
+                className="text-2xl leading-[1.15] font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl"
               >
                 <span className="block text-foreground/75">Portal Resmi</span>
                 <span className="block text-primary-text">Lembaga Ittihadul Muballighin</span>
@@ -133,40 +128,55 @@ export default function HomePage() {
                 Pondok Pesantren Lirboyo.
               </p>
             </SectionRevealItem>
-            <SectionRevealItem>
-              <div className="mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
-                <Link
-                  href="/falak"
-                  className={cn(buttonVariants({ size: 'lg' }), 'h-12 rounded-full px-8')}
-                >
-                  Lihat Jadwal Shalat
-                </Link>
-                <Link
-                  href="/verifikasi"
-                  className={cn(
-                    buttonVariants({ variant: 'outline', size: 'lg' }),
-                    'h-12 rounded-full border-primary/40 px-7 text-primary-text hover:bg-primary/5 hover:text-primary-text',
-                  )}
-                >
-                  Periksa Surat
-                </Link>
-              </div>
+            {/* CTA hanya di desktop, mobile pakai tombol di bawah hero */}
+            <SectionRevealItem className="hidden sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <Link
+                href="/falak"
+                className={cn(buttonVariants({ size: 'lg' }), 'h-12 rounded-full px-8')}
+              >
+                Lihat Jadwal Shalat
+              </Link>
+              <Link
+                href="/verifikasi"
+                className={cn(
+                  buttonVariants({ variant: 'outline', size: 'lg' }),
+                  'h-12 rounded-full border-primary/40 px-7 text-primary-text hover:bg-primary/5 hover:text-primary-text',
+                )}
+              >
+                Periksa Surat
+              </Link>
             </SectionRevealItem>
           </div>
-          <SectionRevealItem className="flex w-full lg:justify-end">
-            <div className="w-full lg:max-w-sm">
+          <SectionRevealItem className="order-2 lg:order-1">
+            <div className="hidden lg:block lg:w-full lg:max-w-sm">
               <PrayerTimeBar varian="hero" />
             </div>
           </SectionRevealItem>
         </SectionReveal>
-        {/* Pemisah halus ke section berikutnya (tanpa animasi, tidak mempengaruhi LCP/CLS) */}
-        <div className="absolute bottom-0 left-0 w-full h-4 bg-gradient-to-t from-background/90 to-transparent pointer-events-none" aria-hidden />
-      </div>
+
+        {/* CTA tambahan di mobile */}
+        <div className="mt-8 flex flex-col gap-3 px-5 sm:hidden">
+          <Link
+            href="/falak"
+            className={cn(buttonVariants({ size: 'lg' }), 'w-full h-12 rounded-full px-8')}
+          >
+            Lihat Jadwal Shalat
+          </Link>
+          <Link
+            href="/verifikasi"
+            className={cn(
+              buttonVariants({ variant: 'outline', size: 'lg' }),
+              'w-full h-12 rounded-full border-primary/40 px-7 text-primary-text hover:bg-primary/5 hover:text-primary-text',
+            )}
+          >
+            Periksa Surat
+          </Link>
+        </div>
 
       {/* Layanan publik */}
       <SectionReveal
         aria-labelledby="akses-cepat-title"
-        className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-6 lg:px-8 lg:py-28"
+        className="mx-auto w-full max-w-4xl px-5 py-20 sm:px-6 lg:px-8 lg:py-28"
       >
         <SectionRevealItem className="w-full">
           <h2
@@ -177,12 +187,12 @@ export default function HomePage() {
           </h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground sm:mt-4 sm:text-lg">Tidak perlu akun untuk layanan berikut.</p>
         </SectionRevealItem>
-        <ul className="mt-14 grid gap-5 sm:grid-cols-3 lg:mt-20">
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:mt-20">
           {publicServices.map((service) => (
             <SectionRevealItem as="li" key={service.href}>
               <Link
                 href={service.href}
-                className="group flex h-full flex-col rounded-2xl border border-border bg-card px-6 py-6 outline-none transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/30 group-hover:shadow-[0_20px_44px_-26px_var(--primary)/0.45] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
+                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-4 outline-none transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/30 group-hover:shadow-[0_20px_44px_-26px_var(--primary)/0.45] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
               >
                 <div className="flex items-start gap-3">
                   <span className="flex shrink-0 size-7 items-center justify-center rounded-full bg-muted text-muted-foreground transition-[transform,background-color,color] duration-300 group-hover:scale-105 group-hover:bg-primary/15 group-hover:text-primary-text motion-reduce:group-hover:scale-100">
