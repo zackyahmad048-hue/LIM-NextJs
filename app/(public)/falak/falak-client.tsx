@@ -30,6 +30,7 @@ import {
   type JadwalLengkap,
   type LokasiFalak,
 } from "@/lib/digital-falak";
+import { FalakHero } from "./falak-hero";
 
 type ModeWaktu = "standar" | "istiwa";
 
@@ -276,6 +277,10 @@ export function FalakClient() {
               </p>
             )}
           </div>
+
+          {!(error && !jadwal) && (
+            <FalakHero jadwal={jadwal} hariIni={hariIni} loading={loading} />
+          )}
 
           {error && !loading && (
             <div className="mb-6 flex items-center gap-3 rounded-md border border-destructive/20 bg-destructive/5 p-4">
