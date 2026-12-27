@@ -459,7 +459,7 @@ export function FalakClient() {
                       <div
                         key={nama}
                         className={cn(
-                          "px-1 py-1 text-center text-[10px] font-medium",
+                          "px-1 py-1 text-center text-sm font-medium",
                           i === HARI_JUMAT ? "text-foreground" : "text-muted-foreground",
                         )}
                       >
@@ -475,7 +475,7 @@ export function FalakClient() {
                         <>
                           <span
                             className={cn(
-                              "absolute left-1 top-1 text-[10px] leading-none",
+                              "absolute left-1 top-1 text-[9px] leading-none",
                               adalahHariIni
                                 ? "text-primary-foreground/90"
                                 : dipilih
@@ -495,7 +495,7 @@ export function FalakClient() {
                           </span>
                           <span
                             className={cn(
-                              "mt-0.5 text-[10px] leading-none uppercase px-0.5",
+                              "mt-0.5 text-[9px] leading-none uppercase px-0.5",
                               adalahHariIni
                                 ? "text-primary-foreground/90"
                                 : dipilih
