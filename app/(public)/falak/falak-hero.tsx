@@ -5,7 +5,7 @@
 
 import { useEffect, useState } from "react";
 import { jamKini, type JadwalLengkap } from "@/lib/digital-falak";
-import { type WaktuShalat } from "@/modules/falak/domain/digital-falak";
+import { keMenit, type WaktuShalat } from "@/modules/falak/domain/digital-falak";
 import { type KunciShalat } from "@/modules/falak/domain/posisi-matahari";
 import { cn } from "@/lib/utils";
 import { hitungBerikutnya } from "@/app/(public)/falak/hitung-berikutnya";
@@ -84,6 +84,11 @@ export function FalakHero({
   const jamWisBerikutnya = jadwal.wis[kunciBerikut as keyof WaktuShalat];
   const countdown = formatCountdown(sisa);
 
+  // Setelah Isya, "berikutnya" adalah Subuh hari berikutnya.
+  const setelahIsya = detikSekarang >= keMenit(waktu.isya) * 60;
+  const labelBerikutnya =
+    kunciBerikut === "subuh" && setelahIsya ? "Subuh besok" : NAMA_SHALAT[kunciBerikut];
+
   return (
     <section aria-label="Ringkasan waktu shalat hari ini" className="mb-6 rounded-2xl border border-border/60 bg-card p-5 sm:p-6">
       {/* Toggle Standar / Istiwa' */}
@@ -133,22 +138,29 @@ export function FalakHero({
                 Menuju waktu berikutnya
               </p>
               <p className="mt-0.5 text-2xl font-semibold text-primary-text">
-                {NAMA_SHALAT[kunciBerikut!]}
+                {labelBerikutnya}
               </p>
             </div>
             <p className="font-mono text-xl font-semibold text-foreground tabular-nums whitespace-nowrap">
               {countdown}
             </p>
           </div>
-          <div className="w-full h-1.5 rounded-full bg-primary/20">
+          <p className="text-sm text-muted-foreground uppercase text-right leading-none whitespace-nowrap">
+            {jamWsBerikutnya} WIB · {jamWisBerikutnya} WIS
+          </p>
+          <div
+            className="w-full h-2 rounded-full bg-primary/20 overflow-hidden"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(progress * 100)}
+            aria-label="Progress menuju waktu shalat berikutnya"
+          >
             <div
               className="h-full bg-primary rounded-full origin-left"
               style={{ transform: `scaleX(${progress})`, transformOrigin: "0%" }}
             />
           </div>
-          <p className="text-sm text-muted-foreground uppercase text-right leading-none whitespace-nowrap">
-            {jamWsBerikutnya} WIB · {jamWisBerikutnya} WIS
-          </p>
         </div>
       </div>
     </section>
