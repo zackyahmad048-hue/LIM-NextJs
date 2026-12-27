@@ -10,7 +10,6 @@ import {
   waktuShalatBerikutnya,
   type KunciShalat,
 } from "@/modules/falak/domain/posisi-matahari";
-import { keHijri } from "@/modules/falak/application/kalender-tanggal";
 
 const NAMA_SHALAT: Record<KunciShalat, string> = {
   subuh: "Subuh",
@@ -30,11 +29,9 @@ function formatCountdown(detik: number): string {
 
 export function FalakHero({
   jadwal,
-  hariIni,
   loading,
 }: {
   jadwal: JadwalLengkap | null;
-  hariIni: Date | null;
   loading: boolean;
 }) {
   // null di render pertama agar markup server === klien (hidrasi Next.js 16).
@@ -49,7 +46,7 @@ export function FalakHero({
     return () => clearInterval(id);
   }, []);
 
-  if (loading || !jadwal || !now || !hariIni) {
+  if (loading || !jadwal || !now) {
     return (
       <div
         className="mb-6 rounded-2xl border border-border bg-card p-5 sm:p-6"
@@ -94,17 +91,6 @@ export function FalakHero({
     countdown = formatCountdown(detik);
   }
 
-  const hijri = keHijri(hariIni);
-  const tanggalMasehi = hariIni.toLocaleDateString("id-ID", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-  const tanggalHijri = hijri
-    ? `${hijri.hari} ${hijri.namaBulan} ${hijri.tahun} H`
-    : null;
-
   return (
     <section
       aria-label="Ringkasan waktu shalat hari ini"
@@ -147,12 +133,6 @@ export function FalakHero({
           </div>
         </div>
       </div>
-
-      {/* Tanggal hari ini (Masehi + Hijriah) */}
-      <p className="mt-4 text-sm text-muted-foreground">
-        {tanggalMasehi}
-        {tanggalHijri && <> · {tanggalHijri}</>}
-      </p>
     </section>
   );
 }

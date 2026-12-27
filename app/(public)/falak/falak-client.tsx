@@ -279,7 +279,7 @@ export function FalakClient() {
           </div>
 
           {!(error && !jadwal) && (
-            <FalakHero jadwal={jadwal} hariIni={hariIni} loading={loading} />
+            <FalakHero jadwal={jadwal} loading={loading} />
           )}
 
           {error && !loading && (
