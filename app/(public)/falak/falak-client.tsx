@@ -30,6 +30,7 @@ import {
   type JadwalLengkap,
   type LokasiFalak,
 } from "@/lib/digital-falak";
+import { FalakHero } from "./falak-hero";
 
 type ModeWaktu = "standar" | "istiwa";
 
@@ -220,11 +221,11 @@ export function FalakClient() {
     <div className="relative overflow-hidden">
       <div className="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-4xl">
-          <div className="mb-8 text-center">
+          <div className="mb-8 text-left">
             <h1 className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
               Jadwal Shalat Harian
             </h1>
-            <div className="mt-4 flex flex-col items-center justify-center gap-2 text-muted-foreground sm:flex-row">
+            <div className="mt-4 flex flex-col items-start gap-2 text-muted-foreground sm:flex-row">
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4" />
                 <span className="text-sm font-medium">{location.name}</span>
@@ -276,6 +277,10 @@ export function FalakClient() {
               </p>
             )}
           </div>
+
+          {!(error && !jadwal) && (
+            <FalakHero jadwal={jadwal} hariIni={hariIni} loading={loading} />
+          )}
 
           {error && !loading && (
             <div className="mb-6 flex items-center gap-3 rounded-md border border-destructive/20 bg-destructive/5 p-4">
@@ -431,7 +436,7 @@ export function FalakClient() {
                         <>
                           <span className={cn(
                             "absolute left-1 top-1 text-sm leading-none",
-                            dipilih ? "text-primary-foreground/80" : "text-muted-foreground",
+                            dipilih ? "text-primary-foreground/80" : "text-foreground",
                           )}>
                             {sel.hijri}
                           </span>
@@ -443,7 +448,7 @@ export function FalakClient() {
                           </span>
                           <span className={cn(
                             "mt-1 max-w-full truncate px-0.5 text-sm leading-none uppercase",
-                            dipilih ? "text-primary-foreground/85" : "text-muted-foreground",
+                            dipilih ? "text-primary-foreground/85" : "text-foreground",
                           )}>
                             {sel.pasaran}
                           </span>
