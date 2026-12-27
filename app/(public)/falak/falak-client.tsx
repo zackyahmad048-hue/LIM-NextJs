@@ -346,28 +346,6 @@ export function FalakClient() {
                 >
                   <ChevronRight className="size-4" />
                 </Button>
-                <div
-                  className="ml-auto flex w-full rounded-md bg-muted p-0.5 sm:w-auto"
-                  role="group"
-                  aria-label="Standar waktu"
-                >
-                  {(["standar", "istiwa"] as const).map((pilihan) => (
-                    <button
-                      key={pilihan}
-                      type="button"
-                      onClick={() => setMode(pilihan)}
-                      aria-pressed={mode === pilihan}
-                      className={cn(
-                        "flex-1 min-h-11 rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:flex-none sm:min-h-0 sm:py-1.5",
-                        mode === pilihan
-                          ? "bg-card text-foreground shadow-sm"
-                          : "text-muted-foreground",
-                      )}
-                    >
-                      {pilihan === "standar" ? "Standar" : "Istiwa'"}
-                    </button>
-                  ))}
-                </div>
               </div>
 
               <AnimatePresence mode="wait" initial={false}>
