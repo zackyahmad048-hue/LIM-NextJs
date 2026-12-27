@@ -297,9 +297,11 @@ export function FalakClient() {
             )}
           </div>
 
-          {!(error && !jadwal) && (
-            <FalakHero jadwal={jadwal} loading={loading} />
-          )}
+          <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_360px] lg:gap-8">
+            <div className="flex flex-col gap-6">
+              {!(error && !jadwal) && (
+                <FalakHero jadwal={jadwal} loading={loading} />
+              )}
 
           {error && !loading && (
             <div className="mb-6 flex items-center gap-3 rounded-md border border-destructive/20 bg-destructive/5 p-4">
@@ -387,10 +389,11 @@ export function FalakClient() {
               ))}
             </ul>
           )}
-
+          </div>
+          <div className="flex flex-col gap-6">
           {/* Kalender bulan: angka Masehi besar, Hijri kecil, pasaran Jawa */}
           {infoBulan && (
-            <section className="mt-6" aria-label="Kalender jadwal shalat sebulan">
+            <section aria-label="Kalender jadwal shalat sebulan">
               <div className="mb-4 flex flex-wrap items-center gap-2">
                 <Button
                   type="button"
@@ -549,6 +552,8 @@ export function FalakClient() {
             </section>
           )}
         </div>
+      </div>
+    </div>
       </div>
     </div>
   );
