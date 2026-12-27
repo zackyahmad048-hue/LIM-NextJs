@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { jamKini, type JadwalLengkap } from "@/lib/digital-falak";
 import { keMenit } from "@/modules/falak/domain/digital-falak";
+import { cn } from "@/lib/utils";
 import {
   waktuShalatBerikutnya,
   type KunciShalat,
@@ -42,9 +43,13 @@ function formatCountdown(detik: number): string {
 export function FalakHero({
   jadwal,
   loading,
+  mode,
+  setMode,
 }: {
   jadwal: JadwalLengkap | null;
   loading: boolean;
+  mode: "standar" | "istiwa";
+  setMode: (m: "standar" | "istiwa") => void;
 }) {
   const reduced = useReducedMotion();
   // null di render pertama agar markup server === klien (hidrasi Next.js 16).
@@ -71,6 +76,9 @@ export function FalakHero({
     );
   }
 
+  // Mode istiwa' memakai jadwal.wis; bila ada nilai kosong (mis. Terbit),
+  // tampilkan kosong, jangan mengarang.
+  const waktu = mode === "istiwa" ? jadwal.wis : jadwal.ws;
   const jamWib = jamKini(now);
   const jamIstiwa = jamKini(now, jadwal.selisih);
 
@@ -79,27 +87,27 @@ export function FalakHero({
     return ch * 3600 + cm * 60 + cs;
   })();
 
-  let kunciBerikut: KunciShalat | null = waktuShalatBerikutnya(jadwal.ws, keMenit(jamWib));
+  let kunciBerikut: KunciShalat | null = waktuShalatBerikutnya(waktu, keMenit(jamWib));
   let jamWsBerikutnya: string | null = null;
   let jamWisBerikutnya: string | null = null;
   let countdown: string | null = null;
 
-  // Progress bar: proporsi waktu antara shalat sebelumnya dan berikutnya.
-  let prevMenit = 0;
-  let nextMenit = 0;
+  // Progress bar: proporsi waktu antara shalat sebelumnya dan berikutnya (semua dalam detik).
+  let prevDetik = 0;
+  let nextDetik = 0;
 
   if (kunciBerikut) {
     jamWsBerikutnya = jadwal.ws[kunciBerikut];
     jamWisBerikutnya = jadwal.wis[kunciBerikut];
-    nextMenit = keMenit(jamWsBerikutnya) * 60;
-    prevMenit = keMenit(jadwal.ws[PREV_SHALAT[kunciBerikut]]) * 60;
+    nextDetik = keMenit(jamWsBerikutnya!) * 60;
+    prevDetik = keMenit(jadwal.ws[PREV_SHALAT[kunciBerikut]]) * 60;
   } else {
     // Setelah Isya: hitung mundur ke Subuh besok.
     kunciBerikut = "subuh";
     jamWsBerikutnya = jadwal.ws.subuh;
     jamWisBerikutnya = jadwal.wis.subuh;
-    nextMenit = keMenit(jadwal.ws.subuh) * 60 + 86400;
-    prevMenit = keMenit(jadwal.ws.isya) * 60;
+    nextDetik = keMenit(jadwal.ws.subuh) * 60 + 86400;
+    prevDetik = keMenit(jadwal.ws.isya) * 60;
   }
 
   const detikBerikut = keMenit(jamWsBerikutnya!) * 60;
@@ -109,24 +117,46 @@ export function FalakHero({
 
   const progress = reduced
     ? 1
-    : Math.min(1, Math.max(0, (detikSekarang / 60 - prevMenit) / (nextMenit - prevMenit)));
+    : Math.min(1, Math.max(0, (detikSekarang - prevDetik) / (nextDetik - prevDetik)));
 
   return (
     <section aria-label="Ringkasan waktu shalat hari ini" className="mb-6 rounded-2xl border border-border/60 bg-card p-5 sm:p-6">
-      {/* Jam berjalan: WIB besar + Jam Istiwa' kecil di samping */}
+      {/* Toggle Standar / Istiwa' */}
+      <div className="mb-4 flex w-full rounded-md bg-muted p-0.5 sm:w-auto" role="group" aria-label="Standar waktu">
+        {["standar", "istiwa"].map((pilihan) => (
+          <button
+            key={pilihan}
+            type="button"
+            onClick={() => setMode(pilihan)}
+            aria-pressed={mode === pilihan}
+            className={cn(
+              "flex-1 min-h-11 rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:flex-none sm:min-h-0 sm:py-1.5",
+              mode === pilihan
+                ? "bg-card text-foreground shadow-sm"
+                : "text-muted-foreground",
+            )}
+          >
+            {pilihan === "standar" ? "Standar" : "Istiwa'"}
+          </button>
+        ))}
+      </div>
+
+      {/* Jam berjalan: jam utama besar + jam lain kecil di samping */}
       <div className="flex items-baseline justify-between gap-x-4 gap-y-2">
         <div className="flex items-baseline gap-1">
           <span className="text-4xl font-semibold tracking-tight text-foreground tabular-nums sm:text-5xl">
-            {jamWib}
+            {mode === "istiwa" ? jamIstiwa : jamWib}
           </span>
-          <span className="text-xs font-medium text-muted-foreground">WIB</span>
+          <span className="text-sm font-medium text-muted-foreground">
+            {mode === "istiwa" ? "WIS" : "WIB"}
+          </span>
         </div>
         <div className="flex flex-col items-end justify-end">
-          <span className="text-sm font-medium text-muted-foreground tabular-nums">
-            {jamIstiwa}
+          <span className="text-sm font-medium text-muted-foreground tabular-nums whitespace-nowrap">
+            {mode === "istiwa" ? jamWib : jamIstiwa}
           </span>
-          <span className="text-[10px] text-muted-foreground uppercase leading-none">
-            Istiwa&apos;
+          <span className="text-xs font-medium text-muted-foreground uppercase leading-none">
+            {mode === "istiwa" ? "WIB" : "WIS"}
           </span>
         </div>
       </div>
@@ -136,24 +166,24 @@ export function FalakHero({
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+              <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
                 Menuju waktu berikutnya
               </p>
-              <p className="mt-0.5 text-sm font-semibold text-foreground">
+              <p className="mt-0.5 text-2xl font-semibold text-primary-text">
                 {NAMA_SHALAT[kunciBerikut!]}
               </p>
             </div>
-            <p className="font-mono text-sm font-semibold text-foreground tabular-nums">
+            <p className="font-mono text-xl font-semibold text-foreground tabular-nums whitespace-nowrap">
               {countdown}
             </p>
           </div>
-          <div className="w-full h-1.5 rounded-full bg-primary/15">
+          <div className="w-full h-1.5 rounded-full bg-primary/20">
             <div
               className="h-full bg-primary rounded-full origin-left"
               style={{ transform: `scaleX(${progress})`, transformOrigin: "0%" }}
             />
           </div>
-          <p className="text-[10px] text-muted-foreground uppercase text-right leading-none">
+          <p className="text-sm text-muted-foreground uppercase text-right leading-none whitespace-nowrap">
             {jamWsBerikutnya} WIB · {jamWisBerikutnya} WIS
           </p>
         </div>

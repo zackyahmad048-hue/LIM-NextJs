@@ -300,7 +300,7 @@ export function FalakClient() {
           <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_360px] lg:gap-8">
             <div className="flex flex-col gap-6">
               {!(error && !jadwal) && (
-                <FalakHero jadwal={jadwal} loading={loading} />
+                <FalakHero jadwal={jadwal} loading={loading} mode={mode} setMode={setMode} />
               )}
 
           {error && !loading && (
