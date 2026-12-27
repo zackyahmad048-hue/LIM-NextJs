@@ -398,7 +398,7 @@ export function FalakClient() {
                           </span>
                           <span
                             className={cn(
-                              "mt-0.5 text-sm leading-none uppercase px-0.5",
+                              "mt-0.5 max-w-full truncate px-0.5 text-sm leading-none uppercase tracking-tight",
                               adalahHariIni
                                 ? "text-primary-foreground/90"
                                 : dipilih
@@ -424,7 +424,7 @@ export function FalakClient() {
                             <span className="text-base font-medium tabular-nums text-muted-foreground/60">
                               {sel.tanggal.getDate()}
                             </span>
-                            <span className="mt-0.5 text-sm leading-none uppercase px-0.5 text-muted-foreground/60">
+                            <span className="mt-0.5 max-w-full truncate px-0.5 text-sm leading-none uppercase tracking-tight text-muted-foreground/60">
                               {sel.pasaran}
                             </span>
                           </div>
