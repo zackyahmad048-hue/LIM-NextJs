@@ -363,7 +363,7 @@ export function FalakClient() {
                         key={nama}
                         className={cn(
                           "py-2 text-center text-sm font-medium",
-                          i === HARI_JUMAT ? "text-success" : "text-muted-foreground",
+                          i === HARI_JUMAT ? "text-success" : i === 0 ? "text-destructive" : "text-muted-foreground",
                         )}
                       >
                         {nama}
@@ -375,6 +375,7 @@ export function FalakClient() {
                       const dipilih = samaHari(sel.tanggal, tanggalDipilih);
                       const adalahHariIni = samaHari(sel.tanggal, hariIni);
                       const hariJumat = sel.tanggal.getDay() === HARI_JUMAT;
+                      const hariAhad = sel.tanggal.getDay() === 0;
                       const isiSel = (
                         <>
                           <span
@@ -382,11 +383,13 @@ export function FalakClient() {
                               "absolute right-1 top-1 text-[0.625rem] leading-none sm:text-sm",
                               hariJumat
                                 ? "text-success"
-                                : adalahHariIni
-                                  ? "text-primary-foreground/90"
-                                  : dipilih
-                                    ? "text-primary-foreground/80"
-                                    : "text-foreground",
+                                : hariAhad
+                                  ? "text-destructive"
+                                  : adalahHariIni
+                                    ? "text-primary-foreground/90"
+                                    : dipilih
+                                      ? "text-primary-foreground/80"
+                                      : "text-foreground",
                             )}
                           >
                             {sel.hijri}
@@ -396,9 +399,11 @@ export function FalakClient() {
                               "text-sm font-semibold tabular-nums sm:text-base",
                               hariJumat
                                 ? "text-success"
-                                : adalahHariIni
-                                  ? "text-primary-foreground"
-                                  : "text-foreground",
+                                : hariAhad
+                                  ? "text-destructive"
+                                  : adalahHariIni
+                                    ? "text-primary-foreground"
+                                    : "text-foreground",
                             )}
                           >
                             {sel.tanggal.getDate()}
@@ -408,11 +413,13 @@ export function FalakClient() {
                               "mt-1 text-[0.625rem] leading-none uppercase tracking-tight sm:text-sm",
                               hariJumat
                                 ? "text-success"
-                                : adalahHariIni
-                                  ? "text-primary-foreground/90"
-                                  : dipilih
-                                    ? "text-primary-foreground/80"
-                                    : "text-foreground",
+                                : hariAhad
+                                  ? "text-destructive"
+                                  : adalahHariIni
+                                    ? "text-primary-foreground/90"
+                                    : dipilih
+                                      ? "text-primary-foreground/80"
+                                      : "text-foreground",
                             )}
                           >
                             {sel.pasaran}
@@ -427,16 +434,16 @@ export function FalakClient() {
                             aria-hidden="true"
                             className={cn(
                               "relative flex flex-col items-center justify-center rounded-none pt-4 pb-2",
-                              hariJumat ? "text-success/60" : "text-muted-foreground/60",
+                              hariJumat ? "text-success/60" : hariAhad ? "text-destructive/60" : "text-muted-foreground/60",
                             )}
                           >
-                            <span className={cn("absolute right-1 top-1 text-[0.625rem] leading-none sm:text-sm", hariJumat ? "text-success/60" : "text-muted-foreground/60")}>
+                            <span className={cn("absolute right-1 top-1 text-[0.625rem] leading-none sm:text-sm", hariJumat ? "text-success/60" : hariAhad ? "text-destructive/60" : "text-muted-foreground/60")}>
                               {sel.hijri}
                             </span>
-                            <span className={cn("text-sm font-semibold tabular-nums sm:text-base", hariJumat ? "text-success/60" : "text-muted-foreground/60")}>
+                            <span className={cn("text-sm font-semibold tabular-nums sm:text-base", hariJumat ? "text-success/60" : hariAhad ? "text-destructive/60" : "text-muted-foreground/60")}>
                               {sel.tanggal.getDate()}
                             </span>
-                            <span className={cn("mt-1 text-[0.625rem] leading-none uppercase tracking-tight sm:text-sm", hariJumat ? "text-success/60" : "text-muted-foreground/60")}>
+                            <span className={cn("mt-1 text-[0.625rem] leading-none uppercase tracking-tight sm:text-sm", hariJumat ? "text-success/60" : hariAhad ? "text-destructive/60" : "text-muted-foreground/60")}>
                               {sel.pasaran}
                             </span>
                           </div>
@@ -453,12 +460,14 @@ export function FalakClient() {
                           className={cn(
                             "relative flex flex-col items-center justify-center rounded-none pt-4 pb-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
                             hariJumat
-                              ? "bg-success/10 text-success"
-                              : adalahHariIni
-                                ? "bg-primary text-primary-foreground"
-                                : dipilih
-                                  ? "ring-2 ring-primary"
-                                  : "hover:bg-muted/50",
+                              ? "text-success"
+                              : hariAhad
+                                ? "text-destructive"
+                                : adalahHariIni
+                                  ? "bg-primary text-primary-foreground"
+                                  : dipilih
+                                    ? "ring-2 ring-primary"
+                                    : "hover:bg-muted/50",
                           )}
                         >
                           {isiSel}
