@@ -56,7 +56,7 @@ export function PublicFooter() {
             <div className="flex items-center gap-3">
               <Image
                 src="/logo_lim.svg"
-                alt=""
+                alt="Logo Lembaga Ittihadul Muballighin"
                 width={36}
                 height={40}
                 unoptimized

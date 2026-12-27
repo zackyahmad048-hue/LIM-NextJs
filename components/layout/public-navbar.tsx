@@ -64,7 +64,7 @@ export function PublicNavbar() {
           >
             <Image
               src="/logo_lim.svg"
-              alt=""
+              alt="Logo Lembaga Ittihadul Muballighin"
               width={40}
               height={44}
               unoptimized
