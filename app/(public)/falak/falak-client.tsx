@@ -439,7 +439,7 @@ export function FalakClient() {
                           aria-current={adalahHariIni ? "date" : undefined}
                           aria-pressed={dipilih}
                           className={cn(
-                            "relative flex flex-col items-center justify-center rounded-xl pt-4 pb-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
+                            "relative flex flex-col items-center justify-center rounded-none pt-4 pb-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
                             adalahHariIni
                               ? "bg-primary text-primary-foreground"
                               : dipilih
