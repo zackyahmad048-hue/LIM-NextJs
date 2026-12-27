@@ -7,16 +7,9 @@ import {
   AlertCircle,
   ChevronLeft,
   ChevronRight,
-  Check,
-  Clock,
   Loader2,
   MapPin,
-  Moon,
   RefreshCw,
-  Star,
-  Sun,
-  Sunrise,
-  Sunset,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -32,12 +25,12 @@ import {
   hapusLokasi,
   bacaJadwalCache,
   simpanJadwalCache,
-  jamKini,
   LOKASI_DEFAULT,
   type JadwalLengkap,
   type LokasiFalak,
 } from "@/lib/digital-falak";
 import { FalakHero } from "./falak-hero";
+import { ShalatStepper } from "./shalat-stepper";
 
 type ModeWaktu = "standar" | "istiwa";
 
@@ -48,18 +41,6 @@ const NAMA_BULAN = [
 const NAMA_HARI = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 const HARI_JUMAT = 5;
 const ANGKA_HIJRI = new Intl.NumberFormat("ar-EG-u-nu-arab");
-
-// Urutan waktu shalat yang ditampilkan (cocokkan daftarShalat di bawah).
-const URUTAN_TAMPIL: string[] = ["subuh", "terbit", "dzuhur", "ashar", "maghrib", "isya"];
-// Ikon kecil per waktu shalat (yang sudah ada di repositori melalui lucide-react).
-const IKON_SHALAT: Record<string, React.ElementType> = {
-  subuh: Moon,
-  terbit: Sunrise,
-  dzuhur: Sun,
-  ashar: Clock,
-  maghrib: Sunset,
-  isya: Star,
-};
 
 function samaHari(a: Date, b: Date | null): boolean {
   return !!b &&
@@ -165,21 +146,6 @@ export function FalakClient() {
 
   const hijriDipilih = tanggalDipilih ? keHijri(tanggalDipilih) : null;
   const jawaDipilih = tanggalDipilih ? keJawa(tanggalDipilih) : null;
-  const waktu = jadwal ? (mode === "istiwa" ? jadwal.wis : jadwal.ws) : null;
-  const daftarShalat: Array<[string, string]> = waktu
-    ? [
-        ["Subuh", waktu.subuh],
-        ["Terbit", waktu.terbit],
-        ["Dzuhur", waktu.dzuhur],
-        ["Ashar", waktu.ashar],
-        ["Maghrib", waktu.maghrib],
-        ["Isya", waktu.isya],
-      ]
-    : [];
-
-  // new Date() tanpa argumen dilarang saat render Client Component di Next.js 16.
-  const jamSekarang = jamKini(tanggalDipilih ?? new Date(0), jadwal?.selisih);
-  const indeksBerikut = daftarShalat.findIndex(([, jam]) => jam > jamSekarang);
 
   const infoBulan = tanggalDipilih && {
     tahun: tanggalDipilih.getFullYear(),
@@ -331,49 +297,8 @@ export function FalakClient() {
           )}
 
           {/* Daftar waktu shalat (satu kartu vertikal, 6 baris) */}
-          {!loading && !error && waktu && (
-            <ul className="divide-y divide-border/60">
-              {daftarShalat.map(([nama, jam], i) => {
-                const isPassed = indeksBerikut !== -1 && i < indeksBerikut;
-                const isNext = indeksBerikut !== -1 && i === indeksBerikut;
-                const kunci = URUTAN_TAMPIL[i];
-                const Icon = isPassed ? Check : IKON_SHALAT[kunci];
-                return (
-                  <li
-                    key={kunci}
-                    aria-current={isNext ? "time" : undefined}
-                    className={cn(
-                      "flex items-center justify-between gap-3 px-3 py-2.5 text-sm transition-colors",
-                      isPassed
-                        ? "opacity-60"
-                        : isNext
-                          ? "rounded-full bg-primary/10"
-                          : "",
-                    )}
-                  >
-                    <div className="flex items-center gap-2">
-                      <Icon className="size-4 shrink-0" aria-hidden />
-                      <span
-                        className={cn(
-                          isNext ? "font-semibold" : "",
-                          "text-foreground",
-                        )}
-                      >
-                        {nama}
-                      </span>
-                    </div>
-                    <span
-                      className={cn(
-                        isNext ? "font-semibold" : "",
-                        "tabular-nums text-foreground",
-                      )}
-                    >
-                      {jam}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+          {!loading && !error && jadwal && (
+            <ShalatStepper jadwal={jadwal} mode={mode} />
           )}
 
           {loading && (
@@ -475,7 +400,7 @@ export function FalakClient() {
                         <>
                           <span
                             className={cn(
-                              "absolute left-1 top-1 text-[9px] leading-none",
+                              "absolute left-1 top-1 text-sm leading-none",
                               adalahHariIni
                                 ? "text-primary-foreground/90"
                                 : dipilih
@@ -495,7 +420,7 @@ export function FalakClient() {
                           </span>
                           <span
                             className={cn(
-                              "mt-0.5 text-[9px] leading-none uppercase px-0.5",
+                              "mt-0.5 text-sm leading-none uppercase px-0.5",
                               adalahHariIni
                                 ? "text-primary-foreground/90"
                                 : dipilih
@@ -513,9 +438,17 @@ export function FalakClient() {
                           <div
                             key={i}
                             aria-hidden="true"
-                            className="relative flex flex-col items-center justify-center rounded-xl py-1.5 text-muted-foreground/40"
+                            className="relative flex flex-col items-center justify-center rounded-xl py-2 text-muted-foreground/60"
                           >
-                            {isiSel}
+                            <span className="absolute left-1 top-1 text-sm leading-none text-muted-foreground/60">
+                              {sel.hijri}
+                            </span>
+                            <span className="text-base font-medium tabular-nums text-muted-foreground/60">
+                              {sel.tanggal.getDate()}
+                            </span>
+                            <span className="mt-0.5 text-sm leading-none uppercase px-0.5 text-muted-foreground/60">
+                              {sel.pasaran}
+                            </span>
                           </div>
                         );
                       }
@@ -528,7 +461,7 @@ export function FalakClient() {
                           aria-current={adalahHariIni ? "date" : undefined}
                           aria-pressed={dipilih}
                           className={cn(
-                            "relative flex flex-col items-center justify-center rounded-xl py-1.5 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
+                            "relative flex flex-col items-center justify-center rounded-xl py-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
                             adalahHariIni
                               ? "bg-primary rounded-full text-primary-foreground"
                               : dipilih

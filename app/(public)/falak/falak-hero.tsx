@@ -123,7 +123,7 @@ export function FalakHero({
     <section aria-label="Ringkasan waktu shalat hari ini" className="mb-6 rounded-2xl border border-border/60 bg-card p-5 sm:p-6">
       {/* Toggle Standar / Istiwa' */}
       <div className="mb-4 flex w-full rounded-md bg-muted p-0.5 sm:w-auto" role="group" aria-label="Standar waktu">
-        {["standar", "istiwa"].map((pilihan) => (
+        {(["standar", "istiwa"] as const).map((pilihan) => (
           <button
             key={pilihan}
             type="button"

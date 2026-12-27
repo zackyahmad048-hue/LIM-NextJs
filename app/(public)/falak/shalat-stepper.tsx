@@ -5,7 +5,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
 import { jamKini, type JadwalLengkap } from "@/lib/digital-falak";
 import { keMenit } from "@/modules/falak/domain/digital-falak";
 import {
@@ -13,7 +12,7 @@ import {
   type KunciShalat,
 } from "@/modules/falak/domain/posisi-matahari";
 import { cn } from "@/lib/utils";
-import { Moon, Sunrise, Sun, Clock, Sunset, Star } from "lucide.react";
+import { Moon, Sunrise, Sun, Clock, Sunset, Star } from "lucide-react";
 
 type KunciTampil = KunciShalat | "terbit";
 
@@ -44,7 +43,6 @@ export function ShalatStepper({
   jadwal: JadwalLengkap | null;
   mode: "standar" | "istiwa";
 }) {
-  const reduced = useReducedMotion();
   const [now, setNow] = useState<Date>(new Date());
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
@@ -69,7 +67,6 @@ export function ShalatStepper({
         <div className="relative flex flex-col gap-1.5">
           <div className="absolute left-2.5 top-0 bottom-0 w-[1px] border-l border-border" />
           {URUTAN_TAMPIL.map((kunci, i) => {
-            const jam = waktu[kunci];
             const isPassed = indeksBerikut !== -1 && i < indeksBerikut;
             const isNext = indeksBerikut !== -1 && i === indeksBerikut;
             const dotColor = isPassed
@@ -100,7 +97,7 @@ export function ShalatStepper({
                   {NAMA_TAMPIL[kunci]}
                 </span>
                 <span className="tabular-nums text-sm text-foreground whitespace-nowrap">
-                  {jam}
+                  {waktu[kunci]}
                 </span>
               </div>
             );
@@ -112,7 +109,6 @@ export function ShalatStepper({
       <div className="hidden lg:flex lg:flex-col gap-4">
         <div className="relative w-full flex items-center justify-between px-2">
           {URUTAN_TAMPIL.map((kunci, i) => {
-            const jam = waktu[kunci];
             const isPassed = indeksBerikut !== -1 && i < indeksBerikut;
             const isNext = indeksBerikut !== -1 && i === indeksBerikut;
             const dotColor = isPassed
@@ -144,7 +140,6 @@ export function ShalatStepper({
         </div>
         <div className="grid grid-cols-6 gap-2">
           {URUTAN_TAMPIL.map((kunci, i) => {
-            const jam = waktu[kunci];
             const isPassed = indeksBerikut !== -1 && i < indeksBerikut;
             const isNext = indeksBerikut !== -1 && i === indeksBerikut;
             const Icon = IKON_SHALAT[kunci];
@@ -161,7 +156,7 @@ export function ShalatStepper({
                 <span className={cn(isNext ? "font-semibold" : "", "text-foreground text-[10px] uppercase leading-none")}>
                   {NAMA_TAMPIL[kunci]}
                 </span>
-                <span className="tabular-nums text-[10px]">{jam}</span>
+                <span className="tabular-nums text-sm">{waktu[kunci]}</span>
               </div>
             );
           })}
