@@ -7,9 +7,16 @@ import {
   AlertCircle,
   ChevronLeft,
   ChevronRight,
+  Check,
+  Clock,
   Loader2,
   MapPin,
+  Moon,
   RefreshCw,
+  Star,
+  Sun,
+  Sunrise,
+  Sunset,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -41,6 +48,18 @@ const NAMA_BULAN = [
 const NAMA_HARI = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 const HARI_JUMAT = 5;
 const ANGKA_HIJRI = new Intl.NumberFormat("ar-EG-u-nu-arab");
+
+// Urutan waktu shalat yang ditampilkan (cocokkan daftarShalat di bawah).
+const URUTAN_TAMPIL: string[] = ["subuh", "terbit", "dzuhur", "ashar", "maghrib", "isya"];
+// Ikon kecil per waktu shalat (yang sudah ada di repositori melalui lucide-react).
+const IKON_SHALAT: Record<string, React.ElementType> = {
+  subuh: Moon,
+  terbit: Sunrise,
+  dzuhur: Sun,
+  ashar: Clock,
+  maghrib: Sunset,
+  isya: Star,
+};
 
 function samaHari(a: Date, b: Date | null): boolean {
   return !!b &&
@@ -278,9 +297,11 @@ export function FalakClient() {
             )}
           </div>
 
-          {!(error && !jadwal) && (
-            <FalakHero jadwal={jadwal} hariIni={hariIni} loading={loading} />
-          )}
+          <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_360px] lg:gap-8">
+            <div className="flex flex-col gap-6">
+              {!(error && !jadwal) && (
+                <FalakHero jadwal={jadwal} loading={loading} />
+              )}
 
           {error && !loading && (
             <div className="mb-6 flex items-center gap-3 rounded-md border border-destructive/20 bg-destructive/5 p-4">
@@ -309,51 +330,70 @@ export function FalakClient() {
             </p>
           )}
 
-          {/* Lintasan waktu shalat */}
+          {/* Daftar waktu shalat (satu kartu vertikal, 6 baris) */}
           {!loading && !error && waktu && (
-            <div className="relative mx-auto mb-5 h-10" aria-hidden="true">
-              <div className="absolute inset-x-0 top-5 border-t border-dashed border-primary/30" />
-              {daftarShalat.map(([shalat], i) => (
-                <span
-                  key={shalat}
-                  className={cn(
-                    "absolute top-4.5 size-2.5 -translate-x-1/2 rounded-full border-2 border-card transition-colors motion-reduce:transition-none",
-                    i === indeksBerikut
-                      ? "bg-primary ring-4 ring-primary/15"
-                      : "bg-muted-foreground/50",
-                  )}
-                  style={{ left: `${((i + 0.5) / daftarShalat.length) * 100}%` }}
-                />
-              ))}
-            </div>
-          )}
-
-          {/* Jam shalat */}
-          {!loading && !error && (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {daftarShalat.map(([shalat, jam]) => (
-                <div
-                  key={shalat}
-                  className="flex flex-col items-center justify-center rounded-lg border bg-card p-5 text-center"
-                >
-                  <span className="text-sm font-medium text-muted-foreground">{shalat}</span>
-                  <span className="mt-2 text-2xl font-semibold text-foreground tabular-nums">{jam}</span>
-                </div>
-              ))}
-            </div>
+            <ul className="divide-y divide-border/60">
+              {daftarShalat.map(([nama, jam], i) => {
+                const isPassed = indeksBerikut !== -1 && i < indeksBerikut;
+                const isNext = indeksBerikut !== -1 && i === indeksBerikut;
+                const kunci = URUTAN_TAMPIL[i];
+                const Icon = isPassed ? Check : IKON_SHALAT[kunci];
+                return (
+                  <li
+                    key={kunci}
+                    aria-current={isNext ? "time" : undefined}
+                    className={cn(
+                      "flex items-center justify-between gap-3 px-3 py-2.5 text-sm transition-colors",
+                      isPassed
+                        ? "opacity-60"
+                        : isNext
+                          ? "rounded-full bg-primary/10"
+                          : "",
+                    )}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Icon className="size-4 shrink-0" aria-hidden />
+                      <span
+                        className={cn(
+                          isNext ? "font-semibold" : "",
+                          "text-foreground",
+                        )}
+                      >
+                        {nama}
+                      </span>
+                    </div>
+                    <span
+                      className={cn(
+                        isNext ? "font-semibold" : "",
+                        "tabular-nums text-foreground",
+                      )}
+                    >
+                      {jam}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           )}
 
           {loading && (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <ul className="divide-y divide-border/60">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-24 animate-pulse rounded-lg border bg-card" />
+                <li key={i} className="flex items-center justify-between px-3 py-2.5 text-sm">
+                  <div className="flex items-center gap-2">
+                    <div className="h-4 w-4 animate-pulse rounded-full bg-muted" />
+                    <div className="h-3 w-16 animate-pulse rounded bg-muted" />
+                  </div>
+                  <div className="h-4 w-12 animate-pulse rounded bg-muted" />
+                </li>
               ))}
-            </div>
+            </ul>
           )}
-
+          </div>
+          <div className="flex flex-col gap-6">
           {/* Kalender bulan: angka Masehi besar, Hijri kecil, pasaran Jawa */}
           {infoBulan && (
-            <section className="mt-6" aria-label="Kalender jadwal shalat sebulan">
+            <section aria-label="Kalender jadwal shalat sebulan">
               <div className="mb-4 flex flex-wrap items-center gap-2">
                 <Button
                   type="button"
@@ -412,49 +452,59 @@ export function FalakClient() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: MOTION.exitY }}
                   transition={enterTransition()}
-                  className="overflow-hidden rounded-lg border border-primary/40 bg-card"
+                  className="rounded-lg border border-primary/40 bg-card"
                 >
-                  <div className="grid grid-cols-7 border-b border-primary/30 bg-muted/40">
+                  <div className="grid grid-cols-7 gap-1 px-1">
                     {NAMA_HARI.map((nama, i) => (
                       <div
                         key={nama}
                         className={cn(
-                          "border-r border-primary/30 px-1 py-2 text-center text-sm font-medium last:border-r-0",
-                          i === HARI_JUMAT ? "text-success" : "text-muted-foreground",
+                          "px-1 py-1 text-center text-sm font-medium",
+                          i === HARI_JUMAT ? "text-foreground" : "text-muted-foreground",
                         )}
                       >
                         {nama}
                       </div>
                     ))}
                   </div>
-                  <div className="grid grid-cols-7 border-l border-primary/30">
+                  <div className="grid grid-cols-7 gap-1 px-1">
                     {selGrid.map((sel, i) => {
                       const dipilih = samaHari(sel.tanggal, tanggalDipilih);
                       const adalahHariIni = samaHari(sel.tanggal, hariIni);
-                      const jumat = sel.tanggal.getDay() === HARI_JUMAT;
                       const isiSel = (
                         <>
-                          <span className={cn(
-                            "absolute left-1 top-1 text-sm leading-none",
-                            dipilih ? "text-primary-foreground/80" : "text-foreground",
-                          )}>
+                          <span
+                            className={cn(
+                              "absolute left-1 top-1 text-[9px] leading-none",
+                              adalahHariIni
+                                ? "text-primary-foreground/90"
+                                : dipilih
+                                  ? "text-primary-foreground/80"
+                                  : "text-foreground",
+                            )}
+                          >
                             {sel.hijri}
                           </span>
-                          <span className={cn(
-                            "text-xl font-bold tabular-nums sm:text-2xl",
-                            jumat && sel.dalamBulan && !dipilih && "text-success",
-                          )}>
+                          <span
+                            className={cn(
+                              "text-base font-medium tabular-nums",
+                              adalahHariIni ? "text-primary-foreground" : "text-foreground",
+                            )}
+                          >
                             {sel.tanggal.getDate()}
                           </span>
-                          <span className={cn(
-                            "mt-1 max-w-full truncate px-0.5 text-sm leading-none uppercase",
-                            dipilih ? "text-primary-foreground/85" : "text-foreground",
-                          )}>
+                          <span
+                            className={cn(
+                              "mt-0.5 text-[9px] leading-none uppercase px-0.5",
+                              adalahHariIni
+                                ? "text-primary-foreground/90"
+                                : dipilih
+                                  ? "text-primary-foreground/80"
+                                  : "text-foreground",
+                            )}
+                          >
                             {sel.pasaran}
                           </span>
-                          {adalahHariIni && (
-                            <span className="absolute bottom-1.5 size-1.5 rounded-full bg-current opacity-70" />
-                          )}
                         </>
                       );
 
@@ -463,7 +513,7 @@ export function FalakClient() {
                           <div
                             key={i}
                             aria-hidden="true"
-                            className="relative flex h-24 flex-col items-center justify-center border-b border-r border-primary/30 text-muted-foreground/40"
+                            className="relative flex flex-col items-center justify-center rounded-xl py-1.5 text-muted-foreground/40"
                           >
                             {isiSel}
                           </div>
@@ -478,11 +528,12 @@ export function FalakClient() {
                           aria-current={adalahHariIni ? "date" : undefined}
                           aria-pressed={dipilih}
                           className={cn(
-                            "relative flex h-24 flex-col items-center justify-center border-b border-r border-primary/30 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
-                            dipilih
-                              ? "bg-primary text-primary-foreground"
-                              : "hover:bg-muted/50",
-                            adalahHariIni && !dipilih && "ring-1 ring-inset ring-primary",
+                            "relative flex flex-col items-center justify-center rounded-xl py-1.5 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
+                            adalahHariIni
+                              ? "bg-primary rounded-full text-primary-foreground"
+                              : dipilih
+                                ? "ring-2 ring-primary"
+                                : "hover:bg-muted/50",
                           )}
                         >
                           {isiSel}
@@ -501,6 +552,8 @@ export function FalakClient() {
             </section>
           )}
         </div>
+      </div>
+    </div>
       </div>
     </div>
   );

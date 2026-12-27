@@ -154,7 +154,7 @@ export default function HomePage() {
             </SectionRevealItem>
           </div>
           <SectionRevealItem className="flex w-full lg:justify-end">
-            <div className="w-full max-w-sm">
+            <div className="w-full lg:max-w-sm">
               <PrayerTimeBar varian="hero" />
             </div>
           </SectionRevealItem>

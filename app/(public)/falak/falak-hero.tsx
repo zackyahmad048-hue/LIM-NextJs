@@ -4,13 +4,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import { jamKini, type JadwalLengkap } from "@/lib/digital-falak";
 import { keMenit } from "@/modules/falak/domain/digital-falak";
 import {
   waktuShalatBerikutnya,
   type KunciShalat,
 } from "@/modules/falak/domain/posisi-matahari";
-import { keHijri } from "@/modules/falak/application/kalender-tanggal";
 
 const NAMA_SHALAT: Record<KunciShalat, string> = {
   subuh: "Subuh",
@@ -18,6 +18,17 @@ const NAMA_SHALAT: Record<KunciShalat, string> = {
   ashar: "Ashar",
   maghrib: "Maghrib",
   isya: "Isya",
+};
+
+// Urutan waktu shalat dalam satu hari (dari jadwal.ws). 'Terbit' dan 'Imsak'
+// bukan kunci shalat wajib, tetapi tersedia di jadwal.ws sebagai referensi.
+type WaktuKunci = KunciShalat | "terbit" | "imsak";
+const PREV_SHALAT: Record<KunciShalat, WaktuKunci> = {
+  subuh: "imsak",
+  dzuhur: "terbit",
+  ashar: "dzuhur",
+  maghrib: "ashar",
+  isya: "maghrib",
 };
 
 function formatCountdown(detik: number): string {
@@ -30,13 +41,12 @@ function formatCountdown(detik: number): string {
 
 export function FalakHero({
   jadwal,
-  hariIni,
   loading,
 }: {
   jadwal: JadwalLengkap | null;
-  hariIni: Date | null;
   loading: boolean;
 }) {
+  const reduced = useReducedMotion();
   // null di render pertama agar markup server === klien (hidrasi Next.js 16).
   const [now, setNow] = useState<Date | null>(null);
 
@@ -49,12 +59,9 @@ export function FalakHero({
     return () => clearInterval(id);
   }, []);
 
-  if (loading || !jadwal || !now || !hariIni) {
+  if (loading || !jadwal || !now) {
     return (
-      <div
-        className="mb-6 rounded-2xl border border-border bg-card p-5 sm:p-6"
-        aria-hidden="true"
-      >
+      <div className="mb-6 rounded-2xl border border-border bg-card p-5 sm:p-6" aria-hidden="true">
         <div className="flex items-baseline justify-between gap-4">
           <div className="h-10 w-44 animate-pulse rounded bg-muted" />
           <div className="h-6 w-28 animate-pulse rounded bg-muted" />
@@ -77,82 +84,80 @@ export function FalakHero({
   let jamWisBerikutnya: string | null = null;
   let countdown: string | null = null;
 
+  // Progress bar: proporsi waktu antara shalat sebelumnya dan berikutnya.
+  let prevMenit = 0;
+  let nextMenit = 0;
+
   if (kunciBerikut) {
     jamWsBerikutnya = jadwal.ws[kunciBerikut];
     jamWisBerikutnya = jadwal.wis[kunciBerikut];
-    const detikBerikut = keMenit(jamWsBerikutnya) * 60;
-    let detik = detikBerikut - detikSekarang;
-    if (detik < 0) detik += 86400;
-    countdown = formatCountdown(detik);
+    nextMenit = keMenit(jamWsBerikutnya) * 60;
+    prevMenit = keMenit(jadwal.ws[PREV_SHALAT[kunciBerikut]]) * 60;
   } else {
-    // Setelah Isya: hitung mundur ke Subuh besok (berdasarkan jadwal hari ini).
+    // Setelah Isya: hitung mundur ke Subuh besok.
     kunciBerikut = "subuh";
     jamWsBerikutnya = jadwal.ws.subuh;
     jamWisBerikutnya = jadwal.wis.subuh;
-    const detikSubuh = keMenit(jadwal.ws.subuh) * 60;
-    const detik = (86400 - detikSekarang) + detikSubuh;
-    countdown = formatCountdown(detik);
+    nextMenit = keMenit(jadwal.ws.subuh) * 60 + 86400;
+    prevMenit = keMenit(jadwal.ws.isya) * 60;
   }
 
-  const hijri = keHijri(hariIni);
-  const tanggalMasehi = hariIni.toLocaleDateString("id-ID", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-  const tanggalHijri = hijri
-    ? `${hijri.hari} ${hijri.namaBulan} ${hijri.tahun} H`
-    : null;
+  const detikBerikut = keMenit(jamWsBerikutnya!) * 60;
+  let detik = detikBerikut - detikSekarang;
+  if (detik < 0) detik += 86400;
+  countdown = formatCountdown(detik);
+
+  const progress = reduced
+    ? 1
+    : Math.min(1, Math.max(0, (detikSekarang / 60 - prevMenit) / (nextMenit - prevMenit)));
 
   return (
-    <section
-      aria-label="Ringkasan waktu shalat hari ini"
-      className="mb-6 rounded-2xl border border-border bg-card p-5 sm:p-6"
-    >
-      {/* Jam berjalan: WIB besar + Jam Istiwa' */}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <p className="flex items-baseline gap-2">
+    <section aria-label="Ringkasan waktu shalat hari ini" className="mb-6 rounded-2xl border border-border/60 bg-card p-5 sm:p-6">
+      {/* Jam berjalan: WIB besar + Jam Istiwa' kecil di samping */}
+      <div className="flex items-baseline justify-between gap-x-4 gap-y-2">
+        <div className="flex items-baseline gap-1">
           <span className="text-4xl font-semibold tracking-tight text-foreground tabular-nums sm:text-5xl">
             {jamWib}
           </span>
-          <span className="text-sm font-medium text-muted-foreground">WIB</span>
-        </p>
-        <p className="flex items-baseline gap-1.5">
-          <span className="text-xl font-medium text-muted-foreground tabular-nums">
+          <span className="text-xs font-medium text-muted-foreground">WIB</span>
+        </div>
+        <div className="flex flex-col items-end justify-end">
+          <span className="text-sm font-medium text-muted-foreground tabular-nums">
             {jamIstiwa}
           </span>
-          <span className="text-xs text-muted-foreground">Istiwa&apos;</span>
-        </p>
-      </div>
-
-      {/* Waktu berikutnya + hitung mundur + dual zona */}
-      <div className="mt-5 rounded-xl bg-primary/10 p-4">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-          <div>
-            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Menuju waktu berikutnya
-            </p>
-            <p className="mt-1 text-2xl font-semibold text-primary-text">
-              {NAMA_SHALAT[kunciBerikut!]}
-            </p>
-          </div>
-          <div className="text-right">
-            <p className="font-mono text-xl font-semibold text-foreground tabular-nums">
-              {countdown}
-            </p>
-            <p className="mt-0.5 text-sm text-muted-foreground tabular-nums">
-              {jamWsBerikutnya} WIB · {jamWisBerikutnya} WIS
-            </p>
-          </div>
+          <span className="text-[10px] text-muted-foreground uppercase leading-none">
+            Istiwa&apos;
+          </span>
         </div>
       </div>
 
-      {/* Tanggal hari ini (Masehi + Hijriah) */}
-      <p className="mt-4 text-sm text-muted-foreground">
-        {tanggalMasehi}
-        {tanggalHijri && <> · {tanggalHijri}</>}
-      </p>
+      {/* Waktu berikutnya + hitung mundur + progress bar tipis */}
+      <div className="mt-5 rounded-xl bg-primary/10 p-4">
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                Menuju waktu berikutnya
+              </p>
+              <p className="mt-0.5 text-sm font-semibold text-foreground">
+                {NAMA_SHALAT[kunciBerikut!]}
+              </p>
+            </div>
+            <p className="font-mono text-sm font-semibold text-foreground tabular-nums">
+              {countdown}
+            </p>
+          </div>
+          <div className="w-full h-1.5 rounded-full bg-primary/15">
+            <div
+              className="h-full bg-primary rounded-full origin-left"
+              style={{ transform: `scaleX(${progress})`, transformOrigin: "0%" }}
+            />
+          </div>
+          <p className="text-[10px] text-muted-foreground uppercase text-right leading-none">
+            {jamWsBerikutnya} WIB · {jamWisBerikutnya} WIS
+          </p>
+        </div>
+      </div>
     </section>
   );
 }
