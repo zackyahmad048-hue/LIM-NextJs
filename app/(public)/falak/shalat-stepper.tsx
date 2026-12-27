@@ -16,7 +16,7 @@ import {
   Clock,
   Sunset,
   Star,
-} from "lucide.react";
+} from "lucide-react";
 
 type KunciTampil = KunciShalat | "terbit";
 
@@ -134,7 +134,7 @@ export function ShalatStepper({
                     className="absolute -top-1 left-[50%] -translate-x-1/2 w-[1px] h-2 border-t border-border"
                   />
                 )}
-                <span className="text-[10px] font-medium text-foreground uppercase leading-none">
+                <span className="text-sm font-medium text-foreground uppercase leading-none">
                   {NAMA_TAMPIL[kunci]}
                 </span>
               </div>
@@ -157,10 +157,10 @@ export function ShalatStepper({
                 )}
               >
                 <Icon className="size-4 shrink-0" aria-hidden />
-                <span className={cn(isNext ? "font-semibold" : "", "text-foreground text-[10px] uppercase leading-none")}>
+                <span className={cn(isNext ? "font-semibold" : "", "text-foreground text-sm uppercase leading-none")}>
                   {NAMA_TAMPIL[kunci]}
                 </span>
-                <span className="tabular-nums text-[10px]">{jam}</span>
+                <span className="tabular-nums text-sm">{jam}</span>
               </div>
             );
           })}
