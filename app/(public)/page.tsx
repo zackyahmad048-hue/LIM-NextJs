@@ -158,7 +158,7 @@ export default function HomePage() {
         <div className="mt-8 flex flex-col gap-3 px-5 sm:hidden">
           <Link
             href="/falak"
-            className={cn(buttonVariants({ size: 'lg' }), 'w-full h-12 rounded-full px-8')}
+            className={cn(buttonVariants({ size: 'lg' }), 'h-12 rounded-full px-8')}
           >
             Lihat Jadwal Shalat
           </Link>
@@ -166,15 +166,15 @@ export default function HomePage() {
             href="/verifikasi"
             className={cn(
               buttonVariants({ variant: 'outline', size: 'lg' }),
-              'w-full h-12 rounded-full border-primary/40 px-7 text-primary-text hover:bg-primary/5 hover:text-primary-text',
+              'h-12 rounded-full border-primary/40 px-7 text-primary-text hover:bg-primary/5 hover:text-primary-text',
             )}
           >
             Periksa Surat
           </Link>
         </div>
 
-        {/* PrayerTimeBar mobile - versi ringkas */}
-        <div className="mt-8 max-w-xs px-5 sm:px-6">
+        {/* PrayerTimeBar mobile - versi ringkas dengan lebar tetap */}
+        <div className="mt-8 max-w-[280px] px-5 sm:px-6">
           <PrayerTimeBar varian="ringkas" />
         </div>
 
