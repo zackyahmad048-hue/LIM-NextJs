@@ -225,22 +225,24 @@ function ModeMini({
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             transition={{ duration: MOTION.interactionDuration, ease: MOTION.ease }}
-            className={cn(
-              'relative min-h-11 px-3 text-sm font-semibold tracking-wide outline-none transition-colors sm:min-h-0 sm:h-7 sm:px-2.5',
-              'before:absolute before:-inset-y-1.5 before:inset-x-0 before:content-[""]',
-              'focus-visible:ring-2 focus-visible:ring-ring/50',
-              diAtasPrimary
-                ? aktif
-                  ? // text-primary (bukan -text): pil berlatar terang (primary-foreground),
-                    // oranye gelap terbaca di kedua mode; -text justru kontras rendah di sini.
-                    'rounded-full bg-primary-foreground text-primary'
-                  : 'rounded-full text-primary-foreground/80 hover:text-primary-foreground'
-                : aktif
-                  ? 'rounded-md bg-foreground text-background'
-                  : 'rounded-md text-muted-foreground hover:text-foreground',
-            )}
+            className="flex min-h-11 items-center px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:min-h-0"
           >
-            {p.label}
+            <span
+              className={cn(
+                'flex h-7 items-center rounded-full px-2.5 text-sm font-semibold tracking-wide transition-colors',
+                diAtasPrimary
+                  ? aktif
+                    ? // text-primary (bukan -text): pil berlatar terang (primary-foreground),
+                      // oranye gelap terbaca di kedua mode; -text justru kontras rendah di sini.
+                      'bg-primary-foreground text-primary'
+                    : 'text-primary-foreground/80 hover:text-primary-foreground'
+                  : aktif
+                    ? 'rounded-md bg-foreground text-background'
+                    : 'rounded-md text-muted-foreground hover:text-foreground',
+              )}
+            >
+              {p.label}
+            </span>
           </motion.button>
         )
       })}
