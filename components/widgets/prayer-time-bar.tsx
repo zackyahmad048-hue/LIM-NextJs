@@ -321,7 +321,7 @@ export function JadwalShalatWidget({
           'w-full overflow-hidden rounded-2xl border border-primary/15 bg-card text-card-foreground',
           // Shadow pakai var(--primary) agar gelap/terang mengikuti tema
           // (bukan hardcode warna light mode yang tenggelam di dark).
-          'shadow-[0_30px_60px_-30px_var(--primary)/0.45]',
+          'shadow-xs',
           className,
         )}
       >

@@ -190,7 +190,7 @@ export default function HomePage() {
             >
               <Link
                 href={service.href}
-                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-4 outline-none transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/30 group-hover:shadow-[0_20px_44px_-26px_var(--primary)/0.45] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
+                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-4 outline-none transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_44px_-26px_var(--primary)/0.45] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
               >
                 <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
                   <h3 className="text-base font-semibold text-foreground sm:text-lg transition-colors duration-300 group-hover:text-primary-text">

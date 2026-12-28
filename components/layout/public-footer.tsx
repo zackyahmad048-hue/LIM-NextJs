@@ -3,13 +3,12 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { FacebookIcon, ThreadsIcon, TiktokIcon, XIcon, YoutubeIcon } from '@/components/layout/social-icons'
 
-// TODO: ganti "#" dengan URL profil resmi LIM di setiap platform.
 const socialLinks = [
-  { name: 'YouTube', href: '#', Icon: YoutubeIcon },
-  { name: 'Facebook', href: '#', Icon: FacebookIcon },
-  { name: 'X', href: '#', Icon: XIcon },
-  { name: 'TikTok', href: '#', Icon: TiktokIcon },
-  { name: 'Threads', href: '#', Icon: ThreadsIcon },
+  { name: 'YouTube', href: 'https://youtube.com/@lim.or.id', Icon: YoutubeIcon },
+  { name: 'Facebook', href: 'https://facebook.com/lim.or.id', Icon: FacebookIcon },
+  { name: 'X', href: 'https://x.com/lim_or_id', Icon: XIcon },
+  { name: 'TikTok', href: 'https://tiktok.com/@lim.or.id', Icon: TiktokIcon },
+  { name: 'Threads', href: 'https://threads.com/@lim.or.id', Icon: ThreadsIcon },
 ] as const
 
 function SocialLinks() {

@@ -18,6 +18,7 @@ const navigationItems = [
   { label: "Jadwal Shalat", href: "/falak" },
   { label: "Verifikasi Surat", href: "/verifikasi" },
   { label: "Tentang", href: "/tentang" },
+  { label: "Permohonan Guru Bantu", href: "/permohonan-guru-bantu" },
 ] as const;
 
 function isActivePath(pathname: string, href: string): boolean {

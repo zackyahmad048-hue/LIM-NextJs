@@ -459,14 +459,15 @@ export function FalakClient() {
                           aria-pressed={dipilih}
                           className={cn(
                             "relative flex flex-col items-center justify-center rounded-none pt-4 pb-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none",
+                            // Teks dipisahkan dari background agar tetap terbaca di hari Jumat/Ahad
                             hariJumat
                               ? "text-success"
                               : hariAhad
                                 ? "text-destructive"
-                                : adalahHariIni
-                                  ? "bg-primary text-primary-foreground"
-                                  : dipilih
-                                    ? "ring-2 ring-primary"
+                                : dipilih
+                                  ? "ring-2 ring-primary"
+                                  : adalahHariIni
+                                    ? "text-primary-foreground/90"
                                     : "hover:bg-muted/50",
                           )}
                         >
