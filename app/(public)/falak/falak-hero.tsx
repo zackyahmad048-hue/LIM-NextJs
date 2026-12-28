@@ -120,7 +120,7 @@ export function FalakHero({
           <span className="text-xs font-medium text-muted-foreground">{labelUtama}</span>
         </div>
         <div className="flex flex-col items-end justify-end">
-          <span className="text-sm font-medium text-muted-foreground tabular-nums whitespace-nowrap">
+          <span className="text-base font-semibold text-muted-foreground tabular-nums whitespace-nowrap sm:text-lg">
             {jamLain}
           </span>
           <span className="text-xs font-medium text-muted-foreground uppercase leading-none">
@@ -133,8 +133,8 @@ export function FalakHero({
       <div className="mt-5 rounded-xl bg-primary/10 p-4">
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
-            <div>
-              <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-muted-foreground">
                 Menuju waktu berikutnya
               </p>
               <p className="mt-1 text-lg font-semibold text-primary-text sm:text-2xl">
