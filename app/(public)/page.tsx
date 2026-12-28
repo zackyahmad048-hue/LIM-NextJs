@@ -148,7 +148,7 @@ export default function HomePage() {
             </SectionRevealItem>
           </div>
           <SectionRevealItem className="order-2 lg:order-1">
-            <div className="hidden md:block md:w-full md:max-w-sm">
+            <div className="w-full max-w-[280px] sm:max-w-sm">
               <PrayerTimeBar varian="hero" />
             </div>
           </SectionRevealItem>
@@ -171,11 +171,6 @@ export default function HomePage() {
           >
             Periksa Surat
           </Link>
-        </div>
-
-        {/* PrayerTimeBar mobile - versi ringkas dengan lebar tetap */}
-        <div className="mt-8 max-w-[280px] px-5 sm:px-6">
-          <PrayerTimeBar varian="ringkas" />
         </div>
 
       {/* Layanan publik */}
