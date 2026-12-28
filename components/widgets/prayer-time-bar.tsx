@@ -486,7 +486,7 @@ export function JadwalShalatWidget({
       {/* Kepala: lokasi + aksi lokasi */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold text-primary-text">Jadwal shalat</h2>
+          <h2 className="text-xl font-bold text-center text-primary-text">Jadwal shalat</h2>
           <p className="mt-0.5 truncate text-sm text-muted-foreground" title={d.lokasi.name}>
             {d.lokasi.name}
           </p>
