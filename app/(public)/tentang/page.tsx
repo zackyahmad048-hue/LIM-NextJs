@@ -21,10 +21,10 @@ export default function TentangPage() {
   return (
     <div className="mx-auto max-w-5xl px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
       <RevealUp>
-        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-4xl">Tentang LIM</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">Tentang LIM</h1>
       </RevealUp>
       <RevealUp delay={MOTION.staggerChildren}>
-        <p className="mt-3 max-w-prose text-base leading-7 sm:text-lg text-muted-foreground">
+        <p className="mt-3 max-w-prose text-sm leading-6 sm:text-base text-muted-foreground">
           Lembaga Ittihadul Muballighin (LIM) — Pondok Pesantren Lirboyo
         </p>
       </RevealUp>

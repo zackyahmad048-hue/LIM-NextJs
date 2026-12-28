@@ -24,7 +24,6 @@ const navigationItems = [
   { label: "Jadwal Shalat", href: "/falak" },
   { label: "Verifikasi Surat", href: "/verifikasi" },
   { label: "Tentang", href: "/tentang" },
-  { label: "Permohonan Guru Bantu", href: "/permohonan-guru-bantu" },
 ] as const;
 
 function isActivePath(pathname: string, href: string): boolean {
@@ -183,7 +182,7 @@ export function PublicFullscreenMenu() {
                             href={item.href}
                             onClick={() => setOpen(false)}
                             className={cn(
-                              "flex items-center rounded-lg px-4 min-h-12 text-lg font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                              "flex items-center rounded-lg px-4 min-h-12 text-base font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                               isActive
                                 ? "bg-primary/10 text-primary-text"
                                 : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",

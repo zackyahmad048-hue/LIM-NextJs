@@ -38,7 +38,7 @@ async function LatestArticles() {
     return (
       <SectionReveal aria-labelledby="artikel-title" className={sectionClassName}>
         <SectionRevealItem>
-          <h2 id="artikel-title" className="text-2xl font-semibold tracking-tight text-balance text-primary-text sm:text-3xl">
+          <h2 id="artikel-title" className="text-xl font-semibold tracking-tight text-balance text-primary-text sm:text-2xl">
             Artikel terbaru
           </h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">Belum ada artikel yang dipublikasikan.</p>
@@ -53,7 +53,7 @@ async function LatestArticles() {
       className={sectionClassName}
     >
       <SectionRevealItem className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <h2 id="artikel-title" className="text-2xl font-semibold tracking-tight text-balance text-primary-text sm:text-3xl">
+        <h2 id="artikel-title" className="text-xl font-semibold tracking-tight text-balance text-primary-text sm:text-2xl">
           Artikel terbaru
         </h2>
         <Link
@@ -71,10 +71,10 @@ async function LatestArticles() {
             return (
               <li key={article.id} className="flex h-full flex-col">
                 <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-[transform,box-shadow,border-color,opacity] duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_40px_-24px_oklch(0.553_0.195_38.402/0.45)] motion-reduce:hover:translate-y-0">
-                  <time dateTime={tanggal.toISOString()} className="text-sm font-medium tracking-wide text-primary-text uppercase">
+                  <time dateTime={tanggal.toISOString()} className="text-sm font-medium text-primary-text">
                     {tanggal.toLocaleDateString('id-ID', { dateStyle: 'long' })}
                   </time>
-                  <h3 className="mt-3 flex-1 text-base leading-snug sm:text-lg font-semibold text-balance">
+                  <h3 className="mt-3 flex-1 text-base leading-snug font-semibold text-balance">
                     <Link
                       href={`/artikel/${article.slug}`}
                       className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring/50 group-hover:text-primary-text"
@@ -129,14 +129,14 @@ export default function HomePage() {
             <SectionRevealItem>
               <h1
                 id="hero-title"
-                className="text-3xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl"
+                className="text-2xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-3xl lg:text-4xl"
               >
                 <span className="block text-foreground/75">Portal Resmi</span>
                 <span className="block text-primary-text">Lembaga Ittihadul Muballighin</span>
               </h1>
             </SectionRevealItem>
             <SectionRevealItem>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:mt-8 sm:text-lg sm:leading-8">
+              <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:mt-6 sm:text-base">
                 Jadwal shalat harian, pemeriksaan surat resmi lewat kode QR, dan kabar terbaru dari pengurus LIM
                 Pondok Pesantren Lirboyo.
               </p>
@@ -175,11 +175,11 @@ export default function HomePage() {
         <SectionRevealItem className="mx-auto w-full max-w-xl text-center">
           <h2
             id="akses-cepat-title"
-            className="text-2xl font-semibold tracking-tight text-balance text-primary-text sm:text-3xl"
+            className="text-xl font-semibold tracking-tight text-balance text-primary-text sm:text-2xl"
           >
             Akses cepat tanpa akun
           </h2>
-          <p className="mt-3 text-sm leading-7 text-muted-foreground sm:mt-4 sm:text-lg">Tidak perlu akun untuk layanan berikut.</p>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground sm:mt-4 sm:text-base">Tidak perlu akun untuk layanan berikut.</p>
         </SectionRevealItem>
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:mt-12">
           {publicServices.map((service, index) => (
@@ -190,10 +190,10 @@ export default function HomePage() {
             >
               <Link
                 href={service.href}
-                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-4 outline-none transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_44px_-26px_var(--primary)/0.45] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
+                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-4 outline-none transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_44px_-26px_color-mix(in_oklab,var(--primary)_40%,transparent)] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
               >
                 <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
-                  <h3 className="text-base font-semibold text-foreground sm:text-lg transition-colors duration-300 group-hover:text-primary-text">
+                  <h3 className="text-base font-semibold text-foreground transition-colors duration-300 group-hover:text-primary-text">
                     {service.title}
                   </h3>
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-[transform,background-color,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:bg-primary/10 group-hover:text-primary-text motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0">

@@ -9,8 +9,8 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
   if (!article) notFound()
   return (
     <article>
-      <h1 className="text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">{article.title}</h1>
-      {article.excerpt && <p className="mt-4 text-base leading-7 sm:text-lg sm:leading-8 text-muted-foreground">{article.excerpt}</p>}
+      <h1 className="text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">{article.title}</h1>
+      {article.excerpt && <p className="mt-4 text-sm leading-6 sm:text-base sm:leading-7 text-muted-foreground">{article.excerpt}</p>}
       {article.publishedAt && (
         <time
           dateTime={new Date(article.publishedAt).toISOString()}

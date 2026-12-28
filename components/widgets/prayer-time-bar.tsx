@@ -361,15 +361,13 @@ export function JadwalShalatWidget({
             </div>
               <ModeMini value={d.mode} onChange={d.setMode} tone="onPrimary" />
           </div>
-          <h2 className="mt-0 flex items-center gap-1.5 text-sm font-bold tracking-wide uppercase">Jadwal shalat
-            <span className="text-sm text-muted-foreground/80 ms-1">▾</span>
-          </h2>
+          <h2 className="mt-1 text-sm font-semibold">Jadwal Shalat</h2>
           <p className="mt-0.5 text-sm text-primary-foreground/90" title={d.lokasi.name}>
             {d.lokasi.name}
           </p>
 
           <p className="mt-3 flex items-baseline justify-center font-semibold tabular-nums" suppressHydrationWarning>
-            <span className="text-5xl leading-none tracking-tight sm:text-7xl">{jamMenit}</span>
+            <span className="text-5xl leading-none tracking-tight sm:text-6xl">{jamMenit}</span>
             <span className="ml-1 text-xl text-primary-foreground/90 sm:text-2xl">{detik}</span>
           </p>
 

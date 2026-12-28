@@ -21,10 +21,10 @@ export default function PermohonanGuruBantuPage() {
       <header className="grid gap-8 border-b border-border py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-16">
         <div>
           <p className="text-sm font-medium text-muted-foreground">Wajib Khidmah</p>
-          <h1 className="mt-2 max-w-xl text-2xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl">
+          <h1 className="mt-2 max-w-xl text-2xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-3xl">
             Permohonan guru bantu
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-sm leading-relaxed sm:text-base text-muted-foreground">
             Untuk lembaga pendidikan yang ingin mendapat guru bantu dari LIM Pondok Pesantren Lirboyo. Tidak perlu
             akun — isi formulir ini sekali, lalu tim pusat akan meninjaunya.
           </p>
