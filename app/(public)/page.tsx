@@ -118,7 +118,7 @@ export default function HomePage() {
       <div className="relative overflow-hidden">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-primary/10 via-primary/5 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-linear-to-b from-primary/10 via-primary/5 to-transparent"
         />
       <SectionReveal
         trigger="load"
