@@ -1,7 +1,7 @@
 // app/(public)/page.tsx
 import Link from 'next/link'
 import { Suspense } from 'react'
-import { ArrowUpRight, FileCheck, Newspaper, Send } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from '@/components/ui/button'
 import { PrayerTimeBar } from '@/components/widgets/prayer-time-bar'
@@ -16,36 +16,44 @@ const publicServices = [
     href: '/verifikasi',
     title: 'Verifikasi Surat',
     description: 'Masukkan kode pada QR di lembar surat untuk melihat nomor, perihal, pengirim, dan status surat.',
-    icon: FileCheck,
   },
   {
     href: '/artikel',
     title: 'Artikel',
     description: 'Tulisan dan pengumuman dari LIM yang sudah dipublikasikan.',
-    icon: Newspaper,
   },
   {
     href: '/permohonan-guru-bantu',
     title: 'Permohonan guru bantu',
     description: 'Formulir bagi lembaga pendidikan yang ingin mengajukan guru bantu Wajib Khidmah.',
-    icon: Send,
   },
 ] as const
 
 async function LatestArticles() {
   const articles = await listPublishedArticles(3)
 
+  const sectionClassName = 'mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-24'
+
   if (articles.length === 0) {
-    return null
+    return (
+      <SectionReveal aria-labelledby="artikel-title" className={sectionClassName}>
+        <SectionRevealItem>
+          <h2 id="artikel-title" className="text-2xl font-semibold tracking-tight text-balance text-primary-text sm:text-3xl">
+            Artikel terbaru
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">Belum ada artikel yang dipublikasikan.</p>
+        </SectionRevealItem>
+      </SectionReveal>
+    )
   }
 
   return (
     <SectionReveal
       aria-labelledby="artikel-title"
-      className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-24"
+      className={sectionClassName}
     >
       <SectionRevealItem className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <h2 id="artikel-title" className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">
+        <h2 id="artikel-title" className="text-2xl font-semibold tracking-tight text-balance text-primary-text sm:text-3xl">
           Artikel terbaru
         </h2>
         <Link
@@ -107,6 +115,11 @@ export default function HomePage() {
   return (
     <>
       {/* Hero — judul + deskripsi + CTA, jadwal shalat di bawah */}
+      <div className="relative overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-primary/10 via-primary/5 to-transparent"
+        />
       <SectionReveal
         trigger="load"
         aria-labelledby="hero-title"
@@ -116,7 +129,7 @@ export default function HomePage() {
             <SectionRevealItem>
               <h1
                 id="hero-title"
-                className="text-3xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl"
+                className="text-3xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-6xl"
               >
                 <span className="block text-foreground/75">Portal Resmi</span>
                 <span className="block text-primary-text">Lembaga Ittihadul Muballighin</span>
@@ -139,7 +152,7 @@ export default function HomePage() {
                 href="/verifikasi"
                 className={cn(
                   buttonVariants({ variant: 'outline', size: 'lg' }),
-                  'h-12 rounded-full border-primary/40 px-7 text-primary-text hover:bg-primary/5 hover:text-primary-text',
+                  'h-12 rounded-full border-transparent bg-primary/10 px-7 text-primary-text hover:bg-primary/15 hover:text-primary-text',
                 )}
               >
                 Periksa Surat
@@ -152,16 +165,17 @@ export default function HomePage() {
             </div>
           </SectionRevealItem>
         </SectionReveal>
+      </div>
 
       {/* Layanan publik */}
       <SectionReveal
         aria-labelledby="akses-cepat-title"
         className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-20"
       >
-        <SectionRevealItem className="w-full">
+        <SectionRevealItem className="mx-auto w-full max-w-xl text-center">
           <h2
             id="akses-cepat-title"
-            className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl"
+            className="text-2xl font-semibold tracking-tight text-balance text-primary-text sm:text-3xl"
           >
             Akses cepat tanpa akun
           </h2>
@@ -178,13 +192,13 @@ export default function HomePage() {
                 href={service.href}
                 className="group flex h-full flex-col rounded-2xl border border-border bg-card p-4 outline-none transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/30 group-hover:shadow-[0_20px_44px_-26px_var(--primary)/0.45] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
               >
-                <div className="flex items-start gap-3">
-                  <span className="flex shrink-0 size-7 items-center justify-center rounded-full bg-muted text-muted-foreground transition-[transform,background-color,color] duration-300 group-hover:scale-105 group-hover:bg-primary/15 group-hover:text-primary-text motion-reduce:group-hover:scale-100">
-                    <service.icon aria-hidden className="size-4" />
-                  </span>
+                <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
                   <h3 className="text-base font-semibold text-foreground sm:text-lg transition-colors duration-300 group-hover:text-primary-text">
                     {service.title}
                   </h3>
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-[transform,background-color,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:bg-primary/10 group-hover:text-primary-text motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0">
+                    <ArrowUpRight aria-hidden className="size-4" />
+                  </span>
                 </div>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{service.description}</p>
               </Link>
