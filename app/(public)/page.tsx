@@ -42,15 +42,15 @@ async function LatestArticles() {
   return (
     <SectionReveal
       aria-labelledby="artikel-title"
-      className="mx-auto w-full max-w-4xl px-5 py-20 sm:px-6 lg:px-8 lg:py-32"
+      className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-32"
     >
       <SectionRevealItem className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <h2 id="artikel-title" className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl">
+        <h2 id="artikel-title" className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">
           Artikel terbaru
         </h2>
         <Link
           href="/artikel"
-          className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="group inline-flex min-h-11 items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           Semua artikel
           <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -89,7 +89,7 @@ async function LatestArticles() {
 
 function LatestArticlesSkeleton() {
   return (
-    <div aria-hidden className="mx-auto w-full max-w-4xl px-5 py-20 sm:px-6 lg:px-8 lg:py-32">
+    <div aria-hidden className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-32">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className="space-y-3 rounded-2xl border border-border p-6">
@@ -116,7 +116,7 @@ export default function HomePage() {
             <SectionRevealItem>
               <h1
                 id="hero-title"
-                className="text-3xl leading-none font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl"
+                className="text-3xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl"
               >
                 <span className="block text-foreground/75">Portal Resmi</span>
                 <span className="block text-primary-text">Lembaga Ittihadul Muballighin</span>
@@ -128,8 +128,7 @@ export default function HomePage() {
                 Pondok Pesantren Lirboyo.
               </p>
             </SectionRevealItem>
-            {/* CTA hanya di desktop, mobile pakai tombol di bawah hero */}
-            <SectionRevealItem className="hidden sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+            <SectionRevealItem className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/falak"
                 className={cn(buttonVariants({ size: 'lg' }), 'h-12 rounded-full px-8')}
@@ -154,40 +153,21 @@ export default function HomePage() {
           </SectionRevealItem>
         </SectionReveal>
 
-        {/* CTA tambahan di mobile */}
-        <div className="mt-8 flex flex-col items-start gap-3 px-5 sm:hidden">
-          <Link
-            href="/falak"
-            className={cn(buttonVariants({ size: 'lg' }), 'h-12 rounded-full px-8')}
-          >
-            Lihat Jadwal Shalat
-          </Link>
-          <Link
-            href="/verifikasi"
-            className={cn(
-              buttonVariants({ variant: 'outline', size: 'lg' }),
-              'h-12 rounded-full border-primary/40 px-7 text-primary-text hover:bg-primary/5 hover:text-primary-text',
-            )}
-          >
-            Periksa Surat
-          </Link>
-        </div>
-
       {/* Layanan publik */}
       <SectionReveal
         aria-labelledby="akses-cepat-title"
-        className="mx-auto w-full max-w-4xl px-5 py-20 sm:px-6 lg:px-8 lg:py-28"
+        className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-28"
       >
         <SectionRevealItem className="w-full">
           <h2
             id="akses-cepat-title"
-            className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl"
+            className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl"
           >
             Akses cepat tanpa akun
           </h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground sm:mt-4 sm:text-lg">Tidak perlu akun untuk layanan berikut.</p>
         </SectionRevealItem>
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:mt-20">
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:mt-12">
           {publicServices.map((service) => (
             <SectionRevealItem as="li" key={service.href}>
               <Link
