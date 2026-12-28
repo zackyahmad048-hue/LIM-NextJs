@@ -359,9 +359,11 @@ export function JadwalShalatWidget({
                 )}
               </Button>
             </div>
-            <ModeMini value={d.mode} onChange={d.setMode} tone="onPrimary" />
+              <ModeMini value={d.mode} onChange={d.setMode} tone="onPrimary" />
           </div>
-          <h2 className="mt-2 text-sm font-bold tracking-wide uppercase">Jadwal shalat</h2>
+          <h2 className="mt-0 flex items-center gap-1.5 text-sm font-bold tracking-wide uppercase">Jadwal shalat
+            <span className="text-sm text-muted-foreground/80 ms-1">▾</span>
+          </h2>
           <p className="mt-0.5 text-sm text-primary-foreground/90" title={d.lokasi.name}>
             {d.lokasi.name}
           </p>
