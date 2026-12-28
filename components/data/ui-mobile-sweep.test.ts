@@ -61,9 +61,9 @@ describe('UI mobile sweep (kontrak statis)', () => {
     expect(falak).toContain('size-11 md:size-8')
 
     const bar = read('components/widgets/prayer-time-bar.tsx')
-    // switch mode di widget ini menggunakan min-h-8 (ukuran kompakt), area sentuh tetap dipakai via tombol pembungkus
+    // switch mode di widget ini menggunakan min-h-6 (ukuran lebih kompakt), area sentuh tetap dipakai via tombol pembungkus
     expect(bar).toContain('size-11 rounded-full')
-    expect(bar).toContain('min-h-8')
+    expect(bar).toContain('min-h-6')
 
     const widget = read('components/widgets/prayer-time-widget.tsx')
     expect(widget).toContain('size-11 md:size-7')

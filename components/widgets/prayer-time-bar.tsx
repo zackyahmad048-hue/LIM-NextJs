@@ -225,11 +225,11 @@ function ModeMini({
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             transition={{ duration: MOTION.interactionDuration, ease: MOTION.ease }}
-            className="flex min-h-8 items-center px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:min-h-0"
+            className="flex min-h-6 items-center px-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:min-h-0"
           >
             <span
               className={cn(
-                'flex h-6 items-center rounded-full px-1.5 text-xs font-medium transition-colors',
+                'flex h-5 items-center rounded-full px-1 text-xs font-medium transition-colors',
                 diAtasPrimary
                   ? aktif
                     ? // text-primary (bukan -text): pil berlatar terang (primary-foreground),
