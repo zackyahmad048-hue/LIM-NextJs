@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, useTransition } from 'react'
 import { FormAlert } from '@/components/forms/form-alert'
 import Link from 'next/link'
-import { CircleCheck } from 'lucide-react'
+import { Check, CircleCheck } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -238,25 +238,42 @@ export function PermohonanForm() {
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate className="relative">
       <nav aria-label="Langkah permohonan" className="mb-8">
-        <ol className="flex flex-wrap gap-2">
+        <ol className="flex items-start">
           {STEP_TITLES.map((title, i) => (
-            <li key={title}>
+            <li key={title} className={cn('flex items-start gap-2', i < STEP_TITLES.length - 1 && 'flex-1 sm:gap-3')}>
               <button
                 type="button"
                 disabled={i > maxReached}
                 aria-current={i === step ? 'step' : undefined}
+                aria-label={`Langkah ${i + 1}: ${title}`}
                 onClick={() => setStep(i)}
-                className={cn(
-                  'inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50',
-                  i === step
-                    ? 'border-primary bg-primary text-primary-foreground'
-                    : i < step
-                      ? 'border-primary/40 bg-primary/5 text-primary-text hover:bg-primary/10'
-                      : 'border-border text-muted-foreground hover:text-foreground',
-                )}
+                className="group flex shrink-0 flex-col items-center gap-2 outline-none disabled:cursor-not-allowed disabled:opacity-50"
               >
-                <span className="tabular-nums">{i + 1}.</span> {title}
+                <span
+                  className={cn(
+                    'flex size-9 items-center justify-center rounded-full border text-sm font-semibold tabular-nums transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring/50',
+                    i === step
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : i < step
+                        ? 'border-primary/40 bg-primary/10 text-primary-text group-hover:bg-primary/15'
+                        : 'border-border bg-background text-muted-foreground group-hover:text-foreground',
+                  )}
+                >
+                  {i < step ? <Check aria-hidden className="size-4" /> : i + 1}
+                </span>
+                <span
+                  className={cn(
+                    'max-w-20 text-center text-sm leading-tight sm:max-w-24',
+                    i === step ? 'font-medium text-foreground' : i < step ? 'text-primary-text' : 'text-muted-foreground',
+                    i !== step && 'hidden sm:block',
+                  )}
+                >
+                  {title}
+                </span>
               </button>
+              {i < STEP_TITLES.length - 1 && (
+                <span aria-hidden className={cn('mt-[17px] h-px flex-1', i < step ? 'bg-primary' : 'bg-border')} />
+              )}
             </li>
           ))}
         </ol>

@@ -92,7 +92,7 @@ export function FalakHero({
   return (
     <section aria-label="Ringkasan waktu shalat hari ini" className="rounded-2xl border border-border/60 bg-card p-4 sm:p-6">
       {/* Toggle Standar / Istiwa' */}
-      <div className="mb-4 flex w-full rounded-md bg-muted p-0.5 sm:w-auto" role="group" aria-label="Standar waktu">
+      <div className="mb-4 flex w-fit rounded-full bg-muted p-0.5" role="group" aria-label="Standar waktu">
         {MODE_OPTIONS.map((pilihan) => (
           <button
             key={pilihan}
@@ -100,10 +100,10 @@ export function FalakHero({
             onClick={() => setMode(pilihan)}
             aria-pressed={mode === pilihan}
             className={cn(
-              "flex-1 min-h-11 rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:flex-none sm:min-h-0 sm:py-1.5",
+              "min-h-11 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:min-h-0",
               mode === pilihan
                 ? "bg-card text-foreground shadow-sm"
-                : "text-muted-foreground",
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             {pilihan === "standar" ? "Standar" : "Istiwa'"}
