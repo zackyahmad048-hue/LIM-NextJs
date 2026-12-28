@@ -91,16 +91,17 @@ export function FalakHero({
 
   return (
     <section aria-label="Ringkasan waktu shalat hari ini" className="rounded-2xl border border-border/60 bg-card p-4 sm:p-6">
-      {/* Toggle Standar / Istiwa' */}
-      <div className="mb-4 flex w-fit rounded-full bg-muted p-0.5" role="group" aria-label="Standar waktu">
+      {/* Toggle Standar / Istiwa' — dipindahkan samping kanan title "Jadwal shalat" */}
+      <div className="flex items-center gap-2 mb-0">
         {MODE_OPTIONS.map((pilihan) => (
           <button
             key={pilihan}
             type="button"
             onClick={() => setMode(pilihan)}
             aria-pressed={mode === pilihan}
+            aria-label={pilihan === "standar" ? "Waktu Standar (WIB)" : "Waktu Istiwa' (WIS)"}
             className={cn(
-              "min-h-11 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:min-h-0",
+              "min-h-4 rounded-full px-2 py-0.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
               mode === pilihan
                 ? "bg-card text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground",
@@ -109,6 +110,9 @@ export function FalakHero({
             {pilihan === "standar" ? "Standar" : "Istiwa'"}
           </button>
         ))}
+        <h2 className="mt-0 text-sm font-bold tracking-wide uppercase">Jadwal shalat
+          <span className="text-xs text-muted-foreground/80 ms-1">▾</span>
+        </h2>
       </div>
 
       {/* Jam berjalan: jam utama besar + jam lain kecil di samping */}
