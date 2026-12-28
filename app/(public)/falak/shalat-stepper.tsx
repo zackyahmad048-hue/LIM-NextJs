@@ -116,7 +116,7 @@ export function ShalatStepper({
       </div>
 
       {/* Desktop: titik horizontal di atas 6 tile jam */}
-      <div className="hidden lg:flex lg:flex-col gap-4">
+      <div className="hidden lg:flex lg:flex-col gap-3">
         <div className="relative w-full flex items-center justify-between px-2">
           {URUTAN_TAMPIL.map((kunci, i) => {
             const isPassed = indeksBerikut !== -1 && i < indeksBerikut;
@@ -126,7 +126,6 @@ export function ShalatStepper({
               : isNext
                 ? "bg-primary"
                 : "bg-muted-foreground/30";
-            const isLast = i === URUTAN_TAMPIL.length - 1;
             return (
               <div key={kunci} className="relative flex flex-col items-center gap-0.5">
                 <div
@@ -136,14 +135,6 @@ export function ShalatStepper({
                     dotColor,
                   )}
                 />
-                {!isLast && (
-                  <div
-                    className="absolute -top-1 left-[50%] -translate-x-1/2 w-[1px] h-2 border-t border-border"
-                  />
-                )}
-                <span className="text-[10px] font-medium text-foreground uppercase leading-none">
-                  {NAMA_TAMPIL[kunci]}
-                </span>
               </div>
             );
           })}
@@ -163,7 +154,7 @@ export function ShalatStepper({
                 )}
               >
                 <Icon className={cn("size-4 shrink-0", isPassed && "text-primary")} aria-hidden />
-                <span className={cn(isNext ? "font-semibold" : "", "text-foreground text-[10px] uppercase leading-none")}>
+                <span className={cn(isNext ? "font-semibold" : "font-medium", "text-foreground text-sm uppercase leading-none")}>
                   {NAMA_TAMPIL[kunci]}
                 </span>
                 <span className="tabular-nums text-sm">{waktu[kunci]}</span>

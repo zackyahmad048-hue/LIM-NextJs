@@ -263,7 +263,7 @@ export function FalakClient() {
             )}
           </div>
 
-          <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_360px] lg:gap-8">
+          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-8">
             <div className="flex flex-col gap-6">
               {!(error && !jadwal) && (
                 <FalakHero jadwal={jadwal} loading={loading} mode={mode} setMode={setMode} />
@@ -380,7 +380,7 @@ export function FalakClient() {
                         <>
                           <span
                             className={cn(
-                              "absolute right-1 top-1 text-[0.625rem] leading-none sm:text-sm",
+                              "absolute right-1 top-1 text-[0.75rem] leading-none sm:text-sm",
                               hariJumat
                                 ? "text-success"
                                 : hariAhad
@@ -410,7 +410,7 @@ export function FalakClient() {
                           </span>
                           <span
                             className={cn(
-                              "mt-1 text-[0.625rem] leading-none uppercase tracking-tight sm:text-sm",
+                              "mt-1 text-[0.75rem] leading-none uppercase tracking-tight sm:text-sm",
                               hariJumat
                                 ? "text-success"
                                 : hariAhad
@@ -437,13 +437,13 @@ export function FalakClient() {
                               hariJumat ? "text-success/60" : hariAhad ? "text-destructive/60" : "text-muted-foreground/60",
                             )}
                           >
-                            <span className={cn("absolute right-1 top-1 text-[0.625rem] leading-none sm:text-sm", hariJumat ? "text-success/60" : hariAhad ? "text-destructive/60" : "text-muted-foreground/60")}>
+                            <span className={cn("absolute right-1 top-1 text-[0.75rem] leading-none sm:text-sm", hariJumat ? "text-success/60" : hariAhad ? "text-destructive/60" : "text-muted-foreground/60")}>
                               {sel.hijri}
                             </span>
                             <span className={cn("text-sm font-semibold tabular-nums sm:text-base", hariJumat ? "text-success/60" : hariAhad ? "text-destructive/60" : "text-muted-foreground/60")}>
                               {sel.tanggal.getDate()}
                             </span>
-                            <span className={cn("mt-1 text-[0.625rem] leading-none uppercase tracking-tight sm:text-sm", hariJumat ? "text-success/60" : hariAhad ? "text-destructive/60" : "text-muted-foreground/60")}>
+                            <span className={cn("mt-1 text-[0.75rem] leading-none uppercase tracking-tight sm:text-sm", hariJumat ? "text-success/60" : hariAhad ? "text-destructive/60" : "text-muted-foreground/60")}>
                               {sel.pasaran}
                             </span>
                           </div>

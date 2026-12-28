@@ -92,7 +92,7 @@ export function FalakHero({
   return (
     <section aria-label="Ringkasan waktu shalat hari ini" className="rounded-2xl border border-border/60 bg-card p-4 sm:p-6">
       {/* Toggle Standar / Istiwa' */}
-      <div className="mb-4 flex w-full rounded-md bg-muted p-0.5 sm:w-auto" role="group" aria-label="Standar waktu">
+      <div className="mb-4 flex w-fit rounded-full bg-muted p-0.5" role="group" aria-label="Standar waktu">
         {MODE_OPTIONS.map((pilihan) => (
           <button
             key={pilihan}
@@ -100,10 +100,10 @@ export function FalakHero({
             onClick={() => setMode(pilihan)}
             aria-pressed={mode === pilihan}
             className={cn(
-              "flex-1 min-h-11 rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:flex-none sm:min-h-0 sm:py-1.5",
+              "min-h-11 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:min-h-0",
               mode === pilihan
                 ? "bg-card text-foreground shadow-sm"
-                : "text-muted-foreground",
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             {pilihan === "standar" ? "Standar" : "Istiwa'"}
@@ -120,7 +120,7 @@ export function FalakHero({
           <span className="text-xs font-medium text-muted-foreground">{labelUtama}</span>
         </div>
         <div className="flex flex-col items-end justify-end">
-          <span className="text-sm font-medium text-muted-foreground tabular-nums whitespace-nowrap">
+          <span className="text-base font-semibold text-muted-foreground tabular-nums whitespace-nowrap sm:text-lg">
             {jamLain}
           </span>
           <span className="text-xs font-medium text-muted-foreground uppercase leading-none">
@@ -133,8 +133,8 @@ export function FalakHero({
       <div className="mt-5 rounded-xl bg-primary/10 p-4">
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
-            <div>
-              <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-muted-foreground">
                 Menuju waktu berikutnya
               </p>
               <p className="mt-1 text-lg font-semibold text-primary-text sm:text-2xl">

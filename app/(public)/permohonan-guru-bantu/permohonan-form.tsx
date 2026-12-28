@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, useTransition } from 'react'
 import { FormAlert } from '@/components/forms/form-alert'
 import Link from 'next/link'
-import { CircleCheck } from 'lucide-react'
+import { Check, CircleCheck } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -59,6 +59,57 @@ const SAMPLE_KEY = {
 
 const fileIdentity = (f: File) => `${f.name}:${f.size}:${f.lastModified}`
 
+// Lima langkah mengikuti section form yang sudah ada. Semua field tetap terpasang di DOM
+// (langkah tidak aktif hanya disembunyikan), sehingga pengiriman FormData tidak berubah.
+const STEP_TITLES = ['Lembaga pendidikan', 'Pengasuh', 'Penanggung jawab', 'Profil madrasah', 'Kebutuhan guru bantu'] as const
+const STEP_FIELDS: ReadonlyArray<readonly string[]> = [
+  ['namaLembagaPendidikan', 'rtRw', 'desaKelurahan', 'kecamatan', 'kabupatenKota', 'provinsi', 'noTeleponLembaga', 'mediaSosial'],
+  ['namaPengasuh', 'statusPengasuh', 'alumniTahunPengasuh', 'statusPengasuhLainnya', 'noHpPengasuh', 'fotoPengasuhUrl'],
+  ['namaPJ', 'statusPJ', 'alumniTahunPJ', 'statusPJLainnya', 'noHpPJ', 'fotoPJUrl'],
+  ['lokasiMadrasah', 'jenisPendidikan', 'bahasaKitab', 'bahasaPengantar', 'jumlahPengurusPutra', 'jumlahPengurusPutri', 'jumlahSantriPutra', 'jumlahSantriPutri'],
+  ['jumlahGuruDiminta', 'jenisKeahlian', 'tugasDiamanatkan', 'kitabAkanDiajarkan', 'catatanCalonGuru', 'filePdfUrl'],
+]
+
+function stepForField(field: string): number {
+  const i = STEP_FIELDS.findIndex((fields) => fields.includes(field))
+  return i >= 0 ? i : 0
+}
+
+type FileToUpload = { field: string; kind: UploadKind; label: string; file: File }
+
+// Validasi satu langkah (onlyStep) atau seluruh form. Berkas langkah lain tidak ikut dinilai/diupload.
+function validatePermohonan(data: FormData, onlyStep?: number): { errors: Errors; files: FileToUpload[] } {
+  const fileErrors: Errors = {}
+  const files: FileToUpload[] = []
+  for (const f of FILE_FIELDS) {
+    const value = data.get(f.input)
+    data.delete(f.input)
+    const inScope = onlyStep === undefined || STEP_FIELDS[onlyStep].includes(f.field)
+    if (!(value instanceof File) || value.size === 0) {
+      if (inScope) fileErrors[f.field] = [f.kind === 'foto' ? 'Foto wajib diunggah' : 'Dokumen PDF wajib diunggah']
+      continue
+    }
+    const problem = fileProblem(value, f.kind)
+    if (problem) {
+      if (inScope) fileErrors[f.field] = [problem]
+    } else if (inScope) {
+      files.push({ field: f.field, kind: f.kind, label: f.label, file: value })
+    }
+  }
+  const preview = submitPermohonanGuruBantuSchema.safeParse({
+    ...permohonanFormDataToObject(data),
+    fotoPengasuhUrl: SAMPLE_KEY.foto,
+    fotoPJUrl: SAMPLE_KEY.foto,
+    filePdfUrl: SAMPLE_KEY.dokumen,
+  })
+  const allFieldErrors: Errors = preview.success ? {} : preview.error.flatten().fieldErrors
+  const fieldErrors: Errors = {}
+  for (const [key, msgs] of Object.entries(allFieldErrors)) {
+    if (onlyStep === undefined || STEP_FIELDS[onlyStep].includes(key)) fieldErrors[key] = msgs
+  }
+  return { errors: { ...fieldErrors, ...fileErrors }, files }
+}
+
 export function PermohonanForm() {
   const formRef = useRef<HTMLFormElement>(null)
   // Berkas yang sudah terunggah tidak diunggah ulang saat pengguna memperbaiki isian lain.
@@ -68,6 +119,9 @@ export function PermohonanForm() {
   const [progress, setProgress] = useState<string | null>(null)
   const [result, setResult] = useState<SubmitPermohonanResult | null>(null)
   const [pending, startTransition] = useTransition()
+  const [step, setStep] = useState(0)
+  const [maxReached, setMaxReached] = useState(0)
+  const firstStepRender = useRef(true)
 
   useEffect(() => {
     if (Object.keys(errors).length === 0) return
@@ -78,38 +132,51 @@ export function PermohonanForm() {
     if (result) window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [result])
 
+  useEffect(() => {
+    if (firstStepRender.current) {
+      firstStepRender.current = false
+      return
+    }
+    if (Object.keys(errors).length > 0) return
+    const panel = formRef.current?.querySelector<HTMLElement>(`[data-step-panel="${step}"]`)
+    panel?.scrollIntoView({ block: 'start' })
+    panel?.focus({ preventScroll: true })
+  }, [step, errors])
+
+  function handleNext() {
+    const form = formRef.current
+    if (!form) return
+    const { errors: stepErrors } = validatePermohonan(new FormData(form), step)
+    if (Object.keys(stepErrors).length > 0) {
+      setErrors(stepErrors)
+      setFormError('Periksa kembali isian yang ditandai.')
+      return
+    }
+    setErrors({})
+    setFormError(null)
+    const next = Math.min(step + 1, STEP_TITLES.length - 1)
+    setStep(next)
+    setMaxReached((m) => Math.max(m, next))
+  }
+
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const form = event.currentTarget
-    const data = new FormData(form)
+    // Enter pada langkah selain terakhir berarti "Lanjut", bukan kirim.
+    if (step < STEP_TITLES.length - 1) {
+      handleNext()
+      return
+    }
+    const data = new FormData(event.currentTarget)
 
     startTransition(async () => {
       setFormError(null)
 
-      // 1. Cek berkas di sisi klien dulu supaya tidak menunggu unggahan yang pasti ditolak.
-      const fileErrors: Errors = {}
-      const files: Array<{ field: string; kind: UploadKind; label: string; file: File }> = []
-      for (const f of FILE_FIELDS) {
-        const value = data.get(f.input)
-        data.delete(f.input)
-        if (!(value instanceof File) || value.size === 0) {
-          fileErrors[f.field] = [f.kind === 'foto' ? 'Foto wajib diunggah' : 'Dokumen PDF wajib diunggah']
-          continue
-        }
-        const problem = fileProblem(value, f.kind)
-        if (problem) fileErrors[f.field] = [problem]
-        else files.push({ ...f, file: value })
-      }
-      // Validasi semua isian sekaligus (key berkas diisi contoh sah supaya hanya field teks yang dinilai).
-      const preview = submitPermohonanGuruBantuSchema.safeParse({
-        ...permohonanFormDataToObject(data),
-        fotoPengasuhUrl: SAMPLE_KEY.foto,
-        fotoPJUrl: SAMPLE_KEY.foto,
-        filePdfUrl: SAMPLE_KEY.dokumen,
-      })
-      const fieldErrors: Errors = preview.success ? {} : preview.error.flatten().fieldErrors
-      if (Object.keys(fileErrors).length > 0 || Object.keys(fieldErrors).length > 0) {
-        setErrors({ ...fieldErrors, ...fileErrors })
+      // 1. Validasi seluruh form di sisi klien dulu supaya tidak menunggu unggahan yang pasti ditolak.
+      const { errors: validationErrors, files } = validatePermohonan(data)
+      if (Object.keys(validationErrors).length > 0) {
+        const firstKey = Object.keys(validationErrors)[0]
+        if (firstKey) setStep(stepForField(firstKey))
+        setErrors(validationErrors)
         setFormError('Periksa kembali isian yang ditandai.')
         return
       }
@@ -127,6 +194,7 @@ export function PermohonanForm() {
           })
           if (!presign.success || !presign.data) {
             setProgress(null)
+            setStep(stepForField(f.field))
             setErrors({ [f.field]: [presign.error ?? 'Berkas ditolak'] })
             setFormError(presign.error ?? `Gagal mengunggah ${f.label}.`)
             return
@@ -138,6 +206,7 @@ export function PermohonanForm() {
           }).catch(() => null)
           if (!put?.ok) {
             setProgress(null)
+            setStep(stepForField(f.field))
             setErrors({ [f.field]: ['Unggahan gagal, coba lagi'] })
             setFormError(`Gagal mengunggah ${f.label}. Periksa koneksi lalu kirim ulang.`)
             return
@@ -157,6 +226,8 @@ export function PermohonanForm() {
         setResult(res.data)
         return
       }
+      const firstServerKey = res.errors ? Object.keys(res.errors)[0] : undefined
+      if (firstServerKey) setStep(stepForField(firstServerKey))
       setErrors(res.errors ?? {})
       setFormError(res.error ?? 'Permohonan gagal dikirim.')
     })
@@ -166,6 +237,52 @@ export function PermohonanForm() {
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate className="relative">
+      <nav aria-label="Langkah permohonan" className="mb-8">
+        <ol className="flex items-start">
+          {STEP_TITLES.map((title, i) => (
+            <li key={title} className={cn('flex items-start gap-2', i < STEP_TITLES.length - 1 && 'flex-1 sm:gap-3')}>
+              <button
+                type="button"
+                disabled={i > maxReached}
+                aria-current={i === step ? 'step' : undefined}
+                aria-label={`Langkah ${i + 1}: ${title}`}
+                onClick={() => setStep(i)}
+                className="group flex shrink-0 flex-col items-center gap-2 outline-none disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <span
+                  className={cn(
+                    'flex size-9 items-center justify-center rounded-full border text-sm font-semibold tabular-nums transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring/50',
+                    i === step
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : i < step
+                        ? 'border-primary/40 bg-primary/10 text-primary-text group-hover:bg-primary/15'
+                        : 'border-border bg-background text-muted-foreground group-hover:text-foreground',
+                  )}
+                >
+                  {i < step ? <Check aria-hidden className="size-4" /> : i + 1}
+                </span>
+                <span
+                  className={cn(
+                    'max-w-20 text-center text-sm leading-tight sm:max-w-24',
+                    i === step ? 'font-medium text-foreground' : i < step ? 'text-primary-text' : 'text-muted-foreground',
+                    i !== step && 'hidden sm:block',
+                  )}
+                >
+                  {title}
+                </span>
+              </button>
+              {i < STEP_TITLES.length - 1 && (
+                <span aria-hidden className={cn('mt-[17px] h-px flex-1', i < step ? 'bg-primary' : 'bg-border')} />
+              )}
+            </li>
+          ))}
+        </ol>
+        <p aria-live="polite" className="mt-3 text-sm text-muted-foreground">
+          Langkah {step + 1} dari {STEP_TITLES.length}: {STEP_TITLES[step]}
+        </p>
+      </nav>
+
+      <div hidden={step !== 0} data-step-panel={0} tabIndex={-1} className="outline-none">
       <Section number="1" title="Lembaga pendidikan" description="Identitas dan alamat lembaga yang mengajukan.">
         <Field name="namaLembagaPendidikan" label="Nama lembaga" errors={errors} className="md:col-span-2">
           {(p) => <Input {...p} autoComplete="organization" />}
@@ -199,10 +316,17 @@ export function PermohonanForm() {
           {(p) => <Input {...p} />}
         </Field>
       </Section>
+      </div>
 
+      <div hidden={step !== 1} data-step-panel={1} tabIndex={-1} className="outline-none">
       <PersonSection number="2" title="Pengasuh" prefix="Pengasuh" fileInput="fotoPengasuh" errors={errors} />
-      <PersonSection number="3" title="Penanggung jawab" prefix="PJ" fileInput="fotoPJ" errors={errors} />
+      </div>
 
+      <div hidden={step !== 2} data-step-panel={2} tabIndex={-1} className="outline-none">
+      <PersonSection number="3" title="Penanggung jawab" prefix="PJ" fileInput="fotoPJ" errors={errors} />
+      </div>
+
+      <div hidden={step !== 3} data-step-panel={3} tabIndex={-1} className="outline-none">
       <Section number="4" title="Profil madrasah" description="Gambaran lembaga dan jumlah warganya saat ini.">
         <ChoiceGroup
           type="radio"
@@ -240,7 +364,9 @@ export function PermohonanForm() {
         <CountField name="jumlahSantriPutra" label="Santri putra" errors={errors} />
         <CountField name="jumlahSantriPutri" label="Santri putri" errors={errors} />
       </Section>
+      </div>
 
+      <div hidden={step !== 4} data-step-panel={4} tabIndex={-1} className="outline-none">
       <Section number="5" title="Kebutuhan guru bantu" description="Apa yang akan diamanatkan kepada guru yang dikirim.">
         <CountField name="jumlahGuruDiminta" label="Jumlah guru yang diminta" min={1} errors={errors} />
         <ChoiceGroup
@@ -275,6 +401,7 @@ export function PermohonanForm() {
           className="md:col-span-2"
         />
       </Section>
+      </div>
 
       {/* Honeypot anti-bot — disembunyikan dari pengguna dan pembaca layar */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -290,9 +417,27 @@ export function PermohonanForm() {
         <div>
           {formError ? <FormAlert message={formError} className="mb-3" /> : null}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
-              {pending ? (progress ?? 'Memproses…') : 'Kirim permohonan'}
-            </Button>
+            {step > 0 && (
+              <Button
+                type="button"
+                variant="outline"
+                size="lg"
+                disabled={pending}
+                onClick={() => setStep(step - 1)}
+                className="w-full sm:w-auto"
+              >
+                Kembali
+              </Button>
+            )}
+            {step < STEP_TITLES.length - 1 ? (
+              <Button type="button" size="lg" disabled={pending} onClick={handleNext} className="w-full sm:w-auto">
+                Lanjut
+              </Button>
+            ) : (
+              <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
+                {pending ? (progress ?? 'Memproses…') : 'Kirim permohonan'}
+              </Button>
+            )}
             <p aria-live="polite" className="text-sm text-muted-foreground">
               {pending && progress ? 'Jangan tutup halaman ini.' : ''}
             </p>

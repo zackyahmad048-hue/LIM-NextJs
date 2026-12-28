@@ -6,6 +6,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react'
+import { motion } from 'motion/react'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
@@ -13,6 +14,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { enterTransition, enterVariants } from '@/components/motion/motion-tokens'
 import { authClient } from '@/lib/auth-client'
 
 export default function LoginPage() {
@@ -54,7 +56,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-muted px-4 py-6 sm:px-6 sm:py-4">
+    <div className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-muted px-4 py-6 sm:px-6 sm:py-4">
       <Link
         href="/"
         aria-label="Kembali ke beranda"
@@ -63,9 +65,14 @@ export default function LoginPage() {
         <ArrowLeft aria-hidden="true" className="h-5 w-5" />
       </Link>
 
-      <div className="relative z-10 w-full max-w-[420px] motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
+      <motion.div
+        className="relative z-10 w-full max-w-sm sm:max-w-md"
+        initial="hidden"
+        animate="show"
+        variants={enterVariants}
+      >
         <Card className="rounded-xl border border-border bg-card shadow-sm">
-          <CardHeader className="space-y-4 text-center">
+          <CardHeader className="space-y-3 text-center">
             <div className="flex justify-center">
               <Image
                 src="/logo_lim.svg"
@@ -78,11 +85,11 @@ export default function LoginPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <CardTitle className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+              <CardTitle className="text-2xl font-semibold tracking-tight text-foreground">
                 Masuk ke Dashboard
               </CardTitle>
-              <CardDescription className="text-foreground/80">
-                Masukkan kredensial Anda untuk mengakses sistem LIM Digital.
+              <CardDescription className="text-sm text-foreground/80">
+                Masukkan kredensial Anda untuk mengakses sistem LIM Digital Platform.
               </CardDescription>
             </div>
           </CardHeader>
@@ -194,12 +201,19 @@ export default function LoginPage() {
               </div>
             </form>
           </CardContent>
-
-          <p className="mt-6 text-center text-sm text-muted-foreground">
-            Belum punya akun? Hubungi pengelola LIM untuk dibuatkan akun.
-          </p>
         </Card>
-      </div>
+      </motion.div>
+
+      {/* Pesan tambahan - keluar dari card */}
+      <motion.p
+        className="relative z-10 mt-4 text-center text-sm text-muted-foreground"
+        initial="hidden"
+        animate="show"
+        variants={enterVariants}
+        transition={enterTransition(0.15)}
+      >
+        Belum punya akun? Hubungi pengelola LIM untuk dibuatkan akun.
+      </motion.p>
     </div>
   )
 }

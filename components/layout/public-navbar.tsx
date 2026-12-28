@@ -53,10 +53,10 @@ export function PublicNavbar() {
           // scrolled: bar lebar-penuh — latar membungkus area status bar, konten di bawah notch.
           scrolled
             ? "max-w-full rounded-none border-b border-border/80 bg-background/95 pt-[env(safe-area-inset-top)] shadow-sm sm:bg-background/88 sm:backdrop-blur-xl"
-            : "max-w-7xl rounded-2xl border border-border/60 bg-background/95 shadow-[0_8px_30px_-24px_oklch(0.147_0.004_49.3/0.35)] sm:bg-background/72 sm:backdrop-blur-md",
+            : "max-w-6xl rounded-2xl border border-border/60 bg-background/95 shadow-[0_8px_30px_-24px_oklch(0.147_0.004_49.3/0.35)] sm:bg-background/72 sm:backdrop-blur-md",
         )}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link
             href="/"
             className="flex items-center gap-3 rounded-md outline-none transition-opacity hover:opacity-85 focus-visible:ring-3 focus-visible:ring-ring/40"
@@ -80,7 +80,7 @@ export function PublicNavbar() {
           </Link>
 
           <nav
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-1 lg:flex"
             aria-label="Navigasi utama"
           >
             {navigationItems.map((item) => {
@@ -90,7 +90,7 @@ export function PublicNavbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative rounded-full px-4 py-2 text-sm font-medium outline-none transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/40",
+                    "relative rounded-full px-4 py-2 text-sm font-medium tracking-wide uppercase outline-none transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/40",
                     isActive
                       ? "text-primary-text"
                       : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
@@ -111,7 +111,7 @@ export function PublicNavbar() {
             })}
           </nav>
 
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             <ThemeToggle className="rounded-full" />
             <Link
               href="/login"

@@ -97,7 +97,7 @@ export function PublicFullscreenMenu() {
         onClick={() => setOpen(!open)}
         className={cn(
           buttonVariants({ variant: "ghost", size: "icon" }),
-          "h-11 w-11 rounded-full motion-safe:transition-none md:hidden"
+          "h-11 w-11 rounded-full motion-safe:transition-none lg:hidden"
         )}
       >
         <Menu className="h-5 w-5" />
