@@ -316,7 +316,7 @@ export function JadwalShalatWidget({
       <section
         aria-label="Jadwal shalat hari ini"
         className={cn(
-          'w-full overflow-hidden rounded-[2rem] border border-primary/15 bg-card text-card-foreground',
+          'w-full overflow-hidden rounded-2xl border border-primary/15 bg-card text-card-foreground',
           // Shadow pakai var(--primary) agar gelap/terang mengikuti tema
           // (bukan hardcode warna light mode yang tenggelam di dark).
           'shadow-[0_30px_60px_-30px_var(--primary)/0.45]',
@@ -324,7 +324,7 @@ export function JadwalShalatWidget({
         )}
       >
         {/* Kepala oranye solid: lokasi, mode, jam berjalan */}
-        <div className="relative bg-primary px-5 pt-5 pb-6 text-center text-white sm:px-6">
+        <div className="relative bg-primary px-5 pt-4 pb-6 text-center text-primary-foreground sm:px-6">
           <div className="flex items-start justify-between gap-2">
             <div className="flex shrink-0 items-center gap-0.5">
               {bukanDefault && (
@@ -332,7 +332,7 @@ export function JadwalShalatWidget({
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-11 rounded-full text-white hover:bg-white/15 hover:text-white md:size-8"
+                  className="size-11 rounded-full text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground md:size-8"
                   onClick={d.resetLokasi}
                   aria-label="Reset ke Markaz Lirboyo"
                   title="Reset ke Markaz Lirboyo"
@@ -344,34 +344,32 @@ export function JadwalShalatWidget({
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-11 rounded-full text-white hover:bg-white/15 hover:text-white md:size-8"
+                className="size-11 rounded-full text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground md:size-8"
                 onClick={d.deteksi}
                 disabled={d.mendeteksi}
                 aria-label="Gunakan lokasi saya"
                 title="Gunakan lokasi saya"
               >
                 {d.mendeteksi ? (
-                  <Loader2 className="size-4 animate-spin motion-reduce:animate-none text-white" aria-hidden />
+                  <Loader2 className="size-4 animate-spin motion-reduce:animate-none text-primary-foreground" aria-hidden />
                 ) : (
-                  <LocateFixed className="size-4 text-white" aria-hidden />
+                  <LocateFixed className="size-4 text-primary-foreground" aria-hidden />
                 )}
               </Button>
             </div>
-            <div className="min-w-0 flex-1">
-              <h2 className="text-sm font-bold tracking-wide uppercase">Jadwal shalat</h2>
-              <p className="mt-0.5 truncate text-sm text-white/90" title={d.lokasi.name}>
-                {d.lokasi.name}
-              </p>
-            </div>
             <ModeMini value={d.mode} onChange={d.setMode} tone="onPrimary" />
           </div>
+          <h2 className="mt-2 text-sm font-bold tracking-wide uppercase">Jadwal shalat</h2>
+          <p className="mt-0.5 text-sm text-primary-foreground/90" title={d.lokasi.name}>
+            {d.lokasi.name}
+          </p>
 
           <p className="mt-3 flex items-baseline justify-center font-semibold tabular-nums" suppressHydrationWarning>
             <span className="text-5xl leading-none tracking-tight sm:text-7xl">{jamMenit}</span>
-            <span className="ml-1 text-xl text-white/90 sm:text-2xl">{detik}</span>
+            <span className="ml-1 text-xl text-primary-foreground/90 sm:text-2xl">{detik}</span>
           </p>
 
-          <p className="mt-3 text-sm text-white" aria-live="polite">
+          <p className="mt-3 text-sm text-primary-foreground" aria-live="polite">
             {berikutnya && sisaDetik !== null ? (
               <>
                 <span className="font-semibold">{NAMA_SHALAT[berikutnya]}</span>{' '}
@@ -383,8 +381,8 @@ export function JadwalShalatWidget({
             )}
           </p>
           {(tanggalTampil || hijriTampil) && (
-            <p className="mt-2 text-sm leading-relaxed text-white/90 tabular-nums" suppressHydrationWarning>
-              {hari && <span className="font-semibold text-white">{hari}</span>}
+            <p className="mt-2 text-sm leading-relaxed text-primary-foreground/90 tabular-nums" suppressHydrationWarning>
+              {hari && <span className="font-semibold text-primary-foreground">{hari}</span>}
               {sisaTanggal.length > 0 && <>, {sisaTanggal.join(', ')}</>}
               {hijriTampil && (
                 <>
@@ -397,11 +395,11 @@ export function JadwalShalatWidget({
         </div>
 
         {/* Daftar waktu */}
-        <div className="px-3 pt-4 pb-5 sm:px-4">
+        <div className="pt-4 pb-5">
           {d.memuat && (
             <div className="space-y-1" aria-hidden>
               {Array.from({ length: 7 }).map((_, i) => (
-                <div key={i} className="flex items-center justify-between px-4 py-2.5">
+                <div key={i} className="flex items-center justify-between px-5 py-2.5 sm:px-6">
                   <div className="h-4 w-16 animate-pulse rounded bg-muted" />
                   <div className="h-4 w-12 animate-pulse rounded bg-muted" />
                 </div>
@@ -410,7 +408,7 @@ export function JadwalShalatWidget({
           )}
 
           {d.galat && !d.memuat && (
-            <div className="rounded-2xl border border-destructive/20 bg-destructive/5 p-4">
+            <div className="mx-3 rounded-2xl border border-destructive/20 bg-destructive/5 p-4 sm:mx-4">
               <div className="flex items-start gap-3">
                 <AlertCircle className="size-5 shrink-0 text-destructive" aria-hidden />
                 <div className="flex-1">
@@ -428,11 +426,11 @@ export function JadwalShalatWidget({
           {!d.memuat && !d.galat && (
             <>
               {d.basi && (
-                <p className="mb-2 rounded-xl bg-warning/15 px-3 py-2 text-sm text-warning-foreground">
+                <p className="mx-3 mb-2 rounded-xl bg-warning/15 px-3 py-2 text-sm text-warning-foreground sm:mx-4">
                   Server jadwal sedang tidak tersedia — menampilkan data terakhir yang tersimpan.
                 </p>
               )}
-              <ul className="space-y-0.5">
+              <ul>
                 {(() => {
                   const aktifIndex = baris.findIndex(b => b.kunci !== undefined && b.kunci === berikutnya)
                   return baris.map((item, index) => {
@@ -443,9 +441,9 @@ export function JadwalShalatWidget({
                       key={item.nama}
                       aria-current={giliran ? 'time' : undefined}
                       className={cn(
-                        'flex items-center justify-between rounded-lg px-4 py-2 text-sm transition-colors',
+                        'flex items-center justify-between px-5 py-2.5 text-sm transition-colors sm:px-6',
                         giliran
-                          ? 'bg-primary/10 font-semibold text-foreground'
+                          ? 'bg-primary font-semibold text-primary-foreground'
                           : lewat
                             ? 'opacity-60 border-b border-primary/15 text-foreground last:border-b-0'
                             : 'border-b border-primary/15 text-foreground last:border-b-0',
@@ -460,7 +458,7 @@ export function JadwalShalatWidget({
                   })
                 })()}
               </ul>
-              <p className="mt-3 px-4 text-sm text-muted-foreground">
+              <p className="mt-3 px-5 text-sm text-muted-foreground sm:px-6">
                 {d.mode === 'istiwa'
                   ? "Waktu Istiwa' (WIS) · hisab Digital Falak"
                   : 'Waktu Standar (WIB) · hisab Digital Falak'}
