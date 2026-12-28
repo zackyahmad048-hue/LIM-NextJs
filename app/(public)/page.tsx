@@ -174,7 +174,7 @@ export default function HomePage() {
         </div>
 
         {/* PrayerTimeBar mobile - versi ringkas */}
-        <div className="mt-8 px-5 sm:px-6">
+        <div className="mt-8 max-w-xs px-5 sm:px-6">
           <PrayerTimeBar varian="ringkas" />
         </div>
 
