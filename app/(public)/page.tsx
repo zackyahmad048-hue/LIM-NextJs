@@ -42,7 +42,7 @@ async function LatestArticles() {
   return (
     <SectionReveal
       aria-labelledby="artikel-title"
-      className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-32"
+      className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-24"
     >
       <SectionRevealItem className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
         <h2 id="artikel-title" className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">
@@ -89,7 +89,7 @@ async function LatestArticles() {
 
 function LatestArticlesSkeleton() {
   return (
-    <div aria-hidden className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-32">
+    <div aria-hidden className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-24">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className="space-y-3 rounded-2xl border border-border p-6">
@@ -110,7 +110,7 @@ export default function HomePage() {
       <SectionReveal
         trigger="load"
         aria-labelledby="hero-title"
-        className="relative mx-auto max-w-4xl items-center gap-8 px-5 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-20 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:gap-12 lg:px-8"
+        className="relative mx-auto flex max-w-4xl flex-col gap-10 px-5 pt-10 pb-14 sm:px-6 sm:pt-12 sm:pb-16 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:items-center lg:gap-12 lg:px-8 lg:pb-16"
       >
           <div className="min-w-0">
             <SectionRevealItem>
@@ -147,7 +147,7 @@ export default function HomePage() {
             </SectionRevealItem>
           </div>
           <SectionRevealItem className="order-2 lg:order-1">
-            <div className="w-full max-w-[280px] sm:max-w-sm">
+            <div className="w-full max-w-xs sm:max-w-sm">
               <PrayerTimeBar varian="hero" />
             </div>
           </SectionRevealItem>
@@ -156,7 +156,7 @@ export default function HomePage() {
       {/* Layanan publik */}
       <SectionReveal
         aria-labelledby="akses-cepat-title"
-        className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-28"
+        className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-20"
       >
         <SectionRevealItem className="w-full">
           <h2
@@ -168,8 +168,12 @@ export default function HomePage() {
           <p className="mt-3 text-sm leading-7 text-muted-foreground sm:mt-4 sm:text-lg">Tidak perlu akun untuk layanan berikut.</p>
         </SectionRevealItem>
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:mt-12">
-          {publicServices.map((service) => (
-            <SectionRevealItem as="li" key={service.href}>
+          {publicServices.map((service, index) => (
+            <SectionRevealItem
+              as="li"
+              key={service.href}
+              className={index === publicServices.length - 1 ? 'sm:col-span-2 lg:col-span-1' : undefined}
+            >
               <Link
                 href={service.href}
                 className="group flex h-full flex-col rounded-2xl border border-border bg-card p-4 outline-none transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/30 group-hover:shadow-[0_20px_44px_-26px_var(--primary)/0.45] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
