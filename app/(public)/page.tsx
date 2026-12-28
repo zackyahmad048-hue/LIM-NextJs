@@ -155,7 +155,7 @@ export default function HomePage() {
         </SectionReveal>
 
         {/* CTA tambahan di mobile */}
-        <div className="mt-8 flex flex-col gap-3 px-5 sm:hidden">
+        <div className="mt-8 flex flex-col items-start gap-3 px-5 sm:hidden">
           <Link
             href="/falak"
             className={cn(buttonVariants({ size: 'lg' }), 'h-12 rounded-full px-8')}

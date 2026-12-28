@@ -14,7 +14,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { enterVariants } from '@/components/motion/motion-tokens'
+import { enterTransition, enterVariants } from '@/components/motion/motion-tokens'
 import { authClient } from '@/lib/auth-client'
 
 export default function LoginPage() {
@@ -56,7 +56,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-muted px-4 py-6 sm:px-6 sm:py-4">
+    <div className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-muted px-4 py-6 sm:px-6 sm:py-4">
       <Link
         href="/"
         aria-label="Kembali ke beranda"
@@ -85,7 +85,7 @@ export default function LoginPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <CardTitle className="text-2xl sm:text-2.5xl font-semibold tracking-tight text-foreground">
+              <CardTitle className="text-2xl font-semibold tracking-tight text-foreground">
                 Masuk ke Dashboard
               </CardTitle>
               <CardDescription className="text-sm text-foreground/80">
@@ -206,10 +206,11 @@ export default function LoginPage() {
 
       {/* Pesan tambahan - keluar dari card */}
       <motion.p
-        className="relative z-10 mt-4 text-center text-sm text-muted-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
+        className="relative z-10 mt-4 text-center text-sm text-muted-foreground"
         initial="hidden"
         animate="show"
         variants={enterVariants}
+        transition={enterTransition(0.15)}
       >
         Belum punya akun? Hubungi pengelola LIM untuk dibuatkan akun.
       </motion.p>
