@@ -220,7 +220,7 @@ export function FalakClient() {
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-10 md:size-7"
+                  className="size-11 md:size-7"
                   onClick={handleResetLocation}
                   aria-label="Reset ke Markaz Lirboyo"
                   title="Reset ke Markaz Lirboyo"

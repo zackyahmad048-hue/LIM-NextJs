@@ -129,14 +129,14 @@ export default function HomePage() {
             <SectionRevealItem>
               <h1
                 id="hero-title"
-                className="text-5xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-5xl lg:text-7xl"
+                className="text-2xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-3xl lg:text-4xl"
               >
                 <span className="block text-foreground/75">Portal Resmi</span>
                 <span className="block text-primary-text">Lembaga Ittihadul Muballighin</span>
               </h1>
             </SectionRevealItem>
             <SectionRevealItem>
-              <p className="mt-5 max-w-xl text-xl leading-7 text-muted-foreground sm:mt-6 sm:text-base">
+              <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:mt-6 sm:text-base">
                 Jadwal shalat harian, pemeriksaan surat resmi lewat kode QR, dan kabar terbaru dari pengurus LIM
                 Pondok Pesantren Lirboyo.
               </p>
@@ -175,7 +175,7 @@ export default function HomePage() {
         <SectionRevealItem className="mx-auto w-full max-w-xl text-center">
           <h2
             id="akses-cepat-title"
-            className="text-4xl font-semibold tracking-tight text-balance text-primary-text sm:text-5xl lg:text-7xl"
+            className="text-xl font-semibold tracking-tight text-balance text-primary-text sm:text-2xl"
           >
             Akses cepat tanpa akun
           </h2>

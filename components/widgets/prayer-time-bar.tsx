@@ -361,7 +361,7 @@ export function JadwalShalatWidget({
             </div>
               <ModeMini value={d.mode} onChange={d.setMode} tone="onPrimary" />
           </div>
-          <h1 className="mt-1 text-2xl font-bold">JADWAL SHALAT</h1>
+          <h2 className="mt-0 text-sm font-semibold text-center">Jadwal Shalat</h2>
           <p className="mt-0.5 text-sm text-primary-foreground/90" title={d.lokasi.name}>
             {d.lokasi.name}
           </p>

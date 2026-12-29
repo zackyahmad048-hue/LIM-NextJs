@@ -16,7 +16,7 @@ const statusTerbit = new Set(['SENT', 'ARCHIVED'])
 // Peta status enum ke label bahasa Indonesia
 const statusLabelId = {
   DIKETIK: 'Diketik',
-  REVIEW: 'Review',
+  REVIEW: 'Ditinjau',
   APPROVED: 'Disetujui',
   SENT: 'Terkirim',
   ARCHIVED: 'Diarsipkan',

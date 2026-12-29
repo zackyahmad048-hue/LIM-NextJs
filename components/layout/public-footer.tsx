@@ -1,36 +1,8 @@
 // src/components/layout/public-footer.tsx
 import Link from 'next/link'
 import Image from 'next/image'
-import { FacebookIcon, ThreadsIcon, TiktokIcon, XIcon, YoutubeIcon } from '@/components/layout/social-icons'
 
-const socialLinks = [
-  { name: 'YouTube', href: 'https://youtube.com/@lim.or.id', Icon: YoutubeIcon },
-  { name: 'Facebook', href: 'https://facebook.com/lim.or.id', Icon: FacebookIcon },
-  { name: 'X', href: 'https://x.com/lim_or_id', Icon: XIcon },
-  { name: 'TikTok', href: 'https://tiktok.com/@lim.or.id', Icon: TiktokIcon },
-  { name: 'Threads', href: 'https://threads.com/@lim.or.id', Icon: ThreadsIcon },
-] as const
-
-function SocialLinks() {
-  return (
-    <ul className="mt-5 flex items-center gap-2">
-      {socialLinks.map(({ name, href, Icon }) => (
-        <li key={name}>
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={name}
-            title={name}
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-primary-foreground ring-1 ring-primary-foreground/40 transition-colors hover:bg-primary-foreground hover:text-primary hover:ring-primary-foreground lg:size-9 lg:min-h-0 lg:min-w-0"
-          >
-            <Icon className="size-4" />
-          </a>
-        </li>
-      ))}
-    </ul>
-  )
-}
+// SocialLinks dinonaktifkan sampai ada URL resmi dari Owner.
 
 // 'use cache' agar new Date() legal saat prerender; tahun ikut naik saat cache ter-revalidate
 async function Copyright() {
@@ -47,7 +19,7 @@ async function Copyright() {
 
 export function PublicFooter() {
   return (
-    <footer className="bg-linear-to-br from-primary via-primary/80 to-primary/30 text-primary-foreground">
+    <footer className="bg-primary text-primary-foreground">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="grid gap-4 md:grid-cols-3">
           {/* Brand */}
@@ -137,8 +109,6 @@ export function PublicFooter() {
               </li>
             </ul>
 
-            <h3 className="mt-4 text-sm font-semibold text-primary-foreground">Ikuti kami di</h3>
-            <SocialLinks />
           </div>
         </div>
 

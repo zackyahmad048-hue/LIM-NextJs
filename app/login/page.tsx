@@ -88,7 +88,7 @@ export default function LoginPage() {
               <CardTitle className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                 Masuk ke Dashboard
               </CardTitle>
-              <CardDescription className="text-xs text-foreground/70 sm:text-base">
+              <CardDescription className="text-sm text-foreground/70">
                 Masukkan kredensial Anda untuk mengakses sistem LIM Digital Platform.
               </CardDescription>
             </div>
@@ -97,7 +97,7 @@ export default function LoginPage() {
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-xs font-medium text-foreground sm:text-md">
+                <Label htmlFor="email" className="text-sm font-medium text-foreground">
                   Email
                 </Label>
                 <div className="relative">
@@ -121,7 +121,7 @@ export default function LoginPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-xs font-medium text-foreground sm:text-md">
+                <Label htmlFor="password" className="text-sm font-medium text-foreground">
                   Password
                 </Label>
                 <div className="relative">
@@ -169,7 +169,7 @@ export default function LoginPage() {
                   />
                   <Label
                     htmlFor="remember-me"
-                    className="flex min-h-11 cursor-pointer items-center text-xs font-normal text-foreground/85 sm:text-sm"
+                    className="flex min-h-11 cursor-pointer items-center text-sm font-normal text-foreground/85"
                   >
                     Ingat saya
                   </Label>
@@ -185,7 +185,7 @@ export default function LoginPage() {
               <div className="pt-1">
                 <Button
                   type="submit"
-                  size="sm"
+                  size="lg"
                   disabled={isLoading}
                   className="w-full text-sm font-semibold"
                 >
@@ -206,7 +206,7 @@ export default function LoginPage() {
 
       {/* Pesan tambahan - keluar dari card */}
       <motion.p
-        className="relative z-10 mt-4 text-center text-xs text-muted-foreground sm:text-sm"
+        className="relative z-10 mt-4 text-center text-sm text-muted-foreground"
         initial="hidden"
         animate="show"
         variants={enterVariants}

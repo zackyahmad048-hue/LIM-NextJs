@@ -100,7 +100,7 @@ export function FalakHero({
             onClick={() => setMode(pilihan)}
             aria-pressed={mode === pilihan}
             className={cn(
-              "min-h-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:min-h-2",
+              "min-h-11 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:min-h-0",
               mode === pilihan
                 ? "bg-card text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground",
