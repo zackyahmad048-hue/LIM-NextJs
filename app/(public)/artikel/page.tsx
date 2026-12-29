@@ -75,7 +75,7 @@ function ArticleSkeleton() {
 
 export default function ArtikelPage() {
   return (
-    <div className="mx-auto max-w-4xl px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
+    <div className="mx-auto max-w-5xl px-5 py-8 sm:px-6 lg:px-8 lg:py-12">
       <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Artikel</h1>
       <p className="mt-3 text-sm leading-6 sm:text-base text-muted-foreground">Artikel dakwah dari LIM</p>
       <div className="mt-10">

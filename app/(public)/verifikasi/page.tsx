@@ -13,8 +13,7 @@ export default async function VerifikasiPage({ searchParams }: { searchParams: P
   const { kode } = await searchParams
   const kodeTrim = (kode || '').trim()
   // abaikan jika kode hanya spasi; gunakan encodeURIComponent sebelum redirect
-  if (!kodeTrim) return
-  redirect(`/verifikasi/${encodeURIComponent(kodeTrim)}`)
+  if (kodeTrim) redirect(`/verifikasi/${encodeURIComponent(kodeTrim)}`)
   return (
     <div className="mx-auto max-w-xl px-5 py-12 sm:px-6 lg:py-20">
       <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Verifikasi Surat</h1>

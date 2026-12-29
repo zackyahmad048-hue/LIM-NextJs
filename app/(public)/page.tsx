@@ -38,7 +38,7 @@ async function LatestArticles() {
     return (
       <SectionReveal aria-labelledby="artikel-title" className={sectionClassName}>
         <SectionRevealItem>
-          <h2 id="artikel-title" className="text-xl font-semibold tracking-tight text-balance text-primary-text sm:text-2xl">
+          <h2 id="artikel-title" className="text-lg font-semibold tracking-tight text-balance text-primary-text sm:text-xl">
             Artikel terbaru
           </h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">Belum ada artikel yang dipublikasikan.</p>
@@ -53,7 +53,7 @@ async function LatestArticles() {
       className={sectionClassName}
     >
       <SectionRevealItem className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <h2 id="artikel-title" className="text-xl font-semibold tracking-tight text-balance text-primary-text sm:text-2xl">
+        <h2 id="artikel-title" className="text-lg font-semibold tracking-tight text-balance text-primary-text sm:text-xl">
           Artikel terbaru
         </h2>
         <Link
@@ -123,7 +123,7 @@ export default function HomePage() {
       <SectionReveal
         trigger="load"
         aria-labelledby="hero-title"
-        className="relative mx-auto flex max-w-4xl flex-col gap-10 px-5 pt-10 pb-14 sm:px-6 sm:pt-12 sm:pb-16 lg:max-w-6xl lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:items-center lg:gap-12 lg:px-8 lg:pb-16"
+        className="relative mx-auto flex max-w-5xl flex-col gap-10 px-5 pt-10 pb-14 sm:px-6 sm:pt-12 sm:pb-16 lg:max-w-6xl lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:items-center lg:gap-12 lg:px-8 lg:pb-16"
       >
           <div className="min-w-0">
             <SectionRevealItem>
@@ -170,12 +170,12 @@ export default function HomePage() {
       {/* Layanan publik */}
       <SectionReveal
         aria-labelledby="akses-cepat-title"
-        className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-6 lg:px-8 lg:py-20"
+        className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6 lg:px-8 lg:py-12"
       >
         <SectionRevealItem className="mx-auto w-full max-w-xl text-center">
           <h2
             id="akses-cepat-title"
-            className="text-xl font-semibold tracking-tight text-balance text-primary-text sm:text-2xl"
+            className="text-lg font-semibold tracking-tight text-balance text-primary-text sm:text-xl"
           >
             Akses cepat tanpa akun
           </h2>

@@ -20,7 +20,7 @@ async function Copyright() {
 export function PublicFooter() {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         <div className="grid gap-4 md:grid-cols-3">
           {/* Brand */}
           <div>

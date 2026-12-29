@@ -56,7 +56,7 @@ export function PublicNavbar() {
             : "max-w-6xl rounded-2xl border border-border/60 bg-background/95 shadow-[0_8px_30px_-24px_oklch(0.147_0.004_49.3/0.35)] sm:bg-background/72 sm:backdrop-blur-md",
         )}
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
           <Link
             href="/"
             className="flex items-center gap-3 rounded-md outline-none transition-opacity hover:opacity-85 focus-visible:ring-3 focus-visible:ring-ring/40"
