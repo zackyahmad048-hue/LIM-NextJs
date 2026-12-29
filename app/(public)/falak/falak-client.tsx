@@ -207,10 +207,10 @@ export function FalakClient() {
       <div className="relative mx-auto max-w-5xl px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mb-8 text-left">
-            <h1 className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">
+            <h1 className="text-3xl font-semibold tracking-tight text-balance text-foreground text-center sm:text-4xl">
               Jadwal Shalat Harian
             </h1>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-muted-foreground sm:justify-start">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-muted-foreground sm:justify-center-safe">
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4" />
                 <span className="text-sm font-medium">{location.name}</span>
@@ -220,7 +220,7 @@ export function FalakClient() {
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-11 md:size-7"
+                  className="size-10 md:size-7"
                   onClick={handleResetLocation}
                   aria-label="Reset ke Markaz Lirboyo"
                   title="Reset ke Markaz Lirboyo"
@@ -244,7 +244,7 @@ export function FalakClient() {
               </Button>
             </div>
             {jawaDipilih && (
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              <p className="mt-3 text-sm leading-6 text-muted-foreground justify-center text-center sm:flex sm:gap-1.5 sm:text-left">
                 {[
                   tanggalDipilih?.toLocaleDateString("id-ID", {
                     weekday: "long",

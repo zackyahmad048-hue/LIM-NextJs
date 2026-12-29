@@ -129,14 +129,14 @@ export default function HomePage() {
             <SectionRevealItem>
               <h1
                 id="hero-title"
-                className="text-2xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-3xl lg:text-4xl"
+                className="text-5xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-5xl lg:text-7xl"
               >
                 <span className="block text-foreground/75">Portal Resmi</span>
                 <span className="block text-primary-text">Lembaga Ittihadul Muballighin</span>
               </h1>
             </SectionRevealItem>
             <SectionRevealItem>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:mt-6 sm:text-base">
+              <p className="mt-5 max-w-xl text-xl leading-7 text-muted-foreground sm:mt-6 sm:text-base">
                 Jadwal shalat harian, pemeriksaan surat resmi lewat kode QR, dan kabar terbaru dari pengurus LIM
                 Pondok Pesantren Lirboyo.
               </p>
@@ -159,7 +159,7 @@ export default function HomePage() {
               </Link>
             </SectionRevealItem>
           </div>
-          <SectionRevealItem className="order-2 lg:order-1">
+          <SectionRevealItem className="flex justify-center order-2 lg:order-1">
             <div className="w-full max-w-xs sm:max-w-sm">
               <PrayerTimeBar varian="hero" />
             </div>
@@ -170,12 +170,12 @@ export default function HomePage() {
       {/* Layanan publik */}
       <SectionReveal
         aria-labelledby="akses-cepat-title"
-        className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-20"
+        className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-6 lg:px-8 lg:py-20"
       >
         <SectionRevealItem className="mx-auto w-full max-w-xl text-center">
           <h2
             id="akses-cepat-title"
-            className="text-xl font-semibold tracking-tight text-balance text-primary-text sm:text-2xl"
+            className="text-4xl font-semibold tracking-tight text-balance text-primary-text sm:text-5xl lg:text-7xl"
           >
             Akses cepat tanpa akun
           </h2>

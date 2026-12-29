@@ -49,18 +49,18 @@ export function UnitLogoMarquee() {
     <div
       role="region"
       aria-label="Unit dan program LIM"
-      className="group relative overflow-hidden border-t border-b border-border/60 bg-primary py-4 sm:py-6"
+      className="group relative overflow-hidden border-t border-b border-border/80 py-4 sm:py-6"
       onPointerDown={() => setPressed(true)}
       onPointerUp={() => setPressed(false)}
       onPointerLeave={() => setPressed(false)}
       onPointerCancel={() => setPressed(false)}
     >
       {/* Tepi memudar (mask) agar logo tidak terpotong kasar di kedua sisi */}
-      <div className="[mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+      <div className="mask-[linear-gradient(to_right,transparent,black_35%,black_65%,transparent)]">
         <div
           className={cn(
-            "flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none",
-            pressed && "[animation-play-state:paused]",
+            "flex w-max animate-marquee group-hover:paused motion-reduce:animate-none",
+            pressed && "paused",
           )}
         >
           <LogoSet />

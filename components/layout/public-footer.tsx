@@ -47,7 +47,7 @@ async function Copyright() {
 
 export function PublicFooter() {
   return (
-    <footer className="bg-gradient-to-br from-primary via-primary/90 to-primary/60 text-primary-foreground">
+    <footer className="bg-linear-to-br from-primary via-primary/80 to-primary/30 text-primary-foreground">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="grid gap-4 md:grid-cols-3">
           {/* Brand */}
@@ -62,7 +62,7 @@ export function PublicFooter() {
                 className="rounded-md brightness-0 invert"
               />
               <span className="text-base font-semibold text-primary-foreground">
-                LIM Digital Platform
+                Lembaga Ittihadul Muballighin
               </span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-primary-foreground/85">

@@ -208,7 +208,7 @@ function ModeMini({
       className={cn(
         'inline-flex shrink-0 p-0.5',
         diAtasPrimary
-          ? 'rounded-full bg-primary-foreground/20 ring-1 ring-primary-foreground/30'
+          ? 'rounded-lg bg-primary-foreground/20 ring-1 ring-primary-foreground/20'
           : 'rounded-lg border border-border bg-background',
       )}
     >
@@ -223,13 +223,13 @@ function ModeMini({
             aria-label={p.judul}
             title={p.judul}
             whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+            whileTap={{ scale: 1.1 }}
             transition={{ duration: MOTION.interactionDuration, ease: MOTION.ease }}
-            className="flex min-h-6 items-center px-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:min-h-0"
+            className="flex min-h-6 items-center px-0.3 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:min-h-0"
           >
             <span
               className={cn(
-                'flex h-5 items-center rounded-full px-1 text-xs font-medium transition-colors',
+                'flex h-6 items-center rounded-full px-1 text-xs font-medium transition-colors',
                 diAtasPrimary
                   ? aktif
                     ? // text-primary (bukan -text): pil berlatar terang (primary-foreground),
@@ -361,17 +361,17 @@ export function JadwalShalatWidget({
             </div>
               <ModeMini value={d.mode} onChange={d.setMode} tone="onPrimary" />
           </div>
-          <h2 className="mt-1 text-sm font-semibold">Jadwal Shalat</h2>
+          <h1 className="mt-1 text-2xl font-bold">JADWAL SHALAT</h1>
           <p className="mt-0.5 text-sm text-primary-foreground/90" title={d.lokasi.name}>
             {d.lokasi.name}
           </p>
 
-          <p className="mt-3 flex items-baseline justify-center font-semibold tabular-nums" suppressHydrationWarning>
+          <p className="mt-3 flex items-baseline justify-center font-bold tabular-nums" suppressHydrationWarning>
             <span className="text-5xl leading-none tracking-tight sm:text-6xl">{jamMenit}</span>
-            <span className="ml-1 text-xl text-primary-foreground/90 sm:text-2xl">{detik}</span>
+            <span className="ml-1 text-xl text-primary-foreground/80 sm:text-2xl">{detik}</span>
           </p>
 
-          <p className="mt-3 text-sm text-primary-foreground" aria-live="polite">
+          <p className="mt-2 text-sm text-primary-foreground" aria-live="polite">
             {berikutnya && sisaDetik !== null ? (
               <>
                 <span className="font-semibold">{NAMA_SHALAT[berikutnya]}</span>{' '}
