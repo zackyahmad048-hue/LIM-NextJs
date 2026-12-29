@@ -13,6 +13,14 @@ export const metadata: Metadata = { title: 'Hasil Verifikasi' }
 
 // Nomor surat baru ada setelah SENT; hanya status ini yang diberi tanda centang.
 const statusTerbit = new Set(['SENT', 'ARCHIVED'])
+// Peta status enum ke label bahasa Indonesia
+const statusLabelId = {
+  DIKETIK: 'Diketik',
+  REVIEW: 'Ditinjau',
+  APPROVED: 'Disetujui',
+  SENT: 'Terkirim',
+  ARCHIVED: 'Diarsipkan',
+}
 
 async function Hasil({ params }: { params: Promise<{ kode: string }> }) {
   const { kode } = await params
@@ -37,7 +45,7 @@ async function Hasil({ params }: { params: Promise<{ kode: string }> }) {
           {statusTerbit.has(letter.status) && <VerifiedMark />}
           <p className="font-mono text-sm">{letter.nomorSurat ?? '—'}</p>
         </div>
-        <StatusBadge label={letter.status} variant={letterStatusVariant[letter.status] ?? 'neutral'} />
+        <StatusBadge label={statusLabelId[letter.status] ?? letter.status} variant={letterStatusVariant[letter.status] ?? 'neutral'} />
       </div>
       <h2 className="mt-5 text-xl leading-snug font-semibold text-balance">{letter.perihal}</h2>
       <dl className="mt-5 grid gap-4 border-t border-border pt-5 text-sm sm:grid-cols-2">
@@ -59,7 +67,7 @@ async function Hasil({ params }: { params: Promise<{ kode: string }> }) {
 export default function HasilVerifikasiPage({ params }: { params: Promise<{ kode: string }> }) {
   return (
     <div className="mx-auto max-w-xl px-5 py-12 sm:px-6 lg:py-20">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">Hasil Verifikasi</h1>
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Hasil Verifikasi</h1>
       <div className="mt-8">
         <Suspense fallback={<div className="h-40 animate-pulse rounded-3xl bg-muted" />}>
           <Hasil params={params} />

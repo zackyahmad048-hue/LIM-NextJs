@@ -38,7 +38,7 @@ async function ArticleList() {
               {tanggal.toLocaleDateString('id-ID', { dateStyle: 'long' })}
             </time>
             <div>
-              <h2 className="text-xl leading-snug font-semibold text-balance">
+              <h2 className="text-lg leading-snug font-semibold text-balance">
                 <Link
                   href={`/artikel/${a.slug}`}
                   className="underline-offset-4 outline-none hover:underline focus-visible:underline"
@@ -75,9 +75,9 @@ function ArticleSkeleton() {
 
 export default function ArtikelPage() {
   return (
-    <div className="mx-auto max-w-4xl px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl">Artikel</h1>
-      <p className="mt-3 text-lg text-muted-foreground">Artikel dakwah dari LIM</p>
+    <div className="mx-auto max-w-5xl px-5 py-8 sm:px-6 lg:px-8 lg:py-12">
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Artikel</h1>
+      <p className="mt-3 text-sm leading-6 sm:text-base text-muted-foreground">Artikel dakwah dari LIM</p>
       <div className="mt-10">
         <Suspense fallback={<ArticleSkeleton />}>
           <ArticleList />

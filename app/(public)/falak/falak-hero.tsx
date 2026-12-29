@@ -114,16 +114,16 @@ export function FalakHero({
       {/* Jam berjalan: jam utama besar + jam lain kecil di samping */}
       <div className="flex items-baseline justify-between gap-x-4 gap-y-2">
         <div className="flex items-baseline gap-1">
-          <span className="text-2xl font-semibold tracking-tight text-foreground tabular-nums sm:text-5xl">
+          <span className="text-3xl font-semibold tracking-tight text-foreground tabular-nums sm:text-4xl">
             {jamUtama}
           </span>
-          <span className="text-xs font-medium text-muted-foreground">{labelUtama}</span>
+          <span className="text-sm font-medium text-muted-foreground">{labelUtama}</span>
         </div>
         <div className="flex flex-col items-end justify-end">
           <span className="text-base font-semibold text-muted-foreground tabular-nums whitespace-nowrap sm:text-lg">
             {jamLain}
           </span>
-          <span className="text-xs font-medium text-muted-foreground uppercase leading-none">
+          <span className="text-sm font-medium text-muted-foreground uppercase leading-none">
             {labelLain}
           </span>
         </div>
@@ -137,7 +137,7 @@ export function FalakHero({
               <p className="text-sm font-medium text-muted-foreground">
                 Menuju waktu berikutnya
               </p>
-              <p className="mt-1 text-lg font-semibold text-primary-text sm:text-2xl">
+              <p className="mt-1 text-lg font-semibold text-primary-text sm:text-xl">
                 {labelBerikutnya}
               </p>
             </div>

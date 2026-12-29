@@ -56,7 +56,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-muted px-4 py-6 sm:px-6 sm:py-4">
+    <div className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-background px-4 py-6 sm:px-6 sm:py-4">
       <Link
         href="/"
         aria-label="Kembali ke beranda"
@@ -66,12 +66,12 @@ export default function LoginPage() {
       </Link>
 
       <motion.div
-        className="relative z-10 w-full max-w-sm sm:max-w-md"
+        className="relative z-10 mx-auto w-full max-w-xs sm:max-w-sm"
         initial="hidden"
         animate="show"
         variants={enterVariants}
       >
-        <Card className="rounded-xl border border-border bg-card shadow-sm">
+        <Card className="rounded-xl border border-border bg-card shadow-lg">
           <CardHeader className="space-y-3 text-center">
             <div className="flex justify-center">
               <Image
@@ -85,10 +85,10 @@ export default function LoginPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <CardTitle className="text-2xl font-semibold tracking-tight text-foreground">
+              <CardTitle className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                 Masuk ke Dashboard
               </CardTitle>
-              <CardDescription className="text-sm text-foreground/80">
+              <CardDescription className="text-sm text-foreground/70">
                 Masukkan kredensial Anda untuk mengakses sistem LIM Digital Platform.
               </CardDescription>
             </div>

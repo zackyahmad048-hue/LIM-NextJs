@@ -17,14 +17,14 @@ const persiapan = [
 
 export default function PermohonanGuruBantuPage() {
   return (
-    <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-6 lg:px-8 lg:pb-24">
-      <header className="grid gap-8 border-b border-border py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-16">
+    <div className="mx-auto max-w-5xl px-5 py-8 sm:px-6 lg:px-8 lg:py-12">
+      <header className="grid gap-8 border-b border-border py-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-12">
         <div>
           <p className="text-sm font-medium text-muted-foreground">Wajib Khidmah</p>
-          <h1 className="mt-2 max-w-xl text-2xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl">
+          <h1 className="mt-2 max-w-xl text-2xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-3xl">
             Permohonan guru bantu
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-sm leading-relaxed sm:text-base text-muted-foreground">
             Untuk lembaga pendidikan yang ingin mendapat guru bantu dari LIM Pondok Pesantren Lirboyo. Tidak perlu
             akun — isi formulir ini sekali, lalu tim pusat akan meninjaunya.
           </p>
@@ -44,7 +44,7 @@ export default function PermohonanGuruBantuPage() {
         </aside>
       </header>
 
-      <div className="pt-12 pb-24 sm:pb-28">
+      <div className="py-8 lg:py-12">
         <PermohonanForm />
       </div>
     </div>

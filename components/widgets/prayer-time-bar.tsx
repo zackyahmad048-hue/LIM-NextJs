@@ -208,7 +208,7 @@ function ModeMini({
       className={cn(
         'inline-flex shrink-0 p-0.5',
         diAtasPrimary
-          ? 'rounded-full bg-primary-foreground/20 ring-1 ring-primary-foreground/30'
+          ? 'rounded-lg bg-primary-foreground/20 ring-1 ring-primary-foreground/20'
           : 'rounded-lg border border-border bg-background',
       )}
     >
@@ -223,13 +223,13 @@ function ModeMini({
             aria-label={p.judul}
             title={p.judul}
             whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+            whileTap={{ scale: 1.1 }}
             transition={{ duration: MOTION.interactionDuration, ease: MOTION.ease }}
-            className="flex min-h-6 items-center px-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:min-h-0"
+            className="flex min-h-6 items-center px-0.3 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:min-h-0"
           >
             <span
               className={cn(
-                'flex h-5 items-center rounded-full px-1 text-xs font-medium transition-colors',
+                'flex h-6 items-center rounded-full px-1 text-xs font-medium transition-colors',
                 diAtasPrimary
                   ? aktif
                     ? // text-primary (bukan -text): pil berlatar terang (primary-foreground),
@@ -321,7 +321,7 @@ export function JadwalShalatWidget({
           'w-full overflow-hidden rounded-2xl border border-primary/15 bg-card text-card-foreground',
           // Shadow pakai var(--primary) agar gelap/terang mengikuti tema
           // (bukan hardcode warna light mode yang tenggelam di dark).
-          'shadow-[0_30px_60px_-30px_var(--primary)/0.45]',
+          'shadow-xs',
           className,
         )}
       >
@@ -361,19 +361,17 @@ export function JadwalShalatWidget({
             </div>
               <ModeMini value={d.mode} onChange={d.setMode} tone="onPrimary" />
           </div>
-          <h2 className="mt-0 flex items-center gap-1.5 text-sm font-bold tracking-wide uppercase">Jadwal shalat
-            <span className="text-sm text-muted-foreground/80 ms-1">▾</span>
-          </h2>
+          <h2 className="mt-0 text-sm font-semibold text-center">Jadwal Shalat</h2>
           <p className="mt-0.5 text-sm text-primary-foreground/90" title={d.lokasi.name}>
             {d.lokasi.name}
           </p>
 
-          <p className="mt-3 flex items-baseline justify-center font-semibold tabular-nums" suppressHydrationWarning>
-            <span className="text-5xl leading-none tracking-tight sm:text-7xl">{jamMenit}</span>
-            <span className="ml-1 text-xl text-primary-foreground/90 sm:text-2xl">{detik}</span>
+          <p className="mt-3 flex items-baseline justify-center font-bold tabular-nums" suppressHydrationWarning>
+            <span className="text-[2.5rem] leading-none tracking-tight sm:text-5xl">{jamMenit}</span>
+            <span className="ml-1 text-xl text-primary-foreground/80 sm:text-2xl">{detik}</span>
           </p>
 
-          <p className="mt-3 text-sm text-primary-foreground" aria-live="polite">
+          <p className="mt-2 text-sm text-primary-foreground" aria-live="polite">
             {berikutnya && sisaDetik !== null ? (
               <>
                 <span className="font-semibold">{NAMA_SHALAT[berikutnya]}</span>{' '}
@@ -538,7 +536,7 @@ export function JadwalShalatWidget({
             whileTap={{ scale: 0.98 }}
             className={cn(
               'font-mono font-semibold tracking-tight text-foreground tabular-nums',
-              ringkas ? 'text-2xl' : 'text-2xl sm:text-4xl',
+              ringkas ? 'text-[2.5rem]' : 'text-[2.5rem] sm:text-5xl',
             )}
             suppressHydrationWarning
           >
