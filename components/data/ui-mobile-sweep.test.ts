@@ -32,10 +32,9 @@ describe('UI mobile sweep (kontrak statis)', () => {
     for (const file of noTextXsFiles) {
       expect(read(file), file).not.toContain('text-xs')
     }
-    // Pengecualian: prayer-time-bar.tsx menggunakan text-xs untuk switch mode yang lebih kecil
-    // dan footer publik yang tetap memakai text-xs.
+    // Pengecualian: footer publik tetap memakai text-xs untuk hak cipta.
     const prayerBar = read('components/widgets/prayer-time-bar.tsx')
-    expect(prayerBar).toContain('text-xs')
+    expect(prayerBar).not.toContain('text-xs')
     const footer = read('components/layout/public-footer.tsx')
     expect(footer).toContain('text-xs')
     expect(footer).toContain('Pengecualian UI-MOBILE-STANDAR')
@@ -61,9 +60,9 @@ describe('UI mobile sweep (kontrak statis)', () => {
     expect(falak).toContain('size-11 md:size-8')
 
     const bar = read('components/widgets/prayer-time-bar.tsx')
-    // switch mode di widget ini menggunakan min-h-6 (ukuran lebih kompakt), area sentuh tetap dipakai via tombol pembungkus
+    // switch mode di widget ini menggunakan min-h-11 di mobile agar memenuhi target sentuh 44px
     expect(bar).toContain('size-11 rounded-full')
-    expect(bar).toContain('min-h-6')
+    expect(bar).toContain('min-h-11')
 
     const widget = read('components/widgets/prayer-time-widget.tsx')
     expect(widget).toContain('size-11 md:size-7')

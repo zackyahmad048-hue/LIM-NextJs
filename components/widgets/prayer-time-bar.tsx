@@ -222,23 +222,22 @@ function ModeMini({
             aria-pressed={aktif}
             aria-label={p.judul}
             title={p.judul}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 1.1 }}
-            transition={{ duration: MOTION.interactionDuration, ease: MOTION.ease }}
-            className="flex min-h-6 items-center px-0.3 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:min-h-0"
+            whileTap={{ scale: 0.96 }}
+            transition={{ duration: MOTION.interactionDuration, ease: MOTION.easeOut }}
+            className="flex min-h-11 items-center rounded-md px-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 lg:min-h-8"
           >
             <span
               className={cn(
-                'flex h-6 items-center rounded-full px-1 text-xs font-medium transition-colors',
+                'flex h-8 items-center rounded-md px-2.5 text-sm font-medium transition-colors lg:h-7 lg:px-2',
                 diAtasPrimary
                   ? aktif
                     ? // text-primary (bukan -text): pil berlatar terang (primary-foreground),
                       // oranye gelap terbaca di kedua mode; -text justru kontras rendah di sini.
                       'bg-primary-foreground text-primary'
-                    : 'text-primary-foreground/80 hover:text-primary-foreground'
+                    : 'text-primary-foreground/85 hover:text-primary-foreground'
                   : aktif
-                    ? 'rounded-md bg-foreground text-background'
-                    : 'rounded-md text-muted-foreground hover:text-foreground',
+                    ? 'bg-foreground text-background'
+                    : 'text-muted-foreground hover:text-foreground',
               )}
             >
               {p.label}
@@ -361,7 +360,7 @@ export function JadwalShalatWidget({
             </div>
               <ModeMini value={d.mode} onChange={d.setMode} tone="onPrimary" />
           </div>
-          <h2 className="mt-0 text-sm font-semibold text-center">Jadwal Shalat</h2>
+          <h2 className="mt-2 text-center text-sm font-semibold">Jadwal Shalat</h2>
           <p className="mt-0.5 text-sm text-primary-foreground/90" title={d.lokasi.name}>
             {d.lokasi.name}
           </p>
@@ -429,7 +428,7 @@ export function JadwalShalatWidget({
             <>
               {d.basi && (
                 <p className="mx-3 mb-2 rounded-xl bg-warning/15 px-3 py-2 text-sm text-warning-foreground sm:mx-4">
-                  Server jadwal sedang tidak tersedia — menampilkan data terakhir yang tersimpan.
+                  Server jadwal sedang tidak tersedia, menampilkan data terakhir yang tersimpan.
                 </p>
               )}
               <ul>
@@ -483,8 +482,8 @@ export function JadwalShalatWidget({
     >
       {/* Kepala: lokasi + aksi lokasi */}
       <div className="flex items-center justify-center gap-3">
-        <div className="min-w-0">
-          <h2 className="text-xl font-bold text-center text-primary-text">Jadwal shalat</h2>
+        <div className="min-w-0 text-center">
+          <h2 className="text-xl font-semibold text-primary-text">Jadwal shalat</h2>
           <p className="mt-0.5 truncate text-sm text-muted-foreground" title={d.lokasi.name}>
             {d.lokasi.name}
           </p>
@@ -532,11 +531,9 @@ export function JadwalShalatWidget({
             initial={{ opacity: 0, y: MOTION.enterY }}
             animate={{ opacity: 1, y: 0 }}
             transition={enterTransition()}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
             className={cn(
               'font-mono font-semibold tracking-tight text-foreground tabular-nums',
-              ringkas ? 'text-[2.5rem]' : 'text-[2.5rem] sm:text-5xl',
+              ringkas ? 'text-4xl' : 'text-4xl sm:text-5xl',
             )}
             suppressHydrationWarning
           >
@@ -611,7 +608,7 @@ export function JadwalShalatWidget({
         <>
           {d.basi && (
             <p className="mt-3 rounded-xl bg-warning/15 px-3 py-2 text-sm text-warning-foreground">
-              Server jadwal sedang tidak tersedia — menampilkan data terakhir yang tersimpan.
+              Server jadwal sedang tidak tersedia, menampilkan data terakhir yang tersimpan.
             </p>
           )}
 

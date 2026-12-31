@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { EmptyState } from '@/components/data/states'
+import { RevealUp } from '@/components/motion/reveal-up'
+import { MOTION } from '@/components/motion/motion-tokens'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from '@/components/ui/button'
 import { listPublishedArticles } from '@/modules/cms/presentation/queries/list-articles.query'
@@ -33,7 +35,7 @@ async function ArticleList() {
       {articles.map((a) => {
         const tanggal = new Date(a.publishedAt ?? a.createdAt)
         return (
-          <article key={a.id} className="grid gap-1 py-6 sm:grid-cols-[9rem_1fr] sm:gap-8">
+          <article key={a.id} className="grid gap-1.5 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
             <time dateTime={tanggal.toISOString()} className="text-sm text-muted-foreground sm:pt-1">
               {tanggal.toLocaleDateString('id-ID', { dateStyle: 'long' })}
             </time>
@@ -61,7 +63,7 @@ function ArticleSkeleton() {
   return (
     <div aria-hidden className="divide-y divide-border border-y border-border">
       {Array.from({ length: 3 }).map((_, i) => (
-        <div key={i} className="grid gap-2 py-6 sm:grid-cols-[9rem_1fr] sm:gap-8">
+        <div key={i} className="grid gap-2 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
           <div className="h-4 w-28 animate-pulse rounded bg-muted" />
           <div className="space-y-2">
             <div className="h-6 w-3/4 animate-pulse rounded bg-muted" />
@@ -75,9 +77,13 @@ function ArticleSkeleton() {
 
 export default function ArtikelPage() {
   return (
-    <div className="mx-auto max-w-5xl px-5 py-8 sm:px-6 lg:px-8 lg:py-12">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Artikel</h1>
-      <p className="mt-3 text-sm leading-6 sm:text-base text-muted-foreground">Artikel dakwah dari LIM</p>
+    <div className="mx-auto max-w-5xl px-5 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+      <RevealUp>
+        <h1 className="text-[clamp(2rem,1.6rem+1.7vw,3rem)] leading-[1.12] font-semibold tracking-tight">Artikel</h1>
+      </RevealUp>
+      <RevealUp delay={MOTION.staggerChildren}>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">Artikel dakwah dari LIM</p>
+      </RevealUp>
       <div className="mt-10">
         <Suspense fallback={<ArticleSkeleton />}>
           <ArticleList />

@@ -20,7 +20,7 @@ export function RevealUp({
       className={className}
       initial={{ opacity: 0, y: MOTION.enterY }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: MOTION.duration, ease: MOTION.ease, delay }}
+      transition={{ duration: MOTION.duration, ease: MOTION.easeOut, delay }}
     >
       {children}
     </motion.div>

@@ -9,7 +9,7 @@ import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/widgets/theme-toggle";
-import { MOTION, enterTransition } from "@/components/motion/motion-tokens";
+import { MOTION } from "@/components/motion/motion-tokens";
 import { PublicFullscreenMenu } from "@/components/layout/public-fullscreen-menu";
 
 const navigationItems = [
@@ -39,7 +39,7 @@ export function PublicNavbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 z-50 motion-safe:sm:transition-[top,padding] motion-safe:duration-500 motion-safe:ease-in-out motion-reduce:transition-none",
+        "fixed inset-x-0 z-50 motion-safe:transition-[top,padding] motion-safe:duration-300 motion-safe:ease-in-out motion-reduce:transition-none",
         // viewport-fit=cover membuat notch/iOS menutupi bagian atas layar. Pill melayang
         // didorong ke bawah notch; env()=0 di perangkat non-notch → tampilan tidak berubah.
         scrolled
@@ -49,14 +49,14 @@ export function PublicNavbar() {
     >
       <div
         className={cn(
-          "mx-auto w-full motion-safe:sm:transition-[max-width,border-radius,border-color,background-color,box-shadow,backdrop-filter] motion-safe:duration-500 motion-safe:ease-in-out motion-reduce:transition-none",
+          "mx-auto w-full motion-safe:transition-[max-width,border-radius,border-color,background-color,box-shadow,backdrop-filter] motion-safe:duration-300 motion-safe:ease-in-out motion-reduce:transition-none",
           // scrolled: bar lebar-penuh — latar membungkus area status bar, konten di bawah notch.
           scrolled
             ? "max-w-full rounded-none border-b border-border/80 bg-background/95 pt-[env(safe-area-inset-top)] shadow-sm sm:bg-background/88 sm:backdrop-blur-xl"
-            : "max-w-6xl rounded-2xl border border-border/60 bg-background/95 shadow-[0_8px_30px_-24px_oklch(0.147_0.004_49.3/0.35)] sm:bg-background/72 sm:backdrop-blur-md",
+            : "max-w-5xl rounded-2xl border border-border/60 bg-background/95 shadow-[0_8px_30px_-24px_oklch(0.147_0.004_49.3/0.35)] sm:bg-background/72 sm:backdrop-blur-md",
         )}
       >
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
             className="flex items-center gap-3 rounded-md outline-none transition-opacity hover:opacity-85 focus-visible:ring-3 focus-visible:ring-ring/40"
@@ -102,7 +102,7 @@ export function PublicNavbar() {
                       layoutId="public-nav-active"
                       aria-hidden
                       className="absolute inset-0 rounded-full border border-border bg-primary/10 ring-1 ring-primary/15"
-                      transition={enterTransition(MOTION.staggerChildren)}
+                      transition={{ duration: MOTION.interactionDuration, ease: MOTION.easeOut }}
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>

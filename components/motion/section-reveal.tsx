@@ -1,15 +1,22 @@
 'use client'
 
-import { motion } from 'motion/react'
+import { motion, type Variants } from 'motion/react'
 import { cn } from '@/lib/utils'
-import { MOTION, enterVariants, staggerContainerVariants } from './motion-tokens'
+import { MOTION, staggerContainerVariants } from './motion-tokens'
 
-// Sekumpulan blok masuk sekali: delayChildren 300 ms lalu stagger 100 ms,
-// maksimal 6 item (item ke-7+ tampil bersamaan, tanpa jeda tambahan).
-// Hero (`load`) langsung masuk tanpa 300 ms tambahan karena transisi rute
-// sudah 500 ms; section bawah layar (`view`) menunggu until in view.
-const containerLoad = staggerContainerVariants(0, MOTION.staggerChildren)
+// Sekumpulan blok masuk sekali: tunggu page fade selesai (delayChildren), lalu stagger dari bawah.
+// Hero (`load`) dan section bawah layar (`view`) sama-sama menunggu delayChildren token.
+// `view` juga menunggu sampai terlihat (whileInView, once).
+const containerLoad = staggerContainerVariants(MOTION.delayChildren, MOTION.staggerChildren)
 const containerView = staggerContainerVariants()
+const enterItemVariants: Variants = {
+  hidden: { opacity: 0, y: MOTION.enterY },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: MOTION.duration, ease: MOTION.easeOut },
+  },
+}
 
 type SectionRevealProps = {
   children: React.ReactNode
@@ -48,7 +55,7 @@ export function SectionRevealItem({
 }) {
   const Comp = as === 'li' ? motion.li : motion.div
   return (
-    <Comp data-motion variants={enterVariants} className={className}>
+    <Comp data-motion variants={enterItemVariants} className={className}>
       {children}
     </Comp>
   )

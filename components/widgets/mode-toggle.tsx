@@ -43,7 +43,7 @@ export function ModeToggle({
                 layoutId={`mode-${id}`}
                 aria-hidden
                 className="absolute inset-0 rounded-full bg-background shadow-md"
-                transition={{ duration: MOTION.interactionDuration, ease: MOTION.ease }}
+                transition={{ duration: MOTION.interactionDuration, ease: MOTION.easeOut }}
               />
             )}
             <span className="relative">{item.label}</span>

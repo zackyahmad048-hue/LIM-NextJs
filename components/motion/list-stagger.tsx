@@ -1,9 +1,9 @@
 "use client";
 
 import { Children } from "react";
-import { motion } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import { cn } from "@/lib/utils";
-import { MOTION, enterVariants, staggerContainerVariants } from "./motion-tokens";
+import { MOTION, staggerContainerVariants } from "./motion-tokens";
 
 type ListStaggerProps = {
   children: React.ReactNode;
@@ -16,7 +16,17 @@ type ListStaggerProps = {
   "data-slot"?: string;
 };
 
-// Stagger kartu: maksimal 6 item, jeda 100 ms, masuk opacity 0 → 1 dengan y 24 → 0.
+const enterItemVariants: Variants = {
+  hidden: { opacity: 0, y: MOTION.enterY },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: MOTION.duration, ease: MOTION.easeOut },
+  },
+};
+
+// Stagger kartu: maksimal 6 item, jeda 20 ms (token), masuk opacity 0 → 1 dengan y 24 → 0.
+// Menunggu delayChildren token agar jalan setelah page fade.
 // `initial`/`variants` konstan agar markup server === klien. Reduce: MotionProvider
 // me-skip y dan mempertahankan fade + stagger. Baris tabel tidak dipakai di sini.
 export function ListStagger({
@@ -41,11 +51,11 @@ export function ListStagger({
       className={cn(className)}
       initial="hidden"
       animate="show"
-      variants={staggerContainerVariants(0, jedaDetik)}
+      variants={staggerContainerVariants(MOTION.delayChildren, jedaDetik)}
     >
       {items.map((child, index) =>
         index < batas ? (
-          <Item key={index} data-motion-item variants={enterVariants}>
+          <Item key={index} data-motion-item variants={enterItemVariants}>
             {child}
           </Item>
         ) : (

@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { MOTION, enterTransition } from './motion-tokens'
+import { MOTION } from './motion-tokens'
 
 // Tanda verifikasi muncul lewat fade dua langkah: jawaban atas aksi pengguna.
 export function VerifiedMark() {
@@ -14,7 +14,7 @@ export function VerifiedMark() {
         strokeWidth="1.75"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={enterTransition()}
+        transition={{ duration: MOTION.duration, ease: MOTION.easeOut }}
       />
       <motion.path
         data-motion
@@ -25,7 +25,7 @@ export function VerifiedMark() {
         strokeLinejoin="round"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={enterTransition(MOTION.staggerChildren)}
+        transition={{ duration: MOTION.duration, ease: MOTION.easeOut, delay: MOTION.staggerChildren }}
       />
     </svg>
   )
