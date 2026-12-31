@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { MOTION, enterTransition } from "@/components/motion/motion-tokens";
+import { MOTION } from "@/components/motion/motion-tokens";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { keHijri, keJawa } from "@/modules/falak/application/kalender-tanggal";
@@ -207,9 +207,14 @@ export function FalakClient() {
       <div className="relative mx-auto max-w-5xl px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mb-8 text-left">
-            <h1 className="text-3xl font-semibold tracking-tight text-balance text-foreground text-center sm:text-4xl">
+            <motion.h1
+              initial={{ opacity: 0, y: MOTION.enterY }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: MOTION.duration, ease: MOTION.easeOut, delay: MOTION.staggerChildren }}
+              className="text-3xl font-semibold tracking-tight text-balance text-foreground text-center sm:text-4xl"
+            >
               Jadwal Shalat Harian
-            </h1>
+            </motion.h1>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-muted-foreground sm:justify-center-safe">
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4" />
@@ -266,7 +271,13 @@ export function FalakClient() {
           <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-8">
             <div className="flex flex-col gap-6">
               {!(error && !jadwal) && (
-                <FalakHero jadwal={jadwal} loading={loading} mode={mode} setMode={setMode} />
+                <motion.div
+                  initial={{ opacity: 0, y: MOTION.enterY }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: MOTION.duration, ease: MOTION.easeOut, delay: MOTION.staggerChildren * 2 }}
+                >
+                  <FalakHero jadwal={jadwal} loading={loading} mode={mode} setMode={setMode} />
+                </motion.div>
               )}
 
           {error && !loading && (
@@ -318,7 +329,7 @@ export function FalakClient() {
           <div className="flex flex-col gap-6">
           {/* Kalender bulan: angka Masehi besar, Hijri kecil, pasaran Jawa */}
           {infoBulan && (
-            <section aria-label="Kalender jadwal shalat sebulan">
+            <motion.section aria-label="Kalender jadwal shalat sebulan" initial={{ opacity: 0, y: MOTION.enterY }} animate={{ opacity: 1, y: 0 }} transition={{ duration: MOTION.duration, ease: MOTION.easeOut, delay: MOTION.staggerChildren * 3 }}>
               <div className="mb-4 flex flex-wrap items-center gap-2">
                 <Button
                   type="button"
@@ -353,8 +364,8 @@ export function FalakClient() {
                   key={infoBulan.tahun * 12 + infoBulan.bulan}
                   initial={{ opacity: 0, y: MOTION.enterY }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: MOTION.exitY }}
-                  transition={enterTransition()}
+                  exit={{ opacity: 0, y: MOTION.exitY, transition: { duration: MOTION.duration, ease: MOTION.easeIn } }}
+                  transition={{ duration: MOTION.duration, ease: MOTION.easeOut }}
                   className="rounded-lg border border-primary/40 bg-card"
                 >
                   <div className="grid grid-cols-7 gap-0.5 p-1 sm:gap-1">
@@ -475,7 +486,7 @@ export function FalakClient() {
                 {jawaDipilih &&
                   ` · Jawa: ${jawaDipilih.tanggal} ${jawaDipilih.bulan} ${jawaDipilih.tahun} ${jawaDipilih.namaTahun}`}
               </p>
-            </section>
+            </motion.section>
           )}
         </div>
       </div>

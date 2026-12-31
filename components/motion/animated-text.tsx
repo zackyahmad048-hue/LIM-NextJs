@@ -38,7 +38,7 @@ export function AnimatedText({
   }, [text, animateBy]);
 
   const yFrom = direction === "top" ? -MOTION.enterY : MOTION.enterY;
-  const transition = { duration: stepDuration, ease: MOTION.ease, delay };
+  const transition = { duration: stepDuration, ease: MOTION.easeOut, delay };
 
   if (animateBy === "block") {
     return (

@@ -11,12 +11,10 @@ import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/widgets/theme-toggle";
-import { MOTION, staggerContainerVariants } from "@/components/motion/motion-tokens";
+import { MOTION } from "@/components/motion/motion-tokens";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 
-const MENU_MOTION_DURATION = 0.3;
-const MENU_MOTION_EASE = "easeInOut" as const;
-const MENU_STAGGER_CHILDREN = 0.03;
+const MENU_MOTION_DURATION = MOTION.duration;
 
 const navigationItems = [
   { label: "Beranda", href: "/" },
@@ -44,14 +42,14 @@ export function PublicFullscreenMenu() {
     setOpen(false);
   }, [pathname]);
 
-  // Close on resize to >= 768px (md breakpoint)
+  // Close on resize to >= 1024px (lg breakpoint, matching lg:hidden trigger & hidden lg:flex nav)
   useEffect(() => {
     const handleResize = () => {
-      if (window.matchMedia("(min-width: 768px)").matches) {
+      if (window.matchMedia("(min-width: 1024px)").matches) {
         setOpen(false);
       }
     };
-    const mediaQuery = window.matchMedia("(min-width: 768px)");
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
     mediaQuery.addEventListener("change", handleResize);
     return () => mediaQuery.removeEventListener("change", handleResize);
   }, []);
@@ -116,8 +114,8 @@ export function PublicFullscreenMenu() {
               <motion.div
                 initial={{ opacity: 0, x: '100%' }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: '100%', transition: { duration: MENU_MOTION_DURATION, ease: MENU_MOTION_EASE } }}
-                transition={{ duration: MENU_MOTION_DURATION, ease: MENU_MOTION_EASE }}
+                exit={{ opacity: 0, x: '100%', transition: { duration: MENU_MOTION_DURATION, ease: MOTION.easeIn } }}
+                transition={{ duration: MENU_MOTION_DURATION, ease: MOTION.easeOut }}
                 className="flex flex-col"
               >
                 {/* Header with logo, title, and close */}
@@ -140,7 +138,7 @@ export function PublicFullscreenMenu() {
                       aria-label="Tutup menu"
                       onClick={() => setOpen(false)}
                       className={cn(
-                        buttonVariants({ variant: "ghost", size: "sm" }),
+                        buttonVariants({ variant: "ghost", size: "icon" }),
                         "h-11 w-11 rounded-full"
                       )}
                     >
@@ -151,72 +149,43 @@ export function PublicFullscreenMenu() {
 
                 {/* Navigation items */}
                 <nav
-                  className="flex flex-col gap-1 p-4"
+                  className="flex flex-col p-4"
                   aria-label="Navigasi mobile"
                 >
-                  <motion.div
-                    initial="hidden"
-                    animate="show"
-                    exit="hidden"
-                    variants={staggerContainerVariants(MOTION.delayChildren, MENU_STAGGER_CHILDREN)}
-                  >
+                  <div className="flex flex-col gap-1">
                     {navigationItems.map((item, itemIndex) => {
                       const isActive = isActivePath(pathname, item.href);
                       return (
-                        <motion.div
+                        <Link
                           key={item.href}
-                          variants={{
-                            hidden: { opacity: 0, y: MOTION.enterY },
-                            show: {
-                              opacity: 1,
-                              y: 0,
-                              transition: {
-                                duration: MENU_MOTION_DURATION,
-                                ease: MENU_MOTION_EASE,
-                              },
-                            },
-                          }}
+                          ref={itemIndex === 0 ? firstLinkRef : undefined}
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className={cn(
+                            "flex items-center rounded-lg px-4 min-h-12 text-lg font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                            isActive
+                              ? "bg-primary/10 text-primary-text"
+                              : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+                          )}
+                          aria-current={isActive ? "page" : undefined}
                         >
-                          <Link
-                            ref={itemIndex === 0 ? firstLinkRef : undefined}
-                            href={item.href}
-                            onClick={() => setOpen(false)}
-                            className={cn(
-                              "flex items-center rounded-lg px-4 min-h-12 text-lg font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
-                              isActive
-                                ? "bg-primary/10 text-primary-text"
-                                : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
-                            )}
-                            aria-current={isActive ? "page" : undefined}
-                          >
-                            {item.label}
-                          </Link>
-                        </motion.div>
+                          {item.label}
+                        </Link>
                       );
                     })}
-                  </motion.div>
+                  </div>
                 </nav>
 
                 {/* Login button */}
-                <motion.div
-                  initial={{ opacity: 0, y: MOTION.enterY }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{
-                    duration: MENU_MOTION_DURATION,
-                    ease: MENU_MOTION_EASE,
-                  }}
-                >
-                  <div className="border-t border-border/70 p-4 pt-3">
-                    <Link
-                      href="/login"
-                      onClick={() => setOpen(false)}
-                      className={cn(buttonVariants({ size: "lg" }), "w-full rounded-xl min-h-12 text-base")}
-                    >
-                      Masuk
-                    </Link>
-                  </div>
-                </motion.div>
+                <div className="border-t border-border/70 p-4 pt-3">
+                  <Link
+                    href="/login"
+                    onClick={() => setOpen(false)}
+                    className={cn(buttonVariants({ size: "lg" }), "w-full rounded-xl min-h-12 text-base")}
+                  >
+                    Masuk
+                  </Link>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>

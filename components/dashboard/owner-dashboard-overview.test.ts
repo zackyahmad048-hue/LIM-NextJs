@@ -19,7 +19,7 @@ describe("staggerDelayMs", () => {
     expect(staggerDelayMs(4)).toBe(200);
   });
 
-  it("menjaga total animasi tidak melewati anggaran 500ms", () => {
-    expect(staggerDelayMs(99)).toBe(250);
+  it("dibatasi 300ms agar selaras token motion", () => {
+    expect(staggerDelayMs(99)).toBe(300);
   });
 });

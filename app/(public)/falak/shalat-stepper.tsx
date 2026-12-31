@@ -5,11 +5,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 import { jamKini, type JadwalLengkap } from "@/lib/digital-falak";
 import { keMenit } from "@/modules/falak/domain/digital-falak";
 import {
   waktuShalatBerikutnya,
 } from "@/modules/falak/domain/posisi-matahari";
+import { MOTION, staggerContainerVariants } from "@/components/motion/motion-tokens";
 import { cn } from "@/lib/utils";
 import { Moon, Sunrise, Sun, Clock, Sunset, Star } from "lucide-react";
 import { statusBaris } from "./status-baris";
@@ -36,6 +38,12 @@ const NAMA_TAMPIL: Record<KunciTampil, string> = {
   isya: "Isya",
 };
 
+const container = staggerContainerVariants(MOTION.delayChildren, MOTION.staggerChildren);
+const itemVariants = {
+  hidden: { opacity: 0, y: MOTION.enterY },
+  show: { opacity: 1, y: 0, transition: { duration: MOTION.duration, ease: MOTION.easeOut } },
+};
+
 export function ShalatStepper({
   jadwal,
   mode,
@@ -43,13 +51,17 @@ export function ShalatStepper({
   jadwal: JadwalLengkap | null;
   mode: "standar" | "istiwa";
 }) {
-  const [now, setNow] = useState<Date>(new Date());
+  const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000);
+    function updateTime() {
+      setNow(new Date());
+    }
+    updateTime();
+    const id = setInterval(updateTime, 1000);
     return () => clearInterval(id);
   }, []);
 
-  if (!jadwal) return null;
+  if (!jadwal || !now) return null;
 
   // Mode istiwa' memakai jadwal.wis; bila ada nilai kosong (mis. Terbit),
   // tampilkan kosong, jangan mengarang.
@@ -65,7 +77,7 @@ export function ShalatStepper({
       {/* Mobile: timeline vertikal — lingkaran ikon size-8, grid [32px_1fr_auto],
           status per baris dari jam (bukan indeks), Terbit bergaris putus-putus */}
       <div className="lg:hidden rounded-2xl border border-border/60 bg-card p-2">
-        <div className="relative flex flex-col">
+        <motion.div className="relative flex flex-col" variants={container} initial="hidden" animate="show">
           <div
             className="absolute left-4 top-4 bottom-4 w-[1px] -translate-x-1/2 bg-border"
             aria-hidden
@@ -75,8 +87,9 @@ export function ShalatStepper({
             const Icon = IKON_SHALAT[kunci];
             const isTerbit = kunci === "terbit";
             return (
-              <div
+              <motion.div
                 key={kunci}
+                variants={itemVariants}
                 className={cn(
                   "relative grid grid-cols-[32px_1fr_auto] items-center gap-x-3 rounded-xl py-2 pr-3 transition-colors motion-reduce:transition-none",
                   status === "berikutnya" && "bg-primary/10",
@@ -109,15 +122,19 @@ export function ShalatStepper({
                 <span className="text-sm tabular-nums text-foreground whitespace-nowrap">
                   {waktu[kunci]}
                 </span>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
 
-      {/* Desktop: titik horizontal di atas 6 tile jam */}
+      {/* Desktop: titik horizontal sejajar tengah tiap kolom di atas 6 tile jam */}
       <div className="hidden lg:flex lg:flex-col gap-3">
-        <div className="relative w-full flex items-center justify-between px-2">
+        <div className="relative grid grid-cols-6 gap-2">
+          <div
+            aria-hidden
+            className="absolute top-1/2 right-[calc(100%/12)] left-[calc(100%/12)] h-px -translate-y-1/2 bg-border"
+          />
           {URUTAN_TAMPIL.map((kunci, i) => {
             const isPassed = indeksBerikut !== -1 && i < indeksBerikut;
             const isNext = indeksBerikut !== -1 && i === indeksBerikut;
@@ -127,11 +144,11 @@ export function ShalatStepper({
                 ? "bg-primary"
                 : "bg-muted-foreground/30";
             return (
-              <div key={kunci} className="relative flex flex-col items-center gap-0.5">
+              <div key={kunci} className="relative flex h-3 items-center justify-center">
                 <div
                   className={cn(
                     "relative z-10 rounded-full transition-colors motion-reduce:transition-none",
-                    isNext ? "w-3 h-3 bg-primary ring-4 ring-primary/20" : "w-2 h-2",
+                    isNext ? "size-3 bg-primary ring-4 ring-primary/20" : "size-2",
                     dotColor,
                   )}
                 />
@@ -139,29 +156,31 @@ export function ShalatStepper({
             );
           })}
         </div>
-        <div className="grid grid-cols-6 gap-2">
+        <motion.div className="grid grid-cols-6 gap-2" variants={container} initial="hidden" animate="show">
           {URUTAN_TAMPIL.map((kunci, i) => {
             const isPassed = indeksBerikut !== -1 && i < indeksBerikut;
             const isNext = indeksBerikut !== -1 && i === indeksBerikut;
             const Icon = IKON_SHALAT[kunci];
             return (
-              <div
+              <motion.div
                 key={kunci}
+                variants={itemVariants}
+                aria-current={isNext ? "time" : undefined}
                 className={cn(
-                  "flex flex-col items-center gap-1 p-2 rounded-lg border text-center transition-colors motion-reduce:transition-none",
-                  isNext ? "bg-primary/10 font-semibold" : "",
-                  isPassed ? "border border-primary/20 opacity-60" : "border-border",
+                  "flex min-w-0 flex-col items-center gap-1.5 rounded-xl border px-1.5 py-2.5 text-center transition-colors motion-reduce:transition-none",
+                  isNext ? "border-primary/40 bg-primary/10 font-semibold" : "bg-card",
+                  isPassed ? "border-primary/20 opacity-60" : !isNext && "border-border",
                 )}
               >
-                <Icon className={cn("size-4 shrink-0", isPassed && "text-primary")} aria-hidden />
-                <span className={cn(isNext ? "font-semibold" : "font-medium", "text-foreground text-sm uppercase leading-none")}>
+                <Icon className={cn("size-4 shrink-0", isNext && "text-primary-text")} aria-hidden />
+                <span className={cn(isNext ? "font-semibold text-primary-text" : "font-medium text-foreground", "text-xs leading-none tracking-tight")}>
                   {NAMA_TAMPIL[kunci]}
                 </span>
                 <span className="tabular-nums text-sm">{waktu[kunci]}</span>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

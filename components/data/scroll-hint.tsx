@@ -52,7 +52,7 @@ export function ScrollHint({
           data-slot="scroll-hint-shadow"
           data-visible={canScrollRight ? 'true' : 'false'}
           className={cn(
-            'pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-background to-transparent transition-opacity',
+            'pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-background to-transparent transition-opacity duration-200',
             'motion-reduce:transition-none',
             canScrollRight ? 'opacity-100' : 'opacity-0',
           )}
