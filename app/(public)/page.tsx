@@ -127,7 +127,7 @@ export default function HomePage() {
       <SectionReveal
         trigger="load"
         aria-labelledby="hero-title"
-        className="relative mx-auto grid w-full max-w-5xl gap-10 px-5 pt-10 pb-14 sm:px-6 sm:pt-12 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-12 lg:px-8 lg:pt-14 lg:pb-20"
+        className="relative mx-auto grid w-full max-w-5xl gap-8 px-5 pt-8 pb-10 sm:px-6 sm:pt-10 sm:pb-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center lg:gap-10 lg:px-8 lg:pt-12 lg:pb-14"
       >
           <div className="min-w-0">
             <SectionRevealItem>
