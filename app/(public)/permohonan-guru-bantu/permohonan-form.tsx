@@ -251,7 +251,7 @@ export function PermohonanForm() {
               >
                 <span
                   className={cn(
-                    'flex size-9 items-center justify-center rounded-full border text-sm font-semibold tabular-nums transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring/50',
+                    'flex size-11 items-center justify-center rounded-full border text-sm font-semibold tabular-nums transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring/50 lg:size-9',
                     i === step
                       ? 'border-primary bg-primary text-primary-foreground'
                       : i < step
@@ -272,7 +272,7 @@ export function PermohonanForm() {
                 </span>
               </button>
               {i < STEP_TITLES.length - 1 && (
-                <span aria-hidden className={cn('mt-[17px] h-px flex-1', i < step ? 'bg-primary' : 'bg-border')} />
+                <span aria-hidden className={cn('mt-[21px] h-px flex-1 lg:mt-[17px]', i < step ? 'bg-primary' : 'bg-border')} />
               )}
             </li>
           ))}
@@ -412,7 +412,7 @@ export function PermohonanForm() {
       </div>
 
       {/* Ponsel: tombol menempel di bawah layar. md+: di akhir form. */}
-      <div className="sticky bottom-0 z-10 -mx-4 mt-10 border-t border-border bg-background/95 px-4 py-4 backdrop-blur sm:-mx-6 sm:px-6 md:static md:mx-0 md:border-t-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none lg:grid lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <div className="sticky bottom-0 z-10 -mx-5 mt-10 border-t border-border bg-background/95 px-5 pt-4 pb-[calc(1rem_+_env(safe-area-inset-bottom))] backdrop-blur sm:-mx-6 sm:px-6 md:static md:mx-0 md:border-t-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none lg:grid lg:grid-cols-[1fr_2fr] lg:gap-16">
         <div className="hidden lg:block" />
         <div>
           {formError ? <FormAlert message={formError} className="mb-3" /> : null}

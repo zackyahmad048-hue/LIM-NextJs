@@ -32,16 +32,16 @@ const publicServices = [
 async function LatestArticles() {
   const articles = await listPublishedArticles(3)
 
-  const sectionClassName = 'mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-24'
+  const sectionClassName = 'mx-auto w-full max-w-5xl px-5 py-8 sm:px-6 lg:px-8 lg:py-12'
 
   if (articles.length === 0) {
     return (
       <SectionReveal aria-labelledby="artikel-title" className={sectionClassName}>
         <SectionRevealItem>
-          <h2 id="artikel-title" className="text-lg font-semibold tracking-tight text-balance text-primary-text sm:text-xl">
+          <h2 id="artikel-title" className="text-[clamp(1.375rem,1.2rem+0.75vw,1.875rem)] leading-[1.2] font-semibold tracking-tight text-balance text-primary-text">
             Artikel terbaru
           </h2>
-          <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">Belum ada artikel yang dipublikasikan.</p>
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">Belum ada artikel yang dipublikasikan.</p>
         </SectionRevealItem>
       </SectionReveal>
     )
@@ -53,7 +53,7 @@ async function LatestArticles() {
       className={sectionClassName}
     >
       <SectionRevealItem className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <h2 id="artikel-title" className="text-lg font-semibold tracking-tight text-balance text-primary-text sm:text-xl">
+        <h2 id="artikel-title" className="text-[clamp(1.375rem,1.2rem+0.75vw,1.875rem)] leading-[1.2] font-semibold tracking-tight text-balance text-primary-text">
           Artikel terbaru
         </h2>
         <Link
@@ -70,11 +70,11 @@ async function LatestArticles() {
             const tanggal = new Date(article.publishedAt ?? article.createdAt)
             return (
               <li key={article.id} className="flex h-full flex-col">
-                <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-[transform,box-shadow,border-color,opacity] duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_40px_-24px_oklch(0.553_0.195_38.402/0.45)] motion-reduce:hover:translate-y-0">
+                <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-[transform,box-shadow,border-color,opacity] duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_40px_-24px_color-mix(in_oklab,var(--primary)_45%,transparent)] motion-reduce:hover:translate-y-0">
                   <time dateTime={tanggal.toISOString()} className="text-sm font-medium text-primary-text">
                     {tanggal.toLocaleDateString('id-ID', { dateStyle: 'long' })}
                   </time>
-                  <h3 className="mt-3 flex-1 text-base leading-snug font-semibold text-balance">
+                  <h3 className="mt-3 flex-1 text-lg leading-snug font-semibold tracking-[-0.01em] text-balance">
                     <Link
                       href={`/artikel/${article.slug}`}
                       className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring/50 group-hover:text-primary-text"
@@ -97,11 +97,15 @@ async function LatestArticles() {
 
 function LatestArticlesSkeleton() {
   return (
-    <div aria-hidden className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-24">
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div aria-hidden className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6 lg:px-8 lg:py-12">
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="h-7 w-40 animate-pulse rounded bg-muted" />
+        <div className="h-5 w-28 animate-pulse rounded bg-muted" />
+      </div>
+      <div className="mt-6 grid gap-5 sm:mt-8 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className="space-y-3 rounded-2xl border border-border p-6">
-            <div className="h-3 w-24 animate-pulse rounded bg-muted" />
+            <div className="h-4 w-24 animate-pulse rounded bg-muted" />
             <div className="h-5 w-11/12 animate-pulse rounded bg-muted" />
             <div className="h-4 w-full animate-pulse rounded bg-muted" />
           </div>
@@ -123,28 +127,28 @@ export default function HomePage() {
       <SectionReveal
         trigger="load"
         aria-labelledby="hero-title"
-        className="relative mx-auto flex max-w-5xl flex-col gap-10 px-5 pt-10 pb-14 sm:px-6 sm:pt-12 sm:pb-16 lg:max-w-6xl lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:items-center lg:gap-12 lg:px-8 lg:pb-16"
+        className="relative mx-auto grid w-full max-w-5xl gap-10 px-5 pt-10 pb-14 sm:px-6 sm:pt-12 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-12 lg:px-8 lg:pt-14 lg:pb-20"
       >
           <div className="min-w-0">
             <SectionRevealItem>
               <h1
                 id="hero-title"
-                className="text-2xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-3xl lg:text-4xl"
+                className="text-[clamp(2.5rem,1.65rem+3.4vw,4rem)] leading-[1.06] font-semibold tracking-tight text-balance text-foreground"
               >
-                <span className="block text-foreground/75">Portal Resmi</span>
+                <span className="block text-foreground/80">Portal Resmi</span>
                 <span className="block text-primary-text">Lembaga Ittihadul Muballighin</span>
               </h1>
             </SectionRevealItem>
             <SectionRevealItem>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:mt-6 sm:text-base">
+              <p className="mt-5 max-w-xl text-[clamp(1rem,0.95rem+0.25vw,1.125rem)] leading-relaxed text-muted-foreground sm:mt-6">
                 Jadwal shalat harian, pemeriksaan surat resmi lewat kode QR, dan kabar terbaru dari pengurus LIM
                 Pondok Pesantren Lirboyo.
               </p>
             </SectionRevealItem>
-            <SectionRevealItem className="mt-8 flex flex-wrap items-center gap-3">
+            <SectionRevealItem className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 href="/falak"
-                className={cn(buttonVariants({ size: 'lg' }), 'h-12 rounded-full px-8')}
+                className={cn(buttonVariants({ size: 'lg' }), 'h-12 w-full rounded-full px-7 sm:w-auto')}
               >
                 Lihat Jadwal Shalat
               </Link>
@@ -152,15 +156,15 @@ export default function HomePage() {
                 href="/verifikasi"
                 className={cn(
                   buttonVariants({ variant: 'outline', size: 'lg' }),
-                  'h-12 rounded-full border-transparent bg-primary/10 px-7 text-primary-text hover:bg-primary/15 hover:text-primary-text',
+                  'h-12 w-full rounded-full border-primary/20 bg-primary/10 px-7 text-primary-text hover:bg-primary/15 hover:text-primary-text sm:w-auto dark:border-primary/40 dark:bg-primary/20 dark:hover:bg-primary/30',
                 )}
               >
                 Periksa Surat
               </Link>
             </SectionRevealItem>
           </div>
-          <SectionRevealItem className="flex justify-center order-2 lg:order-1">
-            <div className="w-full max-w-xs sm:max-w-sm">
+          <SectionRevealItem className="flex justify-center lg:justify-end">
+            <div className="w-full max-w-xs sm:max-w-sm lg:max-w-none">
               <PrayerTimeBar varian="hero" />
             </div>
           </SectionRevealItem>
@@ -170,37 +174,33 @@ export default function HomePage() {
       {/* Layanan publik */}
       <SectionReveal
         aria-labelledby="akses-cepat-title"
-        className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6 lg:px-8 lg:py-12"
+        className="mx-auto w-full max-w-5xl px-5 py-12 sm:px-6 lg:px-8 lg:py-16"
       >
         <SectionRevealItem className="mx-auto w-full max-w-xl text-center">
           <h2
             id="akses-cepat-title"
-            className="text-lg font-semibold tracking-tight text-balance text-primary-text sm:text-xl"
+            className="text-[clamp(1.375rem,1.2rem+0.75vw,1.875rem)] leading-[1.2] font-semibold tracking-tight text-balance text-primary-text"
           >
             Akses cepat tanpa akun
           </h2>
-          <p className="mt-3 text-sm leading-7 text-muted-foreground sm:mt-4 sm:text-base">Tidak perlu akun untuk layanan berikut.</p>
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">Tidak perlu akun untuk layanan berikut.</p>
         </SectionRevealItem>
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:mt-12">
-          {publicServices.map((service, index) => (
-            <SectionRevealItem
-              as="li"
-              key={service.href}
-              className={index === publicServices.length - 1 ? 'sm:col-span-2 lg:col-span-1' : undefined}
-            >
+        <ul className="mt-8 grid gap-5 md:grid-cols-3 lg:mt-10">
+          {publicServices.map((service) => (
+            <SectionRevealItem as="li" key={service.href} className="h-full">
               <Link
                 href={service.href}
-                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-4 outline-none transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_44px_-26px_color-mix(in_oklab,var(--primary)_40%,transparent)] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
+                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 outline-none transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_44px_-26px_color-mix(in_oklab,var(--primary)_40%,transparent)] focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
               >
                 <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
-                  <h3 className="text-base font-semibold text-foreground transition-colors duration-300 group-hover:text-primary-text">
+                  <h3 className="text-lg font-semibold tracking-[-0.01em] text-foreground transition-colors duration-300 group-hover:text-primary-text">
                     {service.title}
                   </h3>
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-[transform,background-color,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:bg-primary/10 group-hover:text-primary-text motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-[transform,background-color,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:bg-primary/10 group-hover:text-primary-text motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0">
                     <ArrowUpRight aria-hidden className="size-4" />
                   </span>
                 </div>
-                <p className="mt-3 text-sm leading-7 text-muted-foreground">{service.description}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
               </Link>
             </SectionRevealItem>
           ))}

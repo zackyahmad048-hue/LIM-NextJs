@@ -12,7 +12,7 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <article>
       <RevealUp>
-        <h1 className="text-[clamp(1.75rem,1.4rem+1.5vw,2.75rem)] leading-[1.12] font-semibold tracking-tight text-balance">{article.title}</h1>
+        <h1 className="text-2xl sm:text-3xl leading-[1.12] font-semibold tracking-tight text-balance">{article.title}</h1>
       </RevealUp>
       {article.excerpt && (
         <RevealUp>

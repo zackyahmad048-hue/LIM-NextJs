@@ -204,14 +204,14 @@ export function FalakClient() {
 
   return (
     <div className="relative overflow-hidden">
-      <div className="relative mx-auto max-w-5xl px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
+      <div className="relative mx-auto max-w-5xl px-5 py-8 sm:px-6 lg:px-8 lg:py-12">
         <div className="mx-auto max-w-4xl">
           <div className="mb-8 text-left">
             <motion.h1
               initial={{ opacity: 0, y: MOTION.enterY }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.duration, ease: MOTION.easeOut, delay: MOTION.staggerChildren }}
-              className="text-3xl font-semibold tracking-tight text-balance text-foreground text-center sm:text-4xl"
+              className="text-2xl font-semibold tracking-tight text-balance text-foreground text-center sm:text-3xl"
             >
               Jadwal Shalat Harian
             </motion.h1>
