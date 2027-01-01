@@ -325,7 +325,7 @@ export function JadwalShalatWidget({
         )}
       >
         {/* Kepala oranye solid: lokasi, mode, jam berjalan */}
-        <div className="relative bg-primary px-5 pt-4 pb-6 text-center text-primary-foreground sm:px-6">
+        <div className="relative bg-primary px-5 pt-2.5 pb-3 text-center text-primary-foreground sm:px-6">
           <div className="flex items-start justify-between gap-2">
             <div className="flex shrink-0 items-center gap-0.5">
               {bukanDefault && (
@@ -365,9 +365,9 @@ export function JadwalShalatWidget({
             {d.lokasi.name}
           </p>
 
-          <p className="mt-3 flex items-baseline justify-center font-bold tabular-nums" suppressHydrationWarning>
-            <span className="text-[2.5rem] leading-none tracking-tight sm:text-5xl">{jamMenit}</span>
-            <span className="ml-1 text-xl text-primary-foreground/80 sm:text-2xl">{detik}</span>
+          <p className="mt-1.5 flex items-baseline justify-center font-bold tabular-nums" suppressHydrationWarning>
+            <span className="text-[1.75rem] leading-none tracking-tight sm:text-[2.25rem]">{jamMenit}</span>
+            <span className="ml-1 text-base text-primary-foreground/80 sm:text-lg">{detik}</span>
           </p>
 
           <p className="mt-2 text-sm text-primary-foreground" aria-live="polite">
@@ -396,16 +396,16 @@ export function JadwalShalatWidget({
         </div>
 
         {/* Daftar waktu */}
-        <div className="pt-4 pb-5">
+        <div className="pt-2 pb-3">
           {d.memuat && (
-            <div className="space-y-1" aria-hidden>
+            <ul className="animate-pulse" aria-hidden>
               {Array.from({ length: 7 }).map((_, i) => (
-                <div key={i} className="flex items-center justify-between px-5 py-2.5 sm:px-6">
-                  <div className="h-4 w-16 animate-pulse rounded bg-muted" />
-                  <div className="h-4 w-12 animate-pulse rounded bg-muted" />
-                </div>
+                <li key={i} className="flex items-center justify-between border-b border-primary/15 px-5 py-1.5 text-sm last:border-b-0 sm:px-6">
+                  <div className="h-4 w-16 rounded bg-muted" />
+                  <div className="h-4 w-12 rounded bg-muted" />
+                </li>
               ))}
-            </div>
+            </ul>
           )}
 
           {d.galat && !d.memuat && (
@@ -442,7 +442,7 @@ export function JadwalShalatWidget({
                       key={item.nama}
                       aria-current={giliran ? 'time' : undefined}
                       className={cn(
-                        'flex items-center justify-between px-5 py-2.5 text-sm transition-colors sm:px-6',
+                        'flex items-center justify-between px-5 py-1.5 text-sm transition-colors sm:px-6',
                         giliran
                           ? 'bg-primary font-semibold text-primary-foreground'
                           : lewat
@@ -459,13 +459,13 @@ export function JadwalShalatWidget({
                   })
                 })()}
               </ul>
-              <p className="mt-3 px-5 text-sm text-muted-foreground sm:px-6">
-                {d.mode === 'istiwa'
-                  ? "Waktu Istiwa' (WIS) · hisab Digital Falak"
-                  : 'Waktu Standar (WIB) · hisab Digital Falak'}
-              </p>
             </>
           )}
+          <p className="mt-1.5 px-5 text-sm text-muted-foreground sm:px-6">
+            {d.mode === 'istiwa'
+              ? "Waktu Istiwa' (WIS) · hisab Digital Falak"
+              : 'Waktu Standar (WIB) · hisab Digital Falak'}
+          </p>
         </div>
       </section>
     )
