@@ -72,7 +72,7 @@ export default function HasilVerifikasiPage({ params }: { params: Promise<{ kode
   return (
     <div className="mx-auto max-w-xl px-5 py-10 sm:px-6 sm:py-12 lg:py-16">
       <RevealUp>
-        <h1 className="text-[clamp(2rem,1.6rem+1.7vw,3rem)] leading-[1.12] font-semibold tracking-tight">Hasil Verifikasi</h1>
+        <h1 className="text-2xl sm:text-3xl leading-[1.12] font-semibold tracking-tight">Hasil Verifikasi</h1>
       </RevealUp>
       <div className="mt-8">
         <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl bg-muted" />}>

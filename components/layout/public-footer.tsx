@@ -20,8 +20,8 @@ async function Copyright() {
 export function PublicFooter() {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <div className="grid gap-4 md:grid-cols-3">
+      <div className="mx-auto max-w-5xl px-5 py-10 sm:px-6 lg:px-8 lg:py-12">
+        <div className="grid gap-8 md:grid-cols-3 lg:gap-12">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3">
@@ -51,7 +51,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/artikel"
-                  className="flex min-h-9 items-center text-primary-foreground/85 transition-colors hover:text-primary-foreground lg:min-h-0"
+                  className="flex min-h-11 items-center text-primary-foreground/85 transition-colors hover:text-primary-foreground lg:min-h-0"
                 >
                   Portal Artikel
                 </Link>
@@ -59,7 +59,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/falak"
-                  className="flex min-h-9 items-center text-primary-foreground/85 transition-colors hover:text-primary-foreground lg:min-h-0"
+                  className="flex min-h-11 items-center text-primary-foreground/85 transition-colors hover:text-primary-foreground lg:min-h-0"
                 >
                   Jadwal Shalat
                 </Link>
@@ -67,7 +67,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/verifikasi"
-                  className="flex min-h-9 items-center text-primary-foreground/85 transition-colors hover:text-primary-foreground lg:min-h-0"
+                  className="flex min-h-11 items-center text-primary-foreground/85 transition-colors hover:text-primary-foreground lg:min-h-0"
                 >
                   Verifikasi Surat
                 </Link>
@@ -75,7 +75,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/tentang"
-                  className="flex min-h-9 items-center text-primary-foreground/85 transition-colors hover:text-primary-foreground lg:min-h-0"
+                  className="flex min-h-11 items-center text-primary-foreground/85 transition-colors hover:text-primary-foreground lg:min-h-0"
                 >
                   Tentang LIM
                 </Link>

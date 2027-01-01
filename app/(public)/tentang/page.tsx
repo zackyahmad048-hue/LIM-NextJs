@@ -22,7 +22,7 @@ export default function TentangPage() {
   return (
     <div className="mx-auto max-w-5xl px-5 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
       <RevealUp>
-        <h1 className="text-[clamp(2rem,1.6rem+1.7vw,3rem)] leading-[1.12] font-semibold tracking-tight text-balance">Tentang LIM</h1>
+        <h1 className="text-2xl sm:text-3xl leading-[1.12] font-semibold tracking-tight text-balance">Tentang LIM</h1>
       </RevealUp>
       <RevealUp delay={MOTION.staggerChildren}>
         <p className="mt-3 max-w-prose text-base leading-relaxed text-muted-foreground">

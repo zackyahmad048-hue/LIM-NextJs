@@ -20,7 +20,7 @@ export default async function VerifikasiPage({ searchParams }: { searchParams: P
   return (
     <div className="mx-auto max-w-xl px-5 py-10 sm:px-6 sm:py-12 lg:py-16">
       <RevealUp>
-        <h1 className="text-[clamp(2rem,1.6rem+1.7vw,3rem)] leading-[1.12] font-semibold tracking-tight">Verifikasi Surat</h1>
+        <h1 className="text-2xl sm:text-3xl leading-[1.12] font-semibold tracking-tight">Verifikasi Surat</h1>
       </RevealUp>
       <RevealUp delay={MOTION.staggerChildren}>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">Masukkan kode verifikasi pada QR atau lembar surat.</p>

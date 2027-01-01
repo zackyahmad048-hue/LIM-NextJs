@@ -27,7 +27,7 @@ export default function PermohonanGuruBantuPage() {
             <p className="text-sm font-medium text-muted-foreground">Wajib Khidmah</p>
           </RevealUp>
           <RevealUp delay={MOTION.staggerChildren}>
-            <h1 className="mt-2 max-w-xl text-[clamp(2rem,1.6rem+1.7vw,3rem)] leading-[1.1] font-semibold tracking-tight text-balance">
+            <h1 className="mt-2 max-w-xl text-2xl sm:text-3xl leading-[1.1] font-semibold tracking-tight text-balance">
               Permohonan guru bantu
             </h1>
           </RevealUp>
